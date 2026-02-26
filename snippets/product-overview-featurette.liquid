@@ -1,0 +1,64 @@
+{% comment %} 
+  购买页信息区中的Description内容，可通过3种方式配置，优先级为1 > 2：
+    1. 将shopify section html结构复制到后台产品的Description富文本框
+    2. 将普通文本配置到后台产品的Description富文本框
+      a. 以'<p>------</p>'为分隔符，把Description富文本框拆分为多个模块，读取各个模块的<h1>-<h6>作为大标题
+      b. 不存在'<p>------</p>'分隔符，直接展示Description富文本框内容
+  参数:
+    - product: {Object} 产品信息
+    - enable_shopify_section: {Boolean} 采用第1种方式
+{% endcomment %}
+
+{%- if enable_shopify_section -%}
+  {%- if product_description_escape_strip != '' -%}
+    <section class="product-description product-content as-product-content mt-md-7" data-shopify-section>
+      {{ product.description }}
+    </section>
+    {%- endif -%}
+{%- else -%}
+  {% comment %} 分隔符 {% endcomment %}
+  {%- assign delimiter = '<p>------</p>' -%}
+  {% comment %} 产品Description不包含分隔符 {% endcomment %}
+  {%- unless product.description contains delimiter -%}
+    {%- assign product_description_escape_strip = product.description | escape | strip -%}
+    {%- if product_description_escape_strip != '' -%}
+    <section class="product-description product-content as-product-content mt-md-7" data-description>
+      <div class="container">
+        <div class="mt-md-3 px-5 py-5 py-md-10">
+          <div class="copy-container mx-auto" style="max-width: 960px;">{{ product.description }}</div>
+        </div>
+      </div>
+    </section>
+    {%- endif -%}
+  {%- else -%}
+    {%- assign product_description_arr = product.description | split: delimiter -%}
+    {%- for description in product_description_arr -%}
+      {%- assign content = description -%}
+      {%- capture heading -%}{{ 'products.product.description' | t }}{%- endcapture -%}
+      {%- unless forloop.first -%}
+        {%- assign tmp_heading = content | truncate: 100 -%}
+        {%- for index in (1..6) -%}
+          {%- assign start_tag = '<h' | append: index | append: '>' -%}
+          {%- assign end_tag = '</h' | append: index | append: '>' -%}
+          {%- if tmp_heading contains end_tag -%}
+            {%- assign heading = tmp_heading | split: end_tag | first | split: start_tag | last -%}
+            {%- assign heading_html = heading | prepend: start_tag | append: end_tag -%}
+            {% break %}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign content = description | remove_first: heading_html -%}
+      {%- endunless -%}
+      {%- assign content_strip_escape_strip = content | escape | strip -%}
+      {%- if content_strip_escape_strip != '' -%}
+      <section class="product-description product-content as-product-content mt-md-7">
+        <div class="container">
+          <h2 class="mb-0 py-5 py-md-0 h3 text-uppercase text-center">{{ heading | strip_html }}</h2>
+          <div class="mt-md-3 px-5 py-5 py-md-10">
+            <div class="mx-auto">{{ content }}</div>
+          </div>
+        </div>
+      </section>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+{%- endif -%}

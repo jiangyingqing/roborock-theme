@@ -1,0 +1,460 @@
+<style>
+@font-face {
+  font-family: Anton-Regular;
+  src: url(https://us.roborock.com/cdn/shop/t/86/assets/Anton-Regular.ttf);
+}
+.christmas-header-container{
+  --body-font-size: 100;
+}
+
+@media (min-width: 750px) {
+  .christmas-header-container{
+    --body-font-size: 50;
+  }
+}
+@media (min-width: 1000px) {
+  .christmas-header-container{
+    --body-font-size: 54;
+  }
+}
+
+@media (min-width: 1100px) {
+  .christmas-header-container{
+    --body-font-size: 53;
+  }
+}
+
+@media (min-width: 1200px) {
+  .christmas-header-container{
+    --body-font-size: 63;
+  }
+}
+
+@media (min-width: 1250px) {
+  .christmas-header-container{
+    --body-font-size: 65.5;
+  }
+}
+
+@media (min-width: 1300px) {
+  .christmas-header-container{
+    --body-font-size: 68;
+  }
+}
+
+@media (min-width: 1400px) {
+  .christmas-header-container{
+    --body-font-size: 73;
+  }
+}
+
+@media (min-width: 1500px) {
+  .christmas-header-container{
+    --body-font-size: 78;
+  }
+}
+
+@media (min-width: 1600px) {
+  .christmas-header-container{
+    --body-font-size: 83;
+  }
+}
+
+@media (min-width: 1700px) {
+  .christmas-header-container{
+    --body-font-size: 88;
+  }
+}
+
+@media (min-width: 1800px) {
+  .christmas-header-container{
+    --body-font-size: 93;
+  }
+}
+
+@media (min-width: 1920px) {
+  .christmas-header-container{
+    --body-font-size: 100;
+  }
+}
+
+@media (min-width: 2000px) {
+  .christmas-header-container{
+    --body-font-size: 104;
+  }
+}
+
+@media (min-width: 2200px) {
+  .christmas-header-container{
+    --body-font-size: 115;
+  }
+}
+
+@media (min-width: 2500px) {
+  .christmas-header-container{
+    --body-font-size: 130;
+  }
+}
+
+@media (min-width: 5000px) {
+  .christmas-header-container{
+    --body-font-size: 160;
+  }
+}
+
+.christmas-header-container{
+  width: 100%;
+  height: calc(var(--body-font-size) * 8.95px);
+  position: relative;
+
+}
+.christmas-header-bg{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -2;
+}
+.christmas-header-bg figure{
+  width: 100%;
+  height: 100%;
+}
+.christmas-header-bg img{
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.christmas-header-gift{
+  width: calc(var(--body-font-size) * 1.27px);
+  height: calc(var(--body-font-size) * 0.99px);
+  position: absolute;
+  left: calc(var(--body-font-size) * 2.8px);
+  top: calc(var(--body-font-size) * 4.6px);
+  z-index: 3;
+  cursor: pointer;
+  display: block;
+}
+.christmas-header-gift figure{
+  width: 100%;
+  height: 100%;
+}
+.christmas-header-gift img{
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.christmas-header{
+  width: 100%;
+  padding: calc(var(--body-font-size) * 3.55px) 0 0 0;
+  box-sizing: border-box;
+}
+.christmas-header-more{
+  padding: calc(var(--body-font-size) * 3.15px) 0 0 0;
+}
+.christmas-header .christmas-header-title{
+  text-align: center;
+  font-size: calc(var(--body-font-size) * 0.7px);
+  color: #CCA473;
+  font-family: Anton-Regular;
+  line-height: 1;
+}
+.christmas-header .christmas-header-title-more{
+  width: 60%;
+  margin: 0 auto;
+}
+.christmas-header .christmas-header-subtitle{
+  text-align: center;
+  font-size: calc(var(--body-font-size) * 0.4px);
+  color: #CCA473;
+  line-height: 1;
+  margin-top: calc(var(--body-font-size) * 0.2px);
+}
+.christmas-header .christmas-header-video{
+  width: calc(var(--body-font-size) * 2.2px);
+  height: calc(var(--body-font-size) * 1.24px);
+  border-radius: calc(var(--body-font-size) * 0.16px);
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto;
+  margin-top: calc(var(--body-font-size) * 0.23px);
+}
+.christmas-header .christmas-header-video img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.christmas-header .christmas-header-video video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.christmas-header .christmas-header-video-play{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: calc(var(--body-font-size) * 0.16px);
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.christmas-header-container .full_screen_video{
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background-color:rgba(0, 0, 0, 0.5);
+}
+.christmas-header-container .full_screen_video .full_video{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  background-color:none;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.christmas-header-container .full_screen_video .full_video .modal-body{
+  position: relative;
+}
+.christmas-header-container .full_screen_video .full_video .as-youtube-video{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.christmas-header-container .full_screen_video .video-close{
+  position: absolute;
+  top: 60px;
+  right: 16px;
+  cursor: pointer;
+  padding: 10px 12px;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  border: none;
+}
+.christmas-header-container .full_screen_video .video-close img {
+  width: 15px;
+  height: auto;
+  vertical-align: middle;
+}
+@media(max-width:750px) {
+  .christmas-header-container{
+    width: 100%;
+    padding-top: 217%;
+    height: auto;
+  }
+  .christmas-header{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 0 19px 57% 19px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .christmas-header-more{
+    padding: 0 25px 57% 25px;
+  }
+  .christmas-header-gift{
+    width: 98px;
+    height: 76px;
+    left: 28px;
+    top: 60%;
+  }
+  .christmas-header .christmas-header-title{
+    text-align: center;
+    font-size: 50px;
+    line-height: 65px;
+    width: 100%;
+  }
+  .christmas-header .christmas-header-title-more{
+    font-size: 40px;
+    line-height: 52px;
+  }
+  .christmas-header .christmas-header-subtitle{
+    font-size: 24px;
+    margin-top: 12px;
+  }
+  .christmas-header .christmas-header-video{
+    width: 174px;
+    height: 98px;
+    margin-top: 30px;
+  }
+  .christmas-header-container .full_screen_video .full_video{
+    width: 95%;
+    border-radius: 0;
+  }
+}
+</style>
+<script src="{{ 'jquery.js' | asset_url }}" type="text/javascript"></script>
+
+{% if section.settings.show_header %}
+<div class="christmas-header-container">
+  <div class="christmas-header-bg">
+    {% comment %} <img loading="lazy" src="{{ 'christmas-header-bg.png' | file_img_url: 'master' }}" srcset="{{ 'christmas-header-bg.png' | file_img_url: 'master' }}" alt="" /> {% endcomment %}
+    <figure>
+      <picture>
+      {% if section.settings.mob_image and section.settings.mob_image != ''%}
+      <source media="(max-width: 751.98px)" srcset="{{ section.settings.mob_image | img_url: 'master' }}">
+      {% else %}
+      <source media="(max-width: 751.98px)" srcset="{{'christmas-header-bg_mob.png'| file_img_url: 'master' }}">
+      {% endif %}
+        {% if section.settings.pc_image and section.settings.pc_image != ''%}
+        <img alt="{{ section.settings.image_alt }}" class="lazyload lazypreload w-100" src="{{ section.settings.pc_image | img_url: 'master' }}" srcset="{{ section.settings.pc_image | img_url: 'master' }}">
+        {% else %}
+        <img loading="lazy" src="{{ 'christmas-header-bg.png' | file_img_url: 'master' }}" srcset="{{ 'christmas-header-bg.png' | file_img_url: 'master' }}" alt="" />
+        {% endif %}
+      </picture>
+    </figure>
+    
+  </div>
+
+  {% if section.settings.show_gift %}
+  <a class="christmas-header-gift" href="{{ section.settings.gift_link}}" target="_blank">
+    <figure>
+      <picture>
+        <source media="(max-width: 751.98px)" srcset="{{'christmas-header-gift_mob.png'| file_img_url: 'master' }}">
+        <img loading="lazy" src="{{ 'christmas-header-gift.png' | file_img_url: 'master' }}" srcset="{{ 'christmas-header-gift.png' | file_img_url: 'master' }}" alt="" />
+      </picture>
+    </figure>
+  </a>
+  {% endif %}
+
+  {% case shop.locale %}
+  {% when 'it' %}
+  <div class="christmas-header christmas-header-more">
+  <div class="christmas-header-title christmas-header-title-more">
+  {% else %}
+  <div class="christmas-header">
+  <div class="christmas-header-title">
+  {% endcase %}
+    
+      {% if section.settings.title and section.settings.title != ''%}
+        {{ section.settings.title }}
+      {% else %}
+        THAT SATISFYING FEELING 
+      {% endif %}
+    </div>
+    <div class="christmas-header-subtitle">
+      {% if section.settings.subtitle and section.settings.subtitle != ''%}
+        {{ section.settings.subtitle }}
+      {% else %}
+        HAPPY HOLIDAY!
+      {% endif %}
+    </div>
+    <div class="christmas-header-video">
+      <video aria-label="This is a video" autoplay="true" muted="" loop="true" webkit-playsinline="true" playsinline="true">
+        <source src="{{ 'christmas-header-video.mp4' | file_url }}">
+      </video>
+      <div class="christmas-header-video-play">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M44.9995 24.0001C44.9995 12.4021 35.5975 3.00012 23.9995 3.00012C12.4015 3.00012 2.99951 12.4021 2.99951 24.0001C2.99951 35.5981 12.4015 45.0001 23.9995 45.0001C35.5975 45.0001 44.9995 35.5981 44.9995 24.0001Z" fill="#B99568" fill-opacity="0.85"/>
+          <path d="M31.25 24.0001L21 30.0001V18.0001L31.25 24.0001Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="full_screen_video">
+    <button type="button" class="video-close modal-close" data-dismiss="modal" aria-label="Close">
+      <img loading="lazy" class="ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="full_video" role="document">
+      <div class="modal-body">
+        <div class="embed-responsive embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/tovfOXXL7ls?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<script>
+var ScreenHeight = document.documentElement.clientHeight || window.innerHeight;
+var ScreenWidth = document.documentElement.clientWidth || window.innerWidth;
+console.log(ScreenWidth, ScreenHeight, '宽和高')
+$(".christmas-header-video").on("click", function () {
+  $(".full_screen_video").show();
+});
+function closetan() {
+  $(".full_screen_video").hide();
+  var e = new window.CustomEvent("hide.all.modals");
+  document.dispatchEvent(e);
+}
+$(".full_screen_video").on("click", function (event) {
+  closetan();
+});
+$(".full_screen_video .video-close").on("click", function (event) {
+  closetan();
+});
+</script>
+{% schema %}
+  {
+    "name": "Christmas Header",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_header",
+        "label": "Show Christmas Header",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Christmas Header Title",
+        "default": "THAT SATISFYING FEELING"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Christmas Header Subtitle",
+        "default": "HAPPY HOLIDAY!"
+      },
+      {
+        "type": "image_picker",
+        "id": "pc_image",
+        "label": "Christmas Header Background image for pc"
+      },
+      {
+        "type": "image_picker",
+        "id": "mob_image",
+        "label": "Christmas Header Background image for mobile"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_gift",
+        "label": "Show Christmas Gift",
+        "default": false
+      },
+      {
+        "type": "url",
+        "id": "gift_link",
+        "label": "Gift Link",
+        "info": "Gift Link"
+      }
+    ],
+    "blocks": []
+  }
+{% endschema %}

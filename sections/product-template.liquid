@@ -1,0 +1,1058 @@
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+{% comment %} 在购买页中以变体图片为节点，将产品图分组，形如 A1 $$ B1;;B2;;B3 $$ C1;;C2 {% endcomment %}
+{%- capture image_list -%}
+  {%- for product_image in product.images -%}
+    {%- if product_image.variants.first.id != blank -%}
+      {%- comment -%} If product image is attached to a variant, image.attached_to_variant not working! {%- endcomment -%}
+      {%- unless forloop.first -%}$${%- endunless -%}
+      {{ product_image.id }}::{{ product_image.position }}||{{ product_image.alt }}
+    {%- else -%}
+      {%- unless forloop.first -%};;{%- endunless -%}{{ product_image.position }}||{{ product_image.alt }}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- comment -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'SubMenu' -%}
+    {%- if block.settings.product == product.handle -%}
+      <!-- {{ block.settings.des | replace: '<p>', '<p class="mb-0">' }} -->
+      <div class="site-top-header bg-black second border-top" style="z-index:50;">
+        <nav class="navbar sub p-0 position-relative bg-white">
+          <div class="container d-flex justify-content-start flex-nowrap">
+            <span class="navbar__entry text-decoration-none fw-bolder text-dark text-overline mb-0 px-2 px-lg-0">{{ product.title }}</span>
+            <div class="d-flex align-items-center d-lg-none as-navbar-dropdown stretched-link">
+              <span class="menu-arrow">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="">
+                  <title>keyboard_arrow_down</title>
+                  <path d="M7.406 7.828l4.594 4.594 4.594-4.594 1.406 1.406-6 6-6-6z"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="navbar__content-wrapper sub-menu first-sub-menu bg-white pl-0 mb-0 ml-lg-auto">
+              <div class="container">
+                <ul class="list-unstyled p-0 mb-0 pb-2 pb-lg-0">
+                  <li class="sub-menu-1 px-2 px-lg-0">
+                    <!-- <a href="" class="navbar__entry px-2 px-md-3 text-grey-lighter p-minus active-link hover:text-red scroll-link d-none d-sm-inline-block rm5-link">RedMagic 5G</a> -->
+                    {% if block.settings.link1 %}
+                    <a href="{{ block.settings.link1 }}" class="navbar__entry text-decoration-none px-lg-2 px-0 py-2 py-lg-0 text-overline">{{ block.settings.link1_text }}</a>
+                    {% endif %}
+                    {% if block.settings.link2 %}
+                    <a href="{{ block.settings.link2 }}" class="navbar__entry text-decoration-none px-lg-2 px-0 py-2 py-lg-0 text-overline">{{ block.settings.link2_text }}</a>
+                    {% endif %}
+                    {% if block.settings.link3 %}
+                    <a href="{{ block.settings.link3 }}" class="navbar__entry text-decoration-none px-lg-2 px-0 py-2 py-lg-0 text-overline">{{ block.settings.link3_text }}</a>
+                    {% endif %}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+        <i class="submenu-mask"></i>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%},
+    {
+      "type": "SubMenu",
+      "name": "SubMenu",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "label": "Button title1",
+          "id": "link1_text"
+        },
+        {
+          "type": "url",
+          "label": "link1",
+          "id": "link1"
+        },
+        {
+          "type": "text",
+          "label": "Button title2",
+          "id": "link2_text"
+        },
+        {
+          "type": "url",
+          "label": "link2",
+          "id": "link2"
+        },
+        {
+          "type": "text",
+          "label": "Button title3",
+          "id": "link3_text"
+        },
+        {
+          "type": "url",
+          "label": "link3",
+          "id": "link3"
+        }
+      ]
+    }{%- endcomment -%}
+
+<section class="purchase-section as-product-purchase pt-4 pt-md-6">
+  {% form 'product', product, class: 'as-product-form', novalidate: 'novalidate' %}
+  <div class="w-100 bg-white position-fixed shadow py-2" style="bottom: 0;z-index: 99;">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+          <div class="row justify-content-between align-items-center bg-white py-2">
+            <div class="col-12 col-sm-auto d-flex d-sm-inline-block justify-content-end">
+              <div class="d-flex align-items-center pb-2 pb-md-0">
+                <span class="h5 price mr-1 text-capitalize as-product-price">{{ current_variant.price | money }}</span>
+                <del class="fs-6 {% if current_variant.compare_at_price > current_variant.price %}d-inline-block {% else %}d-none {% endif %}text-muted text-capitalize as-product-compare-at-price">{{ current_variant.compare_at_price | money }}</del>
+              </div>
+            </div>
+            {% comment %} 按钮 {% endcomment %}
+            <div class="col-12 col-sm-6 col-md-4 as-normal-checkout-wrap">
+              <div class="row align-items-center">
+                <div class="col-6">
+                  <a class="{% unless current_variant.available %}invisible{% endunless %} w-100 as-checkout-btn text-capitalize btn text-capitalize btn-outline-secondary" data-href="{{ routes.cart_url }}/"
+                  href="{{ routes.cart_url }}/{{ current_variant.id }}:1">{{ 'products.product.buy_now' | t }}</a>
+                </div>
+                <div class="col-6">
+                  {%- if current_variant.available -%}
+                    <button type="submit" 
+                      class="as-add2cart btn text-capitalize btn-primary w-100" 
+                      data-loading-text="{{ 'products.product.in_cart' | t }}" 
+                      data-normal-text="{{ 'products.product.add_to_cart' | t }}">{{ 'products.product.add_to_cart' | t }}</button>
+                  {%- else -%}
+                    <button type="submit" 
+                      class="as-add2cart btn text-capitalize btn-dark text-white w-100" 
+                      data-loading-text="{{ 'products.product.in_cart' | t }}" 
+                      data-normal-text="{{ 'products.product.add_to_cart' | t }}" 
+                      disabled>{{ 'products.product.sold_out' | t }}</button>
+                  {%- endif -%}
+                </div>
+              </div>
+              
+            </div>
+          </div>
+          {% comment %} 加购失败提示 {% endcomment %}
+          <div class="as-purchase-tips">
+            <p class="small text-danger text-right as-tips"></p>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <div class="container">
+    <div class="row gx-0 gx-md-3">
+      <div class="col-12 col-md-5 col-lg-4 offset-lg-1">
+        <div class="position-sticky" style="top: 0;">
+
+        {% for variant in product.variants %}
+          {%- assign variant_index = forloop.index -%}
+          {% capture variant_image_strs %}{%- render 'get-product-images-by-variant-id', image_list: image_list, target_variant: variant, all_images: product.images -%}{% endcapture %}
+          {% assign variant_image_strs = variant_image_strs | split: ';;' %}
+          <div class="as-product-gallery product-gallery position-relative text-center{% if current_variant.id != variant.id %} d-none{% endif %}" 
+            data-variant-id="{{ variant.id }}">
+            <div class="as-carousel-inner carousel-inner" 
+              data-variant-id="{{ variant.id }}">
+              {%- assign outer_index = 0 -%}
+              {%- assign video_index = 0 -%}
+              {% comment %} 优先输出视频类型 {% endcomment %}
+              {%- for media in product.media -%}
+                {%- if media.media_type == 'external_video' or media.media_type == 'video' -%}
+                  <div class="as-carousel-item-with-video as-carousel-item carousel-item{% if outer_index == 0 %} active{% endif %}">
+                    <div class="figure-wrap position-relative">
+                      <div class="ratio ratio-1x1" style="background-color: #000;">
+                        {% comment %} PC端，在当前窗口播放视频；Mob端，打开弹窗播放视频 {% endcomment %}
+                        <div class="as-video-container video-container d-none d-md-block">
+                          {%- if media.media_type == 'video' -%}
+                            {% assign source = media.sources | where: 'format', 'mp4' | first %}
+                            <video class="as-video w-100 h-100" 
+                              playsinline="playsinline" preload="none" controls 
+                              data-src="{{ source.url }}" 
+                              poster="{{ media.preview_image | img_url: '375x375', crop: 'center', scale: 2 }}">
+                            </video>
+                          {%- else -%} 
+                            <iframe width="794" height="600" 
+                              id="as-gallery-{{ variant.id }}-youtube-{{ media.external_id }}" 
+                              class="as-video as-youtube-player w-100 h-100" 
+                              data-src="https://www.youtube.com/embed/{{ media.external_id }}?enablejsapi=1&amp;rel=0" 
+                              frameborder="0" 
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                              allowfullscreen></iframe>
+                          {%- endif -%}
+                        </div>
+                        
+                        {% comment %} 视频封面 {% endcomment %}
+                        <figure class="mb-0 video-poster">
+                          <picture>
+                            <img class="lazyload w-100 h-100" 
+                              style="object-fit: contain;" 
+                              data-srcset="{{ media.preview_image | img_url: '375x375', crop: 'center' }} 1x, {{ media.preview_image | img_url: '375x375', crop: 'center', scale: 2 }} 2x" 
+                              srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+                              alt="{{ media.preview_image.alt | escape }}">
+                            <span class="cover"></span>
+                          </picture>
+                        </figure>
+                      </div>
+                      {% comment %} PC端，点击播放按钮直接播放视频 {% endcomment %}
+                      <div class="d-none d-md-block">
+                        <div class="as-play-trigger icon-play-wrapper position-absolute btn text-capitalize btn-lg btn-flex text-white">
+                          {% render 'icon-play-circle' %}
+                        </div>
+                      </div>
+                      {% comment %} Mob端，点击播放按钮，打开视频弹窗播放视频 {% endcomment %}
+                      <div class="d-block d-md-none">
+                        <div class="as-video-modal-trigger icon-play-wrapper position-absolute btn text-capitalize btn-lg btn-flex text-white" 
+                          data-toggle="modal" data-target="#as-video-modal-{{ video_index }}">
+                          {% render 'icon-play-circle' %}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {%- assign outer_index = outer_index | plus: 1 -%}
+                  {%- assign video_index = video_index | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              {% comment %} 产品图片 {% endcomment %}
+              {%- for variant_image_str in variant_image_strs -%}
+                {%- assign variant_image = variant_image_str | split: '||' -%}
+                {%- assign variant_image_pos = variant_image[0] | plus: 0 | minus: 1 -%}
+                {%- assign variant_image_alt = variant_image[1] -%}
+                {%- assign image = product.images[variant_image_pos] -%}
+                <div class="as-carousel-item carousel-item{% if outer_index == 0 %} active{% endif %}">
+                  <div class="as-unfold-trigger unfold-trigger figure-wrap position-relative" 
+                    data-toggle="modal" data-target="#as-preview-modal-{{ variant_index }}">
+                    <figure class="ratio ratio-1x1 mb-0">
+                      <picture>
+                        <source media="(max-width: 575px)" 
+                          data-srcset="{{ image | img_url: '375x375' }} 1x, {{ image | img_url: '375x375', scale: 2 }} 2x" />
+                        <img class="lazyload h-100" 
+                          data-srcset="{{ image | img_url: '600x600' }} 1x, {{ image | img_url: '600x600', scale: 2 }} 2x" 
+                          srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+                          alt="{{ variant_image_alt | escape }}">
+                      </picture>
+                    </figure>
+                  </div>
+                </div>
+                {%- assign outer_index = outer_index | plus: 1 -%}
+              {%- endfor -%}
+            </div>
+
+            <div class="as-thumbnail-carousel thumbnail-carousel position-relative mw-100">
+              {%- if outer_index > 1 -%}
+              <a class="d-none as-carousel-control-prev carousel-control-prev" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </a>
+              {%- endif -%}
+              <div class="m-0 thumbnail-carousel-inner-wrapper">
+                <div class="m-md-0 text-left as-thumbnail-carousel-inner thumbnail-carousel-inner uninitialized">
+                  {%- assign outer_index = 0 -%}
+                  {% comment %} 缩略图部分优先输出视频类型 {% endcomment %}
+                  {%- for media in product.media -%}
+                    {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+                      <div class="thumbnail-carousel-item{% if outer_index == 0 %} active{% endif %}">
+                        <div class="position-relative py-4">
+                          <figure class="thumbnail-carousel-content ratio ratio-1x1 mb-0 rounded-lg overflow-hidden">
+                            <picture>
+                              <img class="lazyload h-100" 
+                                data-srcset="{{ media.preview_image | img_url: '86x86', crop: 'center' }} 1x, {{ media.preview_image | img_url: '86x86', crop: 'center', scale: 2 }} 2x" 
+                                srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+                                alt="{{ media.alt | escape }}">
+                              <span class="cover"></span>
+                              <div class="icon-play-wrapper position-absolute btn text-capitalize btn-lg btn-flex text-white">
+                                {% render 'icon-play-circle' %}
+                              </div>
+                            </picture>
+                          </figure>
+                        </div>
+                      </div>
+                      {%- assign outer_index = outer_index | plus: 1 -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+
+                  {% comment %} 产品图片 {% endcomment %}
+                  {%- for variant_image_str in variant_image_strs -%}
+                    {%- assign variant_image = variant_image_str | split: '||' -%}
+                    {%- assign variant_image_pos = variant_image[0] | plus: 0 | minus: 1 -%}
+                    {%- assign variant_image_alt = variant_image[1] -%}
+                    {%- assign image = product.images[variant_image_pos] -%}
+                    <div class="thumbnail-carousel-item{% if outer_index == 0 %} active{% endif %}">
+                      <div class="position-relative py-4">
+                        <figure class="thumbnail-carousel-content ratio ratio-1x1 mb-0 rounded-lg overflow-hidden">
+                          <picture>
+                            <img class="lazyload h-100" 
+                              data-srcset="{{ image | img_url: '86x86' }} 1x, {{ image | img_url: '86x86', scale: 2 }} 2x" 
+                              srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+                              alt="{{ variant_image_alt | escape }}">
+                          </picture>
+                        </figure>
+                      </div>
+                    </div>
+                    {%- assign outer_index = outer_index | plus: 1 -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+              {%- if outer_index > 1 -%}
+              <a class="d-none as-carousel-control-next carousel-control-next" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </a>
+              {%- endif -%}
+            </div>
+          </div>
+        {% endfor %}
+        {% if product.metafields.ksp.ksp %}
+        <div class="d-none d-md-block">
+          <div class="mt-4">
+            <h2 class="h5">Key Features</h2>
+            <div class="my-3 lead text-muted">
+              {{ product.metafields.ksp.ksp | replace: ",", "<br/>" }}
+            </div>
+            {% if product.metafields.ksp.overview %}
+            <a class="btn text-capitalize border-info py-0 px-3 text-info text-capitalize" href="{{ product.metafields.ksp.overview }}">Overview ></a>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+      <div class="col-12 col-md-5 offset-md-2 col-lg-4 text-left">
+        <div>
+          <!-- 活动商品数据 -->
+          {% render 'metafields-app-data' %}
+          <!-- invite code 验证接口 -->
+          <input type="hidden" class="as-checkout-api" value="{{ shop.secure_url }}/a/fstln_dock/api/promotion/checkout">
+
+          {%- comment -%}
+          {% if product.tags.size > 0 %}
+          <div class="mb-3">
+            {% for tag in product.tags limit:2 %}
+            <div class="badge bg-primary text-uppercase">{{ tag }}</div>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {%- endcomment -%}
+          <h1 class="product-title mb-0 h3">{{ product.title }}</h1>
+          {% render 'hc-product-rating', product: product %}
+          <div class="mt-4">
+            <span class="h5 price mr-1 text-capitalize as-variant-price font-family-bold">{{ current_variant.price | money }}</span>
+            <del class="fs-6 {% if current_variant.compare_at_price > current_variant.price %}d-inline-block {% else %}d-none {% endif %}text-muted text-capitalize as-variant-compare-at-price">{{ current_variant.compare_at_price | money }}</del>
+          </div>
+          <div>
+            {% if product.metafields.discountdesp.discountdesp %}
+              <p style="color: #2e9ea8;">{{ product.metafields.discountdesp.discountdesp }}</p>
+            {% endif %}
+            
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'product' -%}
+                {%- if block.settings.product == product.handle -%}
+                  {{ block.settings.des | replace: '<p>', '<p class="mb-0 d-inline-block">' }}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <p class="as-comingsoon d-none">{{ 'products.product.order_soon_html' | t: quantity: '' }}</p>
+          <p class="as-outofstock d-none">Out of stock, coming soon!</p>
+          <div class="text-primary bg-light as-variant-inventory-quantity px-2 rounded-lg {% if current_variant.inventory_quantity < 11 %}d-inline-block {% else %}d-none {% endif %}">{% if current_variant.inventory_quantity < 1 %}Out of stock, coming soon!{% else %}{{ 'products.product.order_soon_html' | t: quantity: current_variant.inventory_quantity }}{% endif %}</div>
+          
+        {% if product.metafields.ksp.ksp %}
+        <div class="d-block d-md-none">
+          <div class="mt-4">
+            <h2 class="h5">Key Features</h2>
+            <div class="my-3 lead text-muted">
+              {{ product.metafields.ksp.ksp | replace: ",", "<br/>" }}
+            </div>
+            {% if product.metafields.ksp.overview %}
+            <a class="btn text-capitalize border-info py-0 px-3 text-info text-capitalize" href="{{ product.metafields.ksp.overview }}">Overview ></a>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+            
+            <div class="mb-4 d-flex flex-column">
+
+              {% unless product.has_only_default_variant %}
+              
+              {% endunless %}          
+              <div class="order-1">
+                {% unless product.has_only_default_variant %}
+                <div>
+                  {%- for option in product.options_with_values -%}
+                    <div class="mt-4 mt-md-5">
+                      <div class="form-label h6 mb-3 font-family-bold">{{ option.name }}</div>
+                      {%- assign option_name = option.name | downcase -%}
+                      {% comment %} 颜色option，以颜色缩略图展示 {% endcomment %}
+                      {%- if option_name == 'color' -%}
+                        {% assign browser_support_color = ',AliceBlue,AntiqueWhite,Aqua,Aquamarine,Azure,Beige,Bisque,Black,BlanchedAlmond,Blue,BlueViolet,Brown,BurlyWood,CadetBlue,Chartreuse,Chocolate,Coral,CornflowerBlue,Cornsilk,Crimson,Cyan,DarkBlue,DarkCyan,DarkGoldenRod,DarkGray,DarkGreen,DarkKhaki,DarkMagenta,DarkOliveGreen,Darkorange,DarkOrchid,DarkRed,DarkSalmon,DarkSeaGreen,DarkSlateBlue,DarkSlateGray,DarkTurquoise,DarkViolet,DeepPink,DeepSkyBlue,DimGray,DodgerBlue,Feldspar,FireBrick,FloralWhite,ForestGreen,Fuchsia,Gainsboro,GhostWhite,Gold,GoldenRod,Gray,Green,GreenYellow,HoneyDew,HotPink,IndianRed,Indigo,Ivory,Khaki,Lavender,LavenderBlush,LawnGreen,LemonChiffon,LightBlue,LightCoral,LightCyan,LightGoldenRodYellow,LightGrey,LightGreen,LightPink,LightSalmon,LightSeaGreen,LightSkyBlue,LightSlateBlue,LightSlateGray,LightSteelBlue,LightYellow,Lime,LimeGreen,Linen,Magenta,Maroon,MediumAquaMarine,MediumBlue,MediumOrchid,MediumPurple,MediumSeaGreen,MediumSlateBlue,MediumSpringGreen,MediumTurquoise,MediumVioletRed,MidnightBlue,MintCream,MistyRose,Moccasin,NavajoWhite,Navy,OldLace,Olive,OliveDrab,Orange,OrangeRed,Orchid,PaleGoldenRod,PaleGreen,PaleTurquoise,PaleVioletRed,PapayaWhip,PeachPuff,Peru,Pink,Plum,PowderBlue,Purple,Red,RosyBrown,RoyalBlue,SaddleBrown,Salmon,SandyBrown,SeaGreen,SeaShell,Sienna,Silver,SkyBlue,SlateBlue,SlateGray,Snow,SpringGreen,SteelBlue,Tan,Teal,Thistle,Tomato,Turquoise,Violet,VioletRed,Wheat,White,WhiteSmoke,Yellow,YellowGreen,' %}
+                        <div class="row no-gutters mb-n2 mr-n2 px-2">
+                          {%- for value in option.values -%}
+                            {%- if option.position == 1 -%}
+                              {%- assign filtered_variant = product.variants | where: "option1", value | first -%}
+                              {%- if filtered_variant == null -%}
+                                {%- assign is_not_exist = true -%}
+                              {%- else -%}
+                                {%- assign is_not_exist = false -%}
+                              {%- endif -%}
+                            {%- elsif option.position == 2 -%}
+                              {%- assign filtered_variant = product.variants | where: "option1", current_variant.option1 -%}
+                              {%- assign filtered_variant = filtered_variant | where: "option2", value | first -%}
+                              {%- if filtered_variant == null -%}
+                                {%- assign is_not_exist = true -%}
+                              {%- else -%}
+                                {%- assign is_not_exist = false -%}
+                              {%- endif -%}
+                            {%- elsif option.position == 3 -%}
+                              {%- assign filtered_variant = product.variants | where: "option1", current_variant.option1 -%}
+                              {%- assign filtered_variant = filtered_variant | where: "option2", current_variant.option2 -%}
+                              {%- assign filtered_variant = filtered_variant | where: "option3", value | first -%}
+                              {%- if filtered_variant == null -%}
+                                {%- assign is_not_exist = true -%}
+                              {%- else -%}
+                                {%- assign is_not_exist = false -%}
+                              {%- endif -%}
+                            {%- endif -%}
+
+                            <div class="col-2 {% if is_not_exist %}d-none {% endif %}form-check pl-0 pr-2 mb-2 form-check-color">
+                              <div class="text-left">
+                              <input class="as-step-option form-check-input d-none" 
+                                type="radio" 
+                                name="option-{{ product.id }}-{{ option.position }}" 
+                                id="option-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}" 
+                                data-name="step-option" 
+                                data-position="{{ option.position }}" 
+                                data-title="{{ value }}" 
+                                value="{{ value | escape }}" 
+                                {% if option.selected_value == value %}checked{% endif %}>
+                              <label class="form-check-label rounded-circle" for="option-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}">
+                                {%- assign search_terms = value | prepend: ',' | append: ',' -%}
+                                {%- if browser_support_color contains search_terms -%}
+                                  <span class="d-block w-100 h-100 rounded-circle" style="background-color: {{ value | downcase }};"></span>
+                                {%- else -%}
+                                  {%- assign color_name = value | handleize -%}
+                                  {%- assign thumbnail_url = color_name | append: '.jpg' -%}
+                                  {%- assign thumbnail2x = images[thumbnail_url] -%}
+                                  {%- if thumbnail2x != blank -%}
+                                    <img src="{{ thumbnail2x | img_url: '13x13' }}" class="d-block w-100 h-100 rounded-circle" alt="{{ value }}">
+                                  {%- endif -%}
+                                {%- endif -%}
+                                <span class="visually-hidden">{{ value }}</span>
+                              </label>
+                              <p>{{ value }}</p>
+                              </div>
+                            </div>
+                          {%- endfor -%}
+                        </div>
+                      {%- else -%}
+                        <div class="">
+                          {%- for value in option.values -%}
+                            {%- if option.position == 1 -%}
+                              {%- assign filtered_variant = product.variants | where: "option1", value | first -%}
+                              {%- if filtered_variant == null -%}
+                                {%- assign is_not_exist = true -%}
+                              {%- else -%}
+                                {%- assign is_not_exist = false -%}
+                              {%- endif -%}
+                            {%- elsif option.position == 2 -%}
+                              {%- assign filtered_variant = product.variants | where: "option1", current_variant.option1 -%}
+                              {%- assign filtered_variant = filtered_variant | where: "option2", value | first -%}
+                              {%- if filtered_variant == null -%}
+                                {%- assign is_not_exist = true -%}
+                              {%- else -%}
+                                {%- assign is_not_exist = false -%}
+                              {%- endif -%}
+                            {%- elsif option.position == 3 -%}
+                              {%- assign filtered_variant = product.variants | where: "option1", current_variant.option1 -%}
+                              {%- assign filtered_variant = filtered_variant | where: "option2", current_variant.option2 -%}
+                              {%- assign filtered_variant = filtered_variant | where: "option3", value | first -%}
+                              {%- if filtered_variant == null -%}
+                                {%- assign is_not_exist = true -%}
+                              {%- else -%}
+                                {%- assign is_not_exist = false -%}
+                              {%- endif -%}
+                            {%- endif -%}
+
+                            <div class="{% if is_not_exist %}d-none {% endif %}form-check form-check-normal d-block pb-3 px-0 m-0">
+                              <input class="as-step-option form-check-input d-none" 
+                                type="radio" 
+                                name="option-{{ product.id }}-{{ option.position }}" 
+                                id="option-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}" 
+                                data-name="step-option" 
+                                data-position="{{ option.position }}" 
+                                data-title="{{ value }}" 
+                                value="{{ value | escape }}" 
+                                {% if option.selected_value == value %}checked{% endif %}>
+                              <label type="checkbox" class="form-check-label text-body rounded-lg w-100 text-left p-4 font-family-bold" for="option-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}">{{ value }}</label>
+                            </div>
+                          {%- endfor -%}
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  {%- endfor -%}
+                </div>
+                {% endunless %}
+
+                {% comment %} 数量控制 {% endcomment %}
+                {%- if section.settings.enable_cart_quantity_box -%}
+                  <div class="mt-4 mt-md-5">
+                    <label class="form-label h5 mb-3">{{ 'products.product.quantity' | t }}</label> 
+                    <div class="input-group input-group-sm input-group-number w-auto justify-content-start as-input-group-number">
+                      <button class="btn text-capitalize btn-sm btn-outline-secondary as-form-control-number-minus border-right-0 as-form-control-btn" type="button">{% include 'icon-minus' %}</button>
+                      <input type="number" 
+                        style="max-width: 2rem;" 
+                        name="quantity" id="updates_{{ item.key }}" data-key="{{ item.key }}"
+                        class="_form-control-number form-control text-center as-update-item-quantity as-form-control-number border-left-0 border-right-0 border-2 px-0" 
+                        step="1" min="1" max="100" value="1" data-quantity-input data-max="100" autocomplete="off">
+                      <button class="btn text-capitalize btn-sm btn-outline-secondary as-form-control-number-plus border-left-0 as-form-control-btn" type="button">{% include 'icon-plus' %}</button>
+                    </div>
+                    <p class="gray-600 mt-2 d-none as-limit-quantity-wrap text-overline mb-0">{{ 'products.product.quantity_limit' | t }} <span class="as-limit-quantity"></span>qty</p>
+                  </div>
+                {%- endif -%}
+              </div>
+              <label for="product-{{ product.id }}-variant" class="form-label visually-hidden">Variant</label>
+              <select id="product-{{ product.id }}-variant" class="d-none as-product-variant" name="id">
+                {%- for variant in product.variants -%}
+                  <option value="{{ variant.id }}" 
+                    {% if variant.option1 %}data-option1="{{ variant.option1 }}" {% endif %}
+                    {% if variant.option2 %}data-option2="{{ variant.option2 }}" {% endif %}
+                    {% if variant.option3 %}data-option3="{{ variant.option3 }}" {% endif %}
+                    data-price="{{ variant.price }}" 
+                    data-compare="{{ variant.compare_at_price }}" 
+                    data-inventoryquantity="{{ variant.inventory_quantity }}" 
+                    data-available="{% if variant.available %}available{% endif %}"   
+                    data-invite-text="{{ 'products.product.invitation_btn' | t }}"
+                    data-availability="{% if variant.available %}{% if variant.inventory_policy == 'continue' and variant.inventory_quantity < 1 %}{{ 'products.product.pre_order' | t }}{% else %}{{ 'products.product.add_to_cart' | t }}{% endif %}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}" 
+                    {%- if variant == current_variant %} selected="selected" {%- endif -%}>
+                    {{ variant.title }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+
+            
+            <!-- you may also need -->
+            {%- liquid
+              assign together_collection_handle = product.handle | append: '-also-bought'
+              assign together_collection = collections[together_collection_handle]
+              if together_collection 
+                assign together_products = together_collection.products
+                if together_collection.all_products_count > 0 
+                  assign show_also_bought = true
+                endif
+              endif 
+            -%}
+            {% if show_also_bought %}
+          <div class="mb-5 _also-bought">
+            <label class="h6 font-family-bold">Recommended Accessories</label>
+            <p class="text-muted mb-3">Get replacement parts before you need them.</p>
+
+            {% assign bundleNum = 1 %}
+
+            {% for together_product in together_products %}
+            {% if together_product.available %}
+            {% assign available_variant = together_product.selected_or_first_available_variant %}
+
+            {% if bundleNum == 4 %}
+            <div class="collapse" id="collapseExample">
+            {% endif %}
+            <div class="_also-bought-item form-check-normal as-upsale-product">
+              <input hidden class="form-check-input" type="checkbox" id="accessoryChecked{{bundleNum }}">
+              <label for="accessoryChecked{{bundleNum }}" class="form-check-label rounded-lg w-100 as-also-bought-btn text-capitalize px-0 py-4 p-md-3 mb-3" data-price="{{ available_variant.price }}" {% if available_variant.compare_at_price > available_variant.price %}data-compared="{{ available_variant.compare_at_price }}"{% endif %} data-id="{{ available_variant.id }}">
+                <div class="position-relative w-100 mx-0 row">
+                  <div class="col-3 col-lg-2 align-self-md-center">
+                    <figure class="embed-responsive embed-responsive-1by1 overflow-hidden mb-0 img-wrapper rigid-wrapper">
+                      <img class="w-100 embed-responsive-item h-auto"
+                        src="{{ together_product.featured_image | img_url: '140x' }}" 
+                        data-srcset="{{ together_product.featured_image | img_url: '140x' }} 1x, {{ together_product.featured_image | img_url: '280x' }} 2x, {{ together_product.featured_image | img_url: '420x' }} 3x"
+                        alt="{{ together_product.title | escape }}" class="img-fluid lazyload">
+                      <!-- <a class="stretched-link figure-stretch-link" href="{{ together_product.url }}"></a> -->
+                    </figure>
+                  </div>
+                  <figcaption class="col-9 col-lg-10 align-self-center">
+                    <div class="row justify-content-between">
+                      <p class="text-body col-12 col-md-9 mb-0 font-family-bold">{{ together_product.title }}</p>
+                      <p class="col-12 col-md-3 mb-0 text-md-right"> 
+                        <span>{{ available_variant.price | money }}</span>
+                        {% if available_variant.compare_at_price > available_variant.price %}
+                          <del class="gray-700 font-size-xs ml-2 ml-md-0">{{ available_variant.compare_at_price | money }}</del>
+                        {% endif %}
+                      </p>
+                    </div>
+                    {% if together_product.metafields.desp.desp %}
+                    <hr class="d-block d-md-none mx-0 my-1"/>
+                    <div class="row">
+                      <p class="text-black-50 col-auto col-md-10 mb-0">{{ together_product.metafields.desp.desp }}</p>
+                    </div>
+                    {% endif %}
+                  </figcaption>   
+                </div> 
+              </label>
+            </div>
+            {% assign bundleNum = bundleNum | plus: 1 %}  
+            {% endif %}
+            {% if forloop.last and bundleNum > 4 %}
+            </div>
+            <button class="item-showmore-btn btn border-0 p-0 text-capitalize text-info d-flex align-items-center collapsed" type="button" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+              More Accessories 
+              <span class="item-showmore ml-2">
+                <svg class="icon-plus" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="7.48228" cy="7.55186" r="6.87681" fill="#0F7ECF"/>
+                  <path d="M3.55273 7.552H11.4119" stroke="white"/>
+                  <path d="M7.48242 11.4816L7.48242 3.62236" stroke="white"/>
+                </svg>
+                <svg class="icon-minus" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="7.48228" cy="7.55161" r="6.87681" fill="#0F7ECF"/>
+                  <path d="M3.55273 7.55176H11.4119" stroke="white"/>
+                </svg>
+              </span>
+            </button>
+            {% endif %}
+            {% endfor %}
+          </div>
+          
+          {% endif %}
+
+
+          {%- liquid
+            assign extra_warranty_vacuum_handle = product.handle | append: '-vacuum-extra-warranty'
+            assign extra_warranty_vacuum = collections[extra_warranty_vacuum_handle]
+            if extra_warranty_vacuum 
+              assign extra_products_vacuum = extra_warranty_vacuum.products
+              if extra_warranty_vacuum.all_products_count > 0 
+                assign show_extra_warranty_vacuum = true
+              endif
+            endif 
+          -%}
+          {%- liquid
+            assign extra_warranty_mainboard_handle = product.handle | append: '-mainboard-extra-warranty'
+            assign extra_warranty_mainboard = collections[extra_warranty_mainboard_handle]
+            if extra_warranty_mainboard 
+              assign extra_products_mainboard = extra_warranty_mainboard.products
+              if extra_warranty_mainboard.all_products_count > 0 
+                assign show_extra_warranty_mainboard = true
+              endif
+            endif 
+          -%}
+          {%- liquid
+            assign extra_warranty_lds_handle = product.handle | append: '-lds-extra-warranty'
+            assign extra_warranty_lds = collections[extra_warranty_lds_handle]
+            if extra_warranty_lds 
+              assign extra_products_lds = extra_warranty_lds.products
+              if extra_warranty_lds.all_products_count > 0 
+                assign show_extra_warranty_lds = true
+              endif
+            endif 
+          -%}
+          {%- liquid
+            assign extra_warranty_battery_handle = product.handle | append: '-battery-extra-warranty'
+            assign extra_warranty_battery = collections[extra_warranty_battery_handle]
+            if extra_warranty_battery 
+              assign extra_products_battery = extra_warranty_battery.products
+              if extra_warranty_battery.all_products_count > 0 
+                assign show_extra_warranty_battery = true
+              endif
+            endif 
+          -%}
+
+          <div class="mb-5 _also-bought">
+          {% if show_extra_warranty_vacuum or show_extra_warranty_mainboard or show_extra_warranty_lds or show_extra_warranty_battery %}
+            <label class="h6 font-family-bold">Extended Warranty</label>
+            <p class="text-muted mb-3">Get extra peace of mind.</p>
+            <!-- Button trigger modal -->
+            <input hidden type="checkbox" value="" id="extraWarrantyShow">
+            <label for="extraWarrantyShow" class="d-block rounded-lg px-4 py-3 py-sm-5 mb-0" style="border: 1px solid #C8C8C8;cursor: pointer;" data-toggle="modal" data-target="#extraWarrantyModal">
+              <div class="row align-items-center justify-content-center">
+                <div class="col-2 pl-sm-0 pr-sm-3 col-sm-1 offset-sm-1">
+                  <svg viewBox="0 0 92 109" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M46 4C46 4 33.9406 15.7162 4 20.4633C4 77.6305 10.9653 81.5695 22.9208 91.6697C34.8762 101.77 46 104.8 46 104.8C46 104.8 57.1238 101.77 69.0792 91.6697C81.0347 81.5695 88 77.6305 88 20.4633C58.0594 15.8172 46 4 46 4Z" stroke="#D52E34" stroke-width="7" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46.7278 27.975C46.3073 27.6515 45.6925 27.6515 45.2719 27.975C43.1636 29.5968 36.3444 34.0815 23.1178 36.2191C22.6294 36.2981 22.2606 36.7364 22.2618 37.2312C22.3365 67.4512 26.2958 69.6045 32.9389 75.0715C38.9366 79.8704 44.5217 81.7172 45.7502 82.0846C45.9153 82.134 46.0844 82.134 46.2496 82.0846C47.478 81.7172 53.0632 79.8704 59.0608 75.0715C65.7914 69.6861 69.6649 67.4527 69.738 37.2311C69.7391 36.7364 69.3704 36.2981 68.882 36.2191C55.6553 34.0815 48.8361 29.5968 46.7278 27.975Z" fill="#D52E34"/>
+                  </svg> 
+                </div> 
+                <p class="col-10 pl-3 lead font-family-bold">Extended Warranty Sweeping Robot</p>
+              </div>
+            </label>
+          {%- endif -%}
+            <div class="as-extended-warranty-added">
+            </div>
+            <!-- Modal -->
+            <div class="modal fade" id="extraWarrantyModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" data-backdrop="static" data-keyboard="false" aria-labelledby="extraWarrantyModal" aria-hidden="true">
+              <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content px-md-5 py-md-3">
+                  <div class="modal-header border-0">
+                    <h5 class="modal-title" id="extraWarrantyModalLabel">Extra Warranty</h5>
+                    <input hidden type="checkbox" value="" id="extraWarrantyModalClose">
+                    <label style="cursor: pointer;" for="extraWarrantyModalClose" class="form-check-label as-extra-warranty-modal-close btn-close"></label>
+                  </div>
+                  <div class="modal-body py-0">
+                    {% if show_extra_warranty_vacuum %}
+                    <div class="mb-5 _also-bought">
+                      <label class="font-semibold lead mb-2 mb-md-3">Vacuum</label>
+                      {% render 'product-extra-warranty', extra_products: extra_products_vacuum, title : 'vacuum' %}
+                    </div>
+                    {% endif %}
+                    {% if show_extra_warranty_mainboard %}
+                    <div class="mb-5 _also-bought">
+                      <label class="font-semibold lead mb-2 mb-md-3">Mainboard</label>
+                      {% render 'product-extra-warranty', extra_products: extra_products_mainboard, title : 'mainboard' %}
+                    </div>
+                    {% endif %}
+                    {% if show_extra_warranty_lds %}
+                    <div class="mb-5 _also-bought">
+                      <label class="font-semibold lead mb-2 mb-md-3">LDS</label>
+                      {% render 'product-extra-warranty', extra_products: extra_products_lds, title : 'lds' %}
+                    </div>
+                    {% endif %}
+                    {% if show_extra_warranty_battery %}
+                    <div class="mb-5 _also-bought">
+                      <label class="font-semibold lead mb-2 mb-md-3">Battery</label>
+                      {% render 'product-extra-warranty', extra_products: extra_products_battery, title : 'battery' %}
+                    </div>
+                    {% endif %}
+
+                  </div>
+                  <div class="modal-footer border-0">
+                    <div class="row w-100 pl-2 pl-md-3">
+                      <div class="col-8 form-check" style="padding-left: 1.8em;">
+                        <input class="form-check-input" style="margin-left: -1.8em;" type="checkbox" value="" id="coverageSummaryRead" checked>
+                        <label style="font-size: 14px;" class="line-height-1 form-check-label gray-600" for="coverageSummaryRead">
+                          I have read and agree to the <a class="text-info" href="{{ section.settings.coverage_summary }}">Coverage Summary</a>.
+                          <p class="as-coverage-Summary-tip text-danger mt-1" style="display: none;">Please read and agree to the Coverage Summary</p>
+                        </label>
+                      </div>
+                      <div class="col-4 text-right">
+                        <span class="h5 price mr-1 text-capitalize as-extra-warranty-price">{{ 0 | money }}</span>
+                        <del class="fs-6 d-none text-muted text-capitalize as-extra-warranty-compare-at-price">{{ 0 | money }}</del>
+                      </div>
+                      <div class="col-12 d-flex justify-content-end mt-2 mt-md-3">
+                        <div class="btn text-capitalize btn-primary as-extra-warranty-btn px-5">
+                          <input hidden type="checkbox" value="" id="extraWarrantySubmit">
+                          <label class="form-check-label" for="extraWarrantySubmit">Submit</label>
+                        </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+            <div class="as-invite-code-wrap  d-none mt-5">
+              {% if section.settings.get_invitation_link != blank %}
+                <a class="btn text-capitalize icon-right icon-more text-uppercase px-0" {% if section.settings.get_invitation_link contains 'https://' %}target="_blank" rel="noopener"{% endif %} href="{{ section.settings.get_invitation_link }}">{{ 'products.product.get_invitation' | t }}{% render 'icon-arrow-right' %}</a>
+              {% endif %}
+              <div class="input-group input-group-overlay mt-2">
+                <input class="form-control rounded-pill text-secondary pl-3 pr-9 as-invite-code-input border-2 border-gray-600" type="text" required placeholder="{{ 'products.product.invitation_code' | t }}">
+                <button class="as-draft-order-link btn text-capitalize btn-dark input-group-append-overlay rounded-pill" type="submit">{{ 'products.product.buy_now' | t }}</button>
+              </div>
+              <div class="as-tips-wrong d-none as-tips">
+                <p class="mt-2 mb-0 small text-danger">{{ 'products.product.tips.wrong' | t }}</p>
+              </div>
+              <div class="as-tips-used d-none as-tips">
+                <p class="mt-2 mb-0 small text-danger">{{ 'products.product.tips.used' | t }}</p>
+              </div>
+              <div class="as-tips-expired d-none as-tips">
+                <p class="mt-2 mb-0 small text-danger">{{ 'products.product.tips.expired' | t }}</p>
+              </div>
+              <div class="as-tips-blank d-none as-tips">
+                <p class="mt-2 mb-0 small text-danger">{{ 'products.product.tips.blank' | t }}</p>
+              </div>
+              <div class="as-tips-not-start d-none as-tips">
+                <p class="mt-2 mb-0 small text-danger">{{ 'products.product.tips.not_start' | t }}</p>
+              </div>
+              <div class="as-tips-invaild d-none as-tips">
+                <p class="mt-2 mb-0 small text-danger">{{ 'products.product.tips.invalid' | t }}</p>
+              </div>    
+            </div>
+            
+            
+            
+            {% liquid 
+              if section.settings.enable_payment_icons or section.settings.enable_additional_information != blank or settings.share_facebook or settings.share_twitter
+                assign show_extra_info = true
+              else
+                assign show_extra_info = false
+              endif
+            %}
+            {%- if show_extra_info -%}
+              <div class="">
+                
+
+              {% comment %} 额外信息 {% endcomment %}
+              {%- if section.settings.enable_additional_information != blank -%}
+                <div class="mt-3">
+                  <div class="text-muted small">{{ section.settings.enable_additional_information | replace: '<p>', '<p class="mb-0">' }}</div>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.enable_payment_icons -%}
+                <div class="mt-3 mr-n1">
+                  {%- for type in shop.enabled_payment_types -%}  
+                    <img class="mr-1" src="{{ type | payment_type_img_url }}">    
+                  {%- endfor -%}
+                </div>
+              {% endif %}
+              {%- comment -%}
+              {% if settings.share_facebook or settings.share_twitter or settings.share_pinterest %}
+                <div class="mt-2">
+                  {% render 'social-sharing', share_title: product.title, share_permalink: product.url, share_image: product.featured_image %}
+                </div>
+              {% endif %}
+              {%- endcomment -%}
+              {% unless product.metafields.shipping.shipping %}
+              <div class="bg-light mt-3 rounded-lg py-6 px-4">
+                <div class="row">
+                  <span class="col-2 text-right">
+                    <svg width="44" height="45" viewBox="0 0 44 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="22" cy="22.4569" r="22" fill="#F3F3F3"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M9.8164 14.6103C9.8164 13.828 10.4506 13.1938 11.2329 13.1938H25.021C25.8033 13.1938 26.4375 13.828 26.4375 14.6103V16.2548H32.1544C32.6092 16.2548 33.0363 16.4732 33.3026 16.8418L37.266 22.3275C37.4404 22.569 37.5343 22.8592 37.5343 23.1571V29.0619C37.5343 29.8442 36.9002 30.4784 36.1179 30.4784H34.9608C34.9958 30.2813 35.0141 30.0785 35.0141 29.8713C35.0141 29.6642 34.9958 29.4613 34.9608 29.2643H36.1179C36.2296 29.2643 36.3202 29.1737 36.3202 29.0619V23.5701C36.2696 23.5838 36.2163 23.5911 36.1613 23.5911H28.5087C28.1734 23.5911 27.9016 23.3193 27.9016 22.984C27.9016 22.6487 28.1734 22.377 28.5087 22.377H35.8039L32.3184 17.5528C32.2804 17.5001 32.2194 17.469 32.1544 17.469H26.4375V29.0619C26.4375 29.1306 26.4326 29.1982 26.4231 29.2643H28.1801C28.4668 27.6519 29.8756 26.4276 31.5704 26.4276C33.4723 26.4276 35.0141 27.9694 35.0141 29.8712C35.0141 31.7731 33.4723 33.3149 31.5704 33.3149C29.8757 33.3149 28.4669 32.0907 28.1801 30.4784H24.1092V30.4784H20.0394C19.7526 32.0907 18.3438 33.3149 16.649 33.3149C14.7472 33.3149 13.2054 31.7731 13.2054 29.8712C13.2054 27.9694 14.7472 26.4276 16.649 26.4276C18.3438 26.4276 19.7526 27.6518 20.0394 29.2642H25.021C25.1327 29.2642 25.2233 29.1736 25.2233 29.0619V14.6103C25.2233 14.4985 25.1327 14.4079 25.021 14.4079H11.2329C11.1211 14.4079 11.0305 14.4985 11.0305 14.6103V16.0966H9.8164V14.6103ZM13.2036 29.8713C13.2036 30.0784 13.2219 30.2813 13.2569 30.4784H10.1867C9.40443 30.4784 8.77025 29.8442 8.77025 29.0619V27.6234H9.98437V29.0619C9.98437 29.1736 10.075 29.2642 10.1867 29.2642H13.2569C13.2219 29.4613 13.2036 29.6642 13.2036 29.8713ZM18.8786 29.8712C18.8786 31.1026 17.8804 32.1008 16.649 32.1008C15.4177 32.1008 14.4195 31.1026 14.4195 29.8712C14.4195 28.6399 15.4177 27.6417 16.649 27.6417C17.8804 27.6417 18.8786 28.6399 18.8786 29.8712ZM8.2293 17.7854C7.89403 17.7854 7.62224 18.0572 7.62224 18.3924C7.62224 18.7277 7.89403 18.9995 8.2293 18.9995H12.8209C13.1561 18.9995 13.4279 18.7277 13.4279 18.3924C13.4279 18.0572 13.1561 17.7854 12.8209 17.7854H8.2293ZM6.47516 21.836C6.47516 21.5007 6.74695 21.2289 7.08222 21.2289L12.8217 21.2289C13.1569 21.2289 13.4287 21.5007 13.4287 21.836C13.4287 22.1713 13.1569 22.4431 12.8217 22.4431H7.08222C6.74695 22.4431 6.47516 22.1713 6.47516 21.836ZM5.93421 24.6725C5.59894 24.6725 5.32715 24.9443 5.32715 25.2796C5.32715 25.6148 5.59894 25.8866 5.93421 25.8866L12.8215 25.8866C13.1568 25.8866 13.4286 25.6148 13.4286 25.2796C13.4286 24.9443 13.1568 24.6725 12.8215 24.6725L5.93421 24.6725ZM31.5704 32.1008C32.8018 32.1008 33.8 31.1026 33.8 29.8712C33.8 28.6399 32.8018 27.6417 31.5704 27.6417C30.3391 27.6417 29.3409 28.6399 29.3409 29.8712C29.3409 31.1026 30.3391 32.1008 31.5704 32.1008Z" fill="#D43239"/>
+                    </svg>
+                  </span>
+                  <div class="col-10">
+                    <p>{{ 'products.product.delivery.title' | t }}</p>
+                    <p class="text-muted">{{ 'products.product.delivery.desp' | t }}</p>
+                  </div>
+                  <div class="col-12 py-3"></div>
+                  <span class="col-2 text-right">
+                    <svg width="44" height="45" viewBox="0 0 44 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="22" cy="22.4569" r="22" fill="#F3F3F3"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M23.0468 11.5618C22.704 11.4219 22.3201 11.4219 21.9773 11.5618L12.8803 15.2749C12.348 15.4922 12 16.01 12 16.585V29.0628C12 29.62 12.3271 30.1254 12.8355 30.3537L21.9324 34.438C22.3011 34.6036 22.723 34.6036 23.0917 34.438L32.1886 30.3537C32.697 30.1254 33.0241 29.62 33.0241 29.0628V16.585C33.0241 16.01 32.6762 15.4922 32.1438 15.2749L23.0468 11.5618ZM22.4357 12.6848C22.4846 12.6648 22.5395 12.6648 22.5884 12.6848L25.6376 13.9294L18.0028 17.9128L14.1033 16.0858L22.4357 12.6848ZM19.3844 18.5601L22.4253 19.9848C22.4786 20.0098 22.5401 20.0103 22.5938 19.9862L31.1135 16.1644L27.1089 14.5299L19.3844 18.5601ZM13.2129 17.0081V29.0628C13.2129 29.1424 13.2597 29.2146 13.3323 29.2472L21.9051 33.0962V21.0805L13.2129 17.0081ZM31.6918 29.2472L23.118 33.0966V21.0804L31.8112 17.1809V29.0628C31.8112 29.1424 31.7645 29.2146 31.6918 29.2472Z" fill="#D43239"/>
+                    </svg>
+                  </span>
+                  <div class="col-10">
+                    <p>{{ 'products.product.returns.title' | t }}</p>
+                    <p class="text-muted">{{ 'products.product.returns.desp' | t }}</p>
+                  </div>
+                  <div class="col-12 py-3"></div>
+                  <span class="col-2"></span>
+                  <div class="col-10">
+                    <p class="text-muted">{{ 'products.product.method' | t }}</p>
+                    <svg width="51" height="16" viewBox="0 0 51 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                      <g style="mix-blend-mode:multiply">
+                      <rect width="51" height="16" fill="url(#pattern0)"/>
+                      </g>
+                      <defs>
+                      <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0" transform="translate(-0.0283798) scale(0.00103199 0.00328947)"/>
+                      </pattern>
+                      <image id="image0" width="1024" height="304" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAEwCAYAAAApXwOJAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF92lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDggNzkuMTY0MDM2LCAyMDE5LzA4LzEzLTAxOjA2OjU3ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjEtMDMtMTlUMTk6MjI6MDkrMDg6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDIxLTAzLTE5VDE5OjIzOjQwKzA4OjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIxLTAzLTE5VDE5OjIzOjQwKzA4OjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmU4NzFjOWUyLTNlNWYtNDA0ZC04NGUwLWU3NjdlYjU5MmVkZSIgeG1wTU06RG9jdW1lbnRJRD0iYWRvYmU6ZG9jaWQ6cGhvdG9zaG9wOmIzZjEwODNiLTVhZjMtNWI0OS05ZWRmLTAyYTZmNzRhM2IyOSIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjNlMzUzMmM0LWRlMDItNGNlNC1hNmY3LTZmNDZkYmUyMjRhMyI+IDx4bXBNTTpIaXN0b3J5PiA8cmRmOlNlcT4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNyZWF0ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6M2UzNTMyYzQtZGUwMi00Y2U0LWE2ZjctNmY0NmRiZTIyNGEzIiBzdEV2dDp3aGVuPSIyMDIxLTAzLTE5VDE5OjIyOjA5KzA4OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoTWFjaW50b3NoKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6ZTg3MWM5ZTItM2U1Zi00MDRkLTg0ZTAtZTc2N2ViNTkyZWRlIiBzdEV2dDp3aGVuPSIyMDIxLTAzLTE5VDE5OjIzOjQwKzA4OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoTWFjaW50b3NoKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz5XezcKAABEGElEQVR4nO3dfZzVdZn/8dd1zgGRVOwGs43aakmZM2KWbdb+uqUbExe2aKcYwM2lsqilstpCmLFTDDdam222UlbUlsOQs1HBpta6pN1ttFkmMANGZUZ30o0YggznnOv3x4ybmSgznHOu7837+XhQBsM5L4OB+V7fz/fzsTJdjkg6rBugZ350hIhIkrXRtcjgiuiOpGh/xK+uv/rsj78oukNyba/1cWJ0hIg0n3vyL60L0QEiIiIiIiIi0nwaAIiIiIiIiIjkgAYAIiIiIiIiIjmgAYCIiIiIiIhIDmgAICIiIiIiIpIDGgCIiIiIiIiI5IAGACIiIiIiIiI5oAGAiIiIiIiISA5oACAiIiIiIiKSAxoAiIiIiIiIiOSABgAiIiIiIiIiOaABgIiIiIiIiEgOaAAgIiIiIiIikgMaAIiIiIiIiIjkgAYAIiIiIiIiIjmgAYCIiIiIiIhIDmgAICIiIiIiIpIDGgCIiIiIiIiI5IAGACIiIiIiIiI5oAGAiIiIiIiISA5oACAiIiIiIiKSAxoAiIiIiIiIiOSABgAiIiIiIiIiOaABgIiIiIiIiEgOaAAgIiIiIiIikgMaAIiIiIiIiIjkgAYAIiIiIiIiIjmgAYCIiIiIiIhIDmgAICIiIiIiIpIDGgCIiIiIiIiI5IAGACIiIiIiIiI5oAGAiIiIiIiISA5oACAiIiIiIiKSAxoAiIiIiIiIiOSABgAiIiIiIiIiOaABgIiIiIiIiEgOaAAgIiIiIiIikgMaAIiIiIiIiIjkgAYAIiIiIiIiIjmgAYCIiIiIiIhIDmgAICIiIiIiIpIDGgCIiIiIiIiI5IAGACIiIiIiIiI5oAGAiIiIiIiISA5oACAiIiIiIiKSAxoAiIiIiIiIiOSABgAiIiIiIiIiOaABgIiIiIiIiEgOaAAgIiIiIiIikgMaAIiIiIiIiIjkgAYAIiIiIiIiIjmgAYCIiIiIiIhIDmgAICIiIiIiIpIDGgCIiIiIiIiI5IAGACIiIiIiIiI5oAGAiIiIiIiISA5oACAiIiIiIiKSAxoAiIiIiIiIiOSABgAiIiIiIiIiOaABgIiIiIiIiEgOaAAgIiIiIiIikgMaAIiIiIiIiIjkgAYAIiIiIiIiIjlQig5IqW8D+6IjcmhbdICIiEjKVYEboiNyxbk7OkFE5F4aAIxBHbtgB8u3RneIiIiIjNLd1seLoyNERCSGHgEQERERERERyQENAERERERERERyQAMAERERERERkRzQAEBEREREREQkBzQAEBEREREREckBDQBEREREREREckADABEREREREZEc0ABAREREREREJAc0ABARERERERHJAQ0ARERERERERHJAAwARERERERGRHNAAQERERERERCQHNAAQERERERERyQENAERERERERERyQAMAERERERERkRzQAEBEREREREQkBzQAEBEREREREckBDQBERERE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"/>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+ 
+              </div>
+              {%- endunless -%}
+            {%- endif -%}
+          {% endform %}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+
+
+{% for variant in product.variants %}
+  {% capture variant_image_strs %}{%- render 'get-product-images-by-variant-id', image_list: image_list, target_variant: variant, all_images: product.images -%}{% endcapture %}
+  {% assign variant_image_strs = variant_image_strs | split: ';;' %}
+  <script type="text/template" id="as-preview-modal-{{ forloop.index }}-tpl">
+    <div class="modal fade preview-modal as-preview-modal" id="as-preview-modal-{{ forloop.index }}" tabindex="-1" aria-hidden="true" data-keyboard="false" data-variant-id="{{ variant.id }}">
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+          <div class="modal-header modal-header-overlay">
+            <button type="button" class="btn-close btn text-capitalize btn-lg" data-dismiss="modal" aria-label="{{ 'general.accessibility.close_modal' | t }}"></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="d-flex flex-column h-100 align-items-center">
+              <div class="as-preview-gallery product-gallery position-relative w-100 text-center">
+                <div class="as-carousel-inner carousel-inner">
+                  {% comment %} 产品图片 {% endcomment %}
+                  {%- for variant_image_str in variant_image_strs -%}
+                    {%- assign variant_image = variant_image_str | split: '||' -%}
+                    {%- assign variant_image_pos = variant_image[0] | plus: 0 | minus: 1 -%}
+                    {%- assign variant_image_alt = variant_image[1] -%}
+                    {%- assign image = product.images[variant_image_pos] -%}
+                    <div class="as-carousel-item carousel-item{% if forloop.index0 == 0 %} active{% endif %}">
+                      <div class="figure-wrap position-relative">
+                        <figure class="ratio ratio-1x1 mb-0">
+                          <picture>
+                            <source media="(max-width: 575px)" 
+                              data-srcset="{{ image | img_url: '375x375' }} 1x, {{ image | img_url: '375x375', scale: 2 }} 2x" />
+                            <img class="lazyload h-100" 
+                              data-srcset="{{ image | img_url: '960x960' }} 1x, {{ image | img_url: '960x960', scale: 2 }} 2x" 
+                              srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+                              alt="{{ variant_image_alt | escape }}">
+                          </picture>
+                        </figure>
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                </div>
+
+                <div class="container mt-3">
+                  <div class="row justify-content-center">
+                    <div class="col-12 col-md-8">
+                      <div class="as-thumbnail-carousel thumbnail-carousel position-relative">
+                        {%- if variant_image_strs.size > 1 -%}
+                        <a class="as-carousel-control-prev carousel-control-prev" role="button" data-slide="prev">
+                          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                          <span class="visually-hidden">Previous</span>
+                        </a>
+                        {%- endif -%}
+                        <div class="m-0 thumbnail-carousel-inner-wrapper">
+                          <div class="m-md-0 text-left as-thumbnail-carousel-inner thumbnail-carousel-inner uninitialized">
+                            {% comment %} 产品图片 {% endcomment %}
+                            {%- for variant_image_str in variant_image_strs -%}
+                              {%- assign variant_image = variant_image_str | split: '||' -%}
+                              {%- assign variant_image_pos = variant_image[0] | plus: 0 | minus: 1 -%}
+                              {%- assign variant_image_alt = variant_image[1] -%}
+                              {%- assign image = product.images[variant_image_pos] -%}
+                              <div class="thumbnail-carousel-item active">
+                                <div class="position-relative py-4">
+                                  <figure class="thumbnail-carousel-content ratio ratio-1x1 mb-0 rounded-lg overflow-hidden">
+                                    <picture>
+                                      <img class="lazyload h-100" 
+                                        data-srcset="{{ image | img_url: '86x86' }} 1x, {{ image | img_url: '86x86', scale: 2 }} 2x" 
+                                        srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+                                        alt="{{ variant_image_alt | escape }}">
+                                    </picture>
+                                  </figure>
+                                </div>
+                              </div>
+                            {%- endfor -%}
+                          </div>
+                        </div>
+                        {%- if variant_image_strs.size > 1 -%}
+                        <a class="as-carousel-control-next carousel-control-next" role="button" data-slide="next">
+                          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                          <span class="visually-hidden">Next</span>
+                        </a>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </script>
+{% endfor %}
+
+<!-- 移动端视频弹窗 -->
+{%- assign video_index = 0 -%}
+{%- for media in product.media -%}
+  {%- if media.media_type == 'external_video' or media.media_type == 'video' -%}
+    <script type="text/template" id="as-video-modal-{{ video_index }}-tpl">
+      <div class="modal fade as-video-modal video-modal" id="as-video-modal-{{ video_index }}" tabindex="-1" aria-hidden="true" data-keyboard="false">
+        <div class="modal-dialog modal-fullscreen">
+          <div class="modal-content">
+            <div class="modal-header modal-header-overlay">
+              <button type="button" class="btn-close btn text-capitalize btn-lg" data-dismiss="modal" aria-label="{{ 'general.accessibility.close_modal' | t }}"></button>
+            </div>
+            <div class="modal-body h-100 p-0">
+              <div class="d-flex h-100 align-items-center justify-content-center">
+                {%- if media.media_type == 'video' -%}
+                  {{ media | video_tag: class: 'w-100', image_size: '794x600', controls: 'controls' }}
+                {%- else -%} 
+                  {%- assign youtube_player_id = 'as-modal-youtube-player-' | append: media.external_id -%}
+                  {{ media | external_video_url: enablejsapi: 1, rel: 0 | external_video_tag: id: youtube_player_id, class: 'as-youtube-player w-100 h-auto', width: 794, height: 600, style: 'min-height: 400px;' }}
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </script>
+    {%- assign video_index = video_index | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- comment -%}
+{% render 'product-overview-featurette', 
+  product: product,
+  enable_shopify_section: section.settings.enable_shopify_section %}
+    ,
+    {
+      "label": "Enable cart quantity box",
+      "id": "enable_cart_quantity_box",
+      "type": "checkbox",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Product description"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shopify_section",
+      "label": "Build with sections",
+      "default": false,
+      "info": "Fill in description with code of sections, development knowledge needed. Contact michael@fstln.io for more information."
+    },
+    {
+      "type": "header",
+      "content": "Invitation code"
+    },
+    {
+      "label": "Get invitation code link",
+      "id": "get_invitation_link",
+      "type": "url"
+    },
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "richtext",
+          "id": "des",
+          "label": "Description",
+          "info": "The sentence will appear under the name of product"
+        }
+      ]
+    }
+  ]
+{%- endcomment -%}
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Purchase"
+    },
+    {
+      "label": "Show payment icons",
+      "id": "enable_payment_icons",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "label": "Additional information",
+      "id": "enable_additional_information",
+      "type": "richtext",
+      "info": "Works on all product pages,usually show shipping information/ free shipping"
+    },
+    {
+      "label": "Coverage Summary",
+      "id": "coverage_summary",
+      "type": "url",
+      "info": "Coverage Summary Link"
+    }
+  ]
+}
+{% endschema %}

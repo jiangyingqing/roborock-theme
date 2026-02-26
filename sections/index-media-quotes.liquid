@@ -1,0 +1,105 @@
+<!-- <link rel="stylesheet" href="{{ 'home-media-index.css' | asset_url }}"> -->
+<style>
+  .media{
+    background-color: #f5f2ed;
+  }
+  .media .carousel-indicators{
+    transform: translate(0,100%);
+  }
+  @media screen and (max-width: 751.98px) {  
+    .media .carousel-indicators{
+      transform: translate(0,0);
+    }
+  }
+  .media .media-logo{
+    height: 32px;
+  }
+  .media .media-content{
+    font-family: ProximaNova-Light;
+    min-height: 228px;
+  }
+  .media .media-content:lang(ko){
+    font-family: Noto Sans KR;
+    font-weight: 300;
+  }
+  @media screen and (max-width: 1127.98px) {  
+    .media .media-content{
+      font-size: 32px;
+    }
+  }
+</style>
+<div class="media">
+  <div id="carouselMedia" class="carousel slide container pt-9 pb-5 space-responsive" data-ride="carousel">
+    <ol class="carousel-indicators py-6 space-responsive">
+      {%- assign index0 = 0 -%}
+      {% for block in section.blocks %}
+      <li data-target="#carouselMedia" data-slide-to="{{ index0 }}" class="carousel-indicator rounded-circle bg-dark{% if index0 == 0 %} active{% endif %}"></li>
+      {%- assign index0 = index0 | plus: 1 -%}
+      {% endfor %}
+    </ol> 
+    <div class="row justify-content-center">
+      <div class="carousel-inner text-center col-11 col-sm-6">
+        {%- assign index = 0 -%}
+        {% for block in section.blocks %}
+        <div class="carousel-item pb-5 pb-md-0{% if index == 0 %} active{% endif %}">
+          <div class="pb-5 space-responsive">
+            <div class="media-content h2 d-flex align-items-center justify-content-center">
+              <i>“{{ block.settings.paragraph }}”</i>
+            </div>
+          </div>
+          <div class="py-4 py-sm-0">
+            <picture>
+              <img alt="" class="media-logo img-fluid lazyload px-1" src="{{ block.settings.image | img_url: 'master' }}">
+            </picture>
+          </div>
+          <div class="ico-bar d-inline-block my-5 space-responsive"></div>
+          <p class="h6 font-family-bold pt-3 pt-sm-0">{{ block.settings.title }}</p>
+          <!--<p class="text-aaa pb-4 pb-sm-0">Time magazine, issue 6, 2019</p>-->
+        </div>
+        {%- assign index = index | plus: 1 -%}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Media quote for index",
+  "blocks": [
+    {
+      "type": "indexquote",
+      "name": "Media quote for index",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Media quote for index"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "image",
+          "label":     "Media logo",
+          "info":      "450px x 120px.png recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "title",
+          "label":     "Media name",
+          "default":   "Banner title"
+        },
+        {
+          "type":      "textarea",
+          "id":        "paragraph",
+          "label":     "Media comments",
+          "default":   "Banner description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media quote - customize",
+      "category": "Media quote"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,132 @@
+{% stylesheet %}
+  /* 版权 & 协议 & 国家选择 模块 */
+  .ro_main-footer-protocol {
+    border-top: 1px solid var(--border-color);
+  }
+  .ro_main-footer-protocol .ro_footer-bottom {
+    width: var(--inner-content-width);
+    margin: 0 auto;
+    height: 48px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--second-color);
+  }
+  .ro_main-footer-protocol .separator {
+    margin: 0 8px;
+  }
+  .ro_main-footer-protocol .ro_footer-bottom a {
+    font-size: 12px;
+    color: var(--second-color);
+  }
+  .ro_main-footer-protocol .ro_footer-bottom a:hover {
+    color: var(--main-color);
+    text-decoration-line: underline;
+    text-underline-position: from-font;
+  }
+  .ro_main-footer-protocol .ro_footer-bottom .ro_main-footer-protocol-nav {
+    flex: 1;
+  }
+  .ro_main-footer-protocol .ro_footer-bottom .country-info {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .ro_main-footer-protocol .ro_footer-bottom .country-info svg,
+  .ro_main-footer-protocol .ro_footer-bottom .country-info img {
+    opacity: 0.6;
+  }
+  .ro_main-footer-protocol .ro_footer-bottom .country-info:hover svg,
+  .ro_main-footer-protocol .ro_footer-bottom .country-info img {
+    opacity: 1;
+  }
+  .ro_main-footer-protocol .ro_footer-bottom .country-info .country-logo {
+    width: 32px;
+    height: 32px;
+  }
+  .show-Mob {
+    display: none !important;
+  }
+  /* 版权 & 协议 & 国家选择 模块 End */
+  @media (max-width: 1183px) {
+    .ro_main-footer-protocol .ro_footer-bottom {
+      height: auto;
+      gap: 16px;
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 0 16px;
+    }
+    .ro_main-footer-protocol .ro_footer-bottom .ro_main-footer-protocol-nav {
+      flex: unset;
+    }
+    .show-PC {
+      display: none !important;
+    }
+    .show-Mob {
+      display: block !important;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .ro_main-footer-protocol {
+      border-top: unset;
+    }
+    .ro_main-footer-protocol .ro_footer-bottom {
+      height: unset;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      margin: 0 24px;
+      border-top: 1px solid var(--border-color);
+    }
+  }
+{% endstylesheet %}
+{% comment %} 版权和协议以及国家选择 {% endcomment %}
+<section class="ro_main-footer-protocol">
+  <section class="ro_footer-bottom">
+    <div class="copyright">{{ section.settings.copyright_text }}</div>
+    {% assign protocol_list = section.blocks | where: 'type', 'protocol_block' %}
+    <nav class="ro_main-footer-protocol-nav" aria-label="protocol">
+      {% for protocol in protocol_list %}
+        {% unless forloop.first %}
+          <span class="separator">|</span>
+        {% endunless %}
+        <a
+          class="protocol-link"
+          tabindex="0"
+          role="link"
+          href="{{ protocol.settings.protocol_link }}"
+          aria-label="View: {{ protocol.settings.title }}"
+        >
+          {{ protocol.settings.title }}
+        </a>
+      {% endfor %}
+    </nav>
+    {% comment %} 当前国家 {% endcomment %}
+    {% if section.settings.show_country_entry %}
+    <a
+      class="country-info show-PC"
+      href="{{ section.settings.country_switcher_link }}"
+      aria-label="View: Select country/region"
+      tabindex="0"
+      role="link">
+      <div class="country">{{ section.settings.country_name }}</div>
+      {% if section.settings.country_flag_img != blank %}
+        <img
+          class="country-logo"
+          width="32"
+          height="32"
+          alt="{{ section.settings.country_name }} flag"
+          src="{{ section.settings.country_flag_img | img_url: 'master' }}"
+          loading="lazy"
+        >
+      {% else %}
+        {{ 'ro_footer_international.svg' | inline_asset_content }}
+      {% endif %}
+    </a>
+    {% endif %}
+  </section>
+</section>

@@ -1,0 +1,231 @@
+<div class="shopify-product-html">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 offset-lg-1">
+        {% if enable_block %}
+        {% if section.settings.enable_WhatsintheBox %}
+        <div class="_also-bought py-5 py-md-6 mt-4 mt-md-5 rounded-lg">
+          <h2 class="mb-4 mb-md-5 text-center">{{ section.settings.secitiontitle }}</h2>
+          <div class="row justify-content-center">
+            <div class="col-11 col-md-10">
+              <div class="row">
+                {% assign bundleNum = 0 %}
+                {%- for block in section.blocks -%}
+                {% if block.type == 'WhatsintheBox' %}
+                {% if bundleNum == 4 %}
+                <div class="collapse" id="collapseWhatsinthebox">
+                  <div class="row">
+                    {% endif %}
+                    <div class="col-6 col-sm-3 px-md-4 pb-4 pb-md-5 text-center">
+                      <img alt="{{ block.settings.alt }}" class="img-fluid lazyload" src="{{ block.settings.productimg | img_url: 'master' }}">
+                      <h3 class="mt-3 mt-md-4" style="font-size: 16px;font-family: ProximaNova-Regular;">{{ block.settings.title }}</h3>
+                    </div>
+                    {% assign bundleNum = bundleNum | plus: 1 %}
+                    {% if forloop.last and bundleNum > 4 %}
+                  </div>
+                </div>
+                <button
+                  class="item-showmore-btn btn border-0 p-0 text-capitalize text-info d-flex align-items-center justify-content-center collapsed"
+                  type="button" data-toggle="collapse" data-target="#collapseWhatsinthebox" aria-expanded="false"
+                  aria-controls="collapseWhatsinthebox">
+                  Подробнее
+                  <span class="item-showmore ml-2">
+                    <svg class="icon-plus" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="7.48228" cy="7.55186" r="6.87681" fill="#0F7ECF"/>
+                      <path d="M3.55273 7.552H11.4119" stroke="white"/>
+                      <path d="M7.48242 11.4816L7.48242 3.62236" stroke="white"/>
+                    </svg>
+                    <svg class="icon-minus" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="7.48228" cy="7.55161" r="6.87681" fill="#0F7ECF"/>
+                      <path d="M3.55273 7.55176H11.4119" stroke="white"/>
+                    </svg>
+                  </span>
+                </button>
+                {% endif %}
+                {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %} 
+        {% else %}
+        <div class="_also-bought py-5 py-md-6 mt-4 mt-md-5 rounded-lg">
+          <h2 class="mb-4 mb-md-5 text-center">{{ section.settings.secitiontitle }}</h2>
+          <div class="row justify-content-center">
+            <div class="col-11 col-md-10">
+              <div class="row">
+                {% if section.settings.productimg1 %}
+                <div class="col-6 col-sm-3 px-md-4 pb-4 pb-md-5 text-center">
+                  <img alt="" class="img-fluid lazyload" src="{{ section.settings.productimg1 | img_url: 'master' }}">
+                  <p class="mt-3 mt-md-4">{{ section.settings.title1 }}</p>
+                </div>
+                {% endif %} 
+                {% if section.settings.productimg2 %}
+                <div class="col-6 col-sm-3 px-md-4 pb-4 pb-md-5 text-center">
+                  <img alt="" class="img-fluid lazyload" src="{{ section.settings.productimg2 | img_url: 'master' }}">
+                  <p class="mt-3 mt-md-4">{{ section.settings.title2 }}</p>
+                </div>
+                {% endif %} 
+                {% if section.settings.productimg3 %}
+                <div class="col-6 col-sm-3 px-md-4 pb-4 pb-md-5 text-center">
+                  <img alt="" class="img-fluid lazyload" src="{{ section.settings.productimg3 | img_url: 'master' }}">
+                  <p class="mt-3 mt-md-4">{{ section.settings.title3 }}</p>
+                </div>
+                {% endif %} 
+                {% if section.settings.productimg4 %}
+                <div class="col-6 col-sm-3 px-md-4 pb-4 pb-md-5 text-center">
+                  <img alt="" class="img-fluid lazyload" src="{{ section.settings.productimg4 | img_url: 'master' }}">
+                  <p class="mt-3 mt-md-4">{{ section.settings.title4 }}</p>
+                </div>
+                {% endif %} 
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %}   
+        {% if section.settings.videolink != '' %}
+        <div class="mx-auto d-flex rounded-lg overflow-hidden mt-4 mt-md-5">
+          <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" src="https://www.youtube.com/embed/{{ section.settings.videolink }}" title="YouTube video player">
+</iframe>
+        </div>
+        {% endif %}
+
+        {%- if section.settings.enable_customer_reviews_box -%}
+        <section class="mt-5 rounded-lg" style="background-color: #EFF1F5;">
+          <h2 class="text-center py-6 pt-md-7 mb-n9 position-relative" style="z-index: 1;">{{ section.settings.bannertitle }}</h2>
+          <div class="row justify-content-center">
+            <div class="col-12 col-md-11 col-lg-9">
+              <div class="position-relative overflow-hidden" style="min-height: 50vh;">
+                <picture>
+                  <source media="(max-width: 751.98px)" data-srcset="{{ section.settings.product_image_xs | img_url: 'master' }}">
+                  <img alt="" class="img-fluid lazyload position-absolute" src="{{ section.settings.product_image | img_url: 'master' }}" style="top: 50%;left: 50%;transform: translate(-50%, -50%);" title="">
+                </picture>
+                <div class="row justify-content-center pb-5 pt-9 py-md-9">
+                  <div class="col-10 col-sm-7 col-md-12">
+                    <div class="row align-items-end pb-md-9">
+                      <div class="col-12 col-md-4 pb-5 pb-md-0">
+                        <div class="bg-white rounded-lg overflow-hidden">
+                          <div class="p-5">
+                            {% if section.settings.prize_logo1  %}
+                            <img alt="{{ section.settings.prize_alt1 | img_url: 'master' }}" class="img-fluid lazyload d-block mx-auto" src="{{ section.settings.prize_logo1 | img_url: 'master' }}" title="">
+                            {% else %}
+                            <p class="h5 font-italic">{{ section.settings.reviews1 }}</p>
+                            {% endif %}
+                          </div>
+                          <div class="bg-primary">
+                            <div class="row px-4 py-2 align-items-center">
+                              <div class="col-2">
+                                <img alt="" class="img-fluid lazyload rounded-pill" src="{{ section.settings.author_portrait1 | img_url: 'master' }}" title="">
+                              </div>
+                              <div class="col-10 line-height-1">
+                                <p class="lead text-white font-family-bold">{{ section.settings.reviews1name }}</p>
+                                <p class="text-white">{{ section.settings.reviews1desp }}</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4 pb-5 offset-md-3">
+                        <div class="bg-white rounded-lg overflow-hidden">
+                          <div class="p-5">
+                            {% if section.settings.prize_logo2  %}
+                            <img alt="{{ section.settings.prize_alt2 | img_url: 'master' }}" class="img-fluid lazyload d-block mx-auto" src="{{ section.settings.prize_logo2 | img_url: 'master' }}" title="">
+                            {% else %}
+                            <p class="h5 font-italic">{{ section.settings.reviews2 }}</p>
+                            {% endif %}
+                          </div>
+                          <div class="bg-primary">
+                            <div class="row px-4 py-2 align-items-center">
+                              <div class="col-2">
+                                <img alt="" class="img-fluid lazyload rounded-pill" src="{{ section.settings.author_portrait2 | img_url: 'master' }}" title="">
+                              </div>
+                              <div class="col-10 line-height-1">
+                                <p class="lead text-white font-family-bold">{{ section.settings.reviews2name }}</p>
+                                <p class="text-white">{{ section.settings.reviews2desp }}</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-10 col-sm-7 col-md-12">
+                    <div class="row justify-content-between">
+                      <div class="col-12 col-md-4 pb-5 offset-md-1 pb-md-0 pt-md-6">
+                        <div class="bg-white rounded-lg overflow-hidden">
+                          <div class="p-5">
+                            {% if section.settings.prize_logo3  %}
+                            <img alt="{{ section.settings.prize_alt3 | img_url: 'master' }}" class="img-fluid lazyload d-block mx-auto" src="{{ section.settings.prize_logo3 | img_url: 'master' }}" title="">
+                            {% else %}
+                            <p class="h5 font-italic">{{ section.settings.reviews3 }}</p>
+                            {% endif %}
+                          </div>
+                          <div class="bg-primary">
+                            <div class="row px-4 py-2 align-items-center">
+                              <div class="col-2">
+                                <img alt="" class="img-fluid lazyload rounded-pill" src="{{ section.settings.author_portrait3 | img_url: 'master' }}" title="">
+                              </div>
+                              <div class="col-10 line-height-1">
+                                <p class="lead text-white font-family-bold">{{ section.settings.reviews3name }}</p>
+                                <p class="text-white">{{ section.settings.reviews3desp }}</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4 pb-5 pb-md-0">
+                        <div class="bg-white rounded-lg overflow-hidden">
+                          <div class="p-5">
+                            {% if section.settings.prize_logo4  %}
+                            <img alt="{{ section.settings.prize_alt4 | img_url: 'master' }}" class="img-fluid lazyload d-block mx-auto" src="{{ section.settings.prize_logo4 | img_url: 'master' }}" title="">
+                            {% else %}
+                            <p class="h5 font-italic">{{ section.settings.reviews4 }}</p>
+                            {% endif %}
+                          </div>
+                          <div class="bg-primary">
+                            <div class="row px-4 py-2 align-items-center">
+                              <div class="col-2">
+                                <img alt="" class="img-fluid lazyload rounded-pill" src="{{ section.settings.author_portrait4 | img_url: 'master' }}" title="">
+                              </div>
+                              <div class="col-10 line-height-1">
+                                <p class="lead text-white font-family-bold">{{ section.settings.reviews4name }}</p>
+                                <p class="text-white">{{ section.settings.reviews4desp }}</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    {% if section.settings.compare_link  %}
+    <section class="my-6 my-md-7">
+      <div class="d-flex justify-content-center align-items-center">
+        <div class="text-center">
+          <h2>Compare models</h2>
+          <a class="link-primary" href="{{ section.settings.compare_link}}">Find the best models for you  ></a>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-6">
+          <picture class="">
+            <source media="(max-width: 751.98px)" data-srcset="{{ 'products-compare.png' | asset_img_url: 'master' }}">
+            <img alt="roborock models comparison" class="img-fluid lazyload" src="{{ 'products-compare.png' | asset_img_url: 'master' }}" title="">
+          </picture>
+        </div>
+      </div>
+      <div class="border-bottom d-block d-md-none pt-4"></div>
+    </section>
+    {% endif %}
+  </div>
+</div>

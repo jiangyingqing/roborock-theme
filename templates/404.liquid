@@ -1,0 +1,16 @@
+<!-- /templates/404.liquid -->
+{% layout 'bootstrap' %}
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<main role="main" style="min-height: 80vh;" id="root">
+  <div class="text-center pt-9 space-responsive">
+    <h1 class="h4">{{ 'general.404.title' | t }}</h1>
+    <p class="h6 mt-4 space-responsive">{{ 'general.404.subtext_html' | t }}</p>
+  </div>
+</main>
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<style>
+.navbar__icon-btn {
+  height: auto;
+  line-height: unset;
+}
+</style>

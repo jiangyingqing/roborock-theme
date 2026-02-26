@@ -1,0 +1,41 @@
+{% unless section.settings.hide_accessories %}
+<section class="accessories bg-white pb-7 space-responsive">
+  <div class="container">
+    <div class="row no-gutters">
+      <div class="col-12">
+        <div class="position-absolute w-100 h-100">
+          <div class="text-center pt-7 space-responsive">
+            <h2 class="display-2 font-family-bold px-5 space-responsive">{{ 'newProducts.accessories.title' | t }}</h2>
+            <a target="_blank" href="{{ section.settings.accessories_link}}">
+              <button type="button" class="btn btn-link text-white rounded-pill px-5 py-2">{{ 'general.index.learn_more' | t }} ></button>
+            </a>
+          </div>
+        </div>
+        <picture class="accessories-img-pd">
+          <source media="(max-width: 751.98px)" data-srcset="{{ 'products-accessories.jpg' | asset_img_url: 'master' }}">
+          <img alt="{{ 'newProducts.img_alt.img14' | t }}" class="img-fluid lazyload" src="{{ 'products-accessories@2x.jpg' | asset_img_url: 'master' }}" title="{{ 'newProducts.img_alt.img14' | t }}">
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Accessories",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_accessories",
+      "label": "hide Accessories",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "accessories_link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}

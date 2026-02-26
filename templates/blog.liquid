@@ -1,0 +1,142 @@
+{% layout 'bootstrap' %}
+<!-- /templates/page.contact.liquid -->
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'event-index.css' | asset_url }}">
+<style>
+  html,body{
+    font-size: 16px;
+  }
+</style>
+<!--News聚合页breadcrumb结构化数据-->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Roborock",   
+      "item": "{{ shop.url }}"   
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "News",  
+      "item": "{{ shop.url }}/blogs/news"  
+    }]
+  }
+  </script>
+
+{% comment %}
+  The contents of the product.liquid template can be found in /sections/product-template.liquid
+{% endcomment %}
+{% paginate blog.articles by 6 %}
+<main>
+  <section class="bg-white relative z-surface flex justify-center items-center">
+    <div class="z-raised text-center text-white absolute z-10 pb-lg">
+      <h1 class="display-4">{{ blog.title }}</h1>
+    </div>
+    <div class="container-figure controller w-full as-bg-surfase">
+      <figure class="figure picture-wrap controller w-full">
+        <picture class="picture img-wrap">
+          <source 
+            data-srcset="{{ 'event-news-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-news-m@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(max-width: 600px)">
+          <source 
+            data-srcset="{{ 'event-news.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-news@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source 
+            data-srcset="{{ 'event-news.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-news@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload"
+            data-srcset="{{ 'event-news.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-news@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="">
+        </picture>
+      </figure>
+    </div>
+  </section>
+  
+  <div class="container py-6 space-responsive">
+  <section style="padding-bottom: 58px" class="container-footer text-accents font-header">
+    <div class="flex flex-wrap justify-center event-md:justify-between">
+      {% for article in blog.articles %}
+        <div class="bg-white mb-3 as-event-icon" style="width: 480px;">
+          {% if article.image %}
+            {%- assign img_url = article.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+            {%- capture wrapper_id -%}ArticleImageWrapper--{{ article.image.id }}{%- endcapture -%}
+            {%- capture img_id -%}ArticleImage--{{ article.image.id }}{%- endcapture -%}
+            {% include 'image-style' with image: article.image, width: 970, height: 1024, small_style: false, wrapper_id: wrapper_id, img_id: img_id %}
+            
+            <a class="article-link" href="{{article.url}}">
+              <img id="{{ img_id }}"
+                class="img w-full m-auto lazyload"
+                src="{{ article.image | img_url: '300x300' }}"
+                data-src="{{ img_url }}"
+                data-srcset="{{ article.image | img_url: '480x' }} 1x, {{ article.image | img_url: '960x' }} 2x"
+                data-aspectratio="{{ article.image.aspect_ratio }}"
+                data-sizes="auto"
+                alt="{{ article.title | escape }}"
+                itemprop="image">
+            </a>        
+          {% endif %}
+          <div class="p-4 flex flex-col justify-between">
+            <p class="font-medium">
+              {% for tag in article.tags %}
+                {% assign _tag = tag | strip | downcase %}
+                {% if _tag == 'press release' %}
+                  <span style="color: #44B2DC;">{{ tag | strip }}</span>
+                {% elsif _tag == 'media coverage' %}
+                  <span style="color: #C89F6C;">{{ tag | strip }}</span>
+                {% endif %}
+              {% endfor %}
+            </p>
+            <div class="mt-sm flex flex-col justify-between" style="min-height:123px;">
+              <a class="text-accents font-header leading-tighter" href="{{article.url}}" target="_blank" style="text-decoration: none;">
+                <p>{{ article.title }}</p>
+              </a>
+              <div class="flex justify-between" style='height:24px;margin-top: 29px;'>
+                <p class="text-accents-light font-medium">{{ article.published_at | date: format: 'month_day_year' }}</p>
+                {% for tag in article.tags %}
+                  <a class="article-link" href="{{article.url}}" target="_blank">
+                    <img class=" lazyload w-24 h-24 mt-xs hidden as-event-img" 
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" 
+                    data-srcset="{{ 'logo-icon.png' | asset_img_url: '1600x' }} 1x, {{ 'logo-icon.png' | asset_img_url: '3200x' }} 2x"  alt="">
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+      
+    </div>
+    <div class="w-full relative">
+      <div class="container-footer justify-between w-full mt-5 flex" style="max-width: 500px;">
+        <a href="{{ paginate.previous.url }}" class="link-reset font-caption text-accents">
+          <div class="bg-white d-flex justify-content-center aligns-items-center rounded-full" style="width:40px;height:40px;">
+            <i class="ico inline-block ico-keyboard_arrow_left1" style="margin-top: 3px; font-size: 26px;"></i>
+          </div>
+        </a>
+        <div class='items-center font-caption text-accents flex'>
+          <span>{{paginate.current_page}}</span>/<span></span>{{ paginate.pages }}</span>
+        </div>
+        <a href="{{ paginate.next.url }}" class="link-reset font-caption text-accents">
+          <div class="bg-white d-flex justify-content-center aligns-items-center rounded-full" style="width:40px;height:40px;">
+            <i class="ico inline-block ico-keyboard_arrow_right1" style="margin-top: 3px; font-size: 26px;"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  {% section "download" %}
+
+  <!-- {% assign last = 'News' %}
+  {% include 'footer-snippet' %} -->
+  
+</main>
+{% endpaginate %}
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<!-- <script defer src="{{ 'event-index.js' | asset_url }}"></script> -->
+

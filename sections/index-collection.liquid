@@ -1,0 +1,92 @@
+<section class="category overflow-hidden bg-white py-3">
+  <div class="row py-1">
+    <a
+      class="col-12 col-sm-6"
+      style="display:block;color:#000"
+      href="{{ section.settings.robotVacuumsUrl }}">
+      <div class="container bg-light text-center pb-5 pt-7 space-responsive">
+        <h2>{{ 'home.robot_vacuums.title' | t }}</h2>
+        <p class="h6 py-1 mb-5 space-responsive">{{ 'home.robot_vacuums.subtitle' | t }}</p>
+        {% if section.settings.robotVacuumsUrl %}
+
+          <button type="button" class="ro-btn theme-brand size-xl">{{ 'general.index.learn_more' | t }}</button>
+
+        {% endif %}
+        <div class="row justify-content-center py-8 space-responsive">
+          <div class="col-11">
+            <picture class="category-img-pd">
+
+              <img
+                alt="{{ 'home.img_alt.img1' | t }}"
+                class="img-fluid lazyload"
+                src="{{ section.settings.img_link1 | img_url: 'master' }}"
+                title="{{ 'home.img_alt.img1' | t }}">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </a>
+    <a
+      class="col-12 col-sm-6 mt-2 mt-sm-0"
+      style="display:block;color:#000"
+      href="{{ section.settings.cordlessStickVacuumUrl }}">
+      <div class="container bg-light text-center pb-5 pt-7 space-responsive">
+        <h2>{{ 'home.cordless_stick_vacuum.title' | t }}</h2>
+        <p class="h6 py-1 mb-5 space-responsive">{{ 'home.cordless_stick_vacuum.subtitle' | t }}</p>
+        {% if section.settings.cordlessStickVacuumUrl %}
+
+          <button type="button" class="ro-btn theme-brand size-xl">{{ 'general.index.learn_more' | t }}</button>
+
+        {% endif %}
+        <div class="row justify-content-center py-8 space-responsive">
+          <div class="col-11                                                                                                                                    ">
+            <picture class="category-img-pd">
+              <img
+                alt="{{ 'home.img_alt.img2' | t }}"
+                class="img-fluid lazyload"
+                src="{{ section.settings.img_link2 | img_url: 'master' }}"
+                title="{{ 'home.img_alt.img2' | t }}">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+</section>
+{% schema %}
+  {
+    "name": "Collection",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Collection url"
+      },
+      {
+        "type": "url",
+        "id": "robotVacuumsUrl",
+        "label": "Robot_vacuums url"
+      },
+      {
+        "type": "image_picker",
+        "id": "img_link1",
+        "label": "Robot_vacuums img"
+      },
+      {
+        "type": "url",
+        "id": "cordlessStickVacuumUrl",
+        "label": "Cordless_stick_vacuum url"
+      }, {
+        "type": "image_picker",
+        "id": "img_link2",
+        "label": "Cordless_stick_vacuum img"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Collection list - customize",
+        "category": "Collection"
+      }
+    ]
+  }
+{% endschema %}

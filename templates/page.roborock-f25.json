@@ -1,0 +1,222 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-f25": {
+      "type": "roborock-f25",
+      "blocks": {
+        "recommend_product_jHCnmp": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_F25_ACE_360_360.png",
+            "product_name": "Roborock F25 ACE",
+            "product_class_name_prefix": "roborock-f25-ace",
+            "link1": "https://ozon.ru/product/vertikalnyy-moyushchiy-pylesos-roborock-f25-ace-russkaya-versiya-2615816959/?hs=1&utm_source=site&utm_medium=cpc&utm_campaign=vendor_org_2259900_roborock.ru&utm_content=f25ace",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/317410847/detail.aspx?targetUrl=SN",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "https://market.yandex.ru/cc/7BAMMp",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_6XATBf": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_F25_ALT_360_360.png",
+            "product_name": "Roborock F25 ALT",
+            "product_class_name_prefix": "roborock-f25-alt",
+            "link1": "https://www.ozon.ru/product/vertikalnyy-moyushchiy-pylesos-roborock-f25-alt-russkaya-versiya-chernyy-20000pa-1967029210/",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/367523309/detail.aspx?targetUrl=EX",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/103827621086?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_iEt6Pw": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_F25_360_360.png",
+            "product_name": "Roborock F25",
+            "product_class_name_prefix": "roborock-f25",
+            "link1": "https://www.ozon.ru/product/vertikalnyy-moyushchiy-pylesos-roborock-f25-russkaya-versiya-s-vlazhnoy-uborkoy-besprovodnoy-2354397331/?_bctx=CAQQ3sR6&at=LZtlyBO4WfMwrxkwT3Dm38GI6gBvo9fmNWGrmtxlP208&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/482780472/detail.aspx",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_wQQfwm": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_F25_LT_360_360.png",
+            "product_name": "Roborock F25 LT",
+            "product_class_name_prefix": "roborock-f25-lt",
+            "link1": "https://www.ozon.ru/product/vertikalnyy-moyushchiy-pylesos-roborock-f25-lt-russkaya-versiya-chernyy-1967029357/",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/379501618/detail.aspx?targetUrl=EX",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4303548241?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_793Jcz": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_F25_RT_360_360.png",
+            "product_name": "Roborock F25 RT",
+            "product_class_name_prefix": "roborock-f25-rt",
+            "link1": "https://www.ozon.ru/product/vertikalnyy-moyushchiy-pylesos-roborock-f25-rt-russkaya-versiya-belyy-20000pa-1967029312/",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/379483882/detail.aspx?targetUrl=EX",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4303554606?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_jHCnmp",
+        "recommend_product_6XATBf",
+        "recommend_product_iEt6Pw",
+        "recommend_product_wQQfwm",
+        "recommend_product_793Jcz"
+      ],
+      "settings": {
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "show_recommend": true,
+        "recommend_product_title": "Серия Roborock F25",
+        "recommend_product_btn": "Купить",
+        "showYoutubeVideo": false,
+        "youtubeVideoId": "",
+        "show_F25_RT": true,
+        "open_purchase_F25_RT": true,
+        "btn_text_F25_RT": "Купить",
+        "btn_link_F25_RT": "",
+        "show_F25_LT": true,
+        "open_purchase_F25_LT": true,
+        "btn_text_F25_LT": "Купить",
+        "btn_link_F25_LT": "",
+        "show_F25": true,
+        "open_purchase_F25": true,
+        "btn_text_F25": "Купить",
+        "btn_link_F25": "",
+        "show_F25_ALT": true,
+        "open_purchase_F25_ALT": true,
+        "btn_text_F25_ALT": "Купить",
+        "btn_link_F25_ALT": "",
+        "show_F25_ACE": true,
+        "open_purchase_F25_ACE": true,
+        "btn_text_F25_ACE": "Купить",
+        "btn_link_F25_ACE": "",
+        "show_F25_Combo": false,
+        "open_purchase_F25_Combo": false,
+        "btn_text_F25_Combo": "",
+        "btn_link_F25_Combo": ""
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_jJUnmT": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_mGCWX4": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_7YcCL9": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_XrgKLC": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_jJUnmT",
+        "channel_mGCWX4",
+        "channel_7YcCL9",
+        "channel_XrgKLC"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Stay Tuned",
+        "desc": "Subscribe now to receive a $15 Roborock  voucher for your next robot purchase.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_eY8xbN": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-f25",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_eY8xbN"
+  ]
+}

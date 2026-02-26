@@ -1,0 +1,269 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-talc-series": {
+      "type": "roborock-talc-series",
+      "blocks": {
+        "recommend_product_z3FaC9": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_White_360_360.png",
+            "product_name": "S8 Pro",
+            "product_class_name_prefix": "roborock-s8-pro",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-s8-pro-russkaya-versiya-chernyy-1994330906/?_bctx=CAQQ0fiHAQ&at=RltywAz46ILpxm8YTGyJAHQNnM8VFjZQrzxsAO31q7&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/379663041/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4304445558?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "recommend_product_8VwE4Y": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_Black_ID.png",
+            "product_name": "S8 Pro",
+            "product_class_name_prefix": "roborock-s8-pro",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-s8-pro-russkaya-versiya-chernyy-1994330906/?_bctx=CAQQ0fiHAQ&at=RltywAz46ILpxm8YTGyJAHQNnM8VFjZQrzxsAO31q7&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/379663040/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4304442768?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "recommend_product_B7YERF": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_Plus_White_360_360.png",
+            "product_name": "S8 Pro+",
+            "product_class_name_prefix": "roborock-s8-pro-plus",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-s8-pro-plus-russkaya-versiya-belyy-dlya-suhoy-i-vlazhnoy-2102012639/?_bctx=CAQQ0fiHAQ&at=qQtJgpoYQclxP4gYfBBDOWLCAG7WQQtDNGJxOIV6OGEy&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/388873048/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4316591673?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "recommend_product_VAYpKF": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_Plus_Black_ID.png",
+            "product_name": "S8 Pro+",
+            "product_class_name_prefix": "roborock-s8-pro-plus",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-s8-pro-plus-russkaya-versiya-s-alisoy-s-vlazhnoy-uborkoy-10000pa-2339927304/?_bctx=CAQQg9O6AQ&at=79tnrYrvxf2EQzY7UPM4B2MfjgA2EkclxxzZMhNgyQG2&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/388873049/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4316593411?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "available_product_HhbABi": {
+          "type": "available_product",
+          "settings": {
+            "available_image": "shopify://shop_images/Available_Talc_black_single_pc.jpg",
+            "available_image_mob": "shopify://shop_images/Available_Talc_black_single_mob.jpg",
+            "available_title": "Roborock S8 Pro"
+          }
+        },
+        "available_product_mxE9fM": {
+          "type": "available_product",
+          "settings": {
+            "available_image": "shopify://shop_images/Available_Talc_plus_black_single_pc.jpg",
+            "available_image_mob": "shopify://shop_images/Available_Talc_plus_black_single_mob.jpg",
+            "available_title": "Roborock S8 Pro+"
+          }
+        },
+        "dimensions_product_zwttLq": {
+          "type": "dimensions_product",
+          "settings": {
+            "dimensions_image": "shopify://shop_images/Dimension_Talc_black_single.jpg",
+            "dimensions_name": "Roborock S8 Pro",
+            "dimensions_label_1": "Робот-пылесос",
+            "dimensions_info_1": "353 * 353 * 99 мм",
+            "dimensions_label_2": "Док-станция",
+            "dimensions_info_2": "160 * 70 * 101 мм"
+          }
+        },
+        "dimensions_product_yAXVe8": {
+          "type": "dimensions_product",
+          "settings": {
+            "dimensions_image": "shopify://shop_images/Dimension_Talc_plus_black_single.jpg",
+            "dimensions_name": "Roborock S8 Pro+",
+            "dimensions_label_1": "Робот-пылесос",
+            "dimensions_info_1": "353 * 353 * 99 мм",
+            "dimensions_label_2": "Док-станция",
+            "dimensions_info_2": "212 * 178 * 259 мм"
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_z3FaC9",
+        "recommend_product_8VwE4Y",
+        "recommend_product_B7YERF",
+        "recommend_product_VAYpKF",
+        "available_product_HhbABi",
+        "available_product_mxE9fM",
+        "dimensions_product_zwttLq",
+        "dimensions_product_yAXVe8"
+      ],
+      "settings": {
+        "showYoutubeBtnOrVideo": false,
+        "youtubeVideoId": "",
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "showProductPile": true,
+        "isProductLite": false,
+        "showAvailable": true,
+        "available_product_title": "Доступно 2 варианта исполнения",
+        "showDimensions": true,
+        "show_recommend": true,
+        "recommend_product_title": "Серия Roborock S8 Pro",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_VWB3je": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_MHt7ke": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_MTaaLm": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_Jzr36a": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_VWB3je",
+        "channel_MHt7ke",
+        "channel_MTaaLm",
+        "channel_Jzr36a"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_eY8xbN": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-talc-series",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_eY8xbN"
+  ]
+}

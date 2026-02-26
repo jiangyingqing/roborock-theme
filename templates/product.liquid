@@ -1,0 +1,104 @@
+{% layout 'bootstrap-shop' %}
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'index-shop.css' | asset_url }}">
+<script defer src="{{ 'index-shop.js' | asset_url }}"></script>
+<style>
+  .thumbnail-carousel-item:-webkit-direct-focus {
+    outline-style: none !important;
+  }
+
+  .thumbnail-carousel-item:focus {
+    outline-style: none !important;
+  }
+</style>
+<main class="product pb-5 pb-md-9 bg-white" id="root">
+  <span class="as-is-mobile-flag d-none d-md-block"></span>
+  {% section 'product-template' %}
+  {% if product.handle == 'roborock-s7-robot-vacuum-and-mop' %}
+    {% section 'product-s7-html' %}
+  {% elsif product.handle == 'roborock-s7-robot-vacuum-with-auto-empty-dock' %}
+    {% section 'product-s7-onxy-html' %}
+  {% elsif product.handle == 'roborock-s7-h6-bundle' %}
+    {% section 'product-s7-h6-bundle-html' %}
+  {% elsif product.handle == 'roborock-s7plus-h6-bundle' %}
+    {% section 'product-s7plus-h6-bundle-html' %}
+  {% elsif product.handle == 'roborock-h7-cordless-vacuum-cleaner' %}
+    {% section 'product-h7-html' %}
+  {% elsif product.handle == 'roborock-h7-pure-cordless-stick-vacuum-cleaner' %}
+    {% section 'product-h7-pure-html' %}
+  {% elsif product.handle == 'roborock-h6-stick-vacuum-cleaner' %}
+    {% section 'product-h6-html' %}
+  {% elsif product.handle == 'roborock-s6maxv-robot-mop-and-vacuum' %}
+    {% section 'product-s6-maxv-html' %}
+  {% elsif product.handle == 'roborock-s6maxv-h6-bundle' %}
+    {% section 'product-s6maxv-h6-bundle-html' %}
+  {% elsif product.handle == 'roborock-s6-robot-vacuum-cleaner' %}
+    {% section 'product-s6-html' %}
+  {% elsif product.handle == 'roborock-s6pure-robot-vacuum-cleaner-and-mop' %}
+    {% section 'product-s6pure-html' %}
+  {% elsif product.handle == 'roborock-s4max-robot-vacuum' %}
+    {% section 'product-s4-max-html' %}
+  {% elsif product.handle == 'roborock-s5max-robot-vacuum-and-mop' %}
+    {% section 'product-s5-max-html' %}
+  {% elsif product.handle == 'roborock-s5max-h6-bundle' %}
+    {% section 'product-s5max-h6-bundle-html' %}
+  {% elsif product.handle == 'roborock-e4-robot-vacuum-pet-hair' %}
+    {% section 'product-e4-html' %}
+  {% elsif product.handle == 'roborock-e4mop-robot-vacuum-and-mop-combo' %}
+    {% section 'product-e4-mop-html' %}
+  {% elsif product.handle == 'roborock-e5-robot-vacuum' %}
+    {% section 'product-e5-html' %}
+  {% elsif product.handle == 'roborock-e5-robot-vacuum-and-mop' %}
+    {% section 'product-e5-mop-html' %}
+  {% elsif product.handle == 'roborock-s7-auto-empty-dock' %}
+    {% section 'product-onxy-html' %}
+  {% endif %}
+  
+  {% assign specs_handle = product.handle | append: '-specs' %}
+  {% assign specs_page = pages[specs_handle] %}
+  {{ specs_page.content }}
+  {%- comment -%}{{ specs_page.content }} 约定：此处约定，如果有页面 URL 尾缀为 Specs，名称与产品名一致，摘取其页面描述富文本{%- endcomment -%}
+  {% if specs_page != blank %}
+  {% endif %}
+  
+  <div class="container">
+    {% render 'hc-product-tabs', product: product %}
+  </div>
+</main>
+{% assign current_variant = product.selected_or_first_available_variant %}
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  {%- if product.featured_media -%}
+    {%- assign media_size = product.featured_media.preview_image.width | append: 'x' -%}
+    "image": [
+      {{ product.featured_media | img_url: media_size | prepend: "https:" | json }}
+    ],
+  {%- endif -%}
+  "description": {{ product.description | strip_html | json }},
+  {%- if current_variant.sku != blank -%}
+    "sku": {{ current_variant.sku | json }},
+  {%- endif -%}
+  "brand": {
+    "@type": "Thing",
+    "name": {{ product.vendor | json }}
+  },
+  "offers": [
+    {%- for variant in product.variants -%}
+      {
+        "@type" : "Offer",
+        {%- if variant.sku != blank -%}
+          "sku": {{ variant.sku | json }},
+        {%- endif -%}
+        "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+        "price" : {{ variant.price | divided_by: 100.00 | json }},
+        "priceCurrency" : {{ cart.currency.iso_code | json }},
+        "url" : {{ shop.url | append: variant.url | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>

@@ -1,0 +1,77 @@
+<section class="email bg-white py-6 space-responsive after-sale-section">
+  <div class="container py-4 py-sm-0">
+    {% form 'customer' %}
+    
+    {% if form.posted_successfully? %}
+    <div class="newsletter--form py-9 space-responsive">
+      <div class="note form-success">{{ 'general.index.subscription_success' | t }}</div>
+    </div>
+    {% else %}
+    <div class="text-center">
+      <p class="heading display-4 font-bold">{{ section.settings.title }}</p>
+      <label for="Email" class="h6 mb-0 mt-2 pt-2 pb-3 py-sm-0">{{ section.settings.description }}</label>
+    </div>
+    
+    <div class="row justify-content-center mt-1 py-5 space-responsive">
+      <div class="col-md-4 col-sm-6 col-12">
+        <input type="hidden" name="contact[tags]" value="{{ section.settings.tag }}">
+        <div class="newsletter--form">
+          <div
+            class="input-group bg-gray-400 rounded-pill d-flex justify-content-end border-0 position-relative overflow-hidden">
+            <input type="email" required value="" placeholder="Email address" name="contact[email]"
+              id="Email"
+              class="input-group-field bg-transparent newsletter__input border-0 pl-4 pr-6 position-absolute w-100 h-100"
+              style="-webkit-tap-highcolor:transparent;" autocorrect="off" autocapitalize="off">
+            <span class="input-group-btn" style="z-index: 1;">
+              <button id="Subscribe" type="submit" class="btn newsletter__submit px-2" aria-label="Subscription now">
+                <span class="newsletter__submit-text--large">
+                  <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="17" cy="17" r="17" fill="#EB0029" />
+                    <path d="M9 17H22.1454" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    <path
+                      d="M18.7251 12L22.7151 16.5016C23.0284 16.8551 23.0517 17.3795 22.7709 17.7593L19.3056 22.4478"
+                      stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="newsletter__submit-text--small">
+                  <span class="icon icon-arrow-right" aria-hidden="true"></span>
+                </span>
+              </button>
+            </span>
+          </div>
+        </div>
+        {{ form.errors | default_errors }}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% endform %}
+</section>
+{% schema %}
+{
+  "name": "Subscription tag",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Subscription tag"
+    },
+    {
+      "type":      "text",
+      "id":        "title",
+      "label":     "title",
+      "default":   "Subscribe"
+    },
+    {
+      "type":      "text",
+      "id":        "description",
+      "label":     "description",
+      "default":   "Description"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "tag"
+    }
+  ]
+}
+{% endschema %}

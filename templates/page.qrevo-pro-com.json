@@ -1,0 +1,143 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-qrevo-pro-com": {
+      "type": "roborock-qrevo-pro-com",
+      "blocks": {
+        "recommend_product_9ggiJb": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_Qrevo_Pro_White_360_360.png",
+            "product_name": "Qrevo Pro",
+            "product_class_name_prefix": "qrevo-pro",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-qrevo-pro-s-alisoy-russkaya-versiya-belyy-1660237577/?_bctx=CAQQ0fiHAQ&at=BrtzxgOWGsrWMN9YspAqr0vFXDkjKwSm8NjglsqDqAx3&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/253927098/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/103482904516?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_7Kbwhj": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_Qrevo_Pro_Black_ID.png",
+            "product_name": "Qrevo Pro",
+            "product_class_name_prefix": "qrevo-pro",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-qrevo-pro-s-alisoy-russkaya-versiya-chernyy-1660237002/?_bctx=CAQQ0fiHAQ&at=46tRZpv4VfzQlqrxFvvJMPJFXRXK31coomLQBT0n7Z4W&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/253928486/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/103484382713?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_9ggiJb",
+        "recommend_product_7Kbwhj"
+      ],
+      "settings": {
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "btn_text1": "",
+        "open_purchase1": false,
+        "btn_link1": "",
+        "btn_text2": "",
+        "open_purchase2": false,
+        "btn_link2": "",
+        "btn_text3": "",
+        "open_purchase3": false,
+        "btn_link3": "shopify://pages/roborock-q-revo",
+        "show_recommend": true,
+        "recommend_product_title": "Roborock Qrevo Pro",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_F6JqCe": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_XNigB9": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_TRetrL": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_pfiQaD": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_F6JqCe",
+        "channel_XNigB9",
+        "channel_TRetrL",
+        "channel_pfiQaD"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_TAfJhJ": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-qrevo-pro-com",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_TAfJhJ"
+  ]
+}

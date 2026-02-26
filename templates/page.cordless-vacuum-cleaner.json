@@ -1,0 +1,170 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "wrapper": "div#root.overflow-hidden[role=main]",
+  "sections": {
+    "new-product-header": {
+      "type": "new-product-header",
+      "settings": {
+        "title": "Беспроводные пылесосы",
+        "alt": "Беспроводные пылесосы Roborock",
+        "img1": "shopify://shop_images/Roborock_H5_PC_Cordless_Vacuum_Cleaner.jpg",
+        "img2": "shopify://shop_images/Roborock_H5_MOB_Cordless_Vacuum_Cleaner.jpg"
+      }
+    },
+    "product_carousel_corre_Yeb8pV": {
+      "type": "product-carousel-corre",
+      "blocks": {
+        "first_recommended_GqDhqx": {
+          "type": "first_recommended",
+          "settings": {
+            "image_pc": "shopify://shop_images/PLP_Alioth_Pro.jpg",
+            "image_m": "shopify://shop_images/PLP_Alioth_Pro.jpg",
+            "product_title": "Серия Roborock H60 Hub",
+            "product_desp1": "Мощная всасывающая сила",
+            "product_desp2": "Долговечный съемный аккумулятор",
+            "product_desp3": "Гибкая и изгибаемая трубка",
+            "product_desp4": "Щетка с защитой от наматывания для ковров и полов",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-h60-hub-series",
+            "alt": "roborock-h60-hub-series"
+          }
+        }
+      },
+      "block_order": [
+        "first_recommended_GqDhqx"
+      ],
+      "name": "Product Display",
+      "settings": {
+        "first_recommended_product_title": "Серия Roborock H60 Hub",
+        "second_recommended_product_title": "",
+        "three_recommended_product_title1": ""
+      }
+    },
+    "product_carousel_corre_YiczRC": {
+      "type": "product-carousel-corre",
+      "blocks": {
+        "first_recommended_faR6py": {
+          "type": "first_recommended",
+          "settings": {
+            "image_pc": "shopify://shop_images/PLP_Aries_pro.jpg",
+            "image_m": "shopify://shop_images/PLP_Aries_pro.jpg",
+            "product_title": "Серия Roborock H60",
+            "product_desp1": "Док-станция с автоматическим опустошением",
+            "product_desp2": "Мощная всасывающая сила",
+            "product_desp3": "Долговечный съемный аккумулятор",
+            "product_desp4": "Щетка с защитой от наматывания для ковров и полов",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-h60-series",
+            "alt": "roborock-h60-series"
+          }
+        }
+      },
+      "block_order": [
+        "first_recommended_faR6py"
+      ],
+      "name": "Product Display",
+      "settings": {
+        "first_recommended_product_title": "Серия Roborock H60",
+        "second_recommended_product_title": "",
+        "three_recommended_product_title1": ""
+      }
+    },
+    "product_carousel_corre_MJKXyb": {
+      "type": "product-carousel-corre",
+      "blocks": {
+        "first_recommended_8Dnba10": {
+          "type": "first_recommended",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_H5_Cordless_Vacuum_Cleaner..jpg",
+            "image_m": "shopify://shop_images/Roborock_H5_Cordless_Vacuum_Cleaner..jpg",
+            "product_title": "H5",
+            "product_desp1": "Реальная мощность всасывания 158 аэроватт",
+            "product_desp2": "Небольшой вес — 1,55 кг",
+            "product_desp3": "5-ступенчатая фильтрация 99,997 %",
+            "product_desp4": "Автоувеличение мощности на ковровом покрытии",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-h5",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "first_recommended_8Dnba10"
+      ],
+      "settings": {
+        "first_recommended_product_title": "Серия H",
+        "second_recommended_product_title": "",
+        "three_recommended_product_title1": ""
+      }
+    },
+    "product_carousel_bottom_7nfmta": {
+      "type": "product-carousel-bottom",
+      "settings": {
+        "total_control_isShowModule": true,
+        "total_control_isShowNew": true,
+        "total_control_title": "Полный контроль под вашим пальцем",
+        "total_control_img": "shopify://shop_images/Roborock_App_Control_PLP.png",
+        "total_control_link": "shopify://pages/roborock-app",
+        "show_accessories_section": false,
+        "accessories_title": "",
+        "accessories_desp": "",
+        "buy_now_link": "",
+        "accessorieslink": ""
+      }
+    },
+    "product-banner": {
+      "type": "product-banner",
+      "disabled": true,
+      "settings": {}
+    },
+    "product-compare": {
+      "type": "product-compare",
+      "disabled": true,
+      "settings": {
+        "title": "Сравнение роботов-пылесосов Roborock",
+        "isShowBtnAll": true,
+        "btnAllLink": "shopify://pages/robot-vacuum-cleaner-compare",
+        "isShowBtnHelp": false,
+        "btnFindLink": "shopify://pages/find-your-match"
+      }
+    },
+    "product-accessories": {
+      "type": "product-accessories",
+      "disabled": true,
+      "settings": {
+        "hide_accessories": false,
+        "accessories_link": "https://www.amazon.com/dp/B07BRGYJ9R"
+      }
+    },
+    "home-media": {
+      "type": "home-media",
+      "disabled": true,
+      "settings": {}
+    },
+    "robot-vacuum-cleaner-doc": {
+      "type": "robot-vacuum-cleaner-doc",
+      "settings": {}
+    }
+  },
+  "order": [
+    "new-product-header",
+    "product_carousel_corre_Yeb8pV",
+    "product_carousel_corre_YiczRC",
+    "product_carousel_corre_MJKXyb",
+    "product_carousel_bottom_7nfmta",
+    "product-banner",
+    "product-compare",
+    "product-accessories",
+    "home-media",
+    "robot-vacuum-cleaner-doc"
+  ]
+}

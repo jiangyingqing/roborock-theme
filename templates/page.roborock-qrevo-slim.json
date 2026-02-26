@@ -1,0 +1,83 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-qrevo-slim": {
+      "type": "roborock-qrevo-slim",
+      "blocks": {
+        "recommend_product_m3iacM": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_Qrevo_Slim_360_360.png",
+            "product_name": "Roborock Qrevo Slim",
+            "product_class_name_prefix": "roborock-qrevo-slim",
+            "link1": "",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_m3iacM"
+      ],
+      "settings": {
+        "showDrainageModule": false,
+        "showThreeDToF": true,
+        "threedtof_link": "https://sg.roborock.com/pages/roborock-starsight-autonomous-system",
+        "showYoutubeBtnOrVideo": false,
+        "youtubeVideoId": "",
+        "showPurchase": false,
+        "purchaseText": "Buy Now",
+        "btn_text1": "Подробнее",
+        "open_purchase1": false,
+        "btn_link1": "shopify://pages/roborock-qrevo-slim",
+        "btn_text2": "Подробнее",
+        "open_purchase2": false,
+        "btn_link2": "shopify://pages/roborock-qrevo-master",
+        "btn_text3": "",
+        "open_purchase3": false,
+        "btn_link3": "",
+        "show_recommend": false,
+        "recommend_product_title": "Roborock Qrevo Slim",
+        "recommend_product_btn": "Buy Now"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    }
+  },
+  "order": [
+    "roborock-qrevo-slim",
+    "saleschannel",
+    "subscription-popup"
+  ]
+}

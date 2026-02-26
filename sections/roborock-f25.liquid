@@ -1,0 +1,1697 @@
+{% render 'recommend-product' %}
+
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<link href="{{ 'F25_main.css' | asset_url }}" rel="stylesheet">
+<script defer="defer" src="{{ 'F25_main.js' | asset_url }}"></script>
+
+  <!-- 可能会碰到不同国家使用不同资源的情况，注入一下language变量，与全局变量LANGUAGE一致 -->
+  {% assign language = shop.locale | default:'en' %}
+  <!-- DA、RO、KO、TR、TW、HK、AU、SG、MY、ID、SK 隐藏全家福图片模块 -->
+  {% assign noFamilyLocale = 'da, ro, ko, tr, zh-TW, zh-HK, en-AU, en-SG, en-MY, id, sk, en-SA, en-AE' %}
+  <div class="F25_product-container">
+    <section data-section="1" class="F25_section F25_section-first">
+      <div class="F25_kv-box">
+        <video id="kv-video-pc" aria-label="This is a video" class="F25_bigimg F25_full-width F25_full-height F25_EQ-PC" autoplay muted webkit-playsinline="true" playsinline="true">
+          <source src="https://cdn.shopify.com/videos/c/o/v/c136d5baec174b9aa855c6bff0743727.mp4" />
+        </video>
+        <video id="kv-video-mob" aria-label="This is a video" class="F25_bigimg F25_full-width F25_full-height F25_EQ-MOB" autoplay muted webkit-playsinline="true" playsinline="true">
+          <source src="https://cdn.shopify.com/videos/c/o/v/2913ce9c8a0145e798535195f7b78460.mp4" />
+        </video>
+        <div class="F25_gradient"></div>
+      </div>
+
+      <!-- 文案 -->
+      <div class="F25_text-area F25_text-area-pc F25_EQ-PC">
+        <h1 class="F25_section1-title F25_font1 F25_section1-title-pc">Roborock F25 seriyası</h1>
+        <h2 class="F25_section1-keyword F25_font3 F25_section1-keyword-pc">Ağıllı, hamar, iz buraxmayan</h2>
+
+        <!-- 按钮 -->
+        <div class="F25_section1-btnbox">
+          <p id="product_subscription_b" class="F25_subscribe F25_font2">
+            <svg width="22" height="17" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 0.950195H3C1.34315 0.950195 0 2.29334 0 3.9502V13.9502C0 15.607 1.34315 16.9502 3 16.9502H19C20.6569 16.9502 22 15.607 22 13.9502V3.9502C22 2.29334 20.6569 0.950195 19 0.950195Z" fill="#DA162B"/>
+              <path d="M3 6.9502L10.65 9.8202C10.88 9.9002 11.13 9.9002 11.35 9.8202L19 6.9502" stroke="white" stroke-width="2"/>
+            </svg>  
+            Abunə olun
+          </p>
+          {% if section.settings.showPurchase %}
+          <button class="F25_purchase-btn F25_font2" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+            Satın alın
+          </button>
+          {% endif %}
+        </div>
+      </div>
+      <div class="F25_text-area F25_EQ-MOB">
+        <h1 class="F25_section1-title F25_font1 F25_fadein-up">Roborock F25 seriyası</h1>
+        <h2 class="F25_section1-keyword F25_font3 F25_fadein-up">Ağıllı, hamar, iz buraxmayan</h2>
+
+        <!-- 按钮 -->
+        <div class="F25_section1-btnbox F25_fadein-up">
+          <p id="product_subscription_b" class="F25_subscribe F25_font2">
+            <svg width="22" height="17" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 0.950195H3C1.34315 0.950195 0 2.29334 0 3.9502V13.9502C0 15.607 1.34315 16.9502 3 16.9502H19C20.6569 16.9502 22 15.607 22 13.9502V3.9502C22 2.29334 20.6569 0.950195 19 0.950195Z" fill="#DA162B"/>
+              <path d="M3 6.9502L10.65 9.8202C10.88 9.9002 11.13 9.9002 11.35 9.8202L19 6.9502" stroke="white" stroke-width="2"/>
+            </svg>  
+            Abunə olun
+          </p>
+          {% if section.settings.showPurchase %}
+          <button class="F25_purchase-btn F25_font2" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+            Satın alın
+          </button>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section data-section="2" class="F25_section F25_section-second">
+      <div class="F25_section-wrap">
+        <!-- 1 -->
+        <div class="F25_second-item F25_fadein-up">
+          <div class="F25_item F25_item-long">
+            <img alt="This is a image" src="{{ 'F25_section2_wet_and_dry.png' | file_img_url: 'master' }}" class="F25_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_section2_wet_and_dry_m.png' | file_img_url: 'master' }}" class="F25_EQ-MOB" />
+          </div>
+          <div class="F25_item F25_item-short F25_bg1">
+            <div class="F25_item-text-box">
+              <p class="F25_item-title F25_font2 F25_color-white">Ağıllı yaş və quru təmizləmə</p>
+              <p class="F25_item-desc F25_font3 F25_color-white">Cəmi bir keçidlə qüsursuz təmizlik</p>
+            </div>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="F25_second-item F25_fadein-up">
+          <div class="F25_item F25_item-full">
+            <img alt="This is a image" src="{{ 'F25_section2_JawScrapers.png' | file_img_url: 'master' }}" class="F25_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_section2_JawScrapers_m.png' | file_img_url: 'master' }}" class="F25_EQ-MOB" />
+
+            <div class="F25_item-text-box F25_padding-l-654">
+              <p class="F25_item-title F25_font2">JawScraper</p>
+              <p class="F25_item-desc F25_font3">Rulona saç dolaşmadan və iz buraxmadan təmizləmə</p>
+            </div>
+          </div>
+        </div>
+        <!-- 3 -->
+        <div class="F25_second-item F25_fadein-up">
+          <div class="F25_item F25_item-short F25_bg2">
+            <div class="F25_item-text-box">
+              <p class="F25_item-title F25_font2 F25_color-white">Hərtərəfli təmizləmə</p>
+              <p class="F25_item-desc F25_font3 F25_color-white">Kənarlara və mebelin altına qədər çatır</p>
+            </div>
+          </div>
+          <div class="F25_item F25_item-long">
+            <img alt="This is a image" src="{{ 'F25_section2_complete_clean.png' | file_img_url: 'master' }}" class="F25_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_section2_complete_clean_m.png' | file_img_url: 'master' }}" class="F25_EQ-MOB" />
+          </div>
+        </div>
+        <!-- 4 -->
+        <div class="F25_second-item F25_fadein-up">
+          <div class="F25_item F25_item-full">
+            <img alt="This is a image" src="{{ 'F25_section2_drying_roller.png' | file_img_url: 'master' }}" class="F25_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_section2_drying_roller_m.png' | file_img_url: 'master' }}" class="F25_EQ-MOB" />
+
+            <div class="F25_item-text-box">
+              <p class="F25_item-title F25_font2">Özünü təmizləmə və qurutma funksiyalı <br>ağıllı rulon</p>
+              <p class="F25_item-desc F25_font3">Həmişə təmiz və istifadəyə hazır</p>
+            </div>
+          </div>
+        </div>
+        <!-- 5、6 -->
+        <div class="F25_second-item F25_fadein-up">
+          <div class="F25_item F25_item-bisect">
+            <img alt="This is a image" src="{{ 'F25_section2_SlideTech.png' | file_img_url: 'master' }}" class="F25_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_section2_SlideTech_m.png' | file_img_url: 'master' }}" class="F25_EQ-MOB" />
+
+            <div class="F25_item-text-box">
+              <p class="F25_item-title F25_font2">SlideTech 2.0</p>
+              <p class="F25_item-desc F25_font3">Qüsursuz və təkmilləşdirilmiş <br>manevr qabiliyyəti</p>
+            </div>
+          </div>
+          <div class="F25_item F25_item-bisect">
+            <img alt="This is a image" src="{{ 'F25_section2_intelligent_app.png' | file_img_url: 'master' }}" class="F25_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_section2_intelligent_app_m.png' | file_img_url: 'master' }}" class="F25_EQ-MOB" />
+
+            <div class="F25_item-text-box">
+              <p class="F25_item-title F25_font2 F25_app">Ağıllı tətbiq və səsli bildirişlər</p>
+              <p class="F25_item-desc F25_font3 F25_desc6">Maksimum rahat <br>təmizləmə üçün hazırlanıb</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    {% if noFamilyLocale contains shop.locale and shop.locale != 'en' %}
+    {% else %}
+    <section data-section="3" class="F25_section F25_section-third">
+      <p class="F25_section-title F25_font2 F25_third-title F25_fadein-up">Roborock F25 seriyası</p>
+      <div class="F25_section-title-line-wrap">
+        <div class="F25_section-title-line"></div>
+      </div>
+
+      <div class="F25_third-img-box">
+        <img alt="This is a image" src="{{ 'F25_section3_family.png' | file_img_url: 'master' }}" class="F25_third-img-family F25_EQ-PC" />
+        <img alt="This is a image" src="{{ 'F25_section3_family_m.png' | file_img_url: 'master' }}" class="F25_third-img-family F25_EQ-MOB" />
+        <!-- 文案 F25_All -->
+        <p class="F25_fadein-up F25_font2 F25_F25_All">Roborock F25 | Roborock F25 RT | Roborock F25 ACE | Roborock F25 ALT | Roborock F25 LT</p>
+      </div>
+    </section>
+    {% endif %}
+
+    <section data-section="4" class="F25_section F25_section-forth">
+      {% if section.settings.showYoutubeVideo %}
+      <div class="F25_section-wrap F25_video-box">
+        <div class="F25_left">
+          <video aria-label="This is a video" class="F25_full-width F25_full-height F25_EQ-PC" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'F25_section4_video.mp4' | file_url   }}"/>
+          </video>
+          <video aria-label="This is a video" class="F25_full-width F25_full-height F25_EQ-MOB" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'F25_section4_video_m.mp4' | file_url   }}"/>
+          </video>
+        </div>
+
+        <div class="F25_right">
+          <div class="F25_btn-box">
+            <p id="play-video-text" class="F25_text F25_font2">Videonu <br>oynat</p>
+            <div class="F25_svg-box">
+              <div class="F25_svg">
+                <svg class="F25_svg-normal" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="16.5061" cy="16.5061" r="16.5061" fill="white"/>
+                  <path d="M22.5723 15.6399C23.2389 16.0248 23.2389 16.987 22.5723 17.3719L14.2248 22.1913C13.5582 22.5762 12.7248 22.0951 12.7248 21.3253L12.7248 11.6865C12.7248 10.9167 13.5582 10.4356 14.2248 10.8205L22.5723 15.6399Z" fill="black"/>
+                </svg>
+
+                <svg class="F25_svg-hover" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M33.0122 16.5061C33.0122 25.6222 25.6222 33.0122 16.5061 33.0122C7.39003 33.0122 0 25.6222 0 16.5061C0 7.39003 7.39003 0 16.5061 0C25.6222 0 33.0122 7.39003 33.0122 16.5061Z" fill="#FF4E0A"/>
+                  <path d="M22.5723 15.6399C23.2389 16.0248 23.2389 16.987 22.5723 17.3719L14.2248 22.1913C13.5582 22.5762 12.7248 22.0951 12.7248 21.3253L12.7248 11.6865C12.7248 10.9167 13.5582 10.4356 14.2248 10.8205L22.5723 15.6399Z" fill="white"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div id="play-video-line-box" class="F25_line-box">
+            <div id="play-video-line" class="F25_line-left">
+              <div class="F25_line-vertical"></div>
+            </div>
+            <div class="F25_line-right">
+
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <section data-section="5" class="F25_section F25_section-fifth">
+      <div class="F25_sticky-box">
+        <div class="F25_flex-box">
+          <!-- 渐变衔接 -->
+          <div class="F25_gradient-box">
+          <div class="F25_gradient-line"></div>
+          </div>
+          
+          <div class="F25_section-title-box">
+            <p class="F25_section-title F25_font2 F25_fifth-title"><span>Yapışqan</span> çirklər və <span>yapışıb qalan saçlar</span>?<br> Unudun onları.</p>
+            <div class="F25_section-title-line-wrap">
+              <div class="F25_section-title-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="6" class="F25_section F25_section-sixth">
+      <div class="F25_section-wrap">
+        <p class="F25_sixth-title F25_font2 F25_fadein-up">Qayğısız yaş və quru təmizləmə</p>
+
+        <div class="F25_sixth-video-box">
+          <video aria-label="This is a video" class="F25_full-width F25_full-height" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="https://cdn.shopify.com/videos/c/o/v/67623b0f7b8a465988b6089369ac6923.mp4"/>
+          </video>
+
+          <!-- 图标、文字 -->
+          <img src="{{ 'F25_section6_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon-sign F25_fadein-up F25_EQ-PC">
+          <div class="F25_video-text-box F25_fadein-up F25_EQ-PC">
+            <p class="F25_data-p F25_font2">99.99 %<sup style='font-size:0.3em;top:-10px'>2</sup></p>
+            <div class="F25_section-line-wrap">
+              <div class="F25_section-line"></div>
+            </div>
+            <span class="F25_desc-p F25_font3">Bakteriyaların 99,99%-nin aradan qaldırılması</span>
+          </div>
+        </div>
+
+        <div class="F25_EQ-MOB F25_fadein-up">
+          <div class="F25_video-text-box-m">
+            <div class="F25_left">
+              <p class="F25_data-p F25_font2">99.99 %<sup style='font-size:0.3em;top:-10px'>2</sup></p>
+              <span class="F25_desc-p F25_font3">Bakteriyaların 99,99%-nin aradan qaldırılması</span>
+            </div>
+            <div class="F25_right">
+              <img src="{{ 'F25_section6_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon-sign">
+            </div>
+          </div>
+        </div>
+
+        <!-- 文案描述 -->
+        <div class="F25_sixth-text-box F25_fadein-up">
+          <div class="F25_section-line-wrap">
+            <div class="F25_section-line"></div>
+          </div>
+          <div class="F25_sixth-text F25_font3">Daha az vaxtı təmizliyə, daha çoxunu həyata ayırın. 20 000 Pa sorma gücü<sup>1</sup> və təmizləmə zamanı 450 dövr/dəq fırlanma sürəti sayəsində Roborock F25 seriyası hətta bir keçiddə belə qüsursuz nəticə verir.</div>
+        </div>
+
+        <!-- 数据部分 -->
+        <div class="F25_sixth-data-box F25_fadein-up6">
+          <!-- 1 -->
+          <div class="F25_data-item">
+            <div class="F25_left">
+              <img src="{{ 'F25_section6_data_icon1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon">
+              <p class="F25_data-p F25_font2">450</p>
+              <p class="F25_desc-p F25_font3">dövr<sup>3</sup>/dəq</p>
+            </div>
+            <div class="F25_right">
+              <img src="{{ 'F25_section6_data1_line_bg.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_line-bg1 F25_EQ-PC">
+              <img src="{{ 'F25_section6_data1_line_bg_m.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_line-bg1 F25_EQ-MOB">
+
+              <div class="F25_data-line1"></div>
+              <div class="F25_data-line2"></div>
+              <div class="F25_ring-bg"></div>
+
+              <svg id="sixth-circle" preserveAspectRatio="none" width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg" class="F25_sixth-circle-svg">
+                <defs>
+                  <linearGradient id="paint0_linear_550_2228" x1="43" y1="3" x2="43" y2="83" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF2727"/>
+                    <stop offset="1" stop-color="#FF7B00"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="43" cy="43" r="40" fill="none" stroke="url(#paint0_linear_550_2228)" stroke-dashoffset="63" stroke-width="6" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <!-- 2 -->
+          <div class="F25_data-item">
+            <div class="F25_left">
+              <img src="{{ 'F25_section6_data_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon">
+              <p class="F25_data-p F25_font2">20,000 Pa<sup style='font-size:0.3em;top:-10px'>5</sup></p>
+              <p class="F25_desc-p F25_font3">20 000 Pa sorma gücü</p>
+            </div>
+            <div class="F25_right">
+              <img src="{{ 'F25_section6_data2_line_bg1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_line-bg2">
+              <!-- 上升曲线 SVG -->
+              <div class="F25_svg-box1">
+                <svg width="128" height="85" viewBox="0 0 128 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="126" cy="2" r="2" fill="#FF1C1C"/>
+                  <path d="M125.97 2.0957C106.993 62.7391 56.2509 83.7787 1.38301 83.7787" stroke="url(#paint0_linear_550_2239)" stroke-width="2" stroke-linecap="round"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_550_2239" x1="136.714" y1="45.3887" x2="39.8811" y2="105.692" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF1C1C"/>
+                  <stop offset="0.254901" stop-color="#FF922D"/>
+                  <stop offset="1" stop-color="#FFA12F" stop-opacity="0"/>
+                  </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="F25_data-item">
+            <div class="F25_left">
+              <img src="{{ 'F25_section6_data_icon3.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon F25_icon3">
+              <p class="F25_data-p F25_font2">>20 N<sup style='font-size:0.3em;top:-10px'>4</sup></p>
+              <p class="F25_desc-p F25_font3">Təmizləmə zamanı basma təzyiqi</p>
+            </div>
+            <div class="F25_right">
+              <img src="{{ 'F25_section6_data2_line_bg2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_line-bg2">
+              <div class="F25_block-box">
+                <div class="F25_svg-box2">
+                  <svg width="78" height="68" viewBox="0 0 78 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect y="42" width="78" height="26" rx="4" fill="url(#paint0_linear_464_423)"/>
+                    <rect width="78" height="40" rx="4" fill="url(#paint1_linear_464_423)"/>
+                    <defs>
+                    <linearGradient id="paint0_linear_464_423" x1="39" y1="42" x2="39" y2="49" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FE1C1C"/>
+                    <stop offset="1" stop-color="#FFAB35" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="paint1_linear_464_423" x1="39" y1="7.34694" x2="39" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF6315" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#FF3D3D"/>
+                    </linearGradient>
+                    </defs>
+                  </svg>                                   
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="F25_EQ-MOB F25_data-item4-wrap">
+            <div class="F25_data-item F25_data-item4">
+              <div class="F25_flex">
+                <img src="{{ 'F25_section7_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon-sign">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section data-section="7" class="F25_section F25_section-seventh">
+      <div class="F25_section-wrap">
+        <div class="F25_seventh-video-box">
+          <video aria-label="This is a video" class="F25_full-width F25_full-height" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="https://cdn.shopify.com/videos/c/o/v/ddd734856ec7489ab3b66d1a2773c808.mp4"/>
+          </video>
+
+          <!-- 图标、文字 -->
+          <div class="F25_video-text-box F25_fadein-up F25_EQ-PC">
+            <p class="F25_data-p F25_font2">< 1mm</p>
+            <div class="F25_section-line-wrap">
+              <div class="F25_section-line"></div>
+            </div>
+            <p class="F25_desc-p F25_font3">Kənardan-kənara təmizləmə<sup>9</sup></p>
+          </div>
+        </div>
+
+        <div class="F25_EQ-MOB F25_fadein-up">
+          <div class="F25_video-text-box-m">
+            <div class="F25_left">
+              <p class="F25_data-p F25_font2">< 1mm</p>
+              <span class="F25_desc-p F25_font3">Kənardan-kənara təmizləmə<sup>9</sup></span>
+            </div>
+            <div class="F25_right">
+            </div>
+          </div>
+        </div>
+
+        <!-- 文案描述 -->
+        <div class="F25_seventh-text-box F25_fadein-up">
+          <div class="F25_section-line-wrap">
+            <div class="F25_section-line"></div>
+          </div>
+          <div class="F25_seventh-text F25_font3">Roborock F25 seriyası düz batareya ilə təchiz olunub; onun xidmət müddəti əvvəlki modellərimizdə istifadə olunan silindrik batareyalardan 3 dəfə uzundur<sup>6</sup>. Enerji qənaət rejimində akkumulyatorun 60 dəqiqəyədək işləmə müddəti sayəsində tozsoran yenidən doldurmaya ehtiyac olmadan 410 m²‑dək sahəni fasiləsiz təmizləyə bilir. *</div>
+        </div>
+
+        <!-- 数据部分 -->
+        <div class="F25_seventh-data-box F25_fadein-up">
+          <!-- 1 -->
+          <div class="F25_data-item">
+            <div class="F25_left">
+              <img src="{{ 'F25_section7_data_icon1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon">
+              <p class="F25_data-p F25_font2">60 dəqiqə<sup style='font-size:0.3em;top:-10px'>7</sup></p>
+              <p class="F25_desc-p F25_font3">Enerji qənaət rejimində işləmə müddəti</p>
+            </div>
+            <div class="F25_divider"></div>
+          </div>
+          <!-- 2 -->
+          <div class="F25_data-item">
+            <div class="F25_left">
+              <img src="{{ 'F25_section7_data_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon">
+              <p class="F25_data-p F25_font2">410 m²<sup style='font-size:0.3em;top:-10px'>8</sup></p>
+              <p class="F25_desc-p F25_font3">Bir şarjla təmizləmə sahəsi: 410 m²</p>
+            </div>
+            <div class="F25_divider F25_EQ-PC"></div>
+          </div>
+
+          <!-- 3 -->
+          <div class="F25_data-item F25_EQ-PC F25_flex">
+            <img src="{{ 'F25_section7_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon-sign">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="8" class="F25_section F25_section-eighth">
+      <img src="{{ 'F25_section8_bg.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_img-robot F25_EQ-PC">
+      <img src="{{ 'F25_section8_bg_m.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_img-robot F25_EQ-MOB">
+      <div class="F25_divider F25_EQ-PC"></div>
+
+      <div class="F25_eighth-right">
+        <p class="F25_right-title1 F25_font2 F25_fadein-up">JawScrapers rulonu</p>
+        <p class="F25_right-title2 F25_font2 F25_fadein-up">Dayanıqlı parlaqlıq üçün hazırlanıb</p>
+        <div class="F25_section-line-wrap">
+          <div class="F25_section-line"></div>
+        </div>
+        <p class="F25_right-desc F25_font3 F25_fadein-up">Saç dolaşmasının qarşısını alan fırça döşəmələrinizi qüsursuz və ideal quru edəcək — daimi təzyiqli skreper izlərin yaranmasının qarşısını alır, köpəkbalığı dişi formalı bıçaqlar isə saçları tutaraq hər təmizləmədə hamar və təmiz səth təmin edir.</p>
+
+        <div class="F25_rate-wrap F25_flex F25_fadein-up">
+          <div class="F25_left">
+            <p class="F25_rate-num F25_font2">
+              <span>0</span>%
+            </p>
+            <p class="F25_rate-text F25_font3">saç dolaşma ehtimalı<sup>10</sup></p>
+          </div>
+          <div class="F25_middle">
+            <i></i>
+          </div>
+          <div class="F25_right">
+            <img src="{{ 'F25_section8_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_img-sign1">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="9" class="F25_section F25_section-ninth">
+      <div class="F25_section-wrap">
+        <div class="F25_position-flex">
+          <p class="F25_ninth-title1 F25_font2 F25_fadein-up">FlatReach® 2.0</p>
+          <p class="F25_ninth-title2 F25_font2 F25_fadein-up">Ləkələrin heç şansı yoxdur, hətta mebelin altında da</p>
+          <!-- 交互动画 -->
+          <div class="F25_ninth-video-box">
+            <!-- 视频 -->
+            <div class="F25_video-box">
+              <video aria-label="This is a video" class="F25_full-width F25_full-height" autoplay muted loop webkit-playsinline="true" playsinline="true">
+                <source src="https://cdn.shopify.com/videos/c/o/v/6b270d63a3d544bb8df85758b66bd42e.mp4"/>
+              </video>
+            </div>
+            <!-- 文字 -->
+            <div class="F25_video-text">
+              <span class="F25_length F25_font2">12.5cm</span>
+              <span class="F25_angle F25_font2">0°</span>
+            </div>
+          </div>
+    
+          <p class="F25_ninth-desc F25_font3 F25_fadein-up">Cəmi 12,5 sm hündürlüklü alçaq konstruksiya<sup>11</sup> sayəsində dar məkanlarda asanlıqla manevr edin. Əyilmə bucağı 0° olduqda belə tam sorma gücü saxlanılır. Ultra alçaq profil hər küncə çataraq toza heç bir şans qoymur.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="10" class="F25_section F25_section-tenth">
+      <div class="F25_section-wrap">
+        <div class="F25_left">
+          <img class="F25_EQ-PC" src="{{ 'F25_section10_img1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+          <img class="F25_EQ-MOB" src="{{ 'F25_section10_img1_m.jpg' | file_img_url: 'master' }}" alt="This is a image">
+        </div>
+        <div class="F25_right">
+          <p class="F25_right-title1 F25_font2 F25_fadein-up">Ağıllı DirTect® sensoru</p>
+          <p class="F25_right-title2 F25_font2 F25_fadein-up">Daha ağıllı cihaz — daha üstün təmizlik</p>
+          <div class="F25_section-line-wrap">
+            <div class="F25_section-line"></div>
+          </div>
+          <p class="F25_right-desc F25_font3 F25_fadein-up">Ağıllı sensor real vaxtda çirklənmə səviyyəsini müəyyən edir və müxtəlif səthlərdə optimal təmizləmə üçün təmizləmə intensivliyini avtomatik tənzimləyir. *</p>
+
+          <div class="F25_table-box F25_fadein-up10">
+            <p class="F25_table-title F25_font4">təmizləmə səviyyəsi</p>
+            <div class="F25_table">
+              <div class="F25_table-item">
+                <div class="F25_item F25_item1">
+                  <img src="{{ 'F25_section10_icon4.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon">
+                </div>
+                <div class="F25_item F25_item2"></div>
+                <div class="F25_item F25_item3"></div>
+                <div class="F25_item F25_item4"></div>
+                <div class="F25_item F25_item5"></div>
+              </div>
+              <div class="F25_table-item">
+                <div class="F25_item F25_item1">
+                  <img src="{{ 'F25_section10_icon3.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon">
+                </div>
+                <div class="F25_item F25_item2"></div>
+                <div class="F25_item F25_item3"></div>
+                <div class="F25_item F25_item4"></div>
+                <div class="F25_item F25_item5"></div>
+              </div>
+              <div class="F25_table-item">
+                <div class="F25_item F25_item1">
+                  <img src="{{ 'F25_section10_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon">
+                </div>
+                <div class="F25_item F25_item2"></div>
+                <div class="F25_item F25_item3"></div>
+                <div class="F25_item F25_item4"></div>
+                <div class="F25_item F25_item5"></div>
+              </div>
+              <div class="F25_table-item F25_table-item4">
+                <div class="F25_item F25_item1">
+                  <img src="{{ 'F25_section10_icon1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon F25_icon4">
+                </div>
+                <div class="F25_item F25_item2">
+                  <span>1</span>
+                </div>
+                <div class="F25_item F25_item3">
+                  <span>2</span>
+                </div>
+                <div class="F25_item F25_item4">
+                  <span>3</span>
+                </div>
+                <div class="F25_item F25_item5">
+                  <span>4</span>
+                  <em>...</em>
+                  <p>Çirklənmə səviyyəsi</p>
+                </div>
+              </div>
+
+            </div>
+            <!-- 上升曲线 SVG -->
+            <div class="F25_svg-box">
+              <svg id="tenth-line" width="364" height="201" viewBox="0 0 364 201" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 198C96 198 279 162 361 3" stroke="url(#paint0_linear_550_696)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="paint0_linear_550_696" x1="331" y1="118.5" x2="48.1047" y2="203.208" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#E71F3B"/>
+                    <stop offset="1" stop-color="#4B2FFF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+
+          <p class="F25_tips F25_font3 F25_fadein-up">* Roborock F25 və Roborock F25 ACE modellərində mövcuddur.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="11" class="F25_section F25_section-eleventh">
+      <div class="F25_section-wrap">
+        <div class="F25_img-box">
+          <img class="F25_EQ-PC" src="{{ 'F25_section11_img1.png' | file_img_url: 'master' }}" alt="This is a image">
+          <img class="F25_EQ-MOB" src="{{ 'F25_section11_img1_m.png' | file_img_url: 'master' }}" alt="This is a image">
+        </div>
+        <div class="F25_text-box">
+          <p class="F25_text-title1 F25_font2 F25_fadein-up">Yuyucu vasitə üçün avtomatik dozator</p>
+          <p class="F25_text-title2 F25_font2 F25_fadein-up">Daha ağıllı cihaz — daha üstün təmizlik</p>
+          <div class="F25_section-line-wrap">
+            <div class="F25_section-line"></div>
+          </div>
+          <p class="F25_text-desc F25_font3 F25_fadein-up">Avtomatik dozator lazım olan miqdarı dəqiq ölçür və yuyucu vasitəni bir doldurma ilə 30 günədək<sup>12</sup> qayğısız təmizləmə təmin edir. *</p>
+          <p class="F25_tips F25_font3 F25_fadein-up">* Roborock F25 ALT və Roborock F25 ACE modellərində mövcuddur.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="12" class="F25_section F25_section-twelfth">
+      <video aria-label="This is a video" class="F25_twelfth-video F25_full-width F25_fadein-up F25_EQ-PC" autoplay muted loop webkit-playsinline="true" playsinline="true">
+        <source src="https://cdn.shopify.com/videos/c/o/v/09f94eafa10d4284a0e19089faec6252.mp4"/>
+      </video>
+      <video aria-label="This is a video" class="F25_twelfth-video F25_full-width F25_fadein-up F25_EQ-MOB" autoplay muted loop webkit-playsinline="true" playsinline="true">
+        <source src="https://cdn.shopify.com/videos/c/o/v/c4530b8e52744317bfa32f84dc756289.mp4"/>
+      </video>
+
+      <div class="F25_right">
+        <p class="F25_right-title1 F25_font2 F25_fadein-up">Proaktiv özünü yuma</p>
+        <p class="F25_right-title2 F25_font2 F25_fadein-up">İsti su ilə özünü yuma və qurutma funksiyalı dok stansiyası indi daha ağıllıdır</p>
+        <div class="F25_section-line-wrap">
+          <div class="F25_section-line"></div>
+        </div>
+        <p class="F25_right-desc F25_font3 F25_fadein-up">F25 seriyasında DirTect® modulu istifadə olunur: o, təmizləmə zamanı suyun çirklənmə səviyyəsini müəyyən edir və cihazı dok stansiyasına yerləşdirməzdən əvvəl özünü təmizləmənin lazım olub-olmadığını qiymətləndirir. * </p>
+        <p class="F25_tips F25_font3 F25_fadein-up">* Proaktiv özünü yuma Roborock F25 və Roborock F25 ACE modellərində mövcuddur. F25 seriyasının digər modelləri isə dok stansiyasına yerləşdirildikdən sonra aktivləşən avtomatik özünü təmizləmə funksiyası ilə təchiz olunub.</p>
+      </div>
+
+      <div class="F25_divider F25_EQ-MOB"></div>
+    </section>
+
+    <section data-section="13" class="F25_section F25_section-thirteenth">
+      <div class="F25_sticky-box">
+        <div class="F25_flex-box">
+          <p class="F25_section-title F25_font2 F25_thirteenth-title">Maneəsiz <span>hərəkət</span></p>
+          <div class="F25_section-title-line-wrap">
+            <div class="F25_section-title-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="F25_section-wrap">
+        <div class="F25_divider F25_EQ-PC"></div>
+        <div class="F25_left F25_EQ-PC">
+          <div class="F25_video-box">
+            <video aria-label="This is a video" class="F25_full-width" autoplay muted webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/0a763fddcc0f4480b0464bf36b3a8649.mp4"/>
+            </video>
+          </div>
+        </div>
+        <div class="F25_right">
+          <div class="F25_item">
+            <video aria-label="This is a video" class="F25_full-width" autoplay muted loop webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/8f7506dcce084c69a4aa40c5604052fe.mp4"/>
+            </video>
+            <div class="F25_item-text">
+              <p class="F25_item-title F25_font2 F25_fadein-up">AI ilə SlideTech 2.0 təkərləri sayəsində hamar manevr</p>
+              <div class="F25_section-line-wrap">
+                <div class="F25_section-line"></div>
+              </div>
+              <p class="F25_item-desc F25_font3 F25_fadein-up">Hər təkəri ayrıca idarə edən iki fırçasız mühərriklə tamamlanan SlideTech 2.0 təkərləri ani reaksiyalı ultra-hamar manevr təmin edir. Beləliklə, tozsoranı irəli itələsəniz də, geri çəksəniz də dönüşlər maksimum hamar olur. * </p>
+              <p class="F25_item-tips F25_font3 F25_fadein-up">* Roborock F25 ALT və Roborock F25 ACE modellərində mövcuddur.</p>
+            </div>
+          </div>
+          <div class="F25_item">
+            <video aria-label="This is a video" class="F25_full-width" autoplay muted loop webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/48744b9dd28c4425a83bd66c60b0eec9.mp4"/>
+            </video>
+            <div class="F25_item-text">
+              <p class="F25_item-title F25_font2 F25_fadein-up">Kiçik dəyişiklik — böyük yaxşılaşma</p>
+              <div class="F25_section-line-wrap">
+                <div class="F25_section-line"></div>
+              </div>
+              <p class="F25_item-desc F25_font3 F25_fadein-up">Aşağı yerləşdirilmiş su çəni və 70° dönmə imkanı mebelin və maneələrin ətrafında asan hərəkət etməyə şərait yaradır və daha hamar, daha səmərəli təmizləmə təmin edir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section data-section="14" class="F25_section F25_section-fourteenth">
+      <div class="F25_section-title-box">
+        <div class="F25_sticky-box">
+          <div class="F25_flex-box">
+            <p class="F25_section-title F25_font2 F25_fourteenth-title"><span>Unudun</span> çirkli işi</p>
+            <div class="F25_section-title-line-wrap">
+              <div class="F25_section-title-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="F25_section-wrap">
+        <div class="F25_fourteenth-video-box">
+          <video aria-label="This is a video" class="F25_full-width F25_full-height F25_EQ-PC" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'F25_section14_video_1.mp4' | file_url   }}"/>
+          </video>
+          <video aria-label="This is a video" class="F25_full-width F25_full-height F25_EQ-MOB" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'F25_section14_video_1_m.mp4' | file_url   }}"/>
+          </video>
+
+          <!-- 图标 -->
+          <img src="{{ 'F25_section14_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon-sign F25_fadein-up F25_EQ-PC">
+          <img src="{{ 'F25_section14_sign1_m.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_icon-sign F25_fadein-up F25_EQ-MOB">
+        </div>
+
+        <!-- 文案描述 -->
+        <div class="F25_fourteenth-text-box F25_fadein-up">
+          <div class="F25_section-line-wrap">
+            <div class="F25_section-line"></div>
+          </div>
+          <div class="F25_fourteenth-text F25_font3">Ağıllı isti su ilə özünü yuma və qurutma funksiyası sayəsində misilsiz təmizlik. Tam hermetik dok stansiyası qurutma prosesini optimallaşdırır, ağıllı texnologiyalar isə F25 seriyası modelləri üçün özünü təmizləməyə ehtiyacı əvvəlcədən proqnozlaşdırır.</div>
+        </div>
+
+        <!-- 数据部分 -->
+        <div class="F25_fourteenth-data-box F25_fadein-up">
+          <!-- 1 -->
+          <div class="F25_data-item">
+            <div class="F25_data-p-box">
+              <p class="F25_data-p F25_font2">90 °C<sup style='font-size:0.3em;top:-10px'>13</sup></p>
+            </div>
+            <p class="F25_desc-p F25_font3">İsti hava ilə özünü qurutma və isti su ilə özünü yuma</p>
+
+            <div class="F25_divider"></div>
+          </div>
+          <!-- 2 -->
+          <div class="F25_data-item">
+            <div class="F25_data-p-box">
+              <p class="F25_data-p F25_font2">5 dəqiqə</p>
+            </div>
+            <p class="F25_desc-p F25_font3">Sürətli qurutma</p>
+
+            <div class="F25_divider F25_EQ-PC"></div>
+          </div>
+          <!-- 3 -->
+          <div class="F25_data-item F25_EQ-PC">
+            <p class="F25_data-p F25_font2">99.99 %<sup style='font-size:0.3em;top:-10px'>14</sup></p>
+            <p class="F25_desc-p F25_font3">Bakteriyaların 99,99%-nin aradan qaldırılması</p>
+
+            <div class="F25_divider"></div>
+          </div>
+
+          <!-- 4 -->
+          <div class="F25_data-item F25_EQ-PC">
+            <p class="F25_data-p F25_font2">Çoxmərhələli</p>
+            <p class="F25_desc-p F25_font3">Ayırma sistemi</p>
+          </div>
+        </div>
+
+        <div class="F25_EQ-MOB">
+          <div class="F25_fourteenth-data-box F25_fadein-up">
+            <!-- 3 -->
+            <div class="F25_data-item">
+              <p class="F25_data-p F25_font2">99.99 %<sup style='font-size:0.3em;top:-10px'>14</sup></p>
+              <p class="F25_desc-p F25_font3">Bakteriyaların 99,99%-nin aradan qaldırılması</p>
+
+              <div class="F25_divider"></div>
+            </div>
+    
+            <!-- 4 -->
+            <div class="F25_data-item">
+              <p class="F25_data-p F25_font2">Çoxmərhələli</p>
+              <p class="F25_desc-p F25_font3">Ayırma sistemi</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="15" class="F25_section F25_section-fifteenth">
+      <div class="F25_section-wrap">
+        <p class="F25_section-title F25_font2">İstifadəsi intuitiv olan <br>interfeys və çevik parametrlər</p>
+        <div class="F25_section-title-line-wrap">
+          <div class="F25_section-title-line"></div>
+        </div>
+
+        <!-- 1 -->
+        <div class="F25_custom-wrap F25_custom1-wrap">
+          <div class="F25_left F25_fadein-up">
+            <img class="F25_EQ-PC" src="{{ 'F25_section15_bg1.png' | file_img_url: 'master' }}" alt="This is a image">
+            <img class="F25_EQ-MOB" src="{{ 'F25_section15_bg1_m.png' | file_img_url: 'master' }}" alt="This is a image">
+
+            <p class="F25_font2">Səsli <br>bildiriş</p>
+          </div>
+          <div class="F25_right">
+            <!-- PC显示 -->
+            <div class="F25_EQ-PC">
+              <p class="F25_label F25_font3 F25_fadein-up">
+                <span>Avto</span>
+              </p>
+            </div>
+            <div class="F25_EQ-PC">
+              <p class="F25_label F25_font3 F25_fadein-up">
+                <span>Təmizləyici rulonlar</span>
+              </p>
+            </div>
+            <div class="F25_EQ-PC">
+              <p class="F25_label F25_font3 F25_fadein-up">
+                <span>Çirkli su çənini boşaldın</span>
+              </p>
+            </div>
+
+            <!-- MOB显示 -->
+            <div class="F25_EQ-MOB">
+              <div class="F25_flex">
+                <p class="F25_label F25_font3 F25_fadein-up">
+                  <span>Avto</span>
+                </p>
+                <p class="F25_label F25_font3 F25_fadein-up">
+                  <span>Təmizləyici rulonlar</span>
+                </p>
+              </div>
+              <div class="F25_flex">
+                <p class="F25_label F25_font3 F25_fadein-up">
+                  <span>Çirkli su çənini boşaldın</span>
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <p class="F25_desc F25_font3 F25_fadein-up">Rahat səsli bildirişlər vasitəsilə vaxtında bildirişləri və yeniləmələri alın — tozsoranın üzərində vəziyyəti yoxlamadan həmişə hər şeydən xəbərdar olun.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="F25_custom-wrap F25_custom2-wrap F25_fadein-up">
+          <img src="//roborock.com.ru/cdn/shop/files/F25_section15_bg2.png?v=6718733243104024346" alt="This is a image" class="F25_custom-bg F25_EQ-PC">
+          <img src="//roborock.com.ru/cdn/shop/files/F25_section15_bg2_m.png?v=17084361027431154851" alt="This is a image" class="F25_custom-bg F25_EQ-MOB">
+
+          <img src="//roborock.com.ru/cdn/shop/files/F25_section15_custom_icon1.png?v=6506594544495992546" alt="This is a image" class="F25_custom2-icon-m F25_EQ-MOB">
+
+          <div class="F25_custom-text-box-bg F25_EQ-PC"></div>
+
+          <div class="F25_custom-text-box">
+            <p class="F25_custom-title F25_font2">Vəziyyəti yoxlama ekranı</p>
+            <div class="F25_section-line-wrap">
+              <div class="F25_section-line"></div>
+            </div>
+            <p class="F25_custom-desc F25_font3">Tozsoranın işini izləyin və parametrlərini sadəcə ekrana qısa baxışla yoxlayın.</p>
+
+            <img src="{{ 'F25_section15_custom_icon1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_custom2-icon F25_EQ-PC">
+          </div>
+
+        </div>
+
+        <!-- 3 -->
+        <div class="F25_custom-wrap F25_custom3-wrap F25_fadein-up">
+          <img src="{{ 'F25_section15_bg3.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_custom-bg F25_EQ-PC">
+          <img src="{{ 'F25_section15_bg3_m.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_custom-bg F25_EQ-MOB">
+
+          <img src="{{ 'F25_section15_custom_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_custom3-icon-m F25_EQ-MOB">
+
+          <div class="F25_custom-text-box-bg F25_EQ-PC"></div>
+
+          <div class="F25_custom-text-box">
+            <p class="F25_custom-title F25_font2">Tətbiqin fərdiləşdirilməsi <br>bir toxunuşla*</p>
+            <div class="F25_section-line-wrap">
+              <div class="F25_section-line"></div>
+            </div>
+            <p class="F25_custom-desc F25_font3">İstənilən yerdən istifadə oluna bilən tətbiqin fərdiləşdirilməsi sayəsində parametrləri və üstünlükləri asanlıqla qurun. Təmizliyiniz heç vaxt bu qədər fərdiləşdirilmiş olmamışdı.</p>
+            <img src="{{ 'F25_section15_custom_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_custom3-icon F25_EQ-PC">
+            <p class="F25_custom-tips F25_font3">* Roborock F25 ACE modelində mövcuddur.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="16" class="F25_section F25_section-compare F25_EQ-PC">
+      <div class="F25_section-wrap">
+        <p class="F25_section-title F25_font2 F25_fadein-up">Müqayisə et</p>
+
+        <!-- 数据对比 -->
+        <div class="F25_compare-box F25_fadein-up">
+          <!-- Roborock F25 RT -->
+          {% if section.settings.show_F25_RT %}
+          <div class="F25_compare-item">
+            <div class="F25_item-top">
+              <img src="{{ 'F25_section_compare_F25_RT.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25 RT</p>
+              <div class="F25_divider"></div>
+
+              {% if section.settings.open_purchase_F25_RT %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-RT" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_RT }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_RT }}"><button class="F25_buy-now F25_font3">{{ section.settings.btn_text_F25_RT }}</button></a>
+              {% endif %}
+            </div>
+            <div class="F25_item-text F25_font3">
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>4.0kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>330 × 316 × 1157</p></div>
+              <div><p>Çirkli su çəninin həcmi<br>720 ml</p></div>
+              <div><p>-</p></div>
+              <div><p>Təmiz su çəninin həcmi<br>870 ml</p></div>
+              <div><p>Akkumulyatorla işləmə müddəti 40 dəq<br>(enerji qənaət rejimi)</p></div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock F25 LT -->
+          {% if section.settings.show_F25_LT %}
+          <div class="F25_compare-item">
+            <div class="F25_item-top">
+              <img src="{{ 'F25_section_compare_F25_LT.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25 LT</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_LT %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-LT" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_LT }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_LT }}"><button class="F25_buy-now F25_font3">{{ section.settings.btn_text_F25_LT }}</button></a>
+              {% endif %}
+            </div>
+            <div class="F25_item-text">
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>4.2kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>330 × 316 × 1157</p></div>
+              <div><p>Çirkli su çəninin həcmi<br>720 ml</p></div>
+              <div><p>-</p></div>
+              <div><p>Təmiz su çəninin həcmi<br>870 ml</p></div>
+              <div><p>Akkumulyatorla işləmə müddəti 60 dəq<br>(enerji qənaət rejimi)</p></div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock F25 -->
+          {% if section.settings.show_F25 %}
+          <div class="F25_compare-item">
+            <div class="F25_item-top">
+              <img src="{{ 'F25_section_compare_F25.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25 %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25 }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25 }}"><button class="F25_buy-now F25_font3">{{ section.settings.btn_text_F25 }}</button></a>
+              {% endif %}
+            </div>
+            <div class="F25_item-text">
+              <div><p>Ağıllı <br>DirTect® sensoru</p></div>
+              <div><p>-</p></div>
+              <div><p>Proaktiv özünü yuma</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>4.2kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>330 × 316 × 1157</p></div>
+              <div><p>Çirkli su çəninin həcmi<br>720 ml</p></div>
+              <div><p>-</p></div>
+              <div><p>Təmiz su çəninin həcmi<br>870 ml</p></div>
+              <div><p>Akkumulyatorla işləmə müddəti 60 dəq<br>(enerji qənaət rejimi)</p></div>
+            </div>
+          </div>
+          {% endif %}
+          
+          <!-- Roborock F25 ALT -->
+          {% if section.settings.show_F25_ALT %}
+          <div class="F25_compare-item">
+            <div class="F25_item-top">
+              <img src="{{ 'F25_section_compare_F25_ALT.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25 ALT</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_ALT %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-ALT" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_ALT }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_ALT }}"><button class="F25_buy-now F25_font3">{{ section.settings.btn_text_F25_ALT }}</button></a>
+              {% endif %}
+            </div>
+            <div class="F25_item-text">
+              <div><p>-</p></div>
+              <div><p>Yuyucu vasitə üçün avtomatik dozator</p></div>
+              <div><p>-</p></div>
+              <div><p>SlideTech 2.0</p></div>
+              <div><p>-</p></div>
+              <div><p>4.7kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>352 × 316 × 1157</p></div>
+              <div><p>Çirkli su çəninin həcmi<br>720 ml</p></div>
+              <div><p>Yuyucu vasitə çəninin həcmi<br>100 ml</p></div>
+              <div><p>Təmiz su çəninin həcmi<br>740 ml</p></div>
+              <div><p>Akkumulyatorla işləmə müddəti 60 dəq<br>(enerji qənaət rejimi)</p></div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock F25 ACE -->
+          {% if section.settings.show_F25_ACE %}
+          <div class="F25_compare-item">
+            <div class="F25_item-top">
+              <img src="{{ 'F25_section_compare_F25_ACE.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25 ACE</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_ACE %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-ACE" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_ACE }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_ACE }}"><button class="F25_buy-now F25_font3">{{ section.settings.btn_text_F25_ACE }}</button></a>
+              {% endif %}
+            </div>
+            <div class="F25_item-text">
+              <div><p>Ağıllı <br>DirTect® sensoru</p></div>
+              <div><p>Yuyucu vasitə üçün avtomatik dozator</p></div>
+              <div><p>Proaktiv özünü yuma</p></div>
+              <div><p>SlideTech 2.0</p></div>
+              <div><p>Tətbiqin fərdiləşdirilməsi</p></div>
+              <div><p>4.7kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>352 × 316 × 1157</p></div>
+              <div><p>Çirkli su çəninin həcmi<br>720 ml</p></div>
+              <div><p>Yuyucu vasitə çəninin həcmi<br>100 ml</p></div>
+              <div><p>Təmiz su çəninin həcmi<br>740 ml</p></div>
+              <div><p>Akkumulyatorla işləmə müddəti 60 dəq<br>(enerji qənaət rejimi)</p></div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock F25 Combo -->
+          {% if section.settings.show_F25_Combo %}
+          <div class="F25_compare-item">
+            <div class="F25_item-top">
+              <img src="{{ 'F25_section_compare_F25_Combo.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">error</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_Combo %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-Combo" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_Combo }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_Combo }}"><button class="F25_buy-now F25_font3">{{ section.settings.btn_text_F25_Combo }}</button></a>
+              {% endif %}
+            </div>
+            <div class="F25_item-text">
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="16-1" class="F25_section F25_section-compare-mob F25_EQ-MOB">
+      <div class="F25_section-wrap">
+        <p class="F25_section-title F25_font2 F25_fadein-up">Müqayisə et</p>
+
+        <!-- 数据对比 -->
+        <div class="F25_compare-box F25_fadein-up">
+          <div class="F25_left">
+            <!-- Roborock F25 RT -->
+            {% if section.settings.show_F25_RT %}
+            <div>
+              <img src="{{ 'F25_section_compare_F25_RT.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25 RT</p>
+              <div class="F25_divider"></div>
+
+              {% if section.settings.open_purchase_F25_RT %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-RT" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_RT }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_RT }}"><button class="F25_buy-now">{{ section.settings.btn_text_F25_RT }}</button></a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 LT -->
+            {% if section.settings.show_F25_LT %}
+            <div>
+              <img src="{{ 'F25_section_compare_F25_LT.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25 LT</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_LT %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-LT" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_LT }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_LT }}"><button class="F25_buy-now">{{ section.settings.btn_text_F25_LT }}</button></a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 -->
+            {% if section.settings.show_F25 %}
+            <div>
+              <img src="{{ 'F25_section_compare_F25.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25 %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25 }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25 }}"><button class="F25_buy-now">{{ section.settings.btn_text_F25 }}</button></a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 ALT -->
+            {% if section.settings.show_F25_ALT %}
+            <div>
+              <img src="{{ 'F25_section_compare_F25_ALT.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25 ALT</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_ALT %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-ALT" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_ALT }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_ALT }}"><button class="F25_buy-now">{{ section.settings.btn_text_F25_ALT }}</button></a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 ACE -->
+            {% if section.settings.show_F25_ACE %}
+            <div>
+              <img src="{{ 'F25_section_compare_F25_ACE.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">Roborock F25 ACE</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_ACE %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-ACE" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_ACE }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_ACE }}"><button class="F25_buy-now">{{ section.settings.btn_text_F25_ACE }}</button></a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 Combo -->
+            {% if section.settings.show_F25_Combo %}
+            <div>
+              <img src="{{ 'F25_section_compare_F25_Combo.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_item-img">
+              <p class="F25_compare-name F25_font2">error</p>
+              <div class="F25_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_Combo %}
+                <button class="F25_buy-now F25_font3 purchase-sales-channel-btn" product-name="F25-Combo" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_Combo }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_Combo }}"><button class="F25_buy-now">{{ section.settings.btn_text_F25_Combo }}</button></a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+          </div>
+          <div class="F25_right">
+            <!-- Roborock F25 RT -->
+            {% if section.settings.show_F25_RT %}
+            <div class="F25_item-text F25_font3">
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>4.0kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>330 * 316 * 1157</p></div>
+              <div><p>Çirkli su çəninin tutumu<br>720ml</p></div>
+              <div><p>-</p></div>
+              <div><p>Təmiz su çəninin tutumu<br>870 ml</p></div>
+              <div><p>Akkumulyatorla iş müddəti 40 dəq<br>(qənaət rejimi)</p></div>
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 LT -->
+            {% if section.settings.show_F25_LT %}
+            <div class="F25_item-text">
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>4.2kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>330 * 316 * 1157</p></div>
+              <div><p>Çirkli su çəninin tutumu<br>720ml</p></div>
+              <div><p>-</p></div>
+              <div><p>Təmiz su çəninin tutumu<br>870 ml</p></div>
+              <div><p>Akkumulyatorla iş müddəti 60 dəq<br>(qənaət rejimi)</p></div>
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 -->
+            {% if section.settings.show_F25 %}
+            <div class="F25_item-text">
+              <div><p>Ağıllı <br>DirTect® sensoru</p></div>
+              <div><p>-</p></div>
+              <div><p>Proaktiv özünü yuma</p></div>
+              <div><p>-</p></div>
+              <div><p>-</p></div>
+              <div><p>4.2kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>330 * 316 * 1157</p></div>
+              <div><p>Çirkli su çəninin tutumu<br>720ml</p></div>
+              <div><p>-</p></div>
+              <div><p>Təmiz su çəninin tutumu<br>870 ml</p></div>
+              <div><p>Akkumulyatorla iş müddəti 60 dəq<br>(qənaət rejimi)</p></div>
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 ALT -->
+            {% if section.settings.show_F25_ALT %}
+            <div class="F25_item-text">
+              <div><p>-</p></div>
+              <div><p>Avtomatik yuyucu vasitə dozatoru</p></div>
+              <div><p>-</p></div>
+              <div><p>SlideTech 2.0</p></div>
+              <div><p>-</p></div>
+              <div><p>4.7kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>352 * 316 * 1157</p></div>
+              <div><p>Çirkli su çəninin tutumu<br>720ml</p></div>
+              <div><p>Yuyucu vasitə çəninin tutumu<br>100 ml</p></div>
+              <div><p>Təmiz su çəninin tutumu<br>740 ml</p></div>
+              <div><p>Akkumulyatorla iş müddəti 60 dəq<br>(qənaət rejimi)</p></div>
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 ACE -->
+            {% if section.settings.show_F25_ACE %}
+            <div class="F25_item-text">
+              <div><p>Ağıllı <br>DirTect® sensoru</p></div>
+              <div><p>Avtomatik yuyucu vasitə dozatoru</p></div>
+              <div><p>Proaktiv özünü yuma</p></div>
+              <div><p>SlideTech 2.0</p></div>
+              <div><p>Tətbiqin fərdiləşdirilməsi</p></div>
+              <div><p>4.7kg</p></div>
+              <div><p>Ölçülər (dok stansiyası ilə)<br>352 * 316 * 1157</p></div>
+              <div><p>Çirkli su çəninin tutumu<br>720ml</p></div>
+              <div><p>Yuyucu vasitə çəninin tutumu<br>100 ml</p></div>
+              <div><p>Təmiz su çəninin tutumu<br>740 ml</p></div>
+              <div><p>Akkumulyatorla iş müddəti 60 dəq<br>(qənaət rejimi)</p></div>
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 Combo -->
+            {% if section.settings.show_F25_Combo %}
+            <div class="F25_item-text">
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+              <div><p>error</p></div>
+            </div>
+            {% endif %}
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="17" class="F25_section F25_album-cart">
+      <div class="F25_album">
+        <h3 class="F25_album-title">Fotoqalereya</h3>
+        <div class="F25_album-swiper">
+          <div class="swiper F25_albumSwiper" id="albumSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_1.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_1.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_2.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_2.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_3.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_3.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_4.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_4.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_5.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_5.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_6.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_6.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_7.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_7.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_8.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_8.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_9.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_9.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_10.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_10.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_11.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_11.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_12.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_12.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_13.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_13.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_14.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_14.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_15.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_15.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_16.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_16.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_17.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_17.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_section15_image_18.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_section15_image_18.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="18" class="F25_section F25_notes-container">
+      <p><span style='font-size:1.3em'>*</span> Şəkillər və videolar yalnız məlumat məqsədləri üçün verilib; faktiki məhsul bir qədər fərqlənə bilər.</p>
+      <p><span>1.</span> İstehsalçı tərəfindən IEC 62885-2:2021/5.11 standartlarına uyğun aparılmış daxili sınağın nəticələrinə əsasən.</p>
+      <p><span>2.</span> TÜV SÜD şirkəti tərəfindən standart təmizləmə rejimində Staphylococcus aureus (qızılı stafilokokk), Candida albicans (mayaabənzər göbələklər) və Escherichia coli (bağırsaq çöpcüyü) bakteriyaları üzərində aparılmış sınağın nəticələri döşəmədəki bakteriyaların 99,99 %-dən çoxunun effektiv şəkildə aradan qaldırıldığını göstərmişdir. Hesabat nömrəsi: 704012406928-00. Faktiki nəticələr ev mühitinin şərtlərindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>3.</span> İstehsalçı tərəfindən aparılmış daxili sınağa əsasən.</p>
+      <p><span>4.</span> İstehsalçı tərəfindən aparılmış daxili sınağa əsasən.</p>
+      <p><span>5.</span> İstehsalçı tərəfindən aparılmış daxili sınağa əsasən.</p>
+      <p><span>6.</span> İstehsalçı tərəfindən aparılmış daxili sınağa əsasən.</p>
+      <p><span>7.</span> İstehsalçı tərəfindən qənaət rejimində aparılmış daxili sınağın nəticələrinə əsasən. Qənaət rejimində akkumulyatorla iş müddəti 40 dəqiqə olan Roborock F25 RT istisna olmaqla bütün cihazlara aiddir.</p>
+      <p><span>8.</span> İstehsalçı tərəfindən qənaət rejimində aparılmış daxili sınağın nəticələrinə əsasən. Qənaət rejimində akkumulyatorun bir doldurulması ilə təmizlik sahəsi 300 kv. m olan Roborock F25 RT istisna olmaqla bütün cihazlara aiddir.</p>
+      <p><span>9.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılıdır.</p>
+      <p><span>10.</span> Məlumat mənbələri SGS şirkəti və Roborock-un daxili sınaqlarıdır. SGS sınaq şəraitində döşəmə yuyan tozsoranın saç dolaşdırma səviyyəsi dörd iş rejiminin hamısında 0 % olmuşdur. Roborock-un daxili sınaqlarında isə 30 sm uzunluğunda 200 pryad quru və nəm saçdan istifadə edildikdə saç dolaşdırma səviyyəsi yenə də 0 % olmuşdur. Faktiki nəticələr ətraf mühit amillərindən asılıdır.</p>
+      <p><span>11.</span> İstehsalçı tərəfindən aparılmış daxili sınağa əsasən. Faktiki nəticələr ətraf mühit amillərindən asılıdır.</p>
+      <p><span>12.</span> İstehsalçı tərəfindən aparılmış daxili sınağa əsasən. Təmizləmə məhlulu çəni tam doldurulduqda, tozsoran gündə bir dəfə istifadə edildiyi sınaq şəraitində yenidən doldurmaya ehtiyac olmadan 30 günədək işləyə bilər. Faktiki istifadə ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>13.</span> Daxili sınaqlara əsasən. Özünü təmizləmə temperaturu suyun temperaturuna deyil, isti suya üfürülən isti havanın temperaturuna aiddir. Faktiki nəticələr xarici şərtlərdən asılı olaraq fərqlənə bilər.</p>
+      {% if language != 'zh-HK' %}
+      <p><span>14.</span> TUV SÜD şirkəti tərəfindən standart özünü təmizləmə rejimində Staphylococcus aureus (qızılı stafilokokk), Candida albicans (mayaabənzər göbələklər) və Escherichia coli (bağırsaq çöpcüyü) bakteriyaları üzərində aparılmış sınağın nəticələri rulonda bakteriyaların 99,99 %-dən çoxunun effektiv şəkildə aradan qaldırıldığını göstərmişdir. Hesabat nömrəsi: 704012406928-00. Faktiki nəticələr ev mühitinin şərtlərindən asılı olaraq fərqlənə bilər.</p>
+      {% endif %}
+    </section>
+  </div>
+  <div class="F25_full_screen_video">
+    <button type="button" class="F25_video-close F25_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="F25_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="F25_full_video" role="document">
+      <div class="F25_modal-body">
+        <div class="F25_embed-responsive F25_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="F25_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% schema %}
+    {
+      "name": "page",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "showPurchase",
+          "label": "Show purchase btn",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "purchaseText",
+          "label": "purchase btn text",
+          "default": "Buy Now"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_recommend",
+          "label": "Show recommend navigation",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "recommend_product_title",
+          "label": "Recommend product title",
+          "default": "Roborock F25"
+        },
+        {
+          "type": "text",
+          "id": "recommend_product_btn",
+          "label": "Recommend product button",
+          "default": "Buy now"
+        },
+        {
+        "type": "checkbox",
+        "id": "showYoutubeVideo",
+        "label": "Show Youtube Video",
+        "default": false
+        },
+        {
+          "type": "text",
+          "id": "youtubeVideoId",
+          "label": "youtubeVideoId",
+          "default": "youtubeVideo Id"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_F25_RT",
+          "label": "show F25 RT",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase_F25_RT",
+          "label": "compare btn open purchase F25 RT",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "btn_text_F25_RT",
+          "label": "compare btn text F25 RT",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_F25_RT",
+          "label": "compare btn link F25 RT"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_F25_LT",
+          "label": "show F25 LT",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase_F25_LT",
+          "label": "compare btn open purchase F25 LT",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "btn_text_F25_LT",
+          "label": "compare btn text F25 LT",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_F25_LT",
+          "label": "compare btn link F25 LT"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_F25",
+          "label": "show F25",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase_F25",
+          "label": "compare btn open purchase F25",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "btn_text_F25",
+          "label": "compare btn text F25",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_F25",
+          "label": "compare btn link F25"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_F25_ALT",
+          "label": "show F25 ALT",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase_F25_ALT",
+          "label": "compare btn open purchase F25 ALT",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "btn_text_F25_ALT",
+          "label": "compare btn text F25 ALT",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_F25_ALT",
+          "label": "compare btn link F25 ALT"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_F25_ACE",
+          "label": "show F25 ACE",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase_F25_ACE",
+          "label": "compare btn open purchase F25 ACE",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "btn_text_F25_ACE",
+          "label": "compare btn text F25 ACE",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_F25_ACE",
+          "label": "compare btn link F25 ACE"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_F25_Combo",
+          "label": "show F25 Combo",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase_F25_Combo",
+          "label": "compare btn open purchase F25 Combo",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "btn_text_F25_Combo",
+          "label": "compare btn text F25 Combo",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_F25_Combo",
+          "label": "compare btn link F25 Combo"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "recommend_product",
+          "name": "Recommend product",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Recommend product"
+            },
+            {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Product image",
+              "info": "180 x 180.jpg recommended"
+            },
+            {
+              "type": "text",
+              "id": "product_name",
+              "label": "Product name"
+            },
+            {
+              "type": "text",
+              "id": "product_class_name_prefix",
+              "label": "Product class name prefix for SEO"
+            }, {
+              "type": "text",
+              "id": "link1",
+              "label": "link1"
+            }, {
+              "type": "image_picker",
+              "id": "link_image1",
+              "label": "link image 1",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link2",
+              "label": "link2"
+            }, {
+              "type": "image_picker",
+              "id": "link_image2",
+              "label": "link image 2",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link3",
+              "label": "link3"
+            }, {
+              "type": "image_picker",
+              "id": "link_image3",
+              "label": "link image 3",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link4",
+              "label": "link4"
+            }, {
+              "type": "image_picker",
+              "id": "link_image4",
+              "label": "link image 4",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link5",
+              "label": "link5"
+            }, {
+              "type": "image_picker",
+              "id": "link_image5",
+              "label": "link image 5",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link6",
+              "label": "link6"
+            }, {
+              "type": "image_picker",
+              "id": "link_image6",
+              "label": "link image 6",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link7",
+              "label": "link7"
+            }, {
+              "type": "image_picker",
+              "id": "link_image7",
+              "label": "link image 7",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link8",
+              "label": "link8"
+            }, {
+              "type": "image_picker",
+              "id": "link_image8",
+              "label": "link image 8",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link9",
+              "label": "link9"
+            }, {
+              "type": "image_picker",
+              "id": "link_image9",
+              "label": "link image 9",
+              "info": "70 x 25.jpg recommended"
+            }
+          ]
+        }
+      ]
+    }
+  {% endschema %}

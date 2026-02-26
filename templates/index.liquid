@@ -1,0 +1,23 @@
+{% layout 'bootstrap' %}
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+
+<main role="main" id="root">
+
+  {{ content_for_index }}
+  
+</main>
+
+{% section 'subscription-popup' %}
+
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+{%- include 'structure-overal-data' -%}
+<script type="text/javascript">
+  var dataLayer = dataLayer || [];
+  dataLayer.push({
+      event: 'crto_homepage',
+      crto: {
+        email: ''
+      }
+  });
+</script>

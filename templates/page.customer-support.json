@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "customer-support": {
+      "type": "customer-support",
+      "settings": {
+        "vk_share": "https://vk.com/roborock_russia",
+        "show_vk": true,
+        "facebook_share": "",
+        "show_facebook": false,
+        "instagram_share": "",
+        "show_instagram": false,
+        "twitter_share": "",
+        "show_twitter": false,
+        "youtube_share": "",
+        "show_youtube": false,
+        "linkedin_share": "",
+        "show_linkedin": false,
+        "tiktok_share": "",
+        "show_tiktok": false
+      }
+    }
+  },
+  "order": [
+    "customer-support"
+  ]
+}

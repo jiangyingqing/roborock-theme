@@ -1,0 +1,166 @@
+<style>
+    @media (min-width: 752px) {
+        #multiple-sales-channel .modal-dialog{
+            max-width: 700px;
+        }
+    }
+    #multiple-sales-channel .modal-dialog .modal-body ul li .tab-btn.active{
+        color: #eb0029;
+    }
+    #multiple-sales-channel .modal-dialog .modal-body .position-flex-center{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #multiple-sales-channel .modal-dialog .modal-body .tab-content .img-fluid{
+        max-width: 140px
+    }
+</style>
+
+<div class="modal fade" id="multiple-sales-channel" tabindex="-1" role="dialog" aria-labelledby="multipleModalCenterTitleProduct" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered mx-7 mx-sm-auto pb-5 pb-sm-0" role="document">
+        <div class="modal-content border-0">
+            <button type="button" class="close-m close border border-white rounded-circle position-absolute d-none"
+                    data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <div class="modal-header justify-content-end{% if page.url == section.settings.pageQuiz %} border-bottom border-secondary py-3{% else %} border-0 p-3 d-none d-sm-flex{% endif %} position-relative">
+                <p class="modal-title h6 w-100 text-center" style="font-family: ProximaNova-Semibold;color:#000;" id="multipleModalCenterTitleProduct">{{ 's6series.where' | t }}</p>
+                <button type="button" class="close position-absolute m-0{% if page.url == section.settings.pageQuiz %} d-none d-sm-block{% endif %}" style="top: 0;right: 0;" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body d-flex no-gutters flex-column flex-sm-row justify-content-between p-0">
+                <ul class="col-12 col-sm-3 nav border-right border-secondary rounded-top overflow-hidden row no-gutters my-sm-2" id="pills-tab"
+                    role="tablist">
+                    
+                </ul>
+                <div class="col-12{% if page.url != section.settings.pageQuiz %} col-sm-9{% endif %} tab-content px-3 px-sm-0 position-flex-center" id="pills-tabContent">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    var linkLists = [] // 产品-销售渠道名字-销售渠道链接地址
+    {%- assign index = 0 -%}
+    {% comment %} console.log('=======',linklists.sales-channel.links) {% endcomment %}
+    {% for link in linklists.sales-channel.links %}
+        linkLists[{{ index }}] = {}
+        linkLists[{{ index }}].title = {{ link.title | replace: ' ' , '-' | replace: '+' , 'plus' | downcase | json }}
+        linkLists[{{ index }}].channelTitles = []
+        linkLists[{{ index }}].channelUrls = []
+        {% for channel in link.links %}
+            linkLists[{{ index }}].channelTitles.push({{ channel.title | replace: ' ' , '-' | downcase | json}})
+            linkLists[{{ index }}].channelUrls.push({{ channel.url | json}})
+        {% endfor %}
+    {%- assign index = index | plus: 1 -%}
+    {% endfor %}
+    {% comment %} console.log('linkLists',linkLists) {% endcomment %}
+
+    var salesChannelList = []
+    {%- assign index = 0 -%}
+    {% for block in section.blocks %}
+        salesChannelList[{{ index }}] = {}
+        salesChannelList[{{ index }}].title = {{ block.settings.title | replace: ' ' , '-' | downcase | json }}
+        salesChannelList[{{ index }}].image = {{ block.settings.image | img_url: 'master' | json }}
+    {%- assign index = index | plus: 1 -%}
+    {% comment %} console.log('salesChannelList',salesChannelList) {% endcomment %}
+    {% endfor %}
+
+    let productName = '' // 传过来的产品名字
+
+    var buyNowBtns = document.querySelectorAll('.multiple-purchase-sales-channel-btn');
+    for (const btn of buyNowBtns){
+        btn.addEventListener('click', function (){
+            {% comment %} console.log(btn.getAttribute('product-name')) {% endcomment %}
+            initGenerateElement(btn.getAttribute('product-name'));
+        })
+    }
+    function initGenerateElement(productName){
+        var finalList = []
+        let titleHtml = ''
+        // 左边的产品名赋值
+        for (let k = 0; k < linkLists.length; k++) {
+            let title = linkLists[k].title;
+            const isIncluded = title.toLowerCase().includes(productName.toLowerCase());
+            
+            if (isIncluded) {
+                let text = title.replaceAll('-', ' ').replace('roborock', '').replace('Plus', '+').replace('V +', 'V Plus');
+                let text_t = capitalizeEveryWord(text);
+                if (k == 0) {
+                    titleHtml += `
+                        <li class="col-6 col-sm-12 align-self-center" style="color:#000;">
+                            <div class="tab-btn h6 text-center py-3 active" data-toggle="tab" href="#${linkLists[k].title}" role="tab" id="${linkLists[k].title}-tab">${text_t}</div>
+                        </li>
+                    `
+                } else {
+                    titleHtml += `
+                        <li class="col-6 col-sm-12 align-self-center" style="color:#000;">
+                            <div class="tab-btn h6 text-center py-3" data-toggle="tab" href="#${linkLists[k].title}" role="tab" id="${linkLists[k].title}-tab">${text_t}</div>
+                        </li>
+                    `
+                }
+                finalList.push(linkLists[k])
+            }
+        }
+        document.getElementById('pills-tab').innerHTML = titleHtml;
+
+        // 左边的销售渠道赋值
+        var salesHtml = ''
+        var imagesHtml = []
+        for (var w = 0; w < finalList.length; w++) {
+            finalList[w].images = [];
+            let html1 = ''
+            for (var n = 0; n < finalList[w].channelTitles.length; n++) {  
+                let image = getSalesImage(finalList[w].channelTitles[n]);
+                finalList[w].images.push(image);
+                 html1 += `<div class="col-10 col-sm-4 p-3 position-flex-center">
+                    <a href="${finalList[w].channelUrls[n]}" target="_blank" rel="nofollow" role="link">
+                        <picture aria-label="This is a image">
+                            <img class="img-fluid lazyload" src="${image}" alt="This is a image">
+                        </picture>
+                    </a>
+                </div>`
+                finalList[w].imagesHtml = html1
+                imagesHtml.push(html1)
+            }
+            let html2 = ''
+            if (w == 0) {
+                html2 = `<div class="tab-pane fade show active" id="${finalList[w].title}" role="tabpanel" aria-labelledby="${finalList[w].title}-tab">
+                        <div class="row justify-content-around align-items-center py-3">
+                            ${finalList[w].imagesHtml}
+                        </div>
+                    </div>`
+            } else {
+                html2 = `<div class="tab-pane fade" id="${finalList[w].title}" role="tabpanel" aria-labelledby="${finalList[w].title}-tab">
+                    <div class="row justify-content-around align-items-center py-3">
+                        ${finalList[w].imagesHtml}
+                    </div>
+                </div>`
+            }
+            salesHtml = salesHtml + html2
+        }
+        document.getElementById('pills-tabContent').innerHTML = salesHtml
+    }
+
+    function capitalizeEveryWord(str) {
+        return str.replace(/\b(\w)/g, function(match, capture) {
+            return capture.toUpperCase();
+        });
+    }
+
+    function getSalesImage(sales) {
+
+        let image = ''
+        for (var i = 0; i < salesChannelList.length; i++) {
+           sales == salesChannelList[i].title ? image = salesChannelList[i].image : ''
+        }
+        return image;
+    }
+
+
+
+</script>
+

@@ -1,0 +1,1359 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'ifa-2024.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.ces.js' | asset_url }}"></script>
+
+<div class="ifa2024_product-container">
+  <!-- 模块一 Banner -->
+  <section data-section="1" class="ifa2024_section ifa2024_section-first">
+    <div class="ifa2024_basemap">
+      <picture>
+        <source srcset="{{ section.settings.bannerMobImg | img_url: 'master'  }}" media="(max-width: 751.98px)">
+        <img src="{{ section.settings.bannerPcImg | img_url: 'master' }}" alt="This is a picture" />
+      </picture>
+    </div>
+    <div class="ifa2024_text-area">
+      <div class="ifa2024_logo-box">
+        {% if section.settings.showLogoImg1%}
+        <div class="ifa2024_logo-img">
+          <img src="{{ section.settings.logoImg1 | img_url: 'master' }}" alt="This is a picture" />
+        </div>
+        {% endif %}
+        {% if section.settings.showLogoImg2 %}
+        <div class="ifa2024_logo-line"></div>
+        <div class="ifa2024_logo-img">
+          <img src="{{ section.settings.logoImg2 | img_url: 'master' }}" alt="This is a picture" />
+        </div>
+        {% endif %}
+
+      </div>
+      {% if section.settings.showBannerTitle %}
+      <h2 class="ifa2024_p-title">{{ section.settings.bannerTitle }}</h2>
+      {% endif %}
+
+
+      {% if section.settings.showLive %}
+      <a role="button" href="{{ section.settings.LiveLinkBtn }}">
+        <button class="ifa2024_playbtn">{{ section.settings.LiveLinkBtn }}
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M29.9997 16.0001C29.9997 8.26811 23.7317 2.00009 15.9997 2.00009C8.26769 2.00009 1.99967 8.26811 1.99967 16.0001C1.99967 23.7321 8.26769 30.0001 15.9997 30.0001C23.7317 30.0001 29.9997 23.7321 29.9997 16.0001Z"
+              fill="white" fill-opacity="1" />
+            <path d="M20.8333 16.0001L14 20.0001V12.0001L20.8333 16.0001Z" fill="black" />
+          </svg>
+        </button>
+      </a>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- 模块二 Video -->
+  {% if section.settings.showVideoModule %}
+  <section data-section="2" class="ifa2024_section ifa2024_section-second">
+    <div class="ifa2024_stickyBox">
+      {% if section.settings.showVideoText %}
+      <section class="ifa2024_video-text">
+        <div class="ifa2024_video-title">{{ section.settings.videoTitle }}</div>
+        <div class="ifa2024_video-des">
+          <div class="ifa2024_video-des-icon">
+            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M35.2563 22.2563C35.2563 27.0428 31.3761 30.923 26.5896 30.923C21.8031 30.923 17.9229 27.0428 17.9229 22.2563C17.9229 17.4698 21.8031 13.5896 26.5896 13.5896C31.3761 13.5896 35.2563 17.4698 35.2563 22.2563ZM30.9229 22.2563C30.9229 24.6495 28.9828 26.5896 26.5896 26.5896C24.1964 26.5896 22.2563 24.6495 22.2563 22.2563C22.2563 19.8631 24.1964 17.923 26.5896 17.923C28.9828 17.923 30.9229 19.8631 30.9229 22.2563Z"
+                fill="black" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M12.554 35.7896C4.75413 28.3635 4.4511 16.0205 11.8771 8.22072C19.3032 0.42088 31.6462 0.11785 39.446 7.54388C47.2458 14.9699 47.5489 27.3129 40.1228 35.1127L26.6768 49.2356L12.554 35.7896ZM36.9844 32.1247L26.5264 43.1092L15.542 32.6512C9.47543 26.8754 9.23974 17.2753 15.0155 11.2087C20.7913 5.14218 30.3915 4.90649 36.458 10.6823C42.5245 16.4581 42.7602 26.0582 36.9844 32.1247Z"
+                fill="black" />
+            </svg>
+          </div>
+          <div class="ifa2024_video-des-text">{{ section.settings.videoDes }}</div>
+        </div>
+      </section>
+      {% endif %}
+      <div class="ifa2024_video_box ifa2024_videoBtn" onclick="playFullVideo('{{  section.settings.videoYoutuId  }}')">
+        {{ section.settings.video | video_tag: class: "", autoplay: true, loop: true, muted: true, webkitPlaysinline:true, playsinline: true }}
+        <!--<video id="secondVideo" autoplay muted loop webkit-playsinline="true" playsinline="true">
+          <source src="{{ section.settings.video }}" />
+        </video> -->
+        <svg class="ifa2024_playbtn" width="60" height="60" viewBox="0 0 60 60" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M56.2494 30.0001C56.2494 15.5026 44.4969 3.75012 29.9994 3.75012C15.5019 3.75012 3.74939 15.5026 3.74939 30.0001C3.74939 44.4976 15.5019 56.2501 29.9994 56.2501C44.4969 56.2501 56.2494 44.4976 56.2494 30.0001Z"
+            fill="black" fill-opacity="0.9" />
+          <path d="M39.0625 30.0001L26.25 37.5001V22.5001L39.0625 30.0001Z" fill="white" />
+        </svg>
+        <div class="ifa2024_video-mask"></div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 模块三 Schedule -->
+  {% if section.settings.showScheduleModule %}
+  <section data-section="3" class="ifa2024_section ifa2024_section-third">
+    <div class="ifa2024_substance">
+      <h2 class="ifa2024_p-subtitle">{{ section.settings.scheduleTitle }}</h2>
+      <div class="ifa2024_tabulation">
+        <div class="ifa2024_line ifa2024_bold"></div>
+        <div class="ifa2024_rows ifa2024_bolds">
+          <p class="ifa2024_p1">{{ section.settings.scheduleHeader1 }}</p>
+          <p class="ifa2024_center">{{ section.settings.scheduleHeader2 }}</p>
+          <p class="ifa2024_p3">{{ section.settings.scheduleHeader3 }}</p>
+        </div>
+        <div class="ifa2024_line ifa2024_bold"></div>
+        {% for block in section.blocks %}
+        {% if block.type == 'roborock_schedule' %}
+        <div class="ifa2024_rows">
+          <p class="ifa2024_p1">{{ block.settings.title }}</p>
+          <p class="ifa2024_center">{{ block.settings.time }}</p>
+          <p class="ifa2024_p3">{{ block.settings.site }}</p>
+        </div>
+        <div class="ifa2024_line"></div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      {% if section.settings.showSchedulePic %}
+      <div class="ifa2024_pic_box">
+        {% if section.settings.scheduleJumpLink %}
+        <a role="button" aria-label="This is a link" href="{{ section.settings.scheduleJumpLink }}">
+          <picture>
+            <source srcset="{{ section.settings.schedulePicMob | img_url: 'master'  }}" media="(max-width: 751.98px)">
+            <img src="{{ section.settings.schedulePicPc | img_url: 'master' }}" alt="This is a picture" />
+          </picture>
+        </a>
+        {% else %}
+        <div>
+          <picture>
+            <source srcset="{{ section.settings.schedulePicMob | img_url: 'master' }}" media="(max-width: 751.98px)">
+            <img src="{{ section.settings.schedulePicPc | img_url: 'master' }}" alt="This is a picture" />
+          </picture>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% if section.settings.showScheduleDes %}
+      {% if section.settings.scheduleJumpLink %}
+      <a role="button" aria-label="This is a link" href="{{ section.settings.scheduleJumpLink }}">
+        <div class="ifa2024_tips">{{ section.settings.scheduleJumpDes }}</div>
+      </a>
+      {% else %}
+      <div>
+        <div class="ifa2024_tips">{{ section.settings.scheduleJumpDes }}</div>
+      </div>
+      {% endif %}
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 模块四 Map -->
+  {% if section.settings.showMapModule %}
+  <section data-section="4" class="ifa2024_section ifa2024_section-fourth">
+    <div class="ifa2024_substance">
+      <h2 class="ifa2024_p-subtitle">{{ section.settings.mapTitle }}</h2>
+      <div class="ifa2024_picturebox ifa2024_EQ-PC">
+        <picture>
+          <source srcset="{{ section.settings.mapPicPc | img_url: 'master'  }}" media="(max-width: 751.98px)">
+          <img src="{{ section.settings.mapPicPc | img_url: 'master' }}" alt="This is a picture" />
+        </picture>
+        <div class="ifa2024_line"></div>
+      </div>
+      <div class="ifa2024_picturebox ifa2024_EQ-MOB">
+        <picture>
+          <source srcset="{{ section.settings.mapPicMob | img_url: 'master' }}" media="(max-width: 751.98px)">
+          <img src="{{ section.settings.mapPicMob | img_url: 'master' }}" alt="This is a picture" />
+        </picture>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 模块五 Launched -->
+  {% if section.settings.showLaunchedModule %}
+  <section data-section="5" class="ifa2024_section ifa2024_section-fifth">
+    <div class="ifa2024_substance">
+      <h2 class="ifa2024_p-subtitle">{{ section.settings.launchedTitle }}</h2>
+      <div class="ifa2024_product_list">
+        {% for block in section.blocks %}
+        {% if block.type == 'newly_launched' %}
+        <div class="ifa2024_card">
+          <div class="ifa2024_card-left">
+            <div class="ifa2024_card-left-con">
+              <p class="ifa2024_con-title">{{ block.settings.title }}</p>
+              <p class="ifa2024_con-des">{{ block.settings.desc1 }}</p>
+              <div class="ifa2024_con-des-des-box">
+                <p class="ifa2024_con-des-des">{{ block.settings.desc1_1 }}</p>
+                <p class="ifa2024_con-des-des">{{ block.settings.desc1_2 }}</p>
+              </div>
+
+              <p class="ifa2024_con-des">{{ block.settings.desc2 }}</p>
+              <div class="ifa2024_con-des-des-box">
+                <p class="ifa2024_con-des-des">{{ block.settings.desc2_1 }}</p>
+                <p class="ifa2024_con-des-des">{{ block.settings.desc2_2 }}</p>
+              </div>
+              <p class="ifa2024_con-des">{{ block.settings.desc3 }}</p>
+              <div class="ifa2024_con-des-des-box">
+                <p class="ifa2024_con-des-des">{{ block.settings.desc3_1 }}</p>
+                <p class="ifa2024_con-des-des">{{ block.settings.desc3_2 }}</p>
+              </div>
+              <p class="ifa2024_con-des">{{ block.settings.desc4 }}</p>
+              <div class="ifa2024_con-des-des-box">
+                <p class="ifa2024_con-des-des">{{ block.settings.desc4_1 }}</p>
+                <p class="ifa2024_con-des-des">{{ block.settings.desc4_2 }}</p>
+              </div>
+            </div>
+            <div class="ifa2024_video-btn-box">
+              {% if block.settings.showVideo %}
+              <div class="ifa2024_card-left-video ifa2024_videoBtn" onclick="playFullVideo('{{  block.settings.videoYoutuId }}')">
+
+                {{ block.settings.video | video_tag: class: "", autoplay: true, loop: true, muted: true, webkitPlaysinline: true, playsinline: true }}
+                <!-- <video autoplay muted loop webkit-playsinline="true" playsinline="true"
+                >
+                <source src="{{ block.settings.video }}" />
+              </video> -->
+                <div class="ifa2024_video-mask">
+
+                </div>
+                <div class="ifa2024_video-icon">
+                  <svg width="21" height="26" viewBox="0 0 21 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M19.1432 12.152C19.7699 12.5437 19.7699 13.4563 19.1432 13.848L2.03 24.5438C1.36395 24.96 0.5 24.4812 0.5 23.6958V2.30425C0.5 1.51881 1.36395 1.03997 2.03 1.45625L19.1432 12.152Z"
+                      fill="white" />
+                  </svg>
+
+                </div>
+              </div>
+              {% endif %}
+              <div class="ifa2024_card-left-btn">
+                {% if block.settings.showBtnLearn %}
+                <a class="ifa2024_btn ifa2024_btn-learn" href="{{ block.settings.btnLearnLink}}">
+                  {{ block.settings.btnLearnText }}
+                </a>
+                {% endif %}
+                {% if block.settings.showBtnBuy %}
+                <a class="ifa2024_btn ifa2024_btn-buy" href="{{ block.settings.btnBuyLink}}">
+                  {{ block.settings.btnBuyText }}
+                </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <div class="ifa2024_card-right">
+            <div class="ifa2024_img-box">
+              <picture>
+                <source srcset="{{ block.settings.imageMob | img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ block.settings.imagePc | img_url: 'master' }}" alt="This is a image" />
+              </picture>
+            </div>
+          </div>
+        </div>
+
+        {% endif %}
+        {% endfor %}
+      </div>
+      <div class="ifa2024_tips">{{ section.settings.tip }}</div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 模块六 Pic -->
+  {% if section.settings.showPicModule %}
+  <section data-section="6" class="ifa2024_section ifa2024_section-sixth">
+    <div class="ifa2024_substance">
+      <div class="ifa2024_img-box">
+        {% if section.settings.picJumpUrl %}
+        <a href="{{ section.settings.picJumpUrl }}" class="ifa2024_pic_a">
+          <picture>
+            <source srcset="{{ section.settings.picImgMob | img_url: 'master' }}" media="(max-width: 751.98px)">
+            <img src="{{ section.settings.picImgPc | img_url: 'master' }}" alt="This is a image" />
+          </picture>
+        </a>
+
+        {% else %}
+        <picture>
+          <source srcset="{{ section.settings.picImgMob | img_url: 'master' }}" media="(max-width: 751.98px)">
+          <img src="{{ section.settings.picImgPc | img_url: 'master' }}" alt="This is a image" />
+        </picture>
+
+        {% endif %}
+
+      </div>
+      {% if section.settings.picDesc %}
+      <div class="ifa2024_desc-box">
+        {{section.settings.picDesc}}
+      </div>
+      <div class="ifa2024_sign-box">
+        <img src="{{ section.settings.signImg | img_url: 'master' }}" alt="This is a image" />
+      </div>
+      <div class="ifa2024_tip-box">
+        <span>{{section.settings.signTip1}}</span>
+        <span>{{section.settings.signTip2}}</span>
+      </div>
+
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+
+  <!-- 模块七 Release  mob-->
+  {% if section.settings.showPressModule %}
+  <section data-section="7" class="ifa2024_section ifa2024_section-seventh ifa2024_EQ-MOB">
+    <div class="ifa2024_substance">
+      <h2 class="ifa2024_p-subtitle">{{ section.settings.pressTitle }}</h2>
+      <div class="ifa2024_mediaMod">
+        {% for block in section.blocks %}
+        {% if block.type == 'press_releases' %}
+        <div class="ifa2024_card">
+          <a role="link" aria-label="This is a link" href="{{ block.settings.blogLink }}">
+            <picture>
+              <source srcset="{{ block.settings.imageMob | img_url: 'master'}}" media="(max-width: 751.98px)">
+              <img src="{{ block.settings.imagePc | img_url: 'master' }}" alt="{{ block.settings.title }}" />
+            </picture>
+          </a>
+          <a role="link" aria-label="This is a link" href="{{ block.settings.blogLink }}">
+            <h3>{{ block.settings.title }}</h3>
+          </a>
+          <p>{{ block.settings.time }}</p>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      {% if section.settings.showPressBtn %}
+      <div class="ifa2024_titleMod">
+        <a href={{ section.settings.btnLink }}><button>{{ section.settings.btnText }}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_542_60)">
+                <path d="M9 12H23" stroke="white" stroke-width="1.5" stroke-linecap="square"
+                  stroke-linejoin="round" />
+                <path d="M17 5L24 12L17 19" stroke="white" stroke-width="1.5" stroke-linecap="square"
+                  stroke-linejoin="round" />
+              </g>
+              <defs>
+                <clipPath id="clip0_542_60">
+                  <rect width="24" height="24" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </button></a>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  <section data-section="7-new" class="ifa2024_section ifa2024_section-seventh-new ifa2024_EQ-PC">
+    <div class="ifa2024_substance">
+      <div class="ifa2024_title-box">
+        <h2 class="ifa2024_p-subtitle">{{ section.settings.pressTitle }}</h2>
+        {% if section.settings.showPressBtn %}
+        <div class="ifa2024_titleMod">
+          <a href={{ section.settings.btnLink }}><button>{{ section.settings.btnText }}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_542_60)">
+                  <path d="M9 12H23" stroke="white" stroke-width="1.5" stroke-linecap="square"
+                    stroke-linejoin="round" />
+                  <path d="M17 5L24 12L17 19" stroke="white" stroke-width="1.5" stroke-linecap="square"
+                    stroke-linejoin="round" />
+                </g>
+                <defs>
+                  <clipPath id="clip0_542_60">
+                    <rect width="24" height="24" fill="white" />
+                  </clipPath>
+                </defs>
+              </svg>
+            </button></a>
+        </div>
+        {% endif %}
+      </div>
+
+
+      <div class="ifa2024_mediaMod">
+        {% for block in section.blocks %}
+        {% if block.type == 'press_releases' %}
+        <div class="ifa2024_card">
+          <a class="ifa2024_img-box" role="link" aria-label="This is a link" href="{{ block.settings.blogLink }}">
+            <picture>
+              <source srcset="{{ block.settings.imageMob | img_url: 'master'}}" media="(max-width: 751.98px)">
+              <img src="{{ block.settings.imagePc | img_url: 'master' }}" alt="{{ block.settings.title }}" />
+            </picture>
+          </a>
+          <div class="ifa2024_text-box">
+            <a  role="link" aria-label="This is a link" href="{{ block.settings.blogLink }}">
+              <h3>{{ block.settings.title }}</h3>
+            </a>
+            <p>{{ block.settings.time }}</p>
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+
+    </div>
+
+  </section>
+  {% endif %}
+
+
+  <!-- 模块八 Moments -->
+  {% if section.settings.showMomentsModule %}
+  <section data-section="8" class="ifa2024_section ifa2024_album">
+    <div class="ifa2024_stickybox ifa2024_EQ-PC-FL">
+      <div class="ifa2024_titleMod">
+        <div class="ifa2024_title ifa2024_p-subtitle">{{ section.settings.momentsTitle }}</div>
+      </div>
+      <div class="ifa2024_movebox">
+        <div class="ifa2024_rolling-box ifa2024_roll1">
+          <div class="ifa2024_rolling-box-wrapper swiper" id="qSwiperAlbum">
+            <ul class="ifa2024_cont swiper-wrapper">
+              {% for block in section.blocks %}
+              {% if block.type == 'moments_first' %}
+              <li class="ifa2024_item-box swiper-slide">
+                <picture>
+                  <img src="{{ block.settings.img | img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <div class="ifa2024_rolling-box ifa2024_roll2">
+          <div class="ifa2024_rolling-box-wrapper swiper" id="qSwiperAlbum-1">
+            <ul class="ifa2024_cont ifa2024_ swiper-wrapper">
+              {% for block in section.blocks %}
+              {% if block.type == 'moments_second' %}
+              <li class="ifa2024_item-box swiper-slide">
+                <picture>
+                  <img src="{{ block.settings.img | img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ifa2024_stickybox ifa2024_EQ-MOB-FL">
+      <div class="ifa2024_title ifa2024_p-subtitle">{{ section.settings.momentsTitle }}</div>
+      <div class="swiper ifa2024_movebox" id="qSwiperAlbum_mob">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+          {% if block.type == 'moments_first' %}
+          <div class="swiper-slide ifa2024_move-item">
+            <picture>
+              <img src="{{ block.settings.img | img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          {% endif %}
+          {% endfor %}
+          {% for block in section.blocks %}
+          {% if block.type == 'moments_second' %}
+          <div class="swiper-slide ifa2024_move-item">
+            <picture>
+              <img src="{{ block.settings.img | img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+        <div class="swiper-scrollbar ifa2024_scrollbar"></div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 模块九 follow -->
+  {% if section.settings.showFollowContactModule %}
+  <section data-section="9" class="ifa2024_section ifa2024_section-ninth">
+    <div class="ifa2024_substance">
+      <div class="ifa2024_follows">
+        <h3 class="ifa2024_p-subtitle">{{ section.settings.followTitle }}</h3>
+        <div class="ifa2024_iconlist">
+          {% if section.settings.showFacebook %}
+          <a role="link" aria-label="facebook" target="_blank" href="{{ section.settings.facebookLink }}"
+            class="ifa2024_follow-link ifa2024_facebook">
+            <svg class="ifa2024_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="Facebook">
+                <g id="Facebook_2">
+                  <path id="back"
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#6B6E78" />
+                  <path id="Shape"
+                    d="M26.1016 37.6115V24.5542H29.7059L30.1836 20.0546H26.1016L26.1077 17.8025C26.1077 16.6289 26.2192 16.0001 27.9048 16.0001H30.1581V11.5H26.5532C22.2231 11.5 20.6991 13.6828 20.6991 17.3536V20.0551H18V24.5547H20.6991V37.6115H26.1016Z"
+                    fill="white" />
+                </g>
+              </g>
+            </svg>
+            <svg class="ifa2024_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="Facebook">
+                <g id="Facebook_2">
+                  <path id="back"
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#38393B" />
+                  <path id="Shape"
+                    d="M26.1016 37.6115V24.5542H29.7059L30.1836 20.0546H26.1016L26.1077 17.8025C26.1077 16.6289 26.2192 16.0001 27.9048 16.0001H30.1581V11.5H26.5532C22.2231 11.5 20.6991 13.6828 20.6991 17.3536V20.0551H18V24.5547H20.6991V37.6115H26.1016Z"
+                    fill="white" />
+                </g>
+              </g>
+            </svg>
+          </a>
+          {% endif %}
+          {% if section.settings.showInstagram %}
+          <a role="link" aria-label="instagram" target="_blank" href="{{ section.settings.instagramLink }}"
+            class="ifa2024_follow-link ifa2024_instagram">
+            <svg class="ifa2024_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="Instagram">
+                <g id="Instagram_2">
+                  <g id="back">
+                    <path id="path-1"
+                      d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                      fill="#6B6E78" />
+                  </g>
+                  <g id="Shape Clipped">
+                    <mask id="mask0_542_75" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0"
+                      width="48" height="48">
+                      <path id="path-1_2" fill-rule="evenodd" clip-rule="evenodd"
+                        d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                        fill="white" />
+                    </mask>
+                    <g mask="url(#mask0_542_75)">
+                      <path id="Shape" fill-rule="evenodd" clip-rule="evenodd"
+                        d="M24.0012 11.2002C20.5248 11.2002 20.0886 11.2154 18.7232 11.2775C17.3605 11.3399 16.4304 11.5557 15.6165 11.8722C14.7747 12.1991 14.0605 12.6365 13.349 13.3482C12.637 14.0597 12.1997 14.7738 11.8717 15.6154C11.5544 16.4296 11.3384 17.36 11.277 18.7221C11.216 20.0875 11.2 20.524 11.2 24.0003C11.2 27.4766 11.2154 27.9116 11.2773 29.2769C11.34 30.6396 11.5557 31.5697 11.872 32.3836C12.1992 33.2255 12.6365 33.9396 13.3482 34.6511C14.0594 35.3631 14.7736 35.8015 15.6149 36.1285C16.4293 36.445 17.3597 36.6607 18.7222 36.7231C20.0875 36.7853 20.5235 36.8005 23.9996 36.8005C27.4761 36.8005 27.9111 36.7853 29.2764 36.7231C30.6391 36.6607 31.5703 36.445 32.3847 36.1285C33.2263 35.8015 33.9394 35.3631 34.6506 34.6511C35.3626 33.9396 35.7999 33.2255 36.1279 32.3839C36.4426 31.5697 36.6586 30.6393 36.7226 29.2772C36.784 27.9118 36.8 27.4766 36.8 24.0003C36.8 20.524 36.784 20.0878 36.7226 18.7224C36.6586 17.3597 36.4426 16.4296 36.1279 15.6157C35.7999 14.7738 35.3626 14.0597 34.6506 13.3482C33.9386 12.6362 33.2266 12.1989 32.3839 11.8722C31.5679 11.5557 30.6372 11.3399 29.2745 11.2775C27.9092 11.2154 27.4745 11.2002 23.9972 11.2002H24.0012ZM23.5742 13.5068H23.5745L24.0012 13.5069C27.4188 13.5069 27.8239 13.5192 29.1735 13.5805C30.4215 13.6376 31.0988 13.8461 31.55 14.0213C32.1474 14.2533 32.5732 14.5306 33.021 14.9786C33.469 15.4266 33.7463 15.8533 33.9789 16.4507C34.1541 16.9013 34.3629 17.5787 34.4197 18.8267C34.481 20.176 34.4943 20.5814 34.4943 23.9974C34.4943 27.4134 34.481 27.8188 34.4197 29.1681C34.3626 30.4161 34.1541 31.0935 33.9789 31.5441C33.7469 32.1415 33.469 32.5668 33.021 33.0146C32.573 33.4626 32.1476 33.7399 31.55 33.9719C31.0994 34.1479 30.4215 34.3559 29.1735 34.413C27.8241 34.4743 27.4188 34.4876 24.0012 34.4876C20.5832 34.4876 20.1782 34.4743 18.8288 34.413C17.5808 34.3554 16.9035 34.1468 16.452 33.9716C15.8547 33.7396 15.428 33.4623 14.98 33.0143C14.532 32.5663 14.2546 32.1407 14.0221 31.5431C13.8469 31.0924 13.6381 30.4151 13.5813 29.167C13.52 27.8177 13.5077 27.4124 13.5077 23.9942C13.5077 20.576 13.52 20.1728 13.5813 18.8235C13.6384 17.5755 13.8469 16.8981 14.0221 16.4469C14.2541 15.8496 14.532 15.4229 14.98 14.9749C15.428 14.5269 15.8547 14.2496 16.452 14.017C16.9032 13.841 17.5808 13.633 18.8288 13.5757C20.0096 13.5224 20.4672 13.5064 22.8529 13.5037V13.5069C23.0758 13.5065 23.3155 13.5066 23.5742 13.5068ZM29.2977 17.1677C29.2977 16.3194 29.9857 15.6322 30.8338 15.6322V15.6317C31.6818 15.6317 32.3698 16.3197 32.3698 17.1677C32.3698 18.0157 31.6818 18.7037 30.8338 18.7037C29.9857 18.7037 29.2977 18.0157 29.2977 17.1677ZM24.0009 17.4269C20.3708 17.4271 17.4277 20.3702 17.4277 24.0003C17.4277 27.6305 20.371 30.5724 24.0012 30.5724C27.6313 30.5724 30.5735 27.6305 30.5735 24.0003C30.5735 20.3702 27.6311 17.4269 24.0009 17.4269ZM28.2679 24.0003C28.2679 21.6438 26.3574 19.7336 24.0012 19.7336C21.6446 19.7336 19.7344 21.6438 19.7344 24.0003C19.7344 26.3566 21.6446 28.267 24.0012 28.267C26.3574 28.267 28.2679 26.3566 28.2679 24.0003Z"
+                        fill="white" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <svg class="ifa2024_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="Instagram">
+                <g id="Instagram_2">
+                  <g id="back">
+                    <path id="path-1"
+                      d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                      fill="#38393B" />
+                  </g>
+                  <g id="Shape Clipped">
+                    <mask id="mask0_542_114" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0"
+                      width="48" height="48">
+                      <path id="path-1_2" fill-rule="evenodd" clip-rule="evenodd"
+                        d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                        fill="white" />
+                    </mask>
+                    <g mask="url(#mask0_542_114)">
+                      <path id="Shape" fill-rule="evenodd" clip-rule="evenodd"
+                        d="M24.0012 11.2002C20.5248 11.2002 20.0886 11.2154 18.7232 11.2775C17.3605 11.3399 16.4304 11.5557 15.6165 11.8722C14.7747 12.1991 14.0605 12.6365 13.349 13.3482C12.637 14.0597 12.1997 14.7738 11.8717 15.6154C11.5544 16.4296 11.3384 17.36 11.277 18.7221C11.216 20.0875 11.2 20.524 11.2 24.0003C11.2 27.4766 11.2154 27.9116 11.2773 29.2769C11.34 30.6396 11.5557 31.5697 11.872 32.3836C12.1992 33.2255 12.6365 33.9396 13.3482 34.6511C14.0594 35.3631 14.7736 35.8015 15.6149 36.1285C16.4293 36.445 17.3597 36.6607 18.7222 36.7231C20.0875 36.7853 20.5235 36.8005 23.9996 36.8005C27.4761 36.8005 27.9111 36.7853 29.2764 36.7231C30.6391 36.6607 31.5703 36.445 32.3847 36.1285C33.2263 35.8015 33.9394 35.3631 34.6506 34.6511C35.3626 33.9396 35.7999 33.2255 36.1279 32.3839C36.4426 31.5697 36.6586 30.6393 36.7226 29.2772C36.784 27.9118 36.8 27.4766 36.8 24.0003C36.8 20.524 36.784 20.0878 36.7226 18.7224C36.6586 17.3597 36.4426 16.4296 36.1279 15.6157C35.7999 14.7738 35.3626 14.0597 34.6506 13.3482C33.9386 12.6362 33.2266 12.1989 32.3839 11.8722C31.5679 11.5557 30.6372 11.3399 29.2745 11.2775C27.9092 11.2154 27.4745 11.2002 23.9972 11.2002H24.0012ZM23.5742 13.5068H23.5745L24.0012 13.5069C27.4188 13.5069 27.8239 13.5192 29.1735 13.5805C30.4215 13.6376 31.0988 13.8461 31.55 14.0213C32.1474 14.2533 32.5732 14.5306 33.021 14.9786C33.469 15.4266 33.7463 15.8533 33.9789 16.4507C34.1541 16.9013 34.3629 17.5787 34.4197 18.8267C34.481 20.176 34.4943 20.5814 34.4943 23.9974C34.4943 27.4134 34.481 27.8188 34.4197 29.1681C34.3626 30.4161 34.1541 31.0935 33.9789 31.5441C33.7469 32.1415 33.469 32.5668 33.021 33.0146C32.573 33.4626 32.1476 33.7399 31.55 33.9719C31.0994 34.1479 30.4215 34.3559 29.1735 34.413C27.8241 34.4743 27.4188 34.4876 24.0012 34.4876C20.5832 34.4876 20.1782 34.4743 18.8288 34.413C17.5808 34.3554 16.9035 34.1468 16.452 33.9716C15.8547 33.7396 15.428 33.4623 14.98 33.0143C14.532 32.5663 14.2546 32.1407 14.0221 31.5431C13.8469 31.0924 13.6381 30.4151 13.5813 29.167C13.52 27.8177 13.5077 27.4124 13.5077 23.9942C13.5077 20.576 13.52 20.1728 13.5813 18.8235C13.6384 17.5755 13.8469 16.8981 14.0221 16.4469C14.2541 15.8496 14.532 15.4229 14.98 14.9749C15.428 14.5269 15.8547 14.2496 16.452 14.017C16.9032 13.841 17.5808 13.633 18.8288 13.5757C20.0096 13.5224 20.4672 13.5064 22.8529 13.5037V13.5069C23.0758 13.5065 23.3155 13.5066 23.5742 13.5068ZM29.2977 17.1677C29.2977 16.3194 29.9857 15.6322 30.8338 15.6322V15.6317C31.6818 15.6317 32.3698 16.3197 32.3698 17.1677C32.3698 18.0157 31.6818 18.7037 30.8338 18.7037C29.9857 18.7037 29.2977 18.0157 29.2977 17.1677ZM24.0009 17.4269C20.3708 17.4271 17.4277 20.3702 17.4277 24.0003C17.4277 27.6305 20.371 30.5724 24.0012 30.5724C27.6313 30.5724 30.5735 27.6305 30.5735 24.0003C30.5735 20.3702 27.6311 17.4269 24.0009 17.4269ZM28.2679 24.0003C28.2679 21.6438 26.3574 19.7336 24.0012 19.7336C21.6446 19.7336 19.7344 21.6438 19.7344 24.0003C19.7344 26.3566 21.6446 28.267 24.0012 28.267C26.3574 28.267 28.2679 26.3566 28.2679 24.0003Z"
+                        fill="white" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </a>
+          {% endif %}
+          {% if section.settings.showTwitter %}
+          <a role="link" aria-label="twitter" target="_blank" href="{{ section.settings.twitterLink }}"
+            class="ifa2024_follow-link ifa2024_twitter">
+            <svg class="ifa2024_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="Twitter">
+                <rect width="48" height="48" rx="24" fill="#6B6E78" />
+                <g id="Twitter_2">
+                  <path id="Vector"
+                    d="M26.1201 22.0399L34.327 12.5H32.3823L25.2562 20.7834L19.5646 12.5H13L21.6068 25.0259L13 35.03H14.9449L22.4702 26.2825L28.481 35.03H35.0455L26.1196 22.0399H26.1201ZM23.4563 25.1363L22.5842 23.889L15.6457 13.9641H18.6329L24.2324 21.9738L25.1045 23.2211L32.3832 33.6325H29.3959L23.4563 25.1368V25.1363Z"
+                    fill="white" />
+                </g>
+              </g>
+            </svg>
+            <svg class="ifa2024_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="Twitter">
+                <rect width="48" height="48" rx="24" fill="#38393B" />
+                <g id="Twitter_2">
+                  <path id="Vector"
+                    d="M26.1201 22.0399L34.327 12.5H32.3823L25.2562 20.7834L19.5646 12.5H13L21.6068 25.0259L13 35.03H14.9449L22.4702 26.2825L28.481 35.03H35.0455L26.1196 22.0399H26.1201ZM23.4563 25.1363L22.5842 23.889L15.6457 13.9641H18.6329L24.2324 21.9738L25.1045 23.2211L32.3832 33.6325H29.3959L23.4563 25.1368V25.1363Z"
+                    fill="white" />
+                </g>
+              </g>
+            </svg>
+          </a>
+          {% endif %}
+          {% if section.settings.showYoutube %}
+          <a role="link" aria-label="youtube" target="_blank" href="{{ section.settings.youtubeLink }}"
+            class="ifa2024_follow-link ifa2024_youtube">
+            <svg class="ifa2024_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="Youtube">
+                <g id="Youtube_2">
+                  <path id="back"
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#6B6E78" />
+                  <path id="Fill-1"
+                    d="M36.265 18.0734C35.9706 16.9424 35.1031 16.0518 34.0016 15.7495C32.0053 15.2002 24 15.2002 24 15.2002C24 15.2002 15.9946 15.2002 13.9982 15.7495C12.8967 16.0518 12.0292 16.9424 11.7348 18.0734C11.2 20.1232 11.2 24.4002 11.2 24.4002C11.2 24.4002 11.2 28.677 11.7348 30.727C12.0292 31.858 12.8967 32.7486 13.9982 33.051C15.9946 33.6002 24 33.6002 24 33.6002C24 33.6002 32.0053 33.6002 34.0016 33.051C35.1031 32.7486 35.9706 31.858 36.265 30.727C36.8 28.677 36.8 24.4002 36.8 24.4002C36.8 24.4002 36.8 20.1232 36.265 18.0734Z"
+                    fill="white" />
+                  <path id="Fill-2" d="M21.6001 28.7998V20.7998L28.0001 24.8L21.6001 28.7998Z" fill="#6B6E78" />
+                </g>
+              </g>
+            </svg>
+            <svg class="ifa2024_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="Youtube">
+                <g id="Youtube_2">
+                  <path id="back"
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#38393B" />
+                  <path id="Fill-1"
+                    d="M36.265 18.0734C35.9706 16.9424 35.1031 16.0518 34.0016 15.7495C32.0053 15.2002 24 15.2002 24 15.2002C24 15.2002 15.9946 15.2002 13.9982 15.7495C12.8967 16.0518 12.0292 16.9424 11.7348 18.0734C11.2 20.1232 11.2 24.4002 11.2 24.4002C11.2 24.4002 11.2 28.677 11.7348 30.727C12.0292 31.858 12.8967 32.7486 13.9982 33.051C15.9946 33.6002 24 33.6002 24 33.6002C24 33.6002 32.0053 33.6002 34.0016 33.051C35.1031 32.7486 35.9706 31.858 36.265 30.727C36.8 28.677 36.8 24.4002 36.8 24.4002C36.8 24.4002 36.8 20.1232 36.265 18.0734Z"
+                    fill="white" />
+                  <path id="Fill-2" d="M21.6001 28.7998V20.7998L28.0001 24.8L21.6001 28.7998Z" fill="#38393B" />
+                </g>
+              </g>
+            </svg>
+          </a>
+          {% endif %}
+          {% if section.settings.showLinkedin %}
+          <a role="link" aria-label="linkedin" target="_blank" href="{{ section.settings.linkedinLink }}"
+            class="ifa2024_follow-link ifa2024_linkedin">
+            <svg class="ifa2024_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="LinkedIN">
+                <g id="LinkedIN_2">
+                  <path id="back"
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#6B6E78" />
+                  <path id="Shape" fill-rule="evenodd" clip-rule="evenodd"
+                    d="M18.4414 13.3949C18.4414 14.8928 17.3138 16.0915 15.5034 16.0915H15.4702C13.727 16.0915 12.6001 14.8928 12.6001 13.3949C12.6001 11.8653 13.7613 10.7002 15.5376 10.7002C17.3138 10.7002 18.4077 11.8653 18.4414 13.3949ZM18.0993 18.2206V33.8213H12.907V18.2206H18.0993ZM36.8245 33.8215L36.8247 24.8766C36.8247 20.0847 34.2632 17.8545 30.8464 17.8545C28.0897 17.8545 26.8554 19.3687 26.1663 20.431V18.2213H20.9734C21.0418 19.6851 20.9734 33.8219 20.9734 33.8219H26.1663V25.1092C26.1663 24.643 26.2 24.1779 26.3373 23.844C26.7125 22.9126 27.567 21.9482 29.0014 21.9482C30.8811 21.9482 31.6324 23.3787 31.6324 25.4751V33.8215H36.8245Z"
+                    fill="white" />
+                </g>
+              </g>
+            </svg>
+            <svg class="ifa2024_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="LinkedIN">
+                <g id="LinkedIN_2">
+                  <path id="back"
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#38393B" />
+                  <path id="Shape" fill-rule="evenodd" clip-rule="evenodd"
+                    d="M18.4414 13.3949C18.4414 14.8928 17.3138 16.0915 15.5034 16.0915H15.4702C13.727 16.0915 12.6001 14.8928 12.6001 13.3949C12.6001 11.8653 13.7613 10.7002 15.5376 10.7002C17.3138 10.7002 18.4077 11.8653 18.4414 13.3949ZM18.0993 18.2206V33.8213H12.907V18.2206H18.0993ZM36.8245 33.8215L36.8247 24.8766C36.8247 20.0847 34.2632 17.8545 30.8464 17.8545C28.0897 17.8545 26.8554 19.3687 26.1663 20.431V18.2213H20.9734C21.0418 19.6851 20.9734 33.8219 20.9734 33.8219H26.1663V25.1092C26.1663 24.643 26.2 24.1779 26.3373 23.844C26.7125 22.9126 27.567 21.9482 29.0014 21.9482C30.8811 21.9482 31.6324 23.3787 31.6324 25.4751V33.8215H36.8245Z"
+                    fill="white" />
+                </g>
+              </g>
+            </svg>
+          </a>
+          {% endif %}
+          {% if section.settings.showTiktok %}
+          <a role="link" aria-label="tiktok" target="_blank" href="{{ section.settings.tiktokLink }}"
+            class="ifa2024_follow-link ifa2024_tiktok">
+            <svg class="ifa2024_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="LinkedIN">
+                <g id="LinkedIN_2">
+                  <path id="back"
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#6B6E78" />
+                  <path id="Vector"
+                    d="M33.1517 14.9527C32.9619 14.8546 32.7771 14.7471 32.598 14.6305C32.0773 14.2862 31.5998 13.8806 31.1759 13.4223C30.1154 12.2088 29.7193 10.9777 29.5734 10.1158H29.5793C29.4574 9.40039 29.5078 8.9375 29.5154 8.9375H24.6849V27.616C24.6849 27.8668 24.6849 28.1146 24.6744 28.3596C24.6744 28.39 24.6715 28.4182 24.6697 28.451C24.6697 28.4645 24.6697 28.4785 24.6668 28.4926C24.6668 28.4961 24.6668 28.4996 24.6668 28.5031C24.6158 29.1733 24.401 29.8207 24.0412 30.3884C23.6813 30.956 23.1875 31.4266 22.6031 31.7586C21.994 32.1051 21.3052 32.2868 20.6045 32.2859C18.3539 32.2859 16.5299 30.4508 16.5299 28.1844C16.5299 25.918 18.3539 24.0828 20.6045 24.0828C21.0305 24.0824 21.4539 24.1495 21.859 24.2814L21.8648 19.3631C20.6351 19.2042 19.3859 19.302 18.1959 19.6501C17.0059 19.9982 15.9009 20.5892 14.9507 21.3857C14.1182 22.1091 13.4182 22.9723 12.8824 23.9363C12.6785 24.2879 11.9091 25.7006 11.816 27.9934C11.7574 29.2947 12.1482 30.643 12.3345 31.2002V31.2119C12.4517 31.54 12.9058 32.6598 13.6459 33.6037C14.2426 34.3609 14.9476 35.026 15.7382 35.5777V35.566L15.75 35.5777C18.0884 37.1668 20.6812 37.0625 20.6812 37.0625C21.13 37.0443 22.6336 37.0625 24.341 36.2533C26.2347 35.3563 27.3129 34.0197 27.3129 34.0197C28.0016 33.2211 28.5493 32.3111 28.9324 31.3285C29.3695 30.1795 29.5154 28.8014 29.5154 28.2506V18.3412C29.574 18.3764 30.3545 18.8926 30.3545 18.8926C30.3545 18.8926 31.4789 19.6133 33.2332 20.0826C34.4918 20.4166 36.1875 20.4869 36.1875 20.4869V15.6916C35.5933 15.7561 34.3869 15.5686 33.1517 14.9527Z"
+                    fill="white" />
+                </g>
+              </g>
+            </svg>
+            <svg class="ifa2024_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g id="LinkedIN">
+                <g id="LinkedIN_2">
+                  <path id="back"
+                    d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z"
+                    fill="#38393B" />
+                  <path id="Vector"
+                    d="M33.1517 14.9527C32.9619 14.8546 32.7771 14.7471 32.598 14.6305C32.0773 14.2862 31.5998 13.8806 31.1759 13.4223C30.1154 12.2088 29.7193 10.9777 29.5734 10.1158H29.5793C29.4574 9.40039 29.5078 8.9375 29.5154 8.9375H24.6849V27.616C24.6849 27.8668 24.6849 28.1146 24.6744 28.3596C24.6744 28.39 24.6715 28.4182 24.6697 28.451C24.6697 28.4645 24.6697 28.4785 24.6668 28.4926C24.6668 28.4961 24.6668 28.4996 24.6668 28.5031C24.6158 29.1733 24.401 29.8207 24.0412 30.3884C23.6813 30.956 23.1875 31.4266 22.6031 31.7586C21.994 32.1051 21.3052 32.2868 20.6045 32.2859C18.3539 32.2859 16.5299 30.4508 16.5299 28.1844C16.5299 25.918 18.3539 24.0828 20.6045 24.0828C21.0305 24.0824 21.4539 24.1495 21.859 24.2814L21.8648 19.3631C20.6351 19.2042 19.3859 19.302 18.1959 19.6501C17.0059 19.9982 15.9009 20.5892 14.9507 21.3857C14.1182 22.1091 13.4182 22.9723 12.8824 23.9363C12.6785 24.2879 11.9091 25.7006 11.816 27.9934C11.7574 29.2947 12.1482 30.643 12.3345 31.2002V31.2119C12.4517 31.54 12.9058 32.6598 13.6459 33.6037C14.2426 34.3609 14.9476 35.026 15.7382 35.5777V35.566L15.75 35.5777C18.0884 37.1668 20.6812 37.0625 20.6812 37.0625C21.13 37.0443 22.6336 37.0625 24.341 36.2533C26.2347 35.3563 27.3129 34.0197 27.3129 34.0197C28.0016 33.2211 28.5493 32.3111 28.9324 31.3285C29.3695 30.1795 29.5154 28.8014 29.5154 28.2506V18.3412C29.574 18.3764 30.3545 18.8926 30.3545 18.8926C30.3545 18.8926 31.4789 19.6133 33.2332 20.0826C34.4918 20.4166 36.1875 20.4869 36.1875 20.4869V15.6916C35.5933 15.7561 34.3869 15.5686 33.1517 14.9527Z"
+                    fill="white" />
+                </g>
+              </g>
+            </svg>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="ifa2024_line"></div>
+      <div class="ifa2024_contact">
+        <h3 class="ifa2024_p-subtitle">{{ section.settings.contactTitle }}</h3>
+        <div class="ifa2024_information_list">
+          <div>
+            <p class="ifa2024_subtitle">{{ section.settings.market }}</p>
+            <p class="ifa2024_desc">{{ section.settings.market1 }}</p>
+            <p class="ifa2024_infor">{{ section.settings.market2 }}</p>
+            <p class="ifa2024_desc">{{ section.settings.market3 }}</p>
+            <p class="ifa2024_infor">{{ section.settings.market4 }}</p>
+          </div>
+          <div class="ifa2024_line"></div>
+          <div>
+            <p class="ifa2024_subtitle">{{ section.settings.distr }}</p>
+            <p class="ifa2024_infor">{{ section.settings.distr1 }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+</div>
+
+<div class="ifa2024_full_screen_video">
+  <button type="button" class="ifa2024_video-close ifa2024_modal-close" data-dismiss="modal" aria-label="Close">
+    <img class="ifa2024_ico-close"
+      src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+  </button>
+  <div class="ifa2024_full_video" role="document">
+    <div class="ifa2024_modal-body">
+      <div class="ifa2024_embed-responsive ifa2024_embed-responsive-16by9">
+        {% comment %} q5eh1AufmCQ {% endcomment %}
+        <iframe class="ifa2024_as-youtube-video" id="youtubeVideoFrame" src="" allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function playFullVideo(YouTubeId) {
+      let videoSrc = `https://www.youtube-nocookie.com/embed/${YouTubeId}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1`
+      document.getElementById('youtubeVideoFrame').src = videoSrc
+    }
+  </script>
+</div>
+
+<script defer src="{{ 'ifa-2024.js' | asset_url }}"></script>
+
+
+{% schema %}
+  {
+    "name": "ifa 2024",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "bannerPcImg",
+        "label": "bannerPcImg"
+      },
+      {
+        "type": "image_picker",
+        "id": "bannerMobImg",
+        "label": "bannerMobImg"
+      },
+      {
+        "type": "checkbox",
+        "id": "showLive",
+        "label": "showLive",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "LiveLink",
+        "label": "LiveLink"
+      },
+      {
+        "type": "text",
+        "id": "LiveLinkBtn",
+        "label": "LiveLinkBtn",
+        "default": "KOL LIVE"
+      },
+      {
+        "type": "checkbox",
+        "id": "showLogoImg1",
+        "label": "showLogoImg1",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "logoImg1",
+        "label": "logoImg1"
+      },
+      {
+        "type": "checkbox",
+        "id": "showLogoImg2",
+        "label": "showLogoImg2",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "logoImg2",
+        "label": "logoImg2"
+      },
+      {
+        "type": "checkbox",
+        "id": "showBannerTitle",
+        "label": "showBannerTitle",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "bannerTitle",
+        "label": "bannerTitle",
+        "default": "ROCKING LIFE WITH YOU"
+      },
+      {
+        "type": "checkbox",
+        "id": "showVideoModule",
+        "label": "showVideoModule",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "showVideoText",
+        "label": "showVideoText",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "videoTitle",
+        "label": "videoTitle",
+        "default": "Welcome to Roborock IFA 2024"
+      },
+      {
+        "type": "text",
+        "id": "videoDes",
+        "label": "videoDes",
+        "default": "Roborock Announces Expansion Into Targer with its Innovative S7 Max UltraRoborock Announces Expansion Into Targer with its Innovative S7 Max UltraRoborock Announces"
+      },
+      {
+        "type": "video",
+        "id": "video",
+        "label": "Local video address"
+      },
+      {
+        "type": "text",
+        "id": "videoYoutuId",
+        "label": "videoYoutuId",
+        "default": "0kjmYxvmY2M"
+      },
+      {
+        "type": "checkbox",
+        "id": "showScheduleModule",
+        "label": "showScheduleModule",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "scheduleTitle",
+        "label": "scheduleTitle",
+        "default": "Roborock Schedule"
+      },
+      {
+        "type": "text",
+        "id": "scheduleHeader1",
+        "label": "scheduleHeader1",
+        "default": "Activity"
+      },
+      {
+        "type": "text",
+        "id": "scheduleHeader2",
+        "label": "scheduleHeader2",
+        "default": "Time"
+      },
+      {
+        "type": "text",
+        "id": "scheduleHeader3",
+        "label": "scheduleHeader3",
+        "default": "Site"
+      },
+      {
+        "type": "checkbox",
+        "id": "showSchedulePic",
+        "label": "showSchedulePic",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "schedulePicPc",
+        "label": "schedulePicPc"
+      },
+      {
+        "type": "image_picker",
+        "id": "schedulePicMob",
+        "label": "schedulePicMob"
+      },
+      {
+        "type": "checkbox",
+        "id": "showScheduleDes",
+        "label": "showScheduleDes",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "scheduleJumpLink",
+        "label": "scheduleJumpLink"
+      },
+      {
+        "type": "text",
+        "id": "scheduleJumpDes",
+        "label": "scheduleJumpDes",
+        "default": "PEPCOM's Digital Experience!"
+      },
+      {
+        "type": "checkbox",
+        "id": "showMapModule",
+        "label": "showMapModule",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "mapTitle",
+        "label": "mapTitle",
+        "default": "Map"
+      },
+      {
+        "type": "image_picker",
+        "id": "mapPicPc",
+        "label": "mapPicPc"
+      },
+      {
+        "type": "image_picker",
+        "id": "mapPicMob",
+        "label": "mapPicMob"
+      },
+      {
+        "type": "checkbox",
+        "id": "showLaunchedModule",
+        "label": "showLaunchedModule",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "launchedTitle",
+        "label": "launchedTitle",
+        "default": "Newly Launched"
+      },
+      {
+        "type": "text",
+        "id": "tip",
+        "label": "tip",
+        "default": "*Product availablitiy is subjected to regional differences."
+      },
+      {
+        "type": "checkbox",
+        "id": "showPicModule",
+        "label": "showPicModule",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "picImgPc",
+        "label": "picImgPc"
+      },
+      {
+        "type": "image_picker",
+        "id": "picImgMob",
+        "label": "picImgMob"
+      },
+      {
+        "type": "url",
+        "id": "picJumpUrl",
+        "label": "picJumpUrl"
+      },
+      {
+        "type": "text",
+        "id": "picDesc",
+        "label": "signImg",
+        "default": "For ten years, our commitment to a user-centric approach has been the guiding star that has shaped our vision and driven our success. As we celebrate this milestone, we remain dedicated to listening, learning, and evolving with our users."
+      },
+      {
+        "type": "image_picker",
+        "id": "signImg",
+        "label": "signImg"
+      },
+      {
+        "type": "text",
+        "id": "signTip1",
+        "label": "signTip1",
+        "default": "QUAN GANG,"
+      },
+      {
+        "type": "text",
+        "id": "signTip2",
+        "label": "signTip2",
+        "default": "ROBOROCK PRESIDENT"
+      },
+      {
+        "type": "checkbox",
+        "id": "showPressModule",
+        "label": "showPressModule",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pressTitle",
+        "label": "pressTitle",
+        "default": "Press Release"
+      },
+      {
+        "type": "checkbox",
+        "id": "showPressBtn",
+        "label": "showPressBtn",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "btnText",
+        "label": "btnText",
+        "default": "Media Ki"
+      },
+      {
+        "type": "url",
+        "id": "btnLink",
+        "label": "btnLink"
+      },
+      {
+        "type": "checkbox",
+        "id": "showMomentsModule",
+        "label": "showMomentsModule",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "momentsTitle",
+        "label": "momentsTitle",
+        "default": "Moments"
+      },
+      {
+        "type": "checkbox",
+        "id": "showFollowContactModule",
+        "label": "showFollowContactModule",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "followTitle",
+        "label": "followTitle",
+        "default": "Follow Us"
+      },
+      {
+        "type": "checkbox",
+        "id": "showFacebook",
+        "label": "showFacebook",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "facebookLink",
+        "label": "facebookLink"
+      },
+      {
+        "type": "checkbox",
+        "id": "showInstagram",
+        "label": "showInstagram",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "instagramLink",
+        "label": "instagramLink"
+      },
+      {
+        "type": "checkbox",
+        "id": "showTwitter",
+        "label": "showTwitter",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "twitterLink",
+        "label": "twitterLink"
+      },
+      {
+        "type": "checkbox",
+        "id": "showYoutube",
+        "label": "showYoutube",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "youtubeLink",
+        "label": "youtubeLink"
+      },
+      {
+        "type": "checkbox",
+        "id": "showLinkedin",
+        "label": "showLinkedin",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "linkedinLink",
+        "label": "linkedinLink"
+      },
+      {
+        "type": "checkbox",
+        "id": "showTiktok",
+        "label": "showTiktok",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "tiktokLink",
+        "label": "tiktokLink"
+      },
+      {
+        "type": "text",
+        "id": "contactTitle",
+        "label": "contactTitle",
+        "default": "Contact Us"
+      },
+      {
+        "type": "text",
+        "id": "market",
+        "label": "market",
+        "default": "Marketing"
+      },
+      {
+        "type": "text",
+        "id": "market1",
+        "label": "market1",
+        "default": "Press inquiries"
+      },
+      {
+        "type": "text",
+        "id": "market2",
+        "label": "market2",
+        "default": "media@roborock.com"
+      },
+      {
+        "type": "text",
+        "id": "market3",
+        "label": "market3",
+        "default": "Influencer collaboration"
+      },
+      {
+        "type": "text",
+        "id": "market4",
+        "label": "market4",
+        "default": "kol@roborock.com"
+      },
+      {
+        "type": "text",
+        "id": "distr",
+        "label": "distr",
+        "default": "Distribution"
+      },
+      {
+        "type": "text",
+        "id": "distr1",
+        "label": "distr1",
+        "default": "sales@roborock.com"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "roborock_schedule",
+        "name": "roborock_schedule",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "title"
+          },
+          {
+            "type": "text",
+            "id": "time",
+            "label": "time"
+          },
+          {
+            "type": "text",
+            "id": "site",
+            "label": "site"
+          }
+        ]
+      },
+      {
+        "type": "newly_launched",
+        "name": "newly_launched",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "title"
+          },
+          {
+            "type": "text",
+            "id": "desc1",
+            "label": "desc1"
+          },
+          {
+            "type": "text",
+            "id": "desc1_1",
+            "label": "desc1_1"
+          },
+          {
+            "type": "text",
+            "id": "desc1_2",
+            "label": "desc1_2"
+          },
+          {
+            "type": "text",
+            "id": "desc2",
+            "label": "desc2"
+          },
+          {
+            "type": "text",
+            "id": "desc2_1",
+            "label": "desc2_1"
+          },
+          {
+            "type": "text",
+            "id": "desc2_2",
+            "label": "desc2_2"
+          },
+          {
+            "type": "text",
+            "id": "desc3",
+            "label": "desc3"
+          },
+          {
+            "type": "text",
+            "id": "desc3_1",
+            "label": "desc3_1"
+          },
+          {
+            "type": "text",
+            "id": "desc3_2",
+            "label": "desc3_2"
+          },
+          {
+            "type": "text",
+            "id": "desc4",
+            "label": "desc4"
+          },
+          {
+            "type": "text",
+            "id": "des4_1",
+            "label": "desc4_1"
+          },
+          {
+            "type": "text",
+            "id": "desc4_2",
+            "label": "desc4_2"
+          },
+          {
+            "type": "checkbox",
+            "id": "showVideo",
+            "label": "showVideo",
+            "default": true
+          },
+          {
+            "type": "video",
+            "id": "video",
+            "label": "Local video address"
+          },
+          {
+            "type": "text",
+            "id": "videoYoutuId",
+            "label": "videoYoutuId"
+          },
+          {
+            "type": "checkbox",
+            "id": "showBtnLearn",
+            "label": "showBtnLearn",
+            "default": true
+          },
+          {
+            "type": "text",
+            "id": "btnLearnText",
+            "label": "btnLearnText",
+            "default":"Подробнее"
+          },
+          {
+            "type": "url",
+            "id": "btnLearnLink",
+            "label": "btnLearnLink"
+          },
+          {
+            "type": "checkbox",
+            "id": "showBtnBuy",
+            "label": "showBtnBuy",
+            "default": true
+          },
+          {
+            "type": "text",
+            "id": "btnBuyText",
+            "label": "btnBuyText",
+            "default":"Buy Now"
+          },
+          {
+            "type": "url",
+            "id": "btnBuyLink",
+            "label": "btnBuyLink"
+          },
+          {
+            "type": "image_picker",
+            "id": "imageMob",
+            "label": "imageMob"
+          },
+          {
+            "type": "image_picker",
+            "id": "imagePc",
+            "label": "imagePc"
+          }
+        ]
+      },
+      {
+        "type": "press_releases",
+        "name": "press_releases",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "title"
+          },
+          {
+            "type": "text",
+            "id": "time",
+            "label": "time"
+          },
+          {
+            "type": "url",
+            "id": "blogLink",
+            "label": "blogLink"
+          },
+          {
+            "type": "image_picker",
+            "id": "imageMob",
+            "label": "imageMob"
+          },
+          {
+            "type": "image_picker",
+            "id": "imagePc",
+            "label": "imagePc"
+          }
+        ]
+      },
+      {
+        "type": "moments_first",
+        "name": "moments_first",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "img"
+          }
+        ]
+      },
+      {
+        "type": "moments_second",
+        "name": "moments_second",
+        "settings": [
+
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "img"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

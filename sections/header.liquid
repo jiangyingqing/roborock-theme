@@ -1,0 +1,610 @@
+{% if request.path == '/challenge' %}
+<style>
+    html {
+        font-size: 16px;
+        background-color: #ffffff;
+    }
+
+    body {
+        font-size: 16px;
+    }
+
+    .shopify-challenge__message {
+        padding: 50px 0;
+    }
+
+    .shopify-challenge__button.btn {
+        padding: 0;
+        margin: 50px auto;
+    }
+
+    .shopify-challenge__container {
+        min-height: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+{% endif %}
+<style>
+        /* #shopify-section-header {
+        z-index: 1000;
+        position:relative
+    } */
+
+    #shopify-section-header{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50px;
+        z-index: 9999;
+    }
+   .site-wrapper{
+        margin-top: 50px;
+    }
+    @media (min-width: 1128px){
+        #shopify-section-header{ 
+            height: 53px;
+        }
+        .site-wrapper{
+            margin-top: 53px;
+        } 
+    }
+    @media (min-width: 1488px){
+        #shopify-section-header{ 
+            height: 60px;
+        }
+        .site-wrapper{
+            margin-top: 60px;
+        } 
+    }
+
+    @media (max-width: 1128px) {
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper a {
+            font-size: 14px;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .navbar-submenu-item {
+            min-height: 130px;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .navbar-submenu-link-wrapper {
+            min-height: 130px;
+            margin-left: 115px;
+            padding-left: 24px;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .img-placeholder {
+            width: 110px;
+            height: 110px
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .img-placeholder picture {
+            width: 100%;
+            height: 100%;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .img-placeholder picture img {
+            width: 100%;
+            height: 100%;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .navbar-submenu-item:last-child {
+            margin-bottom: 65px;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .submenu-wrapper .submenu {
+            margin-left: 115px;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .more-link-wrapper {
+            margin-left: 115px;
+            padding-left: 0;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .submenu-wrapper .submenu .submenu-item {
+            margin-left: 0;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .submenu-wrapper .submenu .link {
+            font-size: 13px;
+        }
+
+        #shopify-section-header .navbar-wrapper.is_fixed .navbar-submenu-wrapper .navbar-submenu-link-wrapper .icon-collapse {
+            margin-left: 2px;
+        }
+
+        #shopify-section-header .navbar-content-item>a {
+            padding: 14px 21px;
+            font-size: 14px
+        }
+    }
+
+    @media (max-width: 400px) {
+        #shopify-section-header .navbar-content-item>a {
+            padding: 14px 16px;
+        }
+    }
+</style>
+
+<header class="navbar-wrapper">
+    <nav class="site-navbar as-navbar navbar-container">
+        <div class="container-header">
+            <div class="navbar-content">
+                <div class="navbar-content-logo">
+                    <a href="/" class="">
+                        <img class="w-full lazyload"
+                            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                            data-srcset="{{ 'product-logo.png' | asset_img_url: '50x' }} 1x, {{ 'product-logo.png' | asset_img_url: '100x' }} 2x"
+                            alt="Name of the brand and a tagline maybe">
+                    </a>
+                </div>
+                <a href="javascript:;" class="navbar-content__toggle">
+                    <span class="top"></span>
+                    <span class="mid"></span>
+                    <span class="bottom"></span>
+                </a>
+                <div class="navbar-menu_wrapper as-navbar-menu-wrapper">
+                    <ul class="navbar-content_wrapper">
+                        {% assign menu = linklists.main-menu %}
+                        {% for link in menu.links %}
+                        {% if link.levels <= 1 %} <li class="navbar-content-item" {% if link.levels==1
+                            %}data-nav="hasSub" {% endif %}>
+                            {% if link.levels == 0 %}
+                            <a class="font-header" href="{{ link.url }}">{{ link.title }}</a>
+                            {% else %}
+                            <a class="font-header" href="javascript:;">{{ link.title }}</a>
+                            {% endif %}
+                            {% if link.levels == 1 %}
+                            <div class="navbar-content__sub_gray shadow-sm"></div>
+                            <nav class="navbar-content__sub">
+                                <div class="container-header">
+                                    <ul class="navbar-list">
+                                        {% for linkItem in link.links %}
+                                        <li>
+                                            <a class="font-header" href="{{ linkItem.url }}">{{ linkItem.title }}</a>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </nav>
+                            {% endif %}
+                            </li>
+                            {% else %}
+                            <li class="navbar-content-item" data-rel-class="as-mega-menu-{{ forloop.index0 }}"
+                                data-nav="hasSub">
+                                <a class="font-header" href="javascript:;">{{ link.title }}</a>
+
+                                {%- comment -%}Mega菜单{%- endcomment -%}
+                                <nav
+                                    class="as-navbar-submenu-wrapper as-mega-menu-{{ forloop.index0 }} navbar-submenu-wrapper">
+                                    <ul class="navbar-submenu">
+                                        {% assign index = -1 %}
+                                        {% for linkItem in link.links %}
+                                        {% assign index = forloop.index0 %}
+                                        <li
+                                            class="as-navbar-submenu-item as-navbar-submenu-item-{{ index }} navbar-submenu-item">
+                                            <div class="navbar-submenu-link-wrapper">
+                                                <a class="link font-header" href="{{ linkItem.url }}">{{ linkItem.title
+                                                    }}</a>
+                                                <span class="icon icon-collapse">{% render 'icon-collapse' %}</span>
+                                            </div>
+                                            {% if linkItem.levels >= 1 %}
+                                            <div class="navbar-submenu-content">
+                                                <div class="img-placeholder-wrapper">
+                                                    <div class="img-placeholder">
+                                                        {%- for inner_menu in linkItem.links -%}
+                                                        {%- assign inner_index = forloop.index0 -%}
+                                                        <div
+                                                            class="as-pic-{{ index }}-{{ inner_index }} as-pic pic{% if inner_index == 0 %} active{% endif %}">
+                                                            {%- for block in section.blocks -%}
+                                                            {%- if block.type == 'mega_menu' -%}
+                                                            {%- if block.settings.link == inner_menu.url -%}
+                                                            {%- if block.settings.image != nil -%}
+                                                            <picture>
+                                                                <source media="(max-width: 1128px)"
+                                                                    data-srcset="{{ block.settings.image | img_url: '70x' }} 1x, {{ block.settings.image | img_url: '140x' }} 2x, {{ block.settings.image | img_url: '210x' }} 3x">
+                                                                <img class="lazyload"
+                                                                    data-srcset="{{ block.settings.image | img_url: '180x' }} 1x, {{ block.settings.image | img_url: '360x' }} 2x, {{ block.settings.image | img_url: '360x' }} 3x"
+                                                                    data-src="{{ block.settings.image | img_url: '180x' }}"
+                                                                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                                                                    alt="{{ block.settings.image.alt | escape }}">
+                                                            </picture>
+                                                            {%- endif -%}
+                                                            {%- break -%}
+                                                            {%- endif -%}
+                                                            {%- endif -%}
+                                                            {%- endfor -%}
+                                                        </div>
+                                                        {%- endfor -%}
+                                                    </div>
+                                                </div>
+                                                <div class="submenu-wrapper">
+                                                    <ul class="submenu">
+                                                        {% for inner_menu in linkItem.links %}
+                                                        <li class="submenu-item">
+                                                            <a class="as-link link" href="{{ inner_menu.url }}"
+                                                                data-rel-class="as-pic-{{ index }}-{{ forloop.index0 }}"
+                                                                data-parent-rel-class="as-navbar-submenu-item-{{ index }}">
+                                                                {{ inner_menu.title }}
+                                                            </a>
+                                                        </li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                    {%- if section.settings.megamenu_learn_more_btn != empty -%}
+                                                    <div class="more-link-wrapper">
+                                                        <a class="more-link font-header" href="{{ linkItem.url }}"><span
+                                                                class="icon icon-more">{% render 'icon-more' %}</span>{{
+                                                            section.settings.megamenu_learn_more_btn }}</a>
+                                                    </div>
+                                                    {%- endif -%}
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </nav>
+                            </li>
+                            {% endif %}
+                            {% endfor %}
+                            <li class="amazon-m navbar-content-item d-block d-md-none">
+                                {% if section.settings.showBuyInAmazon %}
+                                <a href="{{ section.settings.amazonlink }}" target="_blank" rel="nofollow"
+                                    class="font-header navbar__icon-btn-link">
+                                    {% if section.settings.shopname != '' %}{{ section.settings.shopname }}{% else
+                                    %}Amazon{% endif %}
+                                    <svg width="9" height="9" viewBox="0 0 9 9" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M4.2746 0.40918L8.15224 4.04999L4.2746 7.73165" stroke="#AAAAAA" />
+                                        <path d="M7.99814 4.07056H0.730835" stroke="#AAAAAA" />
+                                    </svg>
+                                </a>
+                                {% endif %}
+                            </li>
+                    </ul>
+                    <div class="as-menu-list dynamic-menu-list"></div>
+                </div>
+                <div style="display: flex;justify-content: center;align-items: center;">
+                    {% if section.settings.showSearch %}
+                    <a class="icon"
+                        style="padding: 0 8px;display: flex;justify-content: center;align-items: center;outline: 0;"
+                        data-toggle="modal" href="#as-nav-search">
+                        {% render 'icon-search' %}
+                    </a>
+                    {% endif %}
+                    {% if section.settings.showBuyInShopify %}
+                    <div class="navbar-content-item sub-link" style="position:relative;">
+                        <a class="icon icon-account{% if request.page_type contains 'customers/account' or request.page_type contains 'customers/addresses' %} active{% endif %}"
+                            style="padding: 0;height: 50px;width: 46px;display: flex;justify-content: center;align-items: center;"
+                            href="{% if customer or template.name == 'login' or template.name == 'register' %}{{ routes.account_url }}{% else %}https://usaccount.roborock.com/login?service=https://us.roborock.com{% endif %}">
+                            {% render 'icon-account' %}
+                        </a>
+                        {% if customer %}
+                        <div class="navbar-content__sub shadow-sm"
+                            style="box-shadow: 0 2px 4px rgba(0,0,0,.075);padding: 12px 24px;left: 50%;transform: translate(-50%, 0);border-bottom-left-radius: 5px;border-bottom-right-radius: 5px;">
+                            <a class="nav-link-group font-header {% if request.page_type contains 'customers/account' %}active{% endif %}"
+                                href="{{ routes.account_url }}">
+                                <p style="padding: 4px 0;white-space: nowrap;">{{ 'customer.sidebar.account' | t }}</p>
+                            </a>
+                            <a class="nav-link-group font-header {% if request.page_type contains 'customers/addresses' %}active{% endif %}"
+                                href="{{ routes.account_addresses_url }}">
+                                <p style="padding: 4px 0;white-space: nowrap;">{{ 'customer.sidebar.addresses' | t }}
+                                </p>
+                            </a>
+                            <a class="nav-link-group font-header" href="https://usaccount.roborock.com/content">
+                                <p style="padding: 4px 0;white-space: nowrap;">{{ 'customer.sidebar.pointscenter' | t }}
+                                </p>
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <a class="icon position-relative"
+                        style="padding: 0 8px;display: flex;justify-content: center;align-items: center;outline: 0;"
+                        href="{{ routes.cart_url }}">
+                        {% render 'icon-cart' %}
+                        <span
+                            class="{% if cart.item_count > 0 %}show{% endif %} as-cart-items-count cart-items-count text-center position-absolute rounded-circle">
+                            {%- if cart.item_count > 0 -%}
+                            {%- if cart.item_count > 99 -%}
+                            99+
+                            {%- else -%}
+                            {{ cart.item_count }}
+                            {%- endif -%}
+                            {%- endif -%}
+                        </span>
+                    </a>
+                    {% if section.settings.showBuyInAmazon %}
+                    <div class="d-none d-md-block" style="margin: 0 12px;height: 14px;border: 1px solid #D6D6D6;"></div>
+                    {% endif %}
+                    {% endif %}
+                    {% if section.settings.showBuyInAmazon %}
+                    <div class="amazon-pc d-none d-md-flex align-items-md-center"
+                        style="justify-content: center;align-items: center;">
+                        <div class="navbar__icon-btn" {% if section.settings.shopname !='' %}
+                            style="max-width: 110px;width: 110px;height: auto;line-height: unset;" {% endif %}>
+                            <a href="{{ section.settings.amazonlink }}" target="_blank" rel="nofollow"
+                                class="navbar__icon-btn-link">
+                                {% if section.settings.shopname != '' %}{{ section.settings.shopname }}{% else
+                                %}Amazon{% endif %}
+                                <svg class="ml-1" width="9" height="9" viewBox="0 0 9 9" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4.2746 0.40918L8.15224 4.04999L4.2746 7.73165" stroke="#AAAAAA" />
+                                    <path d="M7.99814 4.07056H0.730835" stroke="#AAAAAA" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <aside class="nav-searchview modal" id="as-nav-search" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog bg-white m-0 mw-100" style="height: 61px;">
+                    <div class="modal-dialog my-0 h-100">
+                        <div class="modal-content searchview-bar h-100 border-0 mx-0 overflow-visible w-auto">
+                            <div
+                                class="searchview-bar-wrapper row no-gutters h-100 justify-content-center align-items-center">
+                                <form id="searchform"
+                                    class="searchform navbar-search-form rounded-pill overflow-hidden col-11 col-sm-12 py-1 px-2 bg-gray-300 d-flex justify-content-center align-items-center"
+                                    action="/search" method="get">
+                                    <input type="hidden" name="type" value="product">
+                                    <div
+                                        class="as-ant-last-form-item mb-0 position-relative w-100 d-flex align-items-center">
+                                        <button class="searchview-submit position-absolute border-0 px-1 bg-gray-300"
+                                            style="outline: 0;" type="submit" aria-label="Submit Search">
+                                            {% render 'icon-search' %}
+                                        </button>
+                                        <input type="text" name="q" style="outline:none;"
+                                            class="as-search-input searchform-input bg-gray-300 border-0 w-100 pl-5"
+                                            autofocus placeholder="{{ 'general.search.placeholder' | t }}" value=""
+                                            autocapitalize="off" autocomplete="off" required="required">
+                                    </div>
+                                    <button
+                                        class="searchview-close as-search-close bg-white rounded-pill border-0 p-0 d-flex align-items-center justify-content-center"
+                                        style="width:24px;min-width:24px;height:24px;outline: 0;" data-dismiss="modal"
+                                        aria-label="Cancel Search">
+                                        {% render 'icon-search-close' %}
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-dialog searchview-container m-0 mx-sm-auto overflow-hidden"
+                    style="border-bottom-left-radius:10px;border-bottom-right-radius:10px;">
+                    <div class="modal-content searchview-bar border-0 rounded-0 mx-0 w-auto">
+                        <input class="as-search-filter" hidden data-type="{{ section.settings.productType }}">
+                        <aside class="nav-searchresults">
+                            <section class="">
+                                <div class="as-search-result as-search-result-list">
+                                    <p class="small text-uppercase text-black-50 pt-3 px-5 space-responsive"><span
+                                            class="px-4 px-sm-0">{{ 'general.search.quick_link' | t }}</span></p>
+                                    <ul class="list-unstyled pt-2 pb-4" role="listbox">
+                                        {%- for link in linklists.search.links limit: 5 -%}
+                                        <li class="mb-0">
+                                            <a class="py-1 px-0 dropdown-item d-flex px-4 px-sm-0"
+                                                href="{{ link.url }}">
+                                                <p class="mb-0 result-list px-5 space-responsive overflow-hidden"
+                                                    style="text-overflow:ellipsis;">{{ link.title | strip }}</p>
+                                            </a>
+                                        </li>
+                                        {%- endfor -%}
+                                    </ul>
+                                </div>
+                            </section>
+                        </aside>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </nav>
+</header>
+{% comment %} 默认搜索结果 {% endcomment %}
+<script type="text/hogan" id="tpl-search-result">
+    <p class="small text-uppercase text-black-50 pt-3 px-5 space-responsive"><span class="px-4 px-sm-0">{{ 'general.search.quick_link' | t }}</span></p>
+    <ul class="list-unstyled pt-2 pb-4" role="listbox">
+    {%- for link in linklists.search.links limit: 5 -%}
+      <li class="mb-0 base-family">
+        <a class="py-1 px-0 dropdown-item d-flex px-4 px-sm-0" href="{{ link.url }}">
+          <p class="mb-0 result-list px-5 space-responsive overflow-hidden" style="text-overflow:ellipsis;">{{ link.title  | strip }}</p>
+        </a>
+      </li>
+    {%- endfor -%}
+    </ul>
+  </script>
+{% comment %} 搜索结果 {% endcomment %}
+
+<script type="text/hogan" id="tpl-search-result-list">
+    {% raw %}<div class="d-none@{#data}@@{#title_html}@ d-block@{/title_html}@@{/data}@">{% endraw %}
+      <p class="small text-uppercase text-black-50 pt-3 px-5 space-responsive"><span class="px-4 px-sm-0">{{ 'general.search.quick_link' | t }}</span>{% raw %}</p>
+      <ul class="list-unstyled pt-2 pb-4" role="listbox">
+      @{#data}@
+      @{#title_html}@
+      <li class="mb-0 base-family">
+        <a class="py-1 px-0 dropdown-item d-flex px-4 px-sm-0" href="{% endraw %}{{ routes.all_products_collection_url }}{% raw %}@{url}@">
+          <p class="mb-0 result-list text-black-50 px-5 space-responsive overflow-hidden" style="text-overflow:ellipsis;">@{{title_html}}@</p>
+        </a>
+      </li>
+      @{/title_html}@
+      @{/data}@
+      </ul>
+    </div>{% endraw %}
+  </script>
+
+
+<script>
+   function a() {
+            var e, t, n = document.querySelector(".as-navbar"), i = document.querySelector(".navbar-content__toggle"), r = document.querySelector(".navbar-wrapper"), o = document.querySelector(".navbar-content_wrapper"), s = !1, a = o && o.querySelectorAll(".navbar-content-item[data-nav=hasSub]"), u = n && n.querySelector(".as-menu-list"), c = n && n.querySelector(".as-navbar-menu-wrapper");
+            if (i && i.addEventListener("click", function() {
+                s || (s = !0,
+                l()),
+                r.classList.contains("is_fixed") ? (r.classList.remove("is_fixed"),
+                document.body.classList.remove("is_fixed"),
+                c.style.height = "auto") : (r.classList.add("is_fixed"),
+                document.body.classList.add("is_fixed"),
+                e = n && n.clientHeight || 0,
+                t = document.documentElement.clientHeight,
+                a[0].click(),
+                c.style.height = t - e + "px")
+            }),
+            o)
+                for (var d = null, f = null, h = null, p = null, g = 0; g < a.length; g++)
+                    !function(e) {
+                        a[e].addEventListener("click", function() {
+                            f = this.dataset.relClass,
+                            s && (f ? (h = n && n.querySelector("." + f),
+                            h && h.classList.add("active"),
+                            p = h,
+                            u && u.classList.add("active")) : (p && p.classList.remove("active"),
+                            p = null)),
+                            null != d && a[d].classList.remove("active"),
+                            this.classList.add("active"),
+                            u && u.classList.add("active"),
+                            d = e
+                        })
+                    }(g)
+        }
+        function l() {
+            var e = document.querySelector(".as-navbar")
+              , t = e && e.querySelector(".as-menu-list")
+              , n = e && e.querySelectorAll(".as-navbar-submenu-wrapper");
+          console.log('l()')
+            n && Array.prototype.forEach.call(n, function(e) {
+                t && t.appendChild(e),
+                  console.log('append'),
+                e.addEventListener("click", function(e) {
+                    var t = e.target;
+                  console.log('click active')
+                    t.classList.contains("as-navbar-submenu-item") && t.classList.toggle("active")
+                })
+            })
+        }
+        function u() {
+            var e = document.querySelector(".as-navbar");
+            if (e) {
+                var t = e.querySelectorAll(".as-link");
+                "ontouchstart"in window || t && Array.prototype.forEach.call(t, function(t) {
+                    t.addEventListener("mouseenter", function(n) {
+                        var i = n.currentTarget
+                          , r = i.dataset.relClass
+                          , o = i.dataset.parentRelClass
+                          , s = e.querySelector("." + o)
+                          , a = s && s.querySelector("." + r)
+                          , l = s && s.querySelector(".as-pic.active");
+                        l && l.classList.remove("active"),
+                        a && a.classList.add("active"),
+                        t.addEventListener("mouseleave", function() {
+                            a && a.classList.remove("active");
+                            var e = s && s.querySelector(".as-pic");
+                            e && e.classList.add("active")
+                        })
+                    })
+                })
+            }
+        }
+        window.addEventListener("load", function() {
+            a(),
+            u()
+        })
+  </script>
+
+
+<script>
+    var loginStatus = !!document.querySelector('#as-logged-in')
+    var cookieStatus = getCookie('rk_user_login')
+    // 已登出
+    if (!loginStatus && cookieStatus) {
+        delCookie('rk_user_login')
+        window.location.href = 'https://usaccount.roborock.com/singleSignOut?service=https://us.roborock.com/'
+    }
+
+    function delCookie(name) {
+        var exp = new Date();
+        exp.setTime(exp.getTime() - 1);
+        var cval = getCookie(name);
+        if (cval != null)
+            document.cookie = name + "=" + cval + ";expires=" + exp.toGMTString();
+    }
+
+    function getCookie(cname) {
+        var name = cname + "=";
+        var ca = document.cookie.split(';');
+        for (var i = 0; i < ca.length; i++) {
+            var c = ca[i].trim();
+            if (c.indexOf(name) == 0) return c.substring(name.length, c.length);
+        }
+        return "";
+    }
+</script>
+{% schema %}
+{
+"name": "Site header",
+"settings": [
+{
+"type": "text",
+"id": "megamenu_learn_more_btn",
+"label": "Button text for mobile"
+},
+{
+"type": "text",
+"id": "productType",
+"label": "Search Results Filter By Product Type"
+},
+{
+"type": "checkbox",
+"id": "showSearch",
+"label": "Show search",
+"default": false
+},
+{
+"type": "checkbox",
+"id": "showBuyInShopify",
+"label": "show Buy In Shopify",
+"default": false
+},
+{
+"type": "checkbox",
+"id": "showBuyInAmazon",
+"label": "show Buy In Amazon",
+"default": false
+},
+{
+"type": "text",
+"id": "amazonlink",
+"label": "Amazon link"
+},
+{
+"type": "text",
+"id": "shopname",
+"label": "Shop name"
+}
+],
+"blocks": [
+{
+"type": "mega_menu",
+"name": "Mega menu",
+"settings": [
+{
+"type": "url",
+"label": "Link",
+"id": "link"
+},
+{
+"type": "image_picker",
+"label": "Image",
+"id": "image",
+"info": "360px*360px .png recommended"
+},
+{
+"type": "text",
+"label": "Optional title",
+"id": "title",
+"info": "Optional."
+}
+]
+}
+]
+}
+{% endschema %}

@@ -1,0 +1,423 @@
+<footer class="footer position-relative">
+  {% if shop.locale == 'ko' %}<div style="padding-top: 120px;" class="d-md-none"></div>{% endif %}
+  <div class="container">
+    <div class="d-none d-sm-none d-md-block py-3">
+      <div class="row">
+        {% for link in linklists.footer.links %}
+        <div class="col-3">
+          <ul class="navbar-nav">
+            <li class="navbar-nav-title">
+              <a>{{ link.title }}</a>
+            </li>
+            {% for link2 in link.links %}
+            <li>
+              <a href="{{ link2.url }}">{{ link2.title }}</a>
+            </li>
+            {% endfor %}
+            {% if forloop.last and shop.domain == 'us.roborock.com' or shop.domain == 'ca.roborock.com' %}
+            <li class="navbar-nav-title"><a>Customer Care</a></li>
+            <li>
+              <div style="display: flex;align-items: center;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22.04" height="23.219" viewBox="0 0 22.04 23.219">
+                  <defs>
+                    <style>
+                      .cls-footer-1 {
+                        fill: #aa2733;
+                        fill-rule: evenodd;
+                      }
+                    </style>
+                  </defs>
+                  <path id="形状_1" data-name="形状 1" class="cls-footer-1"
+                    d="M1300.04,624.239c-0.27.022-.52,0.059-0.77,0.06a3.017,3.017,0,0,1-2.93-2.419,3.571,3.571,0,0,1-.06-0.652v-2.393a3.011,3.011,0,0,1,.87-2.185,2.953,2.953,0,0,1,2.33-.921c0.16,0.007.32,0.029,0.5,0.047-0.05-.135-0.1-0.256-0.15-0.372a9.284,9.284,0,0,0-1.72-2.485,9.011,9.011,0,0,0-5.22-2.638,11.714,11.714,0,0,0-2.75-.035,8.783,8.783,0,0,0-3.37,1.053,8.933,8.933,0,0,0-3.04,2.711,9.026,9.026,0,0,0-.91,1.611q-0.015.043-.03,0.09v0.048a0.834,0.834,0,0,0,.1,0,3.015,3.015,0,0,1,2.96,1.172,2.852,2.852,0,0,1,.61,1.8c0.01,0.833.01,1.667,0.01,2.5a3.062,3.062,0,0,1-5.85,1.248,2.839,2.839,0,0,1-.27-1.283c0.02-.837-0.02-1.675.01-2.511a13.727,13.727,0,0,1,.16-1.567,9.951,9.951,0,0,1,.88-2.706,10.631,10.631,0,0,1,3.44-4.064,10.662,10.662,0,0,1,6.32-1.978c0.53,0.008,1.06.015,1.58,0.054a9.372,9.372,0,0,1,1.9.362,10.7,10.7,0,0,1,6.61,5.5,10.392,10.392,0,0,1,.85,2.355,11.915,11.915,0,0,1,.29,2.728c-0.01.673,0.01,1.348-.02,2.021a9.167,9.167,0,0,1-.32,2.267,9.189,9.189,0,0,1-3.7,5.164,9.159,9.159,0,0,1-2.79,1.273,9.039,9.039,0,0,1-2.4.3,0.225,0.225,0,0,0-.23.136,2.137,2.137,0,1,1-1.84-3.2,2.071,2.071,0,0,1,1.82,1.042,0.289,0.289,0,0,0,.25.179,6.7,6.7,0,0,0,4.08-1.022,6.886,6.886,0,0,0,2.76-3.176A0.633,0.633,0,0,0,1300.04,624.239Zm0.53-4.254h-0.01c0-.41.01-0.82,0-1.231a1.157,1.157,0,0,0-.43-0.919,1.23,1.23,0,0,0-2.02.915c-0.01.5,0,1,0,1.506,0,0.347-.01.694,0,1.04a1.225,1.225,0,0,0,1.55,1.112,1.208,1.208,0,0,0,.9-1.192C1300.57,620.806,1300.57,620.4,1300.57,619.985Zm-18.39,0h0v1.267a1.225,1.225,0,0,0,1.22,1.2,1.208,1.208,0,0,0,1.23-1.165q0.03-1.3,0-2.6a1.2,1.2,0,0,0-1.1-1.13,1.226,1.226,0,0,0-1.35,1.249v1.183Z"
+                    transform="translate(-1280.34 -608.375)" />
+                </svg>
+                <a class="link-reset text-accents-light block"
+                  style="font-size:21px;line-height: 1.5;font-weight:bold;color: #aa2733;">&nbsp;{% if shop.domain ==
+                  'us.roborock.com' %}1-855-960-4321{% else %}1-833-421-1915{% endif %}</a>
+              </div>
+              <p class="link-reset text-accents-light block" style="line-height: 1.5;color: #999;">24/7, {% if
+                shop.domain == 'us.roborock.com' %}US{% else %}CA{% endif %} only</p>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+        {% endfor %}
+        {% if shop.locale == 'ko' %}
+        <div class="col-2">
+          <ul class="navbar-nav">
+            <li class="navbar-nav-title"><a style="font-size: 14px;">AS 전화 문의</a></li>
+            <li>
+              <div style="background: #aa2733;width: 20px;height: 0px;margin-bottom: 16px;"></div>
+              <div style="display: flex;align-items: center;height: 48px;">
+                <svg style="width:12px;" xmlns="http://www.w3.org/2000/svg" width="22.04" height="23.219"
+                  viewBox="0 0 22.04 23.219">
+                  <defs>
+                    <style>
+                      .cls-footer-1 {
+                        fill: #aa2733;
+                        fill-rule: evenodd;
+                      }
+                    </style>
+                  </defs>
+                  <path id="形状_1" data-name="形状 1" class="cls-footer-1"
+                    d="M1300.04,624.239c-0.27.022-.52,0.059-0.77,0.06a3.017,3.017,0,0,1-2.93-2.419,3.571,3.571,0,0,1-.06-0.652v-2.393a3.011,3.011,0,0,1,.87-2.185,2.953,2.953,0,0,1,2.33-.921c0.16,0.007.32,0.029,0.5,0.047-0.05-.135-0.1-0.256-0.15-0.372a9.284,9.284,0,0,0-1.72-2.485,9.011,9.011,0,0,0-5.22-2.638,11.714,11.714,0,0,0-2.75-.035,8.783,8.783,0,0,0-3.37,1.053,8.933,8.933,0,0,0-3.04,2.711,9.026,9.026,0,0,0-.91,1.611q-0.015.043-.03,0.09v0.048a0.834,0.834,0,0,0,.1,0,3.015,3.015,0,0,1,2.96,1.172,2.852,2.852,0,0,1,.61,1.8c0.01,0.833.01,1.667,0.01,2.5a3.062,3.062,0,0,1-5.85,1.248,2.839,2.839,0,0,1-.27-1.283c0.02-.837-0.02-1.675.01-2.511a13.727,13.727,0,0,1,.16-1.567,9.951,9.951,0,0,1,.88-2.706,10.631,10.631,0,0,1,3.44-4.064,10.662,10.662,0,0,1,6.32-1.978c0.53,0.008,1.06.015,1.58,0.054a9.372,9.372,0,0,1,1.9.362,10.7,10.7,0,0,1,6.61,5.5,10.392,10.392,0,0,1,.85,2.355,11.915,11.915,0,0,1,.29,2.728c-0.01.673,0.01,1.348-.02,2.021a9.167,9.167,0,0,1-.32,2.267,9.189,9.189,0,0,1-3.7,5.164,9.159,9.159,0,0,1-2.79,1.273,9.039,9.039,0,0,1-2.4.3,0.225,0.225,0,0,0-.23.136,2.137,2.137,0,1,1-1.84-3.2,2.071,2.071,0,0,1,1.82,1.042,0.289,0.289,0,0,0,.25.179,6.7,6.7,0,0,0,4.08-1.022,6.886,6.886,0,0,0,2.76-3.176A0.633,0.633,0,0,0,1300.04,624.239Zm0.53-4.254h-0.01c0-.41.01-0.82,0-1.231a1.157,1.157,0,0,0-.43-0.919,1.23,1.23,0,0,0-2.02.915c-0.01.5,0,1,0,1.506,0,0.347-.01.694,0,1.04a1.225,1.225,0,0,0,1.55,1.112,1.208,1.208,0,0,0,.9-1.192C1300.57,620.806,1300.57,620.4,1300.57,619.985Zm-18.39,0h0v1.267a1.225,1.225,0,0,0,1.22,1.2,1.208,1.208,0,0,0,1.23-1.165q0.03-1.3,0-2.6a1.2,1.2,0,0,0-1.1-1.13,1.226,1.226,0,0,0-1.35,1.249v1.183Z"
+                    transform="translate(-1280.34 -608.375)" />
+                </svg>
+                <a href="tel:15665534" class="link-reset text-accents-light block"
+                  style="font-size:12px;line-height: 1.5;font-weight:bold;color: #aa2733;">&nbsp;1566&nbsp;5534</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="col-2">
+          <ul class="navbar-nav">
+            <li class="navbar-nav-title"><a style="font-size: 14px;">AS 이메일 문의</a></li>
+            <li>
+              <div style="width: 20px;height: 0px;margin-bottom: 16px;"></div>
+              <div style="display: flex;align-items: center;height: 48px;">
+                <a href="mailto:support@roborock.co.kr" class="link-reset text-accents-light block"
+                  style="line-height: 1.5;font-weight:bold;color: #aa2733;">support@roborock.co.kr</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="col-2">
+          <ul class="navbar-nav">
+            <li class="navbar-nav-title"><a style="font-size: 14px;">AS 카카오톡 문의</a></li>
+            <li>
+              <div style="width: 20px;height: 0px;margin-bottom: 16px;"></div>
+              <div id="kakao-talk-channel-chat-button" data-channel-public-id="_Sxkxhhs" data-title="consult"
+                data-size="small" data-color="yellow" data-shape="pc" data-support-multiple-densities="true"></div>
+              <script>
+                window.kakaoAsyncInit = function () {
+                  Kakao.Channel.createChatButton({
+                    container: '#kakao-talk-channel-chat-button',
+                  });
+                  Kakao.Channel.createChatButton({
+                    container: '#kakao-talk-channel-chat-button-m',
+                  });
+                };
+
+                (function (d, s, id) {
+                  var js, fjs = d.getElementsByTagName(s)[0];
+                  if (d.getElementById(id)) return;
+                  js = d.createElement(s); js.id = id;
+                  js.src = 'https://developers.kakao.com/sdk/js/kakao.channel.min.js';
+                  fjs.parentNode.insertBefore(js, fjs);
+                })(document, 'script', 'kakao-js-sdk');
+              </script>
+            </li>
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    <hr class="my-1 d-none d-sm-none d-md-block">
+    <div class="accordion d-sm-block d-md-none" id="accordionExample">
+      {% if shop.locale == 'ko' %}
+      <div class="position-absolute w-100 pt-1" style="top: 0;left: 0;">
+        <div class="container">
+          <div style="height: 48px;">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="navbar-nav-title"><a>AS 전화 문의</a></div>
+              <div>
+                <div style="display: flex;align-items: center;justify-content: flex-end;">
+                  <svg style="width:12px;" xmlns="http://www.w3.org/2000/svg" width="22.04" height="23.219"
+                    viewBox="0 0 22.04 23.219">
+                    <defs>
+                      <style>
+                        .cls-footer-1 {
+                          fill: #aa2733;
+                          fill-rule: evenodd;
+                        }
+                      </style>
+                    </defs>
+                    <path id="形状_1" data-name="形状 1" class="cls-footer-1"
+                      d="M1300.04,624.239c-0.27.022-.52,0.059-0.77,0.06a3.017,3.017,0,0,1-2.93-2.419,3.571,3.571,0,0,1-.06-0.652v-2.393a3.011,3.011,0,0,1,.87-2.185,2.953,2.953,0,0,1,2.33-.921c0.16,0.007.32,0.029,0.5,0.047-0.05-.135-0.1-0.256-0.15-0.372a9.284,9.284,0,0,0-1.72-2.485,9.011,9.011,0,0,0-5.22-2.638,11.714,11.714,0,0,0-2.75-.035,8.783,8.783,0,0,0-3.37,1.053,8.933,8.933,0,0,0-3.04,2.711,9.026,9.026,0,0,0-.91,1.611q-0.015.043-.03,0.09v0.048a0.834,0.834,0,0,0,.1,0,3.015,3.015,0,0,1,2.96,1.172,2.852,2.852,0,0,1,.61,1.8c0.01,0.833.01,1.667,0.01,2.5a3.062,3.062,0,0,1-5.85,1.248,2.839,2.839,0,0,1-.27-1.283c0.02-.837-0.02-1.675.01-2.511a13.727,13.727,0,0,1,.16-1.567,9.951,9.951,0,0,1,.88-2.706,10.631,10.631,0,0,1,3.44-4.064,10.662,10.662,0,0,1,6.32-1.978c0.53,0.008,1.06.015,1.58,0.054a9.372,9.372,0,0,1,1.9.362,10.7,10.7,0,0,1,6.61,5.5,10.392,10.392,0,0,1,.85,2.355,11.915,11.915,0,0,1,.29,2.728c-0.01.673,0.01,1.348-.02,2.021a9.167,9.167,0,0,1-.32,2.267,9.189,9.189,0,0,1-3.7,5.164,9.159,9.159,0,0,1-2.79,1.273,9.039,9.039,0,0,1-2.4.3,0.225,0.225,0,0,0-.23.136,2.137,2.137,0,1,1-1.84-3.2,2.071,2.071,0,0,1,1.82,1.042,0.289,0.289,0,0,0,.25.179,6.7,6.7,0,0,0,4.08-1.022,6.886,6.886,0,0,0,2.76-3.176A0.633,0.633,0,0,0,1300.04,624.239Zm0.53-4.254h-0.01c0-.41.01-0.82,0-1.231a1.157,1.157,0,0,0-.43-0.919,1.23,1.23,0,0,0-2.02.915c-0.01.5,0,1,0,1.506,0,0.347-.01.694,0,1.04a1.225,1.225,0,0,0,1.55,1.112,1.208,1.208,0,0,0,.9-1.192C1300.57,620.806,1300.57,620.4,1300.57,619.985Zm-18.39,0h0v1.267a1.225,1.225,0,0,0,1.22,1.2,1.208,1.208,0,0,0,1.23-1.165q0.03-1.3,0-2.6a1.2,1.2,0,0,0-1.1-1.13,1.226,1.226,0,0,0-1.35,1.249v1.183Z"
+                      transform="translate(-1280.34 -608.375)" />
+                  </svg>
+                  <a href="tel:15665534" class="link-reset text-accents-light block"
+                    style="font-size:12px;line-height: 1.5;font-weight:bold;color: #aa2733;">&nbsp;1566&nbsp;5534</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="height: 48px;">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="navbar-nav-title"><a>AS 이메일 문의 </a></div>
+              <div>
+                <a href="mailto:support@roborock.co.kr" class="link-reset text-accents-light block"
+                  style="line-height: 1.5;font-weight:bold;color: #aa2733;">support@roborock.co.kr</a>
+              </div>
+            </div>
+          </div>
+          <div style="height: 48px;">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="navbar-nav-title"><a>AS 카카오톡 문의</a></div>
+              <div>
+                <div class="d-flex justify-content-end" id="kakao-talk-channel-chat-button-m"
+                  data-channel-public-id="_Sxkxhhs" data-title="consult" data-size="small" data-color="yellow"
+                  data-shape="pc" data-support-multiple-densities="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {% if shop.domain == 'us.roborock.com' %}
+      <div class="position-absolute w-100" style="top: 0;left: 0;">
+        <div class="container">
+          <div class="d-flex justify-content-between pt-1">
+            <div class="navbar-nav-title"><a>Customer Care</a></div>
+            <div>
+              <div style="display: flex;align-items: center;justify-content: flex-end;">
+                <svg style="width:17px;" xmlns="http://www.w3.org/2000/svg" width="22.04" height="23.219"
+                  viewBox="0 0 22.04 23.219">
+                  <defs>
+                    <style>
+                      .cls-footer-1 {
+                        fill: #aa2733;
+                        fill-rule: evenodd;
+                      }
+                    </style>
+                  </defs>
+                  <path id="形状_1" data-name="形状 1" class="cls-footer-1"
+                    d="M1300.04,624.239c-0.27.022-.52,0.059-0.77,0.06a3.017,3.017,0,0,1-2.93-2.419,3.571,3.571,0,0,1-.06-0.652v-2.393a3.011,3.011,0,0,1,.87-2.185,2.953,2.953,0,0,1,2.33-.921c0.16,0.007.32,0.029,0.5,0.047-0.05-.135-0.1-0.256-0.15-0.372a9.284,9.284,0,0,0-1.72-2.485,9.011,9.011,0,0,0-5.22-2.638,11.714,11.714,0,0,0-2.75-.035,8.783,8.783,0,0,0-3.37,1.053,8.933,8.933,0,0,0-3.04,2.711,9.026,9.026,0,0,0-.91,1.611q-0.015.043-.03,0.09v0.048a0.834,0.834,0,0,0,.1,0,3.015,3.015,0,0,1,2.96,1.172,2.852,2.852,0,0,1,.61,1.8c0.01,0.833.01,1.667,0.01,2.5a3.062,3.062,0,0,1-5.85,1.248,2.839,2.839,0,0,1-.27-1.283c0.02-.837-0.02-1.675.01-2.511a13.727,13.727,0,0,1,.16-1.567,9.951,9.951,0,0,1,.88-2.706,10.631,10.631,0,0,1,3.44-4.064,10.662,10.662,0,0,1,6.32-1.978c0.53,0.008,1.06.015,1.58,0.054a9.372,9.372,0,0,1,1.9.362,10.7,10.7,0,0,1,6.61,5.5,10.392,10.392,0,0,1,.85,2.355,11.915,11.915,0,0,1,.29,2.728c-0.01.673,0.01,1.348-.02,2.021a9.167,9.167,0,0,1-.32,2.267,9.189,9.189,0,0,1-3.7,5.164,9.159,9.159,0,0,1-2.79,1.273,9.039,9.039,0,0,1-2.4.3,0.225,0.225,0,0,0-.23.136,2.137,2.137,0,1,1-1.84-3.2,2.071,2.071,0,0,1,1.82,1.042,0.289,0.289,0,0,0,.25.179,6.7,6.7,0,0,0,4.08-1.022,6.886,6.886,0,0,0,2.76-3.176A0.633,0.633,0,0,0,1300.04,624.239Zm0.53-4.254h-0.01c0-.41.01-0.82,0-1.231a1.157,1.157,0,0,0-.43-0.919,1.23,1.23,0,0,0-2.02.915c-0.01.5,0,1,0,1.506,0,0.347-.01.694,0,1.04a1.225,1.225,0,0,0,1.55,1.112,1.208,1.208,0,0,0,.9-1.192C1300.57,620.806,1300.57,620.4,1300.57,619.985Zm-18.39,0h0v1.267a1.225,1.225,0,0,0,1.22,1.2,1.208,1.208,0,0,0,1.23-1.165q0.03-1.3,0-2.6a1.2,1.2,0,0,0-1.1-1.13,1.226,1.226,0,0,0-1.35,1.249v1.183Z"
+                    transform="translate(-1280.34 -608.375)" />
+                </svg>
+                <a class="link-reset text-accents-light block"
+                  style="font-size:18px;line-height: 1.5;font-weight:bold;color: #aa2733;">&nbsp;1-855-960-4321</a>
+              </div>
+              <p class="link-reset text-accents-light block text-right" style="line-height: 1.5;color: #999;">24/7, US  only</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {%- assign numsArr = 'One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten' | split: ',' -%}
+      {% for link in linklists.footer.links %}
+      {% if section.settings.paymentTypes %}
+      <div class="card bg-gray-100">
+        <div class="card-header bg-gray-100" id="heading{{ numsArr[forloop.index0] }}">
+          {% else %}
+          <div class="card">
+            <div class="card-header" id="heading{{ numsArr[forloop.index0] }}">
+              {% endif %}
+              <button
+                class="as-collapse btn btn-link py-0 border-0 w-100 d-flex justify-content-between align-items-center"
+                type="button" data-toggle="collapse" data-target="#collapse{{ numsArr[forloop.index0] }}"
+                aria-expanded="true" aria-controls="collapse{{ numsArr[forloop.index0] }}">
+                <span class="mb-0 navbar-nav-title"><a>{{ link.title }}</a></span>
+                <img
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAAAXNSR0IArs4c6QAAAHRJREFUCB1juHbtmgUDDnD9+nV7JkZGxs1AhiW6GqCYA1BsLROQiAbiTUABKyANBjdu3HAEMtYwMzMHMYJEgNa4Ak1aDmT6AmnO////r2JiYgpUV1c/DFYAUnTz5k3nf//+LQYyWaGSR0DiKABkElChDbIgACbfKpWE3vSoAAAAAElFTkSuQmCC">
+              </button>
+            </div>
+            <div id="collapse{{ numsArr[forloop.index0] }}" class="collapse"
+              aria-labelledby="heading{{ numsArr[forloop.index0] }}" data-parent="#accordionExample">
+              <div class="card-body">
+                <ul class="navbar-nav">
+                  {% for link2 in link.links %}
+                  <li>
+                    <a href="{{ link2.url }}">{{ link2.title }}</a>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+            <hr class="my-1">
+          </div>
+          {% endfor %}
+        </div>
+
+        {% if section.settings.paymentTypes %}
+        <div class="py-3">
+          <div class="d-md-flex justify-content-md-between align-items-md-center">
+            <div class="dropup mb-4 mb-md-0">
+              {% else %}
+              <div class="d-md-flex justify-content-md-between align-items-md-center">
+                <span class="copyright py-3 d-none d-sm-none d-md-block">Copyright Roborock. All Rights Reserved.{% if
+                  linklists.legal %}{% for link3 in linklists.legal %} | <a
+                    class='link-reset link-hover text-accents-light' href='{{ link3.url }}'>{{ link3.title }}</a>{%
+                  endfor %}{% endif %}</span>
+                <div class="dropup">
+                  {% endif %}
+
+                  {% if section.settings.paymentTypes %}
+                  <button class="btn p-0 border-0 as-language-popup d-flex justify-content-center align-items-center"
+                    type="button">
+                    {% else %}
+                    <button class="btn py-0 border-0 as-language-popup d-flex justify-content-center align-items-center"
+                      type="button" >
+                      {% endif %}
+                      <img class="dropdown-menu-flag lazyloaded"
+                        src="{{ section.settings.cur_lang_img | img_url: image_size }}">
+                      <span>{{ section.settings.cur_lang_name }}</span>
+                    </button>
+                </div>
+                {% if section.settings.paymentTypes %}
+                <div class="mr-n1 mb-1 mb-md-0">
+                  {%- for type in shop.enabled_payment_types -%}
+                  <img class="mr-1" src="{{ type | payment_type_img_url }}" />
+                  {%- endfor -%}
+                </div>
+              </div>
+              <span class="copyright copyright-sm">Copyright Roborock. All Rights Reserved.{% if linklists.legal %}{%
+                for link3 in linklists.legal %} | <a class='link-reset link-hover text-accents-light'
+                  href='{{ link3.url }}'>{{ link3.title }}</a>{% endfor %}{% endif %}</span>
+              {% else %}
+              <span class="copyright copyright-sm d-sm-block d-md-none">Copyright Roborock. All Rights Reserved.{% if
+                linklists.legal %}{% for link3 in linklists.legal %} | <a
+                  class='link-reset link-hover text-accents-light' href='{{ link3.url }}'>{{ link3.title }}</a>{% endfor
+                %}{% endif %}</span>
+              {% endif %}
+            </div>
+
+            {% render 'bootstrap-footer-language' %}
+            <div class="popup-mask"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<style>
+  .language-popup .country-region-wrap .country-region img {
+    border-radius: 50%;
+  }
+
+  .country-region-wrap {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .country-group {
+    width: 100%;
+    font-size: 22px;
+    height: 48px;
+    line-height: 48px;
+    font-weight: 900;
+    color: black;
+    padding-left: 40px;
+  }
+
+  .marg_top {
+    margin-top: 15px;
+  }
+  .footer .navbar-nav-title {
+    color: #333;
+  }
+  .footer a {
+    color: #000;
+ }
+  @media (max-width: 752px) {
+    .marg_top {
+      margin-top: 10px;
+    }
+
+    .country-group {
+      font-size: 14px;
+      height: 28px;
+      line-height: 28px;
+      padding-left: 0;
+    }
+  }
+</style>
+{% schema %}
+{
+"name": "Footer",
+"settings": [
+{
+"type": "checkbox",
+"id": "paymentTypes",
+"label": "enabled Payment Types In Footer",
+"default": false
+},
+{
+"type": "text",
+"id": "cur_lang_name",
+"label": "lang"
+},
+{
+"type": "image_picker",
+"id": "cur_lang_img",
+"label": "img"
+},
+{
+  "type": "checkbox",
+  "id": "show_new_regions",
+  "label": "isShowNewRegions",
+  "default": false
+  }
+],
+"blocks": [
+  {
+    "type": "regions_parent",
+    "name": "regions parent",
+    "settings": [
+      {
+        "type": "text",
+        "id": "regions_name",
+        "label": "regions name"
+      }
+    ]
+  },
+  {
+    "type": "country_child",
+    "name": "country child",
+    "settings": [
+      {
+        "type": "text",
+        "id": "parent_regions_name",
+        "label": "parent regions name"
+      },
+      {
+        "type": "text",
+        "id": "country_name",
+        "label": "country name"
+      },
+      {
+        "type": "url",
+        "id": "country_jump_url",
+        "label": "country jump url"
+      },
+      {
+        "type": "image_picker",
+        "id": "national_flag_img",
+        "label": "national flag img"
+      },
+      {
+        "type": "text",
+        "id": "data_stores",
+        "label": "data stores"
+      }
+    ]
+  },
+  {
+    "type": "country_local_child",
+    "name": "country local child",
+    "settings": [
+      {
+        "type": "text",
+        "id": "country_name",
+        "label": "country name"
+      },
+      {
+        "type": "url",
+        "id": "country_jump_url",
+        "label": "country jump url"
+      },
+      {
+        "type": "image_picker",
+        "id": "national_flag_img",
+        "label": "national flag img"
+      },
+      {
+        "type": "text",
+        "id": "data_stores",
+        "label": "data stores"
+      }
+    ]
+  }
+]
+}
+{% endschema %}

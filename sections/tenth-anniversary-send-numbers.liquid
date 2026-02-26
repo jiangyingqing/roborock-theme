@@ -1,0 +1,300 @@
+<style>
+
+  .tenth-anniversary-send-numbers .m {
+    display: none;
+  }
+  .tenth-anniversary-send-numbers {
+    padding: 140px 14.58% 180px;
+    display:flex;
+    justify-content: space-between; 
+    background-color: #FFFFFF;
+  }
+  .tenth-anniversary-send-numbers .title{
+    font-family: ProximaNova-Semibold;
+    font-size: 50px;
+    line-height: 1;
+    color: #000000;
+    width: 18%;
+    width: 437px;
+  }
+  .tenth-anniversary-send-numbers .content{
+    width: 783px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .tenth-anniversary-send-numbers .content .item{
+    width: 322px;
+  }
+  .tenth-anniversary-send-numbers .content .item:nth-last-child(-n+2){
+    margin-top:150px;
+  }
+  .tenth-anniversary-send-numbers .content .item:nth-child(odd){
+    margin-right:139px;
+  }
+  .tenth-anniversary-send-numbers .content .item .line{
+    width:100%;
+    height:1px;
+    background-color: #E1E1E1;
+    position: relative;
+  }
+  .tenth-anniversary-send-numbers .content .item:hover .line:before {
+    animation:tenth-numbers  1s forwards	 ;
+  }
+  @keyframes tenth-numbers
+  {
+      from {
+        width:0px;
+      }
+      to {
+        width:100%;
+      }
+  }
+  .tenth-anniversary-send-numbers .content .item .line:before{
+    position: absolute;
+    content:'';
+    width:0%;
+    height:3px;
+    top:-1px;
+    background: linear-gradient(90deg, #EA0029 0%, #FF6517 100%);
+  }
+  .tenth-anniversary-send-numbers .content .item .name{
+    font-family:ProximaNova-Regular;
+    font-size: 80px;
+    line-height: 1.2;
+    color: #000000;
+    margin-top:24px;
+  }
+  .tenth-anniversary-send-numbers .content .item .name span{
+    font-family:ProximaNova-Regular;
+    font-size: 64px;
+    {% comment %} line-height: 83px; {% endcomment %}
+    color: #000000;
+  }
+  .tenth-anniversary-send-numbers .content .item .des{
+    font-family:ProximaNova-Regular;
+    font-size:16px;
+    line-height: 1;
+    color: #000000;
+    margin-top:12px;
+  }
+  @media (min-width: 2560px) {
+    .tenth-anniversary-send-numbers{
+      padding:140px 22.58% 180px;
+    }
+  }
+  @media (max-width: 2560px) {
+    .tenth-anniversary-send-numbers{
+      padding:140px 22.58% 180px;
+    }
+  }
+  @media (max-width: 2460px) {
+    .tenth-anniversary-send-numbers{
+      padding:140px 20.58% 180px;
+    }
+  }
+  @media (max-width: 2300px) {
+    .tenth-anniversary-send-numbers{
+      padding:140px 18.58% 180px;
+    }
+  }
+  @media (max-width: 2200px) {
+    .tenth-anniversary-send-numbers{
+      padding:140px 16.58% 180px;
+    }
+  }
+
+
+  @media (max-width: 2100px) {
+    .tenth-anniversary-send-numbers .title {
+      {% comment %} font-size: 46px; {% endcomment %}
+    }
+    .tenth-anniversary-send-numbers .content .item .name{
+      font-size: 70px;
+    }
+    .tenth-anniversary-send-numbers .content .item .name span{
+      font-size: 54px;
+    }
+    .tenth-anniversary-send-numbers{
+      padding:140px 15.58% 180px;
+    }
+  }
+  
+  @media (max-width: 1920px) {
+    .tenth-anniversary-send-numbers{
+      padding:140px 14.58% 180px;
+    }
+  }
+  @media (max-width: 1900px) {
+    .tenth-anniversary-send-numbers .title,
+    .tenth-anniversary-send-numbers .content {
+      zoom: 0.9;
+    }
+  }
+  @media (max-width: 1800px) {
+    .tenth-anniversary-send-numbers .title,
+    .tenth-anniversary-send-numbers .content {
+      zoom: 0.86;
+    }
+  }
+  @media (max-width: 1700px) {
+    .tenth-anniversary-send-numbers .title,
+    .tenth-anniversary-send-numbers .content {
+      zoom: 0.82;
+    }
+  }
+  @media (max-width: 1600px) {
+    .tenth-anniversary-send-numbers .title,
+    .tenth-anniversary-send-numbers .content {
+      zoom: 0.78;
+    }
+  }
+  @media (max-width: 1500px) {
+    .tenth-anniversary-send-numbers .title,
+    .tenth-anniversary-send-numbers .content {
+      zoom: 0.74;
+    }
+  }
+  @media (max-width: 1400px) {
+    .tenth-anniversary-send-numbers .title,
+    .tenth-anniversary-send-numbers .content {
+      zoom: 0.74;
+    }
+  }
+  @media (max-width: 1300px) {
+    .tenth-anniversary-send-numbers .title,
+    .tenth-anniversary-send-numbers .content {
+      zoom: 0.72;
+    }
+  }
+  @media (max-width: 1200px) {
+    .tenth-anniversary-send-numbers .title,
+    .tenth-anniversary-send-numbers .content {
+      zoom: 0.68;
+    }
+  }
+  @media (max-width: 750px) {
+    .tenth-anniversary-send-numbers .pc {
+      display: none;
+    }
+    .tenth-anniversary-send-numbers .m {
+      display: block;
+    }
+    .tenth-anniversary-send-numbers{
+      padding: 80px 20px;
+      padding-bottom:0px;
+      flex-direction: column;
+    }
+    .tenth-anniversary-send-numbers .title,
+    .tenth-anniversary-send-numbers .content{
+      zoom: 1;
+    }
+    .tenth-anniversary-send-numbers .title{
+      font-size:36px;
+      line-height: 1;
+      margin-right:0;
+      width: 58%;
+      text-align: center;
+      margin-bottom:50px;
+      margin-left:50%;
+      transform: translate(-50%,0%);
+      padding-right: 0px;
+    }
+    .tenth-anniversary-send-numbers .content{
+      width:100%;
+      justify-content: space-between;
+    }
+    .tenth-anniversary-send-numbers .content .item{
+      width: 46%;
+    }
+    .tenth-anniversary-send-numbers .content .item:nth-last-child(-n+2){
+      margin-top:40px;
+    }
+    .tenth-anniversary-send-numbers .content .item:nth-last-child(-n+2) .name {
+      line-height: 60px;
+      width: 80%;
+    }
+    .tenth-anniversary-send-numbers .content .item:nth-child(odd){
+      margin-right:0px;
+    }
+    .tenth-anniversary-send-numbers .content .item .name{
+      margin-top:24px;
+      font-size: 60px;
+      line-height: 78px;
+    }
+    .tenth-anniversary-send-numbers .content .item .name span{
+      font-size: 40px;
+      line-height: 52px;
+    }
+    .tenth-anniversary-send-numbers .content .item .des{
+      font-size: 16px;
+      line-height: 1;
+    }
+  }
+</style>
+<script src="{{ 'jquery.js' | asset_url }}" type="text/javascript"></script>
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'split-type.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+
+{% if section.settings.show_section4 %}
+  <div class="tenth-anniversary-send-numbers">
+    <div class="title">{{ section.settings.title }}</div>
+    <div class="content">
+      {%- for block in section.blocks -%}
+        <div class="item">
+          <div class="line"></div>
+          <div class="name">{{ block.settings.item_title }}</div>
+          <div class="des">{{ block.settings.item_des }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  $(document).ready(function () {});
+</script>
+
+{% schema %}
+{
+  "name": "tenth Section4",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section4",
+      "label": "tenth Section4",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section4 title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Section4 item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "item_title",
+          "label": "Section4 item_title"
+        },
+        {
+          "type": "text",
+          "id": "item_des",
+          "label": "Section4 item_des"
+        }
+      ]
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

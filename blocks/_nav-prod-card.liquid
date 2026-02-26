@@ -1,0 +1,134 @@
+{% if block.settings.product%}
+  <a class="nav-product GA4-third-nav" href="{{ block.settings.product_url | default: block.settings.product.url }}" role="menuitem">
+    <div>
+    {% if block.settings.product_tag != blank %}
+      {% render 'product-tag', content: block.settings.product_tag %}
+    {% endif %}
+    </div>
+
+    {% if block.settings.product_image %}
+      <img 
+        src="{{ block.settings.product_image | image_url }}"
+        alt="{{ block.settings.product_title | default: block.settings.product.title }}"
+        loading="lazy"
+        width="120"
+        height="120"
+        class="product-image"
+      />
+    {% else %}
+      <img 
+        src="{{ block.settings.product.featured_image | image_url }}"
+        alt="{{ block.settings.product_title | default: block.settings.product.title }}"
+        loading="lazy"
+        width="120"
+        height="120"
+        class="product-image"
+      />
+    {% endif %}
+      
+    <div class="product-title">
+      {{ block.settings.product_title | default: block.settings.product.title }}
+    </div>
+  </a>
+{% endif %}
+
+{% stylesheet %}
+.nav-product {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 var(--prod-card-width);
+  padding: 16px;
+  color: var(--main-color);
+  text-decoration: none;
+  background-color: transparent;
+  -webkit-text-decoration-skip: objects;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .nav-product {
+    display: grid;
+    grid-row: 1 / 4;
+    grid-template-rows: subgrid;
+    align-items: start;
+    justify-items: center;
+  }
+}
+
+.nav-product:hover .product-title {
+  color: var(--main-color);
+  text-decoration-line: underline;
+  text-underline-position: from-font;
+}
+
+.nav-product .product-image {
+  width: 120px;
+  height: 120px;
+  transition: transform 0.3s ease;
+}
+
+.nav-product:hover .product-image {
+  transform: scale(1.08);
+}
+
+.nav-product .product-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* 移动&pad端样式适配 */
+@media (max-width: 1183px) {
+  .nav-product {
+    padding: 8px;
+  }
+
+  .nav-product .product-image {
+    width: 88px;
+    height: 88px;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "产品卡片",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "选择展示产品",
+      "info": "从商品库中选择要在此卡片展示的商品"
+    },
+    {
+      "type": "url",
+      "id": "product_url",
+      "label": "自定义商品链接",
+      "info": "如需跳转到非默认商品页，可在此设置自定义链接"
+    },
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "自定义商品名称",
+      "info": "可覆盖商品的默认名称，显示自定义标题"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "自定义商品图片",
+      "info": "如需使用不同于商品主图的图片，可在此上传"
+    },
+    {
+      "type": "text",
+      "id": "product_tag",
+      "label": "商品促销标签"
+    }
+  ],
+  "presets": [{
+    "name": "产品卡片"
+  }]
+}
+{% endschema %}

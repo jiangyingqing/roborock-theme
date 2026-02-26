@@ -1,0 +1,1157 @@
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<link href="{{ 'zeo_mini_main.css' | asset_url }}" rel="stylesheet">
+
+{% render 'recommend-product' %}
+
+  <div class="zeo_mini_product-container">
+    <section data-section="1" class="zeo_mini_section zeo_mini_section-first">
+      <div class="zeo_mini_basemap">
+        <picture>
+          <source srcset="{{ 'zeo_mini_section1_kv_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+          <img src="{{ 'zeo_mini_section1_kv.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+        </picture>
+      </div>
+      <div class="zeo_mini_text-area">
+        <div class="zeo_mini_moveToTop">
+          <p class="zeo_mini_p-title">Roborock Zeo Mini</p>
+          <p class="zeo_mini_p-subtitle">Pure intimates, Ready now</p>
+          <div class="zeo_mini_btnbox">
+            <div id="product_subscription_b" class="zeo_mini_btn zeo_mini_sub-btn">
+              <svg class="zeo_mini_EQ-PC" width="22" height="17" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 0H3C1.34315 0 0 1.42709 0 3.1875V13.8125C0 15.5729 1.34315 17 3 17H19C20.6569 17 22 15.5729 22 13.8125V3.1875C22 1.42709 20.6569 0 19 0Z"
+                  fill="#DA162B" />
+                <path d="M3 6.375L10.65 9.42437C10.88 9.50937 11.13 9.50937 11.35 9.42437L19 6.375" stroke="white" stroke-width="2" />
+              </svg>
+              <svg class="zeo_mini_EQ-MOB" width="19" height="14" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 0H3C1.34315 0 0 1.42709 0 3.1875V13.8125C0 15.5729 1.34315 17 3 17H19C20.6569 17 22 15.5729 22 13.8125V3.1875C22 1.42709 20.6569 0 19 0Z"
+                  fill="#DA162B" />
+                <path d="M3 6.375L10.65 9.42437C10.88 9.50937 11.13 9.50937 11.35 9.42437L19 6.375" stroke="white" stroke-width="2" />
+              </svg>
+              <p>Subscribe</p>
+            </div>
+            {% if section.settings.showPurchase %}
+            <button class="zeo_mini_purchase-btn zeo_mini_btn zeo_mini_buy-btn" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+              <p>{{ section.settings.purchaseText }}</p>
+            </button>
+            {% endif %}
+          </div>
+          <div class="zeo_mini_award">
+            <div class="zeo_mini_award-tuv">
+              <picture>
+                <source srcset="{{ 'zeo_mini_section1_1.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'zeo_mini_section1_1.png' | file_img_url: 'master' }}" alt="q7plus"/>
+              </picture>
+            </div>
+          </div>
+          <div class="zeo_mini_des">
+            Introducing Roborock Zeo Mini, your ultimate all-in-one washer-dryer. Experience deep, hygienic cleaning with Zeo-cycle technology that gently dries delicate fabrics. With maintenance-free operation and 20 customizable wash and dry modes via the Roborock App, laundry has never been this convenient. Reclaim your time and enjoy the things that matter most with the Roborock Zeo Mini.
+          </div>
+          {% case shop.locale %}
+          {% when 'en-Global' or 'global' %}
+          <div class="zeo_mini_tips">
+            *This product is named Roborock Zeo Mini only in Japan. In certain territories, it may be referred to as M1.
+          </div>
+          {% endcase %}
+        </div>
+      </div>
+    </section>
+    <section data-section="2" class="zeo_mini_section zeo_mini_section-second">
+      <div class="zeo_mini_content-block zeo_mini_container-fadein-up-list">
+        <div class="zeo_mini_box zeo_mini_box1 zeo_mini_fadein-up-list">
+          <div class="zeo_mini_box-bg">
+            <picture>
+              <source srcset="{{ 'zeo_mini_section2_1_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img src="{{ 'zeo_mini_section2_1.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+            </picture>
+          </div>
+          <div class="zeo_mini_box-text">
+            <p class="zeo_mini_box-text-title">All-in-One Washer Dryer</p>
+            <p class="zeo_mini_box-text-feature">· One-Step Wash and Dry</p>
+            <p class="zeo_mini_box-text-feature">· Auto Load Detection</p>
+          </div>
+        </div>
+        <div class="zeo_mini_box zeo_mini_box2 zeo_mini_fadein-up-list">
+          <div class="zeo_mini_box-text">
+            <p class="zeo_mini_box-text-title">Gentle Drying, Ultimate Care</p>
+            <p class="zeo_mini_box-text-feature">· Zeo-cycle Drying Technology</p>
+            <p class="zeo_mini_box-text-feature">· Intelligent Temperature Control</p>
+          </div>
+        </div>
+        <div class="zeo_mini_box zeo_mini_box3 zeo_mini_fadein-up-list">
+          <div class="zeo_mini_box-bg">
+            <picture>
+              <source srcset="{{ 'zeo_mini_section2_2_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img src="{{ 'zeo_mini_section2_2.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+            </picture>
+          </div>
+          <div class="zeo_mini_box-text">
+            <p class="zeo_mini_box-text-title">Maintenance Made Easier</p>
+            <p class="zeo_mini_box-text-feature">· Laundry Aftercare</p>
+            <p class="zeo_mini_box-text-feature">· Roborock LintClear System</p>
+            <p class="zeo_mini_box-text-feature">· Hot Water Drum Clean</p>
+            <p class="zeo_mini_box-text-feature">· DD Motor</p>
+          </div>
+        </div>
+        <div class="zeo_mini_box zeo_mini_box4 zeo_mini_fadein-up-list">
+          <div class="zeo_mini_box-bg">
+            <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+              <source src="{{ 'zeo_mini_section2_video.mp4' | file_url }}" />
+            </video>
+          </div>
+          {% if section.settings.showYoutubeBtnOrVideo %}
+          <div class="zeo_mini_box-text">
+            <p class="zeo_mini_box-text-title">
+              Video
+              <svg width="12" height="15" viewBox="0 0 12 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.4399 5.82606C11.6472 6.61547 11.6472 8.38453 10.4399 9.17394L3.0945 13.9767C1.76429 14.8464 -9.4642e-08 13.892 -2.51709e-08 12.3027L3.94697e-07 2.69726C4.64169e-07 1.10795 1.76429 0.153575 3.0945 1.02333L10.4399 5.82606Z" fill="black"/>
+              </svg>
+            </p>
+          </div>
+          {% endif %}
+        </div>
+        <div class="zeo_mini_box zeo_mini_box5 zeo_mini_EQ-PC zeo_mini_fadein-up-list">
+          <div class="zeo_mini_box-bg">
+            <picture>
+              <source srcset="{{ 'zeo_mini_section2_3_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img src="{{ 'zeo_mini_section2_3.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+            </picture>
+          </div>
+          <div class="zeo_mini_box-text">
+            <p class="zeo_mini_box-text-title">Cleaner Than You Can Imagine</p>
+            <p class="zeo_mini_box-text-feature">· Heavy Stain Removal</p>
+            <p class="zeo_mini_box-text-feature">· Hygienic Washing</p>
+            <p class="zeo_mini_box-text-feature">· Smart Dosing</p>
+          </div>
+        </div>
+        <div class="zeo_mini_box zeo_mini_box6 zeo_mini_EQ-PC zeo_mini_fadein-up-list">
+          <div class="zeo_mini_box-text">
+            <p class="zeo_mini_box-text-title">Customizable App Control</p>
+            <p class="zeo_mini_box-text-feature">· 20 Wash and Dry Programs</p>
+          </div>
+        </div>
+        <div class="zeo_mini_box zeo_mini_box6 zeo_mini_EQ-MOB zeo_mini_fadein-up-list">
+          <div class="zeo_mini_box-text">
+            <p class="zeo_mini_box-text-title">Customizable App Control</p>
+            <p class="zeo_mini_box-text-feature">· 20 Wash and Dry Programs</p>
+          </div>
+        </div>
+        <div class="zeo_mini_box zeo_mini_box5 zeo_mini_EQ-MOB zeo_mini_fadein-up-list">
+          <div class="zeo_mini_box-bg">
+            <picture>
+              <source srcset="{{ 'zeo_mini_section2_3_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img src="{{ 'zeo_mini_section2_3.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+            </picture>
+          </div>
+          <div class="zeo_mini_box-text">
+            <p class="zeo_mini_box-text-title">Cleaner Than You Can Imagine</p>
+            <p class="zeo_mini_box-text-feature">· Heavy Stain Removal</p>
+            <p class="zeo_mini_box-text-feature">· Hygienic Washing</p>
+            <p class="zeo_mini_box-text-feature">· Smart Dosing</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="3" class="zeo_mini_section zeo_mini_section-third">
+      <div class="zeo_mini_title">
+        <pre> </pre>
+        <pre class="zeo_mini_color">Effortless </pre>
+        <pre>Laundry Power,</pre>
+      </div>
+      <div class="zeo_mini_title">
+        <pre>Instant Results</pre>
+      </div>
+      <div class="zeo_mini_box">
+        <div class="zeo_mini_box-ct zeo_mini_fadein-up">
+          <p class="zeo_mini_box-ct-title zeo_mini_fadein-up">Wash, Dry, and Refresh</p>
+          <p class="zeo_mini_box-ct-des zeo_mini_fadein-up">The compact 1kg washer easily handles<sup>1<sup></p>
+          <div class="zeo_mini_list">
+            <div class="zeo_mini_list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_list-item-icon">
+                <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M37.6248 22.9213C35.318 24.1646 29.6336 27.8128 26.6727 34.8002C26.3699 35.5139 25.6835 35.9748 24.9229 35.9748H21.0475C20.2874 35.9748 19.6006 35.5139 19.2977 34.8016C16.3378 27.8219 10.652 24.1683 8.34468 22.9213C7.69932 22.5729 7.29898 21.9175 7.29898 21.2124V16.0245C7.29898 14.6285 8.44124 13.4922 9.84583 13.4922H36.1255C37.5296 13.4922 38.6719 14.6285 38.6719 16.0245V21.2124C38.6719 21.9175 38.2706 22.5729 37.6248 22.9213ZM25.6739 34.659C25.7254 34.5916 25.7691 34.5165 25.8033 34.4363C28.8794 27.1742 34.7806 23.3886 37.1744 22.0969C37.4053 21.9721 37.577 21.7772 37.664 21.5522C36.5349 21.7622 33.8779 22.3766 31.3624 23.859C27.1842 26.3216 25.2727 29.9534 25.6739 34.659ZM8.79512 22.0969C11.1899 23.3908 17.0915 27.1842 20.1676 34.4363C20.2022 34.5178 20.2459 34.5925 20.2979 34.6604C20.7082 29.9365 18.7908 26.2975 14.5929 23.8376C12.0757 22.3638 9.43047 21.7572 8.30597 21.5508C8.39296 21.7763 8.56466 21.9721 8.79512 22.0969ZM37.7287 16.0245C37.7287 15.1464 37.0091 14.4313 36.1255 14.4313H9.84583C8.96227 14.4313 8.24266 15.1464 8.24266 16.0245V20.5848C9.2747 20.7556 12.2187 21.3573 15.0721 23.0297C18.2661 24.9002 21.896 28.4964 21.2087 35.037H24.7617C23.5793 23.6263 35.4337 20.9897 37.7287 20.5889V16.0245Z" fill="#969696"/>
+                </svg>
+              </div>
+              <div class="zeo_mini_list-item-num">25</div>
+              <div class="zeo_mini_list-item-text">pieces of<br/>underwear</div>
+            </div>
+            <div class="zeo_mini_list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_list-item-icon">
+                <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M35.9535 32.4046C35.9535 33.0527 35.7352 33.6457 35.3411 34.0769C34.735 34.7398 33.3775 35.8524 31.0901 35.8524C29.5086 35.8524 28.4167 35.401 27.361 34.9653C26.2173 34.4927 25.0339 34.0038 23.0798 34.0038C21.1244 34.0038 19.9419 34.4927 18.7991 34.9653C17.7425 35.401 16.6493 35.8524 15.0695 35.8524C12.7939 35.8524 11.431 34.7398 10.8208 34.0769C10.4294 33.6624 10.2057 33.0527 10.2057 32.4046V29.6681C7.92824 26.8332 9.01104 22.442 9.58198 20.6855C9.70284 20.3139 9.97614 20.0365 10.3347 19.9256L10.3369 10.7977C10.3369 10.5231 10.5606 10.3003 10.8366 10.3003C11.1122 10.3003 11.3358 10.5231 11.3358 10.7977L11.3349 19.9129C16.9321 20.3314 20.585 24.3407 21.5717 25.5592C21.8238 25.8717 22.0024 26.2019 22.1165 26.5708C22.4047 26.5433 22.7091 26.518 23.0843 26.518C23.4063 26.518 23.7283 26.5356 24.0481 26.5721C24.1671 26.2118 24.3412 25.8803 24.601 25.5592C25.5864 24.342 29.2375 20.3364 34.8243 19.9143L34.8279 10.7977C34.8279 10.5231 35.0516 10.3003 35.3276 10.3003C35.6031 10.3003 35.8268 10.5231 35.8268 10.7977L35.8245 19.9283C36.1885 20.0451 36.4735 20.3238 36.5912 20.6868C37.1617 22.4407 38.2458 26.8269 35.9896 29.6415L35.9535 32.4046ZM20.7943 26.1852C19.812 24.9743 16.1839 21.0079 10.6986 20.8681L10.6657 20.8654L10.6634 20.8983C10.6558 20.892 10.6467 20.8893 10.6377 20.8893C10.5989 20.8893 10.5516 20.9349 10.5322 20.9917C10.1358 22.2125 8.98488 26.3922 10.8894 28.9145C11.0265 28.97 11.1316 29.0872 11.1766 29.232C12.1656 30.2891 13.8293 30.9142 15.6346 30.9142C16.1658 30.9142 16.7016 30.86 17.2261 30.7532C19.2478 30.3423 20.6937 29.232 21.1943 27.7086C21.2191 27.6355 21.4216 26.9613 20.7943 26.1852ZM24.03 28.0189C24.0291 28.0162 23.9646 27.8448 23.9398 27.5611L23.5385 27.5237C23.3906 27.5196 23.2368 27.516 23.0843 27.516C22.8002 27.516 22.5143 27.5309 22.232 27.5602C22.2081 27.8308 22.1481 28.0062 22.1359 28.0387C21.5244 29.9013 19.8075 31.2456 17.425 31.7309C16.8437 31.849 16.2461 31.9086 15.6481 31.9086C13.9682 31.9086 12.3907 31.4359 11.2051 30.5777V32.406C11.2051 32.7965 11.3336 33.1673 11.551 33.3977C12.1647 34.0629 13.2724 34.8557 15.0695 34.8557C16.454 34.8557 17.3637 34.4801 18.4171 34.044C19.5937 33.5592 20.9264 33.0085 23.0798 33.0085C25.2328 33.0085 26.5655 33.5592 27.7421 34.044C28.7955 34.4801 29.7052 34.8557 31.0901 34.8557C32.9933 34.8557 34.1076 33.9456 34.6028 33.4027C34.8265 33.1623 34.9546 32.7979 34.9546 32.4046V30.5867C33.7811 31.4296 32.2257 31.9086 30.5237 31.9086C29.9203 31.9086 29.3164 31.8468 28.7288 31.7255C26.3576 31.2393 24.6438 29.8873 24.03 28.0189ZM35.6405 20.9926C35.6166 20.9186 35.5476 20.8681 35.4732 20.8681L35.4403 20.8668L35.4394 20.8997C29.9789 21.0093 26.3575 24.9743 25.3785 26.1852C24.7593 26.9514 24.95 27.622 24.9739 27.696C25.4768 29.2234 26.9181 30.3373 28.9299 30.7504C29.4567 30.8587 29.9956 30.9128 30.5327 30.9128C32.3308 30.9128 33.9936 30.2904 34.9803 29.2487C35.0231 29.0908 35.1318 28.9686 35.2721 28.9145C37.1743 26.343 36.0347 22.2012 35.6405 20.9926Z" fill="#969696"/>
+                </svg>
+              </div>
+              <div class="zeo_mini_list-item-num">15</div>
+              <div class="zeo_mini_list-item-text">bras</div>
+            </div>
+            <div class="zeo_mini_list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_list-item-icon">
+                <svg width="46" height="45" viewBox="0 0 46 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M33.1535 20.4761L31.0861 20.9258L32.6045 32.4938C32.802 34.1846 32.0064 35.7246 30.5285 36.5186C29.9282 36.8414 29.2896 37 28.6587 37C27.7411 37 26.8393 36.6644 26.0909 36.0088L22.9061 33.2227C22.6762 33.0205 22.3279 33.0215 22.0939 33.2241L18.9086 36.0088C17.6427 37.1142 15.9394 37.309 14.462 36.5094C12.9873 35.714 12.1948 34.1772 12.3951 32.4988L13.9144 20.9258L11.8465 20.4761C10.2877 20.1382 9.17793 18.8816 9.01907 17.2737C8.86021 15.665 9.704 14.2075 11.1688 13.5616L16.5713 11.1909C17.4528 10.8012 18.4825 11.0203 19.1944 11.7506C20.071 12.6561 21.2465 13.1545 22.5065 13.1545C23.754 13.1545 24.9303 12.6561 25.8186 11.7493C26.5301 11.0203 27.5593 10.8002 28.4427 11.1909L33.8312 13.5616H33.8321C35.296 14.2075 36.1398 15.665 35.9809 17.2737C35.8221 18.8816 34.7128 20.1382 33.1535 20.4761ZM33.4856 14.3675L28.0962 11.9964C27.5445 11.7529 26.8919 11.8992 26.4347 12.3677C25.3817 13.4415 23.9871 14.0333 22.5065 14.0333C21.0116 14.0333 19.6161 13.4414 18.5765 12.3668C18.1202 11.8992 17.4681 11.7506 16.9173 11.9964L11.5144 14.3689C10.1653 14.9631 9.78635 16.2133 9.8822 17.1866C9.97806 18.1577 10.5923 19.3056 12.0288 19.6169L14.2397 20.0983C14.5975 20.1753 14.8409 20.5247 14.7932 20.8938L13.2555 32.6093C13.0697 34.1695 13.9675 35.2478 14.8697 35.7346C15.7743 36.2229 17.1612 36.3751 18.3421 35.344L21.5277 32.558C21.8067 32.3159 22.1551 32.193 22.5025 32.193C22.8512 32.193 23.1987 32.3159 23.475 32.5593L26.6579 35.344C27.8388 36.3779 29.2212 36.2266 30.1217 35.7424C31.0262 35.2569 31.9276 34.1772 31.7436 32.6029L30.2072 20.8951C30.1586 20.5261 30.4016 20.1763 30.7612 20.0983L32.9712 19.6169C34.4077 19.3056 35.0219 18.1577 35.1178 17.1866C35.2136 16.2133 34.8356 14.9631 33.4856 14.3675Z" fill="#969696"/>
+                </svg>                  
+              </div>
+              <div class="zeo_mini_list-item-num">10</div>
+              <div class="zeo_mini_list-item-text">baby clothing<br/>items</div>
+            </div>
+            <div class="zeo_mini_list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_list-item-icon">
+                <svg width="46" height="45" viewBox="0 0 46 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M26.7237 27.1282C26.5256 27.1282 26.3644 26.9714 26.3644 26.7798V18.0623C26.3644 17.8702 26.5256 17.7134 26.7237 17.7134H26.7957C26.9938 17.7134 27.155 17.8702 27.155 18.0623V26.7798C27.1528 26.9714 26.992 27.1282 26.7957 27.1282H26.7237ZM31.0491 35.0914H17.4786C16.3022 35.0914 15.3444 34.1602 15.3444 33.0152V31.3333H16.2767V33.0152C16.2767 33.6599 16.816 34.1839 17.4786 34.1839H31.0491C31.7118 34.1839 32.251 33.6599 32.251 33.0152V15.4469C32.251 14.8031 31.7118 14.2778 31.0491 14.2778H27.5089H26.8103H15.0033C14.3406 14.2778 13.8018 14.8031 13.8018 15.4469V29.2334C13.8018 29.8768 14.3406 30.4021 15.0033 30.4021H27.5089C28.1716 30.4021 28.7108 29.8768 28.7108 29.2334V16.3665C28.7108 16.1166 28.9199 15.9134 29.1772 15.9134C29.4341 15.9134 29.6431 16.1166 29.6431 16.3665V29.2334C29.6431 30.3762 28.6858 31.3061 27.5089 31.3061H15.0033C13.8269 31.3061 12.8695 30.3736 12.8695 29.2294V15.4469C12.8695 14.3028 13.8269 13.3716 15.0033 13.3716H26.8103H27.5089H31.0491C32.226 13.3716 33.1833 14.3028 33.1833 15.4469V33.0152C33.1801 34.1589 32.2228 35.0914 31.0491 35.0914Z" fill="#969696"/>
+                </svg>
+              </div>
+              <div class="zeo_mini_list-item-num">15</div>
+              <div class="zeo_mini_list-item-text">light-weight<br/>towels</div>
+            </div>
+          </div>
+        </div>
+        <div class="zeo_mini_box-left">
+          <picture>
+            <source srcset="{{ 'zeo_mini_section3_1.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+            <img src="{{ 'zeo_mini_section3_1.png' | file_img_url: 'master' }}" alt="q7plus"/>
+          </picture>
+        </div>
+        <div class="zeo_mini_box-right">
+          <picture>
+            <source srcset="{{ 'zeo_mini_section3_2.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+            <img src="{{ 'zeo_mini_section3_2.png' | file_img_url: 'master' }}" alt="q7plus"/>
+          </picture>
+        </div>
+      </div>
+      <p class="zeo_mini_des zeo_mini_fadein-up">
+        As your space-saving laundry companion, Roborock Zeo Mini perfectly cleans small loads like underwear and socks separately without wasting water or energy. Its smart load detection automatically adjusts the water level and drying time to match the weight of your clothes, ensuring an optimized clean every time. 
+      </p>
+      <div class="zeo_mini_feature zeo_mini_fadein-up">
+        <div class="zeo_mini_feature-item">
+          <span class="zeo_mini_feature-item-number">1kg</span>
+          <span class="zeo_mini_feature-item-text">Washer</span>
+        </div>
+        <div class="zeo_mini_feature-line"></div>
+        <div class="zeo_mini_feature-item">
+          <span class="zeo_mini_feature-item-number">0.5kg</span>
+          <span class="zeo_mini_feature-item-text">Dryer</span>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="4" class="zeo_mini_section zeo_mini_section-forth">
+      <div class="zeo_mini_title">
+        <pre> </pre>
+        <pre class="zeo_mini_color">Cleaner </pre>
+        <br class="zeo_mini_EQ-MOB"/>
+        <pre>Than You Can Imagine</pre>
+      </div>
+      <div class="zeo_mini_box">
+        <div class="zeo_mini_box-video">
+          <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'zeo_mini_section4_1.mp4' | file_url }}" />
+          </video>
+        </div>
+        <div class="zeo_mini_box-text">
+          <p class="zeo_mini_box-text-title zeo_mini_fadein-up">
+            Say Goodbye to Embarrassing Stains
+          </p>
+          <p class="zeo_mini_box-text-des zeo_mini_fadein-up">
+            Roborock Zeo Mini keeps your clothes looking brand new,  easily tackling everything from milk stains to red wine, lipstick, juice, and more. Enjoy spotless, fresh garments every time.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section data-section="5" class="zeo_mini_section zeo_mini_section-fifth">
+      <p class="zeo_mini_title zeo_mini_fadein-up">
+        Total Hygiene with Every Load
+      </p>
+      <div class="zeo_mini_container">
+        <div class="zeo_mini_top">
+          <div class="zeo_mini_top-video zeo_mini_fadein-up">
+            <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+              <source src="{{ 'zeo_mini_section5_video.mp4' | file_url }}" />
+            </video>
+            <div class="zeo_mini_top-video-tuv zeo_mini_EQ-MOB">
+              <picture>
+                <source srcset="{{ 'zeo_mini_section5_5.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'zeo_mini_section5_5.png' | file_img_url: 'master' }}" alt="q7plus"/>
+              </picture>
+            </div>
+          </div>
+          <div class="zeo_mini_top-ct zeo_mini_fadein-up">
+            <p class="zeo_mini_top-ct-des zeo_mini_fadein-up">
+              Experience the truly hygienic clean, as its powerful yet gentle cleaning cycles with UVC remove bacteria, dust mites, pet dander, and more allergens, delivering unparalleled cleanliness for you and your family.
+            </p>
+            <div class="zeo_mini_top-ct-tuv zeo_mini_EQ-PC">
+              <picture>
+                <source srcset="{{ 'zeo_mini_section5_5.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'zeo_mini_section5_5.png' | file_img_url: 'master' }}" alt="q7plus"/>
+              </picture>
+            </div>
+          </div>
+        </div>
+        <div class="zeo_mini_list zeo_mini_fadein-up">
+          <div class="zeo_mini_list-bg zeo_mini_fadein-up">
+            <picture>
+              <source srcset="{{ 'zeo_mini_section5_4_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img src="{{ 'zeo_mini_section5_4.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+            </picture>
+          </div>
+          <div class="zeo_mini_list-ct">
+            <div class="zeo_mini_list-item">
+              <div class="zeo_mini_list-item-icon">
+                <svg width="66" height="60" viewBox="0 0 66 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M49.895 40.0176L49.7502 40.2341L48.3115 39.2814L48.4564 39.065C49.0065 38.2368 49.4838 37.3708 49.8944 36.4791L44.4976 34.2911L45.1445 32.6929L50.5453 34.879C50.841 34.0468 51.0793 33.1888 51.2563 32.3136L51.3083 32.0587L53 32.397L52.9479 32.6559C52.4152 35.2881 51.3884 37.7647 49.895 40.0176ZM46.6586 25.1498L48.3436 24.7837L48.3996 25.0373C48.8476 27.0829 48.8937 29.1749 48.5358 31.2524L48.4911 31.5112L46.7901 31.2153L46.8341 30.9578C47.1546 29.1048 47.1145 27.2345 46.7146 25.4054L46.6586 25.1498ZM51.2563 24.6857C51.06 23.7125 50.7856 22.7659 50.4431 21.841L45.1779 24.0714L44.5043 22.4792L49.7695 20.2521C49.3877 19.4564 48.9511 18.6818 48.4564 17.9364L48.3115 17.7159L49.7502 16.7652L49.895 16.9837C51.3884 19.2386 52.4159 21.7132 52.9479 24.3435L53 24.6003L51.3083 24.9406L51.2563 24.6857ZM44.3781 20.1005C43.2986 18.5706 41.9474 17.2796 40.3625 16.2641L40.1422 16.1237L41.0722 14.6699L41.2925 14.8103C43.0656 15.9456 44.5777 17.3909 45.7874 19.1055L45.9382 19.32L44.5296 20.315L44.3781 20.1005ZM43.0623 12.5428C42.2345 11.9933 41.3713 11.516 40.48 11.1036L38.301 16.4839L36.7001 15.8351L38.8812 10.4521C38.046 10.1562 37.1895 9.91988 36.3129 9.74047L36.0559 9.68817L36.3997 8L36.6567 8.04965C39.2924 8.58788 41.7685 9.6127 44.0163 11.1016L44.2346 11.2499L43.2812 12.6885L43.0623 12.5428ZM34.9577 14.1648C34.1386 14.0225 33.3061 13.9503 32.483 13.9503C31.4542 13.9503 30.4188 14.0628 29.4054 14.2833L29.1497 14.3402L28.7819 12.6554L29.0375 12.5998C30.1684 12.3502 31.3274 12.2264 32.481 12.2264C33.4009 12.2264 34.3329 12.3038 35.2508 12.4647L35.5092 12.5091L35.2161 14.2072L34.9577 14.1648ZM25.8431 10.5561L27.7017 14.9486L26.1115 15.6219L24.2523 11.2274C23.4558 11.612 22.6821 12.047 21.9371 12.5428L21.7181 12.6885L20.7648 11.2499L20.9831 11.1016C23.2309 9.6127 25.7069 8.58788 28.3426 8.04965L28.5996 8L28.9434 9.68817L28.6864 9.74047C27.7131 9.93842 26.7644 10.2138 25.8431 10.5561ZM23.3196 15.0618L24.3144 16.4713L24.1001 16.6229C22.5719 17.6994 21.2808 19.0512 20.2628 20.6368L20.1212 20.8586L18.6692 19.9284L18.8107 19.7066C19.949 17.9304 21.3943 16.4197 23.106 15.2134L23.3196 15.0618ZM15.1063 20.5203L19.925 22.4699L19.2781 24.0714L14.4541 22.1164C14.1583 22.9525 13.92 23.8092 13.7431 24.6857L13.691 24.9406L12 24.6003L12.0521 24.3435C12.5841 21.7132 13.6109 19.2386 15.1043 16.9837L15.2492 16.7652L16.6878 17.7159L16.5429 17.9364C15.9935 18.7646 15.5162 19.6285 15.1063 20.5203ZM18.3408 31.8515L16.6558 32.2176L16.5997 31.9607C16.1517 29.9164 16.1057 27.8244 16.4635 25.7476L16.5082 25.4921L18.2092 25.7827L18.1652 26.0396C17.8447 27.8966 17.8848 29.7668 18.2847 31.594L18.3408 31.8515ZM13.7431 32.3136C13.9393 33.2888 14.2131 34.2355 14.5555 35.155L20.4804 32.6486L21.1547 34.2375L15.2291 36.7459C15.611 37.543 16.0476 38.3175 16.5429 39.065L16.6878 39.2814L15.2492 40.2341L15.1043 40.0176C13.6109 37.7647 12.5841 35.2881 12.0521 32.6559L12 32.397L13.691 32.0587L13.7431 32.3136ZM20.6212 36.9008C21.7007 38.4268 23.0519 39.7177 24.6368 40.7353L24.8571 40.8776L23.9272 42.3314L23.7068 42.1891C21.9337 41.0557 20.4216 39.6091 19.2126 37.8958L19.0611 37.68L20.4697 36.6863L20.6212 36.9008ZM21.9371 44.4552C22.7662 45.006 23.6294 45.4813 24.5193 45.8944L26.7677 40.3466L28.368 40.9928L26.1182 46.5452C26.9533 46.8411 27.8099 47.0781 28.6851 47.2556L28.9414 47.3072L28.6016 49L28.3439 48.9477C25.713 48.4154 23.2362 47.3886 20.9831 45.8958L20.7648 45.7514L21.7181 44.3109L21.9371 44.4552ZM30.0416 42.8365C30.8594 42.9769 31.6906 43.049 32.5124 43.049C33.5418 43.049 34.5785 42.9365 35.5926 42.7147L35.8483 42.6571L36.2188 44.344L35.9625 44.3996C34.8262 44.6492 33.6666 44.773 32.515 44.773C31.5937 44.773 30.6625 44.6955 29.7485 44.5366L29.4902 44.4923L29.7832 42.7902L30.0416 42.8365ZM39.1582 46.4433L37.09 41.5582L38.6775 40.8835L40.7464 45.772C41.5422 45.3873 42.3159 44.951 43.0623 44.4552L43.2812 44.3109L44.2346 45.7514L44.0163 45.8958C41.7631 47.3886 39.2864 48.4154 36.6554 48.9477L36.3977 49L36.0579 47.3072L36.3143 47.2556C37.287 47.0576 38.2349 46.7835 39.1582 46.4433ZM27.4694 36.6625C25.3431 36.6625 23.6127 34.3354 23.6127 32.8055C23.6127 30.6784 25.3431 28.9472 27.4694 28.9472C29.5957 28.9472 31.3254 30.6784 31.3254 32.8055C31.3254 34.3354 29.5957 36.6625 27.4694 36.6625ZM27.4694 30.6731C26.2944 30.6731 25.3384 31.6291 25.3384 32.8055C25.3384 33.9819 26.2944 34.9346 27.4694 34.9346C28.6443 34.9346 29.6003 33.9819 29.6003 32.8055C29.6003 31.6291 28.6443 30.6731 27.4694 30.6731ZM36.837 19.3697C40.2657 19.3697 43.0556 22.1588 43.0556 25.5881C43.0556 29.0174 40.2657 31.8085 36.837 31.8085C33.4076 31.8085 30.6177 29.0174 30.6177 25.5881C30.6177 22.1588 33.4076 19.3697 36.837 19.3697ZM36.837 30.0832C39.3144 30.0832 41.3305 28.0667 41.3305 25.5881C41.3305 23.1094 39.3144 21.0956 36.837 21.0956C34.3589 21.0956 32.3435 23.1094 32.3435 25.5881C32.3435 28.0667 34.3589 30.0832 36.837 30.0832ZM41.6797 41.9375L40.685 40.53L40.8993 40.3764C42.4301 39.298 43.7205 37.9461 44.7352 36.3626L44.8768 36.1428L46.3294 37.0729L46.1879 37.2947C45.051 39.0689 43.6064 40.5797 41.8933 41.7899L41.6797 41.9375Z" fill="#6F6F6F"/>
+                </svg>                  
+              </div>
+              <div class="zeo_mini_list-item-text">
+                <p class="zeo_mini_num">
+                  99.99%<sup>2</sup>
+                </p>
+                <p class="zeo_mini_des zeo_mini_EQ-PC">Bacterial<br/>Removal Rate</p>
+                <p class="zeo_mini_des zeo_mini_EQ-MOB">Bacterial Removal Rate</p>
+              </div>
+            </div>
+            <div class="zeo_mini_list-line zeo_mini_fadein-up"></div>
+            <div class="zeo_mini_list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_list-item-icon">
+                <svg width="65" height="60" viewBox="0 0 65 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_17_56)">
+                  <mask id="path-1-inside-1_17_56" fill="white">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M30.0634 27.9759C30.0675 27.8741 30.0696 27.7718 30.0696 27.6691C30.0696 23.4336 26.5048 20 22.1073 20C17.7099 20 14.1451 23.4336 14.1451 27.6691C14.1451 31.2911 16.752 34.3267 20.2572 35.1301C20.0101 35.9767 19.8779 36.8696 19.8779 37.7923C19.8779 43.2138 24.4409 47.6087 30.0696 47.6087C35.6984 47.6087 40.2614 43.2138 40.2614 37.7923C40.2614 32.3708 35.6984 27.9759 30.0696 27.9759C30.0675 27.9759 30.0655 27.9759 30.0634 27.9759Z"/>
+                  </mask>
+                  <path d="M30.0634 27.9759L28.5646 27.9146L28.5008 29.4769L30.0644 29.4759L30.0634 27.9759ZM20.2572 35.1301L21.6971 35.5503L22.1428 34.0233L20.5923 33.668L20.2572 35.1301ZM28.5696 27.6691C28.5696 27.7514 28.5679 27.8333 28.5646 27.9146L31.5621 28.0371C31.5671 27.9149 31.5696 27.7923 31.5696 27.6691H28.5696ZM22.1073 21.5C25.7299 21.5 28.5696 24.3145 28.5696 27.6691H31.5696C31.5696 22.5526 27.2797 18.5 22.1073 18.5V21.5ZM15.6451 27.6691C15.6451 24.3145 18.4848 21.5 22.1073 21.5V18.5C16.935 18.5 12.6451 22.5526 12.6451 27.6691H15.6451ZM20.5923 33.668C17.7172 33.009 15.6451 30.5403 15.6451 27.6691H12.6451C12.6451 32.0419 15.7867 35.6443 19.9221 36.5921L20.5923 33.668ZM21.3779 37.7923C21.3779 37.0136 21.4893 36.2621 21.6971 35.5503L18.8172 34.7098C18.5308 35.6912 18.3779 36.7256 18.3779 37.7923H21.3779ZM30.0696 46.1087C25.2158 46.1087 21.3779 42.3328 21.3779 37.7923H18.3779C18.3779 44.0947 23.666 49.1087 30.0696 49.1087V46.1087ZM38.7614 37.7923C38.7614 42.3328 34.9235 46.1087 30.0696 46.1087V49.1087C36.4733 49.1087 41.7614 44.0947 41.7614 37.7923H38.7614ZM30.0696 29.4759C34.9235 29.4759 38.7614 33.2518 38.7614 37.7923H41.7614C41.7614 31.4898 36.4733 26.4759 30.0696 26.4759V29.4759ZM30.0644 29.4759C30.0686 29.4759 30.068 29.4759 30.0696 29.4759V26.4759C30.0671 26.4759 30.0624 26.4759 30.0623 26.4759L30.0644 29.4759Z" fill="#6F6F6F" mask="url(#path-1-inside-1_17_56)"/>
+                  <mask id="path-3-inside-2_17_56" fill="white">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M38.746 21.8011C38.7818 21.8498 38.8187 21.8981 38.8568 21.9459C40.4274 23.9168 43.3632 24.3392 45.414 22.8893C47.4648 21.4394 47.8541 18.6662 46.2835 16.6952C44.9404 15.0098 42.599 14.4568 40.6664 15.2386C40.4677 14.7632 40.1982 14.3041 39.8561 13.8748C37.8457 11.3519 34.088 10.8113 31.4629 12.6672C28.8378 14.5231 28.3395 18.0728 30.3499 20.5956C32.3603 23.1184 36.118 23.6591 38.7431 21.8032C38.7441 21.8025 38.745 21.8018 38.746 21.8011Z"/>
+                  </mask>
+                  <path d="M38.8568 21.9459L40.0299 21.0111L40.0299 21.0111L38.8568 21.9459ZM38.746 21.8011L39.9548 20.913L39.0822 19.7252L37.8793 20.5768L38.746 21.8011ZM45.414 22.8893L44.5481 21.6645L45.414 22.8893ZM46.2835 16.6952L47.4566 15.7604L46.2835 16.6952ZM40.6664 15.2386L39.2824 15.8171L39.8543 17.1853L41.229 16.6291L40.6664 15.2386ZM39.8561 13.8748L41.0292 12.9399L41.0292 12.9399L39.8561 13.8748ZM30.3499 20.5956L31.523 19.6608L30.3499 20.5956ZM38.7431 21.8032L37.8773 20.5782L37.8771 20.5783L38.7431 21.8032ZM40.0299 21.0111C40.004 20.9786 39.979 20.9459 39.9548 20.913L37.5372 22.6892C37.5846 22.7537 37.6335 22.8176 37.6837 22.8807L40.0299 21.0111ZM44.5481 21.6645C43.15 22.6529 41.1078 22.3638 40.0299 21.0111L37.6837 22.8807C39.747 25.4699 43.5764 26.0255 46.2799 24.1141L44.5481 21.6645ZM45.1105 17.63C46.147 18.9308 45.8905 20.7154 44.5481 21.6645L46.2799 24.1141C49.0392 22.1633 49.5613 18.4016 47.4566 15.7604L45.1105 17.63ZM41.229 16.6291C42.5679 16.0875 44.1958 16.4822 45.1105 17.63L47.4566 15.7604C45.6851 13.5373 42.6302 12.826 40.1038 13.8481L41.229 16.6291ZM38.683 14.8096C38.9392 15.1311 39.1375 15.4704 39.2824 15.8171L42.0504 14.6602C41.7979 14.0561 41.4572 13.4771 41.0292 12.9399L38.683 14.8096ZM32.3288 13.892C34.3011 12.4976 37.1653 12.905 38.683 14.8096L41.0292 12.9399C38.5261 9.79887 33.8748 9.12499 30.597 11.4424L32.3288 13.892ZM31.523 19.6608C30.0467 17.8082 30.4121 15.2471 32.3288 13.892L30.597 11.4424C27.2635 13.7991 26.6323 18.3374 29.1768 21.5304L31.523 19.6608ZM37.8771 20.5783C35.9048 21.9728 33.0407 21.5654 31.523 19.6608L29.1768 21.5304C31.6798 24.6715 36.3312 25.3454 39.609 23.028L37.8771 20.5783ZM37.8793 20.5768C37.8785 20.5774 37.8775 20.5781 37.8774 20.5782C37.877 20.5784 37.8771 20.5784 37.8773 20.5782L39.6088 23.0281C39.61 23.0272 39.6111 23.0265 39.6117 23.0261C39.6125 23.0255 39.6125 23.0255 39.6127 23.0253L37.8793 20.5768Z" fill="#6F6F6F" mask="url(#path-3-inside-2_17_56)"/>
+                  <circle cx="26.5" cy="37.5" r="2.5" stroke="#6F6F6F" stroke-width="1.5"/>
+                  <circle cx="43.2684" cy="32.5" r="2.5" stroke="#6F6F6F" stroke-width="1.5"/>
+                  </g>
+                  <defs>
+                  <clipPath id="clip0_17_56">
+                  <rect width="63.6982" height="60" fill="white" transform="translate(0.768433)"/>
+                  </clipPath>
+                  </defs>
+                </svg>                  
+              </div>
+              <div class="zeo_mini_list-item-text">
+                <p class="zeo_mini_num">
+                  99%<sup>3</sup>
+                </p>
+                <p class="zeo_mini_des zeo_mini_EQ-PC">Allergen<br/>Removal Rate</p>
+                <p class="zeo_mini_des zeo_mini_EQ-MOB">Allergen Removal Rate</p>
+              </div>
+            </div>
+            <div class="zeo_mini_list-line zeo_mini_fadein-up"></div>
+            <div class="zeo_mini_list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_list-item-icon">
+                <svg width="67" height="60" viewBox="0 0 67 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M52.5294 40.6323C52.3269 40.6323 52.1224 40.6146 51.9192 40.5811C50.3373 40.3087 49.1999 39.0374 49.0736 37.5626L44.7309 36.9868C44.7263 37.0114 44.7237 37.0342 44.7198 37.0595C43.5724 43.2513 38.0055 47.7464 31.4819 47.7464C30.6936 47.7464 29.8961 47.6775 29.1124 47.5416C25.7039 46.955 22.8235 45.173 20.853 42.7215L18.5794 44.3057C18.9864 45.0478 19.1534 45.9145 18.9897 46.7995C18.6465 48.6542 16.9798 50 15.0277 50C14.7943 50 14.5563 49.9785 14.3189 49.9381C13.2604 49.756 12.3386 49.1877 11.7232 48.3381C11.1091 47.4885 10.875 46.4588 11.0637 45.4378C11.2524 44.415 11.8422 43.5307 12.7245 42.9371C13.4037 42.4832 14.1979 42.2411 15.0211 42.2411C15.2578 42.2411 15.4978 42.2607 15.7332 42.3012C16.39 42.4143 16.9791 42.6773 17.4742 43.0465L19.8951 41.3561C18.3164 38.7795 17.6458 35.6707 18.2329 32.5005C19.0068 28.322 21.7926 24.9186 25.5245 23.1467L24.1687 19.8356C23.692 19.9487 23.2009 20.0069 22.7032 20.0069C22.3363 20.0069 21.9635 19.9746 21.5953 19.9133C18.2145 19.3305 15.9547 16.2058 16.557 12.9471C16.8496 11.3699 17.7622 9.9963 19.1271 9.07906C20.1817 8.37107 21.4106 8 22.6821 8C23.049 8 23.4198 8.0335 23.7841 8.09545C25.4219 8.37486 26.8473 9.25417 27.7994 10.5715C28.7507 11.8877 29.1137 13.4807 28.8217 15.0578C28.5298 16.6331 27.6172 18.0093 26.2523 18.9259C26.0912 19.0334 25.9255 19.1326 25.7565 19.2243L27.1031 22.5146C28.4746 22.0607 29.9401 21.8135 31.4596 21.8135C32.2525 21.8135 33.054 21.8824 33.841 22.0183C40.5487 23.1733 45.2083 28.958 44.9131 35.3495L49.3583 35.9374C49.6121 35.383 50.0151 34.9045 50.5444 34.5473C51.1283 34.1535 51.812 33.9455 52.5221 33.9455C52.726 33.9455 52.9331 33.9645 53.1375 33.9986C54.0501 34.1535 54.845 34.6428 55.3756 35.3792C55.9062 36.1106 56.1081 36.9994 55.945 37.8768C55.6498 39.4736 54.2132 40.6323 52.5294 40.6323ZM15.4334 43.9245C15.294 43.3309 15.1552 43.8891 15.0211 43.8891C14.5484 43.8891 14.0927 44.0269 13.7029 44.288C13.1946 44.6287 12.8554 45.1395 12.7469 45.7274C12.6377 46.3159 12.7732 46.9057 13.1269 47.3968C13.4806 47.8874 14.0099 48.2142 14.6194 48.3166C14.7535 48.34 14.8909 48.3489 15.0264 48.3489C16.15 48.3489 17.1086 47.5783 17.3065 46.5119C17.5301 45.3019 16.6898 44.1401 15.4334 43.9245ZM27.1392 14.7664C27.3509 13.6223 27.0873 12.4654 26.3969 11.5134C25.7072 10.5595 24.673 9.91981 23.4836 9.71689C23.2187 9.67075 22.9484 9.64609 22.6815 9.64609C21.761 9.64609 20.8701 9.91855 20.1048 10.4306C19.1146 11.0962 18.4525 12.0925 18.2402 13.2385C17.8029 15.6021 19.4427 17.8677 21.8958 18.29C22.1608 18.3361 22.4303 18.357 22.6973 18.357C23.6197 18.357 24.5106 18.089 25.274 17.5731C26.2641 16.9087 26.9269 15.9125 27.1392 14.7664ZM41.1049 28.3113C39.3093 25.8314 36.6228 24.1695 33.5399 23.6436C32.8534 23.5235 32.1545 23.4634 31.4629 23.4634C25.7736 23.4634 20.9181 27.3839 19.9161 32.79C18.778 38.9331 23.0385 44.8234 29.4128 45.9221C30.0966 46.0365 30.7922 46.0965 31.4819 46.0965C37.1751 46.0965 42.0346 42.1741 43.0366 36.7681C43.5869 33.7989 42.9005 30.7943 41.1049 28.3113ZM53.9732 36.3192C53.7056 35.9501 53.3019 35.701 52.8377 35.6195C52.7338 35.6036 52.6273 35.5948 52.5228 35.5948C52.1638 35.5948 51.818 35.6991 51.5234 35.8989C51.1362 36.1568 50.8784 36.5436 50.7949 36.9918C50.6253 37.9122 51.2644 38.7953 52.219 38.9616C52.3183 38.9793 52.4202 38.9862 52.5215 38.9862C53.3802 38.9862 54.1126 38.3977 54.2618 37.5892C54.3447 37.1404 54.2428 36.6916 53.9732 36.3192ZM26.7757 35.3969C27.201 35.9286 27.3871 36.5841 27.299 37.2466C27.2129 37.9084 26.8624 38.5001 26.3128 38.9104C25.8604 39.2473 25.2963 39.4363 24.7263 39.4363C24.4363 39.4363 24.1503 39.3889 23.8761 39.2985L23.8301 39.2808C23.3705 39.1202 22.9695 38.8358 22.6703 38.4635C19.5058 34.5334 21.763 30.238 23.3981 28.5142C23.8682 28.0237 24.508 27.7354 25.2003 27.707H25.2391C25.9577 27.707 26.5731 27.9282 27.0676 28.3625C28.1182 29.2879 28.1945 30.8721 27.2372 31.8879C27.059 32.082 25.5166 33.8324 26.7757 35.3969ZM25.913 29.5775C25.7447 29.4295 25.5343 29.3549 25.268 29.3518C25.034 29.3657 24.8177 29.463 24.6585 29.6306C23.36 30.996 21.5565 34.3906 24.0228 37.4546C24.124 37.5822 24.2608 37.6771 24.4186 37.7359C24.5172 37.7675 24.6204 37.7871 24.7243 37.7871C24.9202 37.7871 25.1076 37.7251 25.2661 37.6069C25.4534 37.4672 25.5731 37.2655 25.6027 37.0399C25.6323 36.8104 25.5692 36.5879 25.4245 36.4077C23.314 33.7862 25.6888 31.0845 25.9669 30.7855C26.2963 30.434 26.2714 29.8935 25.913 29.5775Z" fill="#6F6F6F"/>
+                </svg>                  
+              </div>
+              <div class="zeo_mini_list-item-text">
+                <p class="zeo_mini_num">
+                  100%<sup>4</sup>
+                </p>
+                <p class="zeo_mini_des zeo_mini_EQ-PC">Mite<br/>Removal Rate</p>
+                <p class="zeo_mini_des zeo_mini_EQ-MOB">Mite Removal Rate</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="6" class="zeo_mini_section zeo_mini_section-sixth">
+      <div class="zeo_mini_container zeo_mini_fadein-up">
+        <div class="zeo_mini_ct">
+          <p class="zeo_mini_title zeo_mini_fadein-up">
+            <span class="zeo_mini_EQ-PC">Smart Dosing,<br/>Superior Clean</span>
+            <span class="zeo_mini_EQ-MOB">Smart Dosing, Superior Clean</span>
+          </p>
+          <p class="zeo_mini_des zeo_mini_fadein-up">
+            Automatically dispenses the optimal amount of detergent based on the weight of your clothes, eliminating the hassle of manually adding detergent every time. The detergent dosage is customizable in the Roborock App, enabling personalized laundry care.
+          </p>
+          <div class="zeo_mini_text zeo_mini_fadein-up">
+            <div class="zeo_mini_text-item">
+              <div class="zeo_mini_text-item-num">50 Days</div>
+              <div class="zeo_mini_text-item-des">Maintenance-Free<sup>5</sup></div>
+            </div>
+            <div class="zeo_mini_text-line"></div>
+            <div class="zeo_mini_text-item">
+              <div class="zeo_mini_text-item-num">270ml</div>
+              <div class="zeo_mini_text-item-des">Detergent Capacity</div>
+            </div>
+          </div>
+        </div>
+        <div class="zeo_mini_banner">
+          <picture>
+            <source srcset="{{ 'zeo_mini_section6_1.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+            <img src="{{ 'zeo_mini_section6_1.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+          </picture>
+        </div>
+      </div>
+    </section>
+    <section data-section="7" class="zeo_mini_section zeo_mini_section-seventh">
+      <div class="zeo_mini_title">
+        <pre> </pre>
+        <pre class="zeo_mini_color">Gentle </pre>
+        <pre>Dry, </pre>
+        <pre class="zeo_mini_color">Ultimate </pre>
+        <pre>Care</pre>
+      </div>
+      <div class="zeo_mini_container">
+        <div class="zeo_mini_list">
+          <div class="zeo_mini_list-ct zeo_mini_fadein-up">
+            <div class="zeo_mini_list-ct-bg">
+              <picture>
+                <source srcset="{{ 'zeo_mini_section7_1.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'zeo_mini_section7_1.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+              </picture>
+            </div>
+            <div class="zeo_mini_list-ct-text">
+              <p class="zeo_mini_list-ct-text-title zeo_mini_title1">
+                Gentle Fabric Care with Zeo-cycle Drying Technology
+              </p>
+              <p class="zeo_mini_list-ct-text-des">
+                 
+              </p>
+            </div>
+          </div>
+          <p class="zeo_mini_list-des zeo_mini_fadein-up">
+            Experience the ultimate fabric care with Zeo-cycle power, a revolutionary technology inspired by the remarkable properties of zeolite. Delicately drying your garments at the perfect temperature, Roborock Zeo Mini ensures that sensitive fabrics like silk and sportswear are safeguarded from heat damage, all while maintaining efficiency.
+          </p>
+        </div>
+        <div class="zeo_mini_list">
+          <div class="zeo_mini_list-ct zeo_mini_fadein-up">
+            <div class="zeo_mini_list-ct-bg">
+              <picture>
+                <source srcset="{{ 'zeo_mini_section7_2.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'zeo_mini_section7_2.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+              </picture>
+            </div>
+            <div class="zeo_mini_list-ct-text">
+              <p class="zeo_mini_list-ct-text-title">
+                Intelligent Temperature Control
+              </p>
+              <p class="zeo_mini_list-ct-text-des">
+                 
+              </p>
+            </div>
+          </div>
+          <p class="zeo_mini_list-des zeo_mini_fadein-up">
+            Intelligent NTC sensors carefully monitor the temperature, working with advanced algorithms to prevent over-drying and heat damage. Roborock Zeo Mini guarantees you a refreshed finish every cycle.
+          </p>
+        </div>
+        <div class="zeo_mini_list">
+          <div class="zeo_mini_list-ct zeo_mini_fadein-up">
+            <div class="zeo_mini_list-ct-bg">
+              <picture>
+                <source srcset="{{ 'zeo_mini_section7_3.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'zeo_mini_section7_3.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+              </picture>
+            </div>
+            <div class="zeo_mini_list-ct-text">
+              <p class="zeo_mini_list-ct-text-title">
+                24-Hour Continuous Care for Complete Peace of Mind
+              </p>
+              <p class="zeo_mini_list-ct-text-des">
+                <span></span>
+              </p>
+            </div>
+          </div>
+          <p class="zeo_mini_list-des zeo_mini_fadein-up">
+            Forget about the hassle of damp clothes left forgotten in the machine. Thanks to its innovative air circulation system, the Roborock Zeo Mini keeps your laundry dry and fresh for a full 24 hours, ensuring your garments remain in perfect condition.
+          </p>
+          <p class="zeo_mini_list-tips zeo_mini_fadein-up">
+            *The laundry aftercare feature needs to be manually activated in the Roborock App.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section data-section="8" class="zeo_mini_section zeo_mini_section-eighth">
+      <div class="zeo_mini_title">
+        <pre>Maintenance Is a </pre>
+        <pre class="zeo_mini_color">Breeze</pre>
+        <pre> </pre>
+      </div>
+      <div class="zeo_mini_banner">
+        <div class="zeo_mini_banner-bg">
+          <picture>
+            <source srcset="{{ 'zeo_mini_section8_1_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+            <img src="{{ 'zeo_mini_section8_1.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+          </picture>
+        </div>
+        <div class="zeo_mini_banner-ct">
+          <div class="zeo_mini_banner-ct-container">
+            <p class="zeo_mini_banner-ct-title zeo_mini_fadein-up">
+              No Lint, No Hassles
+            </p>
+            <p class="zeo_mini_banner-ct-des zeo_mini_fadein-up">
+              Collects lint and removes it from the filter automatically with a separate water line, eliminating the need for manual cleaning with the Roborock LintClear self-cleaning system.<sup>6</sup>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="9" class="zeo_mini_section zeo_mini_section-ninth">
+      <div class="zeo_mini_ninth-container">
+        <div class="zeo_mini_ninth-list zeo_mini_fadein-up">
+          <div class="zeo_mini_ninth-list-bg">
+            <picture>
+              <source srcset="{{ 'zeo_mini_section9_1_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img src="{{ 'zeo_mini_section9_1.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+            </picture>
+          </div>
+          <div class="zeo_mini_ninth-list-ct">
+            <p class="zeo_mini_ninth-list-title zeo_mini_fadein-up">
+              Spotless Drum for the Next Cycle
+            </p>
+            <p class="zeo_mini_ninth-list-des zeo_mini_fadein-up">
+              Effortlessly keep the drum as clean as new with hot water up to 90℃ by simply pressing a button, achieving a 99.99% bacterial removal rate.<sup>7</sup>
+            </p>
+            <p class="zeo_mini_ninth-list-num zeo_mini_fadein-up">
+              <span class="zeo_mini_num">60°C/90°C</span>
+              <span class="zeo_mini_tips">Hot Water Optional</span>
+            </p>
+          </div>
+        </div>
+        <div class="zeo_mini_ninth-list2-container">
+          <div class="zeo_mini_ninth-list2">
+            <div class="zeo_mini_ninth-list2-banner zeo_mini_fadein-up">
+              <picture>
+                <source srcset="{{ 'zeo_mini_section9_2_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'zeo_mini_section9_2.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+              </picture>
+            </div>
+            <p class="zeo_mini_ninth-list2-title zeo_mini_fadein-up">
+              Smart Spray System
+            </p>
+            <p class="zeo_mini_ninth-list2-des zeo_mini_fadein-up">
+              The smart spray system automatically rinses the door seal during washing, to reduce foam residue.
+            </p>
+          </div>
+          <div class="zeo_mini_ninth-list2">
+            <div class="zeo_mini_ninth-list2-banner zeo_mini_fadein-up">
+              <picture>
+                <source srcset="{{ 'zeo_mini_section9_3_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'zeo_mini_section9_3.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+              </picture>
+            </div>
+            <p class="zeo_mini_ninth-list2-title zeo_mini_fadein-up">
+              DD Motor
+            </p>
+            <p class="zeo_mini_ninth-list2-des zeo_mini_fadein-up">
+              Experience enhanced washing performance and improved durability with the belt-less design of the DD motor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="10" class="zeo_mini_section zeo_mini_section-tenth">
+      <div class="zeo_mini_title">
+        <pre> </pre>
+        <pre class="zeo_mini_color">Unlock More Functions </pre>
+        <pre>at Your Fingertips</pre>
+      </div>
+      <div class="zeo_mini_tenth-container">
+        <div class="zeo_mini_tenth-list2">
+          <div class="zeo_mini_tenth-list2-box zeo_mini_tenth-list2-ct zeo_mini_fadein-up">
+            <p class="zeo_mini_tenth-list2-title zeo_mini_fadein-up">
+              Tap. Tap. Clean.
+            </p>
+            <p class="zeo_mini_tenth-list2-des zeo_mini_fadein-up">
+              The Roborock App offers 20 expertly designed wash and dry programs to meet all your laundry needs. From underwear and baby clothes to towels, sportswear, and T-shirts, the Roborock Zeo Mini ensures every item is cared for perfectly.
+            </p>
+          </div>
+          <div class="zeo_mini_tenth-list2-box zeo_mini_tenth-list2-banner zeo_mini_fadein-up">
+            <picture>
+              <source srcset="{{ 'zeo_mini_section10_1.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img src="{{ 'zeo_mini_section10_1.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+            </picture>
+          </div>
+        </div>
+        <div class="zeo_mini_tenth-list zeo_mini_fadein-up">
+          <div class="zeo_mini_tenth-list-banner zeo_mini_fadein-up">
+            <picture>
+              <source srcset="{{ 'zeo_mini_section10_2.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img src="{{ 'zeo_mini_section10_2.png' | file_img_url: 'master' }}" alt="q7plus"/>
+            </picture>
+          </div>
+          <div class="zeo_mini_tenth-list-text">
+            <p class="zeo_mini_tenth-list-title zeo_mini_fadein-up">
+              Customize Your Cleaning
+            </p>
+            <p class="zeo_mini_tenth-list-des zeo_mini_fadein-up">
+              With real-time notifications and customizable settings on the Roborock App, you can tailor your wash and dry cycles to your exact preferences. Adjust soak duration, water temperature, rinsing times, and more for the perfect clean. Plus, save on power and costs by scheduling your laundry during off-peak hours.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="11" class="zeo_mini_section zeo_mini_section-eleventh">
+      <div class="zeo_mini_eleventh-container">
+        <p class="zeo_mini_eleventh-title zeo_mini_fadein-up">Crafted for Comfort</p>
+        <div class="zeo_mini_eleventh-list-container">
+          <div class="zeo_mini_eleventh-list zeo_mini_EQ-PC">
+            <div class="zeo_mini_eleventh-list-item zeo_mini_item1 zeo_mini_fadein-up">
+              <div class="zeo_mini_eleventh-list-item-title">Interior Light</div>
+              <div class="zeo_mini_eleventh-list-item-des">The interior light automatically turns on when the screen is touched.</div>
+            </div>
+            <div class="zeo_mini_eleventh-list-item zeo_mini_item2 zeo_mini_fadein-up">
+              <div class="zeo_mini_eleventh-list-item-title">Power Outage Memory</div>
+              <div class="zeo_mini_eleventh-list-item-des">Automatically continue the previous task when restarted after a power outage.</div>
+            </div>
+            <div class="zeo_mini_eleventh-list-item zeo_mini_item3 zeo_mini_fadein-up">
+              <div class="zeo_mini_eleventh-list-item-title">Child Lock</div>
+              <div class="zeo_mini_eleventh-list-item-des">Prevents babies and pets from accidentally activating.</div>
+            </div>
+            <div class="zeo_mini_eleventh-list-item zeo_mini_item4 zeo_mini_fadein-up">
+              <div class="zeo_mini_eleventh-list-item-title">Pause and Add</div>
+              <div class="zeo_mini_eleventh-list-item-des">Supports adding clothing during a washing cycle.</div>
+            </div>
+          </div>
+          <div class="zeo_mini_eleventh-center zeo_mini_EQ-PC">
+            <svg width="277" height="311" viewBox="0 0 277 311" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g filter="url(#filter0_bd_251_2527)">
+              <path d="M10 106C10 50.7715 54.7715 6 110 6H167C222.228 6 267 50.7715 267 106V297H10V106Z" fill="url(#paint0_linear_251_2527)" fill-opacity="0.8" shape-rendering="crispEdges"/>
+              <path d="M10 106C10 50.7715 54.7715 6 110 6H167C222.228 6 267 50.7715 267 106V297H10V106Z" stroke="white" shape-rendering="crispEdges"/>
+              </g>
+              <path d="M92 164H185" stroke="#F3F3F3"/>
+              <path d="M138 117.5L138 210.5" stroke="#F3F3F3"/>
+              <path d="M128 164H148" stroke="#919191"/>
+              <path d="M138 154L138 174" stroke="#919191"/>
+              <path d="M97.4 129V127.909C97.4 124.447 99 123.545 101.247 121.076C104.259 117.765 107.017 114.068 107 109.336C107 100.901 99.836 93 91 93C82.164 93 75.0001 100.901 75.0001 109.336C74.9827 114.07 77.7401 117.766 80.7534 121.076C83 123.545 84.6 124.445 84.6 127.909V129H97.4Z" stroke="#515050" stroke-linejoin="round"/>
+              <path d="M86 129L85 132L86 133L85 136.001L86 137.001V139.001L89.455 141H92.5462L96 139.001V137.001L97 136.001L96 133L97 132L96 129" stroke="#515050" stroke-linejoin="round"/>
+              <path d="M86 132H89" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M86 137H89" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M95 137H96" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M95 132H96" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M91.4214 106L88 112.719H94L91 120" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M194 116.5C201.038 108.454 209 111.868 209 120.698C209 131.958 199.973 141.087 188.837 141.087C177.701 141.087 168.674 131.958 168.674 120.698C168.674 110.909 175.497 102.731 184.595 100.761" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M171.5 110C169.262 107.197 170.544 98.0547 177.279 95.5601C182.248 93.7202 187.566 96.976 194.022 97.286C191.144 106.116 185.127 112.53 176.434 112.275" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M168.671 121.5C168.756 114.263 166.836 107.9 161.761 103.065" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M168.118 100.135C165.43 97.8482 160.953 97.2296 156.234 97.3117C155.462 105.103 155.911 117.726 168.674 115.475" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M181.348 120.8L186.558 115.589C188.171 113.976 191.161 114.349 193.236 116.425L194.489 117.677C196.562 119.751 196.937 122.742 195.324 124.355L190.114 129.565" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M190 129L182 121" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M183.652 122.652L179.043 128.413" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M188.261 127.261L183.652 133.022" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M85 230C87.2609 231.049 90.5718 231.902 94 232" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M78 212C75.8714 214.207 75.3763 218.391 76.8319 222" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M76.6419 190C76.6419 190 71.0716 191.876 71.9997 199.383L72.9277 201.259C72.9277 201.259 69.2636 202.806 70.1336 207.194C71.1697 212.43 78 211.991 78 211.991" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M77 186C78.6986 187.71 80.5536 187.653 83.1005 187.653C88.1943 187.653 94.1424 190.901 95.5282 196.97C96.5192 201.31 94.3183 206.053 90.4911 208.231C90.4911 208.231 90.3054 208.331 90.0356 208.477C89.027 209.026 88.9156 210.458 89.846 211.131C92.9774 213.39 97.2522 215.462 101.021 215.909C101.021 215.909 106.294 216.528 108.058 216.696C118.206 217.656 116.586 227.213 114.24 228" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M81.1173 201C82.7102 201 84 202.405 84 204.141C84 204.286 83.9911 204.428 83.9735 204.568C83.7279 206.545 81.6372 207.567 80 206.675" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M87.7072 217C87.7072 217 89.2821 223.033 85.1264 229.065C85.1264 229.065 80.4215 233.548 76 231.433" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M78.5267 232.038C75.4843 233.444 70.7654 232.894 70.7654 232.894C70.1841 232.894 69.8122 232.318 70.0988 231.853C70.7369 230.817 71.8222 229.383 73.3423 229.383C75.6246 229.383 79.5286 226.131 79.5286 226.131C79.5286 224.63 81 222.215 81 220.107C81 218 80.2399 218 80.2399 218" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M106.508 220C106.508 220 98.8338 220.789 98.0664 227.105C97.299 233.421 103.438 233.421 103.438 233.421C103.438 233.421 117.465 233.421 119 235C119 235 118.787 229.474 118.02 228.684C117.252 227.895 116.746 227.914 115.938 228.201C115.343 228.412 114.687 228.234 114.28 227.741C113.072 226.276 108.81 223.158 103.438 225.526" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M181.288 200.135L178.883 198.159C178.215 197.602 177.095 197.351 176.156 197.646L174.034 195.874C173.04 195.042 171.133 195.026 170.133 196.213L168.011 194.441C167.016 193.609 165.11 193.593 164.109 194.78L159 200.847" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M177.728 204.361L187.853 192.348C188.835 191.181 190.582 191.03 191.754 192.009C192.926 192.988 193.079 194.727 192.095 195.895L178.411 212.133C178.554 213.449 179.867 214.308 181.137 213.917L185.063 212.708C188.722 211.798 190.218 215.276 189.359 216.297C189.359 216.297 179.754 222.413 178.687 222.746C176.974 223.282 167.596 224.466 166.835 225.37L160.251 231.928" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M176.156 197.646L172.597 201.872" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M170.134 196.213L167.464 199.382" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M192.35 201.757L192.381 206.099L207 196.549L192.381 187" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M195.642 218.013V231.94" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M203.708 217.93V231.857" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+              <filter id="filter0_bd_251_2527" x="0.6" y="0.6" width="275.8" height="309.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feGaussianBlur in="BackgroundImageFix" stdDeviation="2.3"/>
+              <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_251_2527"/>
+              <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+              <feOffset dy="4"/>
+              <feGaussianBlur stdDeviation="4.45"/>
+              <feComposite in2="hardAlpha" operator="out"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 0.850522 0 0 0 0 0.92081 0 0 0 0 0.991098 0 0 0 0.43 0"/>
+              <feBlend mode="normal" in2="effect1_backgroundBlur_251_2527" result="effect2_dropShadow_251_2527"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_251_2527" result="shape"/>
+              </filter>
+              <linearGradient id="paint0_linear_251_2527" x1="237" y1="311" x2="17" y2="-102" gradientUnits="userSpaceOnUse">
+              <stop stop-color="white"/>
+              <stop offset="1" stop-color="#F6F6F6"/>
+              </linearGradient>
+              </defs>
+            </svg>              
+          </div>
+          <div class="zeo_mini_eleventh-list zeo_mini_EQ-MOB">
+            <div class="zeo_mini_eleventh-list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_eleventh-list-item-title">Interior Light</div>
+              <div class="zeo_mini_eleventh-list-item-des">The interior light automatically turns on when the screen is touched.</div>
+              <div class="zeo_mini_eleventh-list-item-icon">
+                <svg width="76" height="76" viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M42.4 51V49.9091C42.4 46.4468 44 45.5455 46.2466 43.0759C49.2586 39.765 52.0173 36.0682 51.9999 31.3364C51.9999 22.9009 44.836 15 36 15C27.164 15 20.0001 22.9009 20.0001 31.3364C19.9827 36.0695 22.7401 39.7664 25.7534 43.0759C28 45.5455 29.6 46.4455 29.6 49.9091V51H42.4Z" stroke="#515050" stroke-linejoin="round"/>
+                  <path d="M31 51L30 54.0003L31 55.0004L30 58.0007L31 59.0008V61.001L34.455 63H37.5462L41 61.001V59.0008L42 58.0007L41 55.0004L42 54.0003L41 51" stroke="#515050" stroke-linejoin="round"/>
+                  <path d="M31 54H34" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M31 59H34" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M40 59H41" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M40 54H41" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M36.4214 28L33 34.7187H39L36 42" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>                  
+              </div>
+            </div>
+            <div class="zeo_mini_eleventh-list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_eleventh-list-item-title">Child Lock</div>
+              <div class="zeo_mini_eleventh-list-item-des">Prevents babies and pets from accidentally activating.</div>
+              <div class="zeo_mini_eleventh-list-item-icon">
+                <svg width="76" height="76" viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M30 56C32.2609 57.0492 35.5718 57.9016 39 58" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M23 38C20.8714 40.2073 20.3763 44.3911 21.8319 48" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M21.6419 16C21.6419 16 16.0716 17.8759 16.9997 25.3834L17.9277 27.2593C17.9277 27.2593 14.2636 28.8057 15.1336 33.1941C16.1697 38.4296 23 37.991 23 37.991" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M22 12C23.6986 13.7099 25.5536 13.6528 28.1005 13.6528C33.1943 13.6528 39.1424 16.9015 40.5282 22.9698C41.5192 27.3105 39.3183 32.0526 35.4911 34.2308C35.4911 34.2308 35.3054 34.3311 35.0356 34.4767C34.027 35.0257 33.9156 36.4582 34.846 37.1311C37.9774 39.39 42.2522 41.462 46.0208 41.9086C46.0208 41.9086 51.2945 42.5285 53.0576 42.6957C63.2062 43.6559 61.5858 53.2129 59.2402 54" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M26.1173 27C27.7102 27 29 28.4055 29 30.1412C29 30.2859 28.9911 30.4281 28.9735 30.5679C28.7279 32.5447 26.6372 33.5669 25 32.6749" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M32.7072 43C32.7072 43 34.2821 49.0326 30.1264 55.0651C30.1264 55.0651 25.4215 59.5481 21 57.4329" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M23.5267 58.0384C20.4843 59.4439 15.7654 58.8941 15.7654 58.8941C15.1841 58.8941 14.8122 58.318 15.0988 57.8526C15.7369 56.8167 16.8222 55.3831 18.3423 55.3831C20.6246 55.3831 24.5286 52.131 24.5286 52.131C24.5286 50.6298 26 48.2147 26 46.1073C26 44 25.2399 44 25.2399 44" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M51.5081 46C51.5081 46 43.8338 46.7895 43.0664 53.1053C42.299 59.4211 48.4384 59.4211 48.4384 59.4211C48.4384 59.4211 62.4651 59.4211 64 61C64 61 63.787 55.4737 63.0196 54.6842C62.2522 53.8947 61.7457 53.9145 60.9379 54.2007C60.3432 54.4118 59.687 54.2342 59.2803 53.7408C58.0716 52.2763 53.8104 49.1579 48.4384 51.5263" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>                  
+              </div>
+            </div>
+            <div class="zeo_mini_eleventh-list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_eleventh-list-item-title">Power Outage Memory</div>
+              <div class="zeo_mini_eleventh-list-item-des">Automatically continue the previous task when restarted after a power outage.</div>
+              <div class="zeo_mini_eleventh-list-item-icon">
+                <svg width="76" height="76" viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M49 38.5C56.0378 30.454 64 33.8681 64 42.6982C64 53.9584 54.9726 63.0868 43.837 63.0868C32.7013 63.0868 23.6739 53.9584 23.6739 42.6982C23.6739 32.9086 30.4967 24.7306 39.5953 22.7607" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M26.5 32C24.2619 29.1969 25.5439 20.0547 32.2788 17.5601C37.2481 15.7202 42.5658 18.976 49.0217 19.286C46.1444 28.1161 40.1269 34.5305 31.4344 34.2753" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M23.6713 43.5002C23.7558 36.2631 21.8365 29.9 16.7609 25.0654" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M23.1176 22.1352C20.4304 19.8482 15.9531 19.2296 11.2335 19.3117C10.4619 27.1031 10.9105 39.726 23.6739 37.4746" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M36.3478 42.7995L41.558 37.5895C43.1714 35.9762 46.1609 36.3495 48.2361 38.4246L49.4888 39.6773C51.5625 41.7509 51.9373 44.7418 50.324 46.3551L45.1138 51.5652" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M45 51L37 43" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M38.6522 44.6523L34.0435 50.4132" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M43.2609 49.2607L38.6522 55.0216" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>                  
+              </div>
+            </div>
+            <div class="zeo_mini_eleventh-list-item zeo_mini_fadein-up">
+              <div class="zeo_mini_eleventh-list-item-title">Pause and Add</div>
+              <div class="zeo_mini_eleventh-list-item-des">Supports adding clothing during a washing cycle.</div>
+              <div class="zeo_mini_eleventh-list-item-icon">
+                <svg width="76" height="76" viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M36.2881 26.1353L33.8831 24.1595C33.2148 23.602 32.0955 23.3511 31.1556 23.6463L29.0337 21.8738C28.0395 21.0425 26.1333 21.0261 25.1325 22.2132L23.0107 20.4407C22.0165 19.6094 20.1103 19.593 19.1095 20.7801L14 26.8469" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M32.7276 30.3605L42.8527 18.3483C43.8354 17.1809 45.5819 17.03 46.7539 18.0089C47.9259 18.9878 48.079 20.7275 47.0946 21.8949L33.4107 38.1326C33.5539 39.4492 34.8675 40.3084 36.1366 39.9165L40.0625 38.7081C43.7218 37.7981 45.2181 41.2758 44.3588 42.2973C44.3588 42.2973 34.7539 48.4133 33.6872 48.7461C31.9737 49.2823 22.5959 50.4662 21.8354 51.3696L15.251 57.9283" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M31.1556 23.6465L27.5967 27.8719" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M25.1342 22.2129L22.4642 25.3824" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M47.3498 27.757L47.3811 32.0989L62 22.5494L47.3811 13" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M50.642 44.0127V57.94" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M58.7078 43.9297V57.857" stroke="#515050" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>                  
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="zeo_mini_eleventh-tips zeo_mini_fadein-up">* If the water level after pausing is not suitable to open the door, then additional clothing cannot be added midway.</p>
+      </div>
+    </section>
+
+    <section data-section="51" class="zeo_mini_section zeo_mini_dimensions-container">
+      <div class="zeo_mini_substance">
+        <div class="zeo_mini_text-area">
+          <h3>Product Dimensions</h3>
+          <div class="zeo_mini_textmodule">
+            <p>Roborock Zeo Mini</p>
+            <h4>428*489*512 mm</h4>
+          </div>
+        </div>
+        <div class="zeo_mini_pic_size">
+          <picture>
+            <source srcset="{{ 'zeo_mini_section12_1.png' | file_img_url: 'master' }}" media="(max-width: 752px)">
+            <img src="{{ 'zeo_mini_section12_1.png' | file_img_url: 'master' }}" loading="lazy">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="52" class="zeo_mini_section zeo_mini_album-container">
+      <div class="zeo_mini_album">
+        <h3 class="zeo_mini_album-title">Photo Album</h3>
+        <div class="zeo_mini_album-swiper">
+          <div class="swiper zeo_mini_albumSwiper" id="albumSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_1.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_1.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_2.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_2.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_3.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_3.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_4.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_4.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_5.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_5.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_6.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_6.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_7.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_7.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_8.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_8.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_9.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_9.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_10.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_10.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_11.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_11.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_12.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_12.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_13.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_13.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_14.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_14.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'zeo_mini_section13_15.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'zeo_mini_section13_15.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="54" class="zeo_mini_section zeo_mini_email-container">
+      <div class="zeo_mini_text-area">
+        <!-- form元素要保留 -->
+        <section class="zeo_mini_email zeo_mini_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="zeo_mini_newsletter--form zeo_mini_py-9 zeo_mini_space-responsive">
+            <div class="zeo_mini_note zeo_mini_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <h2 class="zeo_mini_p-title">Следите за новостями!</h2>
+          <p class="zeo_mini_p-desc">Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.</p>
+          <div class="zeo_mini_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-q7-max-plus">
+            <div class="zeo_mini_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP" autocorrect="off"
+                autocapitalize="off">
+              <span class="zeo_mini_bg-primary">
+                <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg class="zeo_mini_Subscription" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                      <image class="zeo_mini_Subscription" x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="zeo_mini_newsletter__submit-text--small">
+                    <span class="zeo_mini_icon zeo_mini_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+          <div class="zeo_mini_agreement">
+            <div>
+              <a href="/pages/privacy-policy">Privacy Policy</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>
+            </div>
+            <div>
+              <a href="/pages/user-agreement">User Agreement</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    
+    <section data-section="57" class="zeo_mini_section zeo_mini_notes-container">
+      <p><span style='font-size:1.3em'>*</span> Images and video are for illustration purposes only and may not exactly represent the product.</p>
+      <p><span>1.</span> Based on internal testing carried out by the manufacturer. Actual results may vary according to the fabric and the weight of the garment.</p>
+      <p><span>2.</span> Certified No.704012402042-00 by TÜV SÜD, based on testing on Staphylococcus aureus and Escherichia coli using Underwear mode with 90℃ hot water, over 99.99% of bacteria are effectively removed.</p>
+      <p><span>3.</span> Certified No.704012402042-00 by TÜV SÜD, based on testing on mite, cat dander, dog dander, and pollen using Underwear mode with 90℃ hot water, over 99% of allergens are effectively removed.</p>
+      <p><span>4.</span> Certified No.704012402042-00 by TÜV SÜD, based on testing on Dermatophagoides farina using Underwear mode with 90℃ hot water, 100% of mites are effectively removed.</p>
+      <p><span>5.</span> Based on internal testing carried out by the manufacturer. In the test environment, the washing machine was fully loaded with 270ml of detergent and set to wash-only mode, using 5ml of detergent per cycle, conducted once a day. Actual results may vary according to laundry load, fabric, and washing frequency.</p>
+      <p><span>6.</span> Lint refers to the lint from fabric, instead of cat hair or dog hair.</p>
+      <p><span>7.</span> Certified No.704012404371-00 by TÜV SÜD, based on testing on Staphylococcus aureus and Escherichia coli using Drum Clean mode with 90℃ hot water, over 99.99% of bacteria are effectively removed.</p>
+    </section>
+  </div>
+  <div class="zeo_mini_full_screen_video">
+    <button type="button" class="zeo_mini_video-close zeo_mini_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="zeo_mini_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="zeo_mini_full_video" role="document">
+      <div class="zeo_mini_modal-body">
+        <div class="zeo_mini_embed-responsive zeo_mini_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="zeo_mini_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script defer src="{{ 'zeo_mini_main.js' | asset_url }}"></script>
+
+{% render 'back-to-top' %}
+
+{% include 'ga4-data-layer' %}
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showYoutubeBtnOrVideo",
+        "label": "show Youtube Btn Or Video",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "youtubeVideoId",
+        "label": "youtubeVideoId",
+        "default": "youtubeVideo Id"
+      },
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Purchase Now"
+      },
+      {
+        "type": "text",
+        "id": "btn_text1",
+        "label": "compare btn text 1",
+        "default": "Coming Soon"
+      }, {
+        "type": "checkbox",
+        "id": "open_purchase1",
+        "label": "compare btn 1 open purchase",
+        "default": false
+      }, {
+        "type": "url",
+        "id": "btn_link1",
+        "label": "btn link1"
+      }, {
+        "type": "text",
+        "id": "btn_text2",
+        "label": "compare btn text 2",
+        "default": "Coming Soon"
+      }, {
+        "type": "checkbox",
+        "id": "open_purchase2",
+        "label": "compare btn 2 open purchase",
+        "default": false
+      }, {
+        "type": "url",
+        "id": "btn_link2",
+        "label": "btn link2"
+      }, {
+        "type": "text",
+        "id": "btn_text3",
+        "label": "compare btn text 3",
+        "default": "Coming Soon"
+      }, {
+        "type": "checkbox",
+        "id": "open_purchase3",
+        "label": "compare btn 3 open purchase",
+        "default": false
+      }, {
+        "type": "url",
+        "id": "btn_link3",
+        "label": "btn link3"
+      }, {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+      }, {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          }, {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          }, {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          }, {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          }, {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          }, {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          }, {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          }, {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          }, {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          }, {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          }, {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

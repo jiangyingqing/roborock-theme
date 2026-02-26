@@ -1,0 +1,37 @@
+<section class="information-section bg-white py-6 mt-8 space-responsive">
+  <div class="container py-5 py-sm-3">
+    <div class="row justify-content-center">
+      {% for block in section.blocks %}
+      <div class="col-12 col-sm-4 col-md-3">
+        <div class="information-icon mx-auto">
+          <figure class="mb-0 embed-responsive embed-responsive-1by1">
+            <picture class="embed-responsive-item">
+              <img class="img-fluid lazyload" src="{{ block.settings.image | img_url: 'master' }}" 
+              {% if block.settings.image_alt%}alt="{{ block.settings.image_alt }}"{% endif %}>
+            </picture>
+          </figure>
+        </div>
+        <p class="text-center mt-1">{{ block.settings.title }}</p>
+        {% if block.settings.logo %}
+        <div class="information-logo mt-3 d-flex justify-content-center">
+          <img class="img-fluid h-100 lazyload" src="{{ block.settings.logo | img_url: 'master' }}" 
+          {% if block.settings.image_alt %}alt="{{ block.settings.logo_alt }}"{% endif %}>
+        </div>
+        {% else %}
+          {% assign blocktitle = block.settings.title | downcase %}
+          {% if forloop.index == 2 %}
+          <div class="information-logo mt-3 mx-n1 d-flex justify-content-center">
+            {%- for type in shop.enabled_payment_types -%}  
+            <picture>
+              <img class="h-75 lazyload mx-1" src="{{ type | payment_type_img_url }}">  
+            </picture>  
+            {%- endfor -%}
+          </div>
+          {% endif %}
+        {% endif %}
+        {% if forloop.last %}{% else %}<div class="information-logo mt-3 d-sm-none"></div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

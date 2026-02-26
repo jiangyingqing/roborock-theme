@@ -1,0 +1,292 @@
+{% style %}
+  .ro-product-card {
+    padding: 32px 0;
+    /* flex: 1; */
+  }
+
+  .ro-product-card .ro-product__image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    width: 300px;
+    height: 300px;
+    margin-bottom: 12px;
+  }
+  .ro-product-card img {
+    width: 80%;
+    height: auto;
+    transition: width 0.3s ease-in-out;
+  }
+  .ro-product-card:hover img {
+    width: 100%;
+  }
+  .ro-product-card .text-style {
+    width: 340px;
+    text-align: center;
+  }
+
+  .ro-product-card .product-tag {
+    margin: 0 auto;
+    display: block;
+    width: max-content;
+  }
+
+  .ro-product-tag{
+    height: 20px;
+  }
+
+  .ro-product-card .ro-product__content-title {
+    min-height: 28px;
+    font-weight: 600;
+    font-size: var(--font-size, 24px);
+    line-height: 28px;
+    margin: 12px auto;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .ro-product-card .ro-product__content-points {
+    margin: 12px auto 16px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--second-color);
+    min-height: 86px;
+  }
+  .ro-product-card .ro-product-btns {
+    display: flex;
+    justify-content: center;
+    min-height: 40px;
+  }
+  .ro-product-card .ro-product-btn {
+    width: max-content !important;
+    margin: auto;
+    display: block;
+  }
+
+  .ro-product__content-points .ro-tooltip-wrapper {
+    position: relative;
+    padding-top: 7px;
+    --after-left:50%;
+  }
+  
+  .ro-product__content-points .ro-tooltip-wrapper sup{
+    padding: 0px 2px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 12px;
+  }
+  
+  .ro-product__content-points .ro-tooltip-wrapper span{
+    z-index: 1;
+    position: absolute;
+    bottom: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 240px;
+    width:max-content;
+    height: max-content;
+    padding:12px 16px;
+    border-radius: 4px;
+    background: #000000E5;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    text-align: left;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .ro-product__content-points .ro-tooltip-wrapper span::after{
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: var(--after-left);
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4.5px solid transparent;
+    border-right: 4.5px solid transparent;
+    border-top: 5px solid #000000E5;
+  }
+
+  .ro-product__content-points .ro-tooltip-wrapper:hover span{
+    visibility: visible;
+    opacity: 1;
+  }
+
+  @media (max-width: 1440px) and (min-width: 1183px){
+    .ro-product-card{
+      flex: 1;
+    }
+  }
+
+  @media (min-width: 1184px) {
+     .ro-product-card:hover {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-color) 47.5%, #ffffff 100%);
+    }
+  }
+
+  @media (max-width: 1183px) {
+    .ro-product-card {
+      flex: none;
+    }
+    .ro-product-card .text-style {
+      width: 342px;
+    }
+  }
+{% endstyle %}
+<div id="{{ block.id }}" class="swiper-slide ro-product-card">
+  <div class="ro-product__image">
+      <img
+        src="{{ block.settings.product_image | default:block.settings.product.featured_image | img_url: 'master' }}"
+        alt="{{ block.settings.product_alt | default: block.settings.product_title | default: block.settings.product.title }}"
+        loading="lazy"
+        width="80%"
+        height="80%"
+        />
+  </div>
+  <div class="ro-product__content">
+    <div class="ro-product-tag">
+      {%  if block.settings.product_tag != blank %}
+        {% render 'product-tag', content: block.settings.product_tag %}
+      {% endif %}
+    </div>
+    <h2 class="ro-product__content-title text-style">
+      {{ block.settings.product_title | default: block.settings.product.title }}
+    </h2>
+    <div class="ro-product__content-points text-style">
+      {{ block.settings.selling_points }}
+    </div>
+    <div class="ro-product-btns">
+      {% if block.settings.button_text != blank %}
+        {%- capture combined_text -%}
+          {{ block.settings.button_text }} {{ block.settings.product_title | default: block.settings.product.title }}
+        {%- endcapture -%}
+        {% render 'link', theme: 'dark', size: 'l', width: '', url: {{block.settings.button_link}}, label: {{block.settings.button_text}}, aria_label:{{combined_text}}, class: 'GA4-product-learn' %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'jquery.js' | asset_url }}"></script>
+<script>
+  (function(){
+    
+    // 插入到页面中，让浏览器解析为 HTML
+    $('#{{ block.id }} .ro-product__content-points p').each(function(){
+      const unescapedHtml = $(this).text();       
+      $(this).html(unescapedHtml);
+    })
+  
+    //处理注释内容，生成对应的dom列表
+    const parser = new DOMParser();
+  
+    // 将富文本p标签处理成 span 标签
+    const tipHtml = "{{ block.settings.selling_points_sup |  replace: '<p>', '<span>' | replace: '</p>', '</span>' }}";
+  
+    // 使用 DOMParser 解析字符串为 DOM
+    const tipDoc = parser.parseFromString(tipHtml, 'text/html');
+  
+    // 获取所有 span 标签
+    const pList = tipDoc.querySelectorAll('span');
+  
+    //将注释插入到对应的脚注下方，生成悬停展示结构
+    $('#{{ block.id }} .ro-product__content-points sup').each(function (index) {
+      
+      // 获取sup标签对应的注释 span 标签
+      const $span = pList[index];
+  
+      //存在注释list
+      if (pList.length) {
+        // 创建一个新容器 div.tooltip-wrapper
+        const $wrapper = $('<span class="ro-tooltip-wrapper"></span>');
+        
+        // 将 sup 和 span 移动到 wrapper 内部
+        $(this).add($span).wrapAll($wrapper);
+      }
+    });
+
+  })()
+</script>
+{% schema %}
+{
+  "name": "首页品类产品卡片",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "产品"
+    },
+    {
+      "type": "header",
+      "content": "产品配图"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "图片",
+      "info": "图片尺寸：272 x 272.png"
+    },
+    {
+      "type": "text",
+      "id": "product_alt",
+      "label": "图片Alt",
+      "info": "默认产品名称"
+    },
+    {
+      "type": "header",
+      "content": "产品文案"
+    },
+    {
+      "type": "text",
+      "id": "product_tag",
+      "label": "标签",
+      "default": "NEW",
+      "info": "默认NEW"
+    },
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "名称"
+    },
+    {
+      "type": "richtext",
+      "id": "selling_points",
+      "label": "卖点",
+      "info": "最多四行，卖点脚注需要用<sup></sup>标签包裹。例<sup>1</sup>"
+    },
+    {
+      "type": "richtext",
+      "id": "selling_points_sup",
+      "label": "卖点脚注提示内容",
+      "info": "换行区分每条注释"
+    },
+    {
+      "type": "header",
+      "content": "产品按钮",
+      "info": "文案不配置，则按钮不显示"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "文案"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "链接"
+    }
+  ],
+  "presets": [
+    {
+      "name": "首页品类产品卡片"
+    }
+  ]
+}
+{% endschema %}

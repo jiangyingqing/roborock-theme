@@ -1,0 +1,25 @@
+{% if shop.locale == 'ko' %}
+  {% if template.name == 'index' %}
+    <meta name="Keywords" Content="로보락, 무선청소기, 로봇청소기, 청소기" />
+  {% elsif template.name == 'page' %}
+    {% if page.handle == 'about-us' %}
+      <meta name="keywords" content="로보락, 스마트로봇청소기, 로보락로봇청소기, 무선청소기">
+    {% elsif page.handle == 'robot-vacuum-cleaner' %}
+      <meta name="keywords" content="청소기, 물걸레청소기, 진공청소기, 저소음청소기">
+    {% elsif page.handle == 'contact-us' %}
+      <meta name="keywords" content="로보락, 로봇청소기, 청소기구매, 로봇청소기가격">
+    {% elsif page.handle == 'privacy-policy' %}
+      <meta name="keywords" content="로보락, Roborock">
+    {% elsif page.handle == 'user-agreement' %}
+      <meta name="keywords" content="로보락, Roborock">
+    {% elsif page.handle == 'roborock-s6' %}
+      <meta name="keywords" content="로보락S6, ROBOROCKS6, 청소기흡입력, 먼지청소기">
+    {% elsif page.handle == 'roborock-h6' %}
+      <meta name="keywords" content="로보락H6, 무선청소기배터리, 가벼운무선청소기, 미세먼지청소기">
+    {% elsif page.handle == 'roborock-s5-max' %}
+      <meta name="keywords" content="로보락S5MAX, 물걸레청소기, 물걸레로봇청소기, 진공청소기">
+    {% elsif page.handle == 'robot-vacuum-cleaner-compare' %}
+      <meta name="keywords" content="로보락, 로보락S6, 로보락H6, 로보락S5MAX">
+    {% endif %}
+  {% endif %}
+{% endif %}

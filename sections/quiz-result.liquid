@@ -1,0 +1,137 @@
+<section class="result as-result">
+  <div class="container">
+    <p class="display-2 font-family-bold text-center my-3 px-2 mt-md-8 space-responsive">{{ 'quiz.result.title' | t }}</p>
+    {% for block in section.blocks %}
+    <div class="row quiz-recommeded as-{{ block.settings.title | replace: ' ' , '' | replace: '+' , 'plus' | downcase }}">
+      <div class="col-6 d-flex justify-content-end align-items-center">
+        <picture class="p-0 p-md-6">
+          <img class="img-fluid lazyload" src="{{ block.settings.image | img_url: 'master' }}">
+        </picture>
+      </div>
+      <div class="col-6 col-md-4 px-md-0 align-self-center">
+        <div class="text-center pl-0 pl-md-6">
+          <h2 class="display-3 as-quiz-product font-family-bold">{{ block.settings.title }}</h2>
+          <p>{{ block.settings.ksp1 }}</p>
+          <p>{{ block.settings.ksp2 }}</p>
+          <p>{{ block.settings.ksp3 }}</p>
+          <div class="row no-gutters d-none d-md-flex justify-content-center">
+            <div class="col-auto mr-3 mt-4 space-responsive">
+              <a class="btn btn-primary rounded-pill" href="{{ block.settings.link }}">{{ 'general.index.learn_more' | t }}</a>
+            </div>
+            {% if block.settings.link_1 %}
+            <div class="col-auto ml-3 mt-4 space-responsive">
+              <a class="btn btn-outline-primary rounded-pill" href="{{ block.settings.link_1 }}">{{ 'h6.purchase-now' | t }}</a>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-12 mt-3 px-5 px-md-0 d-block d-md-none">
+        <a class="w-100 btn btn-primary rounded-lg" href="{{ block.settings.link }}">{{ 'general.index.learn_more' | t }}</a>
+      </div>
+      <div class="col-12 mt-3 px-5 px-md-0 d-block d-md-none">
+        <button class="w-100 btn btn-outline-primary rounded-lg" data-toggle="modal" data-target="#sales-channel-modal-of-{{ block.settings.link | split: '/' | last }}">{{ 'h6.purchase-now' | t }}</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  
+  <div class="quiz-alternatives">
+    <div class="bg-white rounded-pill container">
+      <div class="row align-items-center py-5 mt-5 mb-9 space-responsive">
+        <div class="col-12 col-md-2 d-flex justify-content-center">
+          <div class="text-center ml-md-6 ml-lg-9 mb-3 mb-md-0">
+            <p class="display-4 font-family-bold">{{ 'quiz.result.subtitle' | t }}</p>
+            <a class="h5" href="/pages/robot-vacuum-cleaner-compare">{{ 'quiz.result.compare' | t }} >>></a>
+          </div>
+        </div>
+        {% for block in section.blocks %}
+        <div class="quiz-recommeded as-alternatives-{{ block.settings.title | replace: ' ' , '' | replace: '+' , 'plus' | downcase }} col-6 col-md-4">
+          <div class="row align-items-center">
+            <div class="quiz-recommeded-img col-12 col-md-6" style="z-index: 1;">
+              <picture class="ml-md-5 ml-lg-8">
+                <img class="img-fluid lazyload ml-md-3 ml-lg-0" src="{{ block.settings.image | img_url: 'master' }}">
+              </picture>
+            </div>
+            <div class="quiz-recommeded-desp col-12 col-md-6 border border-dark rounded-pill d-block d-md-flex justify-content-end">
+              <div class="text-left py-3 pr-lg-3 space-responsive">
+                <h2 class="h5 font-family-bold">{{ block.settings.title }}</h2>
+                <a class="btn btn-primary rounded-pill mt-1 py-0 d-inline-block d-md-none" href="/pages/roborock-s5-max">{{ 'general.index.learn_more' | t }}</a>
+                <a class="d-none d-md-block" href="{{ block.settings.link }}">{{ 'general.index.learn_more' | t }}>>></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        <div class="col-12 col-md-2">
+          <a href="">
+            <div class="row no-gutters align-items-center justify-content-center">
+              <p class="col-auto col-md-6 text-dark">{{ 'quiz.result.again' | t }}</p>
+              <span class="col-auto ml-1">
+                <svg 
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                width="16px" height="9px">
+                <image  x="0px" y="0px" width="16px" height="9px"  xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAQAAACRI2S5AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkChUCHQsHTC3CAAAASklEQVQY02NgwAL4VBiYGPABvqV8O/iE8Klg5u3iu8Oth9cUnjDelzzhDAyMfP/xqPr/z5GgCQTdwILVF4sYhBnMvr7D7U2kcAAAyLsPHmAFl2EAAAAASUVORK5CYII=" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Products",
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product name"
+        },
+        {
+          "type": "text",
+          "id": "ksp1",
+          "label": "Ksp1"
+        },
+        {
+          "type": "text",
+          "id": "ksp2",
+          "label": "Ksp2"
+        },
+        {
+          "type": "text",
+          "id": "ksp3",
+          "label": "Ksp3"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "url"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "purchase btn url"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

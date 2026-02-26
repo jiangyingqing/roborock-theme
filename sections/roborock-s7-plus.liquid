@@ -1,0 +1,1058 @@
+<script src="{{ 'jquery-1.12.4.min.js' | asset_url }}"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/gsap/2.0.1/TweenMax.min.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/animation.gsap.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js" type="text/javascript"></script>
+<link rel="stylesheet" href="{{ 'heros-s7plus-index.css' | asset_url }}">
+<style>
+  body:lang(ko){
+    word-break: keep-all;
+  }
+  .award-img-style{
+    width: 150px;
+  }
+  .award-img-style2{
+    width: 106px;
+  }
+  .youm-btn{
+    padding: 8px 20px;
+    border: 1px solid #000000;
+    border-radius: 20px;
+    font-size: 1.3rem;
+    line-height: 100%;
+    font-weight: 600;
+    color: #000000;
+    margin-top: 30px;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .youm-btn:hover{
+    border: 1px solid #E80229;
+    color: #ffffff;
+    background-color: #E80229;
+  }
+  @media (max-width: 750px){
+    .youm-btn{
+      font-size: 1rem;
+      margin-top: 14px;
+      margin-bottom: 30px;
+    }
+  }
+</style>
+<main role="main" class="main-content bg-white" id="root">
+  <div class="as-video-close modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true"> 
+    <button type="button" class="video-close modal-close m-1 p-2 bg-transparent border-0 position-fixed" data-dismiss="modal" aria-label="Close">
+      <img class="ico-close" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="modal-video modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content border-0">
+        <div class="modal-body p-0">
+          <div class="embed-responsive embed-responsive-16by9">
+            <iframe allowfullscreen="" src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtube_embed }}?enablejsapi=1&amp;modestbranding=1&amp;showinfo=0&amp;rel=0&amp;theme=light&amp;color=white&amp;controls=1&amp;disablekb=1">
+</iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--首屏banner-->
+  <section class="kv-banner as-banner position-relative overflow-hidden">
+    {% if section.settings.onxyid == 'fcc' %}
+      {% assign banner = 'heros-s7plus-fcc-banner.jpg' %}
+      {% assign bannerm = 'heros-s7plus-fcc-banner-m.jpg' %}
+    {% elsif section.settings.onxyid == 'ce' %}
+      {% assign banner = 'heros-s7plus-s7plus-bannerw.jpg' %}
+      {% assign bannerm = 'heros-s7plus-s7plus-bannerw-m.jpg' %}
+    {% elsif section.settings.onxyid == 'ce-black-white' %}
+      {% assign banner = 'heros-s7plus-s7plus-banner.jpg' %}
+      {% assign bannerm = 'heros-s7plus-s7plus-banner-m.jpg' %}
+    {% endif %}
+    <figure class="picture-wrap">
+      <picture class="img-wrap">
+        <source media="(max-width: 751.98px)"
+          sizes="(max-width: 750px) 100vw, 750px"
+          srcset="
+          {{ bannerm | asset_img_url: '50x' }} 50w,
+          {{ bannerm | asset_img_url: '169x' }} 169w,
+          {{ bannerm | asset_img_url: '243x' }} 243w,
+          {{ bannerm | asset_img_url: '310x' }} 310w,
+          {{ bannerm | asset_img_url: '357x' }} 357w,
+          {{ bannerm | asset_img_url: '403x' }} 403w,
+          {{ bannerm | asset_img_url: '446x' }} 446w,
+          {{ bannerm | asset_img_url: '483x' }} 483w,
+          {{ bannerm | asset_img_url: '522x' }} 522w,
+          {{ bannerm | asset_img_url: '555x' }} 555w,
+          {{ bannerm | asset_img_url: '587x' }} 587w,
+          {{ bannerm | asset_img_url: '618x' }} 618w,
+          {{ bannerm | asset_img_url: '649x' }} 649w,
+          {{ bannerm | asset_img_url: '681x' }} 681w,
+          {{ bannerm | asset_img_url: '714x' }} 714w,
+          {{ bannerm | asset_img_url: '745x' }} 745w,
+          {{ bannerm | asset_img_url: '750x' }} 750w"
+        >
+        <img class="w-100"
+        sizes="(max-width: 2880px) 100vw, 2880px"
+        srcset="
+        {{ banner | asset_img_url: '750x' }} 750w,
+        {{ banner | asset_img_url: '815x' }} 815w,
+        {{ banner | asset_img_url: '878x' }} 878w,
+        {{ banner | asset_img_url: '935x' }} 935w,
+        {{ banner | asset_img_url: '993x' }} 993w,
+        {{ banner | asset_img_url: '1049x' }} 1049w,
+        {{ banner | asset_img_url: '1104x' }} 1104w,
+        {{ banner | asset_img_url: '1158x' }} 1158w,
+        {{ banner | asset_img_url: '1211x' }} 1211w,
+        {{ banner | asset_img_url: '1263x' }} 1263w,
+        {{ banner | asset_img_url: '1316x' }} 1316w,
+        {{ banner | asset_img_url: '1366x' }} 1366w,
+        {{ banner | asset_img_url: '1415x' }} 1415w,
+        {{ banner | asset_img_url: '1466x' }} 1466w,
+        {{ banner | asset_img_url: '1514x' }} 1514w,
+        {{ banner | asset_img_url: '1563x' }} 1563w,
+        {{ banner | asset_img_url: '1610x' }} 1610w,
+        {{ banner | asset_img_url: '1655x' }} 1655w,
+        {{ banner | asset_img_url: '2880x' }} 2880w"
+        src=""
+        alt="{{ 's7plus.heros.alt' | t }}">
+      </picture>
+    </figure>
+    <div class="position-absolute w-100 h-100" style="top: 0;right: 0;">
+      <div class="row no-gutters h-100">
+        <div class="col-10 offset-1 col-sm-6 offset-sm-6 h-100">
+          <div class="banner-right-content row no-gutters justify-content-center align-items-center">
+            <div class="icon-triangle-down d-sm-none"></div>
+            <div class="banner-right-text col-auto p-4 py-sm-0">
+              <h2 class="display-2 font-bold pb-2 pb-sm-4">{{ 's7plus.heros.subtitle' | t }}</h2>
+              <p class="banner-text-underline display-4 font-bold py-2 py-sm-3">{{ 's7plus.heros.subtitle1' | t }}</p>
+              <p class="banner-text-underline display-4 font-bold py-2 py-sm-3">{{ 's7plus.heros.subtitle2' | t }}</p>
+              <p class="banner-text-underline display-4 font-bold py-2 py-sm-3">{{ 's7plus.heros.subtitle3' | t }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="banner-content text-white position-absolute w-100 h-100">
+      <div class="container h-100">
+        <div class="row align-items-center h-100 pb-8">
+          <div class="col-12 col-sm-6 pb-9 pl-6 space-responsive">
+            <h1 data-aos="fade-up" data-aos-delay="200" class="display-1 font-bold" style="line-height: 1;">{{ 's7plus.heros.title' | t }}</h1>
+            <p data-aos="fade-up" data-aos-delay="400" class="display-3 font-bold mb-3">{{ 's7plus.heros.title_html' | t }}</p>
+            <div data-aos="fade-up" data-aos-delay="600" class="row">
+              <div class="col-12 col-sm-auto">
+                <button class="btn btn-flex text-white mr-3 mr-sm-5 p-0" data-toggle="modal" data-target="#videoModal">
+                  {{ 's7.heros.videobtn' | t }}&nbsp;&nbsp;<svg height=32 viewBox="0 0 32 32" width=32 xmlns=http://www.w3.org/2000/svg><path d="m16 0c-8.837 0-16 7.163-16 16s7.163 16 16 16 16-7.163 16-16-7.163-16-16-16zm0 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zm-4-20 12 7-12 7z"/></svg>
+                </button>
+              </div>
+                
+              {% if section.settings.show_purchase %}
+              <div class="col-12 col-sm-auto">
+                <button class="btn btn-flex text-primary p-0" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+                  {{ 's7plus.btn_label' | t }}&nbsp;&nbsp; <svg version=1.1 xmlns=http://www.w3.org/2000/svg width=32 height=32 viewBox="0 0 32 32"> <title>chevron-right</title> <path d="M12.943 24.943l8-8c0.521-0.521 0.521-1.365 0-1.885l-8-8c-0.521-0.521-1.365-0.521-1.885 0s-0.521 1.365 0 1.885l7.057 7.057-7.057 7.057c-0.521 0.521-0.521 1.365 0 1.885s1.365 0.521 1.885 0z"></path> </svg> 
+                </button>
+                <!-- 红色按钮 -->
+                <!-- <button class="btn bg-primary rounded-pill text-white px-4 py-2" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+                  {{ 's7plus.btn_label' | t }}
+                </button> -->
+              </div>
+              {% endif %}
+              <div class="col-12 col-sm-auto">
+                {% render 'roborock-subscribe-white' %}
+              </div>
+            </div>
+            <img class="award-img-style mt-4 lazyload" data-srcset="{{ 'heros-s7plus-ny-product-design-awards-logo.png' | asset_img_url: 'master' }}" src="{{ 'heros-s7plus-ny-product-design-awards-logo.png' | asset_img_url: 'master' }}">
+            {% if shop.locale == 'es' %}
+            <img class="award-img-style2 mt-4 lazyload" data-srcset="{{ 'heros-s7plus-adsl-zone-2021.png' | asset_img_url: 'master' }}" src="{{ 'heros-s7plus-adsl-zone-2021.png' | asset_img_url: 'master' }}">
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="overflow-hidden">
+    <div class="container">
+      <div class="row pt-9 space-responsive">
+        <h2 class="col-12 display-2 text-center font-bold py-4 space-responsive">{{ 's7plus.mop_with_the_power_of_sound.title_html' | t }}</h2>
+        <p class="col-12 col-md-8 offset-md-2 h5 text-center pb-5 space-responsive">{{ 's7plus.mop_with_the_power_of_sound.desp_html' | t }}</p>
+        <div class="clean-info col-12 col-md-6 offset-md-3 display-1">
+          <div class="row justify-content-around py-6 space-responsive">
+            <div class="col-auto">
+              <div class="clean-desp">{{ 's7plus.mop_with_the_power_of_sound.desp1' | t }}</div>
+              <div class="clean-data font-bold">{{ 's7plus.mop_with_the_power_of_sound.desp1_html' | t }}</div>
+            </div>
+            <div class="col-auto">
+              <div class="clean-desp">{{ 's7plus.mop_with_the_power_of_sound.desp2' | t }}</div>
+              <div class="clean-data font-bold">{{ 's7plus.mop_with_the_power_of_sound.desp2_html' | t }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="position-relative as-video-wrap">
+            <video class="w-100 as-video as-video-replay" muted webkit-playsinline playsinline>
+              <source src="{{ 'heros-s7plus-mop-with-the-power-of-sound.mp4' | asset_url }}" type="video/mp4" />
+            </video>
+            <div class="svg-replay position-absolute as-replay">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59"><defs><style>.cls-1{fill:#fff;}</style></defs><title></title><g id="图层_2" data-name="图层 2"><g id="图层_1-2" data-name="图层 1"><path class="cls-1" d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z"/><path class="cls-1" d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z"/></g></g></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-9 space-responsive position-relative overflow-hidden">
+    <div class="container pb-sm-7">
+      <div class="position-relative mx-n6 space-responsive">
+        <ul class="p-0 text-center text-sm-left">
+          <li data-aos="fade-up" data-aos-delay="200" class="row justify-content-between position-relative flex-row-reverse">
+            <div class="col-12 col-sm-6 align-self-center">
+              <div class="px-6 space-responsive">
+                <h2 class="display-2 font-bold px-md-6">{{ 's7plus.ready_to_rise_up.title1_html' | t }}</h2>
+                <p class="h5 pt-2 px-md-6">{{ 's7plus.ready_to_rise_up.desp1_html' | t }}</p>
+                <div class="youm-btn mx-md-6">{{ 's7plus.ready_to_rise_up.btn' | t }}</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 text-right">
+              <div class="px-6 space-responsive">
+                <picture>
+                  <source media="(max-width: 751.98px)" data-srcset="{{ 'heros-s7plus-ready-to-rise-up-m.jpg' | asset_img_url: 'master' }}">
+                  <img alt="{{ 's7plus.ready_to_rise_up.alt1' | t }}" class="w-100 lazyload" src="{{ 'heros-s7plus-ready-to-rise-up.jpg' | asset_img_url: 'master' }}">
+                </picture>
+              </div>
+            </div>
+          </li>
+          <li data-aos="fade-up" data-aos-delay="200" class="row justify-content-between mt-n8 space-responsive">
+            <div class="col-12 col-sm-6 align-self-center">
+              <div class="px-6 space-responsive">
+                <h2 class="display-2 font-bold pt-8 px-md-6">{{ 's7plus.ready_to_rise_up.title2_html' | t }}</h2>
+                <p class="h5 pt-2 pb-6 pb-md-0 px-md-6">{{ 's7plus.ready_to_rise_up.desp2_html' | t }}</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 text-left">
+              <div class="px-6 space-responsive">
+                {% if section.settings.onxyid == 'fcc' %}
+                  {% assign intensehyperforcesuction = 'heros-s7plus-intense-hyperforce-suction.jpg' %}
+                  {% assign intensehyperforcesuctionm = 'heros-s7plus-intense-hyperforce-suction-m.jpg' %}
+                {% elsif section.settings.onxyid == 'ce' %}
+                {% assign intensehyperforcesuction = 'heros-s7plus-intense-hyperforce-suctionw.jpg' %}
+                {% assign intensehyperforcesuctionm = 'heros-s7plus-intense-hyperforce-suctionw-m.jpg' %}
+                {% elsif section.settings.onxyid == 'ce-black-white' %}
+                {% assign intensehyperforcesuction = 'heros-s7plus-intense-hyperforce-suction.jpg' %}
+                {% assign intensehyperforcesuctionm = 'heros-s7plus-intense-hyperforce-suction-m.jpg' %}
+                {% endif %}
+                <picture>
+                  <source media="(max-width: 751.98px)" data-srcset="{{ intensehyperforcesuctionm | asset_img_url: 'master' }}">
+                  <img alt="{{ 's7plus.ready_to_rise_up.alt2' | t }}" class="w-100 lazyload" src="{{ intensehyperforcesuction | asset_img_url: 'master' }}">
+                </picture>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      {% if section.settings.onxyid == 'fcc' %}
+        {% assign learnmore = 'heros-s7plus-learn-more.png' %}
+        {% assign learnmorem = 'heros-s7plus-learn-more-m.png' %}
+      {% elsif section.settings.onxyid == 'ce' %}
+        {% assign learnmore = 'heros-s7plus-learn-morew.png' %}
+        {% assign learnmorem = 'heros-s7plus-learn-morew-m.png' %}
+      {% elsif section.settings.onxyid == 'ce-black-white' %}
+        {% assign learnmore = 'heros-s7plus-learn-more.png' %}
+        {% assign learnmorem = 'heros-s7plus-learn-more-m.png' %}
+      {% endif %}
+      <div class="position-relative my-8 space-responsive">
+        <div class="position-absolute w-100 h-100">
+          <a class="stretched-link" href="{{ section.settings.linkurlS7 }}"></a>
+          <div class="row h-100 justify-content-sm-end flex-sm-row-reverse px-4">
+            <div class="col-12 col-sm-auto align-self-end align-self-sm-center display-2 font-bold pb-2 pb-sm-0 text-white">{{ 'pages.S6.learn_more' | t }}</div>
+            <div class="col-2 align-self-start align-self-sm-center px-sm-4 px-md-5 px-lg-6">
+               <?xml version="1.0" encoding="UTF-8"?>
+<svg style="width: 100%;" viewBox="0 0 124 124" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 55.2 (78181) - https://sketchapp.com -->
+    <title>箭头-fit-ebk (1)</title>
+    <desc>Created with Sketch.</desc>
+    <g id="页面1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="桌面端HD" transform="translate(-702.000000, -5730.000000)" fill="#FFFFFF" fill-rule="nonzero">
+            <g id="箭头-fit-ebk-(1)" transform="translate(702.000000, 5730.000000)">
+                <path d="M62,0 C27.7583455,0 0,27.7583455 0,62 C0,96.2416545 27.7583455,124 62,124 C96.2416545,124 124,96.2416545 124,62 C124,27.7583455 96.2416545,0 62,0 Z M7,62 C7,31.6243388 31.6243388,7 62,7 C92.3756612,7 117,31.6243388 117,62 C116.965901,92.3615257 92.3615257,116.965901 62,117 C31.6243388,117 7,92.3756612 7,62 Z M72.2177923,42.8859123 C70.8446993,41.652671 68.7351466,41.7142075 67.4374813,43.0253559 C66.139816,44.3365042 66.1166053,46.4298909 67.3848852,47.7690343 L82.0907307,62.1513014 L34.4520764,62.1513014 C32.5455473,62.1513014 31,63.6844348 31,65.5756507 C31,67.4668666 32.5455473,69 34.4520764,69 L90.5483179,69 C91.9506183,69 93.2134555,68.1581303 93.7436456,66.8703492 C94.2738357,65.582568 93.966014,64.1045939 92.9647714,63.1306653 L72.2177923,42.8859123 Z" id="形状"></path>
+            </g>
+        </g>
+    </g>
+</svg>
+            </div>
+          </div>
+        </div>
+        <picture>
+          <source media="(max-width: 751.98px)" data-srcset="{{ learnmorem | asset_img_url: 'master' }}">
+          <img alt="{{ 's7plus.ready_to_rise_up.alt3' | t }}" class="w-100 lazyload" src="{{ learnmore | asset_img_url: 'master' }}">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="kv-banner as-banner-plus position-relative overflow-hidden">
+    <div class="as-banner-trigger position-absolute" style="top: 34%;"></div>
+    <figure class="picture-wrap kv-banner-bg">
+      <picture class="img-wrap">
+        <source media="(max-width: 751.98px)"
+          sizes="(max-width: 750px) 100vw, 750px"
+          srcset="
+          {{ bannerm | asset_img_url: '50x' }} 50w,
+          {{ bannerm | asset_img_url: '169x' }} 169w,
+          {{ bannerm | asset_img_url: '243x' }} 243w,
+          {{ bannerm | asset_img_url: '310x' }} 310w,
+          {{ bannerm | asset_img_url: '357x' }} 357w,
+          {{ bannerm | asset_img_url: '403x' }} 403w,
+          {{ bannerm | asset_img_url: '446x' }} 446w,
+          {{ bannerm | asset_img_url: '483x' }} 483w,
+          {{ bannerm | asset_img_url: '522x' }} 522w,
+          {{ bannerm | asset_img_url: '555x' }} 555w,
+          {{ bannerm | asset_img_url: '587x' }} 587w,
+          {{ bannerm | asset_img_url: '618x' }} 618w,
+          {{ bannerm | asset_img_url: '649x' }} 649w,
+          {{ bannerm | asset_img_url: '681x' }} 681w,
+          {{ bannerm | asset_img_url: '714x' }} 714w,
+          {{ bannerm | asset_img_url: '745x' }} 745w,
+          {{ bannerm | asset_img_url: '750x' }} 750w"
+        >
+        <img class="w-100"
+        sizes="(max-width: 2880px) 100vw, 2880px"
+        srcset="
+        {{ banner | asset_img_url: '750x' }} 750w,
+        {{ banner | asset_img_url: '815x' }} 815w,
+        {{ banner | asset_img_url: '878x' }} 878w,
+        {{ banner | asset_img_url: '935x' }} 935w,
+        {{ banner | asset_img_url: '993x' }} 993w,
+        {{ banner | asset_img_url: '1049x' }} 1049w,
+        {{ banner | asset_img_url: '1104x' }} 1104w,
+        {{ banner | asset_img_url: '1158x' }} 1158w,
+        {{ banner | asset_img_url: '1211x' }} 1211w,
+        {{ banner | asset_img_url: '1263x' }} 1263w,
+        {{ banner | asset_img_url: '1316x' }} 1316w,
+        {{ banner | asset_img_url: '1366x' }} 1366w,
+        {{ banner | asset_img_url: '1415x' }} 1415w,
+        {{ banner | asset_img_url: '1466x' }} 1466w,
+        {{ banner | asset_img_url: '1514x' }} 1514w,
+        {{ banner | asset_img_url: '1563x' }} 1563w,
+        {{ banner | asset_img_url: '1610x' }} 1610w,
+        {{ banner | asset_img_url: '1655x' }} 1655w,
+        {{ banner | asset_img_url: '2880x' }} 2880w"
+        src=""
+        alt="{{ 's7plus.banner.alt' | t }}">
+      </picture>
+    </figure>
+    
+    <div class="position-absolute w-100 h-100" style="top: 0;right: 0;">
+      <div class="row no-gutters h-100">
+        <div class="col-10 offset-1 col-sm-6 offset-sm-0 h-100">
+          <div class="banner-left-content row no-gutters justify-content-center align-items-center">
+            <div class="icon-triangle-up d-sm-none"></div>
+            <div class="banner-left-text col-auto p-4 py-sm-0">
+              <h2 class="display-2 font-bold pb-2 pb-sm-4">{{ 's7plus.banner.subtitle_html' | t }}</h2>
+              <p class="banner-text-underline display-4 font-bold py-2 py-sm-3">{{ 's7plus.banner.subtitle1' | t }}</p>
+              <p class="banner-text-underline display-4 font-bold py-2 py-sm-3">{{ 's7plus.banner.subtitle2' | t }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="overflow-hidden">
+    <div class="container">
+      <div class="row py-9 space-responsive justify-content-center">
+        <div class="col-12 col-sm-8 text-center{% if section.settings.onxyid != 'fcc' %} text-sm-left{% endif %} pb-sm-4">
+          <h2 class="display-2 font-bold py-4 space-responsive">{{ 's7plus.weeks_without_emptying.title_html' | t }}</h2>
+          <p class="h5 pb-5 space-responsive">{{ 's7plus.weeks_without_emptying.desp_html' | t }}</p>
+        </div>
+        {% if section.settings.onxyid != 'fcc' %}
+        <div class="col-4 col-sm-3 offset-sm-1 pl-sm-5 pb-5">
+          <picture>
+            <img class="w-100 lazyload pt-4 space-responsive" src="{{ 'heros-s7plus-TR-Constant-Suction-Power.png' | asset_img_url: 'master' }}">
+          </picture>
+        </div>
+        {% endif %}
+        <div class="col-12">
+          <div class="position-relative as-video-wrap">
+            {% if section.settings.onxyid == 'fcc' %}
+              {% assign weeksWithoutEmptying = 'heros-s7plus-fcc-six-weeks-without-emptying.mp4' %}
+            {% elsif section.settings.onxyid == 'ce' %}
+              {% assign weeksWithoutEmptying = 'heros-s7plus-six-weeks-without-emptying.mp4' %}
+            {% elsif section.settings.onxyid == 'ce-black-white' %}
+              {% assign weeksWithoutEmptying = 'heros-s7plus-six-weeks-without-emptying.mp4' %}
+            {% endif %}
+            <video class="w-100 as-video as-video-replay" muted webkit-playsinline playsinline>
+              <source src="{{ weeksWithoutEmptying | asset_url }}" type="video/mp4" />
+            </video>
+            <div class="svg-replay position-absolute as-replay">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59"><defs><style>.cls-1{fill:#fff;}</style></defs><title></title><g id="图层_2" data-name="图层 2"><g id="图层_1-2" data-name="图层 1"><path class="cls-1" d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z"/><path class="cls-1" d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z"/></g></g></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dustbag-section bg-white postion-relative overflow-hidden">
+    <div class="position-absolute w-100 as-dustbag-triggers">
+      <div class="as-dustbag-setpin"></div>
+      <div class="as-dustbag-trigger1"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+    </div>
+    <div class="as-dustbag">
+      {% if section.settings.onxyid == 'fcc' %}
+        {% assign eliminatePollutants = 'heros-s7plus-fcc-eliminate-pollutants.jpg' %}
+        {% assign eliminatePollutantsM = 'heros-s7plus-fcc-eliminate-pollutants-m.jpg' %}
+      {% elsif section.settings.onxyid == 'ce' %}
+        {% assign eliminatePollutants = 'heros-s7plus-eliminate-pollutants.jpg' %}
+        {% assign eliminatePollutantsM = 'heros-s7plus-eliminate-pollutants-m.jpg' %}
+      {% elsif section.settings.onxyid == 'ce-black-white' %}
+        {% assign eliminatePollutants = 'heros-s7plus-eliminate-pollutants.jpg' %}
+        {% assign eliminatePollutantsM = 'heros-s7plus-eliminate-pollutants-m.jpg' %}
+      {% endif %}
+      <div class="container pb-9 space-responsive">
+        <div class="position-relative pb-9 space-responsive">
+          <div class="row justify-content-center">
+            <div class="col-12 col-md-8 text-center pb-5 space-responsive as-dustbag-space">
+              <h2 class="display-2 font-bold py-4 space-responsive">{{ 's7plus.eliminate_pollutants.title_html' | t }}</h2>
+              <p class="h5 pb-5 space-responsive">{{ 's7plus.eliminate_pollutants.desp_html' | t }}</p>
+            </div>
+            <div class="col-8 px-1 px-sm-2">
+              <picture>
+                <source media="(max-width: 751.98px)" data-srcset="{{ eliminatePollutantsM | asset_img_url: 'master' }}">
+                <img alt="{{ 's7plus.eliminate_pollutants.alt1' | t }}" class="w-100 h-100 lazyload" src="{{ eliminatePollutants | asset_img_url: 'master' }}" style="object-fit: cover;">
+              </picture>
+            </div>
+            <div class="col-4 px-1 px-sm-2 text-center">
+              <div class="bg-gray-300 mb-2 mb-sm-3 py-4 px-5 space-responsive">
+                <picture>
+                  <img alt="" class="img-fluid lazyload" id="myimg2" src="{{ 'heros-s7plus-dustbag0.png' | asset_img_url: 'master' }}">
+                </picture>
+                <div class="as-c02" style="display: none;">
+                  <img src="{{ 'heros-s7plus-dustbag0.png' | asset_img_url: 'master' }}">
+                  <img src="{{ 'heros-s7plus-dustbag1.png' | asset_img_url: 'master' }}">
+                  <img src="{{ 'heros-s7plus-dustbag2.png' | asset_img_url: 'master' }}">
+                  <img src="{{ 'heros-s7plus-dustbag3.png' | asset_img_url: 'master' }}">
+                  <img src="{{ 'heros-s7plus-dustbag4.png' | asset_img_url: 'master' }}">
+                  <img src="{{ 'heros-s7plus-dustbag5.png' | asset_img_url: 'master' }}">
+                  <img src="{{ 'heros-s7plus-dustbag6.png' | asset_img_url: 'master' }}">
+                  <img src="{{ 'heros-s7plus-dustbag7.png' | asset_img_url: 'master' }}">
+                  <img src="{{ 'heros-s7plus-dustbag8.png' | asset_img_url: 'master' }}">
+                  <img src="{{ 'heros-s7plus-dustbag9.png' | asset_img_url: 'master' }}">
+                </div>
+              </div>
+              <div class="bg-gray-300 p-5 space-responsive">
+                <picture>
+                  <img alt="" class="img-fluid lazyload" src="{{ 'heros-s7plus-TR-Allergy-Care.png' | asset_img_url: 'master' }}">
+                </picture>
+              </div>
+            </div>
+            <div class="col-12 col-sm-8 offset-sm-4 pt-4 space-responsive">
+              <p class="small text-secondary text-right" style="line-height: 1;">{{ 's7plus.eliminate_pollutants.tip' | t }}</p>
+            </div>
+          </div>
+        </div>
+        {% if section.settings.onxyid == 'fcc' %}
+          {% assign learnmore2 = 'heros-s7plus-fcc-learn-more2.png' %}
+          {% assign learnmore2m = 'heros-s7plus-fcc-learn-more2-m.png' %}
+        {% elsif section.settings.onxyid == 'ce' %}
+          {% assign learnmore2 = 'heros-s7plus-learn-more2w.png' %}
+          {% assign learnmore2m = 'heros-s7plus-learn-more2w-m.png' %}
+        {% elsif section.settings.onxyid == 'ce-black-white' %}
+          {% assign learnmore2 = 'heros-s7plus-learn-more2.png' %}
+          {% assign learnmore2m = 'heros-s7plus-learn-more2-m.png' %}
+        {% endif %}
+        <div class="position-relative my-n4 my-sm-0">
+          <div class="position-absolute w-100 h-100">
+            <a class="stretched-link" href="{{ section.settings.linkurlOnxy }}"></a>
+            <div class="row h-100 justify-content-sm-end flex-sm-row-reverse px-4">
+              <div class="col-12 col-sm-auto align-self-end align-self-sm-center display-2 font-bold pb-2 pb-sm-0">{{ 'pages.S6.learn_more' | t }}</div>
+              <div class="col-2 align-self-start align-self-sm-center px-sm-4 px-md-5 px-lg-6">
+                <style>.dustbag-section svg g{fill: #1a1a1a;}</style>
+                 <?xml version="1.0" encoding="UTF-8"?>
+<svg style="width: 100%;" viewBox="0 0 124 124" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 55.2 (78181) - https://sketchapp.com -->
+    <title>箭头-fit-ebk (1)</title>
+    <desc>Created with Sketch.</desc>
+    <g id="页面1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="桌面端HD" transform="translate(-702.000000, -5730.000000)" fill="#FFFFFF" fill-rule="nonzero">
+            <g id="箭头-fit-ebk-(1)" transform="translate(702.000000, 5730.000000)">
+                <path d="M62,0 C27.7583455,0 0,27.7583455 0,62 C0,96.2416545 27.7583455,124 62,124 C96.2416545,124 124,96.2416545 124,62 C124,27.7583455 96.2416545,0 62,0 Z M7,62 C7,31.6243388 31.6243388,7 62,7 C92.3756612,7 117,31.6243388 117,62 C116.965901,92.3615257 92.3615257,116.965901 62,117 C31.6243388,117 7,92.3756612 7,62 Z M72.2177923,42.8859123 C70.8446993,41.652671 68.7351466,41.7142075 67.4374813,43.0253559 C66.139816,44.3365042 66.1166053,46.4298909 67.3848852,47.7690343 L82.0907307,62.1513014 L34.4520764,62.1513014 C32.5455473,62.1513014 31,63.6844348 31,65.5756507 C31,67.4668666 32.5455473,69 34.4520764,69 L90.5483179,69 C91.9506183,69 93.2134555,68.1581303 93.7436456,66.8703492 C94.2738357,65.582568 93.966014,64.1045939 92.9647714,63.1306653 L72.2177923,42.8859123 Z" id="形状"></path>
+            </g>
+        </g>
+    </g>
+</svg>
+              </div>
+            </div>
+          </div>
+          <picture>
+            <source media="(max-width: 751.98px)" data-srcset="{{ learnmore2m | asset_img_url: 'master' }}">
+            <img alt="{{ 's7plus.eliminate_pollutants.alt2' | t }}" class="w-100 lazyload" src="{{ learnmore2 | asset_img_url: 'master' }}">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--颜色切换轮播-->
+  <section class="color-choose-section bg-gray-300 px-3 pb-4 p-sm-0">  
+    <div class="carousel-direction as-carousel-slides">
+      <div id="myCarousel1" class="as-carousel-slide carousel slide row no-gutters flex-sm-row-reverse" data-interval="0" data-ride="carousel">
+        <div class="col-12 col-sm-6">
+          <div class="row h-100 align-items-center justify-content-end justify-content-sm-center py-6 py-sm-0">
+            <div class="col-12 col-sm-8 py-3 pl-4 p-sm-0">
+              <h2 class="display-2 pb-6 space-responsive font-bold">{{ 's7plus.product_album.title' | t }}</h2>
+              {% unless section.settings.onxyid == 'ce' %}
+              <div class="row justify-content-start text-center color-options as-carousel-dots carousel-indicators mx-0 position-static">
+                <div class="col-auto col-sm-3 col-md-2">
+                  <button class="as-color-choose color-btn rounded-circle bg-white is-active position-relative" data-target="#myCarousel1" data-slide-to="0" data-color="as-white"></button>
+                </div>
+                <div class="col-auto col-sm-3 col-md-2">
+                  <button class="as-color-choose color-btn rounded-circle bg-dark position-relative" data-target="#myCarousel1" data-slide-to="0" data-color="as-black"></button>
+                </div>
+              </div>
+              {% endunless %}
+              <!--<ol class="carousel-indicators direction-carousel-indicators">
+                <li data-target="#myCarousel1" data-slide-to="0" class="mr-2 active"></li>
+                <li data-target="#myCarousel1" data-slide-to="1"></li>	
+              </ol>-->
+            </div>
+            <div class="col-6 col-sm-8 align-self-end position-absolute pb-sm-5 pb-md-8" style="z-index: 1;">
+              <div class="row justify-content-end justify-content-sm-start">
+                <div class="col-auto col-sm-3 col-md-2">
+                  <a class="carousel-control-prev direction-carousel-prev position-static w-auto" href="#myCarousel1" role="button" data-slide="prev">
+                    <svg viewBox="0 0 40 74" version=1.1 xmlns=http://www.w3.org/2000/svg xmlns:xlink=http://www.w3.org/1999/xlink> <g id=页面1 stroke=none stroke-width=1 fill=none fill-rule=evenodd> <g id=桌面端HD transform="translate(-1421.000000, -12846.000000)" stroke=#000000 stroke-width=3> <g id=编组-11 transform="translate(0.000000, 11846.000000)"> <polyline id=路径-2 points="1460 1001 1424 1037 1460 1073"></polyline> </g> </g> </g> </svg>
+                    <span class="sr-only">Previous</span>
+                  </a>
+                </div>
+                <div class="col-auto col-sm-3 col-md-2">
+                  <a class="carousel-control-next direction-carousel-next position-static w-auto" href="#myCarousel1" role="button" data-slide="next">
+                    <style>.color-choose-section .carousel-control-next svg{transform:rotate(180deg);}</style>
+                    <svg viewBox="0 0 40 74" version=1.1 xmlns=http://www.w3.org/2000/svg xmlns:xlink=http://www.w3.org/1999/xlink> <g id=页面1 stroke=none stroke-width=1 fill=none fill-rule=evenodd> <g id=桌面端HD transform="translate(-1421.000000, -12846.000000)" stroke=#000000 stroke-width=3> <g id=编组-11 transform="translate(0.000000, 11846.000000)"> <polyline id=路径-2 points="1460 1001 1424 1037 1460 1073"></polyline> </g> </g> </g> </svg>
+                    <span class="sr-only">Next</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% if section.settings.onxyid == 'fcc' %}
+          {% assign s7plus11 = 'heros-s7plus-fcc-1-1.jpg' %}
+          {% assign s7plus12 = 'heros-s7plus-fcc-1-2.jpg' %}
+          {% assign s7plus13 = 'heros-s7plus-fcc-1-3.jpg' %}
+          {% assign s7plus14 = 'heros-s7plus-fcc-1-4.jpg' %}
+          {% assign s7plus21 = 'heros-s7plus-fcc-2-1.jpg' %}
+          {% assign s7plus22 = 'heros-s7plus-fcc-2-2.jpg' %}
+          {% assign s7plus23 = 'heros-s7plus-fcc-2-3.jpg' %}
+          {% assign s7plus24 = 'heros-s7plus-fcc-2-4.jpg' %}
+        {% elsif section.settings.onxyid == 'ce' %}
+          {% assign s7plus11 = 'heros-s7plus-1-1.jpg' %}
+          {% assign s7plus12 = 'heros-s7plus-1-2.jpg' %}
+          {% assign s7plus13 = 'heros-s7plus-1-3.jpg' %}
+          {% assign s7plus14 = 'heros-s7plus-1-4.jpg' %}
+          {% assign s7plus21 = 'heros-s7plus-2-1.jpg' %}
+          {% assign s7plus22 = 'heros-s7plus-2-2.jpg' %}
+          {% assign s7plus23 = 'heros-s7plus-2-3.jpg' %}
+          {% assign s7plus24 = 'heros-s7plus-2-4.jpg' %}
+        {% elsif section.settings.onxyid == 'ce-black-white' %}
+          {% assign s7plus11 = 'heros-s7plus-1-1.jpg' %}
+          {% assign s7plus12 = 'heros-s7plus-1-2.jpg' %}
+          {% assign s7plus13 = 'heros-s7plus-1-3.jpg' %}
+          {% assign s7plus14 = 'heros-s7plus-1-4.jpg' %}
+          {% assign s7plus21 = 'heros-s7plus-2-1.jpg' %}
+          {% assign s7plus22 = 'heros-s7plus-2-2.jpg' %}
+          {% assign s7plus23 = 'heros-s7plus-2-3.jpg' %}
+          {% assign s7plus24 = 'heros-s7plus-2-4.jpg' %}
+        {% endif %}
+        <div class="carousel-inner col-12 col-sm-6" role="listbox">
+          <div class="carousel-item active">
+            <figure class="as-color-img picture-wrap as-front as-white" data-color="as-white">
+            <picture class="img-wrap">
+              <source media="(max-width: 751.98px)"
+                sizes="(max-width: 750px) 100vw, 750px"
+                srcset="
+                {{ s7plus11 | asset_img_url: '50x' }} 50w,
+                {{ s7plus11 | asset_img_url: '169x' }} 169w,
+                {{ s7plus11 | asset_img_url: '243x' }} 243w,
+                {{ s7plus11 | asset_img_url: '310x' }} 310w,
+                {{ s7plus11 | asset_img_url: '357x' }} 357w,
+                {{ s7plus11 | asset_img_url: '403x' }} 403w,
+                {{ s7plus11 | asset_img_url: '446x' }} 446w,
+                {{ s7plus11 | asset_img_url: '483x' }} 483w,
+                {{ s7plus11 | asset_img_url: '522x' }} 522w,
+                {{ s7plus11 | asset_img_url: '555x' }} 555w,
+                {{ s7plus11 | asset_img_url: '587x' }} 587w,
+                {{ s7plus11 | asset_img_url: '618x' }} 618w,
+                {{ s7plus11 | asset_img_url: '649x' }} 649w,
+                {{ s7plus11 | asset_img_url: '681x' }} 681w,
+                {{ s7plus11 | asset_img_url: '714x' }} 714w,
+                {{ s7plus11 | asset_img_url: '745x' }} 745w,
+                {{ s7plus11 | asset_img_url: '750x' }} 750w"
+              >
+              <img alt="{{ 's7plus.product_album.alt1_1' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ s7plus11 | asset_img_url: 'master' }}" srcset="
+              {{ s7plus11 | asset_img_url: '750x' }} 750w,
+              {{ s7plus11 | asset_img_url: '815x' }} 815w,
+              {{ s7plus11 | asset_img_url: '878x' }} 878w,
+              {{ s7plus11 | asset_img_url: '935x' }} 935w,
+              {{ s7plus11 | asset_img_url: '993x' }} 993w,
+              {{ s7plus11 | asset_img_url: '1049x' }} 1049w,
+              {{ s7plus11 | asset_img_url: '1104x' }} 1104w,
+              {{ s7plus11 | asset_img_url: '1158x' }} 1158w,
+              {{ s7plus11 | asset_img_url: '1211x' }} 1211w,
+              {{ s7plus11 | asset_img_url: '1263x' }} 1263w,
+              {{ s7plus11 | asset_img_url: '1316x' }} 1316w,
+              {{ s7plus11 | asset_img_url: '1366x' }} 1366w,
+              {{ s7plus11 | asset_img_url: '1415x' }} 1415w,
+              {{ s7plus11 | asset_img_url: '1466x' }} 1466w,
+              {{ s7plus11 | asset_img_url: '1514x' }} 1514w,
+              {{ s7plus11 | asset_img_url: '1563x' }} 1563w,
+              {{ s7plus11 | asset_img_url: '1610x' }} 1610w,
+              {{ s7plus11 | asset_img_url: '1655x' }} 1655w,
+              {{ s7plus11 | asset_img_url: '2880x' }} 2880w">
+            </picture>
+            </figure>
+            <figure class="as-color-img picture-wrap as-front as-black hide" data-color="as-black">
+            <picture class="img-wrap">
+              <source media="(max-width: 751.98px)"
+                sizes="(max-width: 750px) 100vw, 750px"
+                srcset="
+                {{ s7plus21 | asset_img_url: '50x' }} 50w,
+                {{ s7plus21 | asset_img_url: '169x' }} 169w,
+                {{ s7plus21 | asset_img_url: '243x' }} 243w,
+                {{ s7plus21 | asset_img_url: '310x' }} 310w,
+                {{ s7plus21 | asset_img_url: '357x' }} 357w,
+                {{ s7plus21 | asset_img_url: '403x' }} 403w,
+                {{ s7plus21 | asset_img_url: '446x' }} 446w,
+                {{ s7plus21 | asset_img_url: '483x' }} 483w,
+                {{ s7plus21 | asset_img_url: '522x' }} 522w,
+                {{ s7plus21 | asset_img_url: '555x' }} 555w,
+                {{ s7plus21 | asset_img_url: '587x' }} 587w,
+                {{ s7plus21 | asset_img_url: '618x' }} 618w,
+                {{ s7plus21 | asset_img_url: '649x' }} 649w,
+                {{ s7plus21 | asset_img_url: '681x' }} 681w,
+                {{ s7plus21 | asset_img_url: '714x' }} 714w,
+                {{ s7plus21 | asset_img_url: '745x' }} 745w,
+                {{ s7plus21 | asset_img_url: '750x' }} 750w"
+              >
+              <img alt="{{ 's7plus.product_album.alt2_1' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ s7plus21 | asset_img_url: 'master' }}" srcset="
+              {{ s7plus21 | asset_img_url: '750x' }} 750w,
+              {{ s7plus21 | asset_img_url: '815x' }} 815w,
+              {{ s7plus21 | asset_img_url: '878x' }} 878w,
+              {{ s7plus21 | asset_img_url: '935x' }} 935w,
+              {{ s7plus21 | asset_img_url: '993x' }} 993w,
+              {{ s7plus21 | asset_img_url: '1049x' }} 1049w,
+              {{ s7plus21 | asset_img_url: '1104x' }} 1104w,
+              {{ s7plus21 | asset_img_url: '1158x' }} 1158w,
+              {{ s7plus21 | asset_img_url: '1211x' }} 1211w,
+              {{ s7plus21 | asset_img_url: '1263x' }} 1263w,
+              {{ s7plus21 | asset_img_url: '1316x' }} 1316w,
+              {{ s7plus21 | asset_img_url: '1366x' }} 1366w,
+              {{ s7plus21 | asset_img_url: '1415x' }} 1415w,
+              {{ s7plus21 | asset_img_url: '1466x' }} 1466w,
+              {{ s7plus21 | asset_img_url: '1514x' }} 1514w,
+              {{ s7plus21 | asset_img_url: '1563x' }} 1563w,
+              {{ s7plus21 | asset_img_url: '1610x' }} 1610w,
+              {{ s7plus21 | asset_img_url: '1655x' }} 1655w,
+              {{ s7plus21 | asset_img_url: '2880x' }} 2880w">
+            </picture>
+            </figure>
+          </div>
+          <div class="carousel-item">
+            <figure class="as-color-img picture-wrap as-side as-white" data-color="as-white">
+            <picture class="img-wrap">
+              <source media="(max-width: 751.98px)"
+                sizes="(max-width: 750px) 100vw, 750px"
+                srcset="
+                {{ s7plus12 | asset_img_url: '50x' }} 50w,
+                {{ s7plus12 | asset_img_url: '169x' }} 169w,
+                {{ s7plus12 | asset_img_url: '243x' }} 243w,
+                {{ s7plus12 | asset_img_url: '310x' }} 310w,
+                {{ s7plus12 | asset_img_url: '357x' }} 357w,
+                {{ s7plus12 | asset_img_url: '403x' }} 403w,
+                {{ s7plus12 | asset_img_url: '446x' }} 446w,
+                {{ s7plus12 | asset_img_url: '483x' }} 483w,
+                {{ s7plus12 | asset_img_url: '522x' }} 522w,
+                {{ s7plus12 | asset_img_url: '555x' }} 555w,
+                {{ s7plus12 | asset_img_url: '587x' }} 587w,
+                {{ s7plus12 | asset_img_url: '618x' }} 618w,
+                {{ s7plus12 | asset_img_url: '649x' }} 649w,
+                {{ s7plus12 | asset_img_url: '681x' }} 681w,
+                {{ s7plus12 | asset_img_url: '714x' }} 714w,
+                {{ s7plus12 | asset_img_url: '745x' }} 745w,
+                {{ s7plus12 | asset_img_url: '750x' }} 750w"
+              >
+              <img alt="{{ 's7plus.product_album.alt1_2' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ s7plus12 | asset_img_url: 'master' }}" srcset="
+              {{ s7plus12 | asset_img_url: '750x' }} 750w,
+              {{ s7plus12 | asset_img_url: '815x' }} 815w,
+              {{ s7plus12 | asset_img_url: '878x' }} 878w,
+              {{ s7plus12 | asset_img_url: '935x' }} 935w,
+              {{ s7plus12 | asset_img_url: '993x' }} 993w,
+              {{ s7plus12 | asset_img_url: '1049x' }} 1049w,
+              {{ s7plus12 | asset_img_url: '1104x' }} 1104w,
+              {{ s7plus12 | asset_img_url: '1158x' }} 1158w,
+              {{ s7plus12 | asset_img_url: '1211x' }} 1211w,
+              {{ s7plus12 | asset_img_url: '1263x' }} 1263w,
+              {{ s7plus12 | asset_img_url: '1316x' }} 1316w,
+              {{ s7plus12 | asset_img_url: '1366x' }} 1366w,
+              {{ s7plus12 | asset_img_url: '1415x' }} 1415w,
+              {{ s7plus12 | asset_img_url: '1466x' }} 1466w,
+              {{ s7plus12 | asset_img_url: '1514x' }} 1514w,
+              {{ s7plus12 | asset_img_url: '1563x' }} 1563w,
+              {{ s7plus12 | asset_img_url: '1610x' }} 1610w,
+              {{ s7plus12 | asset_img_url: '1655x' }} 1655w,
+              {{ s7plus12 | asset_img_url: '2880x' }} 2880w">
+            </picture>
+            </figure>
+            <figure class="as-color-img picture-wrap as-side as-black hide" data-color="as-black">
+            <picture class="img-wrap">
+              <source media="(max-width: 751.98px)"
+                sizes="(max-width: 750px) 100vw, 750px"
+                srcset="
+                {{ s7plus22 | asset_img_url: '50x' }} 50w,
+                {{ s7plus22 | asset_img_url: '169x' }} 169w,
+                {{ s7plus22 | asset_img_url: '243x' }} 243w,
+                {{ s7plus22 | asset_img_url: '310x' }} 310w,
+                {{ s7plus22 | asset_img_url: '357x' }} 357w,
+                {{ s7plus22 | asset_img_url: '403x' }} 403w,
+                {{ s7plus22 | asset_img_url: '446x' }} 446w,
+                {{ s7plus22 | asset_img_url: '483x' }} 483w,
+                {{ s7plus22 | asset_img_url: '522x' }} 522w,
+                {{ s7plus22 | asset_img_url: '555x' }} 555w,
+                {{ s7plus22 | asset_img_url: '587x' }} 587w,
+                {{ s7plus22 | asset_img_url: '618x' }} 618w,
+                {{ s7plus22 | asset_img_url: '649x' }} 649w,
+                {{ s7plus22 | asset_img_url: '681x' }} 681w,
+                {{ s7plus22 | asset_img_url: '714x' }} 714w,
+                {{ s7plus22 | asset_img_url: '745x' }} 745w,
+                {{ s7plus22 | asset_img_url: '750x' }} 750w"
+              >
+              <img alt="{{ 's7plus.product_album.alt2_2' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ s7plus22 | asset_img_url: 'master' }}" srcset="
+              {{ s7plus22 | asset_img_url: '750x' }} 750w,
+              {{ s7plus22 | asset_img_url: '815x' }} 815w,
+              {{ s7plus22 | asset_img_url: '878x' }} 878w,
+              {{ s7plus22 | asset_img_url: '935x' }} 935w,
+              {{ s7plus22 | asset_img_url: '993x' }} 993w,
+              {{ s7plus22 | asset_img_url: '1049x' }} 1049w,
+              {{ s7plus22 | asset_img_url: '1104x' }} 1104w,
+              {{ s7plus22 | asset_img_url: '1158x' }} 1158w,
+              {{ s7plus22 | asset_img_url: '1211x' }} 1211w,
+              {{ s7plus22 | asset_img_url: '1263x' }} 1263w,
+              {{ s7plus22 | asset_img_url: '1316x' }} 1316w,
+              {{ s7plus22 | asset_img_url: '1366x' }} 1366w,
+              {{ s7plus22 | asset_img_url: '1415x' }} 1415w,
+              {{ s7plus22 | asset_img_url: '1466x' }} 1466w,
+              {{ s7plus22 | asset_img_url: '1514x' }} 1514w,
+              {{ s7plus22 | asset_img_url: '1563x' }} 1563w,
+              {{ s7plus22 | asset_img_url: '1610x' }} 1610w,
+              {{ s7plus22 | asset_img_url: '1655x' }} 1655w,
+              {{ s7plus22 | asset_img_url: '2880x' }} 2880w">
+            </picture>
+            </figure>
+          </div>
+          <div class="carousel-item">
+            <figure class="as-color-img picture-wrap as-side as-white" data-color="as-white">
+            <picture class="img-wrap">
+              <source media="(max-width: 751.98px)"
+                sizes="(max-width: 750px) 100vw, 750px"
+                srcset="
+                {{ s7plus13 | asset_img_url: '50x' }} 50w,
+                {{ s7plus13 | asset_img_url: '169x' }} 169w,
+                {{ s7plus13 | asset_img_url: '243x' }} 243w,
+                {{ s7plus13 | asset_img_url: '310x' }} 310w,
+                {{ s7plus13 | asset_img_url: '357x' }} 357w,
+                {{ s7plus13 | asset_img_url: '403x' }} 403w,
+                {{ s7plus13 | asset_img_url: '446x' }} 446w,
+                {{ s7plus13 | asset_img_url: '483x' }} 483w,
+                {{ s7plus13 | asset_img_url: '522x' }} 522w,
+                {{ s7plus13 | asset_img_url: '555x' }} 555w,
+                {{ s7plus13 | asset_img_url: '587x' }} 587w,
+                {{ s7plus13 | asset_img_url: '618x' }} 618w,
+                {{ s7plus13 | asset_img_url: '649x' }} 649w,
+                {{ s7plus13 | asset_img_url: '681x' }} 681w,
+                {{ s7plus13 | asset_img_url: '714x' }} 714w,
+                {{ s7plus13 | asset_img_url: '745x' }} 745w,
+                {{ s7plus13 | asset_img_url: '750x' }} 750w"
+              >
+              <img alt="{{ 's7plus.product_album.alt1_3' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ s7plus13 | asset_img_url: 'master' }}" srcset="
+              {{ s7plus13 | asset_img_url: '750x' }} 750w,
+              {{ s7plus13 | asset_img_url: '815x' }} 815w,
+              {{ s7plus13 | asset_img_url: '878x' }} 878w,
+              {{ s7plus13 | asset_img_url: '935x' }} 935w,
+              {{ s7plus13 | asset_img_url: '993x' }} 993w,
+              {{ s7plus13 | asset_img_url: '1049x' }} 1049w,
+              {{ s7plus13 | asset_img_url: '1104x' }} 1104w,
+              {{ s7plus13 | asset_img_url: '1158x' }} 1158w,
+              {{ s7plus13 | asset_img_url: '1211x' }} 1211w,
+              {{ s7plus13 | asset_img_url: '1263x' }} 1263w,
+              {{ s7plus13 | asset_img_url: '1316x' }} 1316w,
+              {{ s7plus13 | asset_img_url: '1366x' }} 1366w,
+              {{ s7plus13 | asset_img_url: '1415x' }} 1415w,
+              {{ s7plus13 | asset_img_url: '1466x' }} 1466w,
+              {{ s7plus13 | asset_img_url: '1514x' }} 1514w,
+              {{ s7plus13 | asset_img_url: '1563x' }} 1563w,
+              {{ s7plus13 | asset_img_url: '1610x' }} 1610w,
+              {{ s7plus13 | asset_img_url: '1655x' }} 1655w,
+              {{ s7plus13 | asset_img_url: '2880x' }} 2880w">
+            </picture>
+            </figure>
+            <figure class="as-color-img picture-wrap as-side as-black hide" data-color="as-black">
+            <picture class="img-wrap">
+              <source media="(max-width: 751.98px)"
+                sizes="(max-width: 750px) 100vw, 750px"
+                srcset="
+                {{ s7plus23 | asset_img_url: '50x' }} 50w,
+                {{ s7plus23 | asset_img_url: '169x' }} 169w,
+                {{ s7plus23 | asset_img_url: '243x' }} 243w,
+                {{ s7plus23 | asset_img_url: '310x' }} 310w,
+                {{ s7plus23 | asset_img_url: '357x' }} 357w,
+                {{ s7plus23 | asset_img_url: '403x' }} 403w,
+                {{ s7plus23 | asset_img_url: '446x' }} 446w,
+                {{ s7plus23 | asset_img_url: '483x' }} 483w,
+                {{ s7plus23 | asset_img_url: '522x' }} 522w,
+                {{ s7plus23 | asset_img_url: '555x' }} 555w,
+                {{ s7plus23 | asset_img_url: '587x' }} 587w,
+                {{ s7plus23 | asset_img_url: '618x' }} 618w,
+                {{ s7plus23 | asset_img_url: '649x' }} 649w,
+                {{ s7plus23 | asset_img_url: '681x' }} 681w,
+                {{ s7plus23 | asset_img_url: '714x' }} 714w,
+                {{ s7plus23 | asset_img_url: '745x' }} 745w,
+                {{ s7plus23 | asset_img_url: '750x' }} 750w"
+              >
+              <img alt="{{ 's7plus.product_album.alt2_3' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ s7plus23 | asset_img_url: 'master' }}" srcset="
+              {{ s7plus23 | asset_img_url: '750x' }} 750w,
+              {{ s7plus23 | asset_img_url: '815x' }} 815w,
+              {{ s7plus23 | asset_img_url: '878x' }} 878w,
+              {{ s7plus23 | asset_img_url: '935x' }} 935w,
+              {{ s7plus23 | asset_img_url: '993x' }} 993w,
+              {{ s7plus23 | asset_img_url: '1049x' }} 1049w,
+              {{ s7plus23 | asset_img_url: '1104x' }} 1104w,
+              {{ s7plus23 | asset_img_url: '1158x' }} 1158w,
+              {{ s7plus23 | asset_img_url: '1211x' }} 1211w,
+              {{ s7plus23 | asset_img_url: '1263x' }} 1263w,
+              {{ s7plus23 | asset_img_url: '1316x' }} 1316w,
+              {{ s7plus23 | asset_img_url: '1366x' }} 1366w,
+              {{ s7plus23 | asset_img_url: '1415x' }} 1415w,
+              {{ s7plus23 | asset_img_url: '1466x' }} 1466w,
+              {{ s7plus23 | asset_img_url: '1514x' }} 1514w,
+              {{ s7plus23 | asset_img_url: '1563x' }} 1563w,
+              {{ s7plus23 | asset_img_url: '1610x' }} 1610w,
+              {{ s7plus23 | asset_img_url: '1655x' }} 1655w,
+              {{ s7plus23 | asset_img_url: '2880x' }} 2880w">
+            </picture>
+            </figure>
+          </div>
+          <div class="carousel-item">
+            <figure class="as-color-img picture-wrap as-side as-white" data-color="as-white">
+            <picture class="img-wrap">
+              <source media="(max-width: 751.98px)"
+                sizes="(max-width: 750px) 100vw, 750px"
+                srcset="
+                {{ s7plus14 | asset_img_url: '50x' }} 50w,
+                {{ s7plus14 | asset_img_url: '169x' }} 169w,
+                {{ s7plus14 | asset_img_url: '243x' }} 243w,
+                {{ s7plus14 | asset_img_url: '310x' }} 310w,
+                {{ s7plus14 | asset_img_url: '357x' }} 357w,
+                {{ s7plus14 | asset_img_url: '403x' }} 403w,
+                {{ s7plus14 | asset_img_url: '446x' }} 446w,
+                {{ s7plus14 | asset_img_url: '483x' }} 483w,
+                {{ s7plus14 | asset_img_url: '522x' }} 522w,
+                {{ s7plus14 | asset_img_url: '555x' }} 555w,
+                {{ s7plus14 | asset_img_url: '587x' }} 587w,
+                {{ s7plus14 | asset_img_url: '618x' }} 618w,
+                {{ s7plus14 | asset_img_url: '649x' }} 649w,
+                {{ s7plus14 | asset_img_url: '681x' }} 681w,
+                {{ s7plus14 | asset_img_url: '714x' }} 714w,
+                {{ s7plus14 | asset_img_url: '745x' }} 745w,
+                {{ s7plus14 | asset_img_url: '750x' }} 750w"
+              >
+              <img alt="{{ 's7plus.product_album.alt1_4' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ s7plus14 | asset_img_url: 'master' }}" srcset="
+              {{ s7plus14 | asset_img_url: '750x' }} 750w,
+              {{ s7plus14 | asset_img_url: '815x' }} 815w,
+              {{ s7plus14 | asset_img_url: '878x' }} 878w,
+              {{ s7plus14 | asset_img_url: '935x' }} 935w,
+              {{ s7plus14 | asset_img_url: '993x' }} 993w,
+              {{ s7plus14 | asset_img_url: '1049x' }} 1049w,
+              {{ s7plus14 | asset_img_url: '1104x' }} 1104w,
+              {{ s7plus14 | asset_img_url: '1158x' }} 1158w,
+              {{ s7plus14 | asset_img_url: '1211x' }} 1211w,
+              {{ s7plus14 | asset_img_url: '1263x' }} 1263w,
+              {{ s7plus14 | asset_img_url: '1316x' }} 1316w,
+              {{ s7plus14 | asset_img_url: '1366x' }} 1366w,
+              {{ s7plus14 | asset_img_url: '1415x' }} 1415w,
+              {{ s7plus14 | asset_img_url: '1466x' }} 1466w,
+              {{ s7plus14 | asset_img_url: '1514x' }} 1514w,
+              {{ s7plus14 | asset_img_url: '1563x' }} 1563w,
+              {{ s7plus14 | asset_img_url: '1610x' }} 1610w,
+              {{ s7plus14 | asset_img_url: '1655x' }} 1655w,
+              {{ s7plus14 | asset_img_url: '2880x' }} 2880w">
+            </picture>
+            </figure>
+            <figure class="as-color-img picture-wrap as-side as-black hide" data-color="as-black">
+            <picture class="img-wrap">
+              <source media="(max-width: 751.98px)"
+                sizes="(max-width: 750px) 100vw, 750px"
+                srcset="
+                {{ s7plus24 | asset_img_url: '50x' }} 50w,
+                {{ s7plus24 | asset_img_url: '169x' }} 169w,
+                {{ s7plus24 | asset_img_url: '243x' }} 243w,
+                {{ s7plus24 | asset_img_url: '310x' }} 310w,
+                {{ s7plus24 | asset_img_url: '357x' }} 357w,
+                {{ s7plus24 | asset_img_url: '403x' }} 403w,
+                {{ s7plus24 | asset_img_url: '446x' }} 446w,
+                {{ s7plus24 | asset_img_url: '483x' }} 483w,
+                {{ s7plus24 | asset_img_url: '522x' }} 522w,
+                {{ s7plus24 | asset_img_url: '555x' }} 555w,
+                {{ s7plus24 | asset_img_url: '587x' }} 587w,
+                {{ s7plus24 | asset_img_url: '618x' }} 618w,
+                {{ s7plus24 | asset_img_url: '649x' }} 649w,
+                {{ s7plus24 | asset_img_url: '681x' }} 681w,
+                {{ s7plus24 | asset_img_url: '714x' }} 714w,
+                {{ s7plus24 | asset_img_url: '745x' }} 745w,
+                {{ s7plus24 | asset_img_url: '750x' }} 750w"
+              >
+              <img alt="{{ 's7plus.product_album.alt2_4' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ s7plus24 | asset_img_url: 'master' }}" srcset="
+              {{ s7plus24 | asset_img_url: '750x' }} 750w,
+              {{ s7plus24 | asset_img_url: '815x' }} 815w,
+              {{ s7plus24 | asset_img_url: '878x' }} 878w,
+              {{ s7plus24 | asset_img_url: '935x' }} 935w,
+              {{ s7plus24 | asset_img_url: '993x' }} 993w,
+              {{ s7plus24 | asset_img_url: '1049x' }} 1049w,
+              {{ s7plus24 | asset_img_url: '1104x' }} 1104w,
+              {{ s7plus24 | asset_img_url: '1158x' }} 1158w,
+              {{ s7plus24 | asset_img_url: '1211x' }} 1211w,
+              {{ s7plus24 | asset_img_url: '1263x' }} 1263w,
+              {{ s7plus24 | asset_img_url: '1316x' }} 1316w,
+              {{ s7plus24 | asset_img_url: '1366x' }} 1366w,
+              {{ s7plus24 | asset_img_url: '1415x' }} 1415w,
+              {{ s7plus24 | asset_img_url: '1466x' }} 1466w,
+              {{ s7plus24 | asset_img_url: '1514x' }} 1514w,
+              {{ s7plus24 | asset_img_url: '1563x' }} 1563w,
+              {{ s7plus24 | asset_img_url: '1610x' }} 1610w,
+              {{ s7plus24 | asset_img_url: '1655x' }} 1655w,
+              {{ s7plus24 | asset_img_url: '2880x' }} 2880w">
+            </picture>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="small bg-gray-400 py-8 space-responsive overflow-hidden">
+    <div class="container text-grey pb-6 space-responsive">
+      <div class="d-flex py-1">
+        <p class="pr-2">&nbsp;*</p>
+        <p>{{ 's7plus.footnotes.note' | t }}</p>
+      </div>
+      <div class="d-flex py-1">
+        <p class="pr-2">1.</p>
+        <p>{{ 's7plus.footnotes.note1' | t }}</p>
+      </div>
+      <div class="d-flex py-1">
+        <p class="pr-2">2.</p>
+        <p>{{ 's7plus.footnotes.note2' | t }}</p>
+      </div>
+      <div class="d-flex py-1">
+        <p class="pr-2">3.</p>
+        <p>{{ 's7plus.footnotes.note3' | t }}</p>
+      </div>
+      <div class="d-flex py-1">
+        <p class="pr-2">4.</p>
+        <p>{{ 's7plus.footnotes.note4' | t }}</p>
+      </div>
+      <div class="d-flex py-1">
+        <p class="pr-2">5.</p>
+        <p>{{ 's7plus.footnotes.note6' | t }}</p>
+      </div>
+      <div class="d-flex py-1">
+        <p class="pr-2">6.</p>
+        <p>{{ 's7plus.footnotes.note7' | t }}</p>
+      </div>
+    </div>
+  </section>
+
+  {% render "component-out-s7-pro-ultra" %}
+</main>
+
+<script defer src="{{ 'heros-s7plus-index.js' | asset_url }}"></script>
+<script>
+  (function(){
+    function fvisible() {
+        $('body').css({'overflow': 'visible'});
+        $('.full_screen_more').hide();
+    }
+
+    $('.youm-btn').on('click', function() {
+        $('body').css({'overflow': 'hidden'});
+        $('.full_screen_more').show();
+    });
+    $('.separation_layer').on('click', function() {
+        fvisible();
+    });
+    $('.power_more').on('click', function(event) {
+        event.preventDefault();	
+        event.stopPropagation();
+    });
+    $('.full_screen_more .more-close').on('click', function() {
+        fvisible();
+    });
+
+    $(".s7pro_videoPlaybtn").on("click", function () {
+        $("#readyVideo")[0] && $("#readyVideo")[0].play();
+        $("#readyVideo1")[0] && $("#readyVideo1")[0].play();
+    });
+  })();
+</script>
+
+
+{% schema %}
+{
+  "name": "page",
+  "settings": [
+    {
+      "type":      "select",
+      "id":        "onxyid",
+      "label":     "Onxy Optional",
+      "options": [
+        {
+          "value": "fcc",
+          "label": "fcc"
+        },
+        {
+          "value": "ce",
+          "label": "ce"
+        },
+        {
+          "value": "ce-black-white",
+          "label": "ce-black-white"
+        }
+      ],
+      "default":   "fcc"
+    },
+    {
+      "type": "text",
+      "id": "youtube_embed",
+      "label": "Embed of youtube video"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_purchase",
+      "label": "Show purchase btn",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "linkurlS7",
+      "label": "Link of Roborock S7"
+    },
+    {
+      "type": "url",
+      "id": "linkurlOnxy",
+      "label": "Link of Roborock Onxy"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,112 @@
+<a class="{% if block.settings.menu_image %} nav-link-card {% else %} nav-link {% endif %} GA4-third-nav" href="{{ block.settings.menu_link }}" role="menuitem">
+  {% if block.settings.menu_image %}
+    <img
+      src="{{ block.settings.menu_image | image_url }}"
+      width="240"
+      height="140"
+      alt=""
+      aria-hidden="true"
+    >
+  {% endif %}
+  <span>{{ block.settings.title }}</span>
+</a>
+
+{% stylesheet %}
+.nav-link-card {
+  display: inline-block;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.nav-link-card::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  bottom: 0;
+  opacity: 0.1;
+  background: linear-gradient(180deg,
+    rgba(0, 0, 0, 0.00) 0%,
+    rgba(0, 0, 0, 0.00) 6.67%,
+    rgba(0, 0, 0, 0.02) 13.33%,
+    rgba(0, 0, 0, 0.05) 20%,
+    rgba(0, 0, 0, 0.08) 26.67%,
+    rgba(0, 0, 0, 0.13) 33.33%,
+    rgba(0, 0, 0, 0.18) 40%,
+    rgba(0, 0, 0, 0.25) 46.67%,
+    rgba(0, 0, 0, 0.31) 53.33%,
+    rgba(0, 0, 0, 0.37) 60%,
+    rgba(0, 0, 0, 0.43) 66.67%,
+    rgba(0, 0, 0, 0.48) 73.33%,
+    rgba(0, 0, 0, 0.51) 80%,
+    rgba(0, 0, 0, 0.54) 86.67%,
+    rgba(0, 0, 0, 0.56) 93.33%,
+    rgba(0, 0, 0, 0.56) 100%
+  );
+}
+
+.nav-link-card img {
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.nav-link-card span {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #FFF;
+}
+
+/* pc端 */
+@media (min-width: 1184px) {
+  .nav-link-card span {
+    display: none;
+    font-weight: 400;
+    text-decoration-line: underline;
+    text-underline-position: from-font;
+  }
+
+  .nav-link-card:hover span,
+  .nav-link-card:focus span {
+    display: block;
+  }
+}
+
+/* 移动端 */
+@media (max-width: 1183px) {
+  .nav-link-card {
+    margin-right: 4px;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "菜单项",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "菜单名称",
+    },
+    {
+      "type": "url",
+      "id": "menu_link",
+      "label": "菜单链接",
+    },
+    {
+      "type": "image_picker",
+      "id": "menu_image",
+      "label": "菜单图",
+      "info": "建议尺寸：240 x 140 像素"
+    },
+  ],
+  "presets": [{
+    "name": "菜单项"
+  }]
+}
+{% endschema %}

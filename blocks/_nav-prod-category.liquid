@@ -1,0 +1,173 @@
+<li id="{{ block.id }}" class="prod-category nav-menu l1" role="none">
+  <a class="nav-link GA4-first-nav" href="{{ block.settings.category_link_url | default: 'javascript:void(0)' }}">{{ block.settings.title }}</a>
+
+  <button class="nav-menu-toggle GA4-first-nav" id="{{ block.id }}-toggle" aria-controls="{{ block.id }}-panel" aria-expanded="false">
+    <span>{{ block.settings.title }}</span>
+    {{ 'ro_chevron_right.svg' | inline_asset_content }}
+  </button>
+
+  <div class="nav-submenu" id="{{ block.id }}-panel" aria-labelledby="{{ block.id }}-toggle">
+    <div class="category-title">{{ block.settings.category_link_label }}</div>
+    <ul class="series-panel" role="menu">
+      {% content_for 'blocks' %}
+
+      {% if block.settings.link1_label != blank or block.settings.link2_label != blank %}
+      <div class="quick-links">
+        {% if block.settings.link1_label != blank %}
+        <li role="none">
+          <a class="nav-link GA4-second-nav" href="{{ block.settings.link1_url }}" role="menuitem" {% if request.path == block.settings.link1_url %}aria-current="page"{% endif %}>{{ block.settings.link1_label }}</a>
+        </li>
+        {% endif %}
+  
+        {% if block.settings.link2_label != blank %}
+        <li role="none">
+          <a class="nav-link GA4-second-nav" href="{{ block.settings.link2_url }}" role="menuitem" {% if request.path == block.settings.link2_url %}aria-current="page"{% endif %}>{{ block.settings.link2_label }}</a>
+        </li>
+        {% endif %}
+      </div>
+      {% endif %}
+
+    </ul>
+  </div>
+</li>
+
+{% stylesheet %}
+.series-panel > li:last-of-type {
+  margin-bottom: 8px;
+}
+
+.prod-category .quick-links {
+  border-top: 0.5px solid var(--border-color);
+  padding: 8px 0;
+}
+
+/* pc */
+@media (min-width: 1184px) {
+  .prod-category .category-title {
+    height: 32px;
+    padding: 0;
+    margin-bottom: 6px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .series-panel {
+    --series-menu-width: 216px;
+    
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .series-panel > li {
+    max-width: var(--series-menu-width);
+  }
+
+  .series-panel > li:last-of-type {
+    margin-bottom: 10px;
+  }
+
+  .prod-category .series-panel .nav-link,
+  .prod-category .series-panel .nav-menu-toggle {
+    height: 32px;
+    padding: 0;
+  }
+
+  .prod-category .series-panel .nav-link:hover {
+    color: var(--main-color);
+    text-decoration-line: underline;
+    text-underline-position: from-font;
+  }
+
+  .prod-category .quick-links {
+    width: var(--series-menu-width);
+    padding: 16px 0 0;
+  }
+}
+
+/* 移动端样式适配 */
+@media (max-width: 1183px) {
+  .prod-category .category-title {
+    height: 20px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--second-color);
+  }
+
+  .prod-category .series-panel .nav-link,
+  .prod-category .series-panel .nav-menu-toggle {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .prod-category .series-panel .nav-link {
+    height: 52px;
+  }
+
+  .prod-category .series-panel .nav-menu-toggle {
+    height: 56px;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "产品品类",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "品类名称",
+    },
+    {
+      "type": "text",
+      "id": "category_link_label",
+      "label": "品类标题",
+      "info": "用于展开的品类面板中显示"
+    },
+    {
+      "type": "url",
+      "id": "category_link_url",
+      "label": "品类页链接地址",
+    },
+    {
+      "type": "header",
+      "content": "链接1",
+      "info": "品类菜单面板最多可以设置两个快捷链接，用于配置如【Help Me Choose】、【Compare】等页面的地址，如果没有同时设置链接文案和链接地址，将不展示"
+    },
+    {
+      "type": "text",
+      "id": "link1_label",
+      "label": "链接文案",
+    },
+    {
+      "type": "url",
+      "id": "link1_url",
+      "label": "链接地址",
+    },
+    {
+      "type": "header",
+      "content": "链接2"
+    },
+    {
+      "type": "text",
+      "id": "link2_label",
+      "label": "链接文案",
+    },
+    {
+      "type": "url",
+      "id": "link2_url",
+      "label": "链接地址",
+    },
+  ],
+  "blocks": [{
+    "type": "_nav-prod-series"
+  }],
+  "presets": [{
+    "name": "产品品类"
+  }]
+}
+{% endschema %}

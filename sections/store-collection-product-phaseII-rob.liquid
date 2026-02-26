@@ -1,0 +1,100 @@
+{% render 'store-collection-product-phaseII', section: section %}
+{% schema %}
+{
+  "name": "Products",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "checkbox",
+      "id": "product_show",
+      "label": "Show banner",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Image for PC",
+      "info": "1920px x 720px.jpg recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "mop_image",
+      "label": "Image for Mob",
+      "info": "750px x 1100px.jpg recommended"
+    },
+    {
+      "type": "url",
+      "id": "product_url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    {
+      "type": "paragraph",
+      "content": "Video takes priority over Image"
+    },
+    {
+      "type": "url",
+      "id": "pc_video",
+      "label": "Video's link for PC in Shopify files",
+      "info":"1830px x 910px.mp4 recommended"
+    },
+    {
+      "type": "url",
+      "id": "mop_video",
+      "label": "Video's link for Mob in Shopify files",
+      "info":"690px x 920px.mp4 recommended"
+    },
+    {
+      "type":      "image_picker",
+      "id":        "pc_poster",
+      "label":     "Poster for PC",
+      "info":      "1830px x 910px.jpg recommended. Used when the video is not fully loaded."
+    },
+    {
+      "type":      "image_picker",
+      "id":        "mop_poster",
+      "label":     "Poster for Mob",
+      "info":      "690px x 920px.jpg recommended. Used when the video is not fully loaded."
+    },
+    {
+      "type":      "text",
+      "id":        "title",
+      "label":     "Heading",
+      "default":   "Heading"
+    },
+    {
+      "type":      "richtext",
+      "id":        "desp",
+      "label":     "Desp"
+    },
+    {
+      "type": "url",
+      "id": "buynow",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "buynowtext",
+      "label": "Primary button text",
+      "default":   "Buy Now"
+    },
+    {
+      "type": "url",
+      "id": "learnmore",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "text",
+      "id": "learnmoretext",
+      "label": "Secondary button text",
+      "default":   "Подробнее"
+    }
+  ]
+}
+{% endschema %}

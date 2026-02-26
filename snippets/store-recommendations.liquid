@@ -1,0 +1,36 @@
+<section class="store-recommendations">
+  <div class="container">
+    <h2 class="heading display-4 font-bold text-center font-weight-bold pt-8 pb-7 space-responsive">More Products</h2>
+    <div class="row">
+      {% for recommend_product in products %}
+        {%- if recommend_product.id != product.id -%}
+          {%- assign preview_image = recommend_product.featured_image -%}
+          <div class="col-6 col-md-4 space-responsive" style="margin-bottom: 12px;padding: 0 6px;">
+            <div class="card h-100 text-center bg-white border-0 pb-4 space-responsive">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <div class="px-sm-6 px-md-7 px-lg-9 pt-3 pb-4 pb-md-0 mx-n3 mx-sm-0">
+                    <figure class="mb-0 embed-responsive embed-responsive-1by1">
+                      <picture class="embed-responsive-item">
+                        <img alt="{{ preview_image.alt }}" class="img-fluid lazyload" src="{{ preview_image | img_url: 'master' }}">
+                      </picture>
+                    </figure>
+                  </div>
+                  <p class="h5 font-weight-bold py-4 space-responsive">{{ recommend_product.title }}</p>
+                </div>
+                <div class="mb-n2 px-2">{% render 'product-price-listing', product: recommend_product %}</div>
+              </div>
+              <div class="card-footer bg-transparent border-0 px-2">
+                {% if recommend_product.available %}
+                <a class="btn btn-primary rounded-pill px-4" href="{{ recommend_product.url }}">{{ 'products.product.buy_now' | t }}</a>
+                {% else %}
+                <a class="btn rounded-pill px-4 btn-dark text-white text-capitalize" style="opacity: .65;" href="{{ recommend_product.url }}">{{ 'products.product.sold_out' | t }}</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {% endfor %}
+    </div>
+  </div>
+</section>

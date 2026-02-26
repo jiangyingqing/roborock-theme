@@ -1,0 +1,273 @@
+<div id="{{ block.id }}" class="count-down-timer {{ block.settings.theme }} {{ block.settings.size }} {% if block.settings.show_unit %} show-unit {% endif %}">
+  {% if block.settings.prefix_label != blank %}
+  <span class="label">{{ block.settings.prefix_label }}</span>
+  {% endif %}
+  <span class="sr-only">, {{ block.settings.end_time }}</span>
+  <span class="timer" aria-hidden="true">
+    <span>
+      <span class="val days">0</span>
+      <span class="unit">{{ 'countdown_timer.day_label' | t }}</span>
+    </span>
+    <span class="seperator">:</span>
+    <span>
+      <span class="val hours">0</span>
+      <span class="unit">{{ 'countdown_timer.hour_label' | t }}</span>
+    </span>
+    <span class="seperator">:</span>
+    <span>
+      <span class="val minutes">0</span>
+      <span class="unit">{{ 'countdown_timer.min_label' | t }}</span>
+    </span>
+    <span class="seperator">:</span>
+    <span>
+      <span class="val seconds">0</span>
+      <span class="unit">{{ 'countdown_timer.sec_label' | t }}</span>
+    </span>
+  </span>
+</div>
+
+{% stylesheet %}
+.count-down-timer {
+  --text-color: #fff;
+  --bg-color: rgba(22, 22, 22, 0.4);
+  --val-width: 40px;
+  --val-height: 40px;
+  --val-font-size: 20px;
+  --label-font-size: 16px;
+  --unit-font-size: 12px;
+
+  display: inline-flex;
+  column-gap: 6px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--text-color);
+  line-height: var(--val-height);
+  vertical-align: middle;
+}
+
+.count-down-timer.dark {
+  --text-color: var(--main-color);
+  --bg-color: rgba(22, 22, 22, 0.1);
+}
+
+.count-down-timer.small {
+  --val-width: 36px;
+  --val-height: 36px;
+  --label-font-size: 14px;
+  --val-font-size: 16px;
+}
+
+.count-down-timer .label {
+  font-size: var(--label-font-size);
+  padding-right: 6px;
+  white-space: nowrap;
+}
+
+.count-down-timer .timer {
+  display: inline-flex;
+  column-gap: 6px;
+}
+
+.count-down-timer .seperator {
+  font-size: var(--val-font-size);
+}
+
+.count-down-timer .val {
+  display: block;
+  width: var(--val-width);
+  font-size: var(--val-font-size);
+  letter-spacing: 0px;
+  border-radius: 8px;
+  background: var(--bg-color);
+}
+
+.count-down-timer .unit {
+  display: none;
+}
+
+.count-down-timer.show-unit .unit {
+  display: block;
+  font-size: var(--unit-font-size);
+  line-height: 16px;
+  margin-top: 4px;
+}
+{% endstylesheet %}
+
+<script>
+(function() {
+  // 获取结束时间
+  const endTime = new Date('{{ block.settings.end_time }}{{ block.settings.timezone }}');
+  const root = document.getElementById('{{ block.id }}');
+  const daysEle = root.querySelector('.days');
+  const hoursEle = root.querySelector('.hours');
+  const minutesEle = root.querySelector('.minutes');
+  const secondsEle = root.querySelector('.seconds');
+
+  // 每秒更新一次倒计时
+  const countdownInterval = setInterval(updateCountdown, 1000);
+
+  function updateCountdown() {
+    const now = new Date();
+    const secondLeft = Math.floor((endTime - now) / 1000);
+
+    if (secondLeft <= 0) {
+      daysEle.innerText = '00';
+      hoursEle.innerText = '00';
+      minutesEle.innerText = '00';
+      secondsEle.innerText = '00';
+
+      clearInterval(countdownInterval);
+
+      root.setAttribute('aria-hidden', 'true');
+    } else {
+      const days = Math.floor(secondLeft / (60 * 60 * 24));
+      const hours = Math.floor(secondLeft / (60 * 60)) % 24;
+      const minutes = Math.floor(secondLeft / 60) % 60;
+      const seconds = secondLeft % 60;
+
+      // 添加前缀0的函数
+      function formatTime(time) {
+        return time < 10 ? '0' + time : time;
+      }
+
+      daysEle.innerText = formatTime(days);
+      hoursEle.innerText = formatTime(hours);
+      minutesEle.innerText = formatTime(minutes);
+      secondsEle.innerText = formatTime(seconds);
+    }
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "倒计时",
+  "settings": [
+    {
+      "type": "text",
+      "id": "prefix_label",
+      "label": "前缀文字",
+      "default": "Coming In"
+    },
+    {
+      "type": "select",
+      "id": "timezone",
+      "label": "时区",
+      "info": "系统将根据所选时区对时间进行解析",
+      "options": [
+        {
+          "value": "-05:00",
+          "label": "UTC-5 美国东部",
+          "group": "北美时区"
+        },
+        {
+          "value": "-06:00",
+          "label": "UTC-6 美国中部(墨)",
+          "group": "北美时区"
+        },
+        {
+          "value": "+00:00",
+          "label": "UTC+0 欧洲西部(葡、英)",
+          "group": "欧洲时区"
+        },
+        {
+          "value": "+01:00",
+          "label": "UTC+1 欧洲中部(德、法、意、西、挪威、丹麦、瑞典、瑞士、波兰、捷克、斯洛伐克)",
+          "group": "欧洲时区"
+        },
+        {
+          "value": "+02:00",
+          "label": "UTC+2 欧洲东部(爱沙尼亚、拉脱维亚、芬兰、立陶宛、罗马尼亚)",
+          "group": "欧洲时区"
+        },
+        {
+          "value": "+09:00",
+          "label": "UTC+9 日本标准时间(日、韩)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+10:00",
+          "label": "UTC+10 澳大利亚东部",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+03:00",
+          "label": "UTC+3 莫斯科时区(土耳其、俄罗斯、沙特阿拉伯)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+08:00",
+          "label": "UTC+8 北京时间(香港、台湾、新加坡、马来西亚、印度尼西亚)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+07:00",
+          "label": "UTC+7 中南半岛(泰国、越南)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+05:30",
+          "label": "UTC+5:30 印度",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+04:00",
+          "label": "UTC+4 阿联酋",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+05:00",
+          "label": "UTC+5 阿塞拜疆",
+          "group": "亚太时区"
+        }
+      ],
+      "default": "+08:00"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "结束时间",
+      "info": "请输入倒计时结束时间，系统将据此计算倒计时。格式为：2025-03-06 18:24:00"
+    },{
+      "type": "select",
+      "id": "theme",
+      "label": "颜色模式",
+      "info": "请确保颜色模式与背景协调，以达到最佳的视觉体验",
+      "options": [
+        {
+          "value": "dark",
+          "label": "深色"
+        },
+        {
+          "value": "light",
+          "label": "浅色"
+        },
+      ],
+      "default": "dark"
+    },{
+      "type": "select",
+      "id": "size",
+      "label": "尺寸大小",
+      "options": [
+        {
+          "value": "small",
+          "label": "小号"
+        },
+        {
+          "value": "normal",
+          "label": "常规"
+        }
+      ],
+      "default": "normal"
+    },{
+      "type": "checkbox",
+      "id": "show_unit",
+      "label": "显示时间单位",
+      "default": true
+    },
+  ],
+  "presets": [{
+      "name": "倒计时"
+    }]
+}
+{% endschema %}

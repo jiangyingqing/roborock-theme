@@ -1,0 +1,1078 @@
+<script>
+      window.PREFIXER = "Dart_H5_" || "";
+      window.LANGUAGE = "en-Global" || "en";
+      window.ENV = "production" || "development";
+    </script>
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+    <link rel="stylesheet" href="{{ 'index.css' | asset_url }}" />
+    <link rel="stylesheet" href="{{ 'swiper11-bundle.min.css' | asset_url }}" />
+    <script defer="defer" src="{{ 'os_check.js' | asset_url }}"></script>
+    <script defer="defer" src="{{ 'jquery-1.12.4.min.js' | asset_url }}"></script>
+    <script defer="defer" src="{{ 'jquery.widowFix.js' | asset_url }}"></script>
+    <script defer="defer" src="{{ 'sequence.js' | asset_url }}"></script>
+    <script defer="defer" src="{{ 'swiper11-bundle.min.js' | asset_url }}"></script>
+    <script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+    <script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+    <script defer="defer" src="{{ 'lenis.min.js' | asset_url }}"></script>
+  <link href="{{ 'Dart_H5_main.css' | asset_url }}" rel="stylesheet"><script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+
+  <body>
+    {% render 'recommend-product' %}
+   
+    <!-- 可能会碰到不同国家使用不同资源的情况，注入一下language变量，与全局变量LANGUAGE一致 -->
+    {% assign language = shop.locale | default:'en' %}
+    <!-- {{ language }}  -->
+
+    <div class="Dart_H5_sections-container" shop="{{ shop.locale }}">
+      <section data-section="1" class="Dart_H5_section Dart_H5_section-1 Dart_H5_flex Dart_H5_flex-col Dart_H5_justify-center Dart_H5_items-center Dart_H5_full-height Dart_H5_relative">
+        <div class="Dart_H5_img-holder Dart_H5_relative Dart_H5_w-full Dart_H5_h-auto Dart_H5_m-auto Dart_H5_mb-0 Dart_H5_flex Dart_H5_justify-center Dart_H5_items-center Dart_H5_hide-mobile">
+          <div class="Dart_H5_text-holder Dart_H5_absolute Dart_H5_-mt-24 Dart_H5_-ml-8">
+            <div class="Dart_H5_title Dart_H5_font-7 Dart_H5_text-00 Dart_H5_text-center">Roborock H5</div>
+            <div class="Dart_H5_sub-title Dart_H5_font-7 Dart_H5_text-00 Dart_H5_flex Dart_H5_flex-row Dart_H5_justify-center Dart_H5_gap-20 Dart_H5_whitespace-pre">
+              <div class="Dart_H5_sub-title1 Dart_H5_w-[50%] Dart_H5_text-nowrap Dart_H5_text-right">Gücü hiss edin, </div>
+              <div class="Dart_H5_sub-title2 Dart_H5_w-[50%] Dart_H5_text-nowrap">çəkini deyil</div>
+            </div>
+          </div>
+
+          <img alt="This is a image" class="Dart_H5_object-contain Dart_H5_w-full Dart_H5_h-auto Dart_H5_max-h-full" src="{{ 'Dart_H5_section-1_section1_KV.png'| file_img_url: 'master'    }}" width="3320" height="1728" />
+        </div>
+
+        <div class="Dart_H5_img-holder Dart_H5_relative Dart_H5_w-full Dart_H5_h-auto Dart_H5_m-auto Dart_H5_flex Dart_H5_justify-center Dart_H5_items-center Dart_H5_hide-pc">
+          <img alt="This is a image" class="Dart_H5_object-contain Dart_H5_w-full Dart_H5_h-auto" src="{{ 'Dart_H5_section-1_section1_KV-m.png'| file_img_url: 'master'    }}" width="750" height="818" />
+        </div>
+
+        <div class="Dart_H5_text-holder Dart_H5_w-full Dart_H5_hide-pc">
+          <div class="Dart_H5_title Dart_H5_font-7 Dart_H5_text-00 Dart_H5_text-center">Roborock H5</div>
+          <div class="Dart_H5_sub-title Dart_H5_font-7 Dart_H5_text-00 Dart_H5_flex Dart_H5_flex-row Dart_H5_justify-center Dart_H5_gap-2 Dart_H5_whitespace-pre">
+            <div class="Dart_H5_sub-title1">Gücü hiss edin,</div>
+            <div class="Dart_H5_sub-title2"> çəkini deyil</div>
+          </div>
+        </div>
+      </section>
+      <section data-section="2" class="Dart_H5_section Dart_H5_section-2">
+        <!-- <div class="Dart_H5_gradient Dart_H5_w-full Dart_H5_absolute Dart_H5_z-10 Dart_H5_h-"></div> -->
+        <div class="Dart_H5_content-container-3">
+          <div class="Dart_H5_btns Dart_H5_fade-out Dart_H5_flex Dart_H5_justify-center Dart_H5_items-center">
+            {% if section.settings.live_link %}
+            <a role="button" href="{{ section.settings.live_link }}" class="Dart_H5_font-6 Dart_H5_flex Dart_H5_items-center Dart_H5_btn">
+              Canlı yayım
+              <svg width="27" height="22" viewBox="0 0 27 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.7595 4.4238V17.1309C19.7595 18.9954 18.2392 20.5156 16.3747 20.5156H4.38473C2.52026 20.5156 1 18.9954 1 17.1309V4.4238C1 2.55932 2.52026 1.03906 4.38473 1.03906H16.3747C18.2392 1.03906 19.7595 2.55932 19.7595 4.4238Z" stroke="currentcolor" stroke-width="1.9" stroke-miterlimit="10"></path>
+                <path d="M26.5005 4.10821C26.5005 3.62058 25.7261 3.41979 25.3245 3.79268L19.7598 9.12794V12.4553L25.3819 17.7906C25.7834 18.1635 26.5579 17.9627 26.5579 17.475L26.5005 4.10821Z" fill="currentcolor"></path>
+                <path d="M13.691 10.3301L9.07865 7.56788C8.77253 7.37811 8.38477 7.61006 8.38477 7.96851V13.493C8.38477 13.8514 8.77253 14.0834 9.07865 13.8936L13.7114 11.1314C13.9971 10.9627 13.9971 10.4988 13.691 10.3301Z" fill="currentcolor"></path>
+              </svg>
+            </a>
+            {% endif %}
+            <a role="button" id="product_subscription_b" class="Dart_H5_font-6 Dart_H5_flex Dart_H5_items-center Dart_H5_btn">
+              Abunə olun
+              <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1.03906" width="22" height="16" rx="3" stroke="currentcolor" stroke-width="1.9" stroke-miterlimit="10"></rect>
+                <path d="M4 7.03906L11.6489 9.90739C11.8753 9.99229 12.1247 9.99229 12.3511 9.90739L20 7.03906" stroke="currentcolor" stroke-width="2"></path>
+              </svg>
+            </a>
+            {% if section.settings.showPurchase %}
+            <button role="button" class="Dart_H5_purchase-btn Dart_H5_font-6 Dart_H5_flex Dart_H5_items-center Dart_H5_btn" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+              {{ section.settings.purchaseText }}
+              <svg width="8" height="11" viewBox="0 0 8 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L7 5.5L1 10" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            {% endif %} {% if shop.locale == 'en-GB' %}
+            <button class="Dart_H5_font-6 Dart_H5_flex Dart_H5_items-center Dart_H5_btn Dart_H5_hide-pc" id="msrp">MSRP: £1199</button>
+            <style>
+              #msrp {
+                margin-left: calc(var(--body-font-size) * 0.64px);
+              }
+
+              #msrp:hover {
+                cursor: default;
+              }
+
+              @media (max-width: 750px) {
+                #msrp {
+                  margin-left: calc(var(--body-font-size) * 0.64px);
+                }
+              }
+            </style>
+            {% endif %}
+          </div>
+          {% if section.settings.showVideo %}
+          <div id="playVideo" class="Dart_H5_playvideo-wrapper Dart_H5_fade-out Dart_H5_flex Dart_H5_items-center Dart_H5_justify-center">
+            <video width="1280" height="720" aria-label="This is a video" class="Dart_H5_h-auto" loop="" autoplay="" muted="" webkit-playsinline="true" playsinline="true" data-src="false"></video>
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M61.5498 31.6201C61.5498 47.9247 48.2906 61.1524 31.9219 61.1524C15.5531 61.1524 2.29395 47.9247 2.29395 31.6201C2.29395 15.3156 15.5531 2.08789 31.9219 2.08789C48.2906 2.08789 61.5498 15.3156 61.5498 31.6201Z" stroke="white" stroke-width="4"></path>
+              <path d="M42.4619 31.6232L26.648 43.3265L26.648 19.9199L42.4619 31.6232Z" fill="white"></path>
+            </svg>
+          </div>
+          {% endif %}
+          <div class="Dart_H5_full_screen_video">
+            <button type="button" class="Dart_H5_video-close Dart_H5_modal-close" data-dismiss="modal" aria-label="Close">
+              <img alt="This is a image" class="Dart_H5_ico-close" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC" />
+            </button>
+            <div class="Dart_H5_full_video" role="document">
+              <div class="Dart_H5_modal-body">
+                <div class="Dart_H5_embed-responsive Dart_H5_embed-responsive-16by9">
+                  <iframe class="Dart_H5_as-youtube-video" id="youtubeVideoFrame" data-src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtobe_text }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1" allowfullscreen=""></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="ae-wrapper">
+        <div class="Dart_H5_ae-nav-container">
+          <div id="ae-design" class="Dart_H5_ae-section" data-id="1">
+            <section data-section="5" class="Dart_H5_section Dart_H5_section-5">
+              <div class="Dart_H5_content-container-3">
+                <div class="Dart_H5_cards-holder">
+                  <!-- 1 -->
+                  <script>
+                    function scrollToSection7(event) {
+                      event.preventDefault();
+                      document.querySelector("#section7").scrollIntoView(true);
+                      let pt = getComputedStyle(document.querySelector("#section7")).paddingTop.replace("px", "") - 70;
+                      window.scrollBy(0, pt);
+                    }
+                  </script>
+                  <a role="button" href="#" onclick="scrollToSection7(event)">
+                    <div class="Dart_H5_fade-out Dart_H5_card Dart_H5_flex Dart_H5_flex-col">
+                      <div class="Dart_H5_image-holder">
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-5_1.jpg'| file_img_url: 'master'   }}" width="1740" height="903" />
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-5_1-m.jpg'| file_img_url: 'master'   }}" width="1053" height="660" />
+                      </div>
+                      <div class="Dart_H5_content">
+                        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M35.6269 19.0229C35.0636 23.3697 30.0829 28.7101 26.7566 25.8647C25.7797 25.0283 26.3608 25.1069 26.9277 20.7638C27.491 16.417 24.1932 11.838 28.803 10.1293C32.903 8.61007 36.1937 14.6762 35.6269 19.0229Z" fill="#262626"></path>
+                          <path d="M14.0967 20.7829C18.1325 19.0993 25.2345 20.7543 24.443 25.0617C24.2113 26.3272 23.9866 25.7838 19.9508 27.4639C15.9149 29.1475 13.6082 34.2985 9.82908 31.1529C6.46706 28.354 10.0608 22.463 14.0967 20.7794V20.7829Z" fill="#262626"></path>
+                          <path d="M26.488 38.1743C23.019 35.5112 20.8941 28.5193 25.012 27.0501C26.2206 26.6211 25.8641 27.0858 29.333 29.7489C32.802 32.412 38.4101 31.8401 37.5794 36.6944C36.8414 41.0125 29.957 40.8374 26.4844 38.1743H26.488Z" fill="#262626"></path>
+                          <path d="M25.3449 7.66039C25.3449 10.6988 25.3413 8.50043 25.3377 9.17961H25.2985L25.2522 9.17603H25.163L24.9848 9.16173L24.6247 9.15101C24.3858 9.14743 24.1434 9.14743 23.9045 9.15101C23.4232 9.16173 22.9419 9.1939 22.4606 9.24752C21.498 9.35476 20.5425 9.54422 19.6013 9.81946C17.7224 10.37 15.9219 11.26 14.3104 12.4504C12.699 13.6407 11.28 15.1278 10.1498 16.84C9.01963 18.5487 8.17823 20.4754 7.69336 22.5129C7.92867 20.4325 8.53832 18.3699 9.4938 16.4575C10.4493 14.5451 11.7506 12.7828 13.3336 11.2851C14.9165 9.78729 16.7812 8.55405 18.8205 7.67469C19.8401 7.23501 20.9061 6.8847 21.9971 6.62733C22.5426 6.49864 23.0952 6.39498 23.6549 6.31276C23.933 6.27344 24.2147 6.2377 24.4963 6.2091L24.917 6.16978L25.1274 6.15548L25.2343 6.14833H25.2878L25.3128 6.14118H25.3342C25.3342 6.82036 25.3377 4.62197 25.3413 7.66039H25.3449Z" fill="#262626"></path>
+                          <path d="M40.8658 34.6086C38.2418 33.0894 40.1421 34.1832 39.5574 33.8437L39.5645 33.8294L39.5752 33.8115L39.6001 33.7722L39.7499 33.547L39.9388 33.2395C40.0636 33.0322 40.1813 32.8249 40.2989 32.614C40.5307 32.1922 40.7446 31.7561 40.9371 31.3128C41.3257 30.4263 41.6395 29.4969 41.8712 28.5461C42.3347 26.6408 42.4666 24.6283 42.2456 22.6372C42.0245 20.6426 41.4469 18.6658 40.5342 16.8321C39.6251 14.9947 38.3773 13.3039 36.862 11.8633C38.5413 13.1109 40.0173 14.6658 41.1902 16.4532C42.3632 18.2369 43.2367 20.2494 43.7358 22.3763C44.2385 24.4996 44.3704 26.7337 44.1102 28.9464C43.9783 30.051 43.7537 31.152 43.4292 32.2279C43.2688 32.7677 43.0798 33.3003 42.873 33.8222C42.7661 34.0832 42.6556 34.3441 42.5415 34.6015L42.3632 34.9875L42.2705 35.177L42.2242 35.2735L42.1992 35.32L42.1885 35.345L42.1814 35.3557V35.3629C41.5931 35.0269 43.4863 36.1243 40.8622 34.6086H40.8658Z" fill="#262626"></path>
+                          <path d="M9.82488 34.6089C12.4489 33.0933 10.5522 34.1907 11.1404 33.8547L11.144 33.869L11.1547 33.8904L11.1761 33.9298L11.2153 34.0084L11.2973 34.1693L11.4649 34.4874C11.5825 34.6983 11.7002 34.9056 11.825 35.1129C12.0745 35.524 12.3419 35.928 12.6272 36.3176C13.1976 37.1004 13.8429 37.8368 14.5524 38.5124C15.9678 39.8672 17.6363 40.9896 19.4688 41.7903C21.3014 42.5946 23.2979 43.0808 25.3372 43.2095C27.3765 43.3381 29.4622 43.1022 31.4659 42.5053C29.5513 43.3417 27.4657 43.8422 25.3372 43.9673C23.2088 44.096 21.034 43.8457 18.9483 43.2166C16.8627 42.591 14.8661 41.5902 13.0871 40.2568C12.1958 39.5919 11.3615 38.8413 10.5914 38.0227C10.2064 37.6116 9.83914 37.1862 9.49331 36.743C9.31861 36.5213 9.15105 36.2961 8.98348 36.0638L8.74104 35.7171L8.62339 35.5419L8.56278 35.4525L8.51287 35.3775V35.3703C9.094 35.0307 7.1973 36.1246 9.81775 34.6054L9.82488 34.6089Z" fill="#262626"></path>
+                        </svg>
+
+                        <span class="Dart_H5_font-7">158 aerovat</span>
+                        <div class="Dart_H5_ul-holder">
+                          <ul>
+                            <li class="Dart_H5_font-6">Real sorma gücü</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                  <!-- 2 -->
+                  <script>
+                    function scrollToSection8(event) {
+                      event.preventDefault();
+                      document.querySelector("#section8").scrollIntoView(true);
+                      //   window.scrollBy(0, isPhone ? window.innerHeight * 0.3 : window.innerHeight * 0.5);
+                      let pt = getComputedStyle(document.querySelector("#section8")).paddingTop.replace("px", "") - 70;
+                      window.scrollBy(0, pt);
+                    }
+                  </script>
+                  <a role="button" href="#" onclick="scrollToSection8(event)">
+                    <div class="Dart_H5_fade-out Dart_H5_card Dart_H5_flex Dart_H5_flex-col">
+                      <div class="Dart_H5_image-holder">
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-5_2.jpg'| file_img_url: 'master'   }}" width="1740" height="903" />
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-5_2-m.jpg'| file_img_url: 'master'   }}" width="1053" height="660" />
+                      </div>
+                      <div class="Dart_H5_content">
+                        <svg width="43" height="34" viewBox="0 0 43 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M0.0290222 33.9425C0.203167 33.9425 0.383362 33.9724 0.55146 33.9373C1.53345 33.7293 2.52511 33.5591 3.48775 33.277C4.98976 32.8364 6.47847 32.3399 7.95992 31.8239C12.316 30.3109 16.4737 28.3262 20.3944 25.7722C22.2266 24.579 23.9741 23.2649 25.6405 21.8248C27.7279 20.0207 29.7027 18.0801 31.5071 15.9537C33.0091 14.1834 34.4458 12.3482 35.9091 10.5402C35.9393 10.5025 35.9526 10.4479 35.9732 10.4011C36.0046 10.4284 36.0361 10.4544 36.0687 10.4817C35.7604 11.0406 35.4689 11.6112 35.1412 12.1571C32.7503 16.1448 29.9313 19.7399 26.6419 22.9101C24.8666 24.6219 22.9703 26.1634 20.9664 27.5476C19.6603 28.4497 18.3313 29.3166 16.9768 30.129C15.9706 30.7334 14.8556 31.0713 13.7454 31.4002C13.0912 31.5938 12.4454 31.82 11.7972 32.0357C11.7125 32.0643 11.6303 32.1124 11.5541 32.1631C11.2493 32.3711 11.2324 32.6349 11.5589 32.7974C11.981 33.008 12.426 33.186 12.8783 33.303C13.685 33.511 14.4988 33.7215 15.3212 33.8229C16.3092 33.9451 17.3069 34.0114 18.2986 33.9984C19.9034 33.9776 21.4731 33.6579 22.957 32.995C24.0261 32.5167 25.054 31.9305 26.0977 31.3872C26.186 31.3404 26.2718 31.2715 26.3359 31.1909C26.3879 31.1259 26.4048 31.0297 26.4363 30.9465C26.3662 30.9205 26.296 30.8724 26.2247 30.8711C25.6732 30.8633 25.1193 30.8906 24.5691 30.8569C23.6717 30.7997 22.8445 30.489 22.1008 29.9418C22.0282 29.8885 21.992 29.778 21.9387 29.6936C22.0222 29.652 22.1068 29.5753 22.1903 29.5766C22.7937 29.5805 23.3972 29.5909 24.0007 29.6143C25.308 29.6663 26.6141 29.7468 27.9202 29.7793C29.0642 29.8079 30.051 29.353 30.9169 28.5563C32.6366 26.9731 34.3164 25.3458 35.8039 23.5067C37.5284 21.375 39.0087 19.0654 40.1575 16.5152C40.8481 14.9802 41.4068 13.3958 41.8059 11.749C42.0175 10.8768 42.1675 9.98648 42.3392 9.10394C42.4734 8.40856 42.6331 7.71578 42.7177 7.01261C42.8217 6.14566 42.8774 5.27092 42.9221 4.39748C42.9693 3.47984 42.9874 2.56091 42.9995 1.64197C43.0043 1.33002 42.9741 1.01418 42.9221 0.707432C42.8326 0.168026 42.3682 -0.140015 41.8712 0.062748C40.9472 0.439682 40.0245 0.828312 39.132 1.28323C37.7231 2.002 36.2913 2.69088 34.9586 3.55133C32.9934 4.8199 31.102 6.22235 29.1863 7.57801C28.4414 8.10571 27.7242 8.68151 26.9745 9.20272C26.2936 9.67584 25.9888 10.3972 25.7518 11.1745C25.3697 12.4274 25.2003 13.7272 25.0528 15.0283C24.9851 15.6275 24.9839 16.2358 24.9403 16.8389C24.9282 17.0091 24.8738 17.1768 24.84 17.3458C24.7976 17.3523 24.7541 17.3588 24.7118 17.3666C24.6102 17.1313 24.4759 16.9051 24.4143 16.6582C24.1543 15.6002 23.8555 14.5448 23.6947 13.4686C23.6088 12.8928 23.783 12.2754 23.8193 11.6749C23.8338 11.4409 23.7915 11.2031 23.7745 10.9678C23.5726 11.0354 23.3416 11.0562 23.1723 11.1771C22.3463 11.7672 21.5566 12.4196 20.7149 12.9837C18.9553 14.1639 17.3577 15.5742 15.7179 16.9246C15.0588 17.4679 14.7613 18.2049 14.6149 19.0407C14.3223 20.7148 14.2316 22.4045 14.3138 24.1046C14.3283 24.4061 14.3694 24.7076 14.3719 25.0092C14.3719 25.1392 14.3066 25.2704 14.2715 25.4004C14.1554 25.3523 14.0139 25.3341 13.928 25.2497C13.3754 24.7089 12.9993 24.0318 12.7368 23.2922C12.5591 22.7931 12.4671 22.2602 12.3244 21.7455C12.2894 21.6207 12.2059 21.5102 12.1442 21.3945C12.0366 21.4634 11.8818 21.505 11.8298 21.6064C11.5214 22.2082 11.2022 22.8074 10.953 23.4378C10.4524 24.7076 10.1525 26.0438 9.93114 27.4021C9.84891 27.909 9.75579 28.4211 9.60462 28.9072C9.52722 29.1555 9.34824 29.4089 9.15112 29.5636C8.49444 30.0783 7.71804 30.3174 6.94406 30.541C6.06728 30.7945 5.14818 30.9218 4.31253 31.2793C3.34142 31.6939 2.43804 32.2918 1.51289 32.8247C1.06422 33.0834 0.631275 33.3784 0.194698 33.6605C0.123348 33.7059 0.0653038 33.7748 -6.80486e-09 33.832C0.00967407 33.8697 0.0193481 33.9074 0.0290222 33.9451L0.0290222 33.9425Z" fill="black"></path>
+                        </svg>
+
+                        <span class="Dart_H5_font-7">1,55 kq</span>
+                        <div class="Dart_H5_ul-holder">
+                          <ul>
+                            <li class="Dart_H5_font-6">Yüngül çəki</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                  <!-- 3 -->
+                  <script>
+                    function scrollToSection9(event) {
+                      event.preventDefault();
+                      document.querySelector("#section9").scrollIntoView(true);
+                      let pt = getComputedStyle(document.querySelector("#section9")).paddingTop.replace("px", "") - 70;
+                      window.scrollBy(0, pt);
+                    }
+                  </script>
+                  <a role="button" href="#" onclick="scrollToSection9(event)">
+                    <div class="Dart_H5_fade-out Dart_H5_card Dart_H5_flex Dart_H5_flex-col">
+                      <div class="Dart_H5_image-holder">
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-5_3.jpg'| file_img_url: 'master'   }}" width="858" height="900" />
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-5_3-m.jpg'| file_img_url: 'master'   }}" width="1053" height="504" />
+                      </div>
+                      <div class="Dart_H5_content">
+                        <svg width="53" height="52" viewBox="0 0 53 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M22.3576 41.1893L29.3214 46.844C29.7884 47.1746 30.5762 46.9425 30.5762 46.4712V17.4309C30.5762 16.39 29.9976 15.3913 28.9659 14.6528L17.5617 6.48715C17.1016 6.15658 16.3069 6.38868 16.3069 6.85991L16.293 12.9577" stroke="#231815" stroke-width="3" stroke-miterlimit="10" />
+                          <path d="M30.5226 11.0456C31.1964 11.0456 31.7425 10.4946 31.7425 9.8148C31.7425 9.13504 31.1964 8.58398 30.5226 8.58398C29.8489 8.58398 29.3027 9.13504 29.3027 9.8148C29.3027 10.4946 29.8489 11.0456 30.5226 11.0456Z" fill="#231815" />
+                          <path d="M30.5226 5.46164C31.1964 5.46164 31.7425 4.91058 31.7425 4.23082C31.7425 3.55106 31.1964 3 30.5226 3C29.8489 3 29.3027 3.55106 29.3027 4.23082C29.3027 4.91058 29.8489 5.46164 30.5226 5.46164Z" fill="#231815" />
+                          <path d="M40.8859 40.2116C41.5596 40.2116 42.1058 39.6606 42.1058 38.9808C42.1058 38.3011 41.5596 37.75 40.8859 37.75C40.2122 37.75 39.666 38.3011 39.666 38.9808C39.666 39.6606 40.2122 40.2116 40.8859 40.2116Z" fill="#231815" />
+                          <path d="M40.8859 46.0632C41.5596 46.0632 42.1058 45.5121 42.1058 44.8324C42.1058 44.1526 41.5596 43.6016 40.8859 43.6016C40.2122 43.6016 39.666 44.1526 39.666 44.8324C39.666 45.5121 40.2122 46.0632 40.8859 46.0632Z" fill="#231815" />
+                          <path d="M40.8859 34.6277C41.5596 34.6277 42.1058 34.0766 42.1058 33.3968C42.1058 32.7171 41.5596 32.166 40.8859 32.166C40.2122 32.166 39.666 32.7171 39.666 33.3968C39.666 34.0766 40.2122 34.6277 40.8859 34.6277Z" fill="#231815" />
+                          <path d="M40.8859 29.0437C41.5596 29.0437 42.1058 28.4926 42.1058 27.8129C42.1058 27.1331 41.5596 26.582 40.8859 26.582C40.2122 26.582 39.666 27.1331 39.666 27.8129C39.666 28.4926 40.2122 29.0437 40.8859 29.0437Z" fill="#231815" />
+                          <path d="M40.8859 23.4499C41.5596 23.4499 42.1058 22.8989 42.1058 22.2191C42.1058 21.5393 41.5596 20.9883 40.8859 20.9883C40.2122 20.9883 39.666 21.5393 39.666 22.2191C39.666 22.8989 40.2122 23.4499 40.8859 23.4499Z" fill="#231815" />
+                          <path d="M40.8859 17.8679C41.5596 17.8679 42.1058 17.3168 42.1058 16.6371C42.1058 15.9573 41.5596 15.4062 40.8859 15.4062C40.2122 15.4062 39.666 15.9573 39.666 16.6371C39.666 17.3168 40.2122 17.8679 40.8859 17.8679Z" fill="#231815" />
+                          <path d="M40.8859 12.2761C41.5596 12.2761 42.1058 11.725 42.1058 11.0453C42.1058 10.3655 41.5596 9.81445 40.8859 9.81445C40.2122 9.81445 39.666 10.3655 39.666 11.0453C39.666 11.725 40.2122 12.2761 40.8859 12.2761Z" fill="#231815" />
+                          <path d="M35.7004 36.5417C36.3741 36.5417 36.9203 35.9907 36.9203 35.3109C36.9203 34.6311 36.3741 34.0801 35.7004 34.0801C35.0266 34.0801 34.4805 34.6311 34.4805 35.3109C34.4805 35.9907 35.0266 36.5417 35.7004 36.5417Z" fill="#231815" />
+                          <path d="M35.7004 42.6745C36.3741 42.6745 36.9203 42.1235 36.9203 41.4437C36.9203 40.7639 36.3741 40.2129 35.7004 40.2129C35.0266 40.2129 34.4805 40.7639 34.4805 41.4437C34.4805 42.1235 35.0266 42.6745 35.7004 42.6745Z" fill="#231815" />
+                          <path d="M35.7004 30.9577C36.3741 30.9577 36.9203 30.4067 36.9203 29.7269C36.9203 29.0472 36.3741 28.4961 35.7004 28.4961C35.0266 28.4961 34.4805 29.0472 34.4805 29.7269C34.4805 30.4067 35.0266 30.9577 35.7004 30.9577Z" fill="#231815" />
+                          <path d="M35.7004 25.3679C36.3741 25.3679 36.9203 24.8168 36.9203 24.1371C36.9203 23.4573 36.3741 22.9062 35.7004 22.9062C35.0266 22.9062 34.4805 23.4573 34.4805 24.1371C34.4805 24.8168 35.0266 25.3679 35.7004 25.3679Z" fill="#231815" />
+                          <path d="M35.7004 19.782C36.3741 19.782 36.9203 19.2309 36.9203 18.5511C36.9203 17.8714 36.3741 17.3203 35.7004 17.3203C35.0266 17.3203 34.4805 17.8714 34.4805 18.5511C34.4805 19.2309 35.0266 19.782 35.7004 19.782Z" fill="#231815" />
+                          <path d="M35.7004 14.1902C36.3741 14.1902 36.9203 13.6391 36.9203 12.9593C36.9203 12.2796 36.3741 11.7285 35.7004 11.7285C35.0266 11.7285 34.4805 12.2796 34.4805 12.9593C34.4805 13.6391 35.0266 14.1902 35.7004 14.1902Z" fill="#231815" />
+                          <path d="M35.7004 8.60617C36.3741 8.60617 36.9203 8.05512 36.9203 7.37535C36.9203 6.69559 36.3741 6.14453 35.7004 6.14453C35.0266 6.14453 34.4805 6.69559 34.4805 7.37535C34.4805 8.05512 35.0266 8.60617 35.7004 8.60617Z" fill="#231815" />
+                          <path d="M12.4458 39.7769L22.3304 46.8594C22.7277 47.1478 23.4178 46.9438 23.4178 46.5359V21.4482C23.4178 20.548 22.9159 19.6829 22.0306 19.0499L12.1879 11.9885C11.7905 11.7001 11.1004 11.6243 11.1004 12.487C11.1004 13.3497 11.0586 37.3716 11.0586 37.3716C11.0586 38.2718 11.5535 39.1369 12.4458 39.7769Z" fill="#231815" />
+                        </svg>
+
+                        <!-- <span class="Dart_H5_font-6"> </span> -->
+                        <div class="Dart_H5_ul-holder">
+                          <ul>
+                            <li class="Dart_H5_font-7">5 mərhələli filtrasiya<br/>99,997 %</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                  <!-- 4 -->
+                  <script>
+                    function scrollToSection10(event) {
+                      event.preventDefault();
+                      document.querySelector("#section10").scrollIntoView(true);
+                      let pt = getComputedStyle(document.querySelector("#section10")).paddingTop.replace("px", "") - 70;
+                      window.scrollBy(0, pt);
+                    }
+                  </script>
+                  <a role="button" href="#" onclick="scrollToSection10(event)">
+                    <div class="Dart_H5_fade-out Dart_H5_card Dart_H5_flex Dart_H5_flex-col">
+                      <div class="Dart_H5_image-holder">
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-5_4.jpg'| file_img_url: 'master'   }}" width="858" height="900" />
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-5_4-m.jpg'| file_img_url: 'master'   }}" width="1053" height="504" />
+                      </div>
+                      <div class="Dart_H5_content">
+                        <svg width="53" height="52" viewBox="0 0 53 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M47.8303 14.9836C45.3246 12.6558 39.509 12.1032 35.1687 12.0509C24.8854 11.56 6.59268 14.5767 2.43679 22.9491C2.13261 23.6044 1.84934 24.2801 2.09078 25.0268C2.43679 26.132 3.18014 26.9515 4.08128 27.6385C8.01473 30.2034 15.2847 30.4517 21.8531 29.9327C29.1402 29.2271 35.8322 26.9944 37.9273 26.2272C40.6307 25.2341 46.2295 22.068 48.1611 19.4993C49.5813 17.6102 49.0128 16.0831 47.8303 14.9855V14.9836ZM44.4463 17.2667L44.4368 17.276C43.5832 18.9225 40.3988 20.4962 38.5813 21.48C34.9463 23.4364 18.7619 29.4268 8.09458 25.9472C7.33033 25.712 6.60599 25.4039 5.98812 24.8831C5.76188 24.6927 4.96531 23.6193 5.7904 22.5216C8.27709 19.21 16.5242 16.7981 20.6573 15.8629C25.1915 14.8324 35.2086 13.5406 42.5375 14.9631C44.0375 15.2599 45.028 15.8013 44.4444 17.2667H44.4463Z" fill="#231815" />
+                          <path d="M38.8532 27.0129C38.8532 27.0129 38.6193 27.418 38.1384 27.8903C34.857 31.5156 23.6783 34.607 12.3247 32.1596C10.2277 31.833 8.39502 30.7166 7.65738 30.1547C7.68779 30.3078 9.00528 32.1018 12.1327 33.444C20.2752 36.5372 31.8228 35.3425 40.5053 30.291C41.4958 29.6656 42.3912 28.9507 43.0414 27.9557C43.6707 26.9924 43.7486 25.5905 43.1193 24.8027C41.5395 25.7491 40.6384 26.4006 38.8551 27.0129H38.8532Z" fill="#231815" />
+                          <path d="M27.8627 36.6454C18.3855 38.6204 12.7125 34.969 11.665 34.2615C11.7258 34.3847 11.7467 34.4258 11.7772 34.4557C12.762 36.0219 16.5947 38.5644 22.0737 39.033C29.1764 39.4063 31.9407 37.8158 32.9064 36.9851C33.8399 36.1862 34.4349 34.9373 34.0338 33.9852C32.3684 35.32 30.0224 36.1955 27.8608 36.6454H27.8627Z" fill="#231815" />
+                          <path d="M14.2352 38.6467C14.3246 38.8726 14.3949 39.1171 14.5147 39.3337C15.1459 40.4295 17.4006 43 22.5698 43C23.6801 42.9384 25.9843 42.8283 27.0812 40.8812C22.4881 42.0386 17.2961 41.0754 14.2352 38.6486V38.6467Z" fill="#231815" />
+                          <path d="M26.6974 20.0706C23.7088 20.1956 18.0358 21.2391 16.5092 22.0661H16.6252C18.9522 21.564 21.2982 21.2989 23.6784 21.2466C25.5548 21.2055 27.4293 21.2261 29.2944 21.3176C30.9179 21.3997 32.5434 21.6256 34.167 21.788C34.3666 21.8085 34.5871 21.8795 34.7639 21.829C35.7392 21.5322 36.6917 21.1943 37.6556 20.8658C34.1137 20.0575 29.686 19.9417 26.6955 20.0687L26.6974 20.0706Z" fill="#231815" />
+                        </svg>
+
+                        <!-- <span class="Dart_H5_font-6"> </span> -->
+                        <div class="Dart_H5_ul-holder">
+                          <ul>
+                            <li class="Dart_H5_font-7">9-siklonlu toz ayırma</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+
+                  <!-- 5 -->
+                  <script>
+                    function scrollToSection12(event) {
+                      event.preventDefault();
+                      document.querySelector("#section12").scrollIntoView(true);
+                      let pt = getComputedStyle(document.querySelector("#section12")).paddingTop.replace("px", "") - 70;
+                      window.scrollBy(0, pt);
+                    }
+                  </script>
+                  <a role="button" href="#" onclick="scrollToSection12(event)">
+                    <div class="Dart_H5_fade-out Dart_H5_card Dart_H5_flex Dart_H5_flex-col">
+                      <div class="Dart_H5_image-holder">
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-5_5.jpg'| file_img_url: 'master'   }}" width="858" height="900" />
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-5_5-m.jpg'| file_img_url: 'master'   }}" width="1053" height="504" />
+                      </div>
+                      <div class="Dart_H5_content">
+                        <svg width="53" height="52" viewBox="0 0 53 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M29.9057 6.81242C29.9057 5.81004 29.1096 5 28.1284 5H22.4575C21.4746 5 20.6784 5.81189 20.6784 6.81242V8.23091H29.9057V6.81242Z" fill="#231815" />
+                          <path d="M31.8244 9.16301H18.7597C16.2915 9.16301 14.293 11.2011 14.293 13.7162V42.4449C14.293 44.9601 16.2915 47 18.7597 47H31.8262C34.2926 47 36.293 44.962 36.293 42.4449V13.7162C36.293 11.2011 34.2926 9.16116 31.8262 9.16116L31.8244 9.16301ZM30.1759 26.6325L24.4796 34.1947C24.1967 34.5683 23.6109 34.3168 23.678 33.8507L24.5122 27.916C24.5503 27.6404 24.34 27.3926 24.0661 27.3926H21.4945C21.1209 27.3926 20.9106 26.9561 21.1373 26.6547L26.7574 19.1942C27.0403 18.8188 27.6279 19.0721 27.559 19.5419L26.7121 25.3712C26.6722 25.6486 26.8825 25.8983 27.1564 25.8983H29.8186C30.1922 25.8983 30.4026 26.3347 30.1759 26.6362V26.6325Z" fill="#231815" />
+                        </svg>
+
+                        <!-- <span class="Dart_H5_font-6"> </span> -->
+                        <div class="Dart_H5_ul-holder">
+                          <ul>
+                            <li class="Dart_H5_font-7">60 dəq-ə qədər işləmə</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+
+                  <!-- 6 -->
+                  <script>
+                    function scrollToSection13(event) {
+                      event.preventDefault();
+                      document.querySelector("#section13").scrollIntoView(true);
+                      //   let pt = getComputedStyle(document.querySelector("#section13")).paddingTop.replace("px", "") - 70;
+                      //   window.scrollBy(0, pt);
+                    }
+                  </script>
+                  <a role="button" href="#" onclick="scrollToSection13(event)">
+                    <div class="Dart_H5_fade-out Dart_H5_card Dart_H5_flex Dart_H5_flex-col">
+                      <div class="Dart_H5_image-holder">
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-5_6.jpg'| file_img_url: 'master'   }}" width="858" height="900" />
+                        <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-5_6-m.jpg'| file_img_url: 'master'   }}" width="1053" height="504" />
+                      </div>
+                      <div class="Dart_H5_content">
+                        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20.3734 11C20.3734 11 19.788 22.4793 14.6162 33.7533C10.3215 43.1187 5 43.9981 5 43.9981H16.5163C16.5163 43.9981 20.3544 36.7119 20.3544 26.7128C20.3544 19.0599 20.3715 11 20.3715 11H20.3734Z" fill="#231815" />
+                          <path d="M19.4318 43.9981H24.6927V11C24.6927 11 22.48 35.8076 20.9682 40.619C20.0626 43.497 19.4318 44 19.4318 44V43.9981Z" fill="#231815" />
+                          <path d="M38.3838 33.7533C33.2139 22.4793 32.6285 11 32.6285 11C32.6285 11 32.6456 19.0599 32.6456 26.7128C32.6456 36.7119 36.4837 43.9981 36.4837 43.9981H48C48 43.9981 42.6785 43.1187 38.3819 33.7533H38.3838Z" fill="#231815" />
+                          <path d="M32.0335 40.619C30.5217 35.8076 28.309 11 28.309 11V43.9981H33.5699C33.5699 43.9981 32.9372 43.4951 32.0335 40.6171V40.619Z" fill="#231815" />
+                        </svg>
+
+                        <!-- <span class="Dart_H5_font-6"> </span> -->
+                        <div class="Dart_H5_ul-holder">
+                          <ul>
+                            <li class="Dart_H5_font-7">Xalça örtüyündə gücün avtomatik artırılması</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <section id="section7" data-section="7" class="Dart_H5_section Dart_H5_section-7">
+              <div class="Dart_H5_content-container Dart_H5_flex Dart_H5_flex-col">
+                <div class="Dart_H5_top-part Dart_H5_h-screen Dart_H5_content-container-1 Dart_H5_relative Dart_H5_flex Dart_H5_flex-col Dart_H5_justify-center Dart_H5_items-center">
+                  <img alt="This is a image" class="Dart_H5_absolute Dart_H5_object-cover Dart_H5_bg Dart_H5_top-0 Dart_H5_left-0 Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" src="{{ 'Dart_H5_section-7_bg.png'| file_img_url: 'master'   }}" width="5760" height="2700" />
+                  <img alt="This is a image" class="Dart_H5_absolute Dart_H5_object-cover Dart_H5_bg Dart_H5_top-0 Dart_H5_left-0 Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" src="{{ 'Dart_H5_section-7_bg-m.png'| file_img_url: 'master'   }}" width="750" height="704" />
+
+                  <div class="Dart_H5_title Dart_H5_absolute Dart_H5_font-7 Dart_H5_text-center Dart_H5_max-w-[90%]">Həqiqi güc. <br/>Hərtərəfli təmizlik.</div>
+                  <div class="Dart_H5_relative Dart_H5_w-full Dart_H5_rounded Dart_H5_overflow-hidden">
+                    <div class="Dart_H5_pic Dart_H5_relative Dart_H5_w-full">
+                      <img alt="This is a image" class="Dart_H5_pic1 Dart_H5_object-cover Dart_H5_w-full Dart_H5_hide-mobile" src="{{ 'Dart_H5_section-7_1.png'| file_img_url: 'master'   }}" width="5760" height="2700" />
+                      <img alt="This is a image" class="Dart_H5_pic1 Dart_H5_object-cover Dart_H5_w-full Dart_H5_hide-pc" src="{{ 'Dart_H5_section-7_1-m.png'| file_img_url: 'master'   }}" width="1125" height="1056" />
+                      <img alt="This is a image" class="Dart_H5_pic-shadow Dart_H5_object-cover Dart_H5_absolute Dart_H5_top-0 Dart_H5_left-0 Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" src="{{ 'Dart_H5_section-7_1-shadow.png'| file_img_url: 'master'   }}" width="5760" height="2700" />
+                      <img alt="This is a image" class="Dart_H5_pic-shadow Dart_H5_object-cover Dart_H5_absolute Dart_H5_top-0 Dart_H5_left-0 Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" src="{{ 'Dart_H5_section-7_1-shadow-m.png'| file_img_url: 'master'   }}" width="1125" height="1056" />
+                    </div>
+                    <img alt="This is a image" class="Dart_H5_pic2 Dart_H5_object-cover Dart_H5_absolute Dart_H5_top-0 Dart_H5_left-0 Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" src="{{ 'Dart_H5_section-7_2.jpg'| file_img_url: 'master'   }}" width="5760" height="2700" />
+                    <img alt="This is a image" class="Dart_H5_pic2 Dart_H5_object-cover Dart_H5_absolute Dart_H5_top-0 Dart_H5_left-0 Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" src="{{ 'Dart_H5_section-7_2-m.jpg'| file_img_url: 'master'   }}" width="1125" height="1056" />
+                  </div>
+                </div>
+
+                <div class="Dart_H5_bottom-part Dart_H5_flex">
+                  <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_items-start Dart_H5_justify-center">
+                    <div class="Dart_H5_text Dart_H5_font-4">Mühərrikin nominal gücü filtr və tozsoranın siklonundakı itkilərə görə real sorma gücünə uyğun gəlmir. Roborock H5 TUV Rheinland tərəfindən sertifikatlaşdırılmış 158 aerovatadək sorma gücü təmin edir ki, bu da hərtərəfli təmizlik üçün idealdır.</div>
+
+                    <span class="Dart_H5_small-bar"></span>
+
+                    <span class="Dart_H5_unit-top">Dək</span>
+                    <span class="Dart_H5_unit-part Dart_H5_font-7 Dart_H5_with-percent-unit"><i>158</i>aerovat</span>
+                    <span class="Dart_H5_text Dart_H5_font-4">sorma gücü<sup>1</sup></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="section8" data-section="8" class="Dart_H5_section Dart_H5_section-8">
+              <div class="Dart_H5_flex Dart_H5_flex-col Dart_H5_text-[#262626]">
+                <span class="Dart_H5_title Dart_H5_font-7">Gündəlik istifadə rahatlığı üçün yüngül çəki.</span>
+
+                <div class="Dart_H5_content-container-2 Dart_H5_cards-holder Dart_H5_flex Dart_H5_flex-col Dart_H5_gap-2">
+                  <div class="Dart_H5_scale-down Dart_H5_img-holder Dart_H5_offset-view">
+                    <img alt="This is a image" class="Dart_H5_rounded Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-8_1.jpg'| file_img_url: 'master'   }}" width="2800" height="1224" />
+                    <img alt="This is a image" class="Dart_H5_rounded Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-8_1-m.jpg'| file_img_url: 'master'   }}" width="702" height="540" />
+                  </div>
+
+                  <div class="Dart_H5_bottom-part Dart_H5_flex Dart_H5_flex-row Dart_H5_gap-2">
+                    <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex-1 Dart_H5_flex Dart_H5_flex-col Dart_H5_items-center Dart_H5_rounded Dart_H5_overflow-hidden Dart_H5_aspect-square Dart_H5_bg-[#F7F2EE]">
+                      <div class="Dart_H5_img-holder Dart_H5_flex Dart_H5_flex-col Dart_H5_items-center">
+                        <img alt="This is a image" class="Dart_H5_pic" data-src="{{ 'Dart_H5_section-8_2.png'| file_img_url: 'master'   }}" width="1392" height="880" />
+                        <img alt="This is a image" class="Dart_H5_shadow" data-src="{{ 'Dart_H5_section-8_2-shadow.png'| file_img_url: 'master'   }}" width="1392" height="60" />
+                      </div>
+                      <div class="Dart_H5_card-content Dart_H5_flex Dart_H5_flex-col Dart_H5_mr-auto">
+                        <span class="Dart_H5_small-bar"></span>
+                        <span class="Dart_H5_unit-part Dart_H5_flex Dart_H5_flex-row Dart_H5_font-7 Dart_H5_with-percent-unit"><i>1,55</i> kq</span>
+                        <span class="Dart_H5_text">tozsoranın gövdəsi</span>
+                      </div>
+                    </div>
+                    <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex-1 Dart_H5_flex Dart_H5_flex-col Dart_H5_items-center Dart_H5_rounded Dart_H5_overflow-hidden Dart_H5_aspect-square Dart_H5_bg-[#F7F2EE]">
+                      <div class="Dart_H5_img-holder Dart_H5_flex Dart_H5_flex-col Dart_H5_items-center">
+                        <img alt="This is a image" class="Dart_H5_pic" data-src="{{ 'Dart_H5_section-8_3.png'| file_img_url: 'master'   }}" width="1392" height="880" />
+                        <img alt="This is a image" class="Dart_H5_shadow" data-src="{{ 'Dart_H5_section-8_3-shadow.png'| file_img_url: 'master'   }}" width="1392" height="60" />
+                      </div>
+                      <div class="Dart_H5_card-content Dart_H5_flex Dart_H5_flex-col Dart_H5_mr-auto">
+                        <span class="Dart_H5_small-bar"></span>
+                        <span class="Dart_H5_unit-part Dart_H5_flex Dart_H5_flex-row Dart_H5_font-7 Dart_H5_with-percent-unit"><i>1,82</i> kq</span>
+                        <span class="Dart_H5_text">motorlu mini-fırça ilə</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- <span class="Dart_H5_tip Dart_H5_ml-auto Dart_H5_text-00"></span> -->
+                </div>
+              </div>
+            </section>
+
+            <section id="section9" data-section="9" class="Dart_H5_section Dart_H5_section-9">
+              <div class="Dart_H5_flex Dart_H5_flex-col Dart_H5_text-[#262626]">
+                <span class="Dart_H5_content-container-2 Dart_H5_w-full Dart_H5_title Dart_H5_font-7">Tozsorana nə düşürsə,<br/> elə orada da qalır.</span>
+
+                <div class="Dart_H5_content-container-1 Dart_H5_w-full Dart_H5_scale-down Dart_H5_img-holder Dart_H5_offset-view">
+                  <img alt="This is a image" class="Dart_H5_rounded Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-9_1.jpg'| file_img_url: 'master'   }}" width="3756" height="1600" />
+                  <img alt="This is a image" class="Dart_H5_rounded Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-9_1-m.jpg'| file_img_url: 'master'   }}" width="750" height="750" />
+                </div>
+
+                <div class="Dart_H5_content-container-2 Dart_H5_w-full Dart_H5_bottom-part Dart_H5_flex Dart_H5_flex-row Dart_H5_justify-between">
+                  <span class="Dart_H5_tip Dart_H5_text-00">HEPA filtr daxil olmaqla 5 mərhələli filtrasiya sistemi sayəsində Roborock H5 ölçüsü 0,3 mikronadək olan mikroskopik tozun 99,997%-ni tutmağa qadirdir.</span>
+
+                  <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_items-start Dart_H5_justify-center">
+                    <span class="Dart_H5_small-bar"></span>
+
+                    <span class="Dart_H5_unit-top">Dək</span>
+                    <span class="Dart_H5_unit-part Dart_H5_font-7 Dart_H5_with-percent-unit"><i>99,997 </i>%</span>
+                    <span class="Dart_H5_text Dart_H5_font-4">mikroskopik toz<sup>2</sup></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="section10" data-section="10" class="Dart_H5_section Dart_H5_section-10">
+              <div class="Dart_H5_flex Dart_H5_flex-col Dart_H5_text-[#262626]">
+                <span class="Dart_H5_content-container-2 Dart_H5_w-full Dart_H5_title Dart_H5_font-7">Tıxanmaları minimuma endirmək üçün hazırlanıb.</span>
+
+                <div class="Dart_H5_content-container-2 Dart_H5_w-full Dart_H5_scale-down Dart_H5_img-holder Dart_H5_offset-view">
+                  <img alt="This is a image" class="Dart_H5_rounded Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-10_1.jpg'| file_img_url: 'master'   }}" width="2800" height="1294" />
+                  <img alt="This is a image" class="Dart_H5_rounded Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-10_1-m.jpg'| file_img_url: 'master'   }}" width="702" height="702" />
+                </div>
+
+                <div class="Dart_H5_content-container-2 Dart_H5_w-full Dart_H5_bottom-part Dart_H5_flex Dart_H5_flex-row Dart_H5_justify-between">
+                  <span class="Dart_H5_tip Dart_H5_text-00">Diqqətlə hesablanmış və modelləşdirilmiş 9-konslu siklonlu ayırma sistemi güclü mərkəzdənqaçma qüvvəsi yaradır; bu qüvvə tozu, zibili və digər iri hissəcikləri toz qabına yönəldərək havanın filtrdən maneəsiz keçməsini təmin edir.</span>
+
+                  <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_items-start Dart_H5_justify-center">
+                    <span class="Dart_H5_small-bar"></span>
+                    <span class="Dart_H5_unit-part Dart_H5_font-7 Dart_H5_with-percent-unit">9-siklonlu</span>
+                    <span class="Dart_H5_text Dart_H5_font-4">toz ayırma sistemi</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="section12" data-section="12" class="Dart_H5_section Dart_H5_section-12">
+              <div class="Dart_H5_content-container">
+                <div class="Dart_H5_content-container-2 Dart_H5_top-part Dart_H5_flex Dart_H5_flex-col">
+                  <div class="Dart_H5_fade-out Dart_H5_title Dart_H5_font-7">Uzunmüddətli işləmə.</div>
+                  <div class="Dart_H5_fade-out Dart_H5_text Dart_H5_font-4">Güclü batareya sayəsində Roborock H5 bir şarjla 60 dəq-ə qədər fasiləsiz işləmə təmin edir.<sup>3</sup></div>
+                </div>
+                <div class="Dart_H5_content-container-2 Dart_H5_bottom-part Dart_H5_fade-out Dart_H5_relative Dart_H5_rounded Dart_H5_overflow-hidden">
+                  <div class="Dart_H5_img-holder Dart_H5_w-full Dart_H5_h-full">
+                    <img alt="This is a image" class="Dart_H5_pic1 Dart_H5_w-full Dart_H5_h-full Dart_H5_object-contain Dart_H5_object-left Dart_H5_hide-mobile" src="{{ 'Dart_H5_section-12_1.png'| file_img_url: 'master'   }}" width="2412" height="1400" />
+                    <img alt="This is a image" class="Dart_H5_pic2 Dart_H5_w-full Dart_H5_h-full Dart_H5_object-contain Dart_H5_object-top Dart_H5_hide-pc" src="{{ 'Dart_H5_section-12_1-m.jpg'| file_img_url: 'master'   }}" width="1056" height="2307" />
+                  </div>
+
+                  <div class="Dart_H5_right-part Dart_H5_absolute Dart_H5_rounded Dart_H5_overflow-hidden Dart_H5_right-4 Dart_H5_top-4 Dart_H5_bottom-4 Dart_H5_flex Dart_H5_flex-col Dart_H5_bg-white">
+                    <div class="Dart_H5_svg-holder Dart_H5_flex Dart_H5_items-center Dart_H5_justify-center Dart_H5_mr-auto">
+                      <svg class="Dart_H5_-rotate-90 Dart_H5_w-full Dart_H5_h-full" width="192" height="191" viewBox="0 0 192 191" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <mask id="mask0_9057_1166" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="192" height="191">
+                          <!-- <path id="pp" d="M96.1375 0.0390625C43.4722 0.0390625 0.779297 42.7319 0.779297 95.3973C0.779297 148.063 43.4722 190.754 96.1361 190.754C148.8 190.754 191.493 148.061 191.493 95.3973C191.493 42.7334 148.801 0.0390625 96.1375 0.0390625ZM96.1375 180.147C49.3313 180.147 11.3882 142.203 11.3882 95.3973C11.3882 48.591 49.3313 10.6465 96.1375 10.6465C142.944 10.6465 180.887 48.5896 180.887 95.3958C180.887 142.202 142.944 180.145 96.1375 180.145V180.147Z" fill="white" /> -->
+                          <circle id="svg-progress" cx="96" cy="96" r="90" fill="none" stroke-width="10" stroke="green"></circle>
+                        </mask>
+                        <mask id="mask0_9057_11662" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="192" height="191">
+                          <!-- <path id="pp" d="M96.1375 0.0390625C43.4722 0.0390625 0.779297 42.7319 0.779297 95.3973C0.779297 148.063 43.4722 190.754 96.1361 190.754C148.8 190.754 191.493 148.061 191.493 95.3973C191.493 42.7334 148.801 0.0390625 96.1375 0.0390625ZM96.1375 180.147C49.3313 180.147 11.3882 142.203 11.3882 95.3973C11.3882 48.591 49.3313 10.6465 96.1375 10.6465C142.944 10.6465 180.887 48.5896 180.887 95.3958C180.887 142.202 142.944 180.145 96.1375 180.145V180.147Z" fill="white" /> -->
+                          <circle cx="96" cy="96" r="90" fill="none" stroke-width="10" stroke="green"></circle>
+                        </mask>
+                        <g mask="url(#mask0_9057_11662)">
+                          <path d="M191.56 94.9851H116.92L191.502 92.0418L191.47 91.2232L117.068 94.1593L191.298 88.3175L191.234 87.4989L116.825 93.3551L190.945 84.5701L190.848 83.7558L116.903 92.5206L190.449 80.8718L190.322 80.0619L116.601 91.7381L189.804 77.1649L189.643 76.3607L116.617 90.8992L189.019 73.5172L188.828 72.7188L116.249 90.1442L188.084 69.871L187.862 69.0813L116.206 89.3039L187.017 66.2957L186.762 65.5161L115.773 88.5822L185.798 62.7348L185.514 61.9653L115.662 87.7491L184.453 59.2549L184.139 58.497L115.183 87.0607L182.96 55.8011L182.616 55.0562L115.001 86.2406L181.346 52.4369L180.973 51.7065L114.466 85.5941L179.586 49.1103L179.185 48.3944L114.224 84.7885L177.713 45.8836L177.283 45.185L113.642 84.1839L175.696 42.706L175.241 42.0233L113.335 83.4029L173.576 39.6354L173.095 38.9715L112.706 82.8475L171.317 36.6256L170.809 35.9819L112.341 82.0896L168.962 33.7315L168.43 33.1081L111.67 81.5848L166.475 30.9068L165.918 30.3051L111.251 80.8573L163.9 28.2065L163.32 27.6279L110.539 80.4075L161.198 25.5872L160.595 25.0303L110.06 79.7176L158.42 23.0966L157.795 22.5643L109.32 79.3228L155.52 20.6971L154.876 20.1894L108.789 78.6719L152.555 18.4336L151.891 17.9505L108.018 78.3378L149.476 16.2684L148.795 15.8128L107.438 77.7289L146.343 14.2436L145.643 13.8154L106.646 77.4541L143.103 12.3272L142.389 11.9265L106.016 76.9002L139.82 10.554L139.09 10.1823L105.204 76.689L136.442 8.89791L135.697 8.55368L104.535 76.177L133.03 7.38793L132.272 7.07408L103.707 76.0353L129.531 6.0009L128.762 5.71742L103.001 75.5797L126.011 4.76429L125.231 4.51118L102.166 75.4972L122.414 3.65639L121.624 3.43366L101.426 75.0995L118.808 2.69892L118.011 2.50801L100.585 75.0879L115.136 1.8774L114.33 1.71686L99.8175 74.748L111.465 1.2063L110.655 1.07758L98.9786 74.7987L107.739 0.674054L106.925 0.578596L98.186 74.521L104.028 0.293668L103.211 0.228583L97.3544 74.6395L100.272 0.0564696L99.4516 0.0232039L96.5415 74.4255V-0.0332031H95.7215V74.6106L92.7782 0.0246502L91.9595 0.0564696L94.8956 74.4588L89.0539 0.228583L88.2352 0.293668L94.0914 74.7032L85.3064 0.581489L84.4921 0.678393L93.2569 74.6222L81.6081 1.07758L80.7982 1.2063L92.4744 74.9274L77.9012 1.72409L77.097 1.88319L91.6341 74.9071L74.2535 2.50801L73.4552 2.69892L90.8806 75.2774L70.6073 3.44234L69.8176 3.66507L90.0417 75.3251L67.032 4.51118L66.2524 4.76429L89.3171 75.7503L63.4711 5.72899L62.7031 6.01247L88.4855 75.8646L59.9912 7.07408L59.2334 7.38793L87.7984 76.3477L56.5374 8.56814L55.7925 8.91092L86.9769 76.5241L53.1732 10.1823L52.4428 10.554L86.3304 77.0622L49.8466 11.9424L49.1307 12.3431L85.5248 77.3023L46.6199 13.8154L45.9213 14.2436L84.9202 77.8851L43.4423 15.8302L42.7596 16.2858L84.1392 78.1917L40.3717 17.9505L39.7078 18.4336L83.5838 78.8209L37.3619 20.2097L36.7183 20.7173L82.8259 79.1854L34.4678 22.5643L33.8444 23.0966L82.3183 79.8536L31.6431 25.052L31.0414 25.6088L81.5966 80.2803L28.9428 27.6279L28.3643 28.2065L81.1439 80.9861L26.3235 30.3297L25.7666 30.9314L80.454 81.4662L23.8329 33.1081L23.3006 33.7315L80.0591 82.2068L21.4334 36.0065L20.9258 36.6516L79.4083 82.7376L19.1699 38.9715L18.6868 39.6354L79.0742 83.5099L17.0048 42.0508L16.5492 42.732L78.4653 84.0885L14.9799 45.185L14.5518 45.8836L78.1905 84.8825L13.0635 48.4233L12.6629 49.1392L77.6351 85.5116L11.2903 51.7065L10.9186 52.4369L77.4253 86.3245L9.63424 55.0851L9.29001 55.83L76.9133 86.9912L8.12426 58.497L7.81041 59.2549L76.7716 87.82L6.73723 61.9972L6.45375 62.7652L76.316 88.5258L5.50061 65.5161L5.24751 66.2957L76.2336 89.3618L4.39272 69.1131L4.16999 69.9028L75.8358 90.1009L3.43525 72.7188L3.24433 73.5172L75.8242 90.9412L2.61373 76.3925L2.45319 77.1967L75.4829 91.7092L1.94263 80.0619L1.81391 80.8718L75.5364 92.5481L1.41038 83.7876L1.31492 84.6019L75.2573 93.3407L1.03 87.4989L0.964911 88.3175L75.3773 94.1737L0.791351 91.255L0.759532 92.0751L75.1589 94.9851H0.703125V95.8052H75.347L0.760978 98.7485L0.792798 99.5671L75.1965 96.6311L0.964911 102.474L1.03 103.291L75.441 97.4352L1.31782 106.22L1.41472 107.035L75.3556 98.2712L1.81391 109.919L1.94263 110.728L75.6651 99.0522L2.46042 113.627L2.61952 114.431L75.6435 99.8925L3.24433 117.275L3.43525 118.072L76.0137 100.648L4.17866 120.919L4.4014 121.709L76.0614 101.485L5.24751 124.495L5.50061 125.274L76.4867 102.21L6.46532 128.056L6.7488 128.825L76.6009 103.041L7.81041 131.535L8.12426 132.293L77.084 103.73L9.30447 134.989L9.64725 135.734L77.2619 104.55L10.9186 138.353L11.2903 139.084L77.7971 105.198L12.6788 141.68L13.0794 142.396L78.0386 106.002L14.5518 144.907L14.9799 145.607L78.6215 106.606L16.5665 148.086L17.0221 148.767L78.9281 107.387L18.6868 151.155L19.1699 151.819L79.5572 107.944L20.946 154.166L21.4537 154.81L79.9217 108.701L23.3006 157.059L23.8329 157.684L80.5914 109.207L25.7898 159.884L26.3452 160.485L81.0166 109.93L28.3643 162.584L28.9428 163.164L81.7224 110.384L31.066 165.203L31.6677 165.76L82.2026 111.073L33.8444 167.694L34.4678 168.226L82.9431 111.469L36.7429 170.093L37.3879 170.601L83.4739 112.118L39.7078 172.358L40.3717 172.84L84.2462 112.452L42.7871 174.523L43.4683 174.978L84.8248 113.061L45.9213 176.547L46.6199 176.976L85.6203 113.333L49.1596 178.465L49.8756 178.865L86.2451 113.896L52.4428 180.236L53.1732 180.61L87.0608 114.101L55.8215 181.894L56.5663 182.237L87.729 114.61L59.2334 183.402L59.9912 183.716L88.5549 114.758L62.7335 184.789L63.5015 185.073L89.2621 115.211L66.2524 186.026L67.032 186.281L90.0981 115.293L69.8494 187.134L70.6391 187.357L90.8386 115.688L73.4552 188.091L74.2535 188.282L91.6775 115.707L77.1288 188.913L77.933 189.073L92.447 116.042L80.7982 189.585L81.6081 189.713L93.2844 115.992L84.5239 190.116L85.3382 190.213L94.077 116.269L88.2352 190.498L89.0539 190.562L94.9101 116.149L91.9914 190.735L92.8114 190.767L95.7215 116.365V190.824H96.5415V116.184L99.4848 190.766L100.303 190.734L97.3674 116.332L103.211 190.562L104.028 190.498L98.1715 116.086L106.957 190.209L107.771 190.112L99.0075 116.17L110.655 189.713L111.465 189.585L99.7886 115.863L114.363 189.068L115.167 188.907L100.629 115.88L118.011 188.282L118.808 188.091L101.384 115.513L121.656 187.348L122.445 187.125L102.223 115.47L125.231 186.281L126.011 186.026L102.944 115.037L128.792 185.061L129.561 184.778L103.778 114.926L132.272 183.716L133.03 183.402L104.467 114.447L135.726 182.224L136.47 181.879L105.286 114.265L139.09 180.61L139.82 180.236L105.934 113.731L142.416 178.849L143.132 178.449L106.738 113.488L145.643 176.976L146.343 176.547L107.343 112.905L148.822 174.96L149.503 174.505L108.124 112.599L151.891 172.84L152.555 172.358L108.681 111.969L154.903 170.581L155.546 170.073L109.437 111.605L157.795 168.226L158.42 167.694L109.942 110.934L160.62 165.738L161.222 165.181L110.669 110.513L163.32 163.164L163.9 162.584L111.119 109.804L165.939 160.462L166.496 159.859L111.809 109.324L168.43 157.684L168.962 157.059L112.205 108.584L170.83 154.784L171.337 154.14L112.855 108.053L173.095 151.819L173.576 151.155L113.189 107.282L175.26 148.74L175.714 148.058L113.798 106.702L177.283 145.607L177.713 144.907L114.07 105.906L179.201 142.367L179.602 141.651L114.631 105.282L180.973 139.084L181.346 138.353L114.838 104.467L182.63 135.705L182.973 134.96L115.347 103.798L184.139 132.293L184.453 131.535L115.494 102.972L185.526 128.795L185.809 128.025L115.947 102.265L186.762 125.274L187.017 124.495L116.029 101.43L187.87 121.677L188.093 120.888L116.424 100.688L188.828 118.072L189.019 117.275L116.442 99.8492L189.649 114.399L189.81 113.594L116.777 99.0797L190.322 110.728L190.449 109.919L116.731 98.2423L190.853 107.003L190.95 106.188L117.006 97.4497L191.234 103.291L191.298 102.474L116.887 96.618L191.472 99.5353L191.503 98.7152L117.098 95.8052H191.56V94.9851Z" fill="#D9D9D9"></path>
+                        </g>
+                        <g mask="url(#mask0_9057_1166)">
+                          <path id="svg-progress-path" d="M191.56 94.9851H116.92L191.502 92.0418L191.47 91.2232L117.068 94.1593L191.298 88.3175L191.234 87.4989L116.825 93.3551L190.945 84.5701L190.848 83.7558L116.903 92.5206L190.449 80.8718L190.322 80.0619L116.601 91.7381L189.804 77.1649L189.643 76.3607L116.617 90.8992L189.019 73.5172L188.828 72.7188L116.249 90.1442L188.084 69.871L187.862 69.0813L116.206 89.3039L187.017 66.2957L186.762 65.5161L115.773 88.5822L185.798 62.7348L185.514 61.9653L115.662 87.7491L184.453 59.2549L184.139 58.497L115.183 87.0607L182.96 55.8011L182.616 55.0562L115.001 86.2406L181.346 52.4369L180.973 51.7065L114.466 85.5941L179.586 49.1103L179.185 48.3944L114.224 84.7885L177.713 45.8836L177.283 45.185L113.642 84.1839L175.696 42.706L175.241 42.0233L113.335 83.4029L173.576 39.6354L173.095 38.9715L112.706 82.8475L171.317 36.6256L170.809 35.9819L112.341 82.0896L168.962 33.7315L168.43 33.1081L111.67 81.5848L166.475 30.9068L165.918 30.3051L111.251 80.8573L163.9 28.2065L163.32 27.6279L110.539 80.4075L161.198 25.5872L160.595 25.0303L110.06 79.7176L158.42 23.0966L157.795 22.5643L109.32 79.3228L155.52 20.6971L154.876 20.1894L108.789 78.6719L152.555 18.4336L151.891 17.9505L108.018 78.3378L149.476 16.2684L148.795 15.8128L107.438 77.7289L146.343 14.2436L145.643 13.8154L106.646 77.4541L143.103 12.3272L142.389 11.9265L106.016 76.9002L139.82 10.554L139.09 10.1823L105.204 76.689L136.442 8.89791L135.697 8.55368L104.535 76.177L133.03 7.38793L132.272 7.07408L103.707 76.0353L129.531 6.0009L128.762 5.71742L103.001 75.5797L126.011 4.76429L125.231 4.51118L102.166 75.4972L122.414 3.65639L121.624 3.43366L101.426 75.0995L118.808 2.69892L118.011 2.50801L100.585 75.0879L115.136 1.8774L114.33 1.71686L99.8175 74.748L111.465 1.2063L110.655 1.07758L98.9786 74.7987L107.739 0.674054L106.925 0.578596L98.186 74.521L104.028 0.293668L103.211 0.228583L97.3544 74.6395L100.272 0.0564696L99.4516 0.0232039L96.5415 74.4255V-0.0332031H95.7215V74.6106L92.7782 0.0246502L91.9595 0.0564696L94.8956 74.4588L89.0539 0.228583L88.2352 0.293668L94.0914 74.7032L85.3064 0.581489L84.4921 0.678393L93.2569 74.6222L81.6081 1.07758L80.7982 1.2063L92.4744 74.9274L77.9012 1.72409L77.097 1.88319L91.6341 74.9071L74.2535 2.50801L73.4552 2.69892L90.8806 75.2774L70.6073 3.44234L69.8176 3.66507L90.0417 75.3251L67.032 4.51118L66.2524 4.76429L89.3171 75.7503L63.4711 5.72899L62.7031 6.01247L88.4855 75.8646L59.9912 7.07408L59.2334 7.38793L87.7984 76.3477L56.5374 8.56814L55.7925 8.91092L86.9769 76.5241L53.1732 10.1823L52.4428 10.554L86.3304 77.0622L49.8466 11.9424L49.1307 12.3431L85.5248 77.3023L46.6199 13.8154L45.9213 14.2436L84.9202 77.8851L43.4423 15.8302L42.7596 16.2858L84.1392 78.1917L40.3717 17.9505L39.7078 18.4336L83.5838 78.8209L37.3619 20.2097L36.7183 20.7173L82.8259 79.1854L34.4678 22.5643L33.8444 23.0966L82.3183 79.8536L31.6431 25.052L31.0414 25.6088L81.5966 80.2803L28.9428 27.6279L28.3643 28.2065L81.1439 80.9861L26.3235 30.3297L25.7666 30.9314L80.454 81.4662L23.8329 33.1081L23.3006 33.7315L80.0591 82.2068L21.4334 36.0065L20.9258 36.6516L79.4083 82.7376L19.1699 38.9715L18.6868 39.6354L79.0742 83.5099L17.0048 42.0508L16.5492 42.732L78.4653 84.0885L14.9799 45.185L14.5518 45.8836L78.1905 84.8825L13.0635 48.4233L12.6629 49.1392L77.6351 85.5116L11.2903 51.7065L10.9186 52.4369L77.4253 86.3245L9.63424 55.0851L9.29001 55.83L76.9133 86.9912L8.12426 58.497L7.81041 59.2549L76.7716 87.82L6.73723 61.9972L6.45375 62.7652L76.316 88.5258L5.50061 65.5161L5.24751 66.2957L76.2336 89.3618L4.39272 69.1131L4.16999 69.9028L75.8358 90.1009L3.43525 72.7188L3.24433 73.5172L75.8242 90.9412L2.61373 76.3925L2.45319 77.1967L75.4829 91.7092L1.94263 80.0619L1.81391 80.8718L75.5364 92.5481L1.41038 83.7876L1.31492 84.6019L75.2573 93.3407L1.03 87.4989L0.964911 88.3175L75.3773 94.1737L0.791351 91.255L0.759532 92.0751L75.1589 94.9851H0.703125V95.8052H75.347L0.760978 98.7485L0.792798 99.5671L75.1965 96.6311L0.964911 102.474L1.03 103.291L75.441 97.4352L1.31782 106.22L1.41472 107.035L75.3556 98.2712L1.81391 109.919L1.94263 110.728L75.6651 99.0522L2.46042 113.627L2.61952 114.431L75.6435 99.8925L3.24433 117.275L3.43525 118.072L76.0137 100.648L4.17866 120.919L4.4014 121.709L76.0614 101.485L5.24751 124.495L5.50061 125.274L76.4867 102.21L6.46532 128.056L6.7488 128.825L76.6009 103.041L7.81041 131.535L8.12426 132.293L77.084 103.73L9.30447 134.989L9.64725 135.734L77.2619 104.55L10.9186 138.353L11.2903 139.084L77.7971 105.198L12.6788 141.68L13.0794 142.396L78.0386 106.002L14.5518 144.907L14.9799 145.607L78.6215 106.606L16.5665 148.086L17.0221 148.767L78.9281 107.387L18.6868 151.155L19.1699 151.819L79.5572 107.944L20.946 154.166L21.4537 154.81L79.9217 108.701L23.3006 157.059L23.8329 157.684L80.5914 109.207L25.7898 159.884L26.3452 160.485L81.0166 109.93L28.3643 162.584L28.9428 163.164L81.7224 110.384L31.066 165.203L31.6677 165.76L82.2026 111.073L33.8444 167.694L34.4678 168.226L82.9431 111.469L36.7429 170.093L37.3879 170.601L83.4739 112.118L39.7078 172.358L40.3717 172.84L84.2462 112.452L42.7871 174.523L43.4683 174.978L84.8248 113.061L45.9213 176.547L46.6199 176.976L85.6203 113.333L49.1596 178.465L49.8756 178.865L86.2451 113.896L52.4428 180.236L53.1732 180.61L87.0608 114.101L55.8215 181.894L56.5663 182.237L87.729 114.61L59.2334 183.402L59.9912 183.716L88.5549 114.758L62.7335 184.789L63.5015 185.073L89.2621 115.211L66.2524 186.026L67.032 186.281L90.0981 115.293L69.8494 187.134L70.6391 187.357L90.8386 115.688L73.4552 188.091L74.2535 188.282L91.6775 115.707L77.1288 188.913L77.933 189.073L92.447 116.042L80.7982 189.585L81.6081 189.713L93.2844 115.992L84.5239 190.116L85.3382 190.213L94.077 116.269L88.2352 190.498L89.0539 190.562L94.9101 116.149L91.9914 190.735L92.8114 190.767L95.7215 116.365V190.824H96.5415V116.184L99.4848 190.766L100.303 190.734L97.3674 116.332L103.211 190.562L104.028 190.498L98.1715 116.086L106.957 190.209L107.771 190.112L99.0075 116.17L110.655 189.713L111.465 189.585L99.7886 115.863L114.363 189.068L115.167 188.907L100.629 115.88L118.011 188.282L118.808 188.091L101.384 115.513L121.656 187.348L122.445 187.125L102.223 115.47L125.231 186.281L126.011 186.026L102.944 115.037L128.792 185.061L129.561 184.778L103.778 114.926L132.272 183.716L133.03 183.402L104.467 114.447L135.726 182.224L136.47 181.879L105.286 114.265L139.09 180.61L139.82 180.236L105.934 113.731L142.416 178.849L143.132 178.449L106.738 113.488L145.643 176.976L146.343 176.547L107.343 112.905L148.822 174.96L149.503 174.505L108.124 112.599L151.891 172.84L152.555 172.358L108.681 111.969L154.903 170.581L155.546 170.073L109.437 111.605L157.795 168.226L158.42 167.694L109.942 110.934L160.62 165.738L161.222 165.181L110.669 110.513L163.32 163.164L163.9 162.584L111.119 109.804L165.939 160.462L166.496 159.859L111.809 109.324L168.43 157.684L168.962 157.059L112.205 108.584L170.83 154.784L171.337 154.14L112.855 108.053L173.095 151.819L173.576 151.155L113.189 107.282L175.26 148.74L175.714 148.058L113.798 106.702L177.283 145.607L177.713 144.907L114.07 105.906L179.201 142.367L179.602 141.651L114.631 105.282L180.973 139.084L181.346 138.353L114.838 104.467L182.63 135.705L182.973 134.96L115.347 103.798L184.139 132.293L184.453 131.535L115.494 102.972L185.526 128.795L185.809 128.025L115.947 102.265L186.762 125.274L187.017 124.495L116.029 101.43L187.87 121.677L188.093 120.888L116.424 100.688L188.828 118.072L189.019 117.275L116.442 99.8492L189.649 114.399L189.81 113.594L116.777 99.0797L190.322 110.728L190.449 109.919L116.731 98.2423L190.853 107.003L190.95 106.188L117.006 97.4497L191.234 103.291L191.298 102.474L116.887 96.618L191.472 99.5353L191.503 98.7152L117.098 95.8052H191.56V94.9851Z" fill="#FF824C"></path>
+                        </g>
+                      </svg>
+
+                      <svg class="Dart_H5_absolute Dart_H5_w-[10%] Dart_H5_h-[10%]" width="31" height="50" viewBox="0 0 31 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path id="svg-flash" d="M18.7782 1.05834L0.30941 24.803C-0.438584 25.7643 0.25441 27.1547 1.4809 27.1547H9.92882C10.8308 27.1547 11.5183 27.9422 11.3918 28.822L8.65284 47.7113C8.43834 49.1994 10.3633 49.9978 11.2873 48.8084L30.0091 24.7379C30.7571 23.7765 30.0641 22.3862 28.8377 22.3862H20.0872C19.1852 22.3862 18.4923 21.5933 18.6242 20.7134L21.4182 2.16084C21.6437 0.672728 19.7132 -0.136503 18.7837 1.05834H18.7782Z" fill="#565656"></path>
+                      </svg>
+                    </div>
+
+                    <div class="Dart_H5_card-content Dart_H5_mt-auto Dart_H5_flex Dart_H5_flex-col">
+                      <span class="Dart_H5_small-bar"></span>
+
+                      <span class="Dart_H5_unit-top">Dək</span>
+                      <span class="Dart_H5_unit-part Dart_H5_font-7 Dart_H5_with-percent-unit"><i>60</i> dəq</span>
+                      <span class="Dart_H5_text Dart_H5_font-4">batareyadan işləmə</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="section13" data-section="13" class="Dart_H5_section Dart_H5_section-13">
+              <div class="Dart_H5_flex Dart_H5_flex-col Dart_H5_text-[#262626]">
+                <div class="Dart_H5_content-container-2 Dart_H5_top-part Dart_H5_flex Dart_H5_flex-col">
+                  <span class="Dart_H5_w-full Dart_H5_title Dart_H5_font-7">Xalçaları və digər döşəmə örtüklərini təmizləmək üçün çoxsəthli fırça.</span>
+                  <span class="Dart_H5_w-full Dart_H5_text Dart_H5_font-4">Roborock H5 yumşaq məxməri tükləri və neylon fırça başlığını birləşdirərək xalçaları və digər örtükləri effektiv təmizləyir.<sup>4</sup></span>
+                  <span class="Dart_H5_divider"></span>
+                  <img alt="This is a image" class="Dart_H5_object-contain Dart_H5_object-left Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-13_1.png'| file_img_url: 'master'   }}" width="574" height="320" />
+                  <img alt="This is a image" class="Dart_H5_object-contain Dart_H5_object-left Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-13_1-m.png'| file_img_url: 'master'   }}" width="481" height="264" />
+                </div>
+                <div class="Dart_H5_content-container-2 Dart_H5_w-full Dart_H5_scale-down Dart_H5_img-holder Dart_H5_offset-view">
+                  <img alt="This is a image" class="Dart_H5_rounded Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-13_2.jpg'| file_img_url: 'master'   }}" width="2800" height="1400" />
+                  <img alt="This is a image" class="Dart_H5_rounded Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-13_2-m.jpg'| file_img_url: 'master'   }}" width="702" height="702" />
+                </div>
+
+                <div class="Dart_H5_content-container-2 Dart_H5_w-full Dart_H5_bottom-part Dart_H5_flex Dart_H5_flex-row Dart_H5_justify-between">
+                  <div class="Dart_H5_left-part Dart_H5_flex Dart_H5_flex-col">
+                    <span class="Dart_H5_bottom-title Dart_H5_font-7 Dart_H5_text-00">Xalça örtüyündə gücün avtomatik artırılması</span>
+                    <span class="Dart_H5_bottom-text Dart_H5_text-00">Standart rejimdə əsas fırça xalçaya keçəndə, o avtomatik olaraq güc artırma funksiyasını aktivləşdirir və xalçadan toz və tükləri daha yaxşı təmizləməyə kömək edir.<sup>5</sup></span>
+                  </div>
+                  <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_items-start Dart_H5_justify-center">
+                    <span class="Dart_H5_small-bar"></span>
+                    <span class="Dart_H5_unit-part Dart_H5_font-7 Dart_H5_with-percent-unit"><i>50</i>%</span>
+                    <span class="Dart_H5_text Dart_H5_font-4">mühərrik gücünün artırılması<sup>6</sup></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section data-section="14" class="Dart_H5_section Dart_H5_section-14">
+              <div class="Dart_H5_content-container-2 Dart_H5_flex Dart_H5_flex-row Dart_H5_relative Dart_H5_rounded Dart_H5_overflow-hidden">
+                <div class="Dart_H5_fade-out Dart_H5_left-part Dart_H5_flex Dart_H5_flex-col Dart_H5_bg-[#F7F2EE] Dart_H5_w-1/2">
+                  <div class="Dart_H5_title Dart_H5_font-7">Motorlu mini-fırça</div>
+
+                  <div class="Dart_H5_divider"></div>
+
+                  <img alt="This is a image" class="Dart_H5_flex Dart_H5_object-contain Dart_H5_object-left Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-14_1.png'| file_img_url: 'master'   }}" width="574" height="320" />
+                  <img alt="This is a image" class="Dart_H5_flex Dart_H5_object-contain Dart_H5_object-left Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-14_1-m.png'| file_img_url: 'master'   }}" width="324" height="180" />
+
+                  <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_items-start Dart_H5_justify-center Dart_H5_mt-auto">
+                    <span class="Dart_H5_small-bar"></span>
+                    <span class="Dart_H5_unit-part Dart_H5_font-7 Dart_H5_with-percent-unit"><i>5000</i> dəfə/dəq</span>
+                    <span class="Dart_H5_text Dart_H5_font-4">toz gənələrini çıxarmaq üçün döyəcləmə tezliyi<sup>7</sup></span>
+                  </div>
+                </div>
+
+                <div class="Dart_H5_fade-out Dart_H5_right-part Dart_H5_h-full Dart_H5_w-1/2 Dart_H5_overflow-hidden Dart_H5_img-holder Dart_H5_offset-view Dart_H5_offset-view-left">
+                  <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_object-cover Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-14_2.jpg'| file_img_url: 'master'   }}" width="1400" height="1510" />
+                  <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_object-cover Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-14_2-m.jpg'| file_img_url: 'master'   }}" width="702" height="702" />
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="Dart_H5_ae-section" data-id="2">
+            <section id="section15" data-section="15" class="Dart_H5_section Dart_H5_section-15">
+              <div class="Dart_H5_content-container-2 Dart_H5_top-part Dart_H5_flex Dart_H5_flex-row Dart_H5_rounded Dart_H5_relative">
+                <div class="Dart_H5_fade-out Dart_H5_left-part Dart_H5_flex Dart_H5_flex-col Dart_H5_w-1/2">
+                  <div class="Dart_H5_title Dart_H5_font-7">2-si 1-də yarıq ucluğu</div>
+
+                  <div class="Dart_H5_divider"></div>
+
+                  <img alt="This is a image" class="Dart_H5_flex Dart_H5_object-contain Dart_H5_object-left Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-15_1.png'| file_img_url: 'master'   }}" width="574" height="200" />
+                  <img alt="This is a image" class="Dart_H5_flex Dart_H5_object-contain Dart_H5_object-left Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-15_1-m.png'| file_img_url: 'master'   }}" width="400" height="140" />
+
+                  <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_items-start Dart_H5_justify-center Dart_H5_mt-auto Dart_H5_hide-mobile">
+                    <span class="Dart_H5_text Dart_H5_font-4">Bu 2-si 1-də yarıq ucluğu ilə avtomobilin təmizlənməsindən çatılması çətin künclərin yığışdırılmasına asanlıqla keçə bilərsiniz.</span>
+                  </div>
+                </div>
+
+                <div class="Dart_H5_fade-out Dart_H5_right-part Dart_H5_h-full Dart_H5_w-[65%] Dart_H5_absolute Dart_H5_top-0 Dart_H5_right-0 Dart_H5_overflow-hidden Dart_H5_img-holder">
+                  <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_object-contain Dart_H5_object-right" data-src="{{ 'Dart_H5_section-15_2.png'| file_img_url: 'master'   }}" width="3000" height="2265" />
+                  <img alt="This is a image" class="Dart_H5_overlay Dart_H5_absolute Dart_H5_left-0 Dart_H5_top-0 Dart_H5_w-full Dart_H5_h-full Dart_H5_object-contain Dart_H5_object-right" src="{{ 'Dart_H5_section-15_2-1.png'| file_img_url: 'master'   }}" width="3000" height="2265" />
+                </div>
+                <div class="Dart_H5_fade-out Dart_H5_left-part Dart_H5_hide-pc">
+                  <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_items-start Dart_H5_justify-center Dart_H5_mt-auto">
+                    <span class="Dart_H5_text Dart_H5_font-4">Bu 2-si 1-də yarıq ucluğu ilə avtomobilin təmizlənməsindən çatılması çətin künclərin yığışdırılmasına asanlıqla keçə bilərsiniz.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="Dart_H5_content-container-2 Dart_H5_bottom-part Dart_H5_flex Dart_H5_flex-row Dart_H5_gap-2">
+                <div class="Dart_H5_img-holder Dart_H5_offset-view Dart_H5_flex-1">
+                  <img alt="This is a image" class="Dart_H5_pic Dart_H5_w-full Dart_H5_h-full" data-src="{{ 'Dart_H5_section-15_3.jpg'| file_img_url: 'master'   }}" width="1392" height="1210" />
+                </div>
+                <div class="Dart_H5_img-holder Dart_H5_offset-view Dart_H5_flex-1">
+                  <img alt="This is a image" class="Dart_H5_pic Dart_H5_w-full Dart_H5_h-full" data-src="{{ 'Dart_H5_section-15_4.jpg'| file_img_url: 'master'   }}" width="1392" height="1210" />
+                </div>
+              </div>
+            </section>
+
+            <section data-section="16" class="Dart_H5_section Dart_H5_section-16 Dart_H5_text-26">
+              <div class="Dart_H5_content-container-2 Dart_H5_flex Dart_H5_flex-row Dart_H5_rounded Dart_H5_overflow-hidden">
+                <div class="Dart_H5_fade-out Dart_H5_right-part Dart_H5_h-full Dart_H5_w-1/2 Dart_H5_img-holder Dart_H5_offset-view Dart_H5_offset-view-left Dart_H5_overflow-hidden">
+                  <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_object-cover Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-16_1.jpg'| file_img_url: 'master'   }}" width="1400" height="1800" />
+                  <img alt="This is a image" class="Dart_H5_w-full Dart_H5_h-full Dart_H5_object-cover Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-16_1-m.jpg'| file_img_url: 'master'   }}" width="702" height="900" />
+                </div>
+
+                <div class="Dart_H5_fade-out Dart_H5_left-part Dart_H5_flex Dart_H5_flex-col Dart_H5_bg-[#F7F2EE] Dart_H5_w-1/2">
+                  <div class="Dart_H5_top-part">
+                    <div class="Dart_H5_title Dart_H5_font-7">5 mərhələli səs-küy nəzarəti.</div>
+                    <div class="Dart_H5_text Dart_H5_font-4 Dart_H5_text-00">Çoxqatlı səs-küy azaldıcı sistem titrəyişləri effektiv şəkildə udur və yüksək tezlikli kəskin səsləri zəiflədir, tozsoran istifadə edilərkən minimum səs səviyyəsi təmin edir.</div>
+                  </div>
+
+                  <div class="Dart_H5_scale-down Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_items-start Dart_H5_justify-center Dart_H5_mt-auto">
+                    <span class="Dart_H5_small-bar"></span>
+                    <span class="Dart_H5_unit-top">Dək</span>
+                    <span class="Dart_H5_unit-part Dart_H5_font-7 Dart_H5_with-percent-unit"><i>68,9</i> dB(A)</span>
+                    <span class="Dart_H5_text Dart_H5_font-4">səs səviyyəsi<sup>8</sup></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="section17" data-section="17" class="Dart_H5_section Dart_H5_section-17">
+              <div class="Dart_H5_content-container-2 Dart_H5_top-part Dart_H5_flex Dart_H5_flex-col">
+                <div class="Dart_H5_fade-out Dart_H5_title Dart_H5_font-7">Bir toxunuş kifayətdir,  <br/>kirdən qurtulmaq üçün.</div>
+                <div class="Dart_H5_fade-out Dart_H5_text Dart_H5_font-4"></div>
+              </div>
+              <div class="Dart_H5_content-container-2 Dart_H5_bottom-part Dart_H5_fade-out Dart_H5_relative Dart_H5_rounded Dart_H5_overflow-hidden">
+                <div class="Dart_H5_img-holder Dart_H5_offset-view Dart_H5_w-full Dart_H5_h-full">
+                  <img alt="This is a image" class="Dart_H5_pic1 Dart_H5_w-full Dart_H5_h-full Dart_H5_object-cover Dart_H5_hide-mobile" src="{{ 'Dart_H5_section-17_1.jpg'| file_img_url: 'master'   }}" width="4200" height="2100" />
+                  <img alt="This is a image" class="Dart_H5_pic2 Dart_H5_w-full Dart_H5_h-full Dart_H5_hide-pc" src="{{ 'Dart_H5_section-17_1-m.jpg'| file_img_url: 'master'   }}" width="702" height="608" />
+                </div>
+
+                <div class="Dart_H5_right-part Dart_H5_absolute Dart_H5_rounded Dart_H5_overflow-hidden Dart_H5_right-4 Dart_H5_top-4 Dart_H5_bottom-4 Dart_H5_flex Dart_H5_flex-col Dart_H5_bg-white">
+                  <img alt="This is a image" class="Dart_H5_pic1 Dart_H5_w-full Dart_H5_hide-mobile" data-src="{{ 'Dart_H5_section-17_2.jpg'| file_img_url: 'master'   }}" width="926" height="704" />
+                  <img alt="This is a image" class="Dart_H5_pic1 Dart_H5_w-full Dart_H5_hide-pc" data-src="{{ 'Dart_H5_section-17_2-m.jpg'| file_img_url: 'master'   }}" width="702" height="608" />
+
+                  <div class="Dart_H5_down-part Dart_H5_flex Dart_H5_flex-col">
+                    <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="41.5586" cy="41.9775" r="41.5" fill="#373737"></circle>
+                      <circle cx="36.3729" cy="30.1873" r="6.13068" fill="#FF8440"></circle>
+                      <path d="M48.9107 44.3963C48.9107 43.4973 48.9107 42.5983 48.9107 41.6994C48.9107 40.5944 49.0469 39.3981 48.4925 38.3938C47.4682 36.5374 44.884 36.1909 43.3546 37.6213C42.6968 38.237 42.3467 39.1149 42.3373 40.0068C42.3326 40.3673 42.3373 40.7302 42.3373 41.0907C42.3373 42.1489 42.3373 43.207 42.3373 44.2652C42.3373 44.7123 42.7202 45.0939 43.169 45.0939C43.6177 45.0939 44.0006 44.7146 44.0006 44.2652C44.0006 43.2655 44.0006 42.2682 44.0006 41.2686V39.3935C44.0006 38.9182 44.0194 38.443 43.8902 37.9795C43.5824 36.8675 42.6169 35.9662 41.4681 35.7789C40.3192 35.5916 39.1 36.0645 38.3905 37.0524C37.681 38.0403 37.8431 39.4684 37.8431 40.6576C37.8431 41.8328 37.8431 43.008 37.8431 44.1856H39.5087C39.5087 41.6268 39.5087 39.0657 39.5087 36.507C39.5087 34.8823 39.5087 33.2576 39.5087 31.6329C39.5087 30.5326 39.6614 29.2755 39.006 28.318C38.1226 27.0281 36.4476 26.5786 35.0286 27.2411C33.955 27.7421 33.3112 28.8588 33.2971 30.0223C33.2877 30.7504 33.2971 31.4808 33.2971 32.2088C33.2971 35.5893 33.2971 38.9674 33.2971 42.3478C33.2971 44.841 33.2971 47.3366 33.2971 49.8298V49.9468C33.2971 50.394 33.6801 50.7756 34.1288 50.7756C34.5775 50.7756 34.9605 50.3963 34.9605 49.9468C34.9605 47.9336 34.9605 45.9203 34.9605 43.907C34.9605 40.468 34.9605 37.0267 34.9605 33.5877V30.4343C34.9605 30.2611 34.9558 30.0902 34.9605 29.9169C34.9605 29.8982 34.998 29.643 34.9652 29.8163C34.9793 29.739 34.998 29.6618 35.0192 29.5869C35.0239 29.5728 35.1132 29.334 35.045 29.4932C35.0756 29.423 35.1132 29.3551 35.1508 29.2872C35.1766 29.2427 35.2048 29.2006 35.233 29.1584C35.3504 28.9712 35.132 29.2404 35.2917 29.0859C35.3457 29.032 35.4021 28.9782 35.4538 28.9243C35.529 28.8635 35.5313 28.8588 35.4632 28.9103C35.5055 28.8799 35.5478 28.8518 35.5901 28.8237C35.6441 28.7886 35.7005 28.7605 35.7569 28.7277C35.7921 28.709 35.9448 28.6504 35.8062 28.7019C35.879 28.6762 35.9542 28.6504 36.0317 28.6317C36.0482 28.627 36.3019 28.5826 36.1257 28.6036C36.2385 28.5896 36.3513 28.5896 36.464 28.5919C36.5322 28.5919 36.6003 28.5966 36.6684 28.6036C36.4993 28.5826 36.8047 28.6434 36.8376 28.6504C36.8517 28.6551 37.0913 28.7441 36.9315 28.6762C37.002 28.7066 37.0701 28.7441 37.1383 28.7815C37.1829 28.8073 37.2252 28.8354 37.2675 28.8635C37.4554 28.9829 37.1853 28.7628 37.3403 28.922C37.3943 28.9758 37.4484 29.032 37.5024 29.0835C37.6622 29.238 37.4437 28.9688 37.5612 29.1561C37.6034 29.2217 37.6434 29.2849 37.681 29.3528C37.6904 29.3691 37.7796 29.5845 37.7256 29.437C37.7514 29.5096 37.7773 29.5845 37.7961 29.6618C37.8008 29.6782 37.8454 29.931 37.8243 29.7554C37.8337 29.8373 37.836 29.9193 37.8384 30.0012C37.8384 30.0246 37.8384 30.0457 37.8384 30.0691C37.8384 30.3992 37.8384 30.7293 37.8384 31.0617C37.8384 32.5506 37.8384 34.0395 37.8384 35.5261C37.8384 38.3587 37.8384 41.1914 37.8384 44.024V44.1879C37.8384 44.635 38.2213 45.0166 38.67 45.0166C39.1187 45.0166 39.5017 44.6374 39.5017 44.1879C39.5017 43.2796 39.5017 42.3713 39.5017 41.4629C39.5017 40.5546 39.4664 39.6276 39.5017 38.7146C39.5017 38.6607 39.5064 38.6069 39.5134 38.553C39.4946 38.7075 39.5228 38.5366 39.5322 38.4992C39.544 38.4477 39.5581 38.3985 39.5745 38.347C39.5816 38.3283 39.6356 38.1738 39.6004 38.2627C39.5581 38.3681 39.6614 38.1433 39.6567 38.1527C39.6802 38.1082 39.7084 38.0638 39.7343 38.0193C39.7601 37.9748 39.7906 37.9327 39.8212 37.8929C39.7366 38.0052 39.8635 37.8531 39.8893 37.8273C39.9246 37.7898 40.1196 37.6236 40.0091 37.7056C40.0914 37.6447 40.1783 37.5909 40.2699 37.5417C40.3145 37.5183 40.3615 37.4925 40.4085 37.4738C40.2793 37.53 40.4015 37.4785 40.4273 37.4738C40.4907 37.4574 40.5518 37.4364 40.6176 37.42C40.674 37.4059 40.7938 37.3872 40.6716 37.4012C40.7656 37.3895 40.8619 37.3872 40.9583 37.3895C41.0123 37.3895 41.0663 37.3942 41.1204 37.3989C41.2566 37.4106 41.0052 37.3731 41.1368 37.4036C41.2519 37.4293 41.3647 37.4598 41.4775 37.4996C41.4422 37.4879 41.3529 37.4317 41.4916 37.5089C41.5479 37.5394 41.6043 37.5698 41.6607 37.6026C41.7171 37.6353 41.7688 37.6705 41.8205 37.7079C41.7876 37.6822 41.7265 37.6166 41.8299 37.722C41.9003 37.7945 41.9755 37.8624 42.0436 37.942C41.9544 37.839 42.1071 38.0403 42.1353 38.0872C42.1611 38.1316 42.1846 38.1785 42.2081 38.2229C42.295 38.3821 42.1963 38.1504 42.2433 38.3119C42.2715 38.4126 42.3021 38.5132 42.3209 38.6162C42.2903 38.4547 42.3279 38.7637 42.3279 38.7988C42.3279 38.8222 42.3279 38.8457 42.3279 38.8691C42.3279 39.0212 42.3279 39.1711 42.3279 39.3232C42.3279 39.8968 42.3279 40.468 42.3279 41.0415C42.3279 42.1161 42.3279 43.193 42.3279 44.2675H43.9936C43.9936 43.4481 43.9936 42.6288 43.9936 41.8094V40.3299C43.9936 40.2222 43.9936 40.1145 43.9936 40.0068C43.9936 39.9202 43.9959 39.8312 44.0053 39.7446C43.9889 39.8944 44.0382 39.6112 44.0476 39.5737C44.0594 39.5292 44.1533 39.2694 44.0969 39.4028C44.1322 39.3209 44.1768 39.2413 44.2215 39.164C44.2426 39.1289 44.3742 38.937 44.2896 39.047C44.3507 38.9674 44.4235 38.8901 44.4963 38.8199C44.5292 38.7871 44.7407 38.6256 44.6232 38.7052C44.6984 38.6537 44.7735 38.6069 44.8534 38.5624C44.8981 38.5366 44.945 38.5156 44.992 38.4922C45.1118 38.436 44.884 38.5273 45.0108 38.4875C45.0977 38.4594 45.1847 38.4313 45.2763 38.4102C45.328 38.3985 45.3797 38.3868 45.4337 38.3798C45.3444 38.3938 45.3914 38.3845 45.4548 38.3798C45.5371 38.3774 45.6193 38.3728 45.7015 38.3751C45.7415 38.3751 45.7837 38.3798 45.8237 38.3821C45.9623 38.3915 45.7086 38.3587 45.8425 38.3821C45.9341 38.4009 46.0234 38.4196 46.1127 38.4477C46.162 38.4641 46.2113 38.4805 46.2607 38.4992C46.1808 38.4711 46.2231 38.4781 46.2771 38.5085C46.3687 38.5577 46.4557 38.6116 46.5449 38.6607C46.5661 38.6724 46.6741 38.752 46.5637 38.6677C46.5943 38.6911 46.6248 38.7169 46.653 38.7426C46.7188 38.8035 46.7846 38.8644 46.8456 38.9299C46.8809 38.9674 46.9138 39.0072 46.9467 39.047C46.8762 38.9533 46.9467 39.0517 46.9725 39.0985C47.0195 39.1757 47.0618 39.2553 47.1064 39.3349C47.1205 39.3607 47.1628 39.4801 47.1158 39.3513C47.1299 39.3888 47.1417 39.4239 47.1534 39.4613C47.1816 39.5503 47.2027 39.6393 47.2239 39.7282C47.2615 39.8874 47.2333 39.7844 47.2309 39.747C47.238 39.8148 47.2403 39.8827 47.2427 39.9506C47.2427 40.0302 47.2427 40.1098 47.2427 40.1918V41.5308C47.2427 42.486 47.2427 43.4411 47.2427 44.3963C47.2427 44.8434 47.6256 45.225 48.0743 45.225C48.5231 45.225 48.906 44.8457 48.906 44.3963H48.9107Z" fill="white"></path>
+                      <path d="M48.9297 42.4484C48.9297 42.3781 48.9344 42.3477 48.9203 42.4343C48.9321 42.3594 48.9532 42.2845 48.9814 42.2143C48.9321 42.3407 49.0073 42.1885 49.0331 42.1464C48.9603 42.2611 49.0824 42.1019 49.1224 42.0621C49.1905 41.9989 49.113 42.0691 49.1012 42.0785C49.1318 42.0574 49.1647 42.0387 49.1976 42.02C49.2798 41.9755 49.1835 42.02 49.1694 42.0246C49.2046 42.0106 49.2422 42.0012 49.2774 41.9895C49.3009 41.9825 49.456 41.9591 49.3573 41.9685C49.2633 41.9778 49.3949 41.9708 49.4043 41.9708C49.416 41.9708 49.4301 41.9708 49.4419 41.9708C49.8342 41.9661 50.2242 41.9708 50.6165 41.9708C50.6565 41.9708 50.6964 41.9708 50.7364 41.9708C50.8938 41.9638 50.6776 41.931 50.828 41.9778C50.8632 41.9895 50.9008 41.9989 50.9384 42.0106C51.0582 42.0481 50.8374 41.9568 50.9454 42.0176C50.9783 42.0363 51.0089 42.0551 51.0418 42.0761C51.03 42.0691 50.9525 41.9966 51.0206 42.0598C51.0488 42.0855 51.1686 42.2213 51.131 42.1674C51.07 42.0808 51.2203 42.3383 51.1757 42.2424C51.1381 42.1628 51.1851 42.2728 51.1874 42.2845C51.1992 42.3337 51.2156 42.3828 51.2227 42.4343C51.2015 42.3079 51.2133 42.4413 51.2133 42.4952C51.2133 42.5561 51.2133 42.6169 51.2133 42.6778V52.1496C51.2133 52.3978 51.225 52.6483 51.1992 52.8964C51.1827 53.0462 51.1639 53.1937 51.1451 53.3436C51.1263 53.4934 51.171 53.1633 51.1475 53.3225C51.1404 53.3763 51.131 53.4325 51.124 53.4864C51.1028 53.6315 51.0817 53.7743 51.0582 53.9194C50.9548 54.5796 50.8303 55.2351 50.6823 55.8859C50.3299 57.4521 49.8107 58.9714 49.1553 60.3994C48.9462 60.8536 48.7277 61.3078 48.4716 61.7385C48.4058 61.8485 48.3377 61.9539 48.2672 62.0616C48.2555 62.0803 48.2414 62.0967 48.2296 62.1131C48.1592 62.2208 48.2978 62.0194 48.3119 62.0077C48.2931 62.0218 48.279 62.0499 48.2625 62.0686C48.2508 62.0826 48.239 62.0967 48.2249 62.1084C47.8843 62.4034 47.9219 62.9793 48.2249 63.2813C48.5609 63.616 49.0613 63.5762 49.4019 63.2813C49.7637 62.9676 50.0128 62.4127 50.2242 61.9984C50.9854 60.5118 51.6127 58.9363 52.0426 57.3233C52.3997 55.9819 52.6463 54.6101 52.8202 53.2335C52.8601 52.9245 52.8766 52.6389 52.8766 52.3275V42.5935C52.8766 41.3551 52.0026 40.3438 50.7223 40.3157C50.3158 40.3063 49.9094 40.3157 49.5053 40.3157C48.7347 40.318 48.0558 40.6387 47.6141 41.2779C47.3815 41.6126 47.2617 42.0434 47.2617 42.4484C47.2617 42.8955 47.6447 43.2771 48.0934 43.2771C48.5421 43.2771 48.925 42.8978 48.925 42.4484H48.9297Z" fill="white"></path>
+                      <path d="M36.1816 61.9758C36.1652 61.964 36.1511 61.9523 36.1346 61.9406C36.1558 61.9547 36.3555 62.1115 36.2404 62.0202C36.2122 61.9968 36.1816 61.9734 36.1534 61.9523C35.989 61.8236 35.8292 61.6901 35.6671 61.5567C35.1291 61.1072 34.6076 60.6343 34.1072 60.1451C33.4682 59.52 32.8667 58.8598 32.31 58.1622C32.1667 57.9819 32.371 58.2441 32.2865 58.1318C32.2512 58.0849 32.2136 58.0358 32.1784 57.989C32.115 57.9023 32.0515 57.8157 31.9905 57.7291C31.8471 57.5254 31.7085 57.3194 31.577 57.1087C31.3397 56.7271 31.1259 56.3339 30.945 55.9242C30.891 55.8001 31.0131 56.1091 30.938 55.9078C30.9215 55.8656 30.9051 55.8259 30.891 55.7837C30.8534 55.6807 30.8158 55.58 30.7829 55.4747C30.7195 55.2734 30.6654 55.0674 30.6255 54.859C30.6161 54.8075 30.6114 54.756 30.5997 54.7045C30.5691 54.5804 30.6161 54.9105 30.5997 54.7115C30.5926 54.6202 30.5832 54.5289 30.5785 54.4376C30.5644 54.0841 30.5762 53.7259 30.5762 53.3724V47.6533C30.5762 47.5901 30.5903 47.5128 30.5809 47.4496C30.5762 47.4122 30.5292 47.7259 30.5644 47.5784C30.5738 47.5433 30.5785 47.5058 30.5856 47.4684C30.6114 47.3513 30.6419 47.2342 30.6819 47.1219C30.6936 47.0891 30.7054 47.0587 30.7171 47.0259C30.7665 46.8784 30.6208 47.2038 30.7007 47.0657C30.743 46.9931 30.7759 46.9135 30.8205 46.841C30.8416 46.8058 30.8651 46.7731 30.8863 46.7379C30.9333 46.663 31.0108 46.6326 30.8769 46.745C30.9474 46.6864 31.0108 46.6022 31.0766 46.5366C31.1165 46.4968 31.2246 46.4336 31.0578 46.546C31.1048 46.5132 31.1517 46.4804 31.2011 46.4523C31.234 46.4313 31.2692 46.4125 31.3045 46.3938C31.3397 46.3751 31.3773 46.3587 31.4149 46.3423C31.3209 46.3821 31.3045 46.3891 31.3632 46.3681C31.476 46.361 31.6099 46.2978 31.7226 46.2744C31.5605 46.3049 31.6827 46.2791 31.7226 46.2744C31.819 46.2697 31.9129 46.2651 32.0092 46.2651C32.0891 46.2651 32.169 46.2721 32.2489 46.2744C32.5026 46.2838 32.1408 46.2416 32.371 46.2885C32.5073 46.3166 32.6389 46.354 32.7728 46.3938C32.8221 46.4079 32.956 46.4804 32.7892 46.3962C32.8433 46.4243 32.8973 46.45 32.9513 46.4781C32.9842 46.4968 33.0148 46.5179 33.0476 46.5366C33.0782 46.5553 33.1064 46.5764 33.1346 46.5975C33.0406 46.5226 33.0171 46.5038 33.0641 46.5436C33.1087 46.6022 33.1839 46.6513 33.2356 46.7052C33.252 46.7216 33.2661 46.745 33.2849 46.759C33.3859 46.8503 33.1698 46.5694 33.2403 46.7005C33.2661 46.7473 33.3014 46.7894 33.3225 46.8386C33.5105 47.246 34.1001 47.3466 34.4619 47.1359C34.8825 46.8925 34.9482 46.4102 34.7603 46.0005C34.4643 45.3544 33.6937 44.9166 33.0406 44.7387C31.9247 44.4367 30.5832 44.6053 29.7704 45.4902C29.2911 46.0122 28.9763 46.7099 28.9199 47.4168C28.8941 47.7469 28.9128 48.084 28.9128 48.4141V53.932C28.9128 54.4751 28.9457 55.0088 29.075 55.5402C29.5542 57.502 30.9215 59.2157 32.2818 60.6554C33.2215 61.6503 34.2458 62.5821 35.3406 63.4038C35.7 63.673 36.2709 63.46 36.48 63.1065C36.729 62.6804 36.5411 62.2426 36.1816 61.9711V61.9758Z" fill="white"></path>
+                      <path d="M35.6836 17.0781V23.8671C35.6836 24.6209 36.8583 24.6209 36.8583 23.8671V17.0781C36.8583 16.3242 35.6836 16.3242 35.6836 17.0781Z" fill="white"></path>
+                      <path d="M42.4638 30.6285C44.4514 30.6285 46.4365 30.6285 48.4241 30.6285C48.7083 30.6285 48.9926 30.6285 49.2769 30.6285C50.0333 30.6285 50.0333 29.458 49.2769 29.458C47.2893 29.458 45.3042 29.458 43.3166 29.458C43.0324 29.458 42.7481 29.458 42.4638 29.458C41.7074 29.458 41.7074 30.6285 42.4638 30.6285Z" fill="white"></path>
+                      <path d="M23.2607 30.6285C25.2482 30.6285 27.2334 30.6285 29.2209 30.6285C29.5052 30.6285 29.7895 30.6285 30.0737 30.6285C30.8302 30.6285 30.8302 29.458 30.0737 29.458C28.0862 29.458 26.101 29.458 24.1135 29.458C23.8293 29.458 23.545 29.458 23.2607 29.458C22.5042 29.458 22.5042 30.6285 23.2607 30.6285Z" fill="white"></path>
+                      <path d="M26.6582 21.2891C28.0302 22.6562 29.4046 24.0257 30.7766 25.3929C30.9716 25.5872 31.1666 25.7815 31.3639 25.9782C31.8996 26.5119 32.7289 25.6832 32.1956 25.1494C30.8236 23.7823 29.4492 22.4128 28.0772 21.0456C27.8822 20.8513 27.6872 20.657 27.4899 20.4603C26.9542 19.9266 26.1249 20.7553 26.6582 21.2891Z" fill="white"></path>
+                      <path d="M41.1217 26.032C42.5102 24.6485 43.8986 23.2649 45.2894 21.879C45.4867 21.6824 45.6841 21.4857 45.8814 21.2891C46.4171 20.7553 45.5854 19.9289 45.0498 20.4604C43.6613 21.8439 42.2729 23.2275 40.8821 24.6134C40.6847 24.81 40.4874 25.0067 40.2901 25.2033C39.7544 25.7371 40.5861 26.5634 41.1217 26.032Z" fill="white"></path>
+                    </svg>
+
+                    <span class="Dart_H5_text Dart_H5_font-4">Bir toxunuşla tozsoranı boşaldın. Təravəti qoruyun.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="section18" data-section="18" class="Dart_H5_section Dart_H5_section-18 Dart_H5_text-26">
+              <div class="Dart_H5_content-container-2 Dart_H5_top-part Dart_H5_flex Dart_H5_flex-col">
+                <div class="Dart_H5_fade-out Dart_H5_text Dart_H5_font-3 Dart_H5_text-[#575757]">Və ya sadəcə</div>
+                <div class="Dart_H5_fade-out Dart_H5_title Dart_H5_font-7">çıxarın, möhürləyin və utilizasiya edin.</div>
+              </div>
+              <div class="Dart_H5_content-container-2 Dart_H5_bottom-part Dart_H5_flex Dart_H5_flex-row Dart_H5_gap-2">
+                <div class="Dart_H5_left-card Dart_H5_card Dart_H5_flex Dart_H5_flex-col">
+                  <div class="Dart_H5_img-holder Dart_H5_offset-view Dart_H5_rounded Dart_H5_overflow-hidden">
+                    <img class="Dart_H5_fade-out" src="{{ 'Dart_H5_section-18_1.jpg'| file_img_url: 'master'   }}" alt="card" width="1392" height="1172" />
+                  </div>
+                  <span class="Dart_H5_card-title Dart_H5_font-6">Çıxararkən möhürlənmə</span>
+                  <span class="Dart_H5_card-text Dart_H5_font-4 Dart_H5_text-00">Toz torbasını çıxararkən o avtomatik möhürlənir və tozun tökülməsinin qarşısını alır.</span>
+                </div>
+
+                <div class="Dart_H5_right-card Dart_H5_card Dart_H5_flex Dart_H5_flex-col">
+                  <div class="Dart_H5_img-holder Dart_H5_offset-view Dart_H5_rounded Dart_H5_overflow-hidden">
+                    <img class="Dart_H5_fade-out" src="{{ 'Dart_H5_section-18_2.jpg'| file_img_url: 'master'   }}" alt="card" width="1392" height="1172" />
+                  </div>
+                  <span class="Dart_H5_card-title Dart_H5_font-6">Şəffaf pəncərəcik</span>
+                  <span class="Dart_H5_card-text Dart_H5_font-4 Dart_H5_text-00">Roborock H5 tozsoranındakı toz torbası şəffaf pəncərəciklə təchiz olunub ki, onun nə vaxt boşaldılmalı olduğunu biləsiniz.</span>
+                </div>
+              </div>
+            </section>
+
+            <section id="section19" data-section="19" class="Dart_H5_section Dart_H5_section-19">
+              <div class="Dart_H5_content-container-2 Dart_H5_top-part Dart_H5_flex Dart_H5_flex-row Dart_H5_justify-between">
+                <div class="Dart_H5_fade-out Dart_H5_title Dart_H5_font-7 Dart_H5_max-w-[30%]">Yuyula bilən siklon və filtrlər.</div>
+                <div class="Dart_H5_fade-out Dart_H5_text Dart_H5_font-4 Dart_H5_text-00 Dart_H5_max-w-[40%]">Ön filtr, arxa filtr və multi-siklon sistemi çıxarılıb yuyula bilər ki, bu da uzunmüddətli performansı və təmizliyi qorumağa kömək edir.</div>
+              </div>
+              <div class="Dart_H5_content-container-2 Dart_H5_bottom-part">
+                <div class="Dart_H5_img-holder Dart_H5_offset-view Dart_H5_rounded Dart_H5_overflow-hidden">
+                  <img class="Dart_H5_fade-out Dart_H5_hide-mobile" src="{{ 'Dart_H5_section-19_1.jpg'| file_img_url: 'master'   }}" alt="card" width="2800" height="1272" />
+                  <img class="Dart_H5_fade-out Dart_H5_hide-pc" src="{{ 'Dart_H5_section-19_1-m.jpg'| file_img_url: 'master'   }}" alt="card" width="702" height="612" />
+                </div>
+              </div>
+            </section>
+            <section data-section="20" class="Dart_H5_section Dart_H5_section-20">
+              <div class="Dart_H5_content-container-2 Dart_H5_top-part Dart_H5_flex Dart_H5_flex-col">
+                <div class="Dart_H5_fade-out Dart_H5_title Dart_H5_font-7">Rahat saxlama və<br/>problemsiz şarj.</div>
+              </div>
+              <div class="Dart_H5_content-container-2 Dart_H5_bottom-part Dart_H5_flex Dart_H5_flex-row Dart_H5_gap-2">
+                <div class="Dart_H5_left-card Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_flex-1">
+                  <div class="Dart_H5_img-holder Dart_H5_offset-view">
+                    <img class="Dart_H5_fade-out" src="{{ 'Dart_H5_section-20_1.jpg'| file_img_url: 'master'   }}" alt="card" width="1392" height="1172" />
+                  </div>
+                  <span class="Dart_H5_card-title Dart_H5_font-6">Divar tipli şarj dok-stansiyası</span>
+                  <span class="Dart_H5_card-text Dart_H5_font-4 Dart_H5_text-00">Bütün təmizləmə başlıqlarını divar tipli şarj dok-stansiyasında saxlayın.</span>
+                </div>
+
+                <div class="Dart_H5_right-card Dart_H5_card Dart_H5_flex Dart_H5_flex-col Dart_H5_flex-1">
+                  <div class="Dart_H5_img-holder Dart_H5_offset-view">
+                    <img class="Dart_H5_fade-out" src="{{ 'Dart_H5_section-20_2.jpg'| file_img_url: 'master'   }}" alt="card" width="1392" height="1172" />
+                  </div>
+                  <span class="Dart_H5_card-title Dart_H5_font-6">Şarj zamanı elektrik zərbəsindən qorunma</span>
+                  <span class="Dart_H5_card-text Dart_H5_font-4 Dart_H5_text-00">Təhlükəsizlik üçün, tozsoran şarj dok-stansiyasında olmadıqda elektrodlar ayrılır; hətta şarj kabeli qoşulu qalsa belə.</span>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="Dart_H5_ae-section" data-id="3">
+            <section id="section21" data-section="21" class="Dart_H5_section Dart_H5_section-21">
+              <div class="Dart_H5_content-container-3 Dart_H5_top-part Dart_H5_flex Dart_H5_flex-col">
+                <div class="Dart_H5_fade-out Dart_H5_title Dart_H5_font-7">Ölçülər</div>
+              </div>
+              <div class="Dart_H5_content-container-3 Dart_H5_bottom-part Dart_H5_flex Dart_H5_flex-row">
+                <div class="Dart_H5_left-part Dart_H5_flex Dart_H5_flex-col">
+                  <div class="Dart_H5_fade-out Dart_H5_font-7">Roborock H5</div>
+                  <div class="Dart_H5_divider"></div>
+                  <div class="Dart_H5_fade-out Dart_H5_font-4">Məhsulun ölçüləri</div>
+                  <div class="Dart_H5_fade-out Dart_H5_font-6">1135 x 250 x 243 mm</div>
+                </div>
+                <div class="Dart_H5_right-part Dart_H5_flex-1">
+                  <div class="Dart_H5_img-holder Dart_H5_rounded Dart_H5_overflow-hidden">
+                    {% case shop.locale %}
+                    {% when 'ru' %}
+                    <img class="Dart_H5_fade-out" src="{{ 'Dart_H5_section-21_1-ru.jpg'| file_img_url: 'master'   }}" alt="card" width="1568" height="926" />
+                    {% else %}
+                    <img class="Dart_H5_fade-out" src="false" alt="card" width="1568" height="926" />
+                    {% endcase %}
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <section data-section="54" class="Dart_H5_section Dart_H5_email-container">
+        <div class="Dart_H5_content-container-3 Dart_H5_text-area">
+          <!-- form元素要保留 -->
+          <section class="Dart_H5_email Dart_H5_container">
+            {% form 'customer' %} {{ form.errors | default_errors }} {% if form.posted_successfully? %}
+            <div class="Dart_H5_newsletter--form Dart_H5_py-9 Dart_H5_space-responsive">
+              <div class="Dart_H5_note Dart_H5_form-success">{{ 'general.index.subscription_success' | t }}</div>
+            </div>
+            {% else %}
+            <h2 class="Dart_H5_p-title">Xəbərlərdən xəbərdar olun</h2>
+            <p class="Dart_H5_p-desc">Məhsulun stokda olması, eksklüziv təkliflər, kampaniyalar və daha çoxu barədə bildirişlərə abunə olun.</p>
+            <div class="Dart_H5_p-input">
+              <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-{{ page.handle }}" />
+              <div class="Dart_H5_input-box" style="border: 1px solid #d6d6d6">
+                <input style="outline: none" type="email" required="" value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP" autocorrect="off" autocapitalize="off" />
+                <span class="Dart_H5_bg-primary">
+                  <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                    <span>
+                      <svg class="Dart_H5_Subscription" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                        <image class="Dart_H5_Subscription" x="0px" y="0px" width="24px" height="25px" xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC"></image>
+                      </svg>
+                    </span>
+                    <span class="Dart_H5_newsletter__submit-text--small">
+                      <span class="Dart_H5_icon Dart_H5_icon-arrow-right" aria-hidden="true"></span>
+                    </span>
+                  </button>
+                </span>
+              </div>
+            </div>
+            {% endif %} {% endform %}
+            <div class="Dart_H5_agreement">
+              <div class="Dart_H5_flex Dart_H5_items-center">
+                <a href="/pages/privacy-policy">Məxfilik siyasəti</a>
+                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"></path>
+                </svg>
+              </div>
+              <div class="Dart_H5_flex Dart_H5_items-center">
+                <a href="/pages/user-agreement">İstifadəçi razılaşması</a>
+                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"></path>
+                </svg>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section data-section="56" class="Dart_H5_section Dart_H5_notes-container">
+        <div class="Dart_H5_content-container-3 Dart_H5_flex Dart_H5_flex-col Dart_H5_items-start">
+          <p><span style='font-size:1.3em'>*</span> Şəkillər və videolar yalnız illüstrasiya məqsədlidir və cihazı dəqiq əks etdirməyə bilər.</p>
+          <p><span style='font-size:1.3em'>**</span> Roborock H5-in siklon sistemi toz torbası ilə əvəz oluna bilər. Əvəzləmə üzrə ətraflı təlimatlar üçün istifadəçi təlimatına baxın.</p>
+          <p>
+            <span>1.</span>
+            TUV Rheinland tərəfindən IEC 62885-4:2020/5.8 standartlarına uyğun olaraq sınaqdan keçirilib. Sınaqlar aksessuarlardan istifadə edilmədən, maksimal rejimdə, diametri 10 mm olan sınaq avadanlığı ilə aparılıb. Faktiki nəticələr istifadə şəraitindən asılıdır.
+          </p>
+          <p>
+            <span>2.</span>
+            TUV Rheinland tərəfindən IEC 62885-4:2020/5.11 standartlarına uyğun olaraq sınaqdan keçirilib. Sınaqlar maksimal rejimdə, ölçüsü 0,3–10 mikron olan hissəciklərin tutulması üçün aparılıb. Faktiki nəticələr istifadə şəraitindən asılıdır.
+          </p>
+          <p>
+            <span>3.</span>
+            Roborock-un daxili sınağının nəticələrinə əsasən; ekonom rejimdə 2-si-1-də yarıq fırçası ilə. Akkumulyatorun faktiki iş müddəti istifadə şəraitindən asılıdır.
+          </p>
+          <p>
+            <span>4.</span>
+            Müxtəlif səthlər üçün fırça yalnız xov hündürlüyü 2,5 sm-dən az olan xalçalarda istifadə oluna bilər. Faktiki performans istifadə şəraitindən asılıdır.
+          </p>
+          <p>
+            <span>5.</span>
+            Xalça üzərində gücün artırılması yalnız standart rejimdə əlçatandır. Bu funksiya hamar kilimlərdə və ya qısa xovlu xalçalarda işləməyə bilər. Faktiki nəticələr istifadə şəraitindən asılıdır.
+          </p>
+          <p>
+            <span>6.</span>
+            Roborock-un standart rejimdə daxili sınağının nəticələrinə əsasən. Güc artımının faktiki dəyəri istifadə şəraitindən asılıdır.
+          </p>
+          <p>
+            <span>7.</span>
+            Roborock-un standart rejimdə daxili sınağının nəticələrinə əsasən. Motorlaşdırılmış mini-fırçanın fırlanma sürəti 2500 dövr/dəq-dəkdir. Motorlaşdırılmış mini-fırçada iki zolaq neylon tük sayəsində o, dəqiqədə 5000 dəfə vurma hərəkəti edə bilir. Faktiki nəticələr istifadə şəraitindən asılıdır.
+          </p>
+          <p>
+            <span>8.</span>
+            Roborock-un GB/T4214.2-2020 standartlarına uyğun daxili sınağının nəticələrinə əsasən. Ekonom rejimdə səs səviyyəsi 68,9 dB(A)-dən çox deyil. Faktiki nəticələr istifadə şəraitindən asılıdır.
+          </p>
+        </div>
+      </section>
+    </div>
+                    
+<script defer src="{{ 'Dart_H5_main.js' | asset_url }}"></script>
+
+
+
+ {% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "header",
+        "content": "YouTube videos"
+      },
+      {
+        "type": "checkbox",
+        "id": "showVideo",
+         "label": "Show video",
+         "default": false
+      },
+      {
+        "type": "video",
+        "id": "youtobe_video",
+        "label": "Web Video"
+      },
+      {
+        "type": "text",
+        "id": "youtobe_text",
+        "label": "YouTube Hash Encoding",
+        "default": "a-XNjywpolE"
+      },
+      {
+        "type": "header",
+         "content": "Sales channels"
+      },
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Купить"
+      },
+      {
+        "type": "url",
+        "id": "live_link",
+        "label": "Live botton link"
+      },
+      {
+        "type": "text",
+        "id": "btn_text1",
+        "label": "compare btn text 1",
+        "default": "Скоро"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase1",
+        "label": "compare btn 1 open purchase",
+        "default": false
+      },
+      {
+        "type": "url",
+        "id": "btn_link1",
+        "label": "btn link1"
+      },
+      {
+        "type": "text",
+        "id": "btn_text2",
+        "label": "compare btn text 2",
+        "default": "Скоро"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase2",
+        "label": "compare btn 2 open purchase",
+        "default": false
+      },
+      {
+        "type": "url",
+        "id": "btn_link2",
+        "label": "btn link2"
+      },
+      {
+        "type": "text",
+        "id": "btn_text3",
+        "label": "compare btn text 3",
+        "default": "Скоро" },
+      {
+        "type": "checkbox",
+        "id": "open_purchase3",
+        "label": "compare btn 3 open purchase",
+        "default": false
+      },
+      {
+        "type": "url",
+        "id": "btn_link3",
+        "label": "btn link3"
+      },
+      {
+        "type": "header",
+        "content": "Recommend product"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+      },
+      {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          },
+          {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          },
+          {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          },
+          {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          },
+          {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          },
+          {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          },
+          {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          },
+          {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          },
+          {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          },
+          {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          },
+          {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      }
+    ]
+  }
+ {% endschema %}

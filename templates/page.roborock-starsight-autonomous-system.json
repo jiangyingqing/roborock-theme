@@ -1,0 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-3d-tof": {
+      "type": "roborock-3d-tof",
+      "settings": {
+        "learn_more_url": "https://sg.roborock.com/pages/roborock-qrevo-slim",
+        "indexVideo": true,
+        "section3Video": true
+      }
+    }
+  },
+  "order": [
+    "roborock-3d-tof"
+  ]
+}

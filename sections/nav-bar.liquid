@@ -1,0 +1,522 @@
+{% comment %} 注，class名称在banner中有引用，修改需同步 {% endcomment %}
+<nav id="{{ section.id }}" class="ro-site-navbar" role="navigation" aria-label="{{ 'nav_bar.navigation_label' | t }}">
+  <div class="nav-left">
+    <!-- 移动端菜单开关按钮 -->
+    <button type="button" class="navbar-toggle" aria-label="{{ 'nav_bar.toggle_button' | t }}" aria-controls="{{ section.id }}-menu" aria-hidden="true">
+      <span class="ro-close" aria-hidden="true">{{ 'ro_menu.svg' | inline_asset_content }}</span>
+      <span class="ro-open" aria-hidden="true">{{ 'ro_close_regular_L_24_Black.svg' | inline_asset_content }}</span>
+    </button>
+
+    {% render 'home-link' %}
+  </div>
+
+  <ul class="nav-main" id="{{ section.id }}-menu" aria-label="{{ 'nav_bar.menu_label' | t }}" role="menubar">
+    {% content_for 'blocks' %}
+  </ul>
+
+  <!-- 固定导航 -->
+  <div class="nav-right">
+    <!-- 商城链接 -->
+    {% if section.settings.show_store_link %}
+      {% assign store_link_label = 'nav_bar.store_link_label' | t %}
+      {% render 'link', class: 'store-link GA4-shop', theme: 'brand', size: 'm', url: section.settings.store_link, label: store_link_label, asset_icon: 'ro_store.svg' %}
+    {% endif %}
+
+    <!-- 搜索功能 -->
+    {% if section.settings.showSearch %}
+      {% render 'search' %}
+    {% endif %}
+
+    {% if section.settings.showBuyInShopify %}
+      <!-- 用户中心链接 -->
+      {% render 'user-link' %}
+
+      <!-- 购物车链接 -->
+      {% comment %} {% render 'cart-link' %} {% endcomment %}
+    {% endif %}
+  </div>
+</nav>
+
+{% stylesheet %}
+  .ro-site-navbar {
+    position: relative;
+    height: var(--navbar-height);
+    padding: 0 var(--outer-margin-x);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: .5px solid var(--border-color);
+  }
+
+  /* 透明模式，在主banner内设置 */
+  .ro-site-navbar.transparent {
+    background: none;
+    border-bottom: none;
+  }
+
+  .ro-site-navbar.white,
+  .ro-site-navbar.opened,
+  .ro-site-navbar:hover,
+  .ro-site-navbar:focus-within {
+    --navbar-text-color: var(--main-color);
+    --navbar-logo-color: var(--second-color);
+
+    background: #fff;
+    border-bottom: .5px solid var(--border-color);
+  }
+
+  .ro-site-navbar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ro-site-navbar .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* 移动端菜单开关按钮 */
+  .navbar-toggle {
+    display: none;
+  }
+
+  .ro-site-navbar .nav-main {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    list-style-type: none;
+  }
+
+  .ro-site-navbar .nav-menu-toggle,
+  .ro-site-navbar .nav-link {
+    position: relative;
+    padding: 0 12px;
+    height: 48px;
+    color: var(--navbar-text-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    background: none;
+    border: none;
+    text-decoration: none;
+    vertical-align: middle;
+  }
+
+  .nav-main .nav-menu > .nav-submenu {
+    display: none;
+  }
+
+  .ro-site-navbar .nav-menu-toggle svg {
+    display: none;
+    color: var(--main-color);
+  }
+
+  .ro-site-navbar .nav-right {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    list-style-type: none;
+  }
+
+  .ro-site-navbar .nav-right a {
+    color: var(--navbar-text-color);
+  }
+
+  .ro-site-navbar .nav-right .store-link {
+    gap: 6px;
+    color: #fff;
+  }
+
+  .ro-site-navbar .store-link .icon {
+    height: 20px !important;
+  }
+
+  /* pc端 */
+  @media (min-width: 1184px) {
+    /* 菜单panel展开效果 */
+    .nav-main > .nav-menu.opened > .nav-submenu {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      padding: 80px var(--outer-margin-x) 24px;
+      background-color: #fff;
+      z-index: -1;
+    }
+
+    /* 黑色遮罩层 */
+    .nav-main > .nav-menu.opened::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      background-color: rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+
+    /* 分割线 */
+    .nav-main > .nav-menu > .nav-submenu::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: var(--navbar-height);
+      width: 100%;
+      border-bottom: .5px solid var(--border-color);
+      /* 与导航栏未展开时的边框完全对齐 */
+      transform: translateY(-100%);
+    }
+
+    .ro-site-navbar .nav-link:hover,
+    .ro-site-navbar .nav-menu-toggle:hover,
+    .ro-site-navbar .nav-menu.opened > .nav-menu-toggle {
+      --navbar-text-color: var(--brand-color);
+    }
+
+    .ro-site-navbar .nav-submenu .nav-link:hover {
+      text-decoration-line: underline;
+      text-underline-position: from-font;
+      color: var(--main-color);
+    }
+  
+    /* 一级菜单聚焦时显示箭头 */
+    .ro-site-navbar .nav-menu.l1 > .nav-menu-toggle {
+      width: 8px;
+      padding: 0;
+      margin-left: -8px;
+      pointer-events: none;
+    }
+    
+    /* PC端不显示文字 */
+    .ro-site-navbar .nav-menu.l1 > .nav-menu-toggle span {
+      display: none;
+    }
+    
+    .ro-site-navbar .nav-menu.l1 > .nav-menu-toggle svg {
+      display: block;
+      visibility: hidden;
+      transform: rotate(90deg);
+    }
+    
+    .ro-site-navbar .nav-menu.l1 > .nav-menu-toggle:focus-visible svg {
+      visibility: visible;
+    }
+  }
+
+  /* 移动及Pad端样式适配 */
+  @media (max-width: 1183px) {
+    .ro-site-navbar {
+      padding: 0 22px;
+      gap: 0;
+    }
+
+    .ro-site-navbar .nav-left {
+      gap: 18px;
+    }
+
+    .ro-site-navbar .nav-right {
+      gap: 20px;
+    }
+
+    .navbar-toggle {
+      display: inline-block;
+      color: var(--navbar-text-color);
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .navbar-toggle .ro-close {
+      display: inline;
+    }
+
+    .navbar-toggle .ro-open {
+      display: none;
+    }
+
+    .ro-site-navbar.opened .navbar-toggle .ro-close {
+      display: none;
+    }
+
+    .ro-site-navbar.opened .navbar-toggle .ro-open {
+      display: inline;
+    }
+
+    .ro-site-navbar .nav-main {
+      display: none;
+    }
+
+    .ro-site-navbar.opened .nav-main {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: var(--navbar-height);
+      width: 100%;
+      /* 由于顶部有消息栏，为实现铺满屏幕效果，需通过JS监控header高度，动态设置当前区域height */
+      height: auto;
+      padding: 0 var(--margin-x) 24px;
+      background: #fff;
+      overflow: auto;
+    }
+
+    .ro-site-navbar .nav-main > li {
+      border-bottom: 0.5px solid var(--border-color);
+    }
+
+    .ro-site-navbar .nav-link,
+    .ro-site-navbar .nav-menu-toggle {
+      height: 56px;
+      width: 100%;
+      padding: 0;
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 500;
+    }
+
+    /* 一级导航含子菜单时，仅展示开关按钮，不展示链接 */
+    .ro-site-navbar .nav-menu.l1 > .nav-link:not(:only-child) {
+      display: none;
+    }
+
+    .ro-site-navbar .nav-menu-toggle svg {
+      display: inline-block;
+      transition: transform 0.35s ease
+    }
+
+    .ro-site-navbar .nav-menu-toggle[aria-expanded="true"] svg {
+      transform: rotate(90deg);
+    }
+
+    .ro-site-navbar .store-link .icon {
+      display: none;
+    }
+  
+    .ro-site-navbar .nav-menu.opened > .nav-submenu {
+      display: block;
+    }
+
+    .ro-site-navbar .nav-menu.opened:not(:has(.nav-menu.opened)) > .nav-menu-toggle {
+      color: var(--brand-color);
+      font-weight: 600;
+    }
+  }
+{% endstylesheet %}
+
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.getElementById('{{ section.id }}');
+    const navMain = root.querySelector('.nav-main');
+
+    if (isPhone() || isPad()) {
+      // 移动端菜单开关
+      setupNavbarToggle();
+
+      // 监听导航栏位置变化，动态设置菜单展开时的高度，实现铺满屏幕效果
+      autoUpdateNavMainHeight();
+    } else {
+      autoShrinkLogoWhenOverflow();
+    }
+
+    // 注册菜单切换事件
+    setupMenuToggle();
+
+    // 初始化滚动监听
+    setupScrollHandler();
+
+    // 处理滚动事件，根据滚动位置切换navbar样式
+    function setupScrollHandler() {
+      let isWhite = false;
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY === 0) {
+          root.classList.remove('white')
+        } else if (!isWhite) {
+          root.classList.add('white');
+        }
+
+        isWhite = window.scrollY > 0;
+      });
+    }
+
+    // 移动端菜单开关
+    function setupNavbarToggle() {
+      // 监听 navbar-toggle 的点击事件
+      const navbarToggle = root.querySelector('.navbar-toggle');
+      
+      if (navbarToggle && navMain) {
+        navbarToggle.setAttribute('aria-hidden', 'false');
+        navbarToggle.setAttribute('aria-expanded', 'false');
+        navMain.setAttribute('aria-hidden', 'true');
+        
+        navbarToggle.addEventListener('click', () => {
+          const isOpen = root.classList.toggle('opened');
+
+          navbarToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          navMain.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
+          document.body.style.overflow = isOpen ? 'hidden' : ''; // 防止背景滚动
+        });
+      }
+    }
+
+    // 导航栏内容溢出时，移除logo的文字部分以扩大显示空间
+    function autoShrinkLogoWhenOverflow() {
+      let timer = null;
+
+      const observer = new ResizeObserver(() => {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+          if (root.clientWidth < root.scrollWidth) {
+            // 溢出时，隐藏图标
+            root.querySelector('.home-link').classList.add('hide-text');
+            // 取消监听，不支持宽度变大时重新显示logo文字，因计算繁琐，没有必要
+            observer.disconnect();
+          }
+        }, 100);
+      });
+
+      observer.observe(root);
+    }
+  
+    function autoUpdateNavMainHeight() {
+      const updateHeight = (rect) => navMain.style.height = `${window.innerHeight - rect.height}px`;
+
+      // 注：这里耦合了外部的dom结构，但这是目前能想到的耦合最小的方法
+      const header = document.querySelector('.page-header');
+
+      // 初始化主菜单展开高度
+      updateHeight(header.getBoundingClientRect());
+
+      // 监听菜单栏位置变化，动态更新主菜单展开高度
+      const observer = new ResizeObserver(([entry]) => updateHeight(entry.contentRect));
+      observer.observe(header);
+    }
+
+    // 菜单切换
+    function setupMenuToggle() {
+      const menuToggles = root.querySelectorAll('.nav-menu-toggle');
+
+      menuToggles.forEach(toggle => {
+        const menu = toggle.parentElement;
+
+        // 设置初始状态
+        toggle.setAttribute('aria-expanded', 'false');
+
+        // 监听点击事件
+        toggle.addEventListener('click', () => {
+          // pc端只有一级菜单可点击 
+          if (isPad() || isPhone() || isTopMenu(menu)) {
+            toggleMenu(menu)
+          }
+        });
+
+        // PC端监听hover事件
+        if (isPc()) {
+          // 鼠标进入
+          menu.addEventListener('mouseenter', () => toggleMenu(menu, true));
+
+          if (isTopMenu(menu)) {
+            // 一级菜单鼠标离开时关闭菜单
+            menu.addEventListener('mouseleave', () => toggleMenu(menu, false));
+            // 监听焦点离开，关闭菜单
+            menu.addEventListener('focusout', (e) => {
+              if (e.relatedTarget && !menu.contains(e.relatedTarget)) {
+                toggleMenu(menu, false);
+              }
+            });
+          } else {
+            menu.addEventListener('focusin', () => toggleMenu(menu, true));
+          }
+        }
+      });
+    }
+
+    function toggleMenu(menu, isOpen) {
+      const toggle = menu.querySelector('.nav-menu-toggle');
+
+      isOpen = menu.classList.toggle('opened', isOpen);
+      toggle?.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+      if (isOpen) {
+        // 关闭同级已打开的菜单
+        closeOthers(menu);
+
+        // PC端默认展开第一个子菜单
+        if (isPc() && isTopMenu(menu)) {
+          const submenu = menu.querySelector('.nav-menu');
+
+          if (submenu) {
+            toggleMenu(submenu, true);
+          }
+        }
+      }
+    }
+
+    function closeOthers(menu) {
+      // 查询同级展开的菜单
+      const openedMenuList = menu.parentElement.querySelectorAll('& > .opened');
+
+      openedMenuList.forEach(openedMenu => {
+        if (openedMenu !== menu) {
+          toggleMenu(openedMenu, false)
+        }
+      });
+    }
+
+    // 是否是一级菜单
+    function isTopMenu(menu) {
+      return menu.classList.contains('l1');
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "导航栏",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "showSearch",
+      "label": "是否展示搜索按钮",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "showBuyInShopify",
+      "label": "show Buy In Shopify",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_store_link",
+      "label": "是否展示商城链接",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "store_link",
+      "label": "商城链接",
+      "default": "/pages/roborock-store"
+    }
+  ],
+  "blocks": [{
+    "type": "_nav-prod-category"
+  },{
+    "type": "_nav-menu"
+  }]
+}
+{% endschema %}

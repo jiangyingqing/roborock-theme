@@ -1,0 +1,33 @@
+{% layout 'bootstrap' %}
+{% section 'saleschannel' %}
+{% section 'roborock-s7' %}
+{% section 'subscription-popup' %}
+{% include 'back-to-top' %}
+
+<!--产品页Breadcrumb-->
+<script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Roborock",
+          "item": "{{ shop.url }}"
+  }, {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Products",
+          "item": "{{ shop.url }}/pages/robot-vacuum-cleaner"
+  }, {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Roborock S7",
+          "item": "{{ shop.url }}/pages/roborock-s7"
+  }
+      ]
+    }</script>
+{% if shop.domain != 'global.roborock.com' %}
+  {% include 'ga4-data-layer' %}
+{% endif %}

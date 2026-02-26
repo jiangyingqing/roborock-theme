@@ -1,0 +1,195 @@
+<section class="w-full bg-white relative z-surface">
+  <div class="container-footer px-lg z-raised">
+    <ul class="as-nav list-reset text-accents-light text-footnotes flex justify-around sm:justify-start">
+      <li data-index=0 class="py-md cursor-pointer sm:mr-gutter-double leading-tight">
+        <a href='/blogs/news' class='link-reset text-accents-light h-full block'>All</a>
+      </li>
+      <li data-index=1 class="py-md cursor-pointer sm:mr-gutter-double sm:ml-gutter leading-tight">
+        <a href='/blogs/news?news' class='link-reset text-accents-light h-full block hover-link'>Press Release</a>
+      </li>
+      <li data-index=1 class="py-md cursor-pointer sm:mr-gutter-double sm:ml-gutter leading-tight">
+        <a href='/blogs/news/tagged/media-coverage' class='link-reset text-accents-light h-full block hover-link-out'>Media Coverage</a>
+      </li>
+    </ul>
+  </div>
+</section>
+{% capture blogtitle %}
+  {{ link.url | split: '?' | last }}
+{% endcapture %}
+<div data-id='{{blogtitle}}'></div>
+<div data-id='{{blog.url}}'></div>
+<div data-id='{{request.path}}'></div>
+<div data-id='{{request.host}}'></div>
+{% for block in section.blocks %}
+  {% if block.type == 'blog-type' and block.settings.handle == blogtitle %}
+    {% paginate blogs[block.settings.handle].articles by 6 %}
+      <section style="padding-bottom: 58px" class="container-footer text-accents font-header px-sm py-lg-double">
+        <div class="flex flex-wrap justify-center event-md:justify-between">
+          {% for article in blogs[block.settings.handle].articles %}
+            <div class="bg-white mb-lg as-event-icon" style="width: 480px;">
+              {% if article.image %}
+                {%- assign img_url = article.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                {%- capture wrapper_id -%}ArticleImageWrapper--{{ article.image.id }}{%- endcapture -%}
+                {%- capture img_id -%}ArticleImage--{{ article.image.id }}{%- endcapture -%}
+                {% include 'image-style' with image: article.image, width: 970, height: 1024, small_style: false, wrapper_id: wrapper_id, img_id: img_id %}
+                {% if article.tags contains 'Media Coverage' %}
+                <a class="article-link" href="{{article.excerpt}}" target="_blank" rel="nofollow">
+                {% else %}
+                <a class="article-link" href="{{article.url}}">
+                {% endif %}
+                  <img id="{{ img_id }}"
+                    class="img w-full m-auto lazyload"
+                    src="{{ article.image | img_url: '300x300' }}"
+                    data-src="{{ img_url }}"
+                    data-srcset="{{ article.image | img_url: '480x' }} 1x, {{ article.image | img_url: '960x' }} 2x"
+                    data-aspectratio="{{ article.image.aspect_ratio }}"
+                    data-sizes="auto"
+                    alt="{{ article.title | escape }}"
+                    itemprop="image">
+                </a>        
+              {% endif %}
+              <div class="px-gutter py-lg flex flex-col justify-between text-footnotes">
+                <p class="font-medium">
+                  {% for tag in article.tags %}
+                    {% assign _tag = tag | strip | downcase %}
+                    {% if _tag == 'press release' %}
+                      <span style="color: #44B2DC;">{{ tag | strip }}</span>
+                    {% elsif _tag == 'media coverage' %}
+                      <span style="color: #C89F6C;">{{ tag | strip }}</span>
+                    {% endif %}
+                  {% endfor %}
+                </p>
+                <div class="mt-sm flex flex-col justify-between" style="min-height:123px;">
+                  <p class="text-accents text-h6 font-header leading-tighter">{{ article.title }}</p>
+                  <div class="flex justify-between h-24" style='margin-top: 29px;'>
+                    <p class="text-accents-light font-medium">{{ article.published_at | date: format: 'month_day_year' }}</p>
+                    {% for tag in article.tags %}
+                      {% assign _tag = tag | strip | downcase %}
+                      {% if _tag == 'press release' %}
+                      {% elsif _tag == 'media coverage' %}
+                        <a class="article-link" href="{{article.excerpt}}" target="_blank">
+                          <img class=" lazyload w-24 h-24 mt-xs hidden as-event-img" 
+                          src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" 
+                          data-srcset="{{ 'logo-icon.png' | asset_img_url: '50x' }} 1x, {{ 'logo-icon.png' | asset_img_url: '100x' }} 2x"  alt="">
+                        </a>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+          
+        </div>
+        <div class="w-full relative">
+          <div class="container-footer justify-between w-full sm:w-500 my-lg flex">
+            <a href="{{ paginate.previous.url }}" class="link-reset w-40 h-40 bg-white flex justify-center items-center rounded-full font-caption text-accents">
+              <i class="ico inline-block ico-keyboard_arrow_left1" style="margin-top: 6px; font-size: 26px;"></i>
+            </a>
+            <div class='items-center font-caption text-accents flex'>
+              <span>{{paginate.current_page}}</span>/<span></span>{{ paginate.pages }}</span>
+            </div>
+            <a href="{{ paginate.next.url }}" class="link-reset w-40 h-40 bg-white flex justify-center items-center rounded-full font-caption text-accents">
+              <i class="ico inline-block ico-keyboard_arrow_right1" style="margin-top: 6px; font-size: 26px;"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    {% endpaginate %}
+  {% endif %}
+{% endfor %}
+
+
+{% paginate blogs[press-release].articles by 6 %}
+<section style="padding-bottom: 58px" class="container-footer text-accents font-header px-sm py-lg-double">
+  <div class="flex flex-wrap justify-center event-md:justify-between">
+    {% for article in blogs[press-release].articles %}
+      <div class="bg-white mb-lg as-event-icon" style="width: 480px;">
+        {% if article.image %}
+          {%- assign img_url = article.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+          {%- capture wrapper_id -%}ArticleImageWrapper--{{ article.image.id }}{%- endcapture -%}
+          {%- capture img_id -%}ArticleImage--{{ article.image.id }}{%- endcapture -%}
+          {% include 'image-style' with image: article.image, width: 970, height: 1024, small_style: false, wrapper_id: wrapper_id, img_id: img_id %}
+          {% if article.tags contains 'Media Coverage' %}
+          <a class="article-link" href="{{article.excerpt}}" target="_blank" rel="nofollow">
+          {% else %}
+          <a class="article-link" href="{{article.url}}">
+          {% endif %}
+            <img id="{{ img_id }}"
+              class="img w-full m-auto lazyload"
+              src="{{ article.image | img_url: '300x300' }}"
+              data-src="{{ img_url }}"
+              data-srcset="{{ article.image | img_url: '480x' }} 1x, {{ article.image | img_url: '960x' }} 2x"
+              data-aspectratio="{{ article.image.aspect_ratio }}"
+              data-sizes="auto"
+              alt="{{ article.title | escape }}"
+              itemprop="image">
+          </a>        
+        {% endif %}
+        <div class="px-gutter py-lg flex flex-col justify-between text-footnotes">
+          <p class="font-medium">
+            {% for tag in article.tags %}
+              {% assign _tag = tag | strip | downcase %}
+              {% if _tag == 'press release' %}
+                <span style="color: #44B2DC;">{{ tag | strip }}</span>
+              {% elsif _tag == 'media coverage' %}
+                <span style="color: #C89F6C;">{{ tag | strip }}</span>
+              {% endif %}
+            {% endfor %}
+          </p>
+          <div class="mt-sm flex flex-col justify-between" style="min-height:123px;">
+            <p class="text-accents text-h6 font-header leading-tighter">{{ article.title }}</p>
+            <div class="flex justify-between h-24" style='margin-top: 29px;'>
+              <p class="text-accents-light font-medium">{{ article.published_at | date: format: 'month_day_year' }}</p>
+              {% for tag in article.tags %}
+                {% assign _tag = tag | strip | downcase %}
+                {% if _tag == 'press release' %}
+                {% elsif _tag == 'media coverage' %}
+                  <a class="article-link" href="{{article.excerpt}}" target="_blank">
+                    <img class=" lazyload w-24 h-24 mt-xs hidden as-event-img" 
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" 
+                    data-srcset="{{ 'logo-icon.png' | asset_img_url: '50x' }} 1x, {{ 'logo-icon.png' | asset_img_url: '100x' }} 2x"  alt="">
+                  </a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    
+  </div>
+  <div class="w-full relative">
+    <div class="container-footer justify-between w-full sm:w-500 my-lg flex">
+      <a href="{{ paginate.previous.url }}" class="link-reset w-40 h-40 bg-white flex justify-center items-center rounded-full font-caption text-accents">
+        <i class="ico inline-block ico-keyboard_arrow_left1" style="margin-top: 6px; font-size: 26px;"></i>
+      </a>
+      <div class='items-center font-caption text-accents flex'>
+        <span>{{paginate.current_page}}</span>/<span></span>{{ paginate.pages }}</span>
+      </div>
+      <a href="{{ paginate.next.url }}" class="link-reset w-40 h-40 bg-white flex justify-center items-center rounded-full font-caption text-accents">
+        <i class="ico inline-block ico-keyboard_arrow_right1" style="margin-top: 6px; font-size: 26px;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+{% endpaginate %}
+
+{% schema %}
+  {
+    "name": "blogs",
+    "blocks": [
+      {
+        "type": "blog-type",
+        "name": "Blog Type",
+        "settings": [
+          {
+            "type": "text",
+            "id": "handle",
+            "label": "Blog Title"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

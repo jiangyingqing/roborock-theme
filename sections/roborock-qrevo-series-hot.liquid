@@ -1,0 +1,1574 @@
+{% render 'recommend-product' %}
+
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<link href="{{ 'Qrevo_Series_hot_main.css' | asset_url }}" rel="stylesheet">
+<script defer="defer" src="{{ 'Qrevo_Series_hot_main.js' | asset_url }}"></script>
+
+<!-- 可能会碰到不同国家使用不同资源的情况，注入一下language变量，与全局变量LANGUAGE一致 -->
+{% assign language = shop.locale | default:'en' %}
+<div class="Qrevo_Series_hot_main-page">
+  <div class="Qrevo_Series_hot_product-container">
+    <section data-section="1" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-first">
+      <div class="Qrevo_Series_hot_kv-box">
+        <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section1_web_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_hot_bigimg Qrevo_Series_hot_EQ-PC" />
+        <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section1_mob_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_hot_bigimg Qrevo_Series_hot_EQ-MOB" />
+      </div>
+
+      <!-- 文案 -->
+      <div class="Qrevo_Series_hot_text-area">
+        <h1 class="Qrevo_Series_hot_section1-title Qrevo_Series_hot_font-anton">Roborock Qrevo C Pro</h1>
+        <h2 class="Qrevo_Series_hot_section1-keyword Qrevo_Series_hot_font-light">Уверенная мощь, неоспоримое удобство</h2>
+
+        <!-- 按钮 -->
+        <div class="Qrevo_Series_hot_section1-btnbox">
+          {% if section.settings.showSubscription %}
+          <p id="product_subscription_b" class="Qrevo_Series_hot_subscribe Qrevo_Series_hot_font-bold">
+            <svg width="22" height="17" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 0.950195H3C1.34315 0.950195 0 2.29334 0 3.9502V13.9502C0 15.607 1.34315 16.9502 3 16.9502H19C20.6569 16.9502 22 15.607 22 13.9502V3.9502C22 2.29334 20.6569 0.950195 19 0.950195Z" fill="#DA162B"/>
+              <path d="M3 6.9502L10.65 9.8202C10.88 9.9002 11.13 9.9002 11.35 9.8202L19 6.9502" stroke="white" stroke-width="2"/>
+            </svg>  
+            {{ 'general.index.subscribe' | t }}
+          </p>
+          {% endif %}
+          {% if section.settings.showPurchase %}
+          <button class="Qrevo_Series_hot_purchase-btn Qrevo_Series_hot_font-bold" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+            {{ 'general.index.buy_now' | t }}
+          </button>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section data-section="2" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-second">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <div class="Qrevo_Series_hot_txt-intro Qrevo_Series_hot_gsap-word-by-word Qrevo_Series_hot_font-bold">Встречайте новые мощные инструменты для уборки — Roborock Qrevo C Pro. Устройства этой серии отличаются внушительной мощностью всасывания 18 500 Па<sup>1</sup>, позволяют избежать наматывания волос и шерсти на щетку благодаря двойной системе защиты от наматывания и идеально впишутся в ваш распорядок дня. При использовании устройств серии с многофункциональной док-станцией, системой обхода препятствий и удобным управлением в приложении поддерживать порядок в доме будет проще простого.</div>
+
+        {% if section.settings.showYoutubeVideo %}
+        <div class="Qrevo_Series_hot_video-box">
+          <video aria-label="This is a video" class="Qrevo_Series_hot_full-width Qrevo_Series_hot_full-height" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'Qrevo_Series_hot_Section3_video.mp4' | file_url   }}"/>
+          </video>
+
+          <svg class="Qrevo_Series_hot_btn-play" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M61.5498 31.6201C61.5498 47.9247 48.2906 61.1524 31.9219 61.1524C15.5531 61.1524 2.29395 47.9247 2.29395 31.6201C2.29395 15.3156 15.5531 2.08789 31.9219 2.08789C48.2906 2.08789 61.5498 15.3156 61.5498 31.6201Z" stroke="white" stroke-width="4"/>
+            <path d="M42.462 31.6232L26.648 43.3265L26.648 19.9199L42.462 31.6232Z" fill="white"/>
+          </svg>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section data-section="3" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-third">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <!-- 卡片 -->
+        <div class="Qrevo_Series_hot_cards-holder">
+          <!-- 1 -->
+          <a role="button" href="#section-sixth" class="Qrevo_Series_hot_fadein-up">
+            <div class="Qrevo_Series_hot_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_mob_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_hot_content">
+              <p class="Qrevo_Series_hot_font-bold">Система HyperForce® с мощностью всасывания 18 500 Па</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 2 -->
+          <a role="button" href="#section-ninth" class="Qrevo_Series_hot_fadein-up">
+            <div class="Qrevo_Series_hot_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_web_image2.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_mob_image2.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_hot_content">
+              <p class="Qrevo_Series_hot_font-bold">Система Reactive Tech для <br>обхода препятствий</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 3 -->
+          <a role="button" href="#section-tenth" class="Qrevo_Series_hot_fadein-up">
+            <div class="Qrevo_Series_hot_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_web_image3.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_mob_image3.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_hot_content">
+              <p class="Qrevo_Series_hot_font-bold">Промывка салфетки <br>в горячей воде</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 4 -->
+          <a role="button" href="#section-seventh" class="Qrevo_Series_hot_fadein-up">
+            <div class="Qrevo_Series_hot_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_web_image4.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_mob_image4.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_hot_content">
+              <p class="Qrevo_Series_hot_font-bold">Система влажной уборки по контуру FlexiArm®</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 5 -->
+          <a role="button" href="#section-forth" class="Qrevo_Series_hot_fadein-up">
+            <div class="Qrevo_Series_hot_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_web_image5.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_mob_image5.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_hot_content">
+              <p class="Qrevo_Series_hot_font-bold">Двойная система защиты от наматывания</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 6 -->
+          <a role="button" href="#section-fourteenth" class="Qrevo_Series_hot_fadein-up">
+            <div class="Qrevo_Series_hot_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_web_image6.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section2_mob_image6.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_hot_content">
+              <p class="Qrevo_Series_hot_font-bold">Простое управление <br>в приложении<sup>2</sup></p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- 全家福大图 -->
+        {% if section.settings.showFamilyImage %}
+        <div class="Qrevo_Series_hot_family-wrap Qrevo_Series_hot_fadein-up Qrevo_Series_hot_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section3_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img" />
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section data-section="4" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-forth" id="section-forth">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Уборка без наматывания мусора. Двойная защита.<sup>3,5</sup></h2>
+        <h3 class="Qrevo_Series_hot_mb-20 Qrevo_Series_hot_fadein-up"><span class="Qrevo_Series_hot_section-subtitle">Основная щетка DuoDivide®</span></h3>
+        <p class="Qrevo_Series_hot_section-desc Qrevo_Series_hot_fadein-up">Щетка в шерсти и волосах? Не переживайте! Благодаря двум параллельным роликам с короткой щетиной и спиральным лезвиям щетка DuoDivide® легко и эффективно направляет волосы и шерсть к центру отверстия контейнера для сбора пыли. Это позволяет избежать наматывания и засоров и гарантирует непревзойденную чистоту ваших полов, на которых теперь не будет ни пылинки!</p>
+
+        <div class="Qrevo_Series_hot_sign-box Qrevo_Series_hot_fadein-up">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section4_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_sign1" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section4_sign2.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_sign2" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section4_sign3.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_sign3" />
+        </div>
+
+        <div class="Qrevo_Series_hot_image-box Qrevo_Series_hot_fadein-up Qrevo_Series_hot_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section4_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img" />
+        </div>
+        <div class="Qrevo_Series_hot_data-box Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_item Qrevo_Series_hot_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section4_web_image2.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_full-width Qrevo_Series_hot_full-height" />
+          </div>
+          <div class="Qrevo_Series_hot_item">
+            <p class="Qrevo_Series_hot_font-bold">0%</p>
+            <span class="Qrevo_Series_hot_font-regular">Наматывание волос и шерсти<sup>3</sup></span>
+          </div>
+          <div class="Qrevo_Series_hot_item">
+            <p class="Qrevo_Series_hot_font-bold">100%</p>
+            <span class="Qrevo_Series_hot_font-regular">Уборка волос и шерсти<sup>4</sup></span>
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section4_web_image4.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="5" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-fifth">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h3 class="Qrevo_Series_hot_mb-20 Qrevo_Series_hot_fadein-up"><span class="Qrevo_Series_hot_section-subtitle">Боковая щетка с защитой от наматывания</span></h3>
+        <p class="Qrevo_Series_hot_section-desc Qrevo_Series_hot_fadein-up">Благодаря инновационной дугообразной асимметричной конструкции, боковая щетка с защитой от наматывания использует центробежную силу в своих интересах. Это уникальное решение позволяет плавно направлять волосы к кончикам щетинок, облегчая очистку.</p>
+        <div class="Qrevo_Series_hot_image-box Qrevo_Series_hot_fadein-up Qrevo_Series_hot_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section5_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img" />
+        </div>
+        <div class="Qrevo_Series_hot_data-box Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_item Qrevo_Series_hot_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section5_web_image2.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_full-width Qrevo_Series_hot_full-height" />
+          </div>
+          <div class="Qrevo_Series_hot_item">
+            <p class="Qrevo_Series_hot_font-bold">0%</p>
+            <span class="Qrevo_Series_hot_font-regular">Наматывание волос и шерсти<sup>5</sup></span>
+          </div>
+          <div class="Qrevo_Series_hot_item">
+            <div>
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section5_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img-sign1" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section5_sign2.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img-sign2" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="6" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-sixth" id="section-sixth">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h3 class="Qrevo_Series_hot_mb-20 Qrevo_Series_hot_fadein-up"><span class="Qrevo_Series_hot_section-subtitle">Система HyperForce® с мощностью всасывания 18 500 Па<sup>1</sup></span></h3>
+        <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Тщательная уборка без усилий</h2>
+        <div class="Qrevo_Series_hot_image-box Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_left Qrevo_Series_hot_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section6_web_image1.png' | file_img_url: 'master' }}" />
+          </div>
+          <div class="Qrevo_Series_hot_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section6_web_image2.png' | file_img_url: 'master' }}" />
+
+            <div class="Qrevo_Series_hot_data-box">
+              <p class="Qrevo_Series_hot_font-anton"><span class="Qrevo_Series_hot_number">0</span><span class="Qrevo_Series_hot_unit"> Па</span></p>
+              <span class="Qrevo_Series_hot_desc Qrevo_Series_hot_font-regular">Система HyperForce®</span>
+            </div>
+          </div>
+        </div>
+        <p class="Qrevo_Series_hot_section-desc Qrevo_Series_hot_fadein-up">Испытайте невероятную силу уборки пылесоса с системой HyperForce® и мощностью всасывания 18 500 Па. Это устройство эффективно удалит глубоко въевшуюся грязь и пыль как с ковров, так и с твердого напольного покрытия, гарантируя безупречную чистоту при каждом использовании.</p>
+      </div>
+    </section>
+
+    <section data-section="7" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-seventh" id="section-seventh">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h3 class="Qrevo_Series_hot_mb-20 Qrevo_Series_hot_fadein-up"><span class="Qrevo_Series_hot_section-subtitle">Система влажной уборки по контуру FlexiArm®</span></h3>
+        <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Влажная уборка: больше, чище, эффективнее</h2>
+        <div class="Qrevo_Series_hot_image-box Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_left">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section7_web_image2.png' | file_img_url: 'master' }}" />
+            <div class="Qrevo_Series_hot_data-box">
+              <div class="Qrevo_Series_hot_item">
+                <p class="Qrevo_Series_hot_font-anton">
+                  <span class="Qrevo_Series_hot_number">1,85</span><span class="Qrevo_Series_hot_unit">мм</span>
+                </p>
+                <span class="Qrevo_Series_hot_desc Qrevo_Series_hot_font-regular">пропуск по контуру (макс.)<sup>6</sup></span>
+              </div>
+              <div class="Qrevo_Series_hot_item">
+                <p class="Qrevo_Series_hot_font-anton">
+                  {% if language == 'tr' %}
+                  <span class="Qrevo_Series_hot_unit">%</span><span class="Qrevo_Series_hot_number">98.80</span>
+                  {% else %}
+                  <span class="Qrevo_Series_hot_number">98.80</span><span class="Qrevo_Series_hot_unit">%</span>
+                  {% endif %}
+                </p>
+                <span class="Qrevo_Series_hot_desc Qrevo_Series_hot_font-regular">площадь уборки по контуру6<sup>6</sup></span>
+              </div>
+            </div>
+          </div>
+          <div class="Qrevo_Series_hot_right Qrevo_Series_hot_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section7_web_image1.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+        <div class="Qrevo_Series_hot_desc-box Qrevo_Series_hot_fadein-up">
+          <p class="Qrevo_Series_hot_section-desc">Протирочная салфетка FlexiArm® оснащена интеллектуальным механизмом выдвижения. При обнаружении тупых углов или ножек мебели салфетка автоматически выдвигается, позволяя идеально очищать даже самые труднодоступные места.</p>
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section7_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_sign1" />
+        </div>
+      </div>
+    </section>
+
+    <section data-section="8" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-eighth">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h3 class="Qrevo_Series_hot_mb-20 Qrevo_Series_hot_fadein-up"><span class="Qrevo_Series_hot_section-subtitle">Двойные вращающиеся салфетки</span></h3>
+        <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Влажная уборка на высшем уровне</h2>
+        <div class="Qrevo_Series_hot_image-box">
+          <!-- 1 -->
+          <div class="Qrevo_Series_hot_item Qrevo_Series_hot_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section8_web_image1.png' | file_img_url: 'master' }}" />
+          </div>
+
+          <!-- 2 -->
+          <div class="Qrevo_Series_hot_item">
+            <div class="Qrevo_Series_hot_fadein-up">
+              <p class="Qrevo_Series_hot_font-bold">200 об/мин</p>
+              <span class="Qrevo_Series_hot_font-regular">Максимальная скорость вращения<sup>7</sup></span>
+            </div>
+
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section8_web_image4.png' | file_img_url: 'master' }}" />
+          </div>
+
+          <!-- 3 -->
+          <div class="Qrevo_Series_hot_item Qrevo_Series_hot_fadein-up">
+            <p class="Qrevo_Series_hot_font-bold">10 мм</p>
+            <span class="Qrevo_Series_hot_font-regular">Подъем салфетки<sup>8</sup></span>
+          </div>
+
+          <!-- 4 -->
+          <div class="Qrevo_Series_hot_item Qrevo_Series_hot_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section8_web_image2.png' | file_img_url: 'master' }}" />
+          </div>
+
+          <!-- 5 -->
+          <div class="Qrevo_Series_hot_item Qrevo_Series_hot_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section8_web_image3.png' | file_img_url: 'master' }}" />
+          </div>
+
+          <!-- 6 -->
+          <div class="Qrevo_Series_hot_item Qrevo_Series_hot_fadein-up">
+            <p class="Qrevo_Series_hot_font-bold">30 уровней</p>
+              <span class="Qrevo_Series_hot_font-regular">регулировки потока воды</span>
+          </div>
+
+        </div>
+        <p class="Qrevo_Series_hot_section-desc Qrevo_Series_hot_fadein-up">Оснащенный двумя подъемными вращающимися салфетками, робот справляется со въевшимися пятнами на твердых полах. Кроме того, при обнаружении ковров салфетки автоматически поднимаются, чтобы сохранить ковры сухими, обеспечивая идеальную уборку.</p>
+      </div>
+    </section>
+
+    <section data-section="9" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-ninth" id="section-ninth">
+      <div class="Qrevo_Series_hot_content">
+        <div class="Qrevo_Series_hot_section-wrap">
+          <h3 class="Qrevo_Series_hot_subtitle Qrevo_Series_hot_mb-20 Qrevo_Series_hot_fadein-up"><span class="Qrevo_Series_hot_section-subtitle">Система Reactive Tech для обхода препятствий</span></h3>
+          <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Видит, чувствует и обходит</h2>
+          
+          <div class="Qrevo_Series_hot_desc-box Qrevo_Series_hot_fadein-up">
+            <p class="Qrevo_Series_hot_section-desc">Благодаря использованию структурированного света робот очень эффективен в обнаружении препятствий. Даже в загроможденной комнате с разбросанными по полу предметами, он может без труда обнаруживать препятствия и обходить их.</p>
+            <div>
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section9_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_sign" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section9_sign2.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_sign" />
+            </div>
+          </div>
+        </div>
+        
+        <div class="Qrevo_Series_hot_gradient-box"></div>
+      </div>
+
+
+      <div class="Qrevo_Series_hot_image-box">
+        <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section9_web_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_hot_bg Qrevo_Series_hot_EQ-PC" />
+        <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section9_mob_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_hot_bg Qrevo_Series_hot_EQ-MOB" />
+
+        <div class="Qrevo_Series_hot_icon-box">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon Qrevo_Series_hot_icon1" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon Qrevo_Series_hot_icon2" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon Qrevo_Series_hot_icon3" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon Qrevo_Series_hot_icon4" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon Qrevo_Series_hot_icon5" />
+        </div>
+      </div>
+    </section>
+
+    <section data-section="10" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-tenth" id="section-tenth">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h3 class="Qrevo_Series_hot_mb-20 Qrevo_Series_hot_fadein-up"><span class="Qrevo_Series_hot_section-subtitle">Многофункциональная док-станция</span></h3>
+        <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Автоматический режим, простота использования</h2>
+        <p class="Qrevo_Series_hot_section-desc Qrevo_Series_hot_fadein-up">Промывка в горячей воде<sup>9</sup> при температуре 75 °C без труда удаляет с салфетки жирные пятна. Система экономит время и воду, обеспечивая при этом идеальную влажную уборку на кухне и в обеденных зонах. Горячая вода эффективно устраняет с вращающихся салфеток более 99,99 % бактерий<sup>10</sup>.</p>
+
+        <div class="Qrevo_Series_hot_icon-list Qrevo_Series_hot_fadein-up">
+          <!-- 1 -->
+          <div class="Qrevo_Series_hot_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section10_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon" />
+            <h4 class="Qrevo_Series_hot_font-bold">Автоматическая промывка салфетки при 75 °C<sup>9</sup></h4>
+          </div>
+
+          <!-- 2 -->
+          <div class="Qrevo_Series_hot_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section10_icon2.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon" />
+            <h4 class="Qrevo_Series_hot_font-bold">Сушка теплым воздухом</h4>
+          </div>
+
+          <!-- 3 -->
+          <div class="Qrevo_Series_hot_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section10_icon3.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon" />
+            <h4 class="Qrevo_Series_hot_font-bold">Автовыгрузка мусора</h4>
+          </div>
+
+          <!-- 4 -->
+          <div class="Qrevo_Series_hot_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section10_icon4.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon" />
+            <h4 class="Qrevo_Series_hot_font-bold">Автозаполнение бака</h4>
+          </div>
+
+          <!-- 5 -->
+          <div class="Qrevo_Series_hot_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section10_icon5.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon" />
+            <h4 class="Qrevo_Series_hot_font-bold">Съемное основание док-станции</h4>
+          </div>
+
+          <!-- 6 -->
+          <div class="Qrevo_Series_hot_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section10_icon6.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon" />
+            <h4 class="Qrevo_Series_hot_font-bold">Зарядка на 30 % быстрее<sup>11</sup> и зарядка вне периодов пиковой нагрузки</h4>
+          </div>
+        </div>
+      </div>
+      <div class="Qrevo_Series_hot_image-box Qrevo_Series_hot_offset-view">
+        <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section10_web_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-PC" />
+        <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section10_mob_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_hot_EQ-MOB" />
+
+        <div class="Qrevo_Series_hot_mask"></div>
+      </div>
+    </section>
+
+    <section data-section="11" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-eleventh">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Промывка салфетки в горячей воде</h2>
+        <div class="Qrevo_Series_hot_image-box Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_left Qrevo_Series_hot_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section11_web_image1.png' | file_img_url: 'master' }}" />
+          </div>
+          <div class="Qrevo_Series_hot_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section11_web_image2.png' | file_img_url: 'master' }}" />
+
+            <div class="Qrevo_Series_hot_data-box">
+              <p class="Qrevo_Series_hot_font-anton">75 °C</p>
+              <span class="Qrevo_Series_hot_desc Qrevo_Series_hot_font-regular">Промывка салфетки горячей водой<sup>9</sup></span>
+            </div>
+          </div>
+        </div>
+        <p class="Qrevo_Series_hot_section-desc Qrevo_Series_hot_fadein-up">Система промывает салфетки горячей водой при температуре 75 °C, без труда устраняя въевшиеся пятна и другие загрязнения. Это экономит время и воду, а также дезинфицирует салфетки, улучшая результаты уборки<sup>9</sup>.</p>
+      </div>
+    </section>
+
+    <section data-section="12" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-twelfth">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Сушка теплым воздухом</h2>
+        <p class="Qrevo_Series_hot_section-desc Qrevo_Series_hot_fadein-up">Сушка теплым воздухом сохраняет свежесть салфетки и док-станции, предотвращает появление запахов и поддерживает гигиену в доме, чтобы ваш дом не только выглядел, но и был чистым.</p>
+        <div class="Qrevo_Series_hot_image-box Qrevo_Series_hot_fadein-up Qrevo_Series_hot_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section12_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img" />
+        </div>
+        <div class="Qrevo_Series_hot_data-box Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section12_web_image2.png' | file_img_url: 'master' }}" />
+          </div>
+          <div class="Qrevo_Series_hot_item">
+            <p class="Qrevo_Series_hot_font-bold">45°C</p>
+            <span class="Qrevo_Series_hot_font-regular">Сушка теплым воздухом<sup>12</sup></span>
+          </div>
+          <div class="Qrevo_Series_hot_item">
+            <p class="Qrevo_Series_hot_font-bold">45 дБ</p>
+            <span class="Qrevo_Series_hot_font-regular">Низкий уровень шума во время сушки<sup>13</sup></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="13" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-thirteenth">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Автовыгрузка мусора</h2>
+        <p class="Qrevo_Series_hot_section-desc Qrevo_Series_hot_fadein-up">С док-станцией используется мешок для пыли класса E12 объемом 2,7 л, в него автоматически выгружается мусор из контейнера для пыли робота. Такое решение предоставляет долгосрочное удобство, позволяя вам обходиться без ручной очистки до 7 недель.</p>
+        <div class="Qrevo_Series_hot_image-box Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_image-item Qrevo_Series_hot_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section13_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img" />
+          </div>
+          <div class="Qrevo_Series_hot_sign-box">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section13_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_sign1" />
+          </div>
+        </div>
+        <div class="Qrevo_Series_hot_data-box Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_item">
+            <p class="Qrevo_Series_hot_font-bold">7 недель</p>
+            <span class="Qrevo_Series_hot_font-regular">Без выгрузки мусора вручную<sup>14</sup></span>
+          </div>
+          <div class="Qrevo_Series_hot_item">
+            <p class="Qrevo_Series_hot_font-bold">99.90%</p>
+            <span class="Qrevo_Series_hot_font-regular"> Эффективность фильтрации пыльцы<sup>15</sup></span>
+          </div>
+          <div class="Qrevo_Series_hot_item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section13_web_image2.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="14" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-fourteenth" id="section-fourteenth">
+      <div class="Qrevo_Series_hot_section-wrap">
+        <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Два касания — и чисто.<sup>2</sup></h2>
+        <div class="Qrevo_Series_hot_img-hand Qrevo_Series_hot_fadein-up">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section14_web_image1.png' | file_img_url: 'master' }}" />
+        </div>
+
+          <!-- 1 -->
+        <div class="Qrevo_Series_hot_item Qrevo_Series_hot_item1 Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_left">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section14_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon1" />
+            <h3 class="Qrevo_Series_hot_font-bold">Roborock SmartPlan®</h3>
+            <span class="Qrevo_Series_hot_font-regular">Революционный Roborock SmartPlan®, работающий на основе ИИ. Нажмите кнопку в приложении — и расслабьтесь, доверив управление роботу. Анализируя обстановку, он автоматически определит оптимальную последовательность и метод очистки.</span>
+          </div>
+          <div class="Qrevo_Series_hot_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section14_web_image2.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="Qrevo_Series_hot_item Qrevo_Series_hot_item2 Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_left">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section14_icon2.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon2" />
+            <h3 class="Qrevo_Series_hot_font-bold">Дополнительная уборка</h3>
+            <span class="Qrevo_Series_hot_font-regular">Функция «Дополнительная уборка» станет настоящим спасением в случае случайных разливов. Она позволит быстро справится с беспорядком, не нарушая текущий график уборки. Кроме того, функция «Временный пропуск» позволяет временно пропускать определенные области, которые вы не хотите убирать в данный момент.</span>
+          </div>
+          <div class="Qrevo_Series_hot_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section14_web_image3.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="Qrevo_Series_hot_item Qrevo_Series_hot_item3 Qrevo_Series_hot_fadein-up">
+          <div class="Qrevo_Series_hot_left">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section14_icon3.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_icon3" />
+            <h3 class="Qrevo_Series_hot_font-bold">Настраиваемые процессы</h3>
+            <span class="Qrevo_Series_hot_font-regular">Настройте процедуру уборки по своему выбору. Просто установите в приложении время, режим уборки и помещения, которые необходимо убрать, и робот автоматически начнет процесс уборки.</span>
+          </div>
+          <div class="Qrevo_Series_hot_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section14_web_image4.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="15" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-fifteenth">
+      <h2 class="Qrevo_Series_hot_section-title Qrevo_Series_hot_fadein-up">Широкая совместимость</h2>
+
+      <div class="Qrevo_Series_hot_section-wrap Qrevo_Series_hot_fadein-up">
+        <!-- 1、voice -->
+        <div class="Qrevo_Series_hot_item Qrevo_Series_hot_item-voice">
+          <div class="Qrevo_Series_hot_image-box">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section15_petsnaps.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img" />
+          </div>
+          <h3 class="Qrevo_Series_hot_text Qrevo_Series_hot_font-bold">со сторонними средствами голосового управления</h3>
+        </div>
+
+        <!-- 2、phone -->
+        <div class="Qrevo_Series_hot_item Qrevo_Series_hot_item-phone">
+          <div class="Qrevo_Series_hot_image-box Qrevo_Series_hot_custom">
+            <div class="Qrevo_Series_hot_phone-box">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section15_phone.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img-phone Qrevo_Series_hot_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section15_mob_phone.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img-phone Qrevo_Series_hot_EQ-MOB" />
+
+              <div class="Qrevo_Series_hot_data-box">
+                <div class="Qrevo_Series_hot_top">
+                  <div class="Qrevo_Series_hot_left">
+                    <div class="Qrevo_Series_hot_title">
+                      <p class="Qrevo_Series_hot_font-semibold">Roborock</p>
+                      <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="7.02739" cy="6.45109" r="6.32219" fill="#747480" fill-opacity="0.08"/>
+                        <path d="M6.10538 3.81641L8.89585 6.35319C8.95333 6.40545 8.95333 6.49585 8.89585 6.54811L6.10538 9.0849" stroke="#3C3C43" stroke-opacity="0.3" stroke-width="0.790274" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="Qrevo_Series_hot_text">
+                      <p class="Qrevo_Series_hot_font-semibold">Полностью заряжен</p>
+                      <svg width="17" height="8" viewBox="0 0 17 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_34_2433)">
+                        <mask id="mask0_34_2433" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="-5" width="17" height="17">
+                        <rect x="16.772" y="-4.26172" width="15.8055" height="15.8055" transform="rotate(90 16.772 -4.26172)" fill="#D9D9D9"/>
+                        </mask>
+                        <g mask="url(#mask0_34_2433)">
+                        <path d="M13.1499 0.0195325L3.93009 0.0195312C2.83895 0.0195311 1.95441 0.904075 1.95441 1.99521L1.95441 5.28802C1.95441 6.37916 2.83895 7.2637 3.93009 7.2637L13.1499 7.2637C14.2411 7.2637 15.1256 6.37916 15.1256 5.28802V1.99522C15.1256 0.904077 14.2411 0.0195326 13.1499 0.0195325Z" fill="#3C3C43" fill-opacity="0.18"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.4549 4.72957C15.4549 4.81897 15.5428 4.88221 15.6199 4.83688C15.9755 4.62764 16.1135 4.17113 16.1135 3.64163C16.1135 3.11214 15.9755 2.65562 15.6199 2.44638C15.5428 2.40105 15.4549 2.46429 15.4549 2.55369V4.72957Z" fill="#3C3C43" fill-opacity="0.18"/>
+                        <mask id="mask1_34_2433" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="0" width="16" height="8">
+                        <path d="M13.1499 0.0175793L3.93009 0.0175781C2.83895 0.017578 1.95441 0.902122 1.95441 1.99326L1.95441 5.28607C1.95441 6.37721 2.83895 7.26175 3.93009 7.26175L13.1499 7.26175C14.2411 7.26175 15.1256 6.37721 15.1256 5.28607V1.99326C15.1256 0.902124 14.2411 0.0175795 13.1499 0.0175793Z" fill="white"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.4549 4.72762C15.4549 4.81702 15.5428 4.88026 15.6199 4.83493C15.9755 4.62569 16.1135 4.16917 16.1135 3.63968C16.1135 3.11019 15.9755 2.65367 15.6199 2.44443C15.5428 2.3991 15.4549 2.46234 15.4549 2.55174V4.72762Z" fill="white"/>
+                        </mask>
+                        <g mask="url(#mask1_34_2433)">
+                        <path d="M13.1499 0.0175486L3.93009 0.0175474C2.83895 0.0175472 1.95441 0.902091 1.95441 1.99323L1.95441 5.28603C1.95441 6.37717 2.83895 7.26172 3.93009 7.26172L13.1499 7.26172L13.1499 0.0175486Z" fill="#30D158"/>
+                        </g>
+                        </g>
+                        </g>
+                        <path d="M6.97762 1.2105C7.42807 1.2105 7.7837 1.32904 8.05041 1.56612C8.2875 1.77949 8.40604 2.04621 8.40604 2.36034C8.40604 2.57965 8.35862 2.76338 8.26379 2.91156C8.1571 3.07159 7.99707 3.19013 7.7837 3.27311V3.29089C7.98522 3.33831 8.16303 3.45685 8.30528 3.64652C8.47123 3.84803 8.55421 4.07919 8.55421 4.34591C8.55421 4.71931 8.41789 5.02159 8.14525 5.25867C7.86668 5.48983 7.47549 5.60837 6.97762 5.60837C6.47382 5.60837 6.08263 5.48983 5.80999 5.25867C5.53734 5.02159 5.40102 4.71931 5.40102 4.34591C5.40102 4.07919 5.484 3.84803 5.64996 3.64652C5.79221 3.45685 5.96409 3.33831 6.17154 3.29089V3.27311C5.95816 3.19013 5.79813 3.07159 5.69145 2.91156C5.59661 2.76338 5.5492 2.57965 5.5492 2.36034C5.5492 2.04621 5.66774 1.77949 5.90482 1.56612C6.16561 1.32904 6.52716 1.2105 6.97762 1.2105ZM6.97762 1.72615C6.71683 1.72615 6.50938 1.79135 6.35528 1.9336C6.21895 2.05214 6.15376 2.20624 6.15376 2.38405C6.15376 2.58557 6.2071 2.7456 6.31971 2.86414C6.45604 3.00639 6.67534 3.07752 6.97762 3.07752C7.27397 3.07752 7.49327 3.00639 7.63552 2.86414C7.74221 2.7456 7.80148 2.58557 7.80148 2.38405C7.80148 2.20624 7.73035 2.05214 7.59996 1.9336C7.44585 1.79135 7.23841 1.72615 6.97762 1.72615ZM6.97762 3.55761C6.66941 3.55761 6.43233 3.62873 6.27823 3.78284C6.1182 3.92509 6.04114 4.10883 6.04114 4.34591C6.04114 4.56521 6.1182 4.74302 6.28415 4.87934C6.44418 5.01566 6.67534 5.08679 6.97762 5.08679C7.27397 5.08679 7.51105 5.01566 7.68294 4.87934C7.83704 4.74302 7.91409 4.56521 7.91409 4.34591C7.91409 4.10883 7.83704 3.92509 7.68294 3.78876C7.51698 3.63466 7.28582 3.55761 6.97762 3.55761ZM9.31649 1.29348H11.8651V1.86247H9.83807L9.7136 3.08345H9.73138C9.86178 2.94712 10.01 2.85229 10.1818 2.79302C10.3359 2.72782 10.5138 2.69819 10.7034 2.69819C11.1005 2.69819 11.4265 2.82858 11.6755 3.08937C11.9244 3.35016 12.0548 3.70579 12.0548 4.16217C12.0548 4.60077 11.8888 4.95639 11.5688 5.23497C11.2665 5.4839 10.9049 5.60837 10.4841 5.60837C10.1048 5.60837 9.7788 5.50168 9.50615 5.29424C9.20387 5.06901 9.03792 4.75487 9.00828 4.36369H9.64248C9.66618 4.60077 9.76102 4.78451 9.92105 4.90305C10.0633 5.00974 10.253 5.06308 10.49 5.06308C10.7508 5.06308 10.9701 4.9801 11.1479 4.82007C11.3258 4.65411 11.4147 4.44074 11.4147 4.1681C11.4147 3.87174 11.3376 3.64059 11.1835 3.47463C11.0294 3.30867 10.816 3.22569 10.5315 3.22569C10.3419 3.22569 10.1818 3.25533 10.0396 3.32645C9.88548 3.39758 9.77287 3.51019 9.68989 3.6643H9.08533L9.31649 1.29348Z" fill="white"/>
+                        <defs>
+                        <clipPath id="clip0_34_2433">
+                        <rect width="15.8055" height="7.24417" fill="white" transform="translate(0.966553 0.0195312)"/>
+                        </clipPath>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="Qrevo_Series_hot_right">
+                    <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section15_phone_product.png' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img-product" />
+                  </div>
+                </div>
+                <div class="Qrevo_Series_hot_bottom">
+                  <div class="Qrevo_Series_hot_after-meals">
+                    <svg width="11" height="12" viewBox="0 0 11 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10.3677 5.24011C10.995 5.60605 10.995 6.51247 10.3677 6.8784L3.7148 10.7592C3.0826 11.128 2.28864 10.672 2.28864 9.9401L2.28864 2.17842C2.28864 1.4465 3.08259 0.990483 3.7148 1.35927L10.3677 5.24011Z" fill="#3C3C43" fill-opacity="0.8"/>
+                    </svg>
+                    <p class="Qrevo_Series_hot_font-regular">После еды</p>
+                  </div>
+                  <div class="Qrevo_Series_hot_edit">
+                    <svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M34.8328 17.4622C34.8328 27.0651 27.0478 34.8482 17.4468 34.8482C7.84393 34.8482 0.060791 27.0651 0.060791 17.4622C0.060791 7.85931 7.84393 0.0761719 17.4468 0.0761719C27.0478 0.0761719 34.8328 7.85931 34.8328 17.4622Z" fill="white"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M13.8718 21.67V20.0975L18.3729 15.5964L19.9454 17.1689L15.4451 21.67H13.8718ZM21.484 17.7275C21.7926 17.4189 21.7926 16.9185 21.484 16.6099L18.9317 14.0576C18.623 13.749 18.1226 13.749 17.814 14.0577L12.6204 19.2519C12.4722 19.4001 12.389 19.6011 12.389 19.8107V22.3623C12.389 22.7988 12.7428 23.1526 13.1793 23.1526H15.7316C15.9412 23.1526 16.1422 23.0693 16.2904 22.9211L21.484 17.7275Z" fill="#3C3C43" fill-opacity="0.8"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M20.5901 12.4363C20.2892 12.1353 19.8037 12.1273 19.493 12.4181C19.1673 12.7229 19.1589 13.2368 19.4743 13.5521L22.0279 16.1053C22.3287 16.406 22.8138 16.414 23.1244 16.1234C23.4499 15.8188 23.4584 15.3052 23.1432 14.99L20.5901 12.4363Z" fill="#3C3C43" fill-opacity="0.8"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3 class="Qrevo_Series_hot_text Qrevo_Series_hot_font-bold">Виджеты быстрого доступа</h3>
+        </div>
+
+        <!-- 3、watch -->
+        <div class="Qrevo_Series_hot_item Qrevo_Series_hot_item-watch">
+          <div class="Qrevo_Series_hot_image-box">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section15_watch.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_hot_img" />
+          </div>
+          <h3 class="Qrevo_Series_hot_text Qrevo_Series_hot_font-bold">Apple Watch</h3>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="16" class="Qrevo_Series_hot_section Qrevo_Series_hot_dimensions-container">
+      <div class="Qrevo_Series_hot_substance">
+        <div class="Qrevo_Series_hot_text-area">
+          <p class="Qrevo_Series_hot_title">Roborock Qrevo C Pro</p>
+          <div class="Qrevo_Series_hot_line"></div>
+          <div class="Qrevo_Series_hot_textmodule">
+            <p class="Qrevo_Series_hot_subtitle">Робот</p>
+            <p>350 x 353 x 96,5 мм</p>
+          </div>
+          <div class="Qrevo_Series_hot_textmodule">
+            <p class="Qrevo_Series_hot_subtitle">Док-станция</p>
+            <p>340 x 487 x 519 мм</p>
+          </div>
+        </div>
+        <div class="Qrevo_Series_hot_pic_size">
+          {% if language == 'ru' %}
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section16_web_image1_ru.png' | file_img_url: 'master' }}" />
+          {% else %}
+          <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section16_web_image1.png' | file_img_url: 'master' }}" />
+          {% endif %}
+        </div>
+      </div>
+      <!-- 隐藏上下水 -->
+      <!-- {% if shop.locale == 'en-Global'  %}
+      <div class="Qrevo_Series_hot_substance">
+        <div class="Qrevo_Series_hot_text-area">
+          <p class="Qrevo_Series_hot_title">error</p>
+          <div class="Qrevo_Series_hot_line"></div>
+          <div class="Qrevo_Series_hot_textmodule">
+            <p class="Qrevo_Series_hot_subtitle">error</p>
+            <p>error</p>
+          </div>
+          <div class="Qrevo_Series_hot_textmodule">
+            <p class="Qrevo_Series_hot_subtitle">error</p>
+            <p>error</p>
+          </div>
+        </div>
+        <div class="Qrevo_Series_hot_pic_size">
+          <picture>
+            <source srcset="{{ 'Qrevo_Series_hot_section-34/s34pic2.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+            <img src="{{ 'Qrevo_Series_hot_section-34/s34pic2.jpg' | file_img_url: 'master' }}" loading="lazy">
+          </picture>
+        </div>
+      </div>
+      {% endif %} -->
+    </section>
+
+    {% if section.settings.show_compare %}
+    <section data-section="17" class="Qrevo_Series_hot_section Qrevo_Series_hot_section-compare">
+      <div class="Qrevo_Series_hot_section-wrap Qrevo_Series_hot_flex">
+        <div class="Qrevo_Series_hot_left">
+          <div class="Qrevo_Series_hot_th"></div>
+          <!-- Roborock Qrevo C Pro -->
+          {% if section.settings.show_Qrevo_C_Pro %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_series.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo C Pro</p>
+
+            {% if section.settings.open_purchase_Qrevo_C_Pro %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-C-Pro" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_C_Pro }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_C_Pro }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_C_Pro }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Series -->
+          {% if section.settings.show_Qrevo_Series %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_series.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo C</p>
+
+            {% if section.settings.open_purchase_Qrevo_Series %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-C" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Series }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Series }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_Series }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Slim -->
+          {% if section.settings.show_Qrevo_Slim %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_slim.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo Slim</p>
+
+            {% if section.settings.open_purchase_Qrevo_Slim %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-Slim" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Slim }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Slim }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_Slim }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Master -->
+          {% if section.settings.show_Qrevo_Master %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_master.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo Master</p>
+
+            {% if section.settings.open_purchase_Qrevo_Master %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-Master" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Master }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Master }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_Master }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo MaxV -->
+          {% if section.settings.show_Qrevo_MaxV %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_maxV.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo MaxV</p>
+
+            {% if section.settings.open_purchase_Qrevo_MaxV %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-MaxV" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_MaxV }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_MaxV }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_MaxV }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Pro -->
+          {% if section.settings.show_Qrevo_Pro %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_pro.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo Pro</p>
+
+            {% if section.settings.open_purchase_Qrevo_Pro %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-Pro" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Pro }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Pro }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_Pro }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Plus -->
+          {% if section.settings.show_Qrevo_Plus %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_plus.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo Plus</p>
+
+            {% if section.settings.open_purchase_Qrevo_Plus %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-Plus" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Plus }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Plus }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_Plus }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo L -->
+          {% if section.settings.show_Qrevo_L %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_l.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo L</p>
+
+            {% if section.settings.open_purchase_Qrevo_L %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-L" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_L }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_L }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_L }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo S -->
+          {% if section.settings.show_Qrevo_S %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_s.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo S</p>
+
+            {% if section.settings.open_purchase_Qrevo_S %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-S" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_S }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_S }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_S }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo -->
+          {% if section.settings.show_Qrevo %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_qrevo.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">Roborock Qrevo</p>
+
+            {% if section.settings.open_purchase_Qrevo %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo EdgeC -->
+          {% if section.settings.show_Qrevo_EdgeC %}
+          <div class="Qrevo_Series_hot_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_hot_Section_compare_EdgeC.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_hot_font-semibold">error</p>
+
+            {% if section.settings.open_purchase_Qrevo_EdgeC %}
+              <button class="Qrevo_Series_hot_buy-now purchase-sales-channel-btn" product-name="Qrevo-EdgeC" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_EdgeC }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_EdgeC }}" class="Qrevo_Series_hot_buy-now">{{ section.settings.btn_text_Qrevo_EdgeC }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+        </div>
+
+        <div class="Qrevo_Series_hot_right">
+          <div class="Qrevo_Series_hot_th Qrevo_Series_hot_font-semibold">
+            <h3 class="Qrevo_Series_hot_th-item">Защита от наматывания</h3>
+            <h3 class="Qrevo_Series_hot_th-item">Система FlexiArm®</h3>
+            <h3 class="Qrevo_Series_hot_th-item">Обход препятствий</h3>
+            <h3 class="Qrevo_Series_hot_th-item">Док-станция</h3>
+          </div>
+
+          <!-- Roborock Qrevo C Pro -->
+          {% if section.settings.show_Qrevo_C_Pro %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Боковая щетка с защитой от наматывания</div>
+            <div class="Qrevo_Series_hot_td-item">-</div>
+            <div class="Qrevo_Series_hot_td-item">Система Reactive Tech для предотвращения столкновений</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция</div>
+          </div>
+          {% endif %}
+          
+          <!-- Roborock Qrevo Series -->
+          {% if section.settings.show_Qrevo_Series %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Двойная система защиты от наматывания</div>
+            <div class="Qrevo_Series_hot_td-item">Протирочная салфетка FlexiArm®</div>
+            <div class="Qrevo_Series_hot_td-item">Система Reactive Tech для предотвращения столкновений</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Slim -->
+          {% if section.settings.show_Qrevo_Slim %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Щетка DuoRoller Riser®</div>
+            <div class="Qrevo_Series_hot_td-item">Боковая щетка и салфетка FlexiArm®</div>
+            <div class="Qrevo_Series_hot_td-item">Автономная система StarSight®</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция 3.0</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Master -->
+          {% if section.settings.show_Qrevo_Master %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Щетка DuoRoller Riser®</div>
+            <div class="Qrevo_Series_hot_td-item">Боковая щетка и салфетка FlexiArm®</div>
+            <div class="Qrevo_Series_hot_td-item">Система ИИ для обхода препятствий Reactive</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция 3.0</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo MaxV -->
+          {% if section.settings.show_Qrevo_MaxV %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Цельнорезиновая основная щетка</div>
+            <div class="Qrevo_Series_hot_td-item">Протирочная салфетка FlexiArm®</div>
+            <div class="Qrevo_Series_hot_td-item">Система ИИ для обхода препятствий Reactive</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция 2.0</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Pro -->
+          {% if section.settings.show_Qrevo_Pro %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Цельнорезиновая основная щетка</div>
+            <div class="Qrevo_Series_hot_td-item">Протирочная салфетка FlexiArm®</div>
+            <div class="Qrevo_Series_hot_td-item">Система Reactive Tech для предотвращения столкновений</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция 2.0</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Plus -->
+          {% if section.settings.show_Qrevo_Plus %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Цельнорезиновая основная щетка</div>
+            <div class="Qrevo_Series_hot_td-item">Протирочная салфетка FlexiArm®</div>
+            <div class="Qrevo_Series_hot_td-item">Система Reactive Tech для предотвращения столкновений</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo L -->
+          {% if section.settings.show_Qrevo_L %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Боковая щетка с защитой от наматывания</div>
+            <div class="Qrevo_Series_hot_td-item">-</div>
+            <div class="Qrevo_Series_hot_td-item">Система Reactive Tech для предотвращения столкновений</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo S -->
+          {% if section.settings.show_Qrevo_S %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Цельнорезиновая основная щетка</div>
+            <div class="Qrevo_Series_hot_td-item">-</div>
+            <div class="Qrevo_Series_hot_td-item">Система Reactive Tech для предотвращения столкновений</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo -->
+          {% if section.settings.show_Qrevo %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">Цельнорезиновая основная щетка</div>
+            <div class="Qrevo_Series_hot_td-item">-</div>
+            <div class="Qrevo_Series_hot_td-item">Система Reactive Tech для предотвращения столкновений</div>
+            <div class="Qrevo_Series_hot_td-item">Многофункциональная док-станция</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo EdgeC -->
+          {% if section.settings.show_Qrevo_EdgeC %}
+          <div class="Qrevo_Series_hot_td Qrevo_Series_hot_font-regular">
+            <div class="Qrevo_Series_hot_td-item">error</div>
+            <div class="Qrevo_Series_hot_td-item">error</div>
+            <div class="Qrevo_Series_hot_td-item">error</div>
+            <div class="Qrevo_Series_hot_td-item">error</div>
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <section data-section="18" class="Qrevo_Series_hot_section Qrevo_Series_hot_album-cart">
+      <div class="Qrevo_Series_hot_album">
+        <p class="Qrevo_Series_hot_album-title">{{ 'general.index.photo_album' | t }}</p>
+        <div class="Qrevo_Series_hot_album-swiper">
+          <div class="swiper Qrevo_Series_hot_albumSwiper" id="albumSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image1.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image1.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image2.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image2.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image3.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image3.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image4.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image4.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image5.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image5.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image6.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image6.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image7.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image7.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image8.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image8.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image9.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image9.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image10.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image10.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image11.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image11.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_hot_Section21_web_image12.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_hot_Section21_web_image12.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% if section.settings.showSubscription %}
+    <section data-section="19" class="Qrevo_Series_hot_section Qrevo_Series_hot_email-container">
+      <div class="Qrevo_Series_hot_text-area">
+        <!-- form元素要保留 -->
+        <section class="Qrevo_Series_hot_email Qrevo_Series_hot_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="Qrevo_Series_hot_newsletter--form Qrevo_Series_hot_py-9 Qrevo_Series_hot_space-responsive">
+            <div class="Qrevo_Series_hot_note Qrevo_Series_hot_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <p class="Qrevo_Series_hot_p-title">Следите за новостями!</p>
+          <p class="Qrevo_Series_hot_p-desc">Подписывайтесь на оповещения о наличии товаров, эксклюзивных предложениях, акциях и многом другом.</p>
+          <div class="Qrevo_Series_hot_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-{{ page.handle }}">
+            <div class="Qrevo_Series_hot_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP" autocorrect="off"
+                autocapitalize="off">
+              <span class="Qrevo_Series_hot_bg-primary">
+                <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg class="Qrevo_Series_hot_Subscription" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                      <image class="Qrevo_Series_hot_Subscription" x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="Qrevo_Series_hot_newsletter__submit-text--small">
+                    <span class="Qrevo_Series_hot_icon Qrevo_Series_hot_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+          <div class="Qrevo_Series_hot_agreement">
+            <div>
+              <a href="/pages/privacy-policy">Политика конфиденциальности</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>
+            </div>
+            <div>
+              <a href="/pages/user-agreement">Пользовательское соглашение</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    {% endif %}
+
+    <section data-section="20" class="Qrevo_Series_hot_section Qrevo_Series_hot_notes-container">
+      <p><span style='font-size:1.3em'>*</span> Изображения приведены только для наглядности; фактическое изделие может немного отличаться.</p>
+      <p><span>1.</span> В соответствии с результатами внутренних испытаний, выполненных производителем. Фактические результаты могут отличаться в зависимости от внешних условий.</p>
+      <p><span>2.</span> В более новых версиях программного обеспечения интерфейс и функции могут отличаться. Фактические функции и интерфейс программного обеспечения зависят от актуальной версии программы.</p>
+      <p><span>3.</span> Сертификат № PT/24/GEN/0453/1, выдан SGS (шифр изделия: RRW0PEP). Фактические результаты могут отличаться в зависимости от домашней обстановки.</p>
+      <p><span>4.</span> Сертификат № PT/24/GEN/0454/2, выдан SGS (шифр изделия: RRW0PEP). Фактические результаты могут отличаться в зависимости от домашней обстановки.</p>
+      <p><span>5.</span> Сертификат № PT/24/GEN/0454/1, выдан SGS (шифр изделия: RRW0PEP). Фактические результаты могут отличаться в зависимости от домашней обстановки.</p>
+      <p><span>6.</span> В соответствии с результатами внутренних испытаний, выполненных производителем. Фактические результаты могут отличаться в зависимости от внешних условий.</p>
+      <p><span>7.</span> В соответствии с результатами внутренних испытаний, выполненных производителем; при сверхвысоком потоке воды в пользовательском режиме салфетки могут достигать максимальной скорости вращения 200 об/мин.</p>
+      <p><span>8.</span> В соответствии с результатами внутренних испытаний, выполненных производителем, модули протирки могут подниматься на высоту до 10 мм. Фактические результаты могут отличаться в зависимости от внешних условий.</p>
+      <p><span>9.</span> В соответствии с результатами внутренних испытаний, выполненных производителем. Температура воды на выходе горячей воды из док-станции может достигать 75 °C. Фактические результаты могут отличаться в зависимости от условий использования, например температуры окружающей среды.</p>
+      <p><span>10.</span>В соответствии с результатами испытаний, выполненных TUV Rheinland. Эффективно устраняет 99,99 % бактерий золотистого стафилококка и кишечной палочки с салфетки после самоочистки. Идентификационный номер сертификата: 0000088666. Фактические результаты могут отличаться в зависимости от условий использования.</p>
+      <p><span>11.</span>По сравнению с Roborock Q7 Max. В соответствии с результатами внутренних испытаний, выполненных производителем. Фактические результаты могут отличаться в зависимости от домашней обстановки.</p>
+      <p><span>12.</span>В соответствии с результатами внутренних испытаний, выполненных производителем, при комнатной температуре 25 °C во время сушки воздух вокруг салфетки может нагреваться до 45 °C. Фактические результаты могут отличаться в зависимости от условий в доме. </p>
+      <p><span>13.</span>В соответствии с результатами внутренних испытаний, выполненных производителем, уровень шума при сушке, измеренный в полубезэховой камере, составляет 45 дБ. Фактический уровень шума может отличаться в зависимости от внешних условий.</p>
+      <p><span>14.</span>В соответствии с результатами внутренних испытаний, выполненных производителем. Фактический интервал замены будет зависеть от характера использования и внешних условий.</p>
+      <p><span>15.</span>Сертификат № PT/23/GEN/0046, выдан SGS (шифр изделия: RRW0PEP). Фактические результаты могут отличаться в зависимости от условий использования.</p>
+    </section>
+
+  </div>
+  <div class="Qrevo_Series_hot_full_screen_video">
+    <button type="button" class="Qrevo_Series_hot_video-close Qrevo_Series_hot_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="Qrevo_Series_hot_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC" alt="">
+    </button>
+    <div class="Qrevo_Series_hot_full_video" role="document">
+      <div class="Qrevo_Series_hot_modal-body">
+        <div class="Qrevo_Series_hot_embed-responsive Qrevo_Series_hot_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe title="youtube-video" class="Qrevo_Series_hot_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showSubscription",
+        "label": "Show subscription btn",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Buy Now"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock F25 Combo"
+      },
+      {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      },
+      {
+        "type": "checkbox",
+        "id": "showYoutubeVideo",
+        "label": "Show Youtube Video",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "youtubeVideoId",
+        "label": "youtubeVideoId",
+        "default": "youtubeVideo Id"
+      },
+      {
+        "type": "checkbox",
+        "id": "showFamilyImage",
+        "label": "Show Family Image",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_compare",
+        "label": "show compare",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Series",
+        "label": "show Qrevo Series",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Series",
+        "label": "compare btn open purchase Qrevo Series",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Series",
+        "label": "compare btn text Qrevo Series",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Series",
+        "label": "compare btn link Qrevo Series"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Slim",
+        "label": "show Qrevo Slim",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Slim",
+        "label": "compare btn open purchase Qrevo Slim",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Slim",
+        "label": "compare btn text Qrevo Slim",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Slim",
+        "label": "compare btn link Qrevo Slim"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Master",
+        "label": "show Qrevo Master",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Master",
+        "label": "compare btn open purchase Qrevo Master",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Master",
+        "label": "compare btn text Qrevo Master",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Master",
+        "label": "compare btn link Qrevo Master"
+      },
+
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_MaxV",
+        "label": "show Qrevo MaxV",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_MaxV",
+        "label": "compare btn open purchase Qrevo MaxV",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_MaxV",
+        "label": "compare btn text Qrevo MaxV",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_MaxV",
+        "label": "compare btn link Qrevo MaxV"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Pro",
+        "label": "show Qrevo Pro",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Pro",
+        "label": "compare btn open purchase Qrevo Pro",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Pro",
+        "label": "compare btn text Qrevo Pro",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Pro",
+        "label": "compare btn link Qrevo Pro"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Plus",
+        "label": "show Qrevo Plus",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Plus",
+        "label": "compare btn open purchase Qrevo Plus",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Plus",
+        "label": "compare btn text Qrevo Plus",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Plus",
+        "label": "compare btn link Qrevo Plus"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_L",
+        "label": "show Qrevo L",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_L",
+        "label": "compare btn open purchase Qrevo L",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_L",
+        "label": "compare btn text Qrevo L",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_L",
+        "label": "compare btn link Qrevo L"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_S",
+        "label": "show Qrevo S",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_S",
+        "label": "compare btn open purchase Qrevo S",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_S",
+        "label": "compare btn text Qrevo S",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_S",
+        "label": "compare btn link Qrevo S"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo",
+        "label": "show Qrevo",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo",
+        "label": "compare btn open purchase Qrevo",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo",
+        "label": "compare btn text Qrevo",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo",
+        "label": "compare btn link Qrevo"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_EdgeC",
+        "label": "show Qrevo EdgeC",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_EdgeC",
+        "label": "compare btn open purchase Qrevo EdgeC",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_EdgeC",
+        "label": "compare btn text Qrevo EdgeC",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_EdgeC",
+        "label": "compare btn link Qrevo EdgeC"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_C_Pro",
+        "label": "show Qrevo C Pro",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_C_Pro",
+        "label": "compare btn open purchase Qrevo C Pro",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_C_Pro",
+        "label": "compare btn text Qrevo C Pro",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_C_Pro",
+        "label": "compare btn link Qrevo C Pro"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          }, {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          }, {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          }, {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          }, {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          }, {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          }, {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          }, {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          }, {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          }, {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          }, {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

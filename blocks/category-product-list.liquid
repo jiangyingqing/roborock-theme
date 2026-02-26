@@ -1,0 +1,92 @@
+{% stylesheet %}
+  .caty-tabs__pane{
+    display: none;
+    width: var(--inner-content-width);
+    margin: 0 auto;
+  }
+  .caty-tabs__pane .product-container{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .caty-tabs__pane .more-btn-container{
+    width: auto;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  @media (max-width: 1183px) {
+    .caty-tabs__pane .product-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 767px) {
+    .caty-tabs__pane .product-container {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+{% endstylesheet %}
+
+<div
+  id="pane-{{ block.settings.title | replace: ' ', '-' }}"
+  class="caty-tabs__pane"
+  role="navpanel"
+  aria-labelledby="nav-{{ block.settings.title | replace: ' ', '-' }}"
+  nav-name="{{ block.settings.title }}"
+  nav-des="{{ block.settings.des }}"
+  nav-img-mob="{{ block.settings.img_mob | image_url }}"
+  nav-img-pc="{{ block.settings.img_pc | image_url }}"
+  tabindex="0">
+  <div class="product-container" id="categy-product-container">
+    {% for block in block.blocks %}
+      {% render block %}
+    {% endfor %}
+  </div>
+  <!-- 加载更多按钮 -->
+  <div class="more-btn-container" id="categy-more-btn-container">
+    <button class="more-btn ro-btn theme-light size-m">{{ 'category_page.load_more' | t }}</button>
+  </div>
+</div>
+
+<script type="module">
+
+</script>
+
+{% schema %}
+  {
+    "name": "导航栏",
+    "tag": null,
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "img_pc",
+        "label": "PC端的产品图",
+        "info": "推荐: 56 * 56px.png"
+      }, {
+        "type": "image_picker",
+        "id": "img_mob",
+        "label": "移动端的产品图",
+        "info": "推荐: 40 * 40px.png"
+      }, {
+        "type": "text",
+        "id": "title",
+        "label": "导航名称"
+      }, {
+        "type": "text",
+        "id": "des",
+        "label": "描述"
+      }
+    ],
+    "blocks": [
+      { "type": "_category-product-list" }
+    ],
+    "presets": [
+      {
+        "name": "导航栏"
+      }
+    ]
+  }
+{% endschema %}

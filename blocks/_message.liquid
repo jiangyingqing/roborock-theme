@@ -1,0 +1,252 @@
+{% assign is_path_valid = true %}
+{% assign whitelist_pages = block.settings.whitelist_pages | split: ',' %}
+{% assign blacklist_pages = block.settings.blacklist_pages | split: ',' %}
+
+{% if whitelist_pages.size > 0 %}
+  {% if whitelist_pages contains request.path %}
+    {% assign is_path_valid = true %}
+  {% else %}
+    {% assign is_path_valid = false %}
+  {% endif %}
+{% elsif blacklist_pages.size > 0 %}
+  {% if blacklist_pages contains request.path %}
+    {% assign is_path_valid = false %}
+  {% else %}
+    {% assign is_path_valid = true %}
+  {% endif %}
+{% endif %}
+
+{% if is_path_valid %}
+<li 
+  tabindex="0"
+  aria-label="{{ block.settings.title }}"
+  {% if block.settings.start_time != blank %}
+    data-start-time="{{ block.settings.start_time }}{{ block.settings.timezone }}"
+  {% endif %}
+  {% if block.settings.end_time != blank %}
+    data-end-time="{{ block.settings.end_time }}{{ block.settings.timezone }}"
+  {% endif %}
+  {% if block.settings.pc_bg_img %}
+    data-pc-bg="{{ block.settings.pc_bg_img | image_url }}"
+  {% endif %}
+  {% if block.settings.m_bg_img %}
+    data-m-bg="{{ block.settings.m_bg_img | image_url }}"
+  {% endif %}
+  data-theme="{{ block.settings.content_theme }}"
+>
+  <!-- 倒计时 -->
+  {% content_for "blocks" %}
+
+  <div class="message-wrapper">
+    <span class="message-content">{{ block.settings.msg_content }}</span>
+    {% if block.settings.link_label != blank %}
+      <a href="{{ block.settings.link_url }}" class="message-link" aria-label="{{ block.settings.link_aria_label }}" {% if block.settings.open_link_in_new_tab %} target="_blank" {% endif %}>
+        {{ block.settings.link_label }}
+      </a>
+    {% endif %}
+  </div>
+</li>
+{% endif %}
+
+{% schema %}
+{
+  "name": "消息",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "消息标题",
+      "info": "仅用于无障碍提示"
+    },
+    {
+      "type": "textarea",
+      "id": "msg_content",
+      "label": "消息内容"
+    },
+    {
+      "type": "header",
+      "content": "消息链接"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "链接地址"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "链接文案"
+    },
+    {
+      "type": "text",
+      "id": "link_aria_label",
+      "label": "链接无障碍提示"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_link_in_new_tab",
+      "label": "是否在新窗口打开链接"
+    },
+    {
+      "type": "header",
+      "content": "背景图",
+      "info": "设计图片背景时，请以氛围感元素上下分布为主（图片适配时会左右裁切），避免图片中心区域设计密集元素或文字/图形信息，以保证主题内容的高识别性。"
+    },
+    {
+      "type": "image_picker",
+      "id": "pc_bg_img",
+      "label": "PC端",
+      "info": "建议尺寸：3000 x 48"
+    },
+    {
+      "type": "image_picker",
+      "id": "m_bg_img",
+      "label": "移动端",
+      "info": "建议尺寸：1184 x 66"
+    },
+    {
+      "type": "select",
+      "id": "content_theme",
+      "label": "文字颜色",
+      "info": "如果设置了深色的背景图，请将文字颜色设置为浅色，以确保视觉体验最佳",
+      "options": [
+        {
+          "value": "dark",
+          "label": "深色"
+        },
+        {
+          "value": "light",
+          "label": "浅色"
+        },
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "header",
+      "content": "消息展示时间"
+    },
+    {
+      "type": "select",
+      "id": "timezone",
+      "label": "时区",
+      "info": "系统将根据所选时区对时间进行解析",
+      "options": [
+        {
+          "value": "-05:00",
+          "label": "UTC-5 美国东部",
+          "group": "北美时区"
+        },
+        {
+          "value": "-06:00",
+          "label": "UTC-6 美国中部(墨)",
+          "group": "北美时区"
+        },
+        {
+          "value": "+00:00",
+          "label": "UTC+0 欧洲西部(葡、英)",
+          "group": "欧洲时区"
+        },
+        {
+          "value": "+01:00",
+          "label": "UTC+1 欧洲中部(德、法、意、西、挪威、丹麦、瑞典、瑞士、波兰、捷克、斯洛伐克)",
+          "group": "欧洲时区"
+        },
+        {
+          "value": "+02:00",
+          "label": "UTC+2 欧洲东部(爱沙尼亚、拉脱维亚、芬兰、立陶宛、罗马尼亚)",
+          "group": "欧洲时区"
+        },
+        {
+          "value": "+09:00",
+          "label": "UTC+9 日本标准时间(日、韩)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+10:00",
+          "label": "UTC+10 澳大利亚东部",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+03:00",
+          "label": "UTC+3 莫斯科时区(土耳其、俄罗斯、沙特阿拉伯)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+08:00",
+          "label": "UTC+8 北京时间(香港、台湾、新加坡、马来西亚、印度尼西亚)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+07:00",
+          "label": "UTC+7 中南半岛(泰国、越南)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+05:30",
+          "label": "UTC+5:30 印度",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+04:00",
+          "label": "UTC+4 阿联酋",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+05:00",
+          "label": "UTC+5 阿塞拜疆",
+          "group": "亚太时区"
+        }
+      ],
+      "default": "+08:00"
+    },
+    {
+      "type": "text",
+      "id": "start_time",
+      "label": "开始时间",
+      "info": "格式如：2025-03-07 10:00:00"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "结束时间",
+      "info": "格式如：2025-03-07 10:00:00"
+    },
+    {
+      "type": "header",
+      "content": "页面黑白名单设置",
+      "info": "通过配置页面白名单与黑名单，您可以灵活控制消息在不同页面的展示与隐藏。如果同时设置了白名单与黑名单，系统将优先使用白名单的设置"
+    },
+    {
+      "type": "textarea",
+      "id": "whitelist_pages",
+      "label": "白名单列表",
+      "info": "请使用英文逗号分隔多个页面，例如：/pages/page1,/pages/page2"
+    },
+    {
+      "type": "textarea",
+      "id": "blacklist_pages",
+      "label": "黑名单列表",
+      "info": "请使用英文逗号分隔多个页面，例如：/pages/page1,/pages/page2"
+    }
+  ],
+  "blocks": [{
+    "type": "count-down-timer"
+  }],
+  "presets": [
+    {
+      "name": "消息",
+      "blocks": [
+        {
+          "type": "count-down-timer",
+          "settings": {
+            "theme": "dark",
+            "size": "small",
+            "show_unit": false,
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

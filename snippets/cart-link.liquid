@@ -1,0 +1,44 @@
+<a
+  class="cart-link GA4-cart"
+  href="{{ routes.cart_url }}"
+  {% if cart.item_count > 0 %}
+    aria-label="{{ 'nav_bar.cart_with_item' | t }} {{ cart.item_count }}"
+  {%- else -%}
+    aria-label="{{ 'nav_bar.cart' | t }}"
+  {%- endif -%}
+>
+  {{ 'ro_cart.svg' | inline_asset_content }}
+
+  {% if cart.item_count > 0 %}
+  <span class="cart-items-count" aria-hidden="true">
+    {%- if cart.item_count > 99 -%}
+      99+
+    {%- else -%}
+      {{ cart.item_count }}
+    {%- endif -%}
+  </span>
+  {% endif %}
+</a>
+
+{% style %}
+.cart-link {
+  display: inline-flex;
+  position: relative;
+}
+.cart-link .cart-items-count {
+  position: absolute;
+  top: -7px;
+  right: 3px;
+  transform: translateX(50%);
+  box-sizing: border-box;
+  min-width: 16px;
+  padding: 2px;
+  border-radius: 14px;
+  color: #FFF;
+  background: var(--brand-color);
+  font-size: 12px;
+  line-height: 12px;
+  font-weight: normal;
+  text-align: center;
+}
+{% endstyle %}

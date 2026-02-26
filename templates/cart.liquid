@@ -1,0 +1,24 @@
+<!-- /templates/cart.liquid -->
+{% comment %}
+
+  For info on test orders:
+    - General http://docs.shopify.com/manual/your-store/orders/test-orders
+    - Shopify Payments - http://docs.shopify.com/manual/more/shopify-payments/testing-shopify-payments
+
+{% endcomment %}
+{% layout 'bootstrap-shop' %}
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'index-shop.css' | asset_url }}">
+<script defer src="{{ 'index-shop.js' | asset_url }}"></script>
+<main class="main templates" role="main" id="root">
+  <!-- CONTENT -->
+  <section class="container py-5 py-md-6" id="site-cart">
+    <div class="row">
+      <div class="col-lg-10 offset-lg-1" ontouchstart="">
+        {% section 'cart-form' %}
+        {% section 'cart-recommendation' %}
+      </div>
+    </div>
+  </section>
+</main>
+{% include 'cart-script' %}

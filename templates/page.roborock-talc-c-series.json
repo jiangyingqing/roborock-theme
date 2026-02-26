@@ -1,0 +1,185 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-talc-c-series": {
+      "type": "roborock-talc-c-series",
+      "blocks": {
+        "recommend_product_3jL8dY": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_C_Pro_Black_ID.png",
+            "product_name": "Q8",
+            "product_class_name_prefix": "roborock-q8",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-q8-russkaya-versiya-s-alisoy-s-vlazhnoy-uborkoy-10000pa-2330907322/?_bctx=CAQQg9O6AQ&at=46tRZxZyQIWWjg1kH0J2ZxBIp96Y53SN4YAXTpGo6xB&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "recommend_product_mJYnmF": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_C_Pro_Plus_White_ID_fe2e3f29-fe74-41a5-a8dd-d6391551b786.png",
+            "product_name": "Q8+",
+            "product_class_name_prefix": "roborock-q8-plus",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-q8-plus-russkaya-versiya-s-alisoy-s-vlazhnoy-uborkoy-10000pa-2330968311/?_bctx=CAQQg9O6AQ&at=Z8tX1Y1EVioNrlz1tLyXrmRizQAzL1FOEpxjEHJAyvEB&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "available_product_3KhNA3": {
+          "type": "available_product",
+          "settings": {
+            "available_image": "shopify://shop_images/Talc_C_Pro_single_pc.jpg",
+            "available_image_mob": "shopify://shop_images/Talc_C_Pro_single_mob.jpg",
+            "available_title": "Roborock Q8"
+          }
+        },
+        "available_product_RhUYkB": {
+          "type": "available_product",
+          "settings": {
+            "available_image": "shopify://shop_images/Talc_C_Pro_plus_single_pc.jpg",
+            "available_image_mob": "shopify://shop_images/Talc_C_Pro_plus_single_mob.jpg",
+            "available_title": "Roborock Q8+"
+          }
+        },
+        "dimensions_product_tDgwHe": {
+          "type": "dimensions_product",
+          "settings": {
+            "dimensions_image": "shopify://shop_images/Dimension_Talc_C_Pro.jpg",
+            "dimensions_name": "Roborock Q8",
+            "dimensions_label_1": "Робот-пылесос",
+            "dimensions_info_1": "325 * 325 * 99 мм",
+            "dimensions_label_2": "Док-станция",
+            "dimensions_info_2": "160 * 70 * 101 мм"
+          }
+        },
+        "dimensions_product_9KqPbk": {
+          "type": "dimensions_product",
+          "settings": {
+            "dimensions_image": "shopify://shop_images/Dimension_Talc_C_Pro_Plus.jpg",
+            "dimensions_name": "Roborock Q8+",
+            "dimensions_label_1": "Робот-пылесос",
+            "dimensions_info_1": "325 * 325 * 99 мм",
+            "dimensions_label_2": "Док-станция",
+            "dimensions_info_2": "212 * 178 * 259 мм"
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_3jL8dY",
+        "recommend_product_mJYnmF",
+        "available_product_3KhNA3",
+        "available_product_RhUYkB",
+        "dimensions_product_tDgwHe",
+        "dimensions_product_9KqPbk"
+      ],
+      "settings": {
+        "showYoutubeBtnOrVideo": false,
+        "youtubeVideoId": "",
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "showProductPile": true,
+        "isProductPro": true,
+        "showAvailable": true,
+        "available_product_title": "Доступно 2 варианта исполнения",
+        "showDimensions": true,
+        "show_recommend": true,
+        "recommend_product_title": "Серия Roborock Q8",
+        "recommend_product_btn": "Купить",
+        "show_section_eighth": true,
+        "show_anti_scale": true,
+        "anti_scale_name_1": "Roborock Q8",
+        "anti_scale_image_1": "shopify://shop_images/section7_Anti_1.jpg",
+        "anti_scale_image_1_mob": "shopify://shop_images/section7_Anti_1_m.jpg",
+        "anti_scale_name_2": "Roborock Q8+",
+        "anti_scale_image_2": "shopify://shop_images/section7_Anti_2.jpg",
+        "anti_scale_image_2_mob": "shopify://shop_images/section7_Anti_2_m.jpg"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_HzBDf8": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Navigation_Bar.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_HzBDf8"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_eY8xbN": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-talc-c-series",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_eY8xbN"
+  ]
+}

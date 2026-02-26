@@ -1,0 +1,1865 @@
+{% render 'recommend-product' %}
+
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+
+<link href="{{ 'f25_ultra_main.css' | asset_url }}" rel="stylesheet">
+
+  <!-- 可能会碰到不同国家使用不同资源的情况，注入一下language变量，与全局变量LANGUAGE一致 -->
+  {% assign language = shop.locale | default:'en' %}
+  <!-- 是否使用亚洲模特图片 -->
+  {% assign asia_languages = 'ko, zh-TW, th, id, vi, en-MY, en-SG' %}
+  <div class="f25_ultra_main-page">
+    <section data-section="1" class="f25_ultra_section f25_ultra_section-first">
+      <div class="f25_ultra_kv-box">
+        <picture class="f25_ultra_kv-img" aria-label="This is a image">
+          <source srcset="{{ 'f25_ultra_section1_kv_mob.jpg' | file_img_url: 'master' }}" media="(max-width: 767px)" />
+          <source srcset="{{ 'f25_ultra_section1_kv_pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+          <img src="{{ 'f25_ultra_section1_kv_pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+        </picture>
+
+        <!-- 文案 -->
+        <div class="f25_ultra_text-area f25_ultra_inner-block">
+           <h1 class="f25_ultra_section1-title f25_ultra_font-semibold">Roborock F25 Ultra</h1>
+          <h2 class="f25_ultra_section1-keyword">Buxarı qoşdunuz. Ləkələri təmizlədiniz.</h2>
+
+          <!-- 按钮 -->
+          <div class="f25_ultra_section1-btnbox">
+            {% if section.settings.showPurchase %}
+            <button class="f25_ultra_btn f25_ultra_purchase-btn f25_ultra_font-medium" data-toggle="modal"
+              data-target="#sales-channel-modal-of-{{ page.handle }}">
+              <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M4.5293 4.59961H14.8047C15.5392 4.59961 16.1488 5.16776 16.2012 5.90039L16.915 15.9004C16.9729 16.7108 16.331 17.4004 15.5186 17.4004H3.81543C3.00299 17.4004 2.36112 16.7108 2.41895 15.9004L3.13281 5.90039C3.18514 5.16776 3.7948 4.59961 4.5293 4.59961Z"
+                  stroke="white" stroke-width="1.2" />
+                <path
+                  d="M12.667 7.09998V3.59998C12.667 2.80433 12.3509 2.04126 11.7883 1.47866C11.2257 0.916046 10.4626 0.599976 9.66699 0.599976C8.87134 0.599976 8.10828 0.916046 7.54567 1.47865C6.98306 2.04126 6.66699 2.80433 6.66699 3.59998L6.66699 7.09998"
+                  stroke="white" stroke-width="1.2" />
+              </svg>
+              {{ section.settings.purchaseText }}
+            </button>
+            {% endif %}
+            {% if section.settings.showSubscribe %}
+            <a role="button" id="product_subscription_b" class="f25_ultra_btn f25_ultra_subscribe f25_ultra_font-medium">
+              <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1.26699" y="3.6" width="16.8" height="12.8" rx="1.4" stroke="white" stroke-width="1.2" />
+                <path d="M1.16699 7L9.66699 10L18.167 7" stroke="white" stroke-width="1.2" />
+              </svg>
+              {{ 'general.index.subscribe' | t }}
+            </a>
+            {% endif %}
+            {% if section.settings.live_link and section.settings.live_link != blank %}
+            <a class="f25_ultra_btn f25_ultra_live-btn f25_ultra_font-medium" href="{{ section.settings.live_link }}" target="_blank" role="link">
+              <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1.26699" y="4.6" width="12.8" height="10.8" rx="1.4" stroke="white" stroke-width="1.2" />
+                <path d="M4.66699 9H7.66699" stroke="white" stroke-width="1.2" />
+                <path
+                  d="M14.167 12.5L17.67 13.3757C17.9224 13.4389 18.167 13.2479 18.167 12.9877V7.01231C18.167 6.75208 17.9224 6.56114 17.67 6.62425L14.167 7.5"
+                  stroke="white" stroke-width="1.2" />
+              </svg>
+              {{ 'general.index.live' | t }}
+            </a>
+            {% endif %}
+            {% if section.settings.try_it_link and section.settings.try_it_link != blank %}
+            <a class="f25_ultra_btn f25_ultra_try-btn f25_ultra_font-medium" href="{{ section.settings.try_it_link }}" target="_blank" role="link">
+              <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M16.0674 9.3996V15.8C16.0674 16.5732 15.4402 17.2004 14.667 17.2004H4.66699C3.89379 17.2004 3.2666 16.5732 3.2666 15.8V9.3996H16.0674Z"
+                  stroke="white" stroke-width="1.2" />
+                <mask id="path-2-inside-1_415_762" fill="white">
+                  <path
+                    d="M1.66699 9C1.66699 9.55228 2.11471 10 2.66699 10H16.667C17.2193 10 17.667 9.55228 17.667 9V5C17.667 4.44772 17.2193 4 16.667 4H2.66699C2.11471 4 1.66699 4.44772 1.66699 5V9Z" />
+                </mask>
+                <path
+                  d="M1.66699 9C1.66699 9.55228 2.11471 10 2.66699 10H16.667C17.2193 10 17.667 9.55228 17.667 9V5C17.667 4.44772 17.2193 4 16.667 4H2.66699C2.11471 4 1.66699 4.44772 1.66699 5V9Z"
+                  stroke="white" stroke-width="2.4" mask="url(#path-2-inside-1_415_762)" />
+                <path d="M4.66699 2L9.66699 4.5L14.667 2" stroke="white" stroke-width="1.2" />
+                <path d="M9.66699 17V4.5" stroke="white" stroke-width="1.2" />
+              </svg>
+              {{ section.settings.tryitText }}
+            </a>
+            {% endif %}
+            {% if section.settings.offer_link and section.settings.offer_link != blank %}
+            <a class="f25_ultra_btn f25_ultra_offer-btn f25_ultra_font-medium" href="{{ section.settings.offer_link }}" target="_blank" role="link">
+              <svg width="19" height="20" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M9.55957 1.77832C9.62497 1.73683 9.70901 1.73683 9.77441 1.77832L12.1787 3.30566C12.3153 3.39239 12.4661 3.45495 12.624 3.49023L15.4043 4.11133C15.4799 4.12822 15.5388 4.18705 15.5557 4.2627L16.1768 7.04297C16.212 7.20087 16.2746 7.3517 16.3613 7.48828L17.8887 9.89258C17.9302 9.95798 17.9302 10.042 17.8887 10.1074L16.3613 12.5117C16.2746 12.6483 16.212 12.7991 16.1768 12.957L15.5557 15.7373C15.5388 15.8129 15.4799 15.8718 15.4043 15.8887L12.624 16.5098C12.4661 16.5451 12.3153 16.6076 12.1787 16.6943L9.77441 18.2217C9.70901 18.2632 9.62497 18.2632 9.55957 18.2217L7.15527 16.6943C7.01869 16.6076 6.86786 16.5451 6.70996 16.5098L3.92969 15.8887C3.85404 15.8718 3.79521 15.8129 3.77832 15.7373L3.15723 12.957C3.12194 12.7991 3.05938 12.6483 2.97266 12.5117L1.44531 10.1074C1.40382 10.042 1.40382 9.95798 1.44531 9.89258L2.97266 7.48828C3.05938 7.35169 3.12194 7.20086 3.15723 7.04297L3.77832 4.2627C3.79521 4.18705 3.85404 4.12822 3.92969 4.11133L6.70996 3.49023C6.86786 3.45495 7.01869 3.39239 7.15527 3.30566L9.55957 1.77832Z"
+                  stroke="white" stroke-width="1.2" />
+                <path d="M12.667 7L6.66699 13" stroke="white" stroke-width="1.2" />
+                <circle cx="12.167" cy="12.5" r="1.5" stroke="white" stroke-width="1.2" />
+                <circle cx="7.16699" cy="7.5" r="1.5" stroke="white" stroke-width="1.2" />
+              </svg>
+              {{ section.settings.offerText }}
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="2" class="f25_ultra_section f25_ultra_section-second">
+      <div class="f25_ultra_content-width">
+        <div class="f25_ultra_text-block">
+          Sənayedə ilk<sup>1</sup> nəm və quru təmizləmə funksiyalı tozsoran — yüksək temperaturla təmizləmənin iki güclü rejimi ilə: buxarla və isti su ilə.
+        </div>
+
+        {% if section.settings.showYoutubeBtnOrVideo %}
+        <div class="f25_ultra_video-box f25_ultra_fadein-up">
+          <video aria-label="This is a video" class="f25_ultra_video-main" autoplay muted loop webkit-playsinline="true"
+            playsinline="true">
+            <source src="{{ 'f25_ultra_main-video.mp4' | file_url   }}" />
+          </video>
+          <div class="f25_ultra_video-bottom-line">
+            <div class="f25_ultra_left">
+              <div class="f25_ultra_play-video-text f25_ultra_font-semibold">
+                {{ 'general.index.play_video' | t }}
+              </div>
+              <div class="f25_ultra_progress-line">
+                <div class="f25_ultra_left-line">
+                  <div class="f25_ultra_line"></div>
+                  <div class="f25_ultra_btn"></div>
+                </div>
+                <div class="f25_ultra_right-line">
+                  <div class="f25_ultra_btn"></div>
+                  <div class="f25_ultra_line"></div>
+                </div>
+              </div>
+            </div>
+            <div class="f25_ultra_right">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="15" cy="15" r="15" fill="white" />
+                <path
+                  d="M20.3755 14.1337C21.0422 14.5186 21.0422 15.4808 20.3755 15.8657L13.0634 20.0873C12.3968 20.4722 11.5634 19.9911 11.5634 19.2213L11.5634 10.7781C11.5634 10.0083 12.3968 9.52716 13.0634 9.91206L20.3755 14.1337Z"
+                  fill="black" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section data-section="3" class="f25_ultra_section f25_ultra_section-third">
+      <div class="f25_ultra_outer-block f25_ultra_EQ-PAD-PC">
+        <!-- 1 -->
+        <div class="f25_ultra_card-item f25_ultra_line1 f25_ultra_fadein-up">
+          <a href="#href1" class="f25_ultra_item f25_ultra_left">
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">Sənayedə ilk <sup>2</sup><br/>VaporFlow® və WaveFlow®</h2>
+              <p class="f25_ultra_item-desc">Çətin ləkələri aradan qaldırır və təmizliyi gigiyenik edir</p>
+            </div>
+          </a>
+          <a href="#href1" class="f25_ultra_item f25_ultra_right">
+            <picture class="f25_ultra_kv-img" aria-label="This is a image">
+              <source srcset="{{ 'f25_ultra_section3-pic1-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+              <img src="{{ 'f25_ultra_section3-pic1-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            </picture>
+          </a>
+        </div>
+        <!-- 2 -->
+        <div class="f25_ultra_card-item f25_ultra_line2 f25_ultra_fadein-up">
+          <a href="#href2" class="f25_ultra_item f25_ultra_left">
+            <picture class="f25_ultra_kv-img" aria-label="This is a image">
+              <source srcset="{{ 'f25_ultra_section3-pic2-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+              <img src="{{ 'f25_ultra_section3-pic2-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            </picture>
+          </a>
+          <a href="#href2" class="f25_ultra_item f25_ultra_right">
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">Artırılmış güc</h2>
+              <p class="f25_ultra_item-desc">Bir keçiddə qüsursuz nəm və quru təmizləmə</p>
+            </div>
+          </a>
+        </div>
+        <!-- 3 -->
+        <div class="f25_ultra_card-item f25_ultra_line3 f25_ultra_fadein-up">
+          <a href="#href3" class="f25_ultra_item">
+            <picture class="f25_ultra_kv-img" aria-label="This is a image">
+              <source srcset="{{ 'f25_ultra_section3-pic3-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+              <img src="{{ 'f25_ultra_section3-pic3-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            </picture>
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">JawScrapers™</h2>
+              <p class="f25_ultra_item-desc">Saç dolaşmadan və iz qoymadan təmizləmə<sup>3</sup></p>
+            </div>
+          </a>
+        </div>
+        <!-- 4、5 -->
+        <div class="f25_ultra_card-item f25_ultra_line4 f25_ultra_fadein-up">
+          <a href="#href4" class="f25_ultra_item">
+            <picture class="f25_ultra_kv-img" aria-label="This is a image">
+              <source srcset="{{ 'f25_ultra_section3-pic4-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+              <img src="{{ 'f25_ultra_section3-pic4-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            </picture>
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">SlideTech 2.0</h2>
+              <p class="f25_ultra_item-desc">Qüsursuz və təkmilləşdirilmiş manevr qabiliyyəti</p>
+            </div>
+          </a>
+
+          <a href="#href5" class="f25_ultra_item">
+            <picture class="f25_ultra_kv-img" aria-label="This is a image">
+              <source srcset="{{ 'f25_ultra_section3-pic5-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+              <img src="{{ 'f25_ultra_section3-pic5-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            </picture>
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">FlatReach® 2.0</h2>
+              <p class="f25_ultra_item-desc">Çətin çatılan yerlərə də çatır</p>
+            </div>
+          </a>
+        </div>
+        <!-- 6、7 -->
+        <div class="f25_ultra_card-item f25_ultra_line5 f25_ultra_fadein-up">
+          <a href="#href6" class="f25_ultra_item">
+            <picture class="f25_ultra_kv-img" aria-label="This is a image">
+              <source srcset="{{ 'f25_ultra_section3-pic6-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+              <img src="{{ 'f25_ultra_section3-pic6-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            </picture>
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">Özünü təmizləmə və qurutma funksiyalı ağıllı rulon</h2>
+              <p class="f25_ultra_item-desc">Həmişə təmizdir və işə hazırdır</p>
+            </div>
+          </a>
+
+          <a href="#href7" class="f25_ultra_item">
+            <picture class="f25_ultra_kv-img" aria-label="This is a image">
+              <source srcset="{{ 'f25_ultra_section3-pic7-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+              <img src="{{ 'f25_ultra_section3-pic7-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            </picture>
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">Ağıllı tətbiq və səsli bildirişlər</h2>
+              <p class="f25_ultra_item-desc">Maksimum rahatlıqla təmizləmə</p>
+            </div>
+          </a>
+        </div>
+
+      </div>
+      <div class="f25_ultra_outer-block f25_ultra_EQ-MOB">
+        <div data-index="1" class="f25_ultra_card-item f25_ultra_item1 f25_ultra_fadein-up">
+          <div class="f25_ultra_scale-item">
+            <img src="{{ 'f25_ultra_section3-pic1-mob.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">Sənayedə ilk <sup>2</sup><br/>VaporFlow® və WaveFlow®</h2>
+              <p class="f25_ultra_item-desc">Çətin ləkələri aradan qaldırır və təmizliyi gigiyenik edir</p>
+            </div>
+          </div>
+        </div>
+        <div data-index="2" class="f25_ultra_card-item f25_ultra_item2 f25_ultra_fadein-up">
+          <div class="f25_ultra_scale-item">
+            <img src="{{ 'f25_ultra_section3-pic2-mob.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">Artırılmış güc</h2>
+              <p class="f25_ultra_item-desc">Bir keçiddə qüsursuz nəm və quru təmizləmə</p>
+            </div>
+          </div>
+        </div>
+        <div data-index="3" class="f25_ultra_card-item f25_ultra_item3 f25_ultra_fadein-up">
+          <div class="f25_ultra_scale-item">
+            <img src="{{ 'f25_ultra_section3-pic3-mob.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">JawScrapers™</h2>
+              <p class="f25_ultra_item-desc">Saç dolaşmadan və iz qoymadan təmizləmə<sup>3</sup></p>
+            </div>
+          </div>
+        </div>
+        <div data-index="4" class="f25_ultra_card-item f25_ultra_item4 f25_ultra_fadein-up">
+          <div class="f25_ultra_scale-item">
+            <img src="{{ 'f25_ultra_section3-pic4-mob.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">SlideTech 2.0</h2>
+              <p class="f25_ultra_item-desc">Qüsursuz və təkmilləşdirilmiş manevr qabiliyyəti</p>
+            </div>
+          </div>
+        </div>
+        <div data-index="5" class="f25_ultra_card-item f25_ultra_item5 f25_ultra_fadein-up">
+          <div class="f25_ultra_scale-item">
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">FlatReach® 2.0</h2>
+              <p class="f25_ultra_item-desc">Çətin çatılan yerlərə də çatır</p>
+            </div>
+            <img src="{{ 'f25_ultra_section3-pic5-mob.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+          </div>
+        </div>
+        <div data-index="6" class="f25_ultra_card-item f25_ultra_item6 f25_ultra_fadein-up">
+          <div class="f25_ultra_scale-item">
+            <img src="{{ 'f25_ultra_section3-pic6-mob.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">Özünü təmizləmə və qurutma funksiyalı ağıllı rulon</h2>
+              <p class="f25_ultra_item-desc">Həmişə təmizdir və işə hazırdır</p>
+            </div>
+          </div>
+        </div>
+        <div data-index="7" class="f25_ultra_card-item f25_ultra_item7 f25_ultra_fadein-up">
+          <div class="f25_ultra_scale-item">
+            <img src="{{ 'f25_ultra_section3-pic7-mob.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            <div class="f25_ultra_text-block">
+              <h2 class="f25_ultra_item-title f25_ultra_font-bold">Ağıllı tətbiq və səsli bildirişlər</h2>
+              <p class="f25_ultra_item-desc">Maksimum rahatlıqla təmizləmə</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="href1" data-section="4" class="f25_ultra_section f25_ultra_section-fourth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_fadein-up">
+          <div class="f25_ultra_big-title f25_ultra_font-bold f25_ultra_white f25_ultra_blur-text">
+            Yapışqan və ya yağlı çirklər?
+          </div>
+          <div class="f25_ultra_big-title f25_ultra_font-bold f25_ultra_white">
+            Qızdırmanın qarşısında heç nə tab gətirməz.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="5" class="f25_ultra_section f25_ultra_section-fifth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <div class="f25_ultra_text-block">
+            <div class="f25_ultra_left">
+              <p class="f25_ultra_p-subtitle f25_ultra_fadein-up">VaporFlow®</p>
+              <p class="f25_ultra_p-title f25_ultra_white f25_ultra_fadein-up">Qurumuş ləkələr? Sadəcə buxarla aradan qaldırın!</p>
+              <p class="f25_ultra_p-desc f25_ultra_dark-text-color f25_ultra_fadein-up">Qurumuş çirkləri və inadkar ləkələri bütün təmizləmə eni boyunca yüksək temperaturlu buxarın köməyi ilə aradan qaldırın — heç bir kimyəvi vasitəyə ehtiyac yoxdur!</p>
+            </div>
+            <div class="f25_ultra_right f25_ultra_fadein-up">
+              <p class="f25_ultra_p-big-number">150 °C</p>
+              <p class="f25_ultra_p-tips f25_ultra_white">Temperaturun saxlanması ilə buxar<sup>4</sup></p>
+            </div>
+          </div>
+        </div>
+        <video aria-label="This is a video" class="f25_ultra_video1 f25_ultra_fadein-up" autoplay muted loop webkit-playsinline="true"
+          playsinline="true">
+          <source src="https://cdn.shopify.com/videos/c/o/v/3468e4fccf4b4955bc6d6ad5f3784ec2.mp4" media="(max-width: 767px)" />
+          <source src="https://cdn.shopify.com/videos/c/o/v/58de7da2fc604d058170c1acf8994a13.mp4" />
+        </video>
+        <div class="f25_ultra_card-block">
+          <div class="f25_ultra_card-item f25_ultra_fadein-up">
+            <p class="f25_ultra_card-num">2 000 <span class="f25_ultra_unit">mq/dəq</span></p>
+            <p class="f25_ultra_p-tips f25_ultra_white">Yüksək həcmdə buxar verilişi<sup>5</sup></p>
+          </div>
+          <div class="f25_ultra_card-item f25_ultra_fadein-up">
+            <p class="f25_ultra_card-num">6</p>
+            <p class="f25_ultra_p-tips f25_ultra_white">buxar çıxışı üçün dəlik</p>
+          </div>
+          <div class="f25_ultra_card-item f25_ultra_fadein-up">
+            <p class="f25_ultra_card-num">48°</p>
+            <p class="f25_ultra_p-tips f25_ultra_white">Optimal bucaq altında çıxış</p>
+          </div>
+        </div>
+
+        <div class="f25_ultra_inner-block f25_ultra_margin-top">
+          <p class="f25_ultra_p-title f25_ultra_white f25_ultra_fadein-up">Bakteriyalara qarşı sərt. Döşəməyə qarşı zərif.</p>
+        </div>
+
+        <div class="f25_ultra_content-block">
+          <video aria-label="This is a video" class="f25_ultra_video2 f25_ultra_fadein-up" autoplay muted loop webkit-playsinline="true"
+            playsinline="true">
+            <source src="https://cdn.shopify.com/videos/c/o/v/c8aad23b16d640979c8df89b1ce0819f.mp4" media="(max-width: 767px)" />
+            <source src="https://cdn.shopify.com/videos/c/o/v/061d09e7c3e04368afbe09f85e4a0b88.mp4" media="(max-width: 1183px)" />
+            <source src="https://cdn.shopify.com/videos/c/o/v/b189aacaa793493daa002825cc653bdc.mp4" />
+          </video>
+          <div class="f25_ultra_right f25_ultra_fadein-up">
+            <div class="f25_ultra_right-item f25_ultra_fadein-up">
+              <p class="f25_ultra_card-num">≥ 99,99 %</p>
+              <p class="f25_ultra_p-tips f25_ultra_white">Bakteriyaların aradan qaldırılması<sup>6</sup></p>
+            </div>
+            <div class="f25_ultra_left-right-line"></div>
+            <div class="f25_ultra_right-item f25_ultra_fadein-up">
+              <p class="f25_ultra_card-num">≥ 99,9 %</p>
+              <p class="f25_ultra_p-tips f25_ultra_white">Allergenlərin aradan qaldırılması<sup>7</sup></p>
+            </div>
+            <div class="f25_ultra_left-right-line"></div>
+            <div class="f25_ultra_right-item f25_ultra_fadein-up">
+              <p class="f25_ultra_card-num">0 %</p>
+              <p class="f25_ultra_p-tips f25_ultra_white">Taxta səthlərin aşınması<sup>8</sup></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="6" class="f25_ultra_section f25_ultra_section-sixth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <div class="f25_ultra_text-block">
+            <div class="f25_ultra_left">
+              <p class="f25_ultra_p-subtitle f25_ultra_fadein-up">WaveFlow®</p>
+              <p class="f25_ultra_p-title f25_ultra_white f25_ultra_fadein-up">İstənilən yağı həll edir, istənilən kiri təmizləyir.</p>
+              <p class="f25_ultra_p-desc f25_ultra_dark-text-color f25_ultra_fadein-up">Mətbəxdə də, yeməkxanada da yağları davamlı isti su verilişi ilə həll edir, döşəməyə zərər vermədən çirkləri təmizləyir<sup>9</sup>. Daxili filtr və təhlükəsiz<sup>10</sup> ərpə qarşı vasitə modulu ərp əmələ gəlməsinin qarşısını alır və boruları 3 ilə qədər<sup>11</sup> tıxanmadan qoruyur.</p>
+            </div>
+            <div class="f25_ultra_right f25_ultra_fadein-up">
+              <p class="f25_ultra_p-big-number">86 °C</p>
+              <p class="f25_ultra_p-tips f25_ultra_white">Daimi isti su verilişi<sup>12</sup></p>
+            </div>
+          </div>
+        </div>
+        <video aria-label="This is a video" class="f25_ultra_video1 f25_ultra_fadein-up" autoplay muted loop webkit-playsinline="true"
+          playsinline="true">
+          <source src="https://cdn.shopify.com/videos/c/o/v/674f967f169841fb843c836472d5e231.mp4" media="(max-width: 767px)" />
+          <source src="https://cdn.shopify.com/videos/c/o/v/02f6bda5a64b463da904a6f8c7ee4550.mp4" />
+        </video>
+        <div class="f25_ultra_card-block">
+          <div class="f25_ultra_left f25_ultra_fadein-up">
+            <div class="f25_ultra_card-item f25_ultra_fadein-up">
+              <p class="f25_ultra_card-num">100%</p>
+              <p class="f25_ultra_p-tips f25_ultra_white">Yemək yağlarının təmizlənməsi<sup>13</sup></p>
+            </div>
+            <div class="f25_ultra_up-down-line f25_ultra_EQ-PAD-PC"></div>
+            <div class="f25_ultra_left-right-line f25_ultra_EQ-MOB"></div>
+            <div class="f25_ultra_card-item f25_ultra_fadein-up">
+              <p class="f25_ultra_card-num">3 qatlı</p>
+              <p class="f25_ultra_p-tips f25_ultra_white">ərpə qarşı qoruma sistemi</p>
+            </div>
+            <div class="f25_ultra_up-down-line f25_ultra_EQ-PAD-PC"></div>
+            <div class="f25_ultra_left-right-line f25_ultra_EQ-MOB"></div>
+            <div class="f25_ultra_card-item f25_ultra_fadein-up">
+              <p class="f25_ultra_card-num">32 çıxış dəliyi</p>
+              <p class="f25_ultra_p-tips f25_ultra_white">rulonu<br class="f25_ultra_EQ-PAD-PC" />bərabər şəkildə qızdırır</p>
+            </div>
+          </div>
+          <div class="f25_ultra_right">
+            <video aria-label="This is a video" class="f25_ultra_video2 f25_ultra_fadein-up" autoplay muted loop webkit-playsinline="true"
+              playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/45217ebe22fd4078b4c966734d7b5e9b.mp4" media="(max-width: 767px)" />
+              <source src="https://cdn.shopify.com/videos/c/o/v/fdd62dc9210d4b4484095535bb85c423.mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="href2" data-section="7" class="f25_ultra_section f25_ultra_section-seventh">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_big-title f25_ultra_font-bold f25_ultra_white f25_ultra_fadein-up f25_ultra_blur-text">
+          Yüksək sorma gücü<br/>— zibilin heç şansı yoxdur
+        </div>
+      </div>
+    </section>
+
+    <section data-section="8" class="f25_ultra_section f25_ultra_section-eighth">
+      <div class="f25_ultra_stickybox f25_ultra_EQ-PC">
+        <div class="f25_ultra_stickybox-inner">
+          <div class="f25_ultra_outer-block">
+            <div class="f25_ultra_inner-block">
+              <p class="f25_ultra_p-title f25_ultra_fadein-up">Nəm və quru təmizləmədə yeni səviyyə,<br/>heç bir bucağı qaçırmadan</p>
+              <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Artırılmış sorma gücü gündəlik quru və nəm çirkləri bir keçiddə təmizləyir.</p>
+            </div>
+            <img src="{{ 'f25_ultra_section8-1-pc.jpg' | file_img_url: 'master' }}" class="f25_ultra_normal-img" alt="This is a image"
+              loading="lazy" />
+          </div>
+          <img class="f25_ultra_big-img" src="{{ 'f25_ultra_section8-1-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+            loading="lazy" />
+        </div>
+      </div>
+      <div class="f25_ultra_outer-block f25_ultra_EQ-PAD-MOB">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_p-title f25_ultra_fadein-up">Nəm və quru təmizləmədə yeni səviyyə,<br/>heç bir bucağı qaçırmadan</p>
+          <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Artırılmış sorma gücü gündəlik quru və nəm çirkləri bir keçiddə təmizləyir.</p>
+        </div>
+
+        <img class="f25_ultra_img f25_ultra_EQ-PAD f25_ultra_fadein-up" src="{{ 'f25_ultra_section8-1-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+          loading="lazy" />
+      </div>
+
+      <img class="f25_ultra_img f25_ultra_EQ-MOB f25_ultra_fadein-up" src="{{ 'f25_ultra_section8-1-mob.jpg' | file_img_url: 'master' }}" alt="This is a image"
+        loading="lazy" />
+
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_card-line">
+          <div class="f25_ultra_card-item f25_ultra_fadein-up">
+            <div class="f25_ultra_left">
+              <p class="f25_ultra_card-num">22 000 Pa</p>
+              <p class="f25_ultra_p-tips">Sorma gücü<sup>14</sup></p>
+            </div>
+            <div class="f25_ultra_right">
+              <img src="{{ 'f25_ultra_section8-card-bg1.png' | file_img_url: 'master' }}" alt="This is a image" class="f25_ultra_line-bg1">
+              <!-- 上升曲线 SVG -->
+              <div class="f25_ultra_svg-box1">
+                <svg width="128" height="85" viewBox="0 0 128 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="126" cy="2" r="2" fill="#FF1C1C" />
+                  <path d="M125.97 2.0957C106.993 62.7391 56.2509 83.7787 1.38301 83.7787"
+                    stroke="url(#paint0_linear_550_2239)" stroke-width="2" stroke-linecap="round" />
+                  <defs>
+                    <linearGradient id="paint0_linear_550_2239" x1="136.714" y1="45.3887" x2="39.8811" y2="105.692"
+                      gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FF1C1C" />
+                      <stop offset="0.254901" stop-color="#FF922D" />
+                      <stop offset="1" stop-color="#FFA12F" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="f25_ultra_card-item f25_ultra_fadein-up">
+            <div class="f25_ultra_left">
+              <p class="f25_ultra_card-num">33 N</p>
+              <p class="f25_ultra_p-tips">Təmizləmə zamanı basma qüvvəsi<sup>15</sup></p>
+            </div>
+            <div class="f25_ultra_right">
+              <img src="{{ 'f25_ultra_section8-card-bg2.png' | file_img_url: 'master' }}" alt="This is a image" class="f25_ultra_line-bg1">
+              <!-- SVG -->
+              <div class="f25_ultra_svg-box2">
+                <svg width="78" height="68" viewBox="0 0 78 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect y="42" width="78" height="26" rx="4" fill="url(#paint0_linear_464_423)" />
+                  <rect width="78" height="40" rx="4" fill="url(#paint1_linear_464_423)" />
+                  <defs>
+                    <linearGradient id="paint0_linear_464_423" x1="39" y1="42" x2="39" y2="49"
+                      gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FE1C1C" />
+                      <stop offset="1" stop-color="#FFAB35" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="paint1_linear_464_423" x1="39" y1="7.34694" x2="39" y2="40"
+                      gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FF6315" stop-opacity="0" />
+                      <stop offset="1" stop-color="#FF3D3D" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="9" class="f25_ultra_section f25_ultra_section-ninth">
+      <div class="f25_ultra_outer-block f25_ultra_EQ-PAD-PC">
+        <div class="f25_ultra_line f25_ultra_fadein-up">
+          <div class="f25_ultra_left">
+            <video aria-label="This is a video" autoplay muted loop webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/1bc8ae3ed33d4c7c8afb1852cd0f7a7a.mp4" />
+            </video>
+          </div>
+          <div class="f25_ultra_right">
+            <p class="f25_ultra_p-middle-number">< 1 mm</p>
+            <p class="f25_ultra_p-tips">Kənardan-kənara təmizləmə<sup>16</sup></p>
+          </div>
+        </div>
+      </div>
+      <div class="f25_ultra_EQ-MOB">
+        <div class="f25_ultra_left f25_ultra_fadein-up">
+          <video aria-label="This is a video" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="https://cdn.shopify.com/videos/c/o/v/612a667a74e84d19bb7167789d9bec9b.mp4" />
+          </video>
+        </div>
+        <div class="f25_ultra_right">
+          <div class="f25_ultra_fadein-up">
+            <p class="f25_ultra_p-middle-number">< 1 mm</p>
+            <p class="f25_ultra_p-tips">Kənardan-kənara təmizləmə<sup>16</sup></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="10" class="f25_ultra_section f25_ultra_section-tenth">
+      <canvas id="image-sequence-10" class="f25_ultra_EQ-PC"></canvas>
+      <video class="f25_ultra_EQ-PAD" aria-label="This is a video" muted webkit-playsinline="true" playsinline="true">
+        <source src="{{ 'f25_ultra_section10-pad.mp4' | file_url }}" />
+      </video>
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_p-subtitle f25_ultra_fadein-up">Mavi işıqlandırma</p>
+          <p class="f25_ultra_p-title f25_ultra_white f25_ultra_fadein-up">Əvvəllər görünməyən kiri göstərəcək</p>
+          <p class="f25_ultra_p-desc f25_ultra_dark-text-color f25_ultra_fadein-up">Gizli tozu və xırda hissəcikləri işıqlandıraraq onları daha görünən edir və təmizləmə keyfiyyətini artırır. </p>
+        </div>
+      </div>
+      <div class="f25_ultra_black-block">
+        <video class="f25_ultra_EQ-MOB f25_ultra_fadein-up" aria-label="This is a video" muted webkit-playsinline="true" playsinline="true">
+          <source src="{{ 'f25_ultra_section10-mob.mp4' | file_url }}" />
+        </video>
+      </div>
+    </section>
+
+    <section data-section="11" class="f25_ultra_section f25_ultra_section-eleventh">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_p-title f25_ultra_white f25_ultra_fadein-up">Uzun müddət işləmək üçün yaradılıb</p>
+        </div>
+        <div class="f25_ultra_card-block">
+          <div class="f25_ultra_line">
+            <div class="f25_ultra_item f25_ultra_item1 f25_ultra_fadein-up">
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section11-1-mob.png' | file_img_url: 'master' }}" media="(max-width: 767px)" />
+                <source srcset="{{ 'f25_ultra_section11-1-pad.png' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img src="{{ 'f25_ultra_section11-1-pc.png' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+              </picture>
+            </div>
+            <div class="f25_ultra_item f25_ultra_item2 f25_ultra_fadein-up">
+              <div class="f25_ultra_num-block">
+                <p class="f25_ultra_p-middle-number">60 dəqiqəyədək</p>
+                <p class="f25_ultra_p-tips f25_ultra_white">Batareyadan işləmə müddəti<br/>(avtomatik rejim)<sup>17</sup></p>
+              </div>
+              <div class="f25_ultra_block">
+                <div class="f25_ultra_left-right-line"></div>
+              </div>
+              <div class="f25_ultra_num-block">
+                <p class="f25_ultra_p-middle-number">500 m²‑dək</p>
+                <p class="f25_ultra_p-tips f25_ultra_white">Bir şarjla təmizləmə sahəsi<sup>18</sup></p>
+              </div>
+            </div>
+          </div>
+          <div class="f25_ultra_line">
+            <div class="f25_ultra_item f25_ultra_item3 f25_ultra_fadein-up">
+              <p class="f25_ultra_p-middle-number">1 000 ml</p>
+              <p class="f25_ultra_p-tips f25_ultra_white">Təmiz su çəninin həcmi</p>
+            </div>
+            <div class="f25_ultra_item f25_ultra_item4 f25_ultra_fadein-up">
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section11-2-mob.png' | file_img_url: 'master' }}" media="(max-width: 767px)" />
+                <img src="{{ 'f25_ultra_section11-2-pc.png' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+              </picture>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="href3" data-section="12" class="f25_ultra_section f25_ultra_section-twelfth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_big-title f25_ultra_font-bold f25_ultra_fadein-up f25_ultra_blur-text">
+          Problemlərsiz və saç dolaşmadan işləmək üçün yaradılıb
+        </div>
+      </div>
+    </section>
+
+    <section data-section="13" class="f25_ultra_section f25_ultra_section-thirteenth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_p-subtitle f25_ultra_fadein-up">JawScrapers™ rulonu</p>
+          <p class="f25_ultra_p-title f25_ultra_fadein-up">Saçların dolaşmasının qarşısını almaq üçün hazırlanıb</p>
+          <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">İkili skreperli və dolaşmaya qarşı qorunmalı rulon sayəsində izsiz qüsursuz döşəmələr əldə edin<sup>19</sup>. O, izlərin yaranmasının qarşısını alan daimi basma qüvvəli skreperlə və saçları tutan köpəkbalığı dişi formalı bıçaqlarla təchiz olunub — birlikdə döşəmələri ideal təmizliyə çatdırırlar!</p>
+        </div>
+        <video class="f25_ultra_EQ-PAD-PC f25_ultra_fadein-up" aria-label="This is a video" autoplay muted loop webkit-playsinline="true"
+          playsinline="true">
+          <source src="https://cdn.shopify.com/videos/c/o/v/3c75bf3abd2b49c8913ee28a8b4811ab.mp4" />
+        </video>
+        <div class="f25_ultra_inner-block">
+          <div class="f25_ultra_line">
+            <div class="f25_ultra_num-block">
+              <p class="f25_ultra_p-middle-number f25_ultra_fadein-up">0 %</p>
+              <p class="f25_ultra_p-tips f25_ultra_fadein-up">saç dolaşma ehtimalı<sup>20</sup></p>
+            </div>
+            <div class="f25_ultra_line-block">
+              <div class="f25_ultra_up-down-line"></div>
+            </div>
+            <img class="f25_ultra_fadein-up" src="{{ 'f25_ultra_section13.png' | file_img_url: 'master' }}" alt="This is a image"
+              loading="lazy" />
+          </div>
+        </div>
+      </div>
+      <video class="f25_ultra_EQ-MOB f25_ultra_fadein-up" aria-label="This is a video" autoplay muted loop webkit-playsinline="true"
+        playsinline="true">
+        <source src="https://cdn.shopify.com/videos/c/o/v/305559d9f2d64648b671becb1e6f5785.mp4" />
+      </video>
+    </section>
+
+    <section data-section="14" class="f25_ultra_section f25_ultra_section-fourteenth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_content">
+          <div class="f25_ultra_left">
+            <div class="f25_ultra_text-block">
+              <p class="f25_ultra_p-subtitle f25_ultra_fadein-up">Ağıllı DirTect® sensoru</p>
+              <p class="f25_ultra_p-title f25_ultra_fadein-up">Ağıllı innovasiyalar,<br/>üstün təmizlik</p>
+              <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Ağıllı sensor çirklənmə səviyyələrini real vaxtda izləyir, müxtəlif səthlərdə optimal nəticə üçün təmizləmə intensivliyini avtomatik tənzimləyir.</p>
+            </div>
+
+            <img class="f25_ultra_mob-img f25_ultra_EQ-MOB f25_ultra_fadein-up" src="{{ 'f25_ultra_section14-mob.jpg' | file_img_url: 'master' }}"
+              alt="This is a image" loading="lazy" />
+
+            <div class="f25_ultra_table-block">
+              <div class="f25_ultra_table-box">
+                <p class="f25_ultra_table-title f25_ultra_font-semibold">Təmizləmə səviyyəsi</p>
+                <div class="f25_ultra_table">
+                  <div class="f25_ultra_table-item">
+                    <div class="f25_ultra_item f25_ultra_item1">
+                      <img src="{{ 'f25_ultra_section10_icon4.png' | file_img_url: 'master' }}" alt="This is a image"
+                        class="f25_ultra_icon">
+                    </div>
+                    <div class="f25_ultra_item f25_ultra_item2"></div>
+                    <div class="f25_ultra_item f25_ultra_item3"></div>
+                    <div class="f25_ultra_item f25_ultra_item4"></div>
+                    <div class="f25_ultra_item f25_ultra_item5"></div>
+                  </div>
+                  <div class="f25_ultra_table-item">
+                    <div class="f25_ultra_item f25_ultra_item1">
+                      <img src="{{ 'f25_ultra_section10_icon3.png' | file_img_url: 'master' }}" alt="This is a image"
+                        class="f25_ultra_icon">
+                    </div>
+                    <div class="f25_ultra_item f25_ultra_item2"></div>
+                    <div class="f25_ultra_item f25_ultra_item3"></div>
+                    <div class="f25_ultra_item f25_ultra_item4"></div>
+                    <div class="f25_ultra_item f25_ultra_item5"></div>
+                  </div>
+                  <div class="f25_ultra_table-item">
+                    <div class="f25_ultra_item f25_ultra_item1">
+                      <img src="{{ 'f25_ultra_section10_icon2.png' | file_img_url: 'master' }}" alt="This is a image"
+                        class="f25_ultra_icon">
+                    </div>
+                    <div class="f25_ultra_item f25_ultra_item2"></div>
+                    <div class="f25_ultra_item f25_ultra_item3"></div>
+                    <div class="f25_ultra_item f25_ultra_item4"></div>
+                    <div class="f25_ultra_item f25_ultra_item5"></div>
+                  </div>
+                  <div class="f25_ultra_table-item f25_ultra_table-item4">
+                    <div class="f25_ultra_item f25_ultra_item1">
+                      <img src="{{ 'f25_ultra_section10_icon1.png' | file_img_url: 'master' }}" alt="This is a image"
+                        class="f25_ultra_icon f25_ultra_icon4">
+                    </div>
+                    <div class="f25_ultra_item f25_ultra_item2">
+                      <span>1</span>
+                    </div>
+                    <div class="f25_ultra_item f25_ultra_item3">
+                      <span>2</span>
+                    </div>
+                    <div class="f25_ultra_item f25_ultra_item4">
+                      <span>3</span>
+                    </div>
+                    <div class="f25_ultra_item f25_ultra_item5">
+                      <span>4</span>
+                      <p class="f25_ultra_font-semibold">Çirklilik səviyyəsi</p>
+                    </div>
+                  </div>
+
+                  <!-- 上升曲线 SVG -->
+                  <div class="f25_ultra_svg-box">
+                    <svg id="fourteenth-line" width="364" height="201" viewBox="0 0 364 201" fill="none"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 198C96 198 279 162 361 3" stroke="url(#paint0_linear_550_696)" stroke-width="6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                      <defs>
+                        <linearGradient id="paint0_linear_550_696" x1="331" y1="118.5" x2="48.1047" y2="203.208"
+                          gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#E71F3B" />
+                          <stop offset="1" stop-color="#4B2FFF" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="f25_ultra_right f25_ultra_EQ-PAD-PC">
+            <picture aria-label="This is a image">
+              <source srcset="{{ 'f25_ultra_section14-mob.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+              <img class="f25_ultra_fadein-up" src="{{ 'f25_ultra_section14.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                loading="lazy" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="15" class="f25_ultra_section f25_ultra_section-fifteenth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_p-subtitle f25_ultra_fadein-up">Təmizləyici məhlulun avtomatik dozatoru</p>
+          <p class="f25_ultra_p-title f25_ultra_fadein-up">Ağıllı innovasiyalar, üstün təmizlik</p>
+          <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Bir doldurma ilə 30 günədək<sup>21</sup> təmizləmə. Avtomatik dozator ailələrdə istifadə üçün təhlükəsiz<sup>22</sup> təmizləyici məhlulu lazım olan miqdarda ağıllı şəkildə verir və təmizləmə səmərəliliyini artırır.</p>
+        </div>
+      </div>
+      <div class="f25_ultra_img-block f25_ultra_fadein-up">
+        <picture class="f25_ultra_img1" aria-label="This is a image">
+          <source srcset="{{ 'f25_ultra_section15-2-mob.jpg' | file_img_url: 'master' }}" media="(max-width: 767px)" />
+          <source srcset="{{ 'f25_ultra_section15-1-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+          <img src="{{ 'f25_ultra_section15-1-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+        </picture>
+        <picture class="f25_ultra_img2" aria-label="This is a image">
+          <source srcset="{{ 'f25_ultra_section15-2-mob.jpg' | file_img_url: 'master' }}" media="(max-width: 767px)" />
+          <source srcset="{{ 'f25_ultra_section15-2-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+          <img src="{{ 'f25_ultra_section15-2-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+        </picture>
+        <div class="f25_ultra_num-card">
+          <div class="f25_ultra_card">
+            <div class="f25_ultra_p-big-number">30</div>
+            <div class="f25_ultra_line"></div>
+            <div class="f25_ultra_num-desc f25_ultra_white f25_ultra_font-bold">gün</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="16" class="f25_ultra_section f25_ultra_section-sixteenth">
+      <div class="f25_ultra_stickybox">
+        {% if language == 'zh-TW' or language == "ru" %}
+        <canvas id="image-sequence-16-tw"></canvas>
+        {% else %}
+        <canvas id="image-sequence-16"></canvas>
+        {% endif %}
+        <div class="f25_ultra_outer-block">
+          <div class="f25_ultra_inner-block">
+            <div class="f25_ultra_text1">
+              <p class="f25_ultra_p-title f25_ultra_fadein-up">Dağınıqlığın öhdəsindən<br/>sizin yerinizə gəlir</p>
+              <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Çirkli su çənində bərk hissəcikləri çirkli sudan ayıran çıxarıla bilən modul ilə təchiz edilib — qulluq indi həmişəkindən daha asandır.</p>
+            </div>
+
+            {% if language == 'zh-TW' or language == "ru" %}
+            <div class="f25_ultra_text2">
+              <div class="f25_ultra_text-block">
+                <p class="f25_ultra_p-title">Çəni təmizləməyi unutsanız belə,<br/>qoxuları bloklayır</p>
+                <p class="f25_ultra_p-desc f25_ultra_light-text-color">Çirkli su çənini təmizləməyi unutsanız narahat olmayın. Qoxu aradan qaldırma modulu bütün xoşagəlməz qoxuları bloklayır.</p>
+              </div>
+
+              <div class="f25_ultra_num-block">
+                <p class="f25_ultra_p-big-number">14 gün</p>
+                <p class="f25_ultra_num-tip">qoxusuz<sup>23</sup></p>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="17" class="f25_ultra_section f25_ultra_section-seventeenth">
+      <div class="f25_ultra_stickybox">
+        <div class="f25_ultra_title-line">
+          <p class="f25_ultra_big-title f25_ultra_font-bold f25_ultra_title1">Maneəsiz</p>
+          <p class="f25_ultra_big-title f25_ultra_font-bold f25_ultra_title2">hərəkət</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="href4" data-section="18" class="f25_ultra_section f25_ultra_section-eighteenth">
+      <div class="f25_ultra_line f25_ultra_line1">
+        <div class="f25_ultra_text">
+          <p class="f25_ultra_p-title f25_ultra_fadein-up">Süni intellektli SlideTech 2.0 texnologiyası sayəsində hamar manevr</p>
+          <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">SlideTech 2.0 texnologiyası hər təkəri ayrıca idarə edən iki fırçasız motorla tamamlanıb və millisekund səviyyəsində reaksiya ilə ultra-hamar manevr təmin edir ki, tozsoranı irəli itələsəniz də, geri çəksəniz də döngələr mümkün qədər hamar olsun.</p>
+        </div>
+        <video aria-label="This is a video" class="f25_ultra_video1" autoplay muted loop webkit-playsinline="true"
+          playsinline="true">
+          <source src="https://cdn.shopify.com/videos/c/o/v/a239410b39e042898b670d6f5c819dbe.mp4" media="(max-width: 767px)" />
+          <source src="https://cdn.shopify.com/videos/c/o/v/d9475b2b1a554b9dbf17887fb5d0a404.mp4" />
+        </video>
+      </div>
+      <div class="f25_ultra_line f25_ultra_line2">
+        <video aria-label="This is a video" class="f25_ultra_video2" autoplay muted loop webkit-playsinline="true"
+          playsinline="true">
+          <source src="https://cdn.shopify.com/videos/c/o/v/8b09305ccb1247dd839ea4cfbedaa322.mp4" media="(max-width: 767px)" />
+          <source src="https://cdn.shopify.com/videos/c/o/v/0270124bfa6342b089cae20b212822dc.mp4" />
+        </video>
+        <div class="f25_ultra_text">
+          <p class="f25_ultra_p-title f25_ultra_fadein-up">Kiçik dəyişiklik<br/>— böyük təkmilləşdirmə</p>
+          <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Çənin daha aşağı yerləşdirilməsi və 70° dönmə bucaqlı şarnir sayəsində tozsoran mebel və maneələri asanlıqla dolaşır, təmizləməni daha sürətli və daha yüngül edir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="href5" data-section="19" class="f25_ultra_section f25_ultra_section-nineteenth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_p-subtitle f25_ultra_fadein-up">FlatReach® 2.0</p>
+          <p class="f25_ultra_p-title f25_ultra_fadein-up">Heç bir yer gözdən qaçmır, hətta mebelin altında da</p>
+          <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Tozsoranın cəmi 12,5 sm hündürlüklü incə konstruksiyası dar yerlərdə asan manevr etməyə imkan verir. 180° əyilmə bucağında belə tam sorma gücü saxlanılır. Ultra alçaq profil hər küncə çataraq toza heç şans vermir.</p>
+        </div>
+      </div>
+      <div class="f25_ultra_outer-block f25_ultra_sticky-back f25_ultra_EQ-PC">
+        <div class="f25_ultra_sticky">
+          <div class="f25_ultra_img-block">
+            <img src="{{ 'f25_ultra_section19-pc.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+            <div class="f25_ultra_white-num-line">
+              <div class="f25_ultra_left">
+                <p class="f25_ultra_p-big-number">12,5 sm</p>
+                <p class="f25_ultra_p-tips">Korpusun hündürlüyü</p>
+              </div>
+              <div class="f25_ultra_right">
+                <p class="f25_ultra_p-big-number">180°</p>
+                <p class="f25_ultra_p-tips">180°‑dək açılma</p>
+              </div>
+            </div>
+          </div>
+          <div class="f25_ultra_num-line">
+            <div class="f25_ultra_left">
+              <p class="f25_ultra_p-big-number">12,5 sm</p>
+              <p class="f25_ultra_p-tips">Korpusun hündürlüyü</p>
+            </div>
+            <div class="f25_ultra_right">
+              <p class="f25_ultra_p-big-number">180°</p>
+              <p class="f25_ultra_p-tips">180°‑dək açılma</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="f25_ultra_outer-block f25_ultra_EQ-PAD-MOB">
+        <div class="f25_ultra_static-img-block">
+          <picture aria-label="This is a image">
+            <source srcset="{{ 'f25_ultra_section19-mob.jpg' | file_img_url: 'master' }}" media="(max-width: 767px)" />
+            <img src="{{ 'f25_ultra_section19-pad.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+          </picture>
+          <div class="f25_ultra_white-num-line">
+            <div class="f25_ultra_left f25_ultra_fadein-up">
+              <p class="f25_ultra_p-big-number">12,5 sm</p>
+              <p class="f25_ultra_p-tips">Korpusun hündürlüyü</p>
+            </div>
+            <div class="f25_ultra_right f25_ultra_fadein-up">
+              <p class="f25_ultra_p-big-number">180°</p>
+              <p class="f25_ultra_p-tips">180°‑dək açılma</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="20" class="f25_ultra_section f25_ultra_section-twentieth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_p-title f25_ultra_fadein-up">Dar yerlərə asanlıqla çatın</p>
+          <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Cihazı birbaşa çarpayı və ya divanın altına yönləndirmək üçün tətbiqdən istifadə edin — əyilməyə ehtiyac qalmayacaq.</p>
+        </div>
+
+        <picture aria-label="This is a image">
+          <source srcset="{{ 'f25_ultra_section20-mob.jpg' | file_img_url: 'master' }}" media="(max-width: 767px)" />
+          <source srcset="{{ 'f25_ultra_section20-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+          <img class="f25_ultra_img" src="{{ 'f25_ultra_section20-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+            loading="lazy" />
+        </picture>
+      </div>
+    </section>
+
+    <section id="href6" data-section="21" class="f25_ultra_section f25_ultra_section-twentyfirst">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_big-title f25_ultra_font-bold f25_ultra_fadein-up f25_ultra_blur-text">
+          Çirkli işi unudun
+        </div>
+      </div>
+    </section>
+
+    <section data-section="22" class="f25_ultra_section f25_ultra_section-twentysecond">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <div class="f25_ultra_text">
+            <p class="f25_ultra_p-title f25_ultra_fadein-up">Etibar edə biləcəyiniz özünü təmizləmə</p>
+            <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Rulon həmişə təravətli və ideal dərəcədə təmiz qalır: buxar və isti su ilə dərin təmizləmə, hava–bərk maddə–maye ayrımı üçün qabaqcıl texnologiya və çirklənmə səviyyəsini müəyyən edib təmizləmə gücünü avtomatik tənzimləyən DirTect® modulu sayəsində.</p>
+          </div>
+          <div class="f25_ultra_bottom">
+            <div class="f25_ultra_line f25_ultra_fadein-up">
+              <div class="f25_ultra_left">
+                <p class="f25_ultra_card-num">150 °C</p>
+                <p class="f25_ultra_p-tips">Buxarla özünü təmizləmə<sup>24</sup></p>
+              </div>
+              <div class="f25_ultra_right">
+                <p class="f25_ultra_card-num">90 °C</p>
+                <p class="f25_ultra_p-tips">İsti su ilə özünü təmizləmə<sup>25</sup></p>
+              </div>
+            </div>
+            <div class="f25_ultra_line f25_ultra_fadein-up">
+              <div class="f25_ultra_left">
+                <p class="f25_ultra_card-num">≥ 99,99 %</p>
+                <p class="f25_ultra_p-tips">Bakteriyaların aradan qaldırılması<sup>26</sup></p>
+              </div>
+              <div class="f25_ultra_right">
+                <p class="f25_ultra_card-num">Çoxmərhələli</p>
+                <p class="f25_ultra_p-tips">ayırma sistemi</p>
+              </div>
+            </div>
+            <div class="f25_ultra_line f25_ultra_fadein-up">
+              <div class="f25_ultra_left">
+                <img class="f25_ultra_icon" src="{{ 'f25_ultra_section22-icon1.png' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </div>
+              <div class="f25_ultra_right">
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="f25_ultra_video">
+          <video aria-label="This is a video" class="f25_ultra_fadein-up" autoplay muted loop webkit-playsinline="true"
+            playsinline="true">
+            <source src="https://cdn.shopify.com/videos/c/o/v/250c8cab54ad4b24be539bce28fc9a6c.mp4" media="(max-width: 767px)" />
+            <source src="https://cdn.shopify.com/videos/c/o/v/ca0448eb6ebd4fadae829fb32ab605f1.mp4" media="(max-width: 1183px)" />
+            <source src="https://cdn.shopify.com/videos/c/o/v/ce5f6aad69434b45a0e6b85052b5d21a.mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="23" class="f25_ultra_section f25_ultra_section-twentythird">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_p-title f25_ultra_white f25_ultra_fadein-up">Sizə lazım olduğu kimi qurudur</p>
+          <p class="f25_ultra_p-desc f25_ultra_dark-text-color f25_ultra_fadein-up">95 °C temperaturda isti hava ilə avtomatik qurutma<sup>27</sup></p>
+        </div>
+
+        <div class="f25_ultra_img-block f25_ultra_fadein-up">
+          <picture aria-label="This is a image">
+            <source srcset="{{ 'f25_ultra_section23-1-mob.jpg' | file_img_url: 'master' }}" media="(max-width: 767px)" />
+            <img class="f25_ultra_img1" src="{{ 'f25_ultra_section23-1-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+              loading="lazy" />
+          </picture>
+          <picture aria-label="This is a image">
+            <source srcset="{{ 'f25_ultra_section23-2-mob.jpg' | file_img_url: 'master' }}" media="(max-width: 767px)" />
+            <img class="f25_ultra_img2" src="{{ 'f25_ultra_section23-2-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+              loading="lazy" />
+          </picture>
+        </div>
+
+        <div class="f25_ultra_btn-block f25_ultra_fadein-up">
+          <div class="f25_ultra_btn-inner">
+            <div class="f25_ultra_btn-switch">
+              <div class="f25_ultra_btn1">
+                <svg width="19" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_204_537)">
+                    <path d="M3.07995 1C3.07995 1 7.74995 5.01 3.07995 8.95C-1.59005 12.89 3.07995 16.9 3.07995 16.9"
+                      stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                    <path d="M9.20007 1C9.20007 1 13.8701 5.01 9.20007 8.95C4.53007 12.89 9.20007 16.9 9.20007 16.9"
+                      stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                    <path d="M15.3202 1C15.3202 1 19.9902 5.01 15.3202 8.95C10.6502 12.89 15.3202 16.9 15.3202 16.9"
+                      stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_204_537">
+                      <rect width="18.4" height="17.91" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <div class="f25_ultra_btn2">
+                <svg width="13" height="18" viewBox="0 0 13 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3.07556 1C3.07556 1 7.74556 5.01 3.07556 8.95C-1.59444 12.89 3.07556 16.9 3.07556 16.9"
+                    stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                  <path d="M9.19567 1C9.19567 1 13.8657 5.01 9.19567 8.95C4.52567 12.89 9.19567 16.9 9.19567 16.9"
+                    stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="f25_ultra_btn">
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="f25_ultra_inner-block">
+          <div class="f25_ultra_text-block f25_ultra_fadein-up">
+            <div class="f25_ultra_text1">
+              <p class="f25_ultra_p-subtitle">5 dəqiqəyə sürətli qurutma<sup>28</sup></p>
+              <p class="f25_ultra_p-desc f25_ultra_dark-text-color">Bir anda yenidən təmizləməyə hazır</p>
+            </div>
+            <div class="f25_ultra_text2">
+              <p class="f25_ultra_p-subtitle">30 dəqiqəyə səssiz qurutma</p>
+              <p class="f25_ultra_p-desc f25_ultra_dark-text-color">≤ 53 dBA<sup>29</sup> — narahatlıq yoxdur</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="href7" data-section="24" class="f25_ultra_section f25_ultra_section-twentyfourth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_big-title f25_ultra_font-bold f25_ultra_fadein-up">
+          İntuitiv dizayn.<br/>Fərdiləşdirilə bilən funksiyalar.
+        </div>
+      </div>
+    </section>
+
+    <section data-section="25" class="f25_ultra_section f25_ultra_section-twentyfifth">
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_p-title f25_ultra_fadein-up">Tətbiqi bir toxunuşla<br/>fərdiləşdirin</p>
+        </div>
+
+        <img class="f25_ultra_img" src="{{ 'f25_ultra_section25.png' | file_img_url: 'master' }}" alt="This is a image" loading="lazy" />
+      </div>
+      <div class="swiper-block f25_ultra_EQ-PAD-PC">
+        <div id="swiper1" class="swiper f25_ultra_my-swiper">
+          <div class="swiper-wrapper f25_ultra_my-swiper-wrapper">
+            <div class="swiper-slide f25_ultra_my-swiper-item">
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-1-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-1-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              <div class="f25_ultra_mask"></div>
+              <div class="f25_ultra_text-block">
+                <svg class="f25_ultra_icon" width="25" height="25" viewBox="0 0 25 25" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10.5898 7.99023H20.5098" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+                  <path d="M1 7.99023H4.6" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+                  <path
+                    d="M7.5901 10.98C9.24143 10.98 10.5801 9.64133 10.5801 7.99C10.5801 6.33867 9.24143 5 7.5901 5C5.93877 5 4.6001 6.33867 4.6001 7.99C4.6001 9.64133 5.93877 10.98 7.5901 10.98Z"
+                    stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                  <path d="M10.92 17.75H1" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+                  <path d="M20.5102 17.75H16.9102" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+                  <path
+                    d="M13.9202 20.7398C15.5715 20.7398 16.9102 19.4011 16.9102 17.7498C16.9102 16.0984 15.5715 14.7598 13.9202 14.7598C12.2688 14.7598 10.9302 16.0984 10.9302 17.7498C10.9302 19.4011 12.2688 20.7398 13.9202 20.7398Z"
+                    stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                </svg>
+                <p class="f25_ultra_font-bold f25_ultra_white">Təmizləmə parametrlərinin fərdiləşdirilməsi</p>
+                <p class="f25_ultra_p-desc f25_ultra_white">Hər bir parametri evinizə və vərdişlərinizə uyğunlaşdırın.</p>
+              </div>
+            </div>
+            <div class="swiper-slide f25_ultra_my-swiper-item">
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-2-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-2-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              <div class="f25_ultra_mask"></div>
+              <div class="f25_ultra_text-block">
+                <svg class="f25_ultra_icon" width="25" height="25" viewBox="0 0 25 25" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M12 24C18.0751 24 23 19.0751 23 13C23 6.92487 18.0751 2 12 2C5.92487 2 1 6.92487 1 13C1 19.0751 5.92487 24 12 24Z"
+                    stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                  <path d="M12 6.88086V13.5109H17.55" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+                </svg>
+                <p class="f25_ultra_font-bold f25_ultra_white">Plan üzrə özünü təmizləmə və qurutma</p>
+                <p class="f25_ultra_p-desc f25_ultra_white">İşə və ya istirahətə mane olmadan, öz cədvəlinizə uyğun təmizləmə və qurutma həyata keçirin.</p>
+              </div>
+            </div>
+            <div class="swiper-slide f25_ultra_my-swiper-item">
+              {% if language == 'de' or language == 'de-CH' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-de.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-de.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% elsif language == 'es' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-es.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-es.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% elsif language == 'fr' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-fr.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-fr.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% elsif language == 'it' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-it.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-it.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% elsif language == 'ko' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-ko.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-ko.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% elsif language == 'ru' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-ru.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-ru.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% elsif language == 'th' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-th.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-th.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% elsif language == 'tr' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-tr.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-tr.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% elsif language == 'vi' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-vi.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-vi.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% elsif language == 'zh-TW' %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad-tw.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc-tw.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% else %}
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'f25_ultra_section25-3-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+                <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-3-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+                  loading="lazy" />
+              </picture>
+              {% endif %}
+              <div class="f25_ultra_mask"></div>
+              <div class="f25_ultra_text-block">
+                <svg class="f25_ultra_icon" width="25" height="25" viewBox="0 0 25 25" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M10.8601 3.62055L1.17006 20.4105C0.690055 21.2405 1.29006 22.2705 2.24006 22.2705H21.6301C22.5801 22.2705 23.1801 21.2405 22.7001 20.4105L13.0101 3.62055C12.5301 2.79055 11.3401 2.79055 10.8601 3.62055Z"
+                    stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                  <path d="M11.9404 10.5703V14.6503" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                    stroke-linecap="round" />
+                  <path
+                    d="M11.9398 19.6102C12.6854 19.6102 13.2898 19.0057 13.2898 18.2602C13.2898 17.5146 12.6854 16.9102 11.9398 16.9102C11.1943 16.9102 10.5898 17.5146 10.5898 18.2602C10.5898 19.0057 11.1943 19.6102 11.9398 19.6102Z"
+                    fill="white" />
+                </svg>
+
+                <p class="f25_ultra_font-bold f25_ultra_white">Doluluq bildirişləri — unutmamağınız üçün</p>
+                <p class="f25_ultra_p-desc f25_ultra_white">Kompakt bildirişlər sayəsində qoxuların yaranmasına və təmizliyin gecikməsinə imkan verməyin.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="f25_ultra_outer-block f25_ultra_EQ-PAD-PC">
+        <div class="swiper-button-line">
+          <div class="swiper-button-prev f25_ultra_my-swiper-button-prev">
+            <svg class="f25_ultra_normal" width="40" height="40" viewBox="0 0 40 40" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="#AFAFAF" />
+              <path d="M21 14L15.3431 19.6569L21 25.3137" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <svg class="f25_ultra_disable" width="40" height="40" viewBox="0 0 40 40" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="#E9E9E9" />
+              <path d="M21 14L15.3431 19.6569L21 25.3137" stroke="#9E9E9E" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="swiper-button-next f25_ultra_my-swiper-button-next">
+            <svg class="f25_ultra_normal" width="40" height="40" viewBox="0 0 40 40" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="#AFAFAF" />
+              <path d="M19 14L24.6569 19.6569L19 25.3137" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <svg class="f25_ultra_disable" width="40" height="40" viewBox="0 0 40 40" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="#E9E9E9" />
+              <path d="M19 14L24.6569 19.6569L19 25.3137" stroke="#9E9E9E" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="f25_ultra_outer-block f25_ultra_EQ-MOB">
+        <div class="f25_ultra_card">
+          <img class="f25_ultra_card-img" src="{{ 'f25_ultra_section25-1-mob.jpg' | file_img_url: 'master' }}" alt="This is a image"
+            loading="lazy" />
+          <div class="f25_ultra_mask"></div>
+          <div class="f25_ultra_text">
+            <div class="f25_ultra_fadein-up">
+              <svg class="f25_ultra_icon" width="25" height="25" viewBox="0 0 25 25" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.5898 7.99023H20.5098" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                  stroke-linecap="round" />
+                <path d="M1 7.99023H4.6" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                  stroke-linecap="round" />
+                <path
+                  d="M7.5901 10.98C9.24143 10.98 10.5801 9.64133 10.5801 7.99C10.5801 6.33867 9.24143 5 7.5901 5C5.93877 5 4.6001 6.33867 4.6001 7.99C4.6001 9.64133 5.93877 10.98 7.5901 10.98Z"
+                  stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                <path d="M10.92 17.75H1" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                  stroke-linecap="round" />
+                <path d="M20.5102 17.75H16.9102" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                  stroke-linecap="round" />
+                <path
+                  d="M13.9202 20.7398C15.5715 20.7398 16.9102 19.4011 16.9102 17.7498C16.9102 16.0984 15.5715 14.7598 13.9202 14.7598C12.2688 14.7598 10.9302 16.0984 10.9302 17.7498C10.9302 19.4011 12.2688 20.7398 13.9202 20.7398Z"
+                  stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+              </svg>
+              <p class="f25_ultra_font-bold f25_ultra_white">Təmizləmə parametrlərinin fərdiləşdirilməsi</p>
+              <p class="f25_ultra_p-desc f25_ultra_white">Hər bir parametri evinizə və vərdişlərinizə uyğunlaşdırın.</p>
+            </div>
+          </div>
+        </div>
+        <div class="f25_ultra_card">
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-2-mob.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          <div class="f25_ultra_mask"></div>
+          <div class="f25_ultra_text">
+            <div class="f25_ultra_fadein-up">
+              <svg class="f25_ultra_icon" width="25" height="25" viewBox="0 0 25 25" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 24C18.0751 24 23 19.0751 23 13C23 6.92487 18.0751 2 12 2C5.92487 2 1 6.92487 1 13C1 19.0751 5.92487 24 12 24Z"
+                  stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                <path d="M12 6.88086V13.5109H17.55" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                  stroke-linecap="round" />
+              </svg>
+
+              <p class="f25_ultra_font-bold f25_ultra_white">Cədvəl üzrə özünü təmizləmə və qurutma</p>
+              <p class="f25_ultra_p-desc f25_ultra_white">Təmizləmə və qurutmanı öz cədvəlinizə uyğun həyata keçirin — işinizə və ya istirahətinizə mane olmadan.</p>
+            </div>
+          </div>
+        </div>
+        <div class="f25_ultra_card">
+          {% if language == 'de' or language == 'de-CH' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-de.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% elsif language == 'es' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-es.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% elsif language == 'fr' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-fr.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% elsif language == 'it' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-it.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% elsif language == 'ko' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-ko.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% elsif language == 'ru' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-ru.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% elsif language == 'th' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-th.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% elsif language == 'tr' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-tr.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% elsif language == 'vi' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-vi.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% elsif language == 'zh-TW' %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob-tw.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% else %}
+          <img class="f25_ultra_card-img f25_ultra_fadein-up" src="{{ 'f25_ultra_section25-3-mob.jpg' | file_img_url: 'master' }}"
+            alt="This is a image" loading="lazy" />
+          {% endif %}
+          <div class="f25_ultra_mask"></div>
+          <div class="f25_ultra_text">
+            <div class="f25_ultra_fadein-up">
+              <svg class="f25_ultra_icon" width="25" height="25" viewBox="0 0 25 25" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M10.8601 3.62055L1.17006 20.4105C0.690055 21.2405 1.29006 22.2705 2.24006 22.2705H21.6301C22.5801 22.2705 23.1801 21.2405 22.7001 20.4105L13.0101 3.62055C12.5301 2.79055 11.3401 2.79055 10.8601 3.62055Z"
+                  stroke="white" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" />
+                <path d="M11.9404 10.5703V14.6503" stroke="white" stroke-width="2" stroke-miterlimit="10"
+                  stroke-linecap="round" />
+                <path
+                  d="M11.9398 19.6102C12.6854 19.6102 13.2898 19.0057 13.2898 18.2602C13.2898 17.5146 12.6854 16.9102 11.9398 16.9102C11.1943 16.9102 10.5898 17.5146 10.5898 18.2602C10.5898 19.0057 11.1943 19.6102 11.9398 19.6102Z"
+                  fill="white" />
+              </svg>
+              <p class="f25_ultra_font-bold f25_ultra_white">Doluluq bildirişləri — unutmamağınız üçün</p>
+              <p class="f25_ultra_p-desc f25_ultra_white">Kompakt bildirişlər sayəsində qoxuların yaranmasına və təmizliyin gecikməsinə imkan verməyin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="26" class="f25_ultra_section f25_ultra_section-twentysixth">
+      <div class="f25_ultra_img-block f25_ultra_EQ-MOB f25_ultra_fadein-up f25_ultra_img-block1">
+        <img class="f25_ultra_img" src="{{ 'f25_ultra_section26-1-1-mob.jpg' | file_img_url: 'master' }}" alt="This is a image"
+          loading="lazy" />
+        <img class="f25_ultra_img f25_ultra_img2" src="{{ 'f25_ultra_section26-1-2-mob.jpg' | file_img_url: 'master' }}" alt="This is a image"
+          loading="lazy" />
+      </div>
+      <div class="f25_ultra_outer-block f25_ultra_line1 f25_ultra_fadein-up">
+        <div class="f25_ultra_left f25_ultra_EQ-PAD-PC-FL">
+          <picture aria-label="This is a image">
+            <source srcset="{{ 'f25_ultra_section26-1-1-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+            <img class="f25_ultra_img" src="{{ 'f25_ultra_section26-1-1-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+              loading="lazy" />
+          </picture>
+          <picture aria-label="This is a image">
+            <source srcset="{{ 'f25_ultra_section26-1-2-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+            <img class="f25_ultra_img f25_ultra_img2" src="{{ 'f25_ultra_section26-1-2-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+              loading="lazy" />
+          </picture>
+        </div>
+        <div class="f25_ultra_right">
+          <img class="f25_ultra_icon" src="{{ 'f25_ultra_section26-icon1.png' | file_img_url: 'master' }}" alt="This is a image"
+            loading="lazy" />
+          <p class="f25_ultra_font-bold f25_ultra_fadein-up">Ekranda statusun göstərilməsi</p>
+          <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Aydın, intuitiv indikator sayəsində əsas parametrləri və icra gedişini real vaxt rejimində asanlıqla izləyin.</p>
+        </div>
+      </div>
+      <div class="f25_ultra_img-block f25_ultra_EQ-MOB f25_ultra_fadein-up">
+        <img class="f25_ultra_img" src="{{ 'f25_ultra_section26-2-mob.jpg' | file_img_url: 'master' }}" alt="This is a image"
+          loading="lazy" />
+      </div>
+      <div class="f25_ultra_outer-block f25_ultra_line2 f25_ultra_fadein-up">
+        <div class="f25_ultra_left">
+          <img class="f25_ultra_icon f25_ultra_fadein-up" src="{{ 'f25_ultra_section26-icon2.png' | file_img_url: 'master' }}" alt="This is a image"
+            loading="lazy" />
+          <p class="f25_ultra_font-bold f25_ultra_fadein-up">Səsli bildirişlər</p>
+          <p class="f25_ultra_p-desc f25_ultra_light-text-color f25_ultra_fadein-up">Rahat səsli bildirişlər vasitəsilə real vaxtda bildirişləri və yeniləmələri alın — cihazı əl ilə yoxlamadan həmişə hər şeydən xəbərdar olacaqsınız.</p>
+        </div>
+        <div class="f25_ultra_right f25_ultra_EQ-PAD-PC-FL">
+          <picture aria-label="This is a image">
+            <source srcset="{{ 'f25_ultra_section26-2-pad.jpg' | file_img_url: 'master' }}" media="(max-width: 1183px)" />
+            <img class="f25_ultra_img" src="{{ 'f25_ultra_section26-2-pc.jpg' | file_img_url: 'master' }}" alt="This is a image"
+              loading="lazy" />
+          </picture>
+        </div>
+      </div>
+      <div class="f25_ultra_outer-block">
+        <div class="f25_ultra_inner-block">
+          <p class="f25_ultra_comment f25_ultra_fadein-up">* Şəkillər və videolar yalnız illüstrasiya məqsədi daşıyır və faktiki məhsulu dəqiq əks etdirməyə bilər. Bütün müqayisələr göstərilən funksiyalarla təchiz olunmayan əvvəlki Roborock modelləri ilə aparılıb.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="51" class="f25_ultra_section f25_ultra_album">
+      <div class="f25_ultra_stickybox">
+        <div class="f25_ultra_title f25_ultra_block-title">FOTOALBOM</div>
+        <div class="f25_ultra_movebox">
+          <div class="f25_ultra_rolling-box f25_ultra_roll1">
+            <div class="f25_ultra_rolling-box-wrapper swiper" id="qSwiperAlbum">
+              <ul role="list" class="f25_ultra_cont swiper-wrapper">
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-1.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-2.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-3.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-4.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-5.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-6.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="f25_ultra_rolling-box f25_ultra_roll2">
+            <div class="f25_ultra_rolling-box-wrapper swiper" id="qSwiperAlbum-1">
+              <ul role="list" class="f25_ultra_cont swiper-wrapper">
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-7.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-8.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-9.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-10.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-11.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="f25_ultra_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 'f25_ultra_album-12.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="f25_ultra_stickybox f25_ultra_EQ-MOB-FL">
+          <div class="f25_ultra_title f25_ultra_p-subtitle">FOTOALBOM</div>
+          <div class="swiper f25_ultra_movebox" id="qSwiperAlbum_mob">
+            <div class="swiper-wrapper" role="list">
+              <div class="swiper-slide f25_ultra_move-item">
+                <picture>
+                  <img src="{{ 'f25_ultra_section10_pic1.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-button-next f25_ultra_button f25_ultra_next">
+            <svg width="38" height="38" viewBox="0 0 38 38" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="19.1083" cy="18.8915" r="18.8915" fill="#EA5A51"/>
+              <path d="M15.3301 9.44629L23.8313 18.4198L15.3301 27.3932" stroke="white" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="swiper-button-prev f25_ultra_button f25_ultra_prev">
+            <svg width="38" height="38" viewBox="0 0 38 38" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="19.1083" cy="18.8915" r="18.8915" fill="#EA5A51"/>
+              <path d="M22.6699 9.44629L14.1687 18.4198L22.6699 27.3932" stroke="white" stroke-width="3"/>
+            </svg>
+          </div>
+        </div> -->
+    </section>
+
+    <section data-section="53" class="f25_ultra_section f25_ultra_dimensions-container">
+      <div class="f25_ultra_substance f25_ultra_outer-block">
+        <div class="f25_ultra_text-area">
+          <h3>Roborock F25 Ultra</h3>
+          <div class="f25_ultra_line"></div>
+          <div class="f25_ultra_textmodule">
+            <h4>265 × 246 × 1096 mm</h4>
+            <p>Yaş və quru təmizləmə funksiyalı tozsoran</p>
+          </div>
+          <div class="f25_ultra_textmodule">
+            <h4>316 × 353 × 1156 mm</h4>
+            <p>Dok stansiyalı tozsoran</p>
+          </div>
+        </div>
+        <div class="f25_ultra_pic_size">
+          {% if language == 'ru' %}
+          <img src="{{ 'f25_ultra_dimension-ru.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy">
+          {% elsif language == 'th' %}
+          <img src="{{ 'f25_ultra_dimension-th.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy">
+          {% else %}
+          <img src="{{ 'f25_ultra_dimension.jpg' | file_img_url: 'master' }}" alt="This is a image" loading="lazy">
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section data-section="54" class="f25_ultra_section f25_ultra_email-container">
+      <div class="f25_ultra_text-area">
+        <!-- form元素要保留 -->
+        <section class="f25_ultra_email f25_ultra_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="f25_ultra_newsletter--form f25_ultra_py-9 f25_ultra_space-responsive">
+            <div class="f25_ultra_note f25_ultra_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <h2 class="f25_ultra_p-title f25_ultra_block-title">Yeniliklərdən xəbərdar olun</h2>
+          <p class="f25_ultra_p-desc">Məhsulların mövcudluğu, eksklüziv təkliflər, kampaniyalar və daha çoxu barədə bildirişlərə abunə olun.</p>
+          <div class="f25_ultra_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-q7-max-plus">
+            <div class="f25_ultra_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP"
+                autocorrect="off" autocapitalize="off">
+              <span class="f25_ultra_bg-primary">
+                <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg class="f25_ultra_Subscription" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                      <image class="f25_ultra_Subscription" x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="f25_ultra_newsletter__submit-text--small">
+                    <span class="f25_ultra_icon f25_ultra_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+          <div class="f25_ultra_agreement">
+            <div>
+              <a role="link" href="/pages/privacy-policy">{{ 'general.index.privacy_policy' | t }}</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3"
+                  d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F" />
+              </svg>
+            </div>
+            <div>
+              <a role="link" href="/pages/user-agreement">{{ 'general.index.user_agreement' | t }}</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3"
+                  d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F" />
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section data-section="57" class="f25_ultra_section f25_ultra_notes-container">
+      <div class="f25_ultra_notes">
+        <p><span style='font-size:1.3em'>*</span> Şəkillər və videolar yalnız illüstrasiya məqsədi daşıyır və cihazı dəqiq əks etdirməyə bilər.</p>
+        <p><span>1.</span> Roborock-un tədqiqat və inkişaf şöbəsinin daxili məlumatlarına və açıq mənbələrdəki informasiyaya əsasən, Roborock həm buxarla, həm də isti su ilə təmizləməyə imkan verən VaporFlow® və WaveFlow® texnologiyalı yaş və quru təmizləmə funksiyalı tozsoranların kütləvi istehsalına başlayan ilk robot-tozsoran istehsalçısıdır. Rəsmi satışların başlanğıcı — 2025-ci ilin 3-cü rübü.</p>
+        <p><span>2.</span> Roborock-un tədqiqat və inkişaf şöbəsinin daxili məlumatlarına və açıq mənbələrdəki informasiyaya əsasən, Roborock həm buxarla, həm də isti su ilə təmizləməyə imkan verən VaporFlow® və WaveFlow® texnologiyalı yaş və quru təmizləmə funksiyalı tozsoranların kütləvi istehsalına başlayan ilk robot-tozsoran istehsalçısıdır. Rəsmi satışların başlanğıcı — 2025-ci ilin 3-cü rübü.</p>
+        <p><span>3.</span> SGS və istehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>4.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Bəyan edilən 150 °C temperatur daxili qızdırıcının çıxışında ölçülən buxar temperaturunu ifadə edir, buxar çıxış dəliyindəki temperaturu yox. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>5.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>6.</span> TÜV SÜD tərəfindən Staphylococcus aureus, Candida albicans, Klebsiella pneumoniae və Escherichia coli bakteriyaları üzərində aparılmış sınaq nəticəsində, buxarlı təmizləmə rejimində 99,99%-dən çox bakteriya məhv edilib. Hesabat nömrəsi: 704012501495-01. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>7.</span> TÜV SÜD tərəfindən tozcuq, pişik tükü kəpəyi, it tükü kəpəyi və toz gənələri kimi allergenlər üzərində aparılmış sınaq nəticəsində, buxarlı təmizləmə rejimində döşəmədəki allergenlərin 99,9%-dən çoxu aradan qaldırılıb. Hesabat nömrəsi: 704012505041-00. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>8.</span> TÜV SÜD tərəfindən aparılmış sınaq nəticəsində, cihaz 60 dəqiqə işlədikdən və 18 000 irəli-geri hərəkət etdikdən sonra sıx ağac döşəmələrdə heç bir şişmə, qabarmə və ya deformasiya baş verməyib. Bundan əlavə, görünən cızıqlar və ya rəng dəyişiklikləri aşkar edilməyib. Hesabat nömrəsi: 704012500497-00. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>9.</span> TÜV SÜD tərəfindən aparılmış sınaq nəticəsinə əsasən, cihaz 60 dəqiqə işlədikdən sonra sıx ağac döşəmələrdə heç bir şişmə, qabarmə və ya deformasiya baş verməyib. Həmçinin görünən cızıqlar və ya rəng dəyişiklikləri aşkar edilməyib. Hesabat nömrəsi: 704012500497-01. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>10.</span> SGS tərəfindən aparılmış sınaq nəticələrinə və təhlükəsizlik pasportu məlumatlarına əsasən, FOF kirəclənmə inhibitorlu daxili filtr materialı bioloji inert və ekoloji təhlükəsizdir. Normal istifadə şəraitində təsadüfi udma, dəri ilə təmas və ya gözə düşmə üçün görünən risk yolları yoxdur. FOF sistemi vasitəsilə keçirilən su aşkarlana bilən kimyəvi çirkləndiricilər ehtiva etmir. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>11.</span> İstehsalçı tərəfindən aparılmış daxili sınaq nəticəsində, cihazın üç il istifadəsini imitasiya etdikdən sonra kirəclənmənin ləngimə dərəcəsi 97,5%-dən çoxdur. Faktiki nəticələr ev şəraiti, təmizlik səviyyəsi, adi təmizləmə ssenariləri və digər amillərdən asılı olaraq fərqlənə bilər.</p>
+        <p><span>12.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Bəyan edilən 86 °C temperatur daxili qızdırıcının çıxışında ölçülən isti su temperaturunu ifadə edir, su çıxış dəliyindəki temperaturu yox. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>13.</span> TÜV SÜD tərəfindən hogo yağı ilə aparılmış sınaq nəticəsində, isti su ilə təmizləmə rejimində döşəmədəki yağlı çirklərin 99,99%-dən çoxu uğurla aradan qaldırılıb. Hesabat nömrəsi: 704012500496-01. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>14.</span> İstehsalçı tərəfindən IEC 62885-2:2021/5.11 standartlarına uyğun aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>15.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>16.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>17.</span> İstehsalçı tərəfindən avtomatik rejimdə, aşağı sorma gücü ilə aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>18.</span> İstehsalçı tərəfindən avtomatik rejimdə, minimum sorma gücü ilə 0,5 m/s sürətdə aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ev şəraiti, təmizlik səviyyəsi, adi təmizləmə ssenariləri və digər amillərdən asılı olaraq fərqlənə bilər.</p>
+        <p><span>19.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>20.</span> SGS tərəfindən aparılmış sınaq nəticələrinə əsasən, nəzarət olunan sınaq mühitində 50 sm uzunluğunda 2 000 tel quru və yaş saçdan istifadə etməklə dörd rejimin hamısında saçın dolaşması 0% təşkil edir. Hesabat nömrəsi: SHES250100116672. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>21.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Yuyucu vasitə üçün tam tutum, sınaq mühitində gündə bir dəfə təmizləmə şərti ilə 30 günədək istifadəni təmin edir. Faktiki nəticələr ev şəraiti, təmizlik səviyyəsi, adi təmizləmə ssenariləri və digər amillərdən asılı olaraq fərqlənə bilər.</p>
+        <p><span>22.</span> Intertek Assuris tərəfindən aparılmış sınaq nəticələrinə əsasən, Roborock döşəmə yuyucu vasitəsi adi və gözlənilən istifadə şəraitində kəskin oral toksiklik, dəri qıcıqlanması, korroziya, həssaslığın artması və ya xroniki toksiklik riski yaratmır. Hesabat nömrəsi: SHJ1830015. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>23.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən, qoxuların aradan qaldırılması effekti otaq temperaturunda (23 °C / 73 °F) 96 günədək saxlanır. Lakin bu müddət aşıldıqdan sonra ətraf mühit temperaturu və qoxu mənbəyinin materialı kimi amillər səbəbindən effekt zəifləyir. Faktiki effektivlik ev şəraiti, təmizlik səviyyəsi, adi təmizləmə ssenariləri və digər amillərdən asılı olaraq fərqlənə bilər.</p>
+        <p><span>24.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Bəyan edilən 150 °C / 302 °F temperatur daxili qızdırıcının çıxışında ölçülən buxar temperaturunu ifadə edir, buxar çıxış dəliyindəki temperaturu yox. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>25.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Bəyan edilən 90 °C / 194 °F temperatur suyun üzərindən verilən isti havanın çıxış temperaturunu ifadə edir, isti suyun öz temperaturunu yox. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>26.</span> TÜV SÜD tərəfindən Staphylococcus aureus, Candida albicans, Klebsiella pneumoniae və Escherichia coli bakteriyaları üzərində aparılmış sınaq nəticələrinə əsasən, özünü təmizləmə zamanı döşəmədəki bakteriyaların 99,99%-dən çoxu aradan qaldırılıb. Hesabat nömrəsi: 704012501495-01. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>27.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        <p><span>28.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən, 5 dəqiqəlik qurutmadan sonra rulondakı su miqdarı 0,2 qramdan azdır. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        {% if language == 'zh-TW' or language == "ru" %}
+        <p><span>29.</span> İstehsalçı tərəfindən aparılmış daxili sınağın nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+  <div class="f25_ultra_full_screen_video">
+    <button type="button" class="f25_ultra_video-close f25_ultra_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="f25_ultra_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="f25_ultra_full_video" role="document">
+      <div class="f25_ultra_modal-body">
+        <div class="f25_ultra_embed-responsive f25_ultra_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="f25_ultra_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script defer src="{{ 'f25_ultra_main.js' | asset_url }}"></script>
+
+{% schema %}
+  {
+  "name": "page",
+  "settings": [
+  {
+  "type": "checkbox",
+  "id": "showYoutubeBtnOrVideo",
+  "label": "show Youtube Btn Or Video",
+  "default": true
+  },
+  {
+  "type": "video",
+  "id": "youtobe_video",
+  "label": "Web Video"
+  },
+  {
+  "type": "text",
+  "id": "youtubeVideoId",
+  "label": "youtubeVideoId",
+  "default": "youtubeVideo Id"
+  },
+  {
+  "type": "checkbox",
+  "id": "showSubscribe",
+  "label": "Show subscribe btn",
+  "default": true
+  },
+  {
+  "type": "checkbox",
+  "id": "showPurchase",
+  "label": "Show purchase btn",
+  "default": false
+  },
+  {
+  "type": "text",
+  "id": "purchaseText",
+  "label": "purchase btn text",
+  "default": "Purchase Now"
+  },
+ {
+  "type": "checkbox",
+  "id": "show_recommend",
+  "label": "Show recommend navigation",
+  "default": false
+  }, {
+  "type": "text",
+  "id": "recommend_product_title",
+  "label": "Recommend product title",
+  "default": "Roborock S7 MaxV"
+  }, {
+  "type": "text",
+  "id": "recommend_product_btn",
+  "label": "Recommend product button",
+  "default": "Buy now"
+  }
+  ],
+  "blocks": [
+  {
+  "type": "recommend_product",
+  "name": "Recommend product",
+  "settings": [
+  {
+  "type": "header",
+  "content": "Recommend product"
+  },
+  {
+  "type": "image_picker",
+  "id": "image",
+  "label": "Product image",
+  "info": "180 x 180.jpg recommended"
+  },
+  {
+  "type": "text",
+  "id": "product_name",
+  "label": "Product name"
+  },
+  {
+  "type": "text",
+  "id": "product_class_name_prefix",
+  "label": "Product class name prefix for SEO"
+  }, {
+  "type": "text",
+  "id": "link1",
+  "label": "link1"
+  }, {
+  "type": "image_picker",
+  "id": "link_image1",
+  "label": "link image 1",
+  "info": "70 x 25.jpg recommended"
+  }, {
+  "type": "text",
+  "id": "link2",
+  "label": "link2"
+  }, {
+  "type": "image_picker",
+  "id": "link_image2",
+  "label": "link image 2",
+  "info": "70 x 25.jpg recommended"
+  }, {
+  "type": "text",
+  "id": "link3",
+  "label": "link3"
+  }, {
+  "type": "image_picker",
+  "id": "link_image3",
+  "label": "link image 3",
+  "info": "70 x 25.jpg recommended"
+  }, {
+  "type": "text",
+  "id": "link4",
+  "label": "link4"
+  }, {
+  "type": "image_picker",
+  "id": "link_image4",
+  "label": "link image 4",
+  "info": "70 x 25.jpg recommended"
+  }, {
+  "type": "text",
+  "id": "link5",
+  "label": "link5"
+  }, {
+  "type": "image_picker",
+  "id": "link_image5",
+  "label": "link image 5",
+  "info": "70 x 25.jpg recommended"
+  }, {
+  "type": "text",
+  "id": "link6",
+  "label": "link6"
+  }, {
+  "type": "image_picker",
+  "id": "link_image6",
+  "label": "link image 6",
+  "info": "70 x 25.jpg recommended"
+  }, {
+  "type": "text",
+  "id": "link7",
+  "label": "link7"
+  }, {
+  "type": "image_picker",
+  "id": "link_image7",
+  "label": "link image 7",
+  "info": "70 x 25.jpg recommended"
+  }, {
+  "type": "text",
+  "id": "link8",
+  "label": "link8"
+  }, {
+  "type": "image_picker",
+  "id": "link_image8",
+  "label": "link image 8",
+  "info": "70 x 25.jpg recommended"
+  }, {
+  "type": "text",
+  "id": "link9",
+  "label": "link9"
+  }, {
+  "type": "image_picker",
+  "id": "link_image9",
+  "label": "link image 9",
+  "info": "70 x 25.jpg recommended"
+  }
+  ]
+  },
+  {
+  "type": "dimensions_product",
+  "name": "Dimensions product",
+  "settings": [
+  {
+  "type": "image_picker",
+  "id": "dimensions_image",
+  "label": "Dimensions image"
+  },
+  {
+  "type": "text",
+  "id": "dimensions_name",
+  "label": "Dimensions name",
+  "default": "Roborock Qrevo"
+  },
+  {
+  "type": "text",
+  "id": "dimensions_name_special",
+  "label": "Dimensions Name Special",
+  "default": "Curv"
+  },
+  {
+  "type": "text",
+  "id": "dimensions_name_postfix",
+  "label": "Dimensions Name Postfix"
+  },
+  {
+  "type": "text",
+  "id": "dimensions_label_1",
+  "label": "Label 1",
+  "default": "Robot"
+  },
+  {
+  "type": "text",
+  "id": "dimensions_info_1",
+  "label": "Info 1",
+  "default": "352*352*98 mm"
+  },
+  {
+  "type": "text",
+  "id": "dimensions_label_2",
+  "label": "Label 2",
+  "default": "Dock"
+  },
+  {
+  "type": "text",
+  "id": "dimensions_info_2",
+  "label": "Info 1",
+  "default": "450*450*450 mm"
+  }
+  ]
+  }
+  ]
+  }
+  {% endschema %}

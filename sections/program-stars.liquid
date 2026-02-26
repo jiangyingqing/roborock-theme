@@ -1,0 +1,273 @@
+<link rel="stylesheet" href="{{ 'program-stars-index.css' | asset_url }}">
+
+{%- style -%}
+  {%- assign image = section.settings.image_mob -%}
+  @media screen and (max-width: 751.98px) {
+    .banner-figure-wrap::before {  
+      padding-top: {{image.height | times: 100 | divided_by: image.width | append: '%'}};
+    }
+  }
+{%- endstyle -%}
+
+<main id="root" role="main" class="bg-white page-stars">
+  
+  <section class="text-image-overlay position-relative kv-banner">
+    <div class="text-and-action-overlay">
+      <div class="container h-100 content-container">
+        <div class="row h-100 align-items-center justify-content-center text-center">
+          <div class="col-12 text-light">
+            <h1 class="display-1 mb-2 mb-sm-6 font-bold">{{ section.settings.banner_header }}</h1>
+            <div class="banner-text">{{ section.settings.banner_text }}</div>
+            {% if section.settings.apply_button_text != empty %}
+              <a class="btn rounded-pill btn-light mt-3 mt-sm-5 bg-transparent text-white px-5 py-2"  href="{{ section.settings.apply_form_link }}">{{ section.settings.apply_button_text }}</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>  
+    </div>
+    <figure class="mb-0 figure-container banner-figure-wrap embed-responsive">
+      <picture class="picture img-wrap embed-responsive-item">
+        <source media="(max-width: 751.98px)" sizes="(max-width: 751.98px) 100vw, 751.98px" srcset="{{ section.settings.image_mob | img_url: 'master' }}"/>
+        <img class="image lazyload w-100 img"
+          sizes="(max-width: 3640px) 100vw, 3640px"
+          srcset="{{ section.settings.image_pc | img_url: 'master' }}"
+          src="{{dataimage.ar3x4}}"
+          alt="..."/>
+      </picture>
+    </figure>
+  </section>
+
+  <section class="pb-0 pb-sm-9">
+    <div class="container">
+     
+        <div class="row row-gutter py-4 py-sm-7">  
+          <div class="col-12 col-gutter col-sm-6 mb-3 mb-sm-0">
+            {{ section.settings.left_info }}
+          </div>
+          <div class="col-12 col-gutter col-sm-6">
+            {{ section.settings.right_info }}
+          </div> 
+        </div> 
+      <div class="row row-gutter">
+        {%- for block in section.blocks -%}
+        {% if block.type == 'card' %}
+
+        {% if block.settings.is_future_product == 'false' %}
+        {%- style -%}
+          {%- assign image_pc = block.settings.card_image_pc -%}
+          {%- assign image_mob = block.settings.card_image_mob -%}
+          .block-figure-wrap::before {  
+            padding-top: {{image_pc.height | times: 100 | divided_by: image_pc.width | append: '%'}};
+          }
+          @media screen and (max-width: 751.98px) {
+            .block-figure-wrap::before {
+              padding-top: {{image_mob.height | times: 100 | divided_by: image_mob.width | append: '%'}};
+            }
+          }
+        {%- endstyle -%}
+        {% else %}
+        {%- style -%}
+          {%- assign future_image_pc = block.settings.card_image_pc -%}
+          {%- assign future_image_mob = block.settings.card_image_mob -%}
+          .future-block-figure-wrap::before {
+            padding-top: {{future_image_pc.height | times: 100 | divided_by: future_image_pc.width | append: '%'}};
+          }
+          @media screen and (max-width: 751.98px) {
+            .future-block-figure-wrap::before {
+              padding-top: {{future_image_mob.height | times: 100 | divided_by: future_image_mob.width | append: '%'}};
+            }
+          }
+        {%- endstyle -%}
+        {% endif %}
+
+
+        <div class="{% if block.settings.is_future_product == 'false' %} col-6 {% else %} col-12 col-sm-6 {% endif %} col-gutter">
+          <div class="card border-0 bg-transparent">
+            <div class="position-relative {% if block.settings.is_future_product == 'false' %} card-figure-wrap {% endif %}">
+              <figure class="mb-0  embed-responsive {% if block.settings.is_future_product == 'false' %} block-figure-wrap {% else %} future-block-figure-wrap {% endif %}">
+                <picture class="picture img-wrap embed-responsive-item">
+                  <source media="(max-width: 751.98px)" sizes="(max-width: 751.98px) 100vw, 751.98px" srcset="{{ block.settings.card_image_mob | img_url: 'master' }}"/>
+                  <img class="image lazyload w-100 img card-figure"
+                    sizes="(max-width: 3640px) 100vw, 3640px"
+                    srcset="{{ block.settings.card_image_pc | img_url: 'master' }}"
+                    src="{{dataimage.ar3x4}}"
+                    alt="..."/>
+                </picture>
+              </figure>
+              {% if block.settings.is_future_product == 'false' %}
+                <div class="text-and-action-overlay row justify-content-start justify-content-sm-end align-items-end no-gutters p-2 px-sm-4 py-sm-3">
+                  <a target="_blank" href="{{ block.settings.card_link }}" class="text-white stretched-link">Подробнее&nbsp;&nbsp;></a>
+                </div>
+              {% endif %}
+              {% if block.settings.is_future_product == 'false' %}
+                <div class="text-and-action-overlay row justify-content-end align-item-start no-gutters p-2 px-sm-4 py-sm-3 d-flex d-sm-none">
+                  <div class="custom-control custom-checkbox">
+                    <input id="item-{{ block.id }}" class="as-product-item custom-control-input" name="product_apply" value="{{ block.settings.product_value }}" type="checkbox">
+                    <label for="item-{{ block.id }}" class="custom-control-label"></label>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+            
+            <div class="card-body px-0 pt-2 pb-4 pb-sm-6 d-flex justify-content-between">
+              <div>
+                {% if block.settings.card_title != empty %}
+                  <h2 class="card-title display-4 mb-1 font-bold">{{ block.settings.card_title }}</h2>
+                {% endif %}
+                {% if block.settings.card_text != empty %}
+                  <p class="card-text">{{ block.settings.card_text }}</p>
+                {% endif %}
+              </div>
+              {% if block.settings.is_future_product == 'false' %}
+                <div class="d-none d-sm-block">
+                  <div class="custom-control custom-checkbox">
+                    <input id="{{ block.id }}" class="as-product-item custom-control-input" name="product_apply" value="{{ block.settings.product_value }}" type="checkbox">
+                    <label for="{{ block.id }}" class="custom-control-label"></label>
+                  </div>
+                </div>
+              {% endif %}
+              
+            </div>      
+          </div>
+        </div>
+        {% endif %}
+        {%- endfor -%}
+
+        <div class="col-12 col-sm-6 col-gutter pt-4 pt-sm-5 pt-md-6 pt-lg-7 pb-7 pb-sm-0 text-center text-sm-left">
+          <h2 class="display-3 font-bold">{{ section.settings.card_header }}</h2>
+          <p>{{ section.settings.card_subheader }}</p>
+          {% if section.settings.apply_button_text != empty %}
+            <a href="{{ section.settings.apply_form_link }}" class="btn btn-primary rounded-pill mt-3 mt-md-5 px-5 py-2">{{ section.settings.apply_button_text }}</a>
+          {% endif %}
+          </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script defer src="{{ 'program-stars-index.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "Roborock stars",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner"
+    },
+    {
+      "label": "Image for PC",
+      "type": "image_picker",
+      "info": "2560px x auto .jpg recommended( height is twice the desktop height)",
+      "id": "image_pc"
+    },
+    {
+      "label": "Image for Mobile",
+      "type": "image_picker",
+      "info": "1080px x 1082px .jpg recommended.",
+      "id": "image_mob"
+    },
+    {
+      "type": "text",
+      "id": "banner_header",
+      "label": "Header"
+    },
+    {
+      "type": "richtext",
+      "id": "banner_text",
+      "label": "Text"
+    },
+    {
+      "type": "url",
+      "id": "apply_form_link",
+      "label": "Apply form link"
+    },
+    {
+      "type": "text",
+      "id": "apply_button_text",
+      "label": "Apply button text"
+    },
+    {
+      "type": "header",
+      "content": "Info"
+    },
+    {
+      "type": "html",
+      "label": "Apply info left",
+      "id": "left_info"
+    },
+    {
+      "type": "html",
+      "label": "Apply info right",
+      "id": "right_info"
+    },
+    {
+      "type": "text",
+      "label": "Apply card header",
+      "id": "card_header"
+    },
+    {
+      "type": "text",
+      "label": "Apply card text",
+      "id": "card_subheader"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "product card",
+      "type": "card",
+      "settings": [
+        {
+          "label": "Is future product",
+          "type": "radio",
+          "id": "is_future_product",
+          "default": "false",
+          "options": [
+            {
+              "value": "ture",
+              "label": "Yes"
+            },
+            {
+              "value": "false",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "label": "Image for PC",
+          "type": "image_picker",
+          "info": "666px x 387px .jpg recommended",
+          "id": "card_image_pc"
+        },
+        {
+          "label": "Image for Mobile",
+          "type": "image_picker",
+          "info": "486px x 523px .jpg recommended.",
+          "id": "card_image_mob"
+        },
+        {
+          "type": "url",
+          "id": "card_link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "card_text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "product_value",
+          "label": "Product value for apply form"
+        }
+      ]
+    }
+  ]
+}
+
+
+{% endschema %}

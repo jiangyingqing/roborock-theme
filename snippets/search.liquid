@@ -1,0 +1,127 @@
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+
+<div class="ro-search as-navbar">
+  <a class="search-btn GA4-search" role="button" aria-label="search" data-toggle="modal" href="#as-nav-search">
+    {{ 'ro_search.svg' | inline_asset_content }}
+  </a>
+
+  <aside id="as-nav-search" class="nav-searchview modal"  tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog bg-white m-0 mw-100" style="height: 61px;">
+      <div class="modal-dialog my-0 h-100">
+        <div class="modal-content searchview-bar h-100 border-0 mx-0 overflow-visible w-auto">
+          <div class="searchview-bar-wrapper row no-gutters h-100 justify-content-center align-items-center">
+            <form
+              id="searchform"
+              class="searchform navbar-search-form rounded-pill overflow-hidden col-11 col-sm-12 py-1 px-2 bg-gray-300 d-flex justify-content-center align-items-center"
+              action="/search"
+              method="get"
+            >
+              <input type="hidden" name="type" value="product">
+              <input type="hidden" name="currentPage" value="1">
+              <div class="as-ant-last-form-item mb-0 position-relative w-100 d-flex align-items-center">
+                <button
+                  class="searchview-submit position-absolute border-0 px-1 bg-gray-300 GA4-Pop-Ups-btn"
+                  style="outline: 0;"
+                  type="submit"
+                  aria-label="Submit Search"
+                >
+                  {% render 'icon-search' %}
+                </button>
+                <input
+                  type="text"
+                  name="q"
+                  style="outline:none;"
+                  class="as-search-input searchform-input bg-gray-300 border-0 w-100 pl-5"
+                  autofocus
+                  placeholder="{{ 'general.search.placeholder' | t }}"
+                  value=""
+                  autocapitalize="off"
+                  autocomplete="off"
+                  required="required"
+                >
+              </div>
+              <button
+                class="searchview-close as-search-close bg-white rounded-pill border-0 p-0 d-flex align-items-center justify-content-center"
+                style="width:24px;min-width:24px;height:24px;outline: 0;"
+                data-dismiss="modal"
+                aria-label="Cancel Search"
+              >
+                {% render 'icon-search-close' %}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal-dialog searchview-container m-0 mx-sm-auto overflow-hidden"
+      style="border-bottom-left-radius:10px;border-bottom-right-radius:10px;"
+    >
+      <div class="modal-content searchview-bar border-0 rounded-0 mx-0 w-auto">
+        <input class="as-search-filter" hidden data-type="{{ section.settings.productType }}">
+        <aside class="nav-searchresults">
+          <section class="">
+            <div class="as-search-result as-search-result-list">
+              <p class="small text-uppercase text-black-50 pt-3 px-5 space-responsive">
+                <span class="px-4 px-sm-0">{{ 'general.search.quick_link' | t }}</span>
+              </p>
+              <ul class="list-unstyled pt-2 pb-4" role="listbox">
+                {%- for link in linklists.search.links limit: 5 -%}
+                  <li class="mb-0">
+                    <a role="link" class="py-1 px-0 dropdown-item d-flex px-4 px-sm-0" href="{{ link.url }}">
+                      <p class="mb-0 result-list px-5 space-responsive overflow-hidden" style="text-overflow:ellipsis;">
+                        {{ link.title | strip }}
+                      </p>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </aside>
+</div>
+
+{% comment %} 默认搜索结果 {% endcomment %}
+<script type="text/hogan" id="tpl-search-result">
+  <p class="small text-uppercase text-black-50 pt-3 px-5 space-responsive"><span class="px-4 px-sm-0">{{ 'general.search.quick_link' | t }}</span></p>
+  <ul class="list-unstyled pt-2 pb-4" role="listbox">
+  {%- for link in linklists.search.links limit: 5 -%}
+    <li class="mb-0 base-family">
+      <a role="link" class="py-1 px-0 dropdown-item d-flex px-4 px-sm-0" href="{{ link.url }}">
+        <p class="mb-0 result-list px-5 space-responsive overflow-hidden" style="text-overflow:ellipsis;">{{ link.title  | strip }}</p>
+      </a>
+    </li>
+  {%- endfor -%}
+  </ul>
+</script>
+
+{% comment %} 搜索结果，搜索结果展现通过该模板实现 {% endcomment %}
+<script type="text/hogan" id="tpl-search-result-list">
+  {% raw %}<div class="d-none@{#data}@@{#title_html}@ d-block@{/title_html}@@{/data}@">{% endraw %}
+    <p class="small text-uppercase text-black-50 pt-3 px-5 space-responsive"><span class="px-4 px-sm-0">{{ 'general.search.quick_link' | t }}</span>{% raw %}</p>
+    <ul class="list-unstyled pt-2 pb-4" role="listbox">
+    @{#data}@
+    @{#title_html}@
+    <li class="mb-0 base-family">
+      <a role="link" class="py-1 px-0 dropdown-item d-flex px-4 px-sm-0" href="{% endraw %}{{ routes.all_products_collection_url }}{% raw %}@{url}@">
+        <p class="mb-0 result-list text-black-50 px-5 space-responsive overflow-hidden" style="text-overflow:ellipsis;">@{{title_html}}@</p>
+      </a>
+    </li>
+    @{/title_html}@
+    @{/data}@
+    </ul>
+  </div>{% endraw %}
+</script>
+
+{% style %}
+  .ro-search {
+    display: inline-flex;
+    height: 32px;
+    align-items: center;
+    position: relative;
+  }
+{% endstyle %}

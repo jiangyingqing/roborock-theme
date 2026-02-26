@@ -1,0 +1,85 @@
+{% if section.settings.product_show %}
+<section class="product-banner-section container end-spacing space-responsive">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-11">
+      <div class="position-relative">
+        <div class="position-absolute w-100 h-100" style="z-index: 1;">
+          {% if section.settings.buynowtext == blank %}
+          <a class="stretched-link" href="{{ section.settings.buynow }}"></a>
+          {% endif %}
+          <div class="row h-100">
+            <div class="col-10 col-sm-6 col-md-5 offset-1 pt-5 pt-sm-0 pl-md-5 pb-sm-9 align-self-sm-center text-center text-sm-left">
+              <h2 class="display-5 text-white font-bold">{{ section.settings.title }}</h2>
+              <div class="display-7 text-white line-height-1 py-1">{{ section.settings.desp }}</div>
+              <div class="d-flex align-items-center justify-content-center justify-content-sm-start mt-4 space-responsive">
+                {% if section.settings.buynowtext != blank %}<a class="display-7 btn btn-primary rounded-pill px-4 mr-3" href="{{ section.settings.buynow }}">{{ section.settings.buynowtext }}</a>{% endif %}
+                {% if section.settings.learnmore %}<a class="display-7 btn btn-outline-light rounded-pill px-4 ml-1" href="{{ section.settings.learnmore }}">{{ section.settings.learnmoretext }}</a>{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% if section.settings.product_url %}<a href="{{ section.settings.product_url }}" class="stretched-link"></a>{% endif %}
+        <figure class="mb-0 overflow-hidden" style="border-radius: 10px;">
+          {% if section.settings.pc_video and section.settings.mop_video %}
+          <video class="w-100 d-none d-sm-block" style="border-radius: 10px;object-fit: cover;" autoplay muted loop webkit-playsinline playsinline
+            poster="{{ section.settings.pc_poster | img_url: 'master' }}">
+            <source src="{{ section.settings.pc_video }}" type="video/mp4">
+            <source src="{{ section.settings.pc_video }}" type="video/webm">
+            <source src="{{ section.settings.pc_video }}" type="video/ogg">
+          </video>
+          <video class="w-100 d-block d-sm-none" style="border-radius: 10px;object-fit: cover;" autoplay muted loop webkit-playsinline playsinline x5-video-player-type="h5"
+            poster="{{ section.settings.mop_poster | img_url: 'master' }}">
+            <source src="{{ section.settings.mop_video }}" type="video/mp4">
+            <source src="{{ section.settings.mop_video }}" type="video/webm">
+            <source src="{{ section.settings.mop_video }}" type="video/ogg">
+          </video>
+          {% else %}
+          <picture>
+            <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 100vw, 750px" data-srcset="
+              {{ section.settings.mop_image | img_url: '50x' }} 50w,
+              {{ section.settings.mop_image | img_url: '169x' }} 169w,
+              {{ section.settings.mop_image | img_url: '243x' }} 243w,
+              {{ section.settings.mop_image | img_url: '310x' }} 310w,
+              {{ section.settings.mop_image | img_url: '357x' }} 357w,
+              {{ section.settings.mop_image | img_url: '403x' }} 403w,
+              {{ section.settings.mop_image | img_url: '446x' }} 446w,
+              {{ section.settings.mop_image | img_url: '483x' }} 483w,
+              {{ section.settings.mop_image | img_url: '522x' }} 522w,
+              {{ section.settings.mop_image | img_url: '555x' }} 555w,
+              {{ section.settings.mop_image | img_url: '587x' }} 587w,
+              {{ section.settings.mop_image | img_url: '618x' }} 618w,
+              {{ section.settings.mop_image | img_url: '649x' }} 649w,
+              {{ section.settings.mop_image | img_url: '681x' }} 681w,
+              {{ section.settings.mop_image | img_url: '714x' }} 714w,
+              {{ section.settings.mop_image | img_url: '745x' }} 745w,
+              {{ section.settings.mop_image | img_url: '750x' }} 750w">
+            <img class="img-fluid lazyload lazypreload w-100" style="object-fit:cover;" data-sizes="(max-width: 1830px) 100vw, 1830px" data-srcset="
+            {{ section.settings.desktop_image | img_url: '750x' }} 750w,
+            {{ section.settings.desktop_image | img_url: '815x' }} 815w,
+            {{ section.settings.desktop_image | img_url: '878x' }} 878w,
+            {{ section.settings.desktop_image | img_url: '935x' }} 935w,
+            {{ section.settings.desktop_image | img_url: '993x' }} 993w,
+            {{ section.settings.desktop_image | img_url: '1049x' }} 1049w,
+            {{ section.settings.desktop_image | img_url: '1104x' }} 1104w,
+            {{ section.settings.desktop_image | img_url: '1158x' }} 1158w,
+            {{ section.settings.desktop_image | img_url: '1211x' }} 1211w,
+            {{ section.settings.desktop_image | img_url: '1263x' }} 1263w,
+            {{ section.settings.desktop_image | img_url: '1316x' }} 1316w,
+            {{ section.settings.desktop_image | img_url: '1366x' }} 1366w,
+            {{ section.settings.desktop_image | img_url: '1415x' }} 1415w,
+            {{ section.settings.desktop_image | img_url: '1466x' }} 1466w,
+            {{ section.settings.desktop_image | img_url: '1514x' }} 1514w,
+            {{ section.settings.desktop_image | img_url: '1563x' }} 1563w,
+            {{ section.settings.desktop_image | img_url: '1610x' }} 1610w,
+            {{ section.settings.desktop_image | img_url: '1655x' }} 1655w,
+            {{ section.settings.desktop_image | img_url: '1830x' }} 1830w"
+              src="{{ section.settings.desktop_image | img_url: 'master' }}" {% if section.settings.image_alt
+              %}alt="{{ section.settings.image_alt }}"{% endif %}>
+          </picture>
+          {% endif %}
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

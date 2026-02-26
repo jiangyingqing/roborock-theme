@@ -1,0 +1,204 @@
+{% layout 'bootstrap-shop' %}
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'index-shop.css' | asset_url }}">
+<script defer src="{{ 'index-shop.js' | asset_url }}"></script>
+<main role="main" id="root" class="bg-light">
+  <div class="container py-5 py-md-7">
+    <div class="row rounded-lg overflow-hidden">
+      <div class="bg-md-white col-md-4 px-md-0 border-right">
+        <div class="bg-md-white h-100">{% render 'account-sidebar' %}</div>
+      </div>
+      
+      <div class="bg-md-white col-md-8 px-md-0 mt-4 mt-md-0">
+        <div class="bg-md-white py-md-6">
+          {% comment %} <div class="bg-white px-4 py-4 py-md-5 mt-4 mt-md-0">
+            <h4 class="mb-0">{{ 'customer.account.title' | t }}</h4>
+          </div> {% endcomment %}
+          {% comment %} <div class="bg-white py-4 py-md-5 px-4 mt-4">
+            <div>
+              <p class="text-uppercase mb-2">{{ 'customer.account.email' | t }}</p>
+              <p class="mb-0">{{ customer.email }}</p>
+            </div>
+          </div> {% endcomment %}
+
+          <div class="px-md-6 pt-3 pt-md-0 pb-3 pb-md-0">
+            <h5 class="line-height-1">{{ 'customer.my_orders.title' | t }}</h5>
+          </div>
+          
+          <!-- <div class="px-5" style="max-height: 75vh;overflow-y: scroll;"> -->
+          <div class="px-md-6">
+            {% if customer.orders.size != 0 %}
+              <div class="mt-4">
+                <div class="bg-light mt-n4 mt-md-0">
+                  {% for order in customer.orders %}
+                  <div class="bg-white pb-md-3">
+                    <div class="mt-3 mt-md-0 rounded-lg border">
+                      <div style="color: #717171;" class="d-flex px-3 px-md-4 py-2 py-md-0 bg-md-light justify-content-between">
+                        <p class="">No.&nbsp;{{ order.name }}</p>
+                        <p class="text-capitalize {% unless order.fulfillment_status_label == 'Fulfilled' %}{% endunless %} mb-0">{{ order.fulfillment_status_label }}</p>
+                      </div>
+                      <div class="">
+                        {%- comment -%}
+                        <div class="d-flex flex-column flex-lg-row align-items-lg-center mb-2">
+                          {%- if order.cancelled -%}
+                            <p class="gray-500 mb-0 ml-lg-3 text-uppercase">{{ 'customer.orders.cancelled' | t | upcase }}</p>
+                          {%- endif -%}
+                          {% assign line_item = order.line_items | first %}
+                          {% if line_item.fulfillment.tracking_url %}
+                            <a class="ml-lg-5" href="{{ line_item.fulfillment.tracking_url }}" target="_blank" rel="noopener">
+                              {{ 'customer.orders.track_order' | t }}<span class="">{% include 'icon-arrow-right' %}</span>
+                            </a>
+                          {% endif %}
+                        </div>
+                        <div class="row">
+                          {%- if order.cancelled -%}
+                            <dl class="col-lg-6 d-flex mb-0">
+                              <dt class="gray-600 mr-1 text-nowrap">{{ 'customer.orders.cancelled_at' | t }}:&nbsp;</dt>
+                              <dd class="mb-0">{{ order.cancelled_at | time_tag: format: 'month_day_year' }}</dd>
+                            </dl>
+                          {%- endif -%}
+                          <dl class="col-lg-6 d-flex mb-0">
+                            <dt class="gray-600 mr-1 text-nowrap">{{ 'customer.orders.created_at' | t }}:&nbsp;</dt>
+                            <dd class="mb-0">{{ order.created_at | time_tag: format: 'year_month_day' }}</dd>
+                          </dl>
+                        </div>{%- endcomment -%}
+                        {% render 'order-list-short', order: order %}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal fade" id="contactus-{{ order.name | remove: '#' }}" tabindex="-1" aria-labelledby="contactuslabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                      <div class="modal-content">
+                        <div class="row pt-4 pb-5 justify-content-center">
+                          <div class="col-11 pb-1 pb-md-4 d-flex justify-content-between">
+                            <div>
+                              <svg width="37" height="37" viewBox="0 0 111 111" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.15 55.4736C11.2624 76.906 26.0562 95.0791 46.8964 99.247C57.8144 101.43 68.1162 99.5538 77.7753 94.0349C79.2206 93.209 80.6955 92.5659 82.3974 92.9966C84.5053 93.5305 85.8442 94.8962 86.2722 97.0288C86.6851 99.0877 86.0565 100.958 84.3074 102.052C81.857 103.604 79.2955 104.972 76.6438 106.146C69.2648 109.364 61.2439 110.84 53.2029 110.459C30.2837 109.497 10.3766 94.1794 3.4212 72.1865C-5.76828 43.1291 10.294 12.116 39.2305 3.03393C67.9431 -5.97738 98.5193 9.96572 107.582 38.8462C112.521 54.5857 110.585 69.6439 102.308 83.882C100.866 86.3627 98.0373 87.2211 95.5958 85.9999C93.1821 84.7935 92.1494 82.0739 93.1331 79.4605C93.3507 78.8769 93.6127 78.3108 93.9169 77.7673C98.5385 69.5849 100.689 60.7919 99.654 51.4354C97.8456 35.0971 89.5909 23.0181 75.0211 15.5052C67.6622 11.7119 59.7417 10.4082 51.4911 11.0837C33.9859 12.5172 18.2248 25.3218 13.1876 42.2412C11.8645 46.5285 11.1779 50.9868 11.15 55.4736ZM60.6234 71.8886H50.9891C50.9304 71.8273 50.8842 71.7552 50.8531 71.6762C50.8752 67.4405 50.8236 63.2018 50.9602 58.9719C51.0413 56.4352 52.4746 54.5532 54.4954 53.1315C56.5339 51.7009 58.6185 50.3352 60.6547 48.8987C63.2079 47.0994 64.2185 44.4152 63.4315 41.4271C62.7023 38.6544 60.4998 37.507 58.0259 36.8079C55.6148 36.1295 53.2253 36.4215 50.9345 37.4067C47.9258 38.7046 46.6758 41.2177 46.3675 44.3149C46.2339 45.6599 46.2038 47.0168 46.1953 48.3707C46.1908 49.0255 46.0133 49.2998 45.3186 49.2939C42.6589 49.2645 39.9986 49.2792 37.3382 49.2822C36.8627 49.2822 36.4492 49.2822 36.4572 48.5978C36.4967 45.0818 36.4828 41.5245 37.9108 38.2503C40.8345 31.5427 45.7201 27.3217 53.2244 26.7524C59.9258 26.248 65.7084 28.2096 70.173 33.4482C74.7356 38.8019 75.4031 46.3413 71.8293 51.8395C70.4211 54.0046 68.4722 55.5945 66.3482 57.0015C65.1163 57.7684 63.9309 58.6076 62.7982 59.5146C62.0853 60.1039 61.5177 60.8495 61.1395 61.6935C60.7612 62.5375 60.5825 63.4574 60.6172 64.3816C60.6446 66.8417 60.6234 69.3017 60.6234 71.8886ZM60.7119 81.1123C60.6983 82.0996 60.3928 83.0608 59.8338 83.8748C59.2749 84.6888 58.4875 85.3192 57.5709 85.6865C56.6543 86.0537 55.6495 86.1414 54.6832 85.9386C53.7168 85.7358 52.8321 85.2515 52.1405 84.5467C51.4489 83.8419 50.9814 82.9482 50.7969 81.9781C50.6124 81.0081 50.7191 80.0051 51.1036 79.0957C51.4881 78.1862 52.1333 77.4109 52.9577 76.8674C53.7821 76.324 54.7489 76.0367 55.7363 76.0418C56.3971 76.044 57.0508 76.1774 57.6596 76.4342C58.2684 76.691 58.8202 77.0661 59.2829 77.5378C59.7456 78.0094 60.1101 78.5683 60.3552 79.1819C60.6003 79.7955 60.7211 80.4516 60.7107 81.1123H60.7119Z" fill="#D43239"/>
+                              </svg>
+                              <h5 class="modal-title" id="contactuslabel">Send Us Your Question</h5>
+                            </div>
+                            <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+                          </div>
+                          <div class="col-11">
+                            <form action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8" method="POST">
+                              <input type=hidden name="orgid" value="00D2w000002loIc">
+                              <input type=hidden id="origin" name="origin" value="Official Store">
+                              <input type=hidden name="retURL" value="https://us.roborock.com/">
+                              <input type="hidden" id="00N2w00000CLs91" name="00N2w00000CLs91" value="{{ order.created_at | data: format: 'default' }}">
+                              <input type=hidden id="00N2w00000GsDiU" maxlength="255" name="00N2w00000GsDiU" size="20" type="text" value="{{ order.name }}"/><br>
+                              <div class="row">
+                                <div class="col-12 col-md-6 py-2">
+                                  <input class="form-control bg-light border-0 py-3 rounded-lg" style="height: auto;" id="name" maxlength="80" name="name" size="20" type="text" placeholder="Name*" required value="{% if customer.first_name and customer.last_name %}{{ customer.first_name }} {{ customer.last_name }}{% else %}{{ customer.email | split: '@' | first }}{% endif %}">
+                                </div>
+                                <div class="col-12 col-md-6 py-2">
+                                  <input class="form-control bg-light border-0 py-3 rounded-lg" style="height: auto;" id="email" maxlength="80" name="email" size="20" type="email" placeholder="Email*" required value="{{ customer.email }}">
+                                </div>
+                                <div class="col-12 py-2">
+                                  <select class="form-select bg-light border-0 py-3" id="00N2w000009dYL6" name="00N2w000009dYL6" title="*Model">
+                                    <option value="">Select Product and Model</option>
+                                    <option value="S5Max">S5Max</option>
+                                    <option value="S7">S7</option>
+                                    <option value="S6MaxV">S6MaxV</option>
+                                    <option value="S6">S6</option>
+                                    <option value="S6Pure">S6Pure</option>
+                                    <option value="S4Max">S4Max</option>
+                                    <option value="Auto-Empty Dock">Auto-Empty Dock</option>
+                                    <option value="H6">H6</option>
+                                    <option value="H7">H7</option>
+                                    <option value="E5">E5</option>
+                                    <option value="E4">E4</option>
+                                    <option value="othermodel">OtherModel</option>
+                                    <option value="UnknownModel">UnknownModel</option>
+                                  </select>
+                                </div>
+                                <div class="col-12 py-2">
+                                  <select class="form-select bg-light border-0 py-3 as-subject" id="subject" name="subject" title="Question Type*">
+                                    <option value="">Select Issue Type</option>
+                                    <option value="Shipping">Shipping</option>
+                                    <option value="Product">Product</option>
+                                    <option value="Returns and Replacements">Returns and Replacements</option>
+                                    <option value="Warranty">Warranty</option>
+                                    <option value="Pre_Sales">Pre_Sales</option>
+                                    <option value="Others">Others</option>
+                                  </select>
+                                </div>
+                                <div class="col-12 py-2">
+                                  <label class="mb-2 form-label">Description</label>
+                                  <div class="border rounded-lg">
+                                    <!-- <div class="d-flex w-50 py-1">
+                                      <label class="d-flex mw-100 m-0 align-items-center" style="cursor: pointer;" for="form{{ index }}FileImg">
+                                        <svg class="position-absolute mx-3" style="width: 16px;height: 12px;" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path fill-rule="evenodd" clip-rule="evenodd" d="M13.9687 0.634994H2.69502C2.01412 0.634994 1.46214 1.18697 1.46214 1.86787V9.72301C1.46214 10.4039 2.01412 10.9559 2.69502 10.9559H13.9687C14.6496 10.9559 15.2016 10.4039 15.2016 9.72301V1.86787C15.2016 1.18697 14.6496 0.634994 13.9687 0.634994ZM2.69502 0.0185547C1.67367 0.0185547 0.845703 0.84652 0.845703 1.86787V9.72301C0.845703 10.7444 1.67367 11.5723 2.69502 11.5723H13.9687C14.9901 11.5723 15.818 10.7444 15.818 9.72301V1.86787C15.818 0.846522 14.9901 0.0185547 13.9687 0.0185547H2.69502Z" fill="#A7A7A7"/>
+                                          <mask id="mask0" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="12">
+                                          <path d="M0.843262 1.92158C0.843262 0.900234 1.67123 0.0722656 2.69258 0.0722656H13.9679C14.9892 0.0722656 15.8172 0.900233 15.8172 1.92158V9.72354C15.8172 10.7449 14.9892 11.5729 13.9679 11.5729H2.69258C1.67123 11.5729 0.843262 10.7449 0.843262 9.72354V1.92158Z" fill="#DDDDDD"/>
+                                          </mask>
+                                          <g mask="url(#mask0)">
+                                          <path d="M5.09729 3.82323C5.29187 3.6071 5.63082 3.6071 5.8254 3.82323L12.1382 10.8352C12.422 11.1504 12.1983 11.6528 11.7742 11.6528H-0.851464C-1.27561 11.6528 -1.49931 11.1504 -1.21552 10.8352L5.09729 3.82323Z" fill="#A7A7A7"/>
+                                          <path d="M12.5421 5.24218C12.7367 5.02604 13.0756 5.02604 13.2702 5.24218L19.583 12.2541C19.8668 12.5693 19.6431 13.0717 19.219 13.0717H6.59336C6.16922 13.0717 5.94551 12.5693 6.2293 12.2541L12.5421 5.24218Z" fill="#A7A7A7"/>
+                                          </g>
+                                        </svg>
+                                        <p class="pl-6" style="white-space: nowrap;overflow: hidden;text-overflow:ellipsis;" id="form{{ index }}FileImgName"></p>
+                                        <input hidden type="file" id="form{{ index }}FileImg" multiple accept="image/*" onchange="this.files.length > 0? document.getElementById('form{{ index }}FileImgName').innerText=(this.files.length == 1 ? this.files[0].name : this.files.length + 'files') : document.getElementById('form{{ index }}FileImgName').innerText=''">
+                                      </label>
+                                      <div class="bg-body" style="width: 1px;">&nbsp;</div>
+                                      <label class="d-flex mw-100 m-0 align-items-center" style="cursor: pointer;" for="form{{ index }}FileVideo">
+                                        <svg class="position-absolute mx-3" style="width: 20px;height: 12px;" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1095 1.17015H2.81709C2.13619 1.17015 1.58421 1.72213 1.58421 2.40303V9.1897C1.58421 9.8706 2.13619 10.4226 2.81709 10.4226H14.1095C14.7904 10.4226 15.3424 9.8706 15.3424 9.1897V2.40303C15.3424 1.72213 14.7904 1.17015 14.1095 1.17015ZM2.81709 0.553711C1.79574 0.553711 0.967773 1.38168 0.967773 2.40303V9.1897C0.967773 10.2111 1.79574 11.039 2.81709 11.039H14.1095C15.1309 11.039 15.9589 10.2111 15.9589 9.1897V2.40303C15.9589 1.38168 15.1309 0.553711 14.1095 0.553711H2.81709Z" fill="#A7A7A7"/>
+                                          <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9585 7.88821L18.0662 9.10511C18.6827 9.46101 19.4532 9.01613 19.4532 8.30433L19.4532 3.28639C19.4532 2.57459 18.6827 2.12971 18.0662 2.48561L15.9585 3.70251V7.88821Z" fill="#A7A7A7"/>
+                                          <path d="M10.0596 6.22309C10.3883 6.03327 10.3883 5.55874 10.0596 5.36893L8.03465 4.19983C7.70588 4.01002 7.29493 4.24729 7.29493 4.62692L7.29493 6.9651C7.29493 7.34473 7.70588 7.58199 8.03465 7.39218L10.0596 6.22309Z" fill="#A7A7A7"/>
+                                        </svg>  
+                                        <p class="pl-6" style="white-space: nowrap;overflow: hidden;text-overflow:ellipsis;" id="form{{ index }}FileVideoName"></p>
+                                        <input hidden type="file" id="form{{ index }}FileVideo" accept="video/*" onchange="this.files.length > 0? document.getElementById('form{{ index }}FileVideoName').innerText=(this.files.length == 1 ? this.files[0].name : this.files.length + 'files') :  document.getElementById('form{{ index }}FileVideoName').innerText=''">
+                                      </label>
+                                    </div> -->
+                                    <textarea class="form-control bg-light border-0 py-3 rounded-0" id="00N2w000009dYKz" name="00N2w000009dYKz" rows="4" type="text" wrap="soft" placeholder="Enter the details of the issue you are experiencing. A member of the Customer Support team will be in touch as soon as possible."></textarea>
+                                  </div>
+                                </div>
+                                <select hidden id="recordType" name="recordType"><option value="">--无--</option><option value="0122w000001DCk0">Kakao</option>
+                                  <option value="0122w000000IZ0i">官网个案</option>
+                                  <option value="0122w000000IZ0n">客服电话</option>
+                                  <option value="0122w000000IZ12">客服邮件</option>
+                                  <option value="0122w000000IZ1b">市场部邮件</option>
+                                  <option value="0122w000001CZNI">手动邮件</option>
+                                  <option selected value="0122w000001DDXw">US Official Store</option>
+                                  </select>
+                                <div class="col-12 py-4 text-right d-grid d-md-block">
+                                  <input class="btn text-capitalize btn-primary px-6" type="submit" name="submit" value="submit"/>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% else %}
+              <div class="border-top d-none d-md-block mt-4"></div>
+              <div class="bg-white px-3 px-md-4 py-7 rounded-lg text-center">
+                <div class="row justify-content-center pb-3 pb-md-0">
+                  <div class="col-4 col-md-2">
+                    <img class="img-fluid lazyload" src="{{ 'account-location-icon.jpg' | asset_img_url: 'master' }}">
+                  </div>
+                </div>
+                <div class="row justify-content-center">
+                  <p class="col-11 col-md-6 px-4 p-md-3" style="color:#757575">{{ 'customer.orders.none' | t }}</p>
+                </div>
+                <div class="row justify-content-center">
+                  <div class="col-10">
+                    <div class="d-grid d-md-block py-6 py-md-3 text-center">
+                      <a class="font-semibold d-inline-flex justify-content-center btn btn-primary px-4" href="/" data-dismiss="modal">{{ 'cart.general.shop_now' | t }}</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+

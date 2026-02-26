@@ -1,0 +1,132 @@
+<section class="_feature-products-section">
+  <div class="as-responsive-carousel1 carousel slide">
+    <ol class="carousel-indicators as-carousel-indicators mb-4 space-responsive">
+      {% for block in section.blocks %}
+      <li
+        class="carousel-indicator as-carousel-indicator rounded-circle bg-dark{% if forloop.first %} active{% endif %}"
+        data-slide-to="{{ forloop.index0 }}"></li>
+      {% endfor %}
+    </ol>
+    <div class="carousel-inner as-carousel-slides">
+      {% for block in section.blocks %}
+      <div class="carousel-item as-carousel-slide{% if forloop.first %} active{% endif %}">
+        {% if block.settings.link %}<a href="{{ block.settings.link }}">{% endif %}
+          <figure class="mb-0 mx-auto embed-responsive embed-responsive-1920by720">
+            <picture class="embed-responsive-item">
+              <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 100vw, 750px" data-srcset="
+                {{ block.settings.mop_image | img_url: '50x' }} 50w,
+                {{ block.settings.mop_image | img_url: '169x' }} 169w,
+                {{ block.settings.mop_image | img_url: '243x' }} 243w,
+                {{ block.settings.mop_image | img_url: '310x' }} 310w,
+                {{ block.settings.mop_image | img_url: '357x' }} 357w,
+                {{ block.settings.mop_image | img_url: '403x' }} 403w,
+                {{ block.settings.mop_image | img_url: '446x' }} 446w,
+                {{ block.settings.mop_image | img_url: '483x' }} 483w,
+                {{ block.settings.mop_image | img_url: '522x' }} 522w,
+                {{ block.settings.mop_image | img_url: '555x' }} 555w,
+                {{ block.settings.mop_image | img_url: '587x' }} 587w,
+                {{ block.settings.mop_image | img_url: '618x' }} 618w,
+                {{ block.settings.mop_image | img_url: '649x' }} 649w,
+                {{ block.settings.mop_image | img_url: '681x' }} 681w,
+                {{ block.settings.mop_image | img_url: '714x' }} 714w,
+                {{ block.settings.mop_image | img_url: '745x' }} 745w,
+                {{ block.settings.mop_image | img_url: '750x' }} 750w">
+              <img class="w-100 lazyload lazypreload" data-sizes="(max-width: 1920px) 100vw, 1920px" data-srcset="
+              {{ block.settings.desktop_image | img_url: '750x' }} 750w,
+              {{ block.settings.desktop_image | img_url: '815x' }} 815w,
+              {{ block.settings.desktop_image | img_url: '878x' }} 878w,
+              {{ block.settings.desktop_image | img_url: '935x' }} 935w,
+              {{ block.settings.desktop_image | img_url: '993x' }} 993w,
+              {{ block.settings.desktop_image | img_url: '1049x' }} 1049w,
+              {{ block.settings.desktop_image | img_url: '1104x' }} 1104w,
+              {{ block.settings.desktop_image | img_url: '1158x' }} 1158w,
+              {{ block.settings.desktop_image | img_url: '1211x' }} 1211w,
+              {{ block.settings.desktop_image | img_url: '1263x' }} 1263w,
+              {{ block.settings.desktop_image | img_url: '1316x' }} 1316w,
+              {{ block.settings.desktop_image | img_url: '1366x' }} 1366w,
+              {{ block.settings.desktop_image | img_url: '1415x' }} 1415w,
+              {{ block.settings.desktop_image | img_url: '1466x' }} 1466w,
+              {{ block.settings.desktop_image | img_url: '1514x' }} 1514w,
+              {{ block.settings.desktop_image | img_url: '1563x' }} 1563w,
+              {{ block.settings.desktop_image | img_url: '1610x' }} 1610w,
+              {{ block.settings.desktop_image | img_url: '1655x' }} 1655w,
+              {{ block.settings.desktop_image | img_url: '1920x' }} 1920w"
+                src="{{ block.settings.desktop_image | img_url: 'master' }}" {% if block.settings.image_alt
+                %}alt="{{ block.settings.image_alt }}"{% endif %}>
+            </picture>
+          </figure>
+          {% if block.settings.link %}
+        </a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+      <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+        <svg class="svg-primary" width="12" height="22">
+          <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg class="svg-hover" width="12" height="22">
+          <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+      <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+        <svg class="svg-primary" width="12" height="22">
+          <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg class="svg-hover" width="12" height="22">
+          <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Content",
+  "blocks": [
+    {
+      "type": "Content",
+      "name": "Content",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Content item"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "desktop_image",
+          "label":     "Image for PC",
+          "info":      "1920px x 720px.jpg recommended"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "mop_image",
+          "label":     "Image for Mob",
+          "info":      "750px x 1100px.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "image_alt",
+          "label":     "Alt",
+          "info":      "Image alt"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Banner link",
+          "info":      "If link is set for image, the whole image becomes clickable."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

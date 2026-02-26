@@ -1,0 +1,49 @@
+{% render 'store-collection-information-phaseII', section: section %}
+{% schema %}
+{
+  "name": "Information",
+  "blocks": [
+    {
+      "type": "Information",
+      "name": "Information",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Information"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "image",
+          "label":     "Image for PC and Mob",
+          "info":      "110px x 110px.png recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "image_alt",
+          "label":     "Alt",
+          "info":      "Image alt"
+        },
+        {
+          "type":      "text",
+          "id":        "title",
+          "label":     "Heading",
+          "default":   "Text"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "logo",
+          "label":     "Logo for PC and Mob",
+          "info":      "* x 54px.png recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "logo_alt",
+          "label":     "Alt",
+          "info":      "Logo alt"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

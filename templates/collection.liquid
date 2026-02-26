@@ -1,0 +1,23 @@
+{% layout 'theme' %}
+<link rel="stylesheet" href="{{ 'index1.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<main role="main" class="main-content page-home font-title" id="root">
+  <h1 class="text-black text-center mt-headline-t">{{ 'general.404.title' | t }}</h1>
+  <p class="text-grey text-center mt-graph text-h5">{{ 'general.404.subtext_html' | t }}</p>
+</main>
+{% comment %}
+  The contents of the collection.liquid template can be found in /sections/collection-template.liquid
+
+
+{% section 'collection-template' %}
+
+<script>
+  window.theme = window.theme || {};
+  // Override default values of shop.strings for each template.
+  // Alternate product templates can change values of
+  //
+  theme.collectionStrings = {
+    sortBy: '{{ collection.sort_by | default: collection.default_sort_by }}'
+  }
+</script>
+{% endcomment %}

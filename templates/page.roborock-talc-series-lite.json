@@ -1,0 +1,269 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-talc-series-lite": {
+      "type": "roborock-talc-series-lite",
+      "blocks": {
+        "recommend_product_CRciqL": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_Lite_Black_360_360.png",
+            "product_name": "Q8 Max Pro",
+            "product_class_name_prefix": "roborock-q8-max-pro",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-q8-max-pro-russkaya-versiya-chernyy-10000pa-1994330853/?_bctx=CAQQ0fiHAQ&at=RltywAz46I02Lrqvs0WQ0MDcDP50QDhA44o81S00lY76&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/379591120/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4304100456?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "recommend_product_qXW8mr": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_Lite_Plus_White_360_360.png",
+            "product_name": "Q8 Max Pro+",
+            "product_class_name_prefix": "roborock-q8-max-pro-plus",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-q8-max-pro-plus-russkaya-versiya-belyy-stantsiey-dlya-sbora-pyli-2101391799/?_bctx=CAQQ0fiHAQ&at=QktJn5yvQcVxlmKYhENp1zqI1yEWONHq1Np33Fzp7Z5P&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/388873051/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4316584235?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "recommend_product_mpBMRM": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_Lite_Plus_Black_ID.png",
+            "product_name": "Q8 Max Pro+",
+            "product_class_name_prefix": "roborock-q8-max-pro-plus",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-q8-max-pro-plus-russkaya-versiya-chernyy-stantsiey-dlya-sbora-pyli-2101743236/?_bctx=CAQQ0fiHAQ&at=57twyVDkJcxyzvBJTLyzN6lFOVvoLmcqgA70wHJBDvVX&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/388873052/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4316584233?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "recommend_product_VcH9tg": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Talc_Lite_White_ID.png",
+            "product_name": "Q8 Max Pro",
+            "product_class_name_prefix": "roborock-q8-max-pro",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-q8-max-pro-russkaya-versiya-belyy-10000pa-1994330926/?_bctx=CAQQ0fiHAQ&at=Z8tX13pK6Tnxv0vju79xqEGfq6lE61HZyBGorTmJ3BJG&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/379582586/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4304100457?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": "",
+            "link20": ""
+          }
+        },
+        "available_product_MjNc4m": {
+          "type": "available_product",
+          "settings": {
+            "available_image": "shopify://shop_images/Available_Talc_lite_black_single_pc.jpg",
+            "available_image_mob": "shopify://shop_images/Available_Talc_lite_black_single_mob.jpg",
+            "available_title": "Roborock Q8 Max Pro"
+          }
+        },
+        "available_product_4MwCQd": {
+          "type": "available_product",
+          "settings": {
+            "available_image": "shopify://shop_images/Available_Talc_lite_plus_black_single_pc.jpg",
+            "available_image_mob": "shopify://shop_images/Available_Talc_lite_black_single_mob.jpg",
+            "available_title": "Roborock Q8 Max Pro+"
+          }
+        },
+        "dimensions_product_aEDbWQ": {
+          "type": "dimensions_product",
+          "settings": {
+            "dimensions_image": "shopify://shop_images/Dimension_Talc_lite_black_single.jpg",
+            "dimensions_name": "Roborock Q8 Max Pro",
+            "dimensions_label_1": "Робот-пылесос",
+            "dimensions_info_1": "353 * 353 * 99 мм",
+            "dimensions_label_2": "Док-станция",
+            "dimensions_info_2": "160 * 70 * 101 мм"
+          }
+        },
+        "dimensions_product_WPbxgw": {
+          "type": "dimensions_product",
+          "settings": {
+            "dimensions_image": "shopify://shop_images/Dimension_Talc_lite_plus_black_single.jpg",
+            "dimensions_name": "Roborock Q8 Max Pro+",
+            "dimensions_label_1": "Робот-пылесос",
+            "dimensions_info_1": "353 * 353 * 99 мм",
+            "dimensions_label_2": "Док-станция",
+            "dimensions_info_2": "212 * 178 * 259 мм"
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_CRciqL",
+        "recommend_product_qXW8mr",
+        "recommend_product_mpBMRM",
+        "recommend_product_VcH9tg",
+        "available_product_MjNc4m",
+        "available_product_4MwCQd",
+        "dimensions_product_aEDbWQ",
+        "dimensions_product_WPbxgw"
+      ],
+      "settings": {
+        "showYoutubeBtnOrVideo": false,
+        "youtubeVideoId": "youtubeVideo Id",
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "showProductPile": true,
+        "isProductLite": true,
+        "showAvailable": true,
+        "available_product_title": "Доступно 2 варианта исполнения",
+        "showDimensions": true,
+        "show_recommend": true,
+        "recommend_product_title": "Серия Roborock Q8 Max Pro",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_4xJtrt": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_mgmygh": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_k3fGqX": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        },
+        "channel_BmBxJ3": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_4xJtrt",
+        "channel_mgmygh",
+        "channel_k3fGqX",
+        "channel_BmBxJ3"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_eY8xbN": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-talc-series-lite",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_eY8xbN"
+  ]
+}

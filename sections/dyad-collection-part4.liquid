@@ -1,0 +1,67 @@
+<section class="overflow-hidden">
+  <div class="position-relative">
+    <div class="position-absolute card-img-overlay p-0">
+      <div class="container h-100">
+        <div class="text-center text-sm-left define-height row align-content-sm-center justify-content-center justify-content-sm-start">
+          <h2 class="display-2 font-family-bold font-weight-bold col-12 mb-3 mb-lg-4 mt-6 mt-sm-0 px-sm-0">{{ section.settings.heading }}</h2>
+          <div class="h5 col-12 col-sm-12 mb-3 mb-lg-4 px-sm-0 fw-lh-response">{{ section.settings.subheading }}</div>
+          <div class="col-12 px-sm-0">
+            {% if section.settings.btn_text != blank %}
+            <a href="{{ section.settings.btn_link }}" class="btn btn-primary py-2 border-0 px-5 rounded-pill">{{ section.settings.btn_text }}</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <figure class="img-padding-bottom2 m-0 d-block">
+        <picture>
+          <source media="(max-width: 751.98px)" srcset="{{ section.settings.mb_image | img_url: 'master' }}">
+          <img alt="{{ section.settings.image_alt }}" class="lazyload lazypreload w-100" src="{{ section.settings.pc_image | img_url: 'master' }}" srcset="{{ section.settings.pc_image | img_url: 'master' }}">
+        </picture>
+      </figure>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "subheading"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "button text"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "pc_image",
+      "label": "image for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "mb_image",
+      "label": "image for moblie"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt"
+    }
+  ]
+}
+{% endschema %}

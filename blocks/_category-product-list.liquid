@@ -1,0 +1,242 @@
+{% style %}
+  .{{ block.id }}{
+    height: 100%;
+  }
+  .{{ block.id }} .product-item {
+    height: 100%;
+    background-color: var(--bg-white-color);
+    padding: 16px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    /* cursor: pointer; */
+    z-index: 1;
+  }
+ .{{ block.id }} .checkbox-box{
+    width: 100%;
+    height: 16px;
+    position: relative;
+  }
+  .{{ block.id }} .checkbox-icon{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .{{ block.id }} .product-item.box-disabled{
+    cursor: not-allowed;
+  }
+  /* 设置 iocn 的点击状态样式 */
+  .{{ block.id }} .product-item.box-unchecked .unchecked{
+    display: block;
+  }
+  .{{ block.id }} .product-item.box-unchecked .checked, .{{ block.id }} .product-item.box-unchecked .disabled{
+    display: none;
+  }
+  .{{ block.id }} .product-item.box-checked .checked{
+    display: block;
+  }
+  .{{ block.id }} .product-item.box-checked .unchecked, .{{ block.id }} .product-item.box-checked .disabled{
+    display: none;
+  }
+  .{{ block.id }} .product-item.box-disabled .disabled{
+    display: block;
+  }
+  .{{ block.id }} .product-item.box-disabled .unchecked, .{{ block.id }} .product-item.box-disabled .checked{
+    display: none;
+  }
+  /* 设置 iocn 的点击状态样式 */
+  .{{ block.id }} .product-image {
+    display: block;
+    width: 152px;
+    height: 152px;
+    margin: 0 auto 16px;
+  }
+
+  .{{ block.id }} .product-title {
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--main-color);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .{{ block.id }} .description-box{
+    min-height: 64px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--second-color);
+  }
+  .{{ block.id }} .description-box p {
+    margin: 0;
+    padding: 0;
+  }
+  .{{ block.id }} .button-group {
+    display: flex;
+    gap: 16px;
+    height: 32px;
+  }
+  @media (max-width: 1183px) {
+    .{{ block.id }} {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .{{ block.id }} .product-title {
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .{{ block.id }} {
+      grid-template-columns: repeat(1, 1fr);
+    }
+    .{{ block.id }} .description-box{
+      min-height: auto;
+    }
+    .{{ block.id }} .product-title {
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+
+{% endstyle %}
+
+<div id="{{ block.id }}" class="{{ block.id }} caty-product-list">
+  <div
+    class="product-item box-unchecked"
+    data-checked="false"
+    aria-labelledby="prod-title-{{ block.id }}"
+    tabindex="0"
+    {{ block.shopify_attributes }}
+  >
+    {% comment %} <div class="checkbox-box" tabindex="0" role="checkbox" aria-checked="false" aria-label="{{ 'category_page.select_to_compare' | t }}">
+      <div class="checkbox-icon unchecked">
+        {{ 'ro_unchecked.svg' | inline_asset_content }}
+      </div>
+      <div class="checkbox-icon checked">
+        {{ 'ro_checked.svg' | inline_asset_content }}
+      </div>
+      <div class="checkbox-icon disabled">
+        {{ 'ro_disabled.svg' | inline_asset_content }}
+      </div>
+    </div> {% endcomment %}
+    {%- if block.settings.img_pc != blank -%}
+      <img
+        class="product-image"
+        src="{{ block.settings.img_pc | image_url }}"
+        width="152"
+        height="152"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      >
+    {% else %}
+      <img
+        class="product-image"
+        src="{{ block.settings.product.featured_image | image_url }}"
+        width="152"
+        height="152"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      >
+    {%- endif -%}
+
+    <h3 id="prod-title-{{ block.id }}" class="product-title">{{ block.settings.title | default: block.settings.product.title }}</h3>
+
+    <div class="description-box">
+      {{ block.settings.des}}
+    </div>
+
+    <div class="button-group">
+      {%- if block.settings.buy_now != blank -%}
+        {% capture buy_now_label %}{{ block.settings.buy_now }}, {{ block.settings.title | default: block.settings.product.title }}{% endcapture %}
+        {% render 'link',
+          theme: 'dark',
+          size: 'm',
+          url: block.settings.buy_now_link,
+          label: block.settings.buy_now,
+          class: 'buy-now-link GA4-category-buy',
+          aria_label: buy_now_label
+        %}
+      {%- endif -%}
+
+      {%- if block.settings.learn_more != blank -%}
+        {% capture learn_more_label %}{{ block.settings.learn_more }}, {{ block.settings.title | default: block.settings.product.title }}{% endcapture %}
+        {% render 'link',
+          theme: 'text',
+          size: 'm',
+          class:'GA4-category-learn',
+          url: block.settings.learn_more_link,
+          label: block.settings.learn_more,
+          aria_label: learn_more_label
+        %}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  (function () {
+
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "产品",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "选择产品"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_pc",
+      "label": "产品图片",
+      "info": "推荐: 152 * 152px.png"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "产品名称"
+    },
+    {
+      "type": "richtext",
+      "id": "des",
+      "label": "描述"
+    },
+    {
+      "type": "text",
+      "id": "buy_now",
+      "label": "黑色主按钮的文字"
+    },
+    {
+      "type": "url",
+      "id": "buy_now_link",
+      "label": "黑色主按钮的链接地址"
+    },
+    {
+      "type": "text",
+      "id": "learn_more",
+      "label": "下划线按钮的文字"
+    },
+    {
+      "type": "url",
+      "id": "learn_more_link",
+      "label": "下划线按钮的链接地址"
+    }
+  ],
+  "presets": [
+    {
+      "name": "产品"
+    }
+  ]
+}
+{% endschema %}

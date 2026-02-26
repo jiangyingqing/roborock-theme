@@ -1,0 +1,91 @@
+<style>
+  ._also-bought .item-check-btn+span{
+      position: relative;
+      left: 0;
+      top: 0;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid #D4D4D4;
+  }
+
+  ._also-bought .item-check-btn:checked+span {
+      background-color: #0F7ECF;
+      border: 1px solid #0F7ECF;
+  }
+
+  ._also-bought .item-check-btn:checked+span::after {
+      position: absolute;
+      content: "";
+      width: 25%;
+      height: 50%;
+      top: 20%;
+      left: 37.5%;
+      border: 1px solid #fff;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg)
+  }
+</style>
+{% assign bundleNum = 1 %}
+{% for extra_product in extra_products %}
+{% if extra_product.available %}
+{% assign available_variant = extra_product.selected_or_first_available_variant %}
+<div class="_also-bought-item border-bottom bg-light position-relative as-upsale-product px-2 py-2 pl-md-3 pr-md-4 rounded-lg mb-0"
+  style="display: flex;">
+  <div class="d-flex">
+    <input class="position-absolute btn text-capitalize text-primary item-check-btn text-capitalize p-2 as-also-bought-input" type="radio"
+      name="{{ title }}" id="{{ title }}{{ bundleNum }}" data-price="{{ available_variant.price }}" {% if
+      available_variant.compare_at_price> available_variant.price %}data-compared="{{ available_variant.compare_at_price
+    }}"{% endif %} data-id="{{ available_variant.id }}" style="z-index: -1;">
+    <span class="mt-2 mx-1 mr-md-3"></span>
+    <label class="stretched-link form-check-label" for="{{ title }}{{ bundleNum }}"></label>
+  </div>
+  <div class="position-relative d-flex w-100">
+    <figcaption class="align-self-baseline w-100 py-1">
+      <div class="row justify-content-between">
+        <p class="col-7 mb-0 align-self-center">{{ extra_product.title }}</p>
+        <p class="col-3 text-right mb-0 align-self-center">
+          <span>{{ available_variant.price | money }}</span>
+          {% if available_variant.compare_at_price > available_variant.price %}
+          <del class="gray-700 font-size-xs">{{ available_variant.compare_at_price | money }}</del>
+          {% endif %}
+        </p>
+        <label class="col-2 text-right align-self-center stretched-link form-check-label" style="display: none;">
+          <svg width="17" height="17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M1.218 4.105c0-.08.073-.145.162-.145h14.24c.09 0 .162.065.162.145 0 .08-.073.145-.162.145H1.38c-.09 0-.162-.065-.162-.145z"
+              fill="#949494" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M8.42 1.49c-1.118 0-2.024.813-2.024 1.816v.944h-.323v-.944c0-1.164 1.05-2.107 2.346-2.107s2.346.943 2.346 2.107v.944h-.323v-.944c0-1.003-.906-1.816-2.023-1.816zM3.322 5.195c.09 0 .162.065.162.145v7.7c0 1.365 1.231 2.47 2.75 2.47h4.37c1.519 0 2.75-1.105 2.75-2.47v-7.7c0-.08.073-.145.162-.145.09 0 .162.065.162.145v7.7c0 1.525-1.376 2.76-3.074 2.76h-4.37c-1.697 0-3.074-1.235-3.074-2.76v-7.7c0-.08.073-.145.162-.145z"
+              fill="#949494" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M8.5 5.195c.09 0 .162.065.162.145v8.281c0 .08-.073.146-.162.146-.09 0-.162-.065-.162-.146V5.34c0-.08.073-.145.162-.145zM5.911 5.195c.09 0 .162.065.162.145v8.281c0 .08-.073.146-.162.146-.09 0-.162-.065-.162-.146V5.34c0-.08.073-.145.162-.145zM11.089 5.195c.09 0 .162.065.162.145v8.281c0 .08-.073.146-.162.146-.09 0-.162-.065-.162-.146V5.34c0-.08.073-.145.162-.145z"
+              fill="#949494" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M5.854 3.306C5.854 2.03 7.006 1 8.42 1s2.565 1.03 2.565 2.306v.455h4.636c.207 0 .38.15.38.344 0 .193-.173.344-.38.344H1.38c-.207 0-.38-.151-.38-.344 0-.193.173-.344.38-.344h4.474v-.455zm.76.455h3.61v-.455c0-.89-.805-1.617-1.805-1.617-1 0-1.804.727-1.804 1.617v.455zM2.943 5.34c0-.193.173-.344.38-.344.207 0 .38.15.38.344v7.7c0 1.252 1.13 2.271 2.533 2.271h4.369c1.401 0 2.532-1.02 2.532-2.27V5.34c0-.193.173-.344.38-.344.207 0 .38.15.38.344v7.7c0 1.638-1.477 2.96-3.292 2.96h-4.37c-1.815 0-3.292-1.322-3.292-2.96v-7.7zm2.589 0c0-.193.173-.344.38-.344.207 0 .38.15.38.344v8.281c0 .194-.173.345-.38.345-.207 0-.38-.151-.38-.345V5.34zm2.589 0c0-.193.173-.344.38-.344.207 0 .38.15.38.344v8.281c0 .194-.173.345-.38.345-.207 0-.38-.151-.38-.345V5.34zm2.589 0c0-.193.173-.344.38-.344.207 0 .38.15.38.344v8.281c0 .194-.173.345-.38.345-.207 0-.38-.151-.38-.345V5.34z"
+              fill="#949494" />
+            <path clip-rule="evenodd"
+              d="M1.218 4.105c0-.08.073-.145.162-.145h14.24c.09 0 .162.065.162.145 0 .08-.073.145-.162.145H1.38c-.09 0-.162-.065-.162-.145z"
+              stroke="#949494" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round" />
+            <path clip-rule="evenodd"
+              d="M8.42 1.49c-1.118 0-2.024.813-2.024 1.816v.944h-.323v-.944c0-1.164 1.05-2.107 2.346-2.107s2.346.943 2.346 2.107v.944h-.323v-.944c0-1.003-.906-1.816-2.023-1.816zM3.322 5.195c.09 0 .162.065.162.145v7.7c0 1.365 1.231 2.47 2.75 2.47h4.37c1.519 0 2.75-1.105 2.75-2.47v-7.7c0-.08.073-.145.162-.145.09 0 .162.065.162.145v7.7c0 1.525-1.376 2.76-3.074 2.76h-4.37c-1.697 0-3.074-1.235-3.074-2.76v-7.7c0-.08.073-.145.162-.145z"
+              stroke="#949494" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round" />
+            <path clip-rule="evenodd"
+              d="M8.5 5.195c.09 0 .162.065.162.145v8.281c0 .08-.073.146-.162.146-.09 0-.162-.065-.162-.146V5.34c0-.08.073-.145.162-.145zM5.911 5.195c.09 0 .162.065.162.145v8.281c0 .08-.073.146-.162.146-.09 0-.162-.065-.162-.146V5.34c0-.08.073-.145.162-.145zM11.089 5.195c.09 0 .162.065.162.145v8.281c0 .08-.073.146-.162.146-.09 0-.162-.065-.162-.146V5.34c0-.08.073-.145.162-.145z"
+              stroke="#949494" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round" />
+            <path clip-rule="evenodd"
+              d="M5.854 3.306C5.854 2.03 7.006 1 8.42 1s2.565 1.03 2.565 2.306v.455h4.636c.207 0 .38.15.38.344 0 .193-.173.344-.38.344H1.38c-.207 0-.38-.151-.38-.344 0-.193.173-.344.38-.344h4.474v-.455zm.76.455h3.61v-.455c0-.89-.805-1.617-1.805-1.617-1 0-1.804.727-1.804 1.617v.455zM2.943 5.34c0-.193.173-.344.38-.344.207 0 .38.15.38.344v7.7c0 1.252 1.13 2.271 2.533 2.271h4.369c1.401 0 2.532-1.02 2.532-2.27V5.34c0-.193.173-.344.38-.344.207 0 .38.15.38.344v7.7c0 1.638-1.477 2.96-3.292 2.96h-4.37c-1.815 0-3.292-1.322-3.292-2.96v-7.7zm2.589 0c0-.193.173-.344.38-.344.207 0 .38.15.38.344v8.281c0 .194-.173.345-.38.345-.207 0-.38-.151-.38-.345V5.34zm2.589 0c0-.193.173-.344.38-.344.207 0 .38.15.38.344v8.281c0 .194-.173.345-.38.345-.207 0-.38-.151-.38-.345V5.34zm2.589 0c0-.193.173-.344.38-.344.207 0 .38.15.38.344v8.281c0 .194-.173.345-.38.345-.207 0-.38-.151-.38-.345V5.34z"
+              stroke="#949494" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </label>
+      </div>
+
+      <p class="as-extra-warranty-item-desp extra-warranty-item-desp line-height-1 text-black-50 mb-0">{{
+        extra_product.metafields.desp.desp }}</p>
+    </figcaption>
+  </div>
+</div>
+{% assign bundleNum = bundleNum | plus: 1 %}
+{% endif %}
+{% endfor %}

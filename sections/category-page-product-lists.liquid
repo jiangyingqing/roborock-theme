@@ -1,0 +1,627 @@
+<style>
+  .section-{{ section.id }} {
+    background-color: var(--bg-color);
+    position: relative;
+    padding: var(--margin-x) 0;
+  }
+  .section-{{ section.id }}
+  .nav-swiper {
+    width: var(--inner-content-width);
+    margin: 0 auto;
+  }
+  .section-{{ section.id }}
+  .blur-left {
+    position: relative;
+  }
+  .section-{{ section.id }}
+  .blur-left::after {
+    position: absolute;
+    width: 144px;
+    height: 100%;
+    content: '';
+    top: 0;
+    left: -96px;
+    z-index: 2;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #F6F6F6 66.67%, rgba(255, 255, 255, 0.00) 100%);
+  }
+  .section-{{ section.id }}
+  .blur-right {
+    position: relative;
+  }
+  .section-{{ section.id }}
+  .blur-right::before {
+    position: absolute;
+    width: 144px;
+    height: 100%;
+    content: '';
+    top: 0;
+    right: -96px;
+    z-index: 2;
+    border-radius: 4px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #F6F6F6 33.3%);
+  }
+  .section-{{ section.id }}
+  .nav-swiper-slide {
+    width: 296px !important;
+    height: 88px;
+    border-radius: 4px;
+    background-color: var(--bg-white-color);
+    padding: 16px 8px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    margin-right: 16px;
+    cursor: pointer;
+  }
+  .section-{{ section.id }}
+  .nav-swiper-slide:last-child {
+    margin-right: 0 !important;
+  }
+  .section-{{ section.id }}
+  .nav-swiper-slide figure {
+    margin: 0;
+  }
+  .section-{{ section.id }}
+  .nav-swiper-slide picture {
+    display: block;
+    width: 56px;
+    height: 56px;
+  }
+  .section-{{ section.id }}
+  .nav-swiper-slide .nav-list-item_img {
+    width: 56px;
+    height: 56px;
+    margin-right: 8px;
+  }
+
+  .section-{{ section.id }}
+  .nav-swiper-slide .nav-list-item_text {
+    flex: 1;
+  }
+  .section-{{ section.id }}
+  .nav-swiper-slide .nav-list-item_text .text_title {
+    color: var(--main-color);
+    font-family: proxima-nova;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    transition: all 0.2s;
+  }
+  .section-{{ section.id }}
+  .nav-swiper-slide[aria-selected=true] .nav-list-item_text .text_title {
+    color: var(--brand-color);
+    font-weight: 600;
+  }
+  .section-{{ section.id }}
+  .nav-swiper-slide .nav-list-item_text .text_des {
+    color: var(--second-color);
+    font-family: proxima-nova;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .section-{{ section.id }}
+  .swiper-nav-arrows {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 40px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .section-{{ section.id }}
+  .nav-swiper-button {
+    position: absolute;
+    background: rgba(22, 22, 22, 0.3);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: all;
+    transition: opacity 0.3s;
+    text-align: center;
+    line-height: 40px;
+  }
+  .section-{{ section.id }}
+  .nav-swiper-button svg {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .section-{{ section.id }}
+  .nav-swiper-prev {
+    /* left: 56px; */
+    left: max(24px, calc(var(--inner-margin-x) - 96px));
+  }
+  .section-{{ section.id }}
+  .nav-swiper-next {
+    /* right: 56px; */
+    right: max(24px, calc(var(--inner-margin-x) - 96px));
+  }
+  .caty-navs-panes {
+    width: 100%;
+    background-color: var(--bg-color);
+  }
+
+  @media (max-width: 1183px) {
+    .section-{{ section.id }} .blur-left::after {
+      width: 40px;
+      left: -24px;
+      background: linear-gradient(90deg, #F6F6F6 66.67%, rgba(255, 255, 255, 0.00) 100%);
+    }
+    .section-{{ section.id }}
+    .blur-right::before {
+      width: 40px;
+      right: -24px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #F6F6F6 33.3%);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .section-{{ section.id }} {
+      padding: 16px 0;
+    }
+
+
+    /*
+   .section-{{ section.id }}
+   .blur-left::after{
+   width: 0px;
+   height: 0px;
+   }
+*/
+    .section-{{ section.id }} .nav-swiper-slide {
+      width: 232px !important;
+      height: 96px;
+      margin-right: 8px;
+    }
+    .section-{{ section.id }}
+    .nav-swiper-slide picture {
+      width: 40px;
+      height: 40px;
+    }
+    .section-{{ section.id }}
+    .nav-swiper-slide .nav-list-item_img {
+      width: 40px;
+      height: 40px;
+    }
+    .section-{{ section.id }}
+    .nav-swiper-slide .nav-list-item_text .text_title {
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .section-{{ section.id }}
+    .swiper-nav-arrows {
+      display: none;
+    }
+  }
+</style>
+
+<div id="{{ section.id }}">
+  {%- if section.blocks.size > 0 -%}
+    <div class="category-page-nav section-{{ section.id }}" id="section-{{ section.id }}">
+      <div class="swiper nav-swiper">
+        <div
+          class="swiper-wrapper nav-swiper-wrapper"
+          role="radiogroup"
+          aria-label="{{ 'category_page.series_list' | t }}">
+          {% for block in section.blocks %}
+            <div
+              class="swiper-slide nav-swiper-slide GA4-product-category"
+              id=""
+              aria-controls=""
+              data-name=""
+              aria-label=""
+              role="nav"
+              aria-selected="{{ forloop.first | default:false }}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">
+              <picture class="nav-list-item_img" aria-hidden="true">
+                <source media="(max-width: 767px)" srcset="">
+                <img
+                  src=""
+                  width="100%"
+                  height="100%"
+                  alt="">
+              </picture>
+              <div class="nav-list-item_text">
+                <div class="text_title"></div>
+                <p class="text_des"></p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="swiper-nav-arrows">
+        <div class="nav-swiper-button nav-swiper-prev" style="display: none;">
+          {{ 'ro_arrow_left.svg' | inline_asset_content }}
+        </div>
+        <div class="nav-swiper-button nav-swiper-next" style="display: none;">
+          {{ 'ro_arrow_right.svg' | inline_asset_content }}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+  <div class="caty-navs-panes GA4-category-view">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+  (function () {
+    // 全局对象用于存储分页状态
+    const productSeriesPages = {};
+
+    $('#{{ section.id }}').ready(function () {
+
+      // navs 的swiper start
+      const swiper = new Swiper('#section-{{ section.id }} .swiper', {
+        slidesPerView: 'auto',
+        centeredSlides: false,
+        initialSlide: 0,
+        observer: true,
+        observeParents: true,
+        slideToClickedSlide: true,
+        resistanceRatio: 0.85, // 增加边缘抗性
+        threshold: 10, // 滑动阈值
+        touchReleaseOnEdges: true, // 允许在边界释放
+        slideToClickedSlide: false, // 禁用点击自动滑动
+        a11y: {
+          slideRole: "radio",
+          slideLabelMessage: null
+        },
+      });
+      const updateArrows = () => {
+        if (isPc()) {
+          const prevBtn = document.querySelector('#section-{{ section.id }} .nav-swiper-prev');
+          const nextBtn = document.querySelector('#section-{{ section.id }} .nav-swiper-next');
+
+          prevBtn.style.display = swiper.isBeginning ? 'none' : 'block';
+          nextBtn.style.display = swiper.isEnd ? 'none' : 'block';
+          // console.log(swiper.isBeginning, swiper.isEnd, '开始结束', isPc());
+        }
+      };
+
+      const updateNavSwiperBlur = () => {
+        const navSwiper = document.querySelector('#section-{{ section.id }} .nav-swiper');
+        if (!navSwiper) return;
+
+        // 先移除所有模糊效果
+        navSwiper.classList.remove('blur-left', 'blur-right');
+
+        // 只有滑到最后一个才加blur-left
+        if (swiper.isEnd && !swiper.isBeginning) {
+          console.log('Swiper到达末尾');
+          navSwiper.classList.add('blur-left');
+        }
+        if (!swiper.isEnd) {
+          console.log('Swiper未到达末尾');
+          navSwiper.classList.add('blur-right');
+        }
+      };
+
+      swiper.on('slideChange', () => {
+        updateArrows();
+        updateNavSwiperBlur();
+      });
+
+      swiper.on('reachEnd', () => {
+        updateArrows();
+        updateNavSwiperBlur();
+      });
+
+      document.querySelector('#section-{{ section.id }}').addEventListener('mouseenter', updateArrows);
+      document.querySelector('#section-{{ section.id }}').addEventListener('mouseleave', () => {
+        document.querySelectorAll('.nav-swiper-button').forEach((btn) => (btn.style.display = 'none'));
+      });
+
+      document.querySelector('#section-{{ section.id }} .nav-swiper-prev').addEventListener('click', () => {
+        swiper.slidePrev();
+        setTimeout(() => {
+          updateArrows();
+          updateNavSwiperBlur();
+        }, 100); // 300ms为滑动动画时长，视你的swiper配置可调整
+      });
+      document.querySelector('#section-{{ section.id }} .nav-swiper-next').addEventListener('click', () => {
+        swiper.slideNext();
+        setTimeout(() => {
+          updateArrows();
+          updateNavSwiperBlur();
+        }, 100);
+      });
+      // navs 的swiper end
+
+      // 可视区域检测函数
+      const isElementInViewport = (el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.left >= 0 && rect.right <= (window.innerWidth || document.documentElement.clientWidth);
+      };
+      
+      //生成对应的nav list
+      $('#{{ section.id }} .caty-tabs__pane').each(function (index, element) {
+        let $navItem = $('#{{ section.id }} .category-page-nav .swiper-slide').eq(index);
+        //赋值显示nav
+        let navName = $(element).attr('nav-name');
+        let navDes = $(element).attr('nav-des');
+        let navImgMob = $(element).attr('nav-img-mob');
+        let navImgPc = $(element).attr('nav-img-pc');
+        $navItem.attr('aria-label', navName).attr('data-name', navName.toLowerCase().replace(/\s+/g, '-'));
+        $navItem.find('.nav-list-item_text .text_title').text(navName);
+        $navItem.find('.nav-list-item_text .text_des').text(navDes);
+        $navItem.find('.nav-list-item_img img').attr('src', navImgPc).attr('alt', navName);
+        $navItem.find('.nav-list-item_img source').attr('srcset', navImgMob);
+
+        //赋值控制nav label
+        let ariaLabel = $(element).attr('aria-labelledby');
+        $navItem.attr('id', ariaLabel);
+
+        //赋值控制nav pane
+        let ariaControl = $(element).attr('id');
+        $navItem.attr('aria-controls', ariaControl);
+
+        let sectionDom = $('#{{ section.id }}');
+        let targetPaneId = '';
+
+        // 给每一个nav item添加点击事件
+        $navItem.on('click', function (event) {
+          console.log('点击了nav item:', $(this).attr('data-name'));
+          // 阻止默认行为
+          event.preventDefault();
+
+          // 更新URL参数
+          const nameParam = $(this).attr('data-name');
+          const currentUrl = new URL(window.location.href);
+
+          if (currentUrl.searchParams.get('name') !== nameParam) {
+            currentUrl.searchParams.set('name', nameParam);
+            history.pushState({ name: nameParam }, '', currentUrl);
+          }
+          
+          // 移除所有选项卡项的 'is-active' 类和 'aria-selected=true'
+          sectionDom.find('.category-page-nav .nav-swiper-slide').attr('aria-selected', 'false').css('tabIndex', '-1');
+          
+          // 给当前点击的选项卡项添加 'is-active' 类和设置 'aria-selected=true'
+          $(this).attr('aria-selected', 'true').css('tabIndex', '0');
+          
+          // 获取当前选项卡的 aria-controls 属性值
+          targetPaneId = '#' + $(this).attr('aria-controls');
+  
+          // 隐藏所有面板
+          sectionDom.find('.caty-tabs__pane').css('display', 'none');
+          
+          // 显示与当前选项卡相关的面板
+          $(targetPaneId).css('display', 'block');
+
+          // 初始化产品列表 - 传递paneId
+          initProductList(targetPaneId, 1);
+          
+          // 添加更多按钮事件 - 使用闭包捕获targetPaneId
+          const moreBtn = document.querySelector(targetPaneId + ' .more-btn');
+          if (moreBtn) {
+            // console.log('更多按钮存在，添加点击事件', moreBtn);
+            
+            // 移除旧事件监听器
+            moreBtn.removeEventListener('click', handleLoadMore);
+            
+            // 添加新事件监听器 - 使用闭包传递targetPaneId
+            moreBtn.addEventListener('click', function() {
+              handleLoadMore(targetPaneId);
+            });
+          }
+
+          const index = $(this).index();
+          const slideEl = swiper.slides[index];
+          const containerRect = swiper.el.getBoundingClientRect();
+          const rect = slideEl.getBoundingClientRect();
+          console.log('点击的slide索引:', index, '位置:', rect, containerRect);
+
+          // 判断当前slide是否完全在swiper可视区内
+          if (rect.left <= containerRect.left) {
+            console.log('当前slide在左侧不可见，滑动到可见区域');
+            swiper.slidePrev();
+            setTimeout(updateNavSwiperBlur, 100);
+          }
+          if (rect.right >= containerRect.right) {
+            console.log('当前slide在右侧不可见，滑动到可见区域');
+            swiper.slideNext();
+            setTimeout(updateNavSwiperBlur, 100);
+          }
+
+        });
+
+      });
+      pageInit();
+
+      
+
+      // 刷新页面的时候，获取到url上面的name，匹配swiper-slide加上active的class
+      // 点击的时候，获取到url上面的name，匹配swiper-slide加上active的class，并且点击的时候swiper不要滚动
+      const activateTargetSlide = () => {
+        try {
+          // 获取标准化参数
+          const urlParams = new URLSearchParams(window.location.search);
+          const targetName = normalizeParam(urlParams.get('name'));
+          console.log('激活目标slide:', targetName);
+          if (!targetName) {
+            return;
+          }
+          let targetIndex = -1;
+          // 遍历匹配slide
+          swiper.slides.forEach((slide, index) => {
+            const slideName = normalizeParam(slide.dataset.name);
+            const isMatch = slideName === targetName;
+
+            slide.classList.toggle('active', isMatch);
+            slide.setAttribute('aria-checked', isMatch);
+            slide.setAttribute('tabindex', isMatch ? 0 : -1);
+
+            // 仅当目标在可视区域外时触发滚动
+            if (isMatch && !isElementInViewport(slide)) targetIndex = index;
+          });
+          // 自动滚动定位
+          if (targetIndex !== -1) {
+            setTimeout(() => {
+              swiper.slideTo(targetIndex, {
+                speed: 500,
+                runCallbacks: false,
+              });
+            }, 100); // 等待布局稳定
+          }
+          updateArrows();
+        } catch (error) {
+          console.error('激活失败:', error);
+        }
+      };
+
+      // 添加防抖的resize处理
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          swiper.update();
+          activateTargetSlide();
+        }, 250);
+      });
+
+      // 参数标准化方法
+      const normalizeParam = (param) => {
+        return (
+          param
+            ?.trim()
+            .toLowerCase()
+            .replace(/\s+/g, '-') // 空格转连字符
+            .replace(/[^a-z0-9-]/g, '') || null
+        ); // 过滤特殊字符
+      };
+
+      // 监听浏览器历史变化
+      window.addEventListener('popstate', activateTargetSlide);
+
+      // 初始化执行（确保在Swiper初始化后）
+      if (swiper.initialized) {
+        activateTargetSlide();
+        updateNavSwiperBlur();
+      } else {
+        swiper.on('init', function() {
+          console.log('Swiper初始化完成，激活目标slide');
+          activateTargetSlide();
+          updateNavSwiperBlur();
+        });
+      }
+
+
+      function pageInit() {
+        const currentUrl = new URL(window.location.href);
+        let nameParam = currentUrl.searchParams.get('name');
+        // 如果没有name参数，默认选中第一个nav
+        let sectionDom = $('#{{ section.id }}');
+        if (!nameParam) {
+          sectionDom.find('.category-page-nav .nav-swiper-slide').first().trigger('click');
+        } else {
+          // 如果有name参数，找到对应的nav
+          let targetNav = sectionDom.find('.category-page-nav .nav-swiper-slide[data-name="' + nameParam + '"]');
+          if (targetNav.length) {
+            targetNav.trigger('click'); // 触发点击事件
+          } else {
+            // 如果没有找到对应的nav，默认选中第一个nav
+            sectionDom.find('.category-page-nav .nav-swiper-slide').first().trigger('click');
+          }
+        }
+      }
+
+      // 初始化产品列表
+      function initProductList(targetPaneId, page) {
+        console.log('初始化产品列表', targetPaneId, page);
+        let pageSize = isPhone() ? 3 : isPad() ? 4 : 8; // 根据设备类型设置每页显示的产品数量
+        
+        // 处理产品分页相关参数
+        productSeriesPages[targetPaneId] = {
+          page: page, // 当前分页(从1开始)
+          pageSize: pageSize, // 每页显示的产品数量
+          allProducts: $(targetPaneId).find('.caty-product-list').get() // 获取该pane下面所有的产品列表
+        };
+        
+        // console.log('productSeriesPageObject', productSeriesPages[targetPaneId], isPad());
+        handleProductFilter(targetPaneId);
+      }
+      
+      // 处理产品显示和隐藏
+      function handleProductFilter(targetPaneId) {
+        const state = productSeriesPages[targetPaneId];
+        if (!state) {
+          console.error(`未找到 ${targetPaneId} 的分页状态`);
+          return;
+        }
+        
+        const allProducts = state.allProducts;
+        
+        // 隐藏所有产品
+        allProducts.forEach(product => {
+          product.style.display = 'none';
+        });
+        
+        // 显示当前页的产品
+        const endIndex = state.pageSize * state.page;
+        for (let i = 0; i < allProducts.length && i < endIndex; i++) {
+          allProducts[i].style.display = 'block';
+        }
+        
+        // 处理加载更多按钮的显示
+        handleShowLoadMoreButton(targetPaneId);
+      }
+      
+      // 处理加载更多按钮的显示
+      function handleShowLoadMoreButton(targetPaneId) {
+        const state = productSeriesPages[targetPaneId];
+        if (!state) return;
+        
+        const moreBtn = $(targetPaneId).find('.more-btn-container')[0];
+        if (moreBtn) {
+          const allProducts = state.allProducts;
+          // 如果当前页的产品数量小于等于每页显示的数量，则隐藏加载更多按钮
+          if (allProducts.length <= state.pageSize * state.page) {
+            moreBtn.style.display = 'none';
+          } else {
+            moreBtn.style.display = 'flex';
+          }
+        }
+      }
+      
+      // 处理产品加载更多按钮点击事件
+      function handleLoadMore(targetPaneId) {
+        const state = productSeriesPages[targetPaneId];
+        
+        if (!state) {
+          console.log(`无法获取 ${targetPaneId} 的分页状态`);
+          return;
+        }
+        
+        state.page++;
+        handleProductFilter(targetPaneId);
+      }
+
+
+    });
+  })();
+</script>
+
+{% schema %}
+  {
+    "name": "品类：导航产品合集",
+    "settings": [],
+    "blocks": [
+      {
+        "type": "category-product-list"
+      }
+    ],
+    "presets": [
+      {
+        "name": "品类：导航产品合集"
+      }
+    ]
+  }
+{% endschema %}

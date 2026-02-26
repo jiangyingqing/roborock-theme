@@ -1,0 +1,195 @@
+{% stylesheet %}
+  .ro-services{
+    background: #fff;
+  }
+  .ro-service__content {
+    padding: 60px 0 48px;
+  }
+  .ro-service-text {
+    text-align: center;
+    margin: auto;
+  }
+  .ro-service__title {
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 44px;
+    max-width: 548px;
+    color: var(--main-color);
+  }
+  .ro-service__tip {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    padding-top: 16px;
+    max-width: 445px;
+    color: var(--second-color);
+  }
+  .ro-service__list {
+    display: flex;
+  }
+
+  @media (min-width: 768px) {
+    .ro-service--6 .ro-service__list {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1183px) {
+    .ro-service--5 .ro-service__list {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .ro-service__content {
+      padding: 32px 0;
+    }
+    .ro-service__title {
+      font-size: 32px;
+      line-height: 36px;
+      max-width: 254px;
+    }
+    .ro-service__tip {
+      padding-top: 12px;
+      max-width: 254px;
+    }
+    .ro-service__list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr) !important;
+      column-gap: 16px;
+      row-gap: 32px;
+      padding: 40px 24px !important;
+      border: 1px solid var(--border-color);
+      border-left: 0;
+      border-right: 0;
+    }
+  }
+{% endstylesheet %}
+<div class="ro-service--{{ section.blocks.size }} ro-services ro_reset" id="{{ section.id }}">
+  <div class="ro-service__content">
+    <h2 class="ro-service-text ro-service__title" id="service-grid">{{ section.settings.title }}</h2>
+    <p class="ro-service-text ro-service__tip">{{ section.settings.tip }}</p>
+  </div>
+  <ul id="service-grid-list" class="ro-service__list" role="listbox" aria-labelledby="service-grid">
+    {% assign limited_blocks = section.blocks | slice: 0, 6 %}
+    {% for block in limited_blocks %}
+      {% render block %}
+    {% endfor %}
+  </ul>
+</div>
+<script>
+  (function(){
+    //操作无障碍
+    const nowSection = document.getElementById("{{ section.id }}");
+    const list = nowSection.querySelector("#service-grid-list");
+    const items = Array.from(list.querySelectorAll("[role='option']"));
+    let currentIndex = 0;
+    let charBuffer = "";
+    let bufferTimeout = null;
+  
+    // 初始化第一个元素可聚焦
+    items[0].tabIndex = 0;
+  
+    function setFocus(index) {
+      if (index < 0 || index >= items.length) return;
+  
+      items.forEach((item, i) => {
+        // item.tabIndex = -1;
+        // item.setAttribute("aria-selected", i === index);
+      });
+  
+      // items[index].tabIndex = 0;
+      items[index].focus();
+      currentIndex = index;
+    }
+  
+    function findNextMatch(charSequence) {
+      for (let i = currentIndex + 1; i < items.length; i++) {
+        const text = items[i].innerText.toLowerCase();
+        if (text.startsWith(charSequence.toLowerCase())) {
+          return i;
+        }
+      }
+  
+      for (let i = 0; i <= currentIndex; i++) {
+        const text = items[i].innerText.toLowerCase();
+        if (text.startsWith(charSequence.toLowerCase())) {
+          return i;
+        }
+      }
+  
+      return -1;
+    }
+  
+    list.addEventListener("keydown", function (e) {
+      switch (e.key) {
+        case "ArrowUp":
+        case "ArrowLeft":
+        case "Up":
+          e.preventDefault();
+          if (currentIndex > 0) setFocus(currentIndex - 1);
+          break;
+  
+        case "ArrowDown":
+        case "ArrowRight":
+        case "Down":
+          e.preventDefault();
+          if (currentIndex < items.length - 1) setFocus(currentIndex + 1);
+          break;
+  
+        case "Home":
+          e.preventDefault();
+          setFocus(0);
+          break;
+  
+        case "End":
+          e.preventDefault();
+          setFocus(items.length - 1);
+          break;
+  
+        default:
+          // 处理字符输入
+          if (/^[a-zA-Z0-9]$/.test(e.key)) {
+            if (bufferTimeout) clearTimeout(bufferTimeout);
+  
+            charBuffer += e.key;
+            const matchIndex = findNextMatch(charBuffer);
+            if (matchIndex !== -1) {
+              setFocus(matchIndex);
+            }
+  
+            bufferTimeout = setTimeout(() => {
+              charBuffer = ""; // 清空缓存
+            }, 1000); // 缓冲时间窗口为1秒
+          }
+          break;
+      }
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "服务特色(最多6个)",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "总标题"
+    },
+    {
+      "type": "text",
+      "id": "tip",
+      "label": "描述"
+    }
+  ],
+  "blocks": [{ "type": "service-item" }],
+  "presets": [
+    {
+      "name": "服务特色"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,560 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'active-academy.css' | asset_url }}">
+
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'MotionPath3.11.5.min.js' | asset_url }}"></script>
+
+     <div class="academy_product-container">
+    <!--第一屏-->
+    <section data-section="1" class="academy_section academy_section-first">
+      <img class="academy_first-img academy_EQ-PC" src="{{ section.settings.first_bg_img_pc | img_url: 'master' }}"
+        alt="This is a image">
+      <img class="academy_first-img academy_EQ-MOB" src="{{ section.settings.first_bg_img_mob | img_url: 'master' }}"
+        alt="This is a image">
+      <div class="academy_first-text"> {{ section.settings.first_academy_text }}</div>
+    </section>
+
+    <!--第二屏-->
+    <section data-section="2" class="academy_section academy_section-second">
+      <div class="academy_second-box">
+        <div class="academy_second-about">
+          {% assign language = shop.locale %}
+          {% if language == 'it' %}
+          <div class="academy_about-title-box academy_about-title-box-small"> {{ section.settings.second_about_text }}</div>
+          {% else %}
+          <div class="academy_about-title-box"> {{ section.settings.second_about_text }}</div>
+          {% endif %}
+
+
+          <div class="academy_about-des-box">{{ section.settings.second_about_des }}</div>
+        </div>
+        <div class="academy_second-main">
+          <div class="academy_second-main-product-box">
+            <div class="academy_second-main-product-title">
+              {{ section.settings.second_product_title}}
+            </div>
+            <div class="academy_second-main-product-btn">
+              {% if section.settings.isShow_btn1 %}
+              <a class="academy_product-btn academy_product-btn1" href="{{ section.settings.second_product_jumpUrl1 }}" target="_blank">
+                {{ section.settings.second_product_btn1}}
+              </a>
+              {% endif %}
+              {% if section.settings.isShow_btn2 %}
+                <a class="academy_product-btn academy_product-btn2" href="{{ section.settings.second_product_jumpUrl2 }}" target="_blank">
+                {{ section.settings.second_product_btn2}}
+              </a>
+               {% endif %}
+
+            </div>
+            <div class="academy_second-main-product-main">
+              <div class="academy_product-main academy_product-main-1">
+                <div class="academy_product-main-img">
+                  <img class="academy_main-img" src="{{ section.settings.second_product_img1 | img_url: 'master'  }}"
+                    alt="This is a image">
+                </div>
+                <div class="academy_product-main-name">{{ section.settings.second_product_name1 }}</div>
+              </div>
+
+              {% if section.settings.second_product_img2 and section.settings.second_product_name2 %}
+              <div class="academy_product-main academy_product-main-2">
+                <div class="academy_product-main-img">
+                  <img class="academy_main-img" src="{{ section.settings.second_product_img2 | img_url: 'master' }}"
+                    alt="This is a image">
+                </div>
+                <div class="academy_product-main-name">{{ section.settings.second_product_name2 }}</div>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="academy_second-about-follow-box">
+            <div class="academy_follow-title">{{ section.settings.second_follow_title }}</div>
+            <div class="academy_follow-des">{{ section.settings.second_follow_des }}</div>
+            <div class="academy_follow-icon">
+
+              {% for block in section.blocks %}
+              {% if block.type == 'second_follow_main' %}
+              <div class="academy_follow-icon-item">
+                <a href="{{ block.settings.follow_icon_jumpUrl }}" target="_blank">
+                <img class="academy_icon-img" src="{{  block.settings.follow_icon_img  | img_url: 'master'  }}"
+                  alt="This is a image">
+                <img class="academy_icon-img-hover" src="{{  block.settings.follow_icon_hover_img  | img_url: 'master'  }}"
+                  alt="This is a image">
+                </a>
+              </div>
+              </a>
+              {% endif %}
+              {% endfor %}
+
+            </div>
+
+          </div>
+
+
+        </div>
+      </div>
+
+    </section>
+
+    <!--第三屏-->
+    <section data-section="3" class="academy_section academy_section-third">
+
+      {% for block in section.blocks %}
+      {% if block.type == 'third_main' %}
+      <div class="academy_third-box">
+        <div class="academy_third-box-con">
+          <div class="academy_third-top">
+            <div class="academy_third-one">
+              <div class="academy_third-e-num">{{ block.settings.item_num }}</div>
+              <div class="academy_third-e-title">{{ block.settings.item_title }}</div>
+              <div class="academy_third-e-icon-box">
+                <div class="academy_third-e-icon-item">
+                  <div class="academy_item-icon-img">
+                    {% if block.settings.item_icon1_img %}
+                    <img class="academy_icon-img"
+                      src="{{ block.settings.item_icon1_img  | img_url: 'master' }}" alt="This is a image">
+                    {% endif %}
+                    </div>
+                  <div class="academy_item-icon-des">{{block.settings.item_icon1_des}}</div>
+                </div>
+                <div class="academy_third-e-icon-item">
+                  <div class="academy_item-icon-img">
+                    {% if block.settings.item_icon2_img %}
+                    <img class="academy_icon-img"
+                      src="{{ block.settings.item_icon2_img  | img_url: 'master' }}" alt="This is a image">
+                    {% endif %}
+                  </div>
+                  <div class="academy_item-icon-des">{{block.settings.item_icon2_des}}</div>
+                </div>
+                <div class="academy_third-e-icon-item">
+                  <div class="academy_item-icon-img">
+                    {% if block.settings.item_icon3_img %}
+                    <img class="academy_icon-img"
+                      src="{{ block.settings.item_icon3_img  | img_url: 'master' }}" alt="This is a image">
+                    {% endif %}
+                    </div>
+                  <div class="academy_item-icon-des">{{block.settings.item_icon3_des}}</div>
+                </div>
+                <div class="academy_third-e-icon-item">
+                  <div class="academy_item-icon-img">
+                    {% if block.settings.item_icon4_img %}
+                    <img class="academy_icon-img"
+                      src="{{ block.settings.item_icon4_img  | img_url: 'master' }}" alt="This is a image">
+                    {% endif %}
+                    </div>
+                  <div class="academy_item-icon-des">{{block.settings.item_icon4_des}}</div>
+                </div>
+                <div class="academy_third-e-icon-item">
+                  <div class="academy_item-icon-img">
+                    {% if block.settings.item_icon5_img %}
+                    <img class="academy_icon-img"
+                      src="{{ block.settings.item_icon5_img  | img_url: 'master' }}" alt="This is a image">
+                    {% endif %}
+                    </div>
+                  <div class="academy_item-icon-des">{{block.settings.item_icon5_des}}</div>
+                </div>
+                <div class="academy_third-e-icon-item">
+                  <div class="academy_item-icon-img">
+                    {% if block.settings.item_icon6_img %}
+                    <img class="academy_icon-img"
+                      src="{{ block.settings.item_icon6_img  | img_url: 'master' }}" alt="This is a image">
+                    {% endif %}
+                  </div>
+                  <div class="academy_item-icon-des">{{block.settings.item_icon6_des}}</div>
+                </div>
+                <div class="academy_third-e-icon-item">
+                  <div class="academy_item-icon-img">
+                    {% if block.settings.item_icon7_img %}
+                    <img class="academy_icon-img"
+                      src="{{ block.settings.item_icon7_img  | img_url: 'master' }}" alt="This is a image">
+                    {% endif %}
+                  </div>
+                  <div class="academy_item-icon-des">{{block.settings.item_icon7_des}}</div>
+                </div>
+                <div class="academy_third-e-icon-item">
+                  <div class="academy_item-icon-img">
+                    {% if block.settings.item_icon8_img %}
+                    <img class="academy_icon-img"
+                      src="{{ block.settings.item_icon8_img  | img_url: 'master' }}" alt="This is a image">
+                    {% endif %}
+                    </div>
+                  <div class="academy_item-icon-des">{{block.settings.item_icon8_des}}</div>
+                </div>
+
+              </div>
+            </div>
+            <div class="academy_third-two">
+              <div class="academy_third-two-video-box academy_play-video" onclick="playFullVideo('{{  block.settings.item_video_YouTubeId }}')">
+                <video width="100%" height="100%" autoplay muted loop webkit-playsinline="true" playsinline="true"
+                  poster="{{  block.settings.item_video_img | img_url: 'master' }}" aria-label="This is a video">
+                  <source src="{{ block.settings.item_video_url }}" type="video/mp4" />
+                </video>
+                <div class="academy_video-icon" >
+                  <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="64" height="64" rx="32" fill="black" fill-opacity="0.5" />
+                    <path
+                      d="M44 30.2679C45.3333 31.0378 45.3333 32.9623 44 33.7321L27.5 43.2583C26.1667 44.0281 24.5 43.0659 24.5 41.5263L24.5 22.4737C24.5 20.9341 26.1667 19.9719 27.5 20.7417L44 30.2679Z"
+                      fill="white" />
+                  </svg>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="academy_third-bottom">
+            <div class="academy_third-three">
+              <div class="academy_third-three-item">
+                <div class="academy_item-box">
+                  <div class="academy_item-box-con">
+                    <div class="academy_three-item-img">
+                      <img class="academy_three-item-img" src="{{  block.settings.item_product1_img | img_url: 'master'  }}"
+                        alt="This is a image">
+                    </div>
+                    <div class="academy_three-item-title">
+                      {{ block.settings.item_product1_des }}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="academy_third-three-item">
+                <div class="academy_item-box">
+                  <div class="academy_item-box-con">
+                    <div class="academy_three-item-img">
+                      <img class="academy_three-item-img" src="{{ block.settings.item_product2_img | img_url: 'master' }}"
+                        alt="This is a image">
+                    </div>
+                    <div class="academy_three-item-title">
+                      {{ block.settings.item_product2_des }}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              <div class="academy_third-three-item">
+                <div class="academy_item-box">
+                  <div class="academy_item-box-con">
+                    <div class="academy_three-item-img">
+                      <img class="academy_three-item-img" src="{{ block.settings.item_product3_img | img_url: 'master' }}"
+                        alt="This is a image">
+                    </div>
+                    <div class="academy_three-item-title">
+                      {{ block.settings.item_product3_des }}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {% endif %}
+      {% endfor %}
+
+    </section>
+  </div>
+  <div class="academy_full_screen_video">
+    <button type="button" class="academy_video-close academy_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="academy_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="academy_full_video" role="document">
+      <div class="academy_modal-body">
+        <div class="academy_embed-responsive academy_embed-responsive-16by9">
+          <iframe class="academy_as-youtube-video" id="videoFrame"
+            src="" allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function playFullVideo(YouTubeId) {
+      let videoSrc  =`https://www.youtube-nocookie.com/embed/${YouTubeId}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1`
+      document.getElementById('videoFrame').src = videoSrc
+    }
+  </script>
+
+
+<script defer src="{{ 'active-academy.js' | asset_url }}"></script>
+
+{% schema %}
+  {
+  "name": "academy",
+  "settings": [
+  {
+  "type": "image_picker",
+  "id": "first_bg_img_pc",
+  "label": "First About Img PC"
+  },
+  {
+  "type": "image_picker",
+  "id": "first_bg_img_mob",
+  "label": "First About Img Mob"
+  },
+  {
+  "type": "text",
+  "id": "first_academy_text",
+  "label": "First Academy Text"
+  },
+  {
+  "type": "text",
+  "id": "second_about_text",
+  "label": "Second About Text"
+  },
+  {
+  "type": "text",
+  "id": "second_about_des",
+  "label": "Second About Des"
+  },
+  {
+  "type": "text",
+  "id": "second_product_title",
+  "label": "Second Product Title"
+  },
+
+  {
+  "type": "text",
+  "id": "second_product_btn1",
+  "label": "Second Product Btn1"
+  },
+  {
+    "type": "url",
+    "id": "second_product_jumpUrl1",
+    "label": "Second Product JumpUrl1"
+    },
+    {
+      "type": "checkbox",
+      "id": "isShow_btn1",
+      "label": "IsShow Btn1",
+      "default": true
+    },
+  {
+  "type": "text",
+  "id": "second_product_btn2",
+  "label": "Second Product Btn2"
+  },
+  {
+    "type": "url",
+    "id": "second_product_jumpUrl2",
+    "label": "Second Product JumpUrl2"
+    },
+    {
+      "type": "checkbox",
+      "id": "isShow_btn2",
+      "label": "IsShow Btn2",
+      "default": true
+    },
+  {
+  "type": "text",
+  "id": "second_product_name1",
+  "label": "Second Product Name1"
+  },
+  {
+  "type": "text",
+  "id": "second_product_name2",
+  "label": "Second Product Name2"
+  },
+  {
+  "type": "image_picker",
+  "id": "second_product_img1",
+  "label": "Second Product Img1"
+  },
+  {
+  "type": "image_picker",
+  "id": "second_product_img2",
+  "label": "Second Product Img2"
+  },
+  {
+  "type": "text",
+  "id": "second_follow_title",
+  "label": "Second Follow title"
+  },
+  {
+  "type": "text",
+  "id": "second_follow_des",
+  "label": "Second Follow Des"
+  }
+  ],
+  "blocks": [
+  {
+  "type": "second_follow_main",
+  "name": "Second Follow Main",
+  "settings": [
+  {
+  "type": "header",
+  "content": "Second Follow Main"
+  },
+  {
+  "type": "image_picker",
+  "id": "follow_icon_img",
+  "label": "Follow Icon Img"
+  },
+  {
+  "type": "image_picker",
+  "id": "follow_icon_hover_img",
+  "label": "Follow Icon Hover Img"
+  },
+  {
+  "type": "url",
+  "id": "follow_icon_jumpUrl",
+  "label": "Follow Icon JumpUrl"
+  }
+  ]
+  },
+  {
+  "type": "third_main",
+  "name": "Third Main",
+  "settings": [
+  {
+  "type": "header",
+  "content": "Third Main"
+  },
+  {
+  "type": "text",
+  "id": "item_num",
+  "label": "Item Number"
+  },
+  {
+  "type": "text",
+  "id": "item_title",
+  "label": "Item Title"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_icon1_img",
+  "label": "Item Icon1 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_icon1_des",
+  "label": "Item Icon1 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_icon2_img",
+  "label": "Item Icon2 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_icon2_des",
+  "label": "Item Icon2 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_icon3_img",
+  "label": "Item Icon3 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_icon3_des",
+  "label": "Item Icon3 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_icon4_img",
+  "label": "Item Icon4 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_icon4_des",
+  "label": "Item Icon4 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_icon5_img",
+  "label": "Item Icon5 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_icon5_des",
+  "label": "Item Icon5 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_icon6_img",
+  "label": "Item Icon6 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_icon6_des",
+  "label": "Item Icon6 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_icon7_img",
+  "label": "Item Icon7 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_icon7_des",
+  "label": "Item Icon7 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_icon8_img",
+  "label": "Item Icon8 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_icon8_des",
+  "label": "Item Icon8 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_video_img",
+  "label": "Item Video Img"
+  },
+  {
+  "type": "url",
+  "id": "item_video_url",
+  "label": "Item Video Url"
+  },
+  {
+  "type": "text",
+  "id": "item_video_YouTubeId",
+  "label": "Item Video YouTubeId"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_product1_img",
+  "label": "Item Product1 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_product1_des",
+  "label": "Item Product1 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_product2_img",
+  "label": "Item Product2 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_product2_des",
+  "label": "Item Product2 Des"
+  },
+  {
+  "type": "image_picker",
+  "id": "item_product3_img",
+  "label": "Item Product3 Img"
+  },
+  {
+  "type": "text",
+  "id": "item_product3_des",
+  "label": "Item Product3 Des"
+  }
+  ]
+  }
+  ]
+  }
+  {% endschema %}

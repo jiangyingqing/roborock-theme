@@ -1,0 +1,704 @@
+<!doctype html>
+<html class="no-js" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=1,minimum-scale=1,maximum-scale=1">
+    <meta name="theme-color" content="">
+    <meta name="googlefont" content="">
+    <link rel="shortcut icon" href="{{ 'misc-bs_logo@2x.png' | asset_img_url: '32x' }}" type="image/png">
+    <title></title>
+    <meta property="og:title"  content="">
+    <meta name="twitter:title" content="">
+
+    <meta name="description" content="">
+    <meta property="og:description" content="">
+    <meta name="twitter:description" content="">
+
+    <link rel="canonical" href="">
+    <meta property="og:url" content="">
+    <meta name="twitter:url" content="">
+
+    <!-- <meta property="og:site_name" content=""> -->
+    
+    <meta property="og:image" content="">
+    <meta name="twitter:image" content="">
+    
+    <meta property="og:type" content="website">
+    <meta name="twitter:site" content="@">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="alternate" hreflang="x-default" store="us" href="" />
+
+
+
+    <style>
+      html,body {background-color: #000;}
+      .pageloadingblink {animation: pageloadingblink infinite 1s;}
+      .invisible {visibility: hidden;}
+      .page-loading {visibility: visible; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%)}
+      @keyframes pageloadingblink {
+        from {color: #ffffff;}
+        to {color: #68d44f;}
+      }
+    </style>
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', '');
+      
+      window.theme = {
+        strings: {
+          addToCart: "Add to Cart",
+          soldOut: "Sold Out",
+          unavailable: "Unavailable"
+        },
+        moneyFormat: ""
+      };
+    </script>
+
+    <script>
+      var theme = {
+        strings: {
+          addToCart: "Add to cart",
+          soldOut: "Sold out",
+          unavailable: "Unavailable",
+          regularPrice: "Regular price",
+          sale: "Sale",
+          showMore: "Show More",
+          showLess: "Show Less",
+          addressError: "Error looking up that address",
+          addressNoResults: "No results for that address",
+          addressQueryLimit: "You have exceeded the Google API usage limit. Consider upgrading to a \u003ca href=\"https:\/\/developers.google.com\/maps\/premium\/usage-limits\"\u003ePremium Plan\u003c\/a\u003e.",
+          authError: "There was a problem authenticating your Google Maps account.",
+          newWindow: "Opens in a new window.",
+          external: "Opens external website.",
+          newWindowExternal: "Opens external website in a new window."
+        },
+        moneyFormat: ""
+      }
+
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    </script>
+
+    <!--[if (lte IE 9) ]><script src="https://cdn.shopify.com/s/files/1/0055/7242/7865/t/1/assets/match-media.min.js?18409357438310910087" type="text/javascript"></script><![endif]-->
+
+    <!--[if IE]>
+      <!--[if (gt IE 9)|!(IE)]><!--><script src="/assets/scripts/picturefill.min.js" async="async"></script><!--<![endif]-->
+      <!--[if lte IE 9]><script src="/assets/scripts/picturefill.min.js"></script><![endif]-->
+    <![endif]-->
+
+    <!--[if (gt IE 9)|!(IE)]><!--><script src="/assets/scripts/lazysizes.min.js?18409357438310910087" async="async"></script><!--<![endif]-->
+    <!--[if lte IE 9]><script src="/assets/scripts/lazysizes.min.js?18409357438310910087"></script><![endif]-->
+    <meta id="shopify-digital-wallet" name="shopify-digital-wallet" content="/5572427865/digital_wallets/dialog">
+    <!-- Shopify 快速支付的按钮样式 -->
+    <style>
+    .shopify-payment-button__button--hidden {
+      visibility: hidden;
+      }
+      .shopify-payment-button__button {
+      border-radius: 4px;
+      border: none;
+      box-shadow: 0 0 0 0 transparent;
+      color: white;
+      cursor: pointer;
+      display: block;
+      font-size: 1em;
+      font-weight: 500;
+      line-height: 1;
+      text-align: center;
+      width: 100%;
+      transition: background 0.2s ease-in-out;
+      }
+      .shopify-payment-button__button[disabled] {
+      opacity: 0.6;
+      cursor: default;
+      }
+      .shopify-payment-button__button--unbranded {
+      background-color: #1990c6;
+      padding: 1em 2em;
+      }
+      .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+      background-color: #136f99;
+      }
+      .shopify-payment-button__more-options {
+      background: transparent;
+      border: 0 none;
+      cursor: pointer;
+      display: block;
+      font-size: 1em;
+      margin-top: 1em;
+      text-align: center;
+      width: 100%;
+      }
+      .shopify-payment-button__more-options:hover:not([disabled]) {
+      text-decoration: underline;
+      }
+      .shopify-payment-button__more-options[disabled] {
+      opacity: 0.6;
+      cursor: default;
+      }
+      .shopify-payment-button__button--branded {
+      display: flex;
+      flex-direction: column;
+      min-height: 44px;
+      position: relative;
+      z-index: 1;
+      }
+      .shopify-payment-button__button--branded .shopify-cleanslate {
+      flex: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      }
+    </style>
+    <script id="shopify-features" type="application/json">{"accessToken":"28031b10f2a3ab5a2c1303be70834f1e","betas":[],"domain":"cubot-store.myshopify.com","shopId":3916595269,"smart_payment_buttons_url":"https:\/\/cdn.shopifycloud.com\/payment-sheet\/assets\/latest\/spb.js"}</script>
+    <script>var Shopify = Shopify || {};
+      Shopify.shop = "black-shark-gaming.myshopify.com";
+      Shopify.currency = {"active":"HKD"};
+      Shopify.theme = {"name":"Debut","id":36471504965,"theme_store_id":796,"role":"main"};
+      Shopify.theme.handle = "null";
+      Shopify.theme.style = {"id":null,"handle":null};
+    </script>
+    <script id="__st">var __st={"a":3916595269,"offset":-14400,"reqid":"0d3826fd-37f8-4c6f-8aa4-65d47830c579","pageurl":"cubot-store.myshopify.com\/","u":"072ecbf559e0","p":"home"};</script>
+    <script>window.ShopifyPaypalV4VisibilityTracking = true;</script>
+    <script>window.Shopify = window.Shopify || {};
+      window.Shopify.Checkout = window.Shopify.Checkout || {};
+      window.Shopify.Checkout.apiHost = "black-shark-gaming.myshopify.com";
+    </script>
+    <script>window.ShopifyAnalytics = window.ShopifyAnalytics || {};
+      window.ShopifyAnalytics.meta = window.ShopifyAnalytics.meta || {};
+      window.ShopifyAnalytics.meta.currency = 'HKD';
+      var meta = {"page":{"pageType":"home"}};
+      for (var attr in meta) {
+        window.ShopifyAnalytics.meta[attr] = meta[attr];
+      }
+    </script>
+    <script>window.ShopifyAnalytics.merchantGoogleAnalytics = function() {
+      };
+    </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, height=device-height"></head>
+  <body id="" class="template- invisible bg-accents-lighter font-header" >
+    <section class="ribbon relative z-nav2nd bg-accent hidden">
+      <div class="container-topic pt-sm pb-sm">
+        <p class="text-caption text-white text-center"><span class="hidden sm:inline">For orders over $100, we ships free!</span><span class="sm:hidden">Free shipping for over $100</span></p>
+      </div>
+    </section>
+
+    <header class="site-top-header z-header">
+      <div class="contain-footer">
+        <nav class="navbar">
+          <ul class="navbar__content-wrapper">
+            <li class="navbar__icon-wrapper exception navbar__icon-wrapper--hidden-lg">
+              <label for="top-header-menu-trigger" class="button icon-only text-accent hover:text-accent">
+                <span class="absolute-center">
+                  <i class="icon-burger is-collapsed text-accents"></i>
+                </span>
+              </label>
+            </li>
+            <!-- <li class="navbar__icon-wrapper navbar__icon-wrapper--double navbar__icon-wrapper--hidden-lg"> -->
+            <li class="navbar__icon-wrapper exception navbar__icon-wrapper--logo">
+              <a href="/" class="img-wrapper relative inline-block w-32">
+                <img class="w-full lazyload"
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  data-srcset="{{ 'product-logo.png' | asset_img_url: '50x' }} 1x, {{ 'product-logo.png' | asset_img_url: '50x' }} 2x"
+                  alt="Name of the brand and a tagline maybe">
+              </a>
+            </li>
+            <li class="navbar__icon-wrapper"></li>
+            <input type="checkbox" class="panel__trigger-input" name="top-header-pannel-trigger" id="top-header-menu-trigger">
+            <li class="navbar__link-list-wrapper navbar__link-list-wrapper--center panel__content ">
+              <div class="header-sm:flex w-full items-center justify-start">
+                <div class=" w-full text-accents-light text-footnotes rounded-fullest flex header-sm:hidden justify-between items-center">
+                  <span class="navbar__entry">Amazon Store</span>
+                  <a href='https://www.amazon.com/stores/node/17729430011' class="navbar__icon-btn--bg link-reset text-white">Amazon</a>
+                </div>
+                <a href="/product" 
+                  class="navbar__entry navbar__entry--pc text-caption text-accents-light hover:text-accents">Product</a>
+                <a href="/company" 
+                  class="navbar__entry navbar__entry--pc text-caption text-accents-light hover:text-accents">Company</a>
+                <a href="/event" 
+                  class="navbar__entry navbar__entry--pc text-caption text-accents-light hover:text-accents">Event</a>
+                <a href="/support" 
+                  class="navbar__entry navbar__entry--pc text-caption text-accents-light hover:text-accents">Support</a>
+              </div>
+            </li>
+            <li class="navbar__icon-btn navbar__icon-wrapper--show-lg">
+              <div class="navbar__icon-btn--bg w-full text-accents-light text-footnotes rounded-fullest border-1 border-border flex justify-between items-center px-sm">
+                <a href='https://www.amazon.com/stores/node/17729430011' class="link-reset text-white">Amazon</a>
+                <i class="ico inline-block ico-arrow-right"></i>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    
+    <main role="main" class="main-content page-home" id="root">
+      <div class="has-boundary-t"></div>
+      <section class="bg-white relative z-surface flex justify-center items-center">
+        <div class="z-raised text-center text-white absolute z-10 w-300 sm:w-500 pb-70 -mt-gutter">
+          <h2 class="font-semibold section-title text-h2-middle sm:text-h2 md:text-h1-middle">Come Home to Roborock</h2>
+          <a href='/product' class="z-10 text-white text-h6 md:text-h5 leading-tight link-reset cursor-pointer">Learn more <i class="ico inline-block ico-keyboard_arrow_right"></i></a>
+        </div>
+        <div class="w-full controller">
+          <figure class="figure picture-wrap controller">
+            <video width="100%" autoplay muted loop class="hidden sm:block" >
+              <source src="/assets/images/video.mp4" type="video/mp4" />
+            </video>
+            <video width="100%" autoplay muted loop class="block sm:hidden" >
+              <source src="/assets/images/video-m.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section class="bg-white relative z-surface flex items-center mt-md">
+        <div class="z-raised flex text-center flex-col justify-center text-white absolute -mt-gutter sm:mt-0 w-full sm:w-300 md:w-400 ml -0 sm:ml-ratio-14">
+          <h2 class="font-semibold section-title text-h2 md:text-h1-middle">Roborock S5</h2>
+          <p class="text-white text-h5 md:text-h3 leading-tight mt-sm">Unparalleled intelligence and powerful cleaning.</p>
+          <a href="/pages/roborock-s5" class="text-white text-h6 md:text-h5 leading-tight link-reset cursor-pointer mt-sm">Learn more <i class="ico inline-block ico-keyboard_arrow_right"></i></a>
+        </div>
+        <div class="w-full controller">
+          <figure class="figure picture-wrap controller">
+            <picture class="picture img-wrap">
+              <source 
+                data-srcset="{{ 'home-S5-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'home-S5-m.jpg' | asset_img_url: '2400x' }} 2x"
+                media="(max-width: 600px)">
+              <source 
+                data-srcset="{{ 'home-S5.jpg' | asset_img_url: '1200x' }} 1x, {{ 'home-S5.jpg' | asset_img_url: '2400x' }} 2x"
+                media="(min-width: 600px) and (max-width: 1280px)">
+              <source 
+                data-srcset="{{ 'home-S5.jpg' | asset_img_url: '1600x' }} 1x, {{ 'home-S5.jpg' | asset_img_url: '3200x' }} 2x"
+                media="(min-width: 1280px)">
+              <img class="img m-auto lazyload"
+                data-srcset="{{ 'home-S5.jpg' | asset_img_url: '1600x' }} 1x, {{ 'home-S5.jpg' | asset_img_url: '3200x' }} 2x"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                alt="">
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <section class="bg-white relative z-surface flex justify-center mt-md">
+        <div class="z-raised text-center flex flex-col justify-center text-white absolute pt-70" >
+          <h2 class="font-semibold section-title text-h2-middle sm:text-h2 md:text-h1-middle">Xiaowa E2</h2>
+          <p class="text-white text-h5 md:text-h3 px-lg leading-tight sm:leading-loose">All-around performance for a clean home.</p>
+          <a href='/pages/roborock-xiaowa-e2' 
+            class="text-white text-h6 md:text-h5 leading-tight link-reset cursor-pointer">Learn more <i class="ico inline-block ico-keyboard_arrow_right"></i></a>
+        </div>
+        <div class="w-full controller">
+          <figure class="figure picture-wrap controller">
+            <picture class="picture img-wrap">
+              <source 
+                data-srcset="{{ 'home-E2-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'home-E2-m.jpg' | asset_img_url: '2400x' }} 2x"
+                media="(max-width: 600px)">
+              <source 
+                data-srcset="{{ 'home-home-E20.jpg' | asset_img_url: '1200x' }} 1x, {{ 'home-home-E20.jpg' | asset_img_url: '2400x' }} 2x"
+                media="(min-width: 600px) and (max-width: 1280px)">
+              <source 
+                data-srcset="{{ 'home-home-E20.jpg' | asset_img_url: '1600x' }} 1x, {{ 'home-home-E20.jpg' | asset_img_url: '3200x' }} 2x"
+                media="(min-width: 1280px)">
+              <img class="img m-auto lazyload"
+                data-srcset="{{ 'home-home-E20.jpg' | asset_img_url: '1600x' }} 1x, {{ 'home-home-E20.jpg' | asset_img_url: '3200x' }} 2x"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                alt="">
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      
+      <section class="w-full bg-white relative z-surface mt-sm px-0 sm:px-sm">
+        <div class="w-full controller flex relative flex-col sm:flex-row">
+          <div class="w-full sm:w-1/2 mr-sm flex flex-col justify-center items-center relative">
+            <div class="z-raised text-center text-white absolute -mt-sm z-10 px-lg-double" >
+              <h2 class="font-semibold section-title text-h2-middle sm:text-h2 lg:text-h1">Register Your Device</h2>
+              <p class="text-white text-h6 sm:text-h5 lg:text-h4 mt-sm">Enter your product info here to get a free gift.</p>
+              <a href='/pages/support' 
+                class="text-white text-h6 lg:text-h5 leading-tight link-reset mt-sm inline-block cursor-pointer">Learn more <i class="ico inline-block ico-keyboard_arrow_right"></i></a>
+            </div>
+            <figure class="img-wrapper bg-surface as-bg-surface">
+                <picture class="picture img-wrap">
+                  <source 
+                    data-srcset="{{ 'home-intro0-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'home-intro0-m.jpg' | asset_img_url: '2400x' }} 2x"
+                    media="(max-width: 600px)">
+                  <source 
+                    data-srcset="{{ 'home-intro0.png' | asset_img_url: '1200x' }} 1x, {{ 'home-intro0.png' | asset_img_url: '2400x' }} 2x"
+                    media="(min-width: 600px) and (max-width: 1280px)">
+                  <source 
+                    data-srcset="{{ 'home-intro0.png' | asset_img_url: '1600x' }} 1x, {{ 'home-intro0.png' | asset_img_url: '3200x' }} 2x"
+                    media="(min-width: 1280px)">
+                  <img class="img m-auto lazyload"
+                    data-srcset="{{ 'home-intro0.png' | asset_img_url: '1600x' }} 1x, {{ 'home-intro0.png' | asset_img_url: '3200x' }} 2x"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    alt="">
+                </picture>
+              </figure>
+          </div>
+          <div class="w-full sm:w-1/2 flex flex-col justify-center items-center mt-sm sm:mt-0 relative">
+            <div class="z-raised text-center text-white absolute -mt-sm z-10 px-lg-double" >
+              <h2 class="font-semibold section-title text-h2-middle sm:text-h2 lg:text-h1">We were at HKDC</h2>
+              <p class="text-white text-h6 sm:text-h5 lg:text-h4 mt-sm">Asia’s largest consumer electronics show.</p>
+              <a href='/pages/support' 
+                class="text-white text-h6 lg:text-h5 leading-tight link-reset mt-sm inline-block cursor-pointer">Learn more <i class="ico inline-block ico-keyboard_arrow_right"></i></a>
+            </div>
+            <figure class="fimg-wrapper bg-surface">
+              <picture class="picture img-wrap">
+                <source 
+                  data-srcset="{{ 'home-intro1-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'home-intro1-m.jpg' | asset_img_url: '2400x' }} 2x"
+                  media="(max-width: 600px)">
+                <source 
+                  data-srcset="{{ 'home-intro1.png' | asset_img_url: '1200x' }} 1x, {{ 'home-intro1.png' | asset_img_url: '2400x' }} 2x"
+                  media="(min-width: 600px) and (max-width: 1280px)">
+                <source 
+                  data-srcset="{{ 'home-intro1.png' | asset_img_url: '1600x' }} 1x, {{ 'home-intro1.png' | asset_img_url: '3200x' }} 2x"
+                  media="(min-width: 1280px)">
+                <img class="img m-auto lazyload"
+                  data-srcset="{{ 'home-intro1.png' | asset_img_url: '1600x' }} 1x, {{ 'home-intro1.png' | asset_img_url: '3200x' }} 2x"
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  alt="">
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="w-full bg-white relative z-surface flex justify-center items-center mt-sm px-sm carousel">
+        <div class="carousel-prev-wrapper absolute z-button as-home-left" style="top: 45%;">
+          <button 
+            class="as-carousel-prev carousel-prev icon-only absolute text-white">
+            <i class="ico inline-block ico-keyboard_arrow_left1 text-h1-middle"></i></button>
+        </div>
+        <div class="carousel-next-wrapper absolute z-button as-home-right" style="top: 45%;">
+          <button 
+            class="as-carousel-next carousel-next icon-only absolute text-white">
+            <i class="ico inline-block ico-keyboard_arrow_right1 text-h1-middle"></i></button>
+        </div>
+        <div class="z-raised text-center flex flex-col justify-around items-center text-white absolute w-500 md:w-600 lg:w-800 h-full" >
+          
+          <p style="margin-top: 10%;" class="opacity-84 as-news-target italic text-h3 md:text-h2 lg:text-h2 leading-tight hidden">“ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor0 .”</p>
+          <p style="margin-top: 10%;" class="opacity-84 as-news-target italic text-h3 md:text-h2 lg:text-h2 leading-tight hidden is-active">“ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor1 .”</p>
+          <p style="margin-top: 10%;" class="opacity-84 as-news-target italic text-h3 md:text-h2 lg:text-h2 leading-tight hidden">“ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor2  .”</p>
+          <p style="margin-top: 10%;" class="opacity-84 as-news-target italic text-h3 md:text-h2 lg:text-h2 leading-tight hidden">“ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor3  .”</p>
+          <a class="as-news-a img-wrapper relative inline-block mr-sm rounded-full overflow-hidden w-64 md:w-72 lg:w-80">
+            <img class="w-full lazyload" 
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  data-srcset="/assets/images/home/news-logo.png 1x, /assets/images/home/news-logo.png 2x"
+                  alt="">
+          </a>
+          <a class="as-news-a img-wrapper relative inline-block mr-sm rounded-full overflow-hidden w-64 md:w-72 lg:w-80 hidden">
+            <img class="w-full lazyload"
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  data-srcset="/assets/images/home/news-logo.png 1x, /assets/images/home/news-logo.png 2x"
+                  alt="">
+          </a>
+          <a class="as-news-a img-wrapper relative inline-block mr-sm rounded-full overflow-hidden w-64 md:w-72 lg:w-80 hidden">
+            <img class="w-full lazyload"
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  data-srcset="/assets/images/home/news-logo.png 1x, /assets/images/home/news-logo.png 2x"
+                  alt="">
+          </a>
+          <a class="as-news-a img-wrapper relative inline-block mr-sm rounded-full overflow-hidden w-64 md:w-72 lg:w-80 hidden">
+            <img class="w-full lazyload"
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  data-srcset="/assets/images/home/news-logo.png 1x, /assets/images/home/news-logo.png 2x"
+                  alt="">
+          </a>
+          <ul class="as-news list-reset options-wrapper text-overline flex flex-no-wrap justify-around w-full px-70 mt-lg">
+            <li data-index=0 class="cursor-pointer float-left leading-tight opacity-32">USA Today</li>
+            <li data-index=1 class="cursor-pointer float-left leading-tight opacity-32 news-border">The New York Times</li>
+            <li data-index=2 class="cursor-pointer float-left leading-tight opacity-32">Los Angeles Times</li>
+            <li data-index=3 class="cursor-pointer float-left leading-tight opacity-32">Los An132</li>
+          </ul>
+        </div>
+        <figure class="fimg-wrapper bg-surface w-full">
+          <picture class="picture img-wrap">
+            <source 
+              data-srcset="{{ 'home-news.png' | asset_img_url: '1200x' }} 1x, {{ 'home-news.png' | asset_img_url: '2400x' }} 2x"
+              media="(max-width: 600px)">
+            <source 
+              data-srcset="{{ 'home-news.png' | asset_img_url: '1200x' }} 1x, {{ 'home-news.png' | asset_img_url: '2400x' }} 2x"
+              media="(min-width: 600px) and (max-width: 1280px)">
+            <source 
+              data-srcset="{{ 'home-news.png' | asset_img_url: '1600x' }} 1x, {{ 'home-news.png' | asset_img_url: '3200x' }} 2x"
+              media="(min-width: 1280px)">
+            <img class="img m-auto lazyload"
+              data-srcset="{{ 'home-news.png' | asset_img_url: '1600x' }} 1x, {{ 'home-news.png' | asset_img_url: '3200x' }} 2x"
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              alt="">
+          </picture>
+        </figure>
+      </section>
+
+      <section class="w-full bg-white relative z-surface flex justify-center items-center px-sm py-lg-double">
+        <div class="w-full controller flex relative flex-col sm:flex-row py-0 sm:py-lg-double">
+          <div class="w-full sm:w-1/2 flex flex-col justify-center items-center border-b-1 sm:border-b-0 border-r-0 sm:border-r-1" style='border-color: #eeeeee;'>
+            <div class="z-raised text-center flex flex-col justify-center items-center text-accents px-lg sm:px-0" >
+              <h2 class="font-semibold headline section-title text-h4 leading-normaler">Subscription</h2>
+              <p class="text-body w-full md:w-500 h-80 leading-normaler text-accents-light">Signup now to receive all the latest Roborock event into, press mentions, and info in our newsletter</p>
+              <div class="flex justify-center">
+                <div class="column w-300 md:w-400 h-48 border-1 border-border rounded-fullest flex justify-between items-center mb-0 ms:mb-gutter-double mt-spacing">
+                  <input type="email" autocomplete="off" required="required" 
+                    name="contact[email]" 
+                    placeholder="Email address" 
+                    class="text-field"
+                    style='height:48px; background: transparent;width:80%;outline:none; text-indent: 20px;'>
+                  <button type="submit" class='ico-only hidden sm:block'>
+                    <i class="ico inline-block ico-arrow-right text-accents text-h6"></i>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class='text-caption button-click text-white block sm:hidden pb-gutter-minus'>
+                Subscribe now
+              </button>
+            </div>
+          </div>
+          <div class="w-full sm:w-1/2 flex flex-col items-center">
+            <div class="z-raised text-center flex flex-col justify-center text-accents px-lg sm:px-0" >
+              <h2 class="font-semibold headline section-title text-h4 leading-normaler mt-spacing ms:mt-0">Follow Us</h2>
+              <p class="text-body w-full md:w-500 h-80 leading-normaler text-accents-light">Check us out on Social Media</p>
+              <nav class="mt-spacing">
+                <ul class="list-reset flex items-center justify-center">
+                  <li class="flex items-center justify-center px-gutter">
+                    <a href="https://www.facebook.com/RoborockGlobal" class=" cursor-pointer text-accents-light link icon-only-facebook ">
+                        <span class="icon-wrapper inline-block">
+                          <i class="text-h3 ico  ico-hover ico-facebook"></i>
+                        </span>
+                      </a>
+                  </li>
+                  <li class="flex items-center justify-center px-gutter">
+                    <a href="https://www.youtube.com/channel/UC86CMysBnOMlRdBJEfihcUQ" class=" cursor-pointer text-accents-light link icon-only-youtube">
+                      <span class="icon-wrapper inline-block">
+                        <i class="text-h3 ico-hover ico ico-youtube"></i>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="as-email-tips w-full h-full bg-transparent fixed pin-t pin-l z-header">
+        <div class="email-surface relative">
+          <div class="as-email-success hidden text-center text-white text-h5">You have successfully subscribed to Roborock!</div>
+          <div class="as-email-error hidden text-center text-white text-h5">Email is invalid</div>
+        </div>
+      </section>
+
+    </main>
+    <section class="place-top hidden sm:block">
+      <div class="place-top-box">
+        <img class="w-full lazyload as-place-top place-top-img"
+          src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+          data-srcset="https://d1fb82fn3hudwn.cloudfront.net/images/icon/goTop.png 1x, https://d1fb82fn3hudwn.cloudfront.net/images/icon/goTop.png 2x"
+          alt="to top">
+      </div>
+    </section>
+
+    <footer class="container-footer text-accents-light link-hover font-header px-sm" style="margin-top: 65px;">
+      <div class="w-full footer-border flex justify-start hidden">
+        <span class="inline-block leading-loose">Home > News</span>
+      </div>
+      <div class="pt-sm hidden sm:block">
+        <div class="flex flex-row pb-md">
+          <nav class="w-1/4">
+            <ul class="list-reset flex flex-col items-start justify-center leading-loose">
+              <li>
+                <a href="" class="link-reset text-accents text-footnotes block font-semibold pt-md-1/2 pb-sm-1/2">Products</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">Roborock S5</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">Roborock Xiaowa E20</a>
+              </li>
+            </ul>
+          </nav>
+          <nav class="w-1/4">
+            <ul class="list-reset flex flex-col items-start justify-center leading-loose">
+              <li>
+                <a href="" class="link-reset text-accents text-footnotes block font-semibold pt-md-1/2 pb-sm-1/2">Company</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">About us</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">Contact us</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">News</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">Jobs</a>
+              </li>
+            </ul>
+          </nav>
+          <nav class="w-1/4">
+            <ul class="list-reset flex flex-col items-start justify-center leading-loose">
+              <li>
+                <a href="" class="link-reset text-accents text-footnotes block font-semibold pt-md-1/2 pb-sm-1/2">Buy Roborock</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">Amazon store</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">Where to buy</a>
+              </li>
+            </ul>
+          </nav>
+          <nav class="w-1/4">
+            <ul class="list-reset flex flex-col items-start justify-center leading-loose">
+              <li>
+                <a href="" class="link-reset text-accents text-footnotes block font-semibold pt-md-1/2 pb-sm-1/2">Support</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">Product registration</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">Product support</a>
+              </li>
+              <li>
+                <a href="" class="link-reset link-hover text-accents-light text-footnotes block as-footer-a">Service &amp; warranty</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="relative footer-copyright leading-loose w-full text-aents text-footnotes border-border border-solid border-t-1 pt-sm pb-sm flex justify-between">
+          <p class="text-accents-light">Copyright © 2018 Roborock Inc. - All rights reserved.</p>
+          <div class="hidden items-center absolute as-state-bottom bg-accents-lighter as-state-target pin-r cursor-pointer">
+            <a href="https://www.roborock.com/" class="img-wrapper relative inline-block mr-sm w-18">
+              <img class="w-full lazyload"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-srcset="/assets/images/product/flag.png 1x, /assets/images/product/flag.png 2x"
+                    alt="Name of the brand and a tagline maybe">
+            </a>
+            <span class="pr-xs-1/2">Mainland China(CN)</span>
+          </div>
+          <div class="flex items-center bg-accents-lighter as-state cursor-pointer">
+            <a class="img-wrapper relative inline-block mr-sm w-18">
+              <img class="w-full lazyload"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-srcset="/assets/images/product/flag.png 1x, /assets/images/product/flag.png 2x"
+                    alt="Name of the brand and a tagline maybe">
+            </a>
+            <span class=" flex items-center z-zero">United States(EN)
+              <i class="ico inline-block as-state-i ico-keyboard_arrow_right"></i>
+            </span>
+            
+          </div>
+        </div>
+      </div>
+      <div class="block sm:hidden">
+        <div class="flex flex-col pb-md">
+          <nav class="w-full">
+            <ul class="list-reset footer-border flex flex-col items-start justify-center leading-loose as-footer-ul">
+              <li class="w-full flex justify-between items-center as-footer-li">
+                <p class=" text-accents text-footnotes block font-semibold pt-md-1/2 pb-sm-1/2">Products</p>
+                <i class="ico inline-block ico-keyboard_arrow_right footer-transform-90"></i>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">Roborock S5</a>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">Roborock Xiaowa E20</a>
+              </li>
+            </ul>
+          </nav>
+          <nav class="w-full">
+            <ul class="list-reset footer-border flex flex-col items-start justify-center leading-loose as-footer-ul">
+              <li class="w-full flex justify-between items-center as-footer-li">
+                <p class=" text-accents text-footnotes block font-semibold pt-md-1/2 pb-sm-1/2">Company</p>
+                <i class="ico inline-block ico-keyboard_arrow_right footer-transform-90"></i>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">About us</a>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">Contact us</a>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">News</a>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">Jobs</a>
+              </li>
+            </ul>
+          </nav>
+          <nav class="w-full">
+            <ul class="list-reset footer-border flex flex-col items-start justify-center leading-loose as-footer-ul">
+              <li class="w-full flex justify-between items-center as-footer-li">
+                <p class=" text-accents text-footnotes block font-semibold pt-md-1/2 pb-sm-1/2">Buy Roborock</p>
+                <i class="ico inline-block ico-keyboard_arrow_right footer-transform-90"></i>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">Amazon store</a>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">Where to buy</a>
+              </li>
+            </ul>
+          </nav>
+          <nav class="w-full">
+            <ul class="list-reset footer-border flex flex-col items-start justify-center leading-loose as-footer-ul">
+              <li class="w-full flex justify-between items-center as-footer-li">
+                <p class=" text-accents text-footnotes block font-semibold pt-md-1/2 pb-sm-1/2">Support</p>
+                <i class="ico inline-block ico-keyboard_arrow_right footer-transform-90"></i>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">Product registration</a>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">Product support</a>
+              </li>
+              <li class="as-footer-li-show hidden w-full">
+                <a href="" class="link-reset text-accents text-footnotes as-footer-a">Service &amp; warranty</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-copyright leading-loose w-full text-accents text-footnotes pt-sm pb-sm relative">
+          
+          <div class="hidden items-center absolute bg-accents-lighter as-state-target as-state-bottom cursor-pointer">
+            <a href="https://www.roborock.com/" class="img-wrapper relative inline-block mr-sm w-18">
+              <img class="w-full lazyload"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-srcset="/assets/images/product/flag.png 1x, /assets/images/product/flag.png 2x"
+                    alt="Name of the brand and a tagline maybe">
+            </a>
+            <span class="pr-xs-1/2">Mainland China(CN)</span>
+          </div>
+          <div class="flex items-center bg-accents-lighter as-state cursor-pointer">
+            <a class="img-wrapper relative inline-block mr-sm w-18">
+              <img class="w-full lazyload"
+                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                    data-srcset="/assets/images/product/flag.png 1x, /assets/images/product/flag.png 2x"
+                    alt="Name of the brand and a tagline maybe">
+            </a>
+            <span class=" flex items-center z-zero">United States(EN)
+              <i class="ico inline-block as-state-i ico-keyboard_arrow_right"></i>
+            </span>
+            
+          </div>
+          <p class="text-accents-light">Copyright © 2018 Roborock Inc. - All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <section class="as-page-loading page-loading pageloadingblink">
+      <img class="w-full lazyload"
+        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+        data-srcset="/assets/images/home/loading.png 1x, /assets/images/product/flag.png 2x"
+        alt="/assets/images/home/loading.png">
+    </section>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        document.body.classList.remove('invisible')
+        document.querySelector('.as-page-loading') && document.querySelector('.as-page-loading').classList.add('hidden')
+        document.querySelector('.as-page-loading') && document.querySelector('.as-page-loading').remove()
+      })
+    </script>
+
+  <script type="text/javascript" src="index.js"></script></body>
+</html>

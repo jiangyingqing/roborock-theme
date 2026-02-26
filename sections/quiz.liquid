@@ -1,0 +1,710 @@
+<style>
+  /* 补充样式 */
+  .form-check .form-check-label.rectangle-500 {
+    width: 500px;
+    height: 300px;
+  }
+  @media (max-width: 1487.98px) {
+    .form-check .form-check-label.rectangle-500 {
+      width: 450px;
+      height: 300px;
+    }
+  }
+  @media (max-width: 1127.98px) {
+    .form-check .form-check-label.rectangle-500 {
+      width: 100%;
+      height: auto;
+    }
+  }
+</style>
+<section class="as-qa overflow-hidden position-relative">
+  <div class="position-absolute w-100" style="z-index: 1;">
+    <div class="container">
+      {% if section.settings.title != blank %}
+      <h1 class="pt-6 space-responsive as-title display-4 font-family-bold text-white text-center px-4 px-md-0">
+        <!-- {{ section.settings.title }} -->
+      </h1>
+      {% endif %}
+      {% if section.settings.lead_graph != blank %}
+      <div class="pt-6 space-responsive as-title display-4 font-family-bold text-white text-center px-4 px-md-0">
+        {{ section.settings.lead_graph }}
+      </div>
+      {% endif %}
+      <div class="mt-4 space-responsive">
+        <form class="as-general-form needs-validation" method="{{ section.settings.method }}" action="{{ section.settings.action }}" onsubmit="return false" >
+          <div class="siema">
+          {% for block in section.blocks %}
+            {% if block.type == "input" %}
+            <div class="mb-3">
+              <label for="form-field-{{ block.id }}" class="form-label">{{ block.settings.title }}</label>
+              <input type="{{ block.settings.type }}" class="form-control as-form-field" name="{{ block.settings.name }}"
+                {% if block.settings.placeholder != blank %}placeholder="{{ block.settings.placeholder }}"{% endif %}
+                {% if block.settings.required %}required="required"{% endif %}
+                {% if block.settings.regx != blank %}pattern="{{ block.settings.regx }}"{% endif %}
+                id="form-field-{{ block.id }}" aria-describedby="form-field-help-{{ block.id }}">
+              {% if block.settings.valid_feedback != blank %}
+              <div class="valid-feedback as-valid-feedback">{{ block.settings.valid_feedback }}</div>
+              {% endif %}
+              {% if block.settings.invalid_feedback != blank %}
+              <div class="invalid-feedback as-invalid-feedback">{{ block.settings.invalid_feedback }}</div>
+              {% endif %}
+              {% if block.settings.help != blank %}
+              <div id="form-field-help-{{ block.id }}" class="form-text">{{ block.settings.help }}</div>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            {% if block.type == "select" %}
+            {% assign key_values = block.settings.options | split: ';' %}
+            <div class="mb-3">
+              {% render 'form-select', settings: block.settings, id: block.id %}  
+            </div>
+            {% endif %}
+
+            {% if block.type == "radio" %}
+            <div class="mb-9 space-responsive">
+              {% render 'form-checkbox-or-radio', settings: block.settings, type: 'radio', id: block.id, forloopindex: forloop.index, total: section.settings.quantity %}
+            </div>
+            {% endif %}
+            {% if block.type == "checkbox" %}
+            <div class="mb-3">
+              {% render 'form-checkbox-or-radio', settings: block.settings, type: 'checkbox', id: block.id, forloopindex: 0 %}
+            </div>
+            {% endif %}
+
+            {% if block.type == 'textarea' %}
+            <div class="mb-3">
+              {% render 'form-textarea', settings: block.settings, id: block.id %}
+            </div>
+            {% endif %}
+          {% endfor %}
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="pages position-absolute w-100" style="z-index: 1;">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="prev prev-img as-prev pl-2">
+            <img class="img-fluid lazyload" src="{{ 'quiz-prev.png' | asset_img_url: 'master' }}">
+          </div>
+          <div class="pagination as-pagination"></div>
+          <div class="prev-img pr-2" style="opacity: 0;">Prev</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="position-relative">
+      <div class="container-img-cover quiz-bg as-quiz-bg active position-absolute">
+        <picture class="img-padding-bottom">
+          <source media="(max-width: 1127.98px)"
+            data-sizes="(max-width: 750px) 750px"
+            data-srcset="
+              {{ 'quiz-q1-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'quiz-q1-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'quiz-q1-m.jpg' | asset_img_url: '634x' }} 634w,
+              {{ 'quiz-q1-m.jpg' | asset_img_url: '750x' }} 750w">
+          <img alt="" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ 'quiz-q1.jpg' | asset_img_url: '752x' }} 752w,
+              {{ 'quiz-q1.jpg' | asset_img_url: '1146x' }} 1146w,
+              {{ 'quiz-q1.jpg' | asset_img_url: '1561x' }} 1561w,
+              {{ 'quiz-q1.jpg' | asset_img_url: '1920x' }} 1920w,
+              {{ 'quiz-q1.jpg' | asset_img_url: '2240x' }} 2240w,
+              {{ 'quiz-q1.jpg' | asset_img_url: '2560x' }} 2560w" src="{{ 'quiz-q1.jpg' | asset_img_url: 'master' }}" title="">
+        </picture>
+      </div>
+      <div class="container-img-cover quiz-bg as-quiz-bg position-absolute">
+        <picture class="img-padding-bottom">
+          <source media="(max-width: 1127.98px)"
+            data-sizes="(max-width: 750px) 750px"
+            data-srcset="
+              {{ 'quiz-q2-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'quiz-q2-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'quiz-q2-m.jpg' | asset_img_url: '634x' }} 634w,
+              {{ 'quiz-q2-m.jpg' | asset_img_url: '750x' }} 750w">
+          <img alt="" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ 'quiz-q2.jpg' | asset_img_url: '752x' }} 752w,
+              {{ 'quiz-q2.jpg' | asset_img_url: '1146x' }} 1146w,
+              {{ 'quiz-q2.jpg' | asset_img_url: '1561x' }} 1561w,
+              {{ 'quiz-q2.jpg' | asset_img_url: '1920x' }} 1920w,
+              {{ 'quiz-q2.jpg' | asset_img_url: '2240x' }} 2240w,
+              {{ 'quiz-q2.jpg' | asset_img_url: '2560x' }} 2560w" src="{{ 'quiz-q2.jpg' | asset_img_url: 'master' }}" title="">
+        </picture>
+      </div>
+      <div class="container-img-cover quiz-bg as-quiz-bg position-absolute">
+        <picture class="img-padding-bottom">
+          <source media="(max-width: 1127.98px)"
+            data-sizes="(max-width: 750px) 750px"
+            data-srcset="
+              {{ 'quiz-q3-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'quiz-q3-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'quiz-q3-m.jpg' | asset_img_url: '634x' }} 634w,
+              {{ 'quiz-q3-m.jpg' | asset_img_url: '750x' }} 750w">
+          <img alt="" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ 'quiz-q3.jpg' | asset_img_url: '752x' }} 752w,
+              {{ 'quiz-q3.jpg' | asset_img_url: '1146x' }} 1146w,
+              {{ 'quiz-q3.jpg' | asset_img_url: '1561x' }} 1561w,
+              {{ 'quiz-q3.jpg' | asset_img_url: '1920x' }} 1920w,
+              {{ 'quiz-q3.jpg' | asset_img_url: '2240x' }} 2240w,
+              {{ 'quiz-q3.jpg' | asset_img_url: '2560x' }} 2560w" src="{{ 'quiz-q3.jpg' | asset_img_url: 'master' }}" title="">
+        </picture>
+      </div>
+      <div class="container-img-cover quiz-bg as-quiz-bg position-absolute">
+        <picture class="img-padding-bottom">
+          <source media="(max-width: 1127.98px)"
+            data-sizes="(max-width: 750px) 750px"
+            data-srcset="
+              {{ 'quiz-q4-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'quiz-q4-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'quiz-q4-m.jpg' | asset_img_url: '634x' }} 634w,
+              {{ 'quiz-q4-m.jpg' | asset_img_url: '750x' }} 750w">
+          <img alt="" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ 'quiz-q4.jpg' | asset_img_url: '752x' }} 752w,
+              {{ 'quiz-q4.jpg' | asset_img_url: '1146x' }} 1146w,
+              {{ 'quiz-q4.jpg' | asset_img_url: '1561x' }} 1561w,
+              {{ 'quiz-q4.jpg' | asset_img_url: '1920x' }} 1920w,
+              {{ 'quiz-q4.jpg' | asset_img_url: '2240x' }} 2240w,
+              {{ 'quiz-q4.jpg' | asset_img_url: '2560x' }} 2560w" src="{{ 'quiz-q4.jpg' | asset_img_url: 'master' }}" title="">
+        </picture>
+      </div>
+      <div class="container-img-cover quiz-bg as-quiz-bg position-absolute">
+        <picture class="img-padding-bottom">
+          <source media="(max-width: 1127.98px)"
+            data-sizes="(max-width: 750px) 750px"
+            data-srcset="
+              {{ 'quiz-q5-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'quiz-q5-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'quiz-q5-m.jpg' | asset_img_url: '634x' }} 634w,
+              {{ 'quiz-q5-m.jpg' | asset_img_url: '750x' }} 750w">
+          <img alt="" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ 'quiz-q5.jpg' | asset_img_url: '752x' }} 752w,
+              {{ 'quiz-q5.jpg' | asset_img_url: '1146x' }} 1146w,
+              {{ 'quiz-q5.jpg' | asset_img_url: '1561x' }} 1561w,
+              {{ 'quiz-q5.jpg' | asset_img_url: '1920x' }} 1920w,
+              {{ 'quiz-q5.jpg' | asset_img_url: '2240x' }} 2240w,
+              {{ 'quiz-q5.jpg' | asset_img_url: '2560x' }} 2560w" src="{{ 'quiz-q5.jpg' | asset_img_url: 'master' }}" title="">
+        </picture>
+      </div>
+      <div class="container-img-cover quiz-bg as-quiz-bg position-absolute">
+        <picture class="img-padding-bottom">
+          <source media="(max-width: 1127.98px)"
+            data-sizes="(max-width: 750px) 750px"
+            data-srcset="
+              {{ 'quiz-q6-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'quiz-q6-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'quiz-q6-m.jpg' | asset_img_url: '634x' }} 634w,
+              {{ 'quiz-q6-m.jpg' | asset_img_url: '750x' }} 750w">
+          <img alt="" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ 'quiz-q6.jpg' | asset_img_url: '752x' }} 752w,
+              {{ 'quiz-q6.jpg' | asset_img_url: '1146x' }} 1146w,
+              {{ 'quiz-q6.jpg' | asset_img_url: '1561x' }} 1561w,
+              {{ 'quiz-q6.jpg' | asset_img_url: '1920x' }} 1920w,
+              {{ 'quiz-q6.jpg' | asset_img_url: '2240x' }} 2240w,
+              {{ 'quiz-q6.jpg' | asset_img_url: '2560x' }} 2560w" src="{{ 'quiz-q6.jpg' | asset_img_url: 'master' }}" title="">
+        </picture>
+      </div>
+      <div class="container-img-cover quiz-bg as-quiz-bg">
+        <picture class="img-padding-bottom">
+          <source media="(max-width: 1127.98px)"
+            data-sizes="(max-width: 750px) 750px"
+            data-srcset="
+              {{ 'quiz-q7-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'quiz-q7-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'quiz-q7-m.jpg' | asset_img_url: '634x' }} 634w,
+              {{ 'quiz-q7-m.jpg' | asset_img_url: '750x' }} 750w">
+          <img alt="" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ 'quiz-q7.jpg' | asset_img_url: '752x' }} 752w,
+              {{ 'quiz-q7.jpg' | asset_img_url: '1146x' }} 1146w,
+              {{ 'quiz-q7.jpg' | asset_img_url: '1561x' }} 1561w,
+              {{ 'quiz-q7.jpg' | asset_img_url: '1920x' }} 1920w,
+              {{ 'quiz-q7.jpg' | asset_img_url: '2240x' }} 2240w,
+              {{ 'quiz-q7.jpg' | asset_img_url: '2560x' }} 2560w" src="{{ 'quiz-q7.jpg' | asset_img_url: 'master' }}" title="">
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Form",
+  "class": "form-section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "lead_graph",
+      "label": "Lead paragraph"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "submit_text",
+      "label": "Submit button text",
+      "default": "Submit"
+    },
+    {
+      "type": "header",
+      "content": "Parameters"
+    },
+    {
+      "type": "radio",
+      "id": "method",
+      "label": "Form method",
+      "options": [
+        {
+          "value": "POST",
+          "label": "POST"
+        },
+        {
+          "value": "GET",
+          "label": "GET"
+        }
+      ],
+      "default": "POST"
+    },
+    {
+      "type": "url",
+      "id": "action",
+      "label": "Form URL"
+    },
+    {
+      "type": "number",
+      "id": "quantity",
+      "label": "Number of questions",
+      "default": 7
+    }
+  ],
+  "blocks": [
+    {
+      "type": "input",
+      "name": "Textfield",
+      "settings": [
+        {
+          "type": "radio",
+          "id": "type",
+          "label": "Input type",
+          "options": [
+            {
+              "value": "input",
+              "label": "input"
+            },
+            {
+              "value": "email",
+              "label": "email"
+            },
+            {
+              "value": "password",
+              "label": "password"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "label",
+          "default": "Input label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        },
+        {
+          "type": "text",
+          "id": "valid_feedback",
+          "label": "Valid feedback"
+        },
+        {
+          "type": "text",
+          "id": "invalid_feedback",
+          "label": "Invalid feedback"
+        },
+        {
+          "type": "text",
+          "id": "help",
+          "label": "Help tips"
+        },
+        {
+          "type": "header",
+          "content": "Validation"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name (required)"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "regx",
+          "label": "Validation Regx",
+          "info": "e.g. username validating pattern: ^(?=[a-zA-Z0-9._]{8,20}$)(?!.*[_.]{2})[^_.].*[^_.]$"
+        },
+        {
+          "type": "checkbox",
+          "id": "autocomplete",
+          "label": "Autocomplete",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "disabled",
+          "label": "Disabled",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "readonly",
+          "label": "Readonly",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "name": "Select",
+      "settings": [
+        {
+          "type": "text",
+          "id": "options",
+          "label": "Options",
+          "info": "e.g. value0:label0;value1:label1"
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "label",
+          "default": "Input label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        },
+        {
+          "type": "text",
+          "id": "valid_feedback",
+          "label": "Valid feedback"
+        },
+        {
+          "type": "text",
+          "id": "invalid_feedback",
+          "label": "Invalid feedback"
+        },
+        {
+          "type": "text",
+          "id": "help",
+          "label": "Help tips"
+        },
+        {
+          "type": "header",
+          "content": "Validation"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name (required)"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "autocomplete",
+          "label": "Autocomplete",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "disabled",
+          "label": "Disabled",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "readonly",
+          "label": "Readonly",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "radio",
+      "name": "Radio",
+      "settings": [
+        {
+          "type": "text",
+          "id": "options",
+          "label": "Options",
+          "info": "e.g. value0:label0;value1:label1"
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "label",
+          "default": "Input label"
+        },
+        {
+          "type": "text",
+          "id": "valid_feedback",
+          "label": "Valid feedback"
+        },
+        {
+          "type": "text",
+          "id": "invalid_feedback",
+          "label": "Invalid feedback"
+        },
+        {
+          "type": "text",
+          "id": "help",
+          "label": "Help tips"
+        },
+        {
+          "type": "header",
+          "content": "Validation"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name (required)"
+        },
+        {
+          "type": "checkbox",
+          "id": "inline",
+          "label": "Inline",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "autocomplete",
+          "label": "Autocomplete",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "disabled",
+          "label": "Disabled",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "readonly",
+          "label": "Readonly",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "name": "Checkbox",
+      "settings": [
+        {
+          "type": "text",
+          "id": "options",
+          "label": "Options",
+          "info": "e.g. value0:label0;value1:label1"
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "label",
+          "default": "Input label"
+        },
+        {
+          "type": "text",
+          "id": "valid_feedback",
+          "label": "Valid feedback"
+        },
+        {
+          "type": "text",
+          "id": "invalid_feedback",
+          "label": "Invalid feedback"
+        },
+        {
+          "type": "text",
+          "id": "help",
+          "label": "Help tips"
+        },
+        {
+          "type": "header",
+          "content": "Validation"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name (required)"
+        },
+        {
+          "type": "checkbox",
+          "id": "inline",
+          "label": "Inline",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "autocomplete",
+          "label": "Autocomplete",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "disabled",
+          "label": "Disabled",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "readonly",
+          "label": "Readonly",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "name": "Textarea",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "label",
+          "default": "Input label"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder"
+        },
+        {
+          "type": "text",
+          "id": "valid_feedback",
+          "label": "Valid feedback"
+        },
+        {
+          "type": "text",
+          "id": "invalid_feedback",
+          "label": "Invalid feedback"
+        },
+        {
+          "type": "text",
+          "id": "help",
+          "label": "Help tips"
+        },
+        {
+          "type": "header",
+          "content": "Validation"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name (required)"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "regx",
+          "label": "Validation Regx",
+          "info": "e.g. username validating pattern: ^(?=[a-zA-Z0-9._]{8,20}$)(?!.*[_.]{2})[^_.].*[^_.]$"
+        },
+        {
+          "type": "checkbox",
+          "id": "autocomplete",
+          "label": "Autocomplete",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "disabled",
+          "label": "Disabled",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "readonly",
+          "label": "Readonly",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "Developers",
+      "name": "Form",
+      "settings": {
+        "submit_text": "Submit",
+        "title": "Form builder",
+        "lead_graph": "<p>Examples and usage guidelines for form control styles, layout options, and custom components for creating a wide variety of forms.</p>"
+      },
+      "blocks": [
+        {
+          "type": "input",
+          "settings": {
+            "title": "Input label",
+            "placeholder": "Enter somthing to continue..."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

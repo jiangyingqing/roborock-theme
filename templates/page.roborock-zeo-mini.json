@@ -1,0 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-zeo-mini": {
+      "type": "roborock-zeo-mini",
+      "settings": {
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "f0c3b85b-8bfb-4fe6-bad4-7b45cee900f2": {
+          "type": "channel",
+          "settings": {
+            "title": "Roborock",
+            "image": "shopify:\/\/shop_images\/Roborock_logo.jpg"
+          }
+        },
+        "1598511255998": {
+          "type": "channel",
+          "settings": {
+            "title": "Amazon",
+            "image": "shopify:\/\/shop_images\/Amazon_logo_771d115c-2d8e-490f-9d00-6ef01365958e.jpg"
+          }
+        },
+        "1598847126570": {
+          "type": "channel",
+          "settings": {
+            "title": "Homedepot",
+            "image": "shopify:\/\/shop_images\/homedepot-300_150.png"
+          }
+        },
+        "c6fba5a2-fda1-4a79-8152-5b63a5eebaca": {
+          "type": "channel",
+          "settings": {
+            "title": "ebay",
+            "image": "shopify:\/\/shop_images\/ebay_1c34f379-2c45-4102-b3d1-76bbfbabcb72.png"
+          }
+        },
+        "8470bf64-52bc-480e-b3c8-b80fda915d3d": {
+          "type": "channel",
+          "settings": {
+            "title": "Bestbuy",
+            "image": "shopify:\/\/shop_images\/bestbuy.png"
+          }
+        },
+        "ed5c589b-be84-492d-a385-b26f0ee3a0d6": {
+          "type": "channel",
+          "settings": {
+            "title": "Target",
+            "image": "shopify:\/\/shop_images\/Target-Logo.png"
+          }
+        },
+        "8352d100-ff56-4df1-ba73-902828edfebe": {
+          "type": "channel",
+          "settings": {
+            "title": "Walmart",
+            "image": "shopify:\/\/shop_images\/Walmart_2f066c88-67bc-458a-a020-af4ecbd0904d.png"
+          }
+        }
+      },
+      "block_order": [
+        "f0c3b85b-8bfb-4fe6-bad4-7b45cee900f2",
+        "1598511255998",
+        "1598847126570",
+        "c6fba5a2-fda1-4a79-8152-5b63a5eebaca",
+        "8470bf64-52bc-480e-b3c8-b80fda915d3d",
+        "ed5c589b-be84-492d-a385-b26f0ee3a0d6",
+        "8352d100-ff56-4df1-ba73-902828edfebe"
+      ],
+      "settings": {
+        "pageQuiz": "shopify:\/\/pages\/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "roborock-zeo-mini",
+    "saleschannel",
+    "subscription-popup"
+  ]
+}

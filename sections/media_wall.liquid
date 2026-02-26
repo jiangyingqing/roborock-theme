@@ -1,0 +1,1197 @@
+<section
+  id="{{ section.id }}"
+  class="section-{{ section.id }} media-wall"
+  aria-label="{{ section.settings.aria_label }}"
+>
+  <ul class="media-list">
+    {% for block in section.blocks %}
+      <li
+        class="media-item {% if forloop.index > 6 %}hidden{% endif %}"
+        tabindex="0"
+        aria-label="{{ block.settings.media_aria_label }}"
+        aria-describedby="media-desc-{{ block.id }}"
+        {{ block.shopify_attributes }}
+      >
+        <!-- 媒体 -->
+        <div class="media">
+          {% if block.settings.video_url %}
+            {% assign poster = block.settings.media_image | image_url %}
+            <template class="video-template">
+              {{
+                block.settings.video_url
+                | video_tag:
+                  autoplay: true,
+                  muted: true,
+                  loop: true,
+                  poster: poster,
+                  title: block.settings.media_aria_label,
+                  playsinline: true,
+                  x5-playsinline: true,
+                  webkit-playsinline: true
+              }}
+            </template>
+          {% elsif block.settings.media_image %}
+            <img
+              width="100%"
+              height="100%"
+              loading="lazy"
+              src="{{ block.settings.media_image | image_url }}"
+              alt="{{ block.settings.media_aria_label }}"
+            >
+          {% endif %}
+        </div>
+
+        <!-- 文字浮层 -->
+        <div class="media-overlay">
+          <div class="summary">
+            {% if block.settings.author_name != blank %}
+              <div class="author-name">
+                <span class="sr-only">{{ 'media_wall.author' | t }}, </span>
+                @{{ block.settings.author_name }}
+              </div>
+            {% endif %}
+
+            {% if block.settings.viewed_count != blank %}
+              <div class="count y-center">
+                {{ 'ro_heart.svg' | inline_asset_content }}
+                {{ block.settings.viewed_count }}
+                <span class="sr-only">, {{ 'media_wall.views' | t }}</span>
+              </div>
+            {% endif %}
+          </div>
+          <div class="caption" id="media-desc-{{ block.id }}">
+            <div>{{ block.settings.media_caption }}</div>
+          </div>
+        </div>
+
+        <!-- 打开弹窗按钮 -->
+        <button class="btn-open" aria-label="{{ 'media_wall.open' | t }}">
+          {{ 'ro_expand.svg' | inline_asset_content }}
+        </button>
+
+        <!-- 弹窗 -->
+        <dialog class="media-dialog">
+          <!-- 关闭弹窗按钮 -->
+          <button class="btn-close ro-round y-center" aria-label="{{ 'media_wall.close' | t }}">
+            {{ 'ro_close_bold_S_24_White.svg' | inline_asset_content }}
+          </button>
+
+          <div class="media-detail">
+            <!-- m端的arrow按钮 -->
+            <div class="drag-bar">
+              {{ 'ro_drop_down.svg' | inline_asset_content }}
+            </div>
+
+            <div class="detail-wrapper">
+              <!-- 视频详情内容 -->
+              <div class="media-info" tabindex="0" aria-label="{{ 'media_wall.media_detail' | t }}">
+                <div class="header">
+                  <div class="author y-center" role="group">
+                    {% if block.settings.author_avatar %}
+                      <img
+                        src="{{ block.settings.author_avatar | image_url }}"
+                        height="24"
+                        width="24"
+                        aria-hidden="true"
+                        class="ro-round"
+                      >
+                    {% endif %}
+                    {% if block.settings.author_name != blank %}
+                      <span class="sr-only">{{ 'media_wall.author' | t }}, </span>
+                      {{ block.settings.author_name }}
+                    {% endif %}
+                  </div>
+
+                  {% if block.settings.viewed_count != blank %}
+                    <div class="view-count y-center" role="group">
+                      {{ 'ro_heart.svg' | inline_asset_content }}
+                      {{ block.settings.viewed_count }}
+                      <span class="sr-only">, {{ 'media_wall.views' | t }}</span>
+                    </div>
+                  {% endif %}
+                </div>
+                <div class="media-text">{{ block.settings.media_text }}</div>
+                <div class="media-source y-center">
+                  {% if block.settings.media_src_site_logo %}
+                    <span class="y-center" role="group">
+                      <span>{{ 'media_wall.media_source' | t }}</span>
+                      <span class="sr-only">, {{ block.settings.media_src_site_name }}</span>
+                      <img
+                        src="{{ block.settings.media_src_site_logo | image_url }}"
+                        height="16"
+                        width="16"
+                        class="source-logo"
+                        aria-hidden="true"
+                      >
+                    </span>
+                  {% endif %}
+
+                  {% if block.settings.media_src_url %}
+                    <a href="{{ block.settings.media_src_url }}" target="_blank" class="view-link">
+                      {{ 'media_wall.origin_link_text' | t }}
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+
+              <!-- 视频相关产品 -->
+              {% if block.settings.relate_products.count > 0 %}
+                <div class="relate-products" tabindex="0" aria-labelledby="relate-products-{{ block.id }}">
+                  <div id="relate-products-{{ block.id }}" class="title">{{ 'media_wall.relate_prod_title' | t }}</div>
+
+                  <!-- 广告位 -->
+                  {% if block.settings.banner_img_url %}
+                    <a
+                      href="{{ block.settings.banner_link_url | default: '#' }}"
+                      class="banner y-center"
+                      title="{{ block.settings.banner_link_text }}"
+                    >
+                      <img
+                        src="{{ block.settings.banner_img_url | image_url }}"
+                        height="auto"
+                        width="100%"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                    </a>
+                  {% endif %}
+
+                  {% for product in block.settings.relate_products %}
+                    <a href="{{ product.url }}" class="product">
+                      <img
+                        src="{{ product.featured_image | image_url }}"
+                        height="88"
+                        width="88"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                      <div class="content">{{ product.title }}</div>
+                      <div class="arrow" aria-hidden="true" focusable="false">
+                        {{ 'ro_arrow_right.svg' | inline_asset_content }}
+                      </div>
+                    </a>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </dialog>
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% assign total_videos = section.blocks.size %}
+  {% if total_videos > 6 %}
+    <div class="controls">
+      <button class="load-more ro-btn theme-light size-l">{{ 'media_wall.load_more' | t }}</button>
+    </div>
+  {% endif %}
+</section>
+
+<script
+  type="module"
+>
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.getElementById('{{ section.id }}');
+    const loadMoreBtn = root.querySelector('.load-more');
+
+    // media-item之间的gap在动画计算中需要用到，所以定义在这里，避免css与js中重复定义，后续维护时不同步
+    const flexGap = 8;
+    const pageSize = 6;
+    let currentPage = 1;
+
+    root.style.setProperty('--flex-gap', `${flexGap}px`);
+
+    // 加载更多功能
+    loadMoreBtn?.addEventListener('click', loadMore);
+
+    // 移动端监听媒体墙进入视口，启用相关动画
+    init();
+
+    function play(video) {
+      if (video && video.paused) {
+        video.play().catch(err => {
+          console.warn('自动播放失败:', err);
+        });
+      }
+    }
+
+    function pause(video) {
+      if (video && !video.paused) {
+        video.pause();
+        // 重置视频到开始位置
+        video.currentTime = 0;
+      }
+    }
+
+    // 加载下一页
+    function loadMore() {
+      const mediaItems = root.querySelectorAll('.media-item');
+      const total = mediaItems.length;
+      const startIndex = currentPage * pageSize;
+      const endIndex = Math.min(startIndex + pageSize, total);
+
+      for (let i = startIndex; i < endIndex; i++) {
+        const item = mediaItems[i];
+
+        // 初始化
+        initMediaItem(item);
+
+        // 取消隐藏
+        item.classList.remove('hidden');
+        item.removeAttribute('aria-hidden')
+
+        if (isPhone()) {
+          play(item.querySelector('.media > video'));
+        }
+      }
+
+      currentPage++;
+
+      // 如果没有更多视频，隐藏加载更多按钮
+      if (endIndex >= total) {
+        loadMoreBtn.style.display = 'none';
+      }
+    }
+
+    // 监听媒体墙进入视口，启动动画
+    function init() {
+      // 首先计算第一个媒体放大倍数
+      initWidthScaleVar();
+
+      // 初始化懒加载监听
+      initLazyLoadObserver();
+
+      if (isPhone()) {
+        // 初始化移动端飞入动画监听
+        initFlyInObserver();
+      }
+
+      // 内容懒加载监听器
+      function initLazyLoadObserver() {
+        const observer = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting) {
+            // 初始化第一页
+            root.querySelectorAll('.media-item:not(.hidden)').forEach(initMediaItem);
+            // 完成后注销监听
+            observer.disconnect();
+          }
+        }, {
+          rootMargin: '100%',
+          threshold: 0.0,
+        });
+
+        observer.observe(root);
+      }
+
+      // 飞入动画监听
+      function initFlyInObserver() {
+        const observer = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting) {
+            // 进入视口时，启动飞入动画
+            root.classList.add('fly-in');
+
+            // 动画结束后，重置样式，因动画会影响弹窗样式
+            setTimeout(() => {
+              root.classList.remove('fly-in');
+              root.classList.add('fly-in-finish');
+
+              // hack：没有查到相关说明，猜测执行动画过程导致第一个视频暂停，因此手动启动
+              play(root.querySelector('.media > video'));
+            }, 1200);
+
+            // 完成后注销监听
+            observer.disconnect();
+          }
+        }, {
+          threshold: 0.4,
+        });
+
+        observer.observe(root);
+      }
+    }
+
+    // 计算使用transform将第一个item放大到100%宽度时，需要放大的倍数
+    function initWidthScaleVar() {
+      const { width } = root.querySelector('.media-list').getBoundingClientRect();
+      const itemPerRow = 2;
+      const itemWidth = (width - flexGap) / itemPerRow;
+
+      root.style.setProperty('--full-width-scale', width / itemWidth);
+    }
+
+    // 初始化media-item的各种行为，包括开关弹窗、视频播放等
+    function initMediaItem(mediaItem) {
+      // 视频懒加载
+      lazyInitVideo();
+
+      // 处理视频播放行为
+      handleVideoAutoplay();
+
+      // 处理弹窗开关行为
+      handleModalOpen();
+
+      if (!isPc()) {
+        // 内容面板展开状态控制
+        handleDetailPanelExpand();
+        // 快捷方式：下滑关闭弹窗
+        handleSlipDownCloseModal();
+      }
+
+      // 使用模板初始化视频（目的是实现视频懒加载）
+      function lazyInitVideo() {
+        const template = mediaItem.querySelector('.video-template');
+
+        if (template) {
+          const video = template.content.cloneNode(true).firstElementChild;
+
+          // chrome bugfix：封面图url中没有指定协议时，无法展示
+          if (video.poster && video.poster.startsWith('//')) {
+            video.setAttribute('poster', location.protocol + video.poster)
+          }
+
+          // PC端不自动播放
+          if (!isPhone()) {
+            video.removeAttribute('autoplay');
+          }
+
+          // replace template in place
+          template.replaceWith(video);
+        }
+      }
+
+      function handleVideoAutoplay() {
+        const video = mediaItem.querySelector('.media > video');
+
+        if (video) {
+          if (!isPhone()) {
+            // pc端鼠标hover时自动播放
+            mediaItem.addEventListener('mouseenter', () => play(video));
+            mediaItem.addEventListener('mouseleave', () => pause(video));
+          } else {
+            // 移动端进入视口时自动播放，不在此处理
+          }
+        }
+      }
+
+      function handleModalOpen() {
+        const media = mediaItem.querySelector('.media');
+        const btnOpen = mediaItem.querySelector('.btn-open');
+        const dialog = mediaItem.querySelector('.media-dialog');
+        const closeBtn = mediaItem.querySelector('.btn-close');
+        const video = media.querySelector('video');
+
+        // 点击打开弹窗
+        media.addEventListener('click', open);
+
+        // 按钮为无障碍场景使用
+        btnOpen.addEventListener('click', open);
+
+        // 点击关闭按钮关闭弹窗
+        closeBtn.addEventListener('click', () => dialog.close());
+
+        // 弹窗关闭时，重置media在dom中的位置
+        dialog.addEventListener('close', () => {
+          video?.removeAttribute('controls');
+          mediaItem.prepend(media);
+        });
+
+        function open() {    
+          // 打开video上的控件
+          video?.setAttribute('controls', true);
+          // 将media放入弹窗中详情的前面，避免dom重复
+          dialog.insertBefore(media, dialog.querySelector('.media-detail'));
+          dialog.showModal();
+        }
+      }
+
+      // 移动端通过上下滑动切换详情区展开状态
+      function handleDetailPanelExpand() {
+        const dragBar = mediaItem.querySelector('.drag-bar');
+        const detailPanel = mediaItem.querySelector('.media-detail');
+        const scrollPanel = mediaItem.querySelector('.detail-wrapper');
+
+        // 展开状态
+        let isExpand = detailPanel.classList.contains('expand');
+        // 滑动初始位置
+        let startY = null;
+        // 滑动时，内容区域初始高度
+        let startHeight = null;
+        // 滑动距离
+        let offset = null;
+
+        // 点击切换展开状态
+        dragBar.addEventListener('click', (e) => {
+          isExpand = !isExpand;
+          detailPanel.classList.toggle('expand', isExpand);
+        });
+
+        // 滑动开始时，记录初始位置
+        detailPanel.addEventListener('touchstart', (e) => {
+          // 滑动中禁用动画效果
+          detailPanel.style.setProperty('transition', 'none');
+
+          startY = e.touches[0].clientY;
+          startHeight = detailPanel.getBoundingClientRect().height;
+          offset = 0;
+        });
+
+        // 滑动中，实时更新内容区域高度
+        detailPanel.addEventListener('touchmove', (e) => {
+          offset = e.touches[0].clientY - startY ;
+
+          if (!canToggleExpand()) return;
+
+          detailPanel.style.setProperty('height', `${startHeight - offset}px`);
+        });
+
+        // 滑动结束时，切换内容区域展开状态
+        detailPanel.addEventListener('touchend', (e) => {
+          detailPanel.style.removeProperty('transition');
+
+          if (!canToggleExpand()) return;
+
+          detailPanel.style.removeProperty('height');
+
+          isExpand = !isExpand;
+          detailPanel.classList.toggle('expand', isExpand);
+        });
+
+        function canToggleExpand() {
+          // 没有移动位置
+          if (offset === 0) return false;
+
+          // 展开状态向上滑动
+          if (isExpand && offset < 0) return false;
+
+          // 展开状态向下滑动，同时滚动位置不是在顶端
+          if (isExpand && offset > 0 && scrollPanel.scrollTop > 0) return false;
+
+          // 关闭状态向下滑动
+          if (!isExpand && offset > 0) return false;
+
+          return true;
+        }
+      }
+
+      function handleSlipDownCloseModal() {
+        const dialog = mediaItem.querySelector('.media-dialog');
+        const media = mediaItem.querySelector('.media');
+        const detailPanel = mediaItem.querySelector('.media-detail');
+        const dragBar = mediaItem.querySelector('.drag-bar');
+        let startY = 0;
+        let currentY = 0;
+        let isDragging = false;
+
+        media.addEventListener('touchstart', (e) => {
+          // 只在弹窗打开且详情面板未展开时生效
+          if (!dialog.open || detailPanel.classList.contains('expand')) return;
+
+          startY = e.touches[0].clientY;
+          currentY = startY;
+          isDragging = true;
+
+          // 添加过渡效果
+          media.style.transition = 'none';
+          dragBar.style.transition = 'transform 0.1s ease-out';
+        });
+
+        media.addEventListener('touchmove', (e) => {
+          if (!isDragging) return;
+
+          currentY = e.touches[0].clientY;
+          const deltaY = currentY - startY;
+
+          // 只处理下滑手势
+          if (deltaY > 0) {
+            e.preventDefault();
+
+            // 计算下滑比例 (0-1)
+            const progress = Math.min(deltaY / 200, 1);
+            const easeProgress = easeOutQuad(progress);
+
+            // 更平滑的视觉反馈
+            media.style.transform = `translateY(${deltaY * 0.6}px) scale(${1 - easeProgress * 0.3})`;
+            media.style.opacity = `${1 - easeProgress * 0.7}`;
+            media.style.borderRadius = `${8 + easeProgress * 16}px`;
+
+            // 拖拽指示器反馈
+            const dragProgress = Math.min(deltaY / 100, 1);
+            dragBar.style.transform = `translateY(${dragProgress * 20}px) rotate(${dragProgress * 180}deg)`;
+            dragBar.style.opacity = `${1 - dragProgress}`;
+          }
+        });
+
+        media.addEventListener('touchend', () => {
+          if (!isDragging) return;
+
+          isDragging = false;
+
+          const deltaY = currentY - startY;
+
+          // 添加关闭动画
+          media.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+
+          // 如果下滑距离足够大，则关闭弹窗
+          if (deltaY > 100) {
+            media.style.transform = 'translateY(100vh) scale(0.7)';
+            media.style.opacity = '0';
+            media.style.borderRadius = '24px';
+
+            setTimeout(() => {
+              dialog.close();
+              // 重置样式
+              resetStyles();
+            }, 300);
+          } else {
+            // 恢复原状
+            resetStyles();
+          }
+
+          function resetStyles() {
+            media.style.transform = '';
+            media.style.opacity = '';
+            media.style.borderRadius = '';
+            media.style.transition = '';
+            dragBar.style.transform = '';
+            dragBar.style.opacity = '';
+            dragBar.style.transition = '';
+            detailPanel.style.overflow = '';
+          }
+        });
+
+        function easeOutQuad(t) {
+          return t * (2 - t);
+        }
+      }
+    }
+  });
+</script>
+
+{% stylesheet %}
+  .media-wall {
+    margin: 60px 8px;
+  }
+
+  .media-wall .media-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 注：该变量使用JS初始化，详情检索查看 */
+    gap: var(--flex-gap, 8px);
+    padding: 0;
+    list-style: none;
+  }
+
+  .media-wall .media-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .media-wall .media-item.hidden {
+    display: none !important;
+  }
+
+  .media-wall .drag-bar {
+    display: none;
+  }
+
+  .media-wall .btn-open {
+    display: none;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    padding: 0;
+    cursor: pointer;
+    border: none;
+    border-radius: 50%;
+    background: rgba(22, 22, 22, 0.3);
+  }
+
+  .media-wall .media {
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .media-wall .media > img,
+  .media-wall .media > video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 内容浮层 */
+  .media-wall .media-overlay {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 12px;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    min-height: 200px;
+    padding: 24px;
+    text-align: center;
+    color: #fff;
+    box-sizing: border-box;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 6.67%,
+      rgba(0, 0, 0, 0.02) 13.33%,
+      rgba(0, 0, 0, 0.05) 20%,
+      rgba(0, 0, 0, 0.08) 26.67%,
+      rgba(0, 0, 0, 0.13) 33.33%,
+      rgba(0, 0, 0, 0.18) 40%,
+      rgba(0, 0, 0, 0.25) 46.67%,
+      rgba(0, 0, 0, 0.31) 53.33%,
+      rgba(0, 0, 0, 0.37) 60%,
+      rgba(0, 0, 0, 0.43) 66.67%,
+      rgba(0, 0, 0, 0.48) 73.33%,
+      rgba(0, 0, 0, 0.51) 80%,
+      rgba(0, 0, 0, 0.54) 86.67%,
+      rgba(0, 0, 0, 0.56) 93.33%,
+      rgba(0, 0, 0, 0.56) 100%
+    );
+  }
+
+  .media-wall .media-overlay .caption {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease-in-out;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .media-wall .media-overlay .caption * {
+    overflow: hidden;
+  }
+
+  .media-wall .media-item:hover .media-overlay .caption,
+  .media-wall .media-item:focus-within .media-overlay .caption {
+    grid-template-rows: 1fr;
+  }
+
+  .media-wall .media-overlay .summary {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    font-size: 14px;
+    line-height: 20px;
+    opacity: 0.8;
+  }
+
+  .media-wall .media-overlay .summary .count {
+    gap: 3px;
+  }
+
+  /* pc端hover时展示弹窗按钮 */
+  .media-wall .media-item:hover .btn-open,
+  .media-wall .media-item:focus-within .btn-open {
+    display: inline-flex;
+  }
+
+  /* 底部按钮区域 */
+  .media-wall .controls {
+    margin-top: 32px;
+    text-align: center;
+  }
+
+  /* 弹窗样式*/
+  .media-wall .media-dialog[open] {
+    height: calc(100% - 96px);
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    border: none;
+    overflow: visible;
+    padding: 0;
+    background: none;
+  }
+
+  .media-wall .media-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(50px);
+  }
+
+  .media-wall .media-dialog .media {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    overflow: hidden;
+  }
+
+  .media-wall .media-dialog .media > img,
+  .media-wall .media-dialog .media > video {
+    aspect-ratio: 0.75;
+    background: black;
+    object-fit: contain;
+  }
+
+  .media-wall .media-dialog .btn-close {
+    position: absolute;
+    right: -64px;
+    top: 12px;
+    padding: 8px;
+    border: none;
+    background: rgba(22, 22, 22, 0.3);
+    cursor: pointer;
+  }
+
+  .media-wall .media-dialog .btn-close:hover {
+    background: rgba(22, 22, 22, 0.4);
+  }
+
+  .media-wall .media-dialog .media-detail {
+    display: flex;
+    width: 400px;
+    position: relative;
+    overflow: visible;
+    color: #fff;
+    background: var(--main-color);
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+
+  .media-wall .media-detail .detail-wrapper {
+    width: 100%;
+    padding: 24px;
+    overflow: auto;
+  }
+
+  .media-wall .media-detail .media-info {
+    padding-bottom: 24px;
+  }
+
+  .media-wall .media-detail .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    opacity: 0.8;
+  }
+
+  .media-wall .media-detail .media-text {
+    font-size: 16px;
+    line-height: 20px;
+    color: #fff;
+    white-space: pre-wrap;
+  }
+
+  .media-wall .media-detail .media-source {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 20px;
+    color: #fff;
+    opacity: 0.8;
+  }
+
+  .media-wall .media-detail .media-source a {
+    color: #fff;
+    margin-left: 6px;
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+
+  .media-wall .media-detail .relate-products {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 32px;
+  }
+
+  .media-wall .media-detail .relate-products .title {
+    font-size: 14px;
+    line-height: 20px;
+    opacity: 0.8;
+    text-transform: capitalize;
+  }
+
+  .media-wall .media-detail .relate-products .product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .media-wall .media-detail .relate-products .product img {
+    border-radius: 2px;
+    background: #fff;
+  }
+
+  .media-wall .media-detail .relate-products .product .content {
+    flex: 1;
+  }
+
+  .media-wall .media-detail .relate-products .product .arrow {
+    visibility: hidden;
+    margin-right: 12px;
+  }
+
+  .media-wall .media-detail .relate-products .product:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .media-wall .media-detail .relate-products .product:hover .arrow {
+    visibility: visible;
+  }
+
+  /* 移动端及pad端 */
+  @media (max-width: 1183px) {
+    .media-wall .media-overlay {
+      height: 100%;
+      min-height: auto;
+      padding: 10px 16px;
+    }
+
+    .media-wall .media-overlay .caption {
+      display: none !important;
+    }
+
+    .media-wall .media-overlay .caption * {
+      overflow: hidden;
+    }
+
+    .media-wall .media-overlay .summary {
+      justify-content: flex-end;
+      font-size: 12px;
+    }
+
+    .media-wall .media-overlay .summary .author-name {
+      display: none;
+    }
+
+    /* 用于无障碍访问，提供不可见按钮打开弹窗 */
+    .media-wall .media-item .btn-open {
+      display: inline-block;
+      opacity: 0;
+    }
+
+    .media-wall .media-dialog[open] {
+      max-width: none;
+      max-height: none;
+      height: 100%;
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .media-wall .media-dialog .media {
+      flex: 1;
+      overflow: hidden;
+      border-radius: 0;
+    }
+
+    .media-wall .media-dialog .media-detail {
+      flex-direction: column;
+      border-radius: 0;
+      width: 100%;
+      height: 114px;
+      /* 高度平滑变化 */
+      transition: height 0.3s linear;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .media-wall .media-dialog .btn-close {
+      position: fixed;
+      left: 24px;
+      top: 24px;
+      right: auto;
+    }
+
+    .media-wall .media-dialog .media > image,
+    .media-wall .media-dialog .media > video {
+      width: 100%;
+      aspect-ratio: auto;
+    }
+
+    .media-wall .media-dialog .drag-bar {
+      display: flex;
+      padding: 4px;
+      justify-content: center;
+      align-items: center;
+      transform: rotate(180deg);
+      transition: transform 0.1s linear;
+    }
+
+    .media-wall .media-dialog .drag-bar svg path {
+      stroke: white;
+    }
+
+    .media-wall .media-detail .detail-wrapper {
+      padding-top: 0;
+      overflow-y: hidden;
+    }
+
+    .media-wall .media-detail .media-info {
+      padding-bottom: 16px;
+    }
+
+    .media-wall .media-detail .relate-products {
+      padding-top: 16px;
+      padding-bottom: 24px;
+    }
+
+    .media-wall .media-detail .relate-products .banner {
+      aspect-ratio: 342 / 96;
+      overflow: hidden;
+    }
+
+    .media-wall .media-detail .relate-products .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 内容区域展开样式 */
+    .media-wall .media-detail.expand {
+      height: 65.4%;
+    }
+
+    .media-wall .media-detail.expand .detail-wrapper {
+      overflow-y: auto;
+    }
+
+    .media-wall .media-detail.expand .drag-bar {
+      transform: rotate(0);
+    }
+  }
+
+  /* pad端1024px以上 */
+  @media (max-width: 1183px) and (min-width: 1024px) {
+    .media-wall .media-detail .relate-products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .media-wall .media-detail .relate-products .title {
+      grid-column: 1 / 3;
+    }
+
+    .media-wall .media-detail .relate-products .product {
+      aspect-ratio: 342 / 96;
+      overflow: hidden;
+    }
+
+    .media-wall .media-detail .relate-products .product img {
+      height: 100%;
+      width: auto;
+    }
+  }
+
+  /* 移动端适配 */
+  @media (max-width: 767px) {
+    .media-wall {
+      margin: 32px 8px;
+    }
+
+    .media-wall .media-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .media-wall .media-item {
+      width: calc(50% - 4px);
+      border-radius: 2px;
+    }
+
+    /* 第一个默认100%宽度 */
+    .media-wall .media-item:first-child {
+      width: 100%;
+    }
+
+    .media-wall .media-item:not(:first-child) {
+      opacity: 0;
+    }
+
+    /*
+    * 进入动画
+    */
+
+    /* 动画期间禁用点击事件，避免误触点击，显示混乱 */
+    .media-wall.fly-in .media-item {
+      pointer-events: none;
+    }
+
+    .media-wall.fly-in .media-item:first-child {
+      width: calc(50% - 4px);
+      transform-origin: left top;
+      animation: mediaShrink 0.4s linear;
+    }
+
+    .media-wall.fly-in .media-item:nth-child(even) {
+      animation: mediaFlyIn 0.8s linear forwards;
+    }
+
+    .media-wall.fly-in .media-item:not(:first-child):nth-child(odd) {
+      animation: mediaFadeIn 0.8s linear forwards;
+    }
+
+    /* 进入后样式重置 */
+    .media-wall.fly-in-finish .media-item:first-child {
+      width: calc(50% - 4px);
+    }
+
+    .media-wall.fly-in-finish .media-item:not(:first-child) {
+      opacity: 1;
+    }
+
+    @keyframes mediaShrink {
+      0% {
+        /* 之所以使用transform是因为设计提供的动画中多个media-item之间有overlap */
+        transform: scale(var(--full-width-scale));
+      }
+    }
+
+    @keyframes mediaFlyIn {
+      0% {
+        opacity: 0;
+        margin-top: 50%;
+      }
+      100% {
+        margin-top: 0%;
+        opacity: 1;
+      }
+    }
+
+    @keyframes mediaFadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "媒体墙",
+  "settings": [
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "标题",
+      "info": "仅用于无障碍提示"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "media_item",
+      "name": "媒体项",
+      "settings": [
+        {
+          "type": "text",
+          "id": "media_aria_label",
+          "label": "标题",
+          "info": "仅用于无障碍提示"
+        },
+        {
+          "type": "video",
+          "id": "video_url",
+          "label": "视频"
+        },
+        {
+          "type": "image_picker",
+          "id": "media_image",
+          "label": "图片",
+          "info": "如果配置了视频，会将该图片作为视频封面使用"
+        },
+        {
+          "type": "text",
+          "id": "media_caption",
+          "label": "鼠标悬浮展示文案",
+          "info": "请注意不要过长"
+        },
+        {
+          "type": "textarea",
+          "id": "media_text",
+          "label": "弹窗展示文案"
+        },
+        {
+          "type": "header",
+          "content": "作者"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "姓名"
+        },
+        {
+          "type": "image_picker",
+          "id": "author_avatar",
+          "label": "头像"
+        },
+        {
+          "type": "header",
+          "content": "来源"
+        },
+        {
+          "type": "url",
+          "id": "media_src_url",
+          "label": "原文地址"
+        },
+        {
+          "type": "image_picker",
+          "id": "media_src_site_logo",
+          "label": "来源网站logo"
+        },
+        {
+          "type": "text",
+          "id": "media_src_site_name",
+          "label": "来源网站名称"
+        },
+        {
+          "type": "text",
+          "id": "viewed_count",
+          "label": "视频浏览量",
+          "info": "请包含数量单位, 如: 87.2k"
+        },
+        {
+          "type": "header",
+          "content": "弹窗广告横幅"
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_img_url",
+          "label": "横幅图像",
+          "info": "建议 "
+        },
+        {
+          "type": "url",
+          "id": "banner_link_url",
+          "label": "跳转链接"
+        },
+        {
+          "type": "text",
+          "id": "banner_link_text",
+          "label": "广告无障碍提示"
+        },
+        {
+          "type": "product_list",
+          "id": "relate_products",
+          "label": "相关产品"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "媒体墙"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1842 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+{% render 'recommend-product' %}
+<script defer="defer" src="{{ 'tweenMax1.20.3.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+
+<link href="{{ 's7_max_ultra_main.css' | asset_url }}" rel="stylesheet">
+
+<div class="s7_max_ultra_s7maxultra-container">
+    <!-- section-first start -->
+    <section data-section="1" class="s7_max_ultra_section s7_max_ultra_section-first">
+      <div class="s7_max_ultra_section-first-wrapper">
+        <div class="s7_max_ultra_basemap">
+          <video class="s7_max_ultra_EQ-PC" autoplay muted webkit-playsinline="true" playsinline="true" poster="{{ 's7_max_ultra_section1_bg.jpg' | file_img_url: 'master' }}">
+            <source src="{{ 's7_max_ultra_section1_video.mp4' | file_url }}" />
+            <!-- <source src="https://cdn.shopify.com/videos/c/o/v/54543147887047499e651c79b3630528.mp4" /> -->
+          </video>
+          <video class="s7_max_ultra_EQ-MOB" autoplay muted webkit-playsinline="true" playsinline="true" poster="{{ 's7_max_ultra_section1_bg_mob.jpg' | file_img_url: 'master' }}">
+            <source src="{{ 's7_max_ultra_section1_video_mob.mp4' | file_url }}" />
+          </video>
+        </div>
+        <div class="s7_max_ultra_text-area">
+          <div class="s7_max_ultra_p-title s7_max_ultra_item1">
+            <span class="s7_max_ultra_black">{{ 's7maxultra.section-first.title1' | t }}</span>
+            <span>{{ 's7maxultra.section-first.title2' | t }}</span>
+          </div>
+          <p class="s7_max_ultra_p-subtitle s7_max_ultra_item2">{{ 's7maxultra.section-first.slogon' | t }}</p>
+        </div>
+      </div>
+      
+    </section>
+    <!-- section-first end -->
+
+    <!-- section-second start -->
+    <section data-section="2" class="s7_max_ultra_section s7_max_ultra_section-second">
+      <div class="s7_max_ultra_section-second-title s7_max_ultra_item1">{{ 's7maxultra.section-second.title_html' | t }}</div>
+      <div class="s7_max_ultra_btnbox s7_max_ultra_item2">
+        <div class="s7_max_ultra_p-play s7_max_ultra_videoBtn">
+          <p>{{ 's7maxultra.section-second.text1' | t }}</p>
+          <svg version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            x="0px" y="0px" viewBox="0 0 69.2 69.2" style="enable-background:new 0 0 69.2 69.2;" xml:space="preserve">
+            <path class="s7_max_ultra_st0" d="M34.6,0C15.5,0,0,15.5,0,34.6s15.5,34.6,34.6,34.6s34.6-15.5,34.6-34.6S53.7,0,34.6,0z M27.1,47.8V21.3l23,13.3
+	L27.1,47.8z" />
+          </svg>
+        </div>
+        <!-- <a target="_balnk" href="{{ 's7maxultra.section-second.liveUrl' | t }}" class="s7_max_ultra_live">
+          <p>LIVE</p>
+          <svg version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            x="0px" y="0px" viewBox="0 0 89.5 69.2" style="enable-background:new 0 0 89.5 69.2;" xml:space="preserve">
+            <g>
+              <polyline class="s7_max_ultra_st0" points="69.2,39.5 89.5,57.1 89.5,12.1 69.2,29.6 	" />
+              <path class="s7_max_ultra_st0" d="M60.7,0H8.5C3.8,0,0,3.8,0,8.5v52.2c0,4.7,3.8,8.5,8.5,8.5h52.1c4.7,0,8.5-3.8,8.5-8.5V8.5
+		C69.2,3.8,65.4,0,60.7,0z M26.1,47.9V21.3l23,13.3L26.1,47.9z" />
+            </g>
+          </svg>
+        </a> -->
+
+        <div id="product_subscription_b" class="s7_max_ultra_subscribe">
+          <p>{{ 's7maxultra.section-second.text2' | t }}</p>
+          <svg version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            x="0px" y="0px" viewBox="0 0 85.1 61.1" style="enable-background:new 0 0 85.1 61.1;" xml:space="preserve">
+            <path class="s7_max_ultra_st0" d="M72,0H13.2C5.9,0,0,5.9,0,13.2v34.7c0,7.3,5.9,13.2,13.2,13.2h58.8c7.3,0,13.2-5.9,13.2-13.2V13.2
+	C85.1,5.9,79.2,0,72,0z M48.9,29.5c-2,0.9-4.2,1.4-6.3,1.4c-2.2,0-4.3-0.5-6.3-1.4l-30-14l1.4-2.9l30,14c3.1,1.5,6.8,1.5,9.9,0
+	l30-14l1.4,2.9L48.9,29.5z" />
+          </svg>
+        </div>
+        {% if section.settings.showPurchase %}
+        <button class="s7_max_ultra_purchase-btn" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+          {{ section.settings.purchaseText }} >
+        </button>
+        {% endif %}
+      </div>
+      <div class="s7_max_ultra_section-second-subtitle s7_max_ultra_item3">{{ 's7maxultra.section-second.subtitle' | t }}</div>
+      <div class="s7_max_ultra_section-second-banner s7_max_ultra_item4">
+        <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section2_banner.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+        <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section2_banner_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+      </div>
+    </section>
+    <!-- section-second end -->
+
+    <!-- section-third start -->
+    <section data-section="3" class="s7_max_ultra_section s7_max_ultra_section-third">
+      <div class="s7_max_ultra_s-t-product s7_max_ultra_EQ-PC">
+        <div class="s7_max_ultra_list">
+          <div class="s7_max_ultra_list-item s7_max_ultra_item1 s7_max_ultra_list-item-1">
+            <div class="s7_max_ultra_list-item-bg">
+              <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section3_img1.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section3_img1_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+            <div class="s7_max_ultra_list-item-text">
+              <p class="s7_max_ultra_list-item-title">{{ 's7maxultra.section-third.item1.title' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item1.tips1_html' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item1.tips2_html' | t }}</p>
+            </div>
+          </div>
+          <div class="s7_max_ultra_list-item s7_max_ultra_item3 s7_max_ultra_list-item-2">
+            <div class="s7_max_ultra_list-item-bg">
+              <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section3_img3.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section3_img3_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+            <div class="s7_max_ultra_list-item-text">
+              <p class="s7_max_ultra_list-item-title">{{ 's7maxultra.section-third.item4.title' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item4.tips1_html' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item4.tips2_html' | t }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="s7_max_ultra_list">
+          <div class="s7_max_ultra_list-item s7_max_ultra_item2 s7_max_ultra_list-item-3">
+            <div class="s7_max_ultra_list-item-bg">
+              <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section3_img2.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section3_img2_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+            <div class="s7_max_ultra_list-item-text">
+              <p class="s7_max_ultra_list-item-title">{{ 's7maxultra.section-third.item2.title' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item2.tips1_html' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item2.tips2_html' | t }}</p>
+            </div>
+          </div>
+          <div class="s7_max_ultra_list-item s7_max_ultra_item4 s7_max_ultra_list-item-4">
+            <div class="s7_max_ultra_list-item-bg">
+              <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section3_img4.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section3_img4_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+            <div class="s7_max_ultra_list-item-text">
+              <p class="s7_max_ultra_list-item-title s7_max_ultra_white">{{ 's7maxultra.section-third.item3.title' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle s7_max_ultra_white">· {{ 's7maxultra.section-third.item3.tips1_html' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle s7_max_ultra_white">· {{ 's7maxultra.section-third.item3.tips2_html' | t }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s7_max_ultra_s-t-product s7_max_ultra_EQ-MOB">
+        <div class="s7_max_ultra_list">
+          <div class="s7_max_ultra_list-item s7_max_ultra_item1 s7_max_ultra_list-item-1">
+            <div class="s7_max_ultra_list-item-bg">
+              <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section3_img1.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section3_img1_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+            <div class="s7_max_ultra_list-item-text">
+              <p class="s7_max_ultra_list-item-title">{{ 's7maxultra.section-third.item1.title' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item1.tips1_html' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item1.tips2_html' | t }}</p>
+            </div>
+          </div>
+          
+          <div class="s7_max_ultra_list-item s7_max_ultra_item2 s7_max_ultra_list-item-3">
+            <div class="s7_max_ultra_list-item-bg">
+              <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section3_img2.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section3_img2_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+            <div class="s7_max_ultra_list-item-text">
+              <p class="s7_max_ultra_list-item-title">{{ 's7maxultra.section-third.item2.title' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item2.tips1_html' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item2.tips2_html' | t }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="s7_max_ultra_list">
+          <div class="s7_max_ultra_list-item s7_max_ultra_item3 s7_max_ultra_list-item-4">
+            <div class="s7_max_ultra_list-item-bg">
+              <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section3_img4.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section3_img4_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+            <div class="s7_max_ultra_list-item-text">
+              <p class="s7_max_ultra_list-item-title s7_max_ultra_white">{{ 's7maxultra.section-third.item3.title' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle s7_max_ultra_white">· {{ 's7maxultra.section-third.item3.tips1_html' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle s7_max_ultra_white">· {{ 's7maxultra.section-third.item3.tips2_html' | t }}</p>
+            </div>
+          </div>
+          <div class="s7_max_ultra_list-item s7_max_ultra_item4 s7_max_ultra_list-item-2">
+            <div class="s7_max_ultra_list-item-bg">
+              <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section3_img3.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section3_img3_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+            <div class="s7_max_ultra_list-item-text">
+              <p class="s7_max_ultra_list-item-title">{{ 's7maxultra.section-third.item4.title' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item4.tips1_html' | t }}</p>
+              <p class="s7_max_ultra_list-item-subtitle">· {{ 's7maxultra.section-third.item4.tips2_html' | t }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-third end -->
+
+    <!-- section-forth start -->
+    <section data-section="4" class="s7_max_ultra_section s7_max_ultra_section-forth">
+      <div class="s7_max_ultra_text-wrapper">
+        <div class="s7_max_ultra_section-forth-title-wrapper s7_max_ultra_item1">
+          <div class="s7_max_ultra_section-forth-title">{{ 's7maxultra.section-forth.title_html' | t }}</div>
+        </div>
+        <div class="s7_max_ultra_section-forth-subtitle s7_max_ultra_item1">{{ 's7maxultra.section-forth.subtitle' | t }}</div>
+        <div class="s7_max_ultra_section-forth-des s7_max_ultra_item2">{{ 's7maxultra.section-forth.des_html' | t }}</div>
+      </div>
+
+      <!-- todo  转盘特效 -->
+      <div class="s7_max_ultra_stickybox">
+        <div class="s7_max_ultra_rotation">
+          <!-- <div class="s7_max_ultra_rotation-banner-wrapper s7_max_ultra_item4">
+            <ul class="s7_max_ultra_rotation-banner">
+              <li class="s7_max_ultra_rotation-banner-item s7_max_ultra_banner1">
+                <img class="s7_max_ultra_img1" src="{{ 's7_max_ultra_section7_banner1.png' | file_img_url: 'master' }}" alt="Q7-Max">
+                <div class="s7_max_ultra_rotation-banner-item-placeholder"></div>
+              </li>
+              <li class="s7_max_ultra_rotation-banner-item s7_max_ultra_banner2">
+                <img class="s7_max_ultra_img1" src="{{ 's7_max_ultra_section7_banner2.png' | file_img_url: 'master' }}" alt="Q7-Max">
+                <div class="s7_max_ultra_rotation-banner-item-placeholder"></div>
+              </li>
+              <li class="s7_max_ultra_rotation-banner-item s7_max_ultra_banner3">
+                <img class="s7_max_ultra_img1" src="{{ 's7_max_ultra_section7_banner1.png' | file_img_url: 'master' }}" alt="Q7-Max">
+                <div class="s7_max_ultra_rotation-banner-item-placeholder"></div>
+              </li>
+              <li class="s7_max_ultra_rotation-banner-item s7_max_ultra_banner4">
+                <img class="s7_max_ultra_img1" src="{{ 's7_max_ultra_section7_banner2.png' | file_img_url: 'master' }}" alt="Q7-Max">
+                <div class="s7_max_ultra_rotation-banner-item-placeholder"></div>
+              </li>
+              <li class="s7_max_ultra_rotation-banner-item s7_max_ultra_banner5">
+                <img class="s7_max_ultra_img1" src="{{ 's7_max_ultra_section7_banner1.png' | file_img_url: 'master' }}" alt="Q7-Max">
+                <div class="s7_max_ultra_rotation-banner-item-placeholder"></div>
+              </li>
+            </ul>
+          </div> -->
+          <div class="s7_max_ultra_rotation-word-wrapper s7_max_ultra_item4">
+            <ul class="s7_max_ultra_rotation-word">
+              <li class="s7_max_ultra_rotation-word-item s7_max_ultra_word1">
+                <p>{{ 's7maxultra.section-forth.text1_html' | t }}</p>
+                
+              </li>
+              <li class="s7_max_ultra_rotation-word-item s7_max_ultra_word2">
+                <p>{{ 's7maxultra.section-forth.text2_html' | t }}</p>
+              </li>
+              <li class="s7_max_ultra_rotation-word-item s7_max_ultra_word3">
+                <p>{{ 's7maxultra.section-forth.text3_html' | t }}</p>
+                <div class="s7_max_ultra_rotation-word-item-img">
+                  <img src="{{ 's7_max_ultra_section4_tips.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                </div>
+              </li>
+              <li class="s7_max_ultra_rotation-word-item s7_max_ultra_word4">
+                <p>{{ 's7maxultra.section-forth.text4_html' | t }}</p>
+              </li>
+              <li class="s7_max_ultra_rotation-word-item s7_max_ultra_word5">
+                <p>{{ 's7maxultra.section-forth.text5_html' | t }}</p>
+              </li>
+            </ul>
+          </div>
+          <ul class="s7_max_ultra_rotation-dot s7_max_ultra_item3">
+            <li class="s7_max_ultra_rotation-dot-item s7_max_ultra_dot1 s7_max_ultra_rotation-dot-item-active"></li>
+            <li class="s7_max_ultra_rotation-dot-item s7_max_ultra_dot2"></li>
+            <li class="s7_max_ultra_rotation-dot-item s7_max_ultra_dot3"></li>
+            <li class="s7_max_ultra_rotation-dot-item s7_max_ultra_dot4"></li>
+            <li class="s7_max_ultra_rotation-dot-item s7_max_ultra_dot5"></li>
+          </ul>
+          <div class="s7_max_ultra_rotation-bottom s7_max_ultra_item3">
+            <div class="s7_max_ultra_rotation-circle">
+              <div class="s7_max_ultra_rotation-circle-item s7_max_ultra_rotation-circle-item1 s7_max_ultra_circle1 s7_max_ultra_rotation-circle-item-active">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section4_rotation1.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section4_rotation1_mob.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <p class="s7_max_ultra_rotation-circle-item-text">{{ 's7maxultra.section-forth.word1' | t }}</p>
+                <div class="s7_max_ultra_rotation-circle-item-dot"></div>
+              </div>
+              <div class="s7_max_ultra_rotation-circle-item s7_max_ultra_rotation-circle-item2 s7_max_ultra_circle2">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section4_rotation2.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section4_rotation2_mob.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <p class="s7_max_ultra_rotation-circle-item-text">{{ 's7maxultra.section-forth.word2' | t }}</p>
+                <div class="s7_max_ultra_rotation-circle-item-dot"></div>
+              </div>
+              <div class="s7_max_ultra_rotation-circle-item s7_max_ultra_rotation-circle-item3 s7_max_ultra_circle3">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section4_rotation3.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section4_rotation3_mob.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <p class="s7_max_ultra_rotation-circle-item-text">{{ 's7maxultra.section-forth.word3' | t }}</p>
+                <div class="s7_max_ultra_rotation-circle-item-dot"></div>
+              </div>
+              <div class="s7_max_ultra_rotation-circle-item s7_max_ultra_rotation-circle-item4 s7_max_ultra_circle4">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section4_rotation4.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section4_rotation4_mob.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <p class="s7_max_ultra_rotation-circle-item-text">{{ 's7maxultra.section-forth.word4' | t }}</p>
+                <div class="s7_max_ultra_rotation-circle-item-dot"></div>
+              </div>
+              <div class="s7_max_ultra_rotation-circle-item s7_max_ultra_rotation-circle-item5 s7_max_ultra_circle5">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section4_rotation5.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <img class="s7_max_ultra_rotation-circle-item-img s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section4_rotation5_mob.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+                <p class="s7_max_ultra_rotation-circle-item-text">{{ 's7maxultra.section-forth.word5' | t }}</p>
+                <div class="s7_max_ultra_rotation-circle-item-dot"></div>
+              </div>
+            </div>
+            <div class="s7_max_ultra_rotation-pole s7_max_ultra_item5">
+              <img class="s7_max_ultra_img1 s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section4_pole.png' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_img1 s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section4_pole_mob.png' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class=""></div>
+    </section>
+    <!-- section-forth end -->
+
+    <!-- section-fifth start -->
+    <section data-section="5" class="s7_max_ultra_section s7_max_ultra_section-fifth">
+      <div class="s7_max_ultra_stickybox">
+        <div class="s7_max_ultra_section-fifth-banner">
+          <div class="s7_max_ultra_section-fifth-banner-img s7_max_ultra_section-fifth-banner-img-morning">
+            <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section5_morning.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section5_morning_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+          </div>
+          <div class="s7_max_ultra_section-fifth-banner-img s7_max_ultra_section-fifth-banner-img-night">
+            <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section5_night.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section5_night_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+          </div>
+        </div>
+        <div class="s7_max_ultra_charging">
+          <div class="s7_max_ultra_charging-header s7_max_ultra_item1">
+            <div class="s7_max_ultra_charging-header-circle">
+              <div class="s7_max_ultra_charging-header-circle-white">{{ 's7maxultra.section-fifth.number' | t }}</div>
+            </div>
+            <div class="s7_max_ultra_charging-header-title">{{ 's7maxultra.section-fifth.title_html' | t }}</div>
+          </div>
+          <div class="s7_max_ultra_charging-change s7_max_ultra_item2">
+            <p class="s7_max_ultra_charging-change-text">{{ 's7maxultra.section-fifth.morning' | t }}</p>
+            <div class="s7_max_ultra_charging-change-switch">
+              <div class="s7_max_ultra_charging-change-switch-circle"></div>
+            </div>
+            <p class="s7_max_ultra_charging-change-text">{{ 's7maxultra.section-fifth.night' | t }}</p>
+            <div class="s7_max_ultra_charging-change-night">
+              <img class="s7_max_ultra_charging-change-night-icon" src="{{ 's7_max_ultra_section5_charge.png' | file_img_url: 'master' }}"
+                alt="Q7-Max">
+              <p class="s7_max_ultra_charging-change-night-text">{{ 's7maxultra.section-fifth.night-title' | t }}</p>
+            </div>
+          </div>
+          <div class="s7_max_ultra_charging-des">{{ 's7maxultra.section-fifth.night-des_html' | t }}</div>
+        </div>
+      </div>
+    </section>
+    <!-- section-fifth end -->
+
+    <!-- section-sixth start -->
+    <section data-section="6" class="s7_max_ultra_section s7_max_ultra_section-sixth">
+      <div class="s7_max_ultra_stickybox s7_max_ultra_EQ-PC">
+        <div class="s7_max_ultra_sixth-wrapper">
+          <div class="s7_max_ultra_sixth-5000-blank">
+            <div class="s7_max_ultra_sixth-text">{{ 's7maxultra.section-sixth.number' | t }}</div>
+          </div>
+          <div class="s7_max_ultra_sixth-video">
+            <div class="s7_max_ultra_sixth-video-wrapper">
+              <div class="s7_max_ultra_sixth-video-box">
+                <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+                  <source src="{{ 's7_max_ultra_section6_video.mp4' | file_url }}" />
+                  <!-- <source src="https://cdn.shopify.com/videos/c/o/v/d39c52abef9042b8bf6f783cbb1c2be3.mp4" /> -->
+                </video>
+              </div>
+              <div class="s7_max_ultra_sixth-5000-white">
+                <div class="s7_max_ultra_sixth-text s7_max_ultra_sixth-white">{{ 's7maxultra.section-sixth.number' | t }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s7_max_ultra_sixth-footer s7_max_ultra_item1">
+          <div class="s7_max_ultra_sixth-footer-title s7_max_ultra_item2">{{ 's7maxultra.section-sixth.title' | t }}</div>
+          <div class="s7_max_ultra_sixth-footer-subtitle s7_max_ultra_item3">{{ 's7maxultra.section-sixth.subtitle_html' | t }}</div>
+        </div>
+      </div>
+      <div class="s7_max_ultra_stickybox s7_max_ultra_EQ-MOB">
+        <div class="s7_max_ultra_mob-sixth-wrapper">
+          
+          
+          <div class="s7_max_ultra_mob-sixth-video">
+            <video autoplay muted loop webkit-playsinline="true" playsinline="true" poster="{{ 's7_max_ultra_section6_bg_mob.jpg' | file_img_url: 'master' }}">
+              <source src="{{ 's7_max_ultra_section6_video_mob.mp4' | file_url }}" />
+              <!-- <source src="https://cdn.shopify.com/videos/c/o/v/394de25515194af8a64ce3c087c13831.mp4" /> -->
+            </video>
+          </div>
+          <div class="s7_max_ultra_mob-sixth-bg"></div>
+          <div class="s7_max_ultra_mob-sixth-text">
+            <div class="s7_max_ultra_mob-sixth-block"></div>
+            <div class="s7_max_ultra_mob-sixth-number s7_max_ultra_item1">{{ 's7maxultra.section-sixth.number' | t }}</div>
+            <div>
+              <div class="s7_max_ultra_mob-sixth-title s7_max_ultra_item2">{{ 's7maxultra.section-sixth.title' | t }}</div>
+          <div class="s7_max_ultra_mob-sixth-subtitle s7_max_ultra_item3">{{ 's7maxultra.section-sixth.subtitle_html' | t }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-sixth end -->
+
+    <!-- section-seventh start -->
+    <section data-section="7" class="s7_max_ultra_section s7_max_ultra_section-seventh">
+      <div class="s7_max_ultra_sv-title-wrapper s7_max_ultra_item1">
+        <span class="s7_max_ultra_sv-title">{{ 's7maxultra.section-seventh.title' | t }}</span>
+      </div>
+      <div class="s7_max_ultra_sv-subtitle s7_max_ultra_item2">{{ 's7maxultra.section-seventh.subtitle' | t }}</div>
+      <div class="s7_max_ultra_stickybox">
+        <div class="s7_max_ultra_sv-swiper">
+          <div class="s7_max_ultra_sv-swiper-item s7_max_ultra_sv-swiper-item1">
+            <div class="s7_max_ultra_sv-swiper-item-banner s7_max_ultra_item10">
+              <video class="s7_max_ultra_EQ-PC" autoplay muted loop webkit-playsinline="true" playsinline="true">
+                <source src="{{ 's7_max_ultra_section7_video2.mp4' | file_url }}" />
+                <!-- <source src="https://cdn.shopify.com/videos/c/o/v/b8fcabd31564465b9ccb326bdb6fbed4.mp4" /> -->
+              </video>
+              <video class="s7_max_ultra_EQ-MOB" autoplay muted loop webkit-playsinline="true" playsinline="true">
+                <source src="{{ 's7_max_ultra_section7_video2_mob.mp4' | file_url }}" />
+                <!-- <source src="https://cdn.shopify.com/videos/c/o/v/f62779e024154235a05eec118c1a1c40.mp4" /> -->
+              </video>
+            </div>
+            <div class="s7_max_ultra_sv-swiper-item-ct">
+              <div class="s7_max_ultra_ct-left">
+                <div class="s7_max_ultra_ct-left-title s7_max_ultra_w100 s7_max_ultra_item3">{{ 's7maxultra.section-seventh.item1.title' | t }}</div>
+                <div class="s7_max_ultra_ct-left-des s7_max_ultra_item4">{{ 's7maxultra.section-seventh.item1.des1' | t }}</div>
+                <div class="s7_max_ultra_ct-left-des s7_max_ultra_ct-left-des-2 s7_max_ultra_item4">{{ 's7maxultra.section-seventh.item1.des2' | t }}</div>
+                <div class="s7_max_ultra_ct-left-pdt s7_max_ultra_item5">
+                  <div class="s7_max_ultra_ct-left-pdt-icon s7_max_ultra_ct-left-pdt-icon-1">
+                    <svg version="1.1" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 139.5 122.7"
+                      overflow="visible" xml:space="preserve">
+                      <g>
+                        <g>
+                          <path fill="none" stroke="#DB676D" stroke-width="8.5039" stroke-miterlimit="10"
+                            d="M108.7,4.3c-20.6,0-17,35.9-44.2,35.9" />
+                          <rect x="16.4" y="8.6" fill="none" stroke="#DB676D" stroke-width="8.5039"
+                            stroke-miterlimit="10" width="106.7" height="27.5" />
+                          <path fill="none" stroke="#DB676D" stroke-width="8.5039" stroke-miterlimit="10"
+                            d="M68.3,4.3c-20.7,0-17,35.9-44.3,35.9" />
+                        </g>
+                        <g>
+                          <path fill="none" stroke="#7C7B7C" stroke-width="8.5039" stroke-miterlimit="10" d="M135.2,53c0,36.2-29.3,65.5-65.5,65.5
+			S4.3,89.1,4.3,53H135.2L135.2,53z" />
+                          <line fill="none" stroke="#7C7B7C" stroke-width="5.6693" stroke-miterlimit="10" x1="6.97"
+                            y1="67.7" x2="130.3" y2="67.7" />
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="s7_max_ultra_ct-left-pdt-text">{{ 's7maxultra.section-seventh.item1.pdt1' | t }}</div>
+                  <div class="s7_max_ultra_ct-left-pdt-icon s7_max_ultra_ct-left-pdt-icon-2">
+                    <svg version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 139.5 74"
+                      style="enable-background:new 0 0 139.5 74;" xml:space="preserve">
+                      <g>
+                        <line class="s7_max_ultra_st0" x1="10.1" y1="18.9" x2="130.3" y2="18.9" />
+                        <path class="s7_max_ultra_st1"
+                          d="M135.2,4.3c0,36.2-29.3,65.5-65.5,65.5S4.3,40.4,4.3,4.3L135.2,4.3L135.2,4.3z" />
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="s7_max_ultra_ct-left-pdt-text">{{ 's7maxultra.section-seventh.item1.pdt2' | t }}</div>
+                  <div class="s7_max_ultra_ct-left-pdt-icon s7_max_ultra_ct-left-pdt-icon-3">
+                    <svg version="1.1" baseProfile="tiny" id="图层_1"
+	 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 52 18"
+	 overflow="visible" xml:space="preserve">
+<image width="52" height="18" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAASCAYAAAAUjf3AAAAACXBIWXMAAAsSAAALEgHS3X78AAAA
+m0lEQVRIiWNkQAK303P/MwxBoDpzMtwfTEPRA/jAqIcGO2DB5z7ktMlAII+hq8UFaG0GS011DULy
+zUe8BoEspLTgoIYZ6ADZDyQnOVyhSIojqWEGLkBWHiI2aZBjBqWeomqhMBjqMbI9NFiTHkUxRMuk
+Ry6gST1EjaRHrhkUe2iwJT28FSc9K0tSzMHnztHW9mAHox4a1ICBgQEAfKFa57vm+mQAAAAASUVO
+RK5CYII=">
+</image>
+</svg>
+                  </div>
+                  <div class="s7_max_ultra_ct-left-pdt-text">{{ 's7maxultra.section-seventh.item1.pdt3' | t }}</div>
+                </div>
+              </div>
+              <div class="s7_max_ultra_ct-right s7_max_ultra_item6">
+                <div class="s7_max_ultra_ct-right-statics">
+                  {% case shop.locale %}
+                    {% when 'ko' %}
+                    <div class="s7_max_ultra_ct-right-statics-text s7_max_ultra_mr10">{{ 's7maxultra.section-seventh.item1.num-text3_html' | t }}</div>
+                  {% endcase %}
+                  <div class="s7_max_ultra_ct-right-statics-num s7_max_ultra_red">{{ 's7maxultra.section-seventh.item1.num1' | t }}</div>
+                  <div class="s7_max_ultra_ct-right-statics-text">{{ 's7maxultra.section-seventh.item1.num-text1_html' | t }}</div>
+                </div>
+                <div class="s7_max_ultra_ct-right-statics">
+                  <div class="s7_max_ultra_ct-right-statics-num s7_max_ultra_blue">{{ 's7maxultra.section-seventh.item1.num2' | t }}</div>
+                  <div class="s7_max_ultra_ct-right-statics-text">{{ 's7maxultra.section-seventh.item1.num-text2_html' | t }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="s7_max_ultra_sv-swiper-item s7_max_ultra_sv-swiper-item2">
+            <div class="s7_max_ultra_sv-swiper-item-banner s7_max_ultra_item11">
+              <video class="s7_max_ultra_EQ-PC" autoplay muted loop webkit-playsinline="true" playsinline="true">
+                <source src="{{ 's7_max_ultra_section7_video1.mp4' | file_url }}" />
+                <!-- <source src="https://cdn.shopify.com/videos/c/o/v/f02e416038144133a730f976b545f194.mp4" /> -->
+              </video>
+              <video class="s7_max_ultra_EQ-MOB" autoplay muted loop webkit-playsinline="true" playsinline="true">
+                <source src="{{ 's7_max_ultra_section7_video1_mob.mp4' | file_url }}" />
+                <!-- <source src="https://cdn.shopify.com/videos/c/o/v/20a4116813074db183fd51296298b33b.mp4" /> -->
+              </video>
+            </div>
+            <div class="s7_max_ultra_sv-swiper-item-ct">
+              <div class="s7_max_ultra_ct-left">
+                <div class="s7_max_ultra_ct-left-title s7_max_ultra_item7">{{ 's7maxultra.section-seventh.item2.title_html' | t }}</div>
+                <div class="s7_max_ultra_ct-left-des s7_max_ultra_ct-left-des-3 s7_max_ultra_item8">{{ 's7maxultra.section-seventh.item2.des1' | t }}</div>
+              </div>
+              <div class="s7_max_ultra_ct-right">
+                <div class="s7_max_ultra_ct-right-icon s7_max_ultra_item9">
+                  <svg version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                    viewBox="0 0 306.7 227.9" style="enable-background:new 0 0 306.7 227.9;" xml:space="preserve">
+                  <g>
+                    <g>
+                      <g>
+                        <defs>
+                          <rect id="SVGID_1_" x="42.1" y="9" width="222.6" height="172.8"/>
+                        </defs>
+                        <clipPath id="SVGID_00000036958642310298219070000008864644999241534652_">
+                          <use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+                        </clipPath>
+                        <g style="clip-path:url(#SVGID_00000036958642310298219070000008864644999241534652_);">
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="-16.4" x2="297.2" y2="-16.4"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="1" x2="297.2" y2="1"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="18.3" x2="297.2" y2="18.3"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="35.7" x2="297.2" y2="35.7"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="53" x2="297.2" y2="53"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="70.3" x2="297.2" y2="70.3"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="87.7" x2="297.2" y2="87.7"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="105" x2="297.2" y2="105"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="122.3" x2="297.2" y2="122.3"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="139.7" x2="297.2" y2="139.7"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="157" x2="297.2" y2="157"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="174.3" x2="297.2" y2="174.3"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="191.7" x2="297.2" y2="191.7"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="209" x2="297.2" y2="209"/>
+                          <line class="s7_max_ultra_stt1" x1="6.8" y1="226.4" x2="297.2" y2="226.4"/>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="3" x2="303.7" y2="3"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="3" x2="3" y2="3"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="40.3" x2="303.7" y2="40.3"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="58.9" x2="292.7" y2="58.9"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="21.7" x2="292.7" y2="21.7"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="189.5" x2="303.7" y2="189.5"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="152.2" x2="303.7" y2="152.2"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="114.9" x2="303.7" y2="114.9"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="77.6" x2="303.7" y2="77.6"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="170.8" x2="292.7" y2="170.8"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="133.5" x2="292.7" y2="133.5"/>
+                  <line class="s7_max_ultra_stt2" x1="275.1" y1="96.2" x2="292.7" y2="96.2"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="40.3" x2="3" y2="40.3"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="58.9" x2="14" y2="58.9"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="189.5" x2="3" y2="189.5"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="152.2" x2="3" y2="152.2"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="114.9" x2="3" y2="114.9"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="77.6" x2="3" y2="77.6"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="170.8" x2="14" y2="170.8"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="133.5" x2="14" y2="133.5"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="96.2" x2="14" y2="96.2"/>
+                  <line class="s7_max_ultra_stt2" x1="31.7" y1="21.7" x2="14" y2="21.7"/>
+                  <rect x="32.2" y="3" class="s7_max_ultra_stt3" width="242.4" height="186.5"/>
+                  <g>
+                    <defs>
+                      <rect id="SVGID_00000054947255610879406440000017958927722316990860_" x="42.1" y="9.8" width="222.6" height="172.8"/>
+                    </defs>
+                    <clipPath id="SVGID_00000132089401144538077940000002837207225939604109_">
+                      <use xlink:href="#SVGID_00000054947255610879406440000017958927722316990860_"  style="overflow:visible;"/>
+                    </clipPath>
+                    <g style="clip-path:url(#SVGID_00000132089401144538077940000002837207225939604109_);">
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="-15.6" x2="297.3" y2="-15.6"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="1.7" x2="297.3" y2="1.7"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="19.1" x2="297.3" y2="19.1"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="36.4" x2="297.3" y2="36.4"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="53.7" x2="297.3" y2="53.7"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="71.1" x2="297.3" y2="71.1"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="88.4" x2="297.3" y2="88.4"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="105.8" x2="297.3" y2="105.8"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="123.1" x2="297.3" y2="123.1"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="140.4" x2="297.3" y2="140.4"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="157.8" x2="297.3" y2="157.8"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="175.1" x2="297.3" y2="175.1"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="192.4" x2="297.3" y2="192.4"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="209.8" x2="297.3" y2="209.8"/>
+                      <line class="s7_max_ultra_stt1" x1="6.9" y1="227.1" x2="297.3" y2="227.1"/>
+                    </g>
+                  </g>
+                  <circle class="s7_max_ultra_stt5" cx="153.4" cy="151.3" r="73.6"/>
+                  <path class="s7_max_ultra_stt6" d="M79.8,151.3l19.7-14c3.4-2.4,7.6-3.8,11.8-3.8h42.1"/>
+                  <path class="s7_max_ultra_stt6" d="M227,151.3l-19.7-14c-3.4-2.4-7.5-3.8-11.8-3.8h-42.1"/>
+                  <circle class="s7_max_ultra_stt7" cx="153.4" cy="132.6" r="18.6"/>
+                  <path class="s7_max_ultra_stt6" d="M138.3,223.3l5.3-8.8c1.1-1.9,3.1-3,5.3-3h4.5"/>
+                  <path class="s7_max_ultra_stt6" d="M167.1,223.3l-5.3-8.8c-1.1-1.9-3.1-3-5.3-3H152"/>
+                  <path class="s7_max_ultra_stt7" d="M153.4,90c-8.9,0-16.2,2.6-16.2,2.6l1,1.6c1.1,1.8,3.2,2.7,5.3,2.2c1.4-0.3,3.1-0.5,4.7-0.7
+                    c3.4-0.4,6.9-0.4,10.4,0c1.6,0.2,3.3,0.4,4.7,0.7c2.1,0.4,4.2-0.5,5.3-2.2l1-1.6C169.6,92.6,162.3,90,153.4,90z"/>
+                  <g>
+                    <g>
+                      <path class="s7_max_ultra_stt8" d="M196.4,62.5c-0.8,0-1.5-0.2-2.2-0.7c-10-6.6-24.9-10.4-40.8-10.4s-30.8,3.8-40.8,10.4
+                        c-0.7,0.4-1.4,0.7-2.2,0.7c-1.4,0-2.6-0.7-3.4-1.8c-1.2-1.9-0.7-4.4,1.1-5.6c11.3-7.5,27.8-11.7,45.3-11.7s34,4.3,45.3,11.8
+                        c0.9,0.6,1.5,1.5,1.7,2.6s0,2.1-0.6,3C199.1,61.8,197.8,62.5,196.4,62.5z"/>
+                      <path class="s7_max_ultra_stt9" d="M153.4,44.8c17.2,0,33.4,4.2,44.5,11.5c0.6,0.4,1,0.9,1.1,1.6c0.1,0.7,0,1.3-0.4,1.9
+                        c-0.5,0.7-1.3,1.1-2.1,1.1c-0.5,0-1-0.1-1.4-0.4c-10.3-6.8-25.5-10.7-41.7-10.7s-31.4,3.9-41.7,10.7c-0.4,0.3-0.9,0.4-1.4,0.4
+                        c-0.9,0-1.7-0.4-2.1-1.1c-0.8-1.2-0.4-2.8,0.7-3.5C120,49,136.2,44.8,153.4,44.8 M153.4,41.8c-17.7,0-34.5,4.4-46.1,12
+                        c-2.6,1.7-3.3,5.1-1.6,7.7c1.1,1.6,2.8,2.5,4.6,2.5c1.1,0,2.1-0.3,3-0.9c9.8-6.5,24.4-10.2,40-10.2s30.2,3.7,40,10.2
+                        c0.9,0.6,2,0.9,3,0.9c1.8,0,3.6-0.9,4.6-2.5c1.7-2.6,1-6-1.6-7.7C187.9,46.2,171.1,41.8,153.4,41.8L153.4,41.8z"/>
+                    </g>
+                  </g>
+                  <g>
+                    <g>
+                      <path class="s7_max_ultra_stt8" d="M208.7,38.8c-0.8,0-1.5-0.2-2.2-0.7c-13.1-8.6-32.5-13.6-53.1-13.6s-40.1,4.9-53.1,13.6
+                        c-0.7,0.4-1.4,0.7-2.2,0.7c-1.4,0-2.6-0.7-3.4-1.8c-1.2-1.9-0.7-4.4,1.1-5.6c14.4-9.5,35.4-14.9,57.6-14.9s43.2,5.4,57.6,14.9
+                        c0.9,0.6,1.5,1.5,1.7,2.6s0,2.1-0.6,3C211.4,38.2,210.1,38.8,208.7,38.8z"/>
+                      <path class="s7_max_ultra_stt9" d="M153.4,18c21.9,0,42.6,5.4,56.8,14.7c0.6,0.4,1,0.9,1.1,1.6c0.1,0.7,0,1.3-0.4,1.9c-0.5,0.7-1.3,1.1-2.1,1.1
+                        c-0.5,0-1-0.1-1.4-0.4c-13.3-8.8-33-13.8-54-13.8s-40.6,5-54,13.8c-0.4,0.3-0.9,0.4-1.4,0.4c-0.9,0-1.7-0.4-2.1-1.1
+                        c-0.8-1.2-0.4-2.8,0.7-3.5C110.8,23.4,131.4,18,153.4,18 M153.4,15c-22.5,0-43.8,5.5-58.4,15.2c-2.6,1.7-3.3,5.1-1.6,7.7
+                        c1.1,1.6,2.8,2.5,4.6,2.5c1.1,0,2.1-0.3,3-0.9c12.9-8.5,31.9-13.3,52.3-13.3s39.5,4.9,52.3,13.3c0.9,0.6,2,0.9,3,0.9
+                        c1.8,0,3.6-0.9,4.6-2.5c1.7-2.6,1-6-1.6-7.7C197.2,20.5,175.9,15,153.4,15L153.4,15z"/>
+                    </g>
+                  </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="s7_max_ultra_sv-slider">
+            <div class="s7_max_ultra_sv-slider-item s7_max_ultra_sv-slider-item1" data-item="1"></div>
+            <div class="s7_max_ultra_sv-slider-item s7_max_ultra_sv-slider-item2" data-item="2"></div>
+          </div> -->
+        </div>
+
+      </div>
+    </section>
+    <!-- section-seventh end -->
+
+    <!-- section-eighth start -->
+    <section data-section="8" class="s7_max_ultra_section s7_max_ultra_section-eighth">
+      <div class="s7_max_ultra_stickybox s7_max_ultra_EQ-PC">
+        <div class="s7_max_ultra_se-box">
+          <div class="s7_max_ultra_se-title s7_max_ultra_item1">{{ 's7maxultra.section-eighth.title' | t }} </div>
+          <div class="s7_max_ultra_se-subtitle-wrapper s7_max_ultra_item2">
+            <span class="s7_max_ultra_se-subtitle">{{ 's7maxultra.section-eighth.subtitle1' | t }}</span>
+          </div>
+          <div class="s7_max_ultra_se-subtitle-wrapper s7_max_ultra_item2">
+            <span class="s7_max_ultra_se-subtitle">{{ 's7maxultra.section-eighth.subtitle2' | t }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-eighth end -->
+
+    <!-- section-ninth start -->
+    <section data-section="9" class="s7_max_ultra_section s7_max_ultra_section-ninth">
+      <div class="s7_max_ultra_stickybox">
+        <div class="s7_max_ultra_se-box s7_max_ultra_EQ-MOB">
+          <div class="s7_max_ultra_se-title s7_max_ultra_item1">{{ 's7maxultra.section-eighth.title' | t }} </div>
+          <div class="s7_max_ultra_se-subtitle-wrapper s7_max_ultra_item2">
+            <span class="s7_max_ultra_se-subtitle">{{ 's7maxultra.section-eighth.subtitle1' | t }}</span>
+          </div>
+          <div class="s7_max_ultra_se-subtitle-wrapper s7_max_ultra_item2">
+            <span class="s7_max_ultra_se-subtitle">{{ 's7maxultra.section-eighth.subtitle2' | t }}</span>
+          </div>
+        </div>
+        <div class="s7_max_ultra_ninth-box">
+          <div class="s7_max_ultra_ninth-virtual">
+            <canvas id="s9Canvas"></canvas>
+          </div>
+          <div class="s7_max_ultra_ninth-real">
+            <img src="{{ 's7_max_ultra_section9_real.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            <div class="s7_max_ultra_ninth-real-bg s7_max_ultra_EQ-PC"></div>
+          </div>
+          <div class="s7_max_ultra_ninth-ct">
+            <div class="s7_max_ultra_ninth-ct-des">{{ 's7maxultra.section-ninth.des' | t }}</div> 
+            <div class="s7_max_ultra_ninth-ct-right">
+              <div class="s7_max_ultra_ninth-ct-tuv">
+                <div class="s7_max_ultra_ninth-ct-tuv-img">
+                  <img src="{{ 's7_max_ultra_tuv1.png' | file_img_url: 'master' }}" alt="Q7-Max">
+                </div>
+                <div class="s7_max_ultra_ninth-ct-tuv-img">
+                  <img src="{{ 's7_max_ultra_tuv2.png' | file_img_url: 'master' }}" alt="Q7-Max">
+                </div>
+              </div>
+              <div class="s7_max_ultra_ninth-ct-area">
+                <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section9_area.png' | file_img_url: 'master' }}" alt="Q7-Max">
+                <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section9_area_mob.png' | file_img_url: 'master' }}" alt="Q7-Max">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-ninth end -->
+
+    <!-- section-tenth start -->
+    <section data-section="10" class="s7_max_ultra_section s7_max_ultra_section-tenth">
+      <div class="s7_max_ultra_stickybox">
+        <div class="s7_max_ultra_tenth-box">
+          <div class="s7_max_ultra_tenth-title-wrapper s7_max_ultra_item1">
+            <span class="s7_max_ultra_tenth-title">{{ 's7maxultra.section-tenth.title' | t }}</span>
+          </div>
+          <div class="s7_max_ultra_tenth-subtitle s7_max_ultra_item4">
+            {{ 's7maxultra.section-tenth.subtitle' | t }}
+            <div class="s7_max_ultra_tenth-robot s7_max_ultra_item2">
+              <img src="{{ 's7_max_ultra_section10_robot.gif' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+          </div>
+          <div class="s7_max_ultra_tenth-des s7_max_ultra_item3">{{ 's7maxultra.section-tenth.des' | t }}</div>
+        </div>
+      </div>
+    </section>
+    <!-- section-tenth end -->
+
+    <!-- section-eleventh start -->
+    <section data-section="11" class="s7_max_ultra_section s7_max_ultra_section-eleventh">
+      <div class="s7_max_ultra_eleventh-list">
+        <div class="s7_max_ultra_eleventh-item">
+          <div class="s7_max_ultra_eleventh-item-banner s7_max_ultra_item1">
+            <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section10_banner_1.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section10_banner_1_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+          </div>
+          <div class="s7_max_ultra_eleventh-item-ct">
+            <div class="s7_max_ultra_eleventh-item-icon s7_max_ultra_item2">
+              <svg version="1.1" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 266.57 266.57"
+                overflow="visible" xml:space="preserve">
+                <path fill="#DB676D" d="M133.29,0H0v215.66l128.28-0.04v50.92l138.29,0.04V0H133.29z M138.28,256.54v-38.68
+	c0-0.02,0.01-0.04,0.01-0.06v-76.75c0-2.76-2.24-5-5-5c-2.76,0-5,2.24-5,5v64.56c0,0,0,0-0.01,0l0,0L10,205.65V10h118.29v61.9
+	c0,2.76,2.24,5,5,5h20.73c2.76,0,5-2.24,5-5s-2.24-5-5-5h-15.73V10h118.29v55.86H207.5c-2.76,0-5,2.24-5,5s2.24,5,5,5h49.08v180.71
+	L138.28,256.54z" />
+              </svg>
+            </div>
+            <div class="s7_max_ultra_eleventh-item-text s7_max_ultra_item3">
+              <div class="s7_max_ultra_eleventh-item-title">{{ 's7maxultra.section-eleventh.title1' | t }}</div>
+              <div class="s7_max_ultra_eleventh-item-des">{{ 's7maxultra.section-eleventh.des1' | t }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="s7_max_ultra_eleventh-item">
+          <div class="s7_max_ultra_eleventh-item-banner s7_max_ultra_item4">
+            <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section10_banner_2.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section10_banner_2_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+          </div>
+          <div class="s7_max_ultra_eleventh-item-ct">
+            <div class="s7_max_ultra_eleventh-item-icon s7_max_ultra_item5">
+              <svg version="1.1" id="隔离模式" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                x="0px" y="0px" viewBox="0 0 315.8 315.8" style="enable-background:new 0 0 315.8 315.8;"
+                xml:space="preserve">
+                <g>
+                  <g>
+                    <g>
+                      <circle class="s7_max_ultra_st0" cx="157.9" cy="157.9" r="72.5" />
+                      <circle class="s7_max_ultra_st0" cx="157.9" cy="157.9" r="111.6" />
+                      <line class="s7_max_ultra_st1" x1="157.9" y1="5" x2="157.9" y2="41" />
+                      <line class="s7_max_ultra_st1" x1="157.9" y1="310.8" x2="157.9" y2="274.8" />
+                      <line class="s7_max_ultra_st1" x1="5" y1="157.9" x2="41" y2="157.9" />
+                      <line class="s7_max_ultra_st1" x1="310.8" y1="157.9" x2="274.8" y2="157.9" />
+                    </g>
+                    <path class="s7_max_ultra_st2" d="M185.6,177.3l-0.9-0.9l-18.5-18.6l-4.3,4.3l14.3,14.3h-36.6l37.6-37.1l0.7-0.7c1.9-1.9,0.6-5.1-2.1-5.1h-33.2
+			l-5.5,5.4c-0.1,0.1-0.1,0.4,0.2,0.4h31.3l-37.6,37.1l-0.9,0.9c-1.9,1.9-0.6,5.1,2.1,5.1h1.2c3,0,45.2,0,48.7,0h1.3
+			C186.2,182.4,187.5,179.2,185.6,177.3z" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="s7_max_ultra_eleventh-item-text s7_max_ultra_item6">
+              <div class="s7_max_ultra_eleventh-item-title">{{ 's7maxultra.section-eleventh.title2' | t }}</div>
+              <div class="s7_max_ultra_eleventh-item-des">{{ 's7maxultra.section-eleventh.des2' | t }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="s7_max_ultra_eleventh-item">
+          <div class="s7_max_ultra_eleventh-item-banner s7_max_ultra_item7">
+            <img class="s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section10_banner_3.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            <img class="s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section10_banner_3_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+          </div>
+          <div class="s7_max_ultra_eleventh-item-ct">
+            <div class="s7_max_ultra_eleventh-item-icon s7_max_ultra_item8">
+              <svg version="1.1" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 278.14 238.24"
+                overflow="visible" xml:space="preserve">
+                <g>
+
+                  <polygon fill="none" stroke="#DB676D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-miterlimit="10" points="
+		273.14,67.11 138.3,129.22 5,67.11 139.07,5 	" />
+
+                  <line fill="none" stroke="#DB676D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-miterlimit="10" x1="125.7" y1="51.19" x2="216.85" y2="93.04" />
+
+                  <line fill="none" stroke="#DB676D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-miterlimit="10" x1="82.34" y1="31.28" x2="99.76" y2="39.28" />
+
+                  <polyline fill="none" stroke="#DB676D" stroke-width="10" stroke-linecap="round"
+                    stroke-linejoin="round" stroke-miterlimit="10" points="
+		216.85,93.04 273.14,119.12 138.3,181.23 5,119.12 60.97,93.19 	" />
+
+                  <polyline fill="none" stroke="#DB676D" stroke-width="10" stroke-linecap="round"
+                    stroke-linejoin="round" stroke-miterlimit="10" points="
+		216.85,145.05 273.14,171.13 138.3,233.24 5,171.13 60.97,145.2 	" />
+
+                  <line fill="none" stroke="#DB676D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-miterlimit="10" x1="95.17" y1="86.02" x2="142.34" y2="61.49" />
+                </g>
+              </svg>
+            </div>
+            <div class="s7_max_ultra_eleventh-item-text s7_max_ultra_item9">
+              <div class="s7_max_ultra_eleventh-item-title">{{ 's7maxultra.section-eleventh.title3' | t }}</div>
+              <div class="s7_max_ultra_eleventh-item-des">{{ 's7maxultra.section-eleventh.des3' | t }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-eleventh end -->
+
+    <!-- section-twelfth start -->
+    <section data-section="12" class="s7_max_ultra_section s7_max_ultra_section-twelfth">
+      <p class="s7_max_ultra_twelfth-title-wrapper s7_max_ultra_item1">
+        <span class="s7_max_ultra_twelfth-title">{{ 's7maxultra.section-twelfth.title' | t }}</span>
+      </p>
+      <p class="s7_max_ultra_twelfth-subtitle s7_max_ultra_item2">{{ 's7maxultra.section-twelfth.subtitle' | t }}</p>
+      <div class="s7_max_ultra_stickybox s7_max_ultra_EQ-PC">
+        <div class="s7_max_ultra_twelfth-swiper">
+          <div class="s7_max_ultra_twelfth-swiper-left">
+            <ul class="s7_max_ultra_twelfth-phone-list">
+              <li class="s7_max_ultra_twelfth-phone-list-item s7_max_ultra_phone1">
+                <img class="s7_max_ultra_twelfth-phone-list-item-img" src="{{ 's7_max_ultra_section12_phone_4.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+              </li>
+              <li class="s7_max_ultra_twelfth-phone-list-item s7_max_ultra_phone2">
+                <img class="s7_max_ultra_twelfth-phone-list-item-img" src="{{ 's7_max_ultra_section12_phone_3.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+              </li>
+              <li class="s7_max_ultra_twelfth-phone-list-item s7_max_ultra_phone3">
+                <img class="s7_max_ultra_twelfth-phone-list-item-img" src="{{ 's7_max_ultra_section12_phone_2.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+              </li>
+              <li class="s7_max_ultra_twelfth-phone-list-item s7_max_ultra_phone4">
+                <img class="s7_max_ultra_twelfth-phone-list-item-img" src="{{ 's7_max_ultra_section12_phone_1.png' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+              </li>
+            </ul>
+          </div>
+          <div class="s7_max_ultra_twelfth-swiper-right">
+            <ul class="s7_max_ultra_twelfth-banner-list">
+              <li class="s7_max_ultra_twelfth-banner-list-item s7_max_ultra_banner1">
+                <img class="s7_max_ultra_twelfth-banner-list-item-img" src="{{ 's7_max_ultra_section12_banner_1.jpg' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+              </li>
+              <li class="s7_max_ultra_twelfth-banner-list-item s7_max_ultra_banner2">
+                <img class="s7_max_ultra_twelfth-banner-list-item-img" src="{{ 's7_max_ultra_section12_banner_2.jpg' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+              </li>
+              <li class="s7_max_ultra_twelfth-banner-list-item s7_max_ultra_banner3">
+                <img class="s7_max_ultra_twelfth-banner-list-item-img" src="{{ 's7_max_ultra_section12_banner_3.jpg' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+              </li>
+              <li class="s7_max_ultra_twelfth-banner-list-item s7_max_ultra_banner4">
+                <img class="s7_max_ultra_twelfth-banner-list-item-img" src="{{ 's7_max_ultra_section12_banner_4.jpg' | file_img_url: 'master' }}"
+                  alt="Q7-Max">
+              </li>
+            </ul>
+          </div>
+          <div class="s7_max_ultra_twelfth-swiper-slider">
+            <div class="s7_max_ultra_twelfth-swiper-slider-left s7_max_ultra_left">
+              <img src="{{ 's7_max_ultra_section12_slider_left.png' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+            <div class="s7_max_ultra_twelfth-swiper-slider-right s7_max_ultra_right">
+              <img src="{{ 's7_max_ultra_section12_slider_right.png' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div>
+          </div>
+        </div>
+        <div class="s7_max_ultra_twelfth-text">
+          <ul class="s7_max_ultra_twelfth-text-title">
+            <li class="s7_max_ultra_twelfth-text-title-item s7_max_ultra_twelfth-text-title-item1 s7_max_ultra_title1">{{ 's7maxultra.section-twelfth.item1.title' | t }}</li>
+            <li class="s7_max_ultra_twelfth-text-title-item s7_max_ultra_twelfth-text-title-item2 s7_max_ultra_title2">{{ 's7maxultra.section-twelfth.item2.title' | t }}</li>
+            <li class="s7_max_ultra_twelfth-text-title-item s7_max_ultra_twelfth-text-title-item3 s7_max_ultra_title3">{{ 's7maxultra.section-twelfth.item3.title' | t }}</li>
+            <li class="s7_max_ultra_twelfth-text-title-item s7_max_ultra_twelfth-text-title-item4 s7_max_ultra_title4">{{ 's7maxultra.section-twelfth.item4.title' | t }}</li>
+          </ul>
+          <ul class="s7_max_ultra_twelfth-text-des">
+            <li class="s7_max_ultra_twelfth-text-des-item s7_max_ultra_twelfth-text-des-item1 s7_max_ultra_des1">
+              <p class="s7_max_ultra_twelfth-text-des-item-title">{{ 's7maxultra.section-twelfth.item1.des' | t }}</p>
+              <!-- <p class="s7_max_ultra_twelfth-text-des-item-tips">{{ 's7maxultra.section-twelfth.item1.tips' | t }}</p> -->
+            </li>
+            <li class="s7_max_ultra_twelfth-text-des-item s7_max_ultra_twelfth-text-des-item2 s7_max_ultra_des2">
+              <p class="s7_max_ultra_twelfth-text-des-item-title">{{ 's7maxultra.section-twelfth.item2.des' | t }}</p>
+              <p class="s7_max_ultra_twelfth-text-des-item-tips"></p>
+            </li>
+            <li class="s7_max_ultra_twelfth-text-des-item s7_max_ultra_twelfth-text-des-item3 s7_max_ultra_des3">
+              <p class="s7_max_ultra_twelfth-text-des-item-title">{{ 's7maxultra.section-twelfth.item3.des' | t }}</p>
+              <p class="s7_max_ultra_twelfth-text-des-item-tips"></p>
+            </li>
+            <li class="s7_max_ultra_twelfth-text-des-item s7_max_ultra_twelfth-text-des-item4 s7_max_ultra_des4">
+              <p class="s7_max_ultra_twelfth-text-des-item-title">{{ 's7maxultra.section-twelfth.item4.des' | t }}</p>
+              <p class="s7_max_ultra_twelfth-text-des-item-tips"></p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="s7_max_ultra_EQ-MOB">
+        <div class="s7_max_ultra_twelfth-list">
+          <div class="s7_max_ultra_twelfth-list-item">
+            <div class="s7_max_ultra_twelfth-list-img s7_max_ultra_item3">
+              <div class="s7_max_ultra_twelfth-list-img-phone">
+                <img src="{{ 's7_max_ultra_section12_phone_1_mob.png' | file_img_url: 'master' }}" alt="Q7-Max">
+              </div>
+              <div class="s7_max_ultra_twelfth-list-img-banner">
+                <img src="{{ 's7_max_ultra_section12_banner_1_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              </div>
+            </div>
+            <div class="s7_max_ultra_twelfth-list-title s7_max_ultra_item4">{{ 's7maxultra.section-twelfth.item1.title' | t }}</div>
+            <div class="s7_max_ultra_twelfth-list-des s7_max_ultra_item5">{{ 's7maxultra.section-twelfth.item1.des' | t }}</div>
+            <!-- <div class="s7_max_ultra_twelfth-list-tips">{{ 's7maxultra.section-twelfth.item1.tips' | t }}</div> -->
+          </div>
+          <div class="s7_max_ultra_twelfth-list-item">
+            <div class="s7_max_ultra_twelfth-list-img s7_max_ultra_item6">
+              <div class="s7_max_ultra_twelfth-list-img-phone">
+                <img src="{{ 's7_max_ultra_section12_phone_2_mob.png' | file_img_url: 'master' }}" alt="Q7-Max">
+              </div>
+              <div class="s7_max_ultra_twelfth-list-img-banner">
+                <img src="{{ 's7_max_ultra_section12_banner_2_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              </div>
+            </div>
+            <div class="s7_max_ultra_twelfth-list-title s7_max_ultra_item7">{{ 's7maxultra.section-twelfth.item2.title' | t }}</div>
+            <div class="s7_max_ultra_twelfth-list-des s7_max_ultra_item8">{{ 's7maxultra.section-twelfth.item2.des' | t }}</div>
+            <div class="s7_max_ultra_twelfth-list-tips"></div>
+          </div>
+          <div class="s7_max_ultra_twelfth-list-item">
+            <div class="s7_max_ultra_twelfth-list-img s7_max_ultra_item9">
+              <div class="s7_max_ultra_twelfth-list-img-phone">
+                <img src="{{ 's7_max_ultra_section12_phone_3_mob.png' | file_img_url: 'master' }}" alt="Q7-Max">
+              </div>
+              <div class="s7_max_ultra_twelfth-list-img-banner">
+                <img src="{{ 's7_max_ultra_section12_banner_3_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              </div>
+            </div>
+            <div class="s7_max_ultra_twelfth-list-title s7_max_ultra_item10">{{ 's7maxultra.section-twelfth.item3.title' | t }}</div>
+            <div class="s7_max_ultra_twelfth-list-des s7_max_ultra_item11">{{ 's7maxultra.section-twelfth.item3.des' | t }}</div>
+            <div class="s7_max_ultra_twelfth-list-tips"></div>
+          </div>
+          <div class="s7_max_ultra_twelfth-list-item">
+            <div class="s7_max_ultra_twelfth-list-img s7_max_ultra_item12">
+              <div class="s7_max_ultra_twelfth-list-img-phone">
+                <img src="{{ 's7_max_ultra_section12_phone_4_mob.png' | file_img_url: 'master' }}" alt="Q7-Max">
+              </div>
+              <div class="s7_max_ultra_twelfth-list-img-banner">
+                <img src="{{ 's7_max_ultra_section12_banner_4_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+              </div>
+            </div>
+            <div class="s7_max_ultra_twelfth-list-title s7_max_ultra_item13">{{ 's7maxultra.section-twelfth.item4.title' | t }}</div>
+            <div class="s7_max_ultra_twelfth-list-des s7_max_ultra_item14">{{ 's7maxultra.section-twelfth.item4.des' | t }}</div>
+            <div class="s7_max_ultra_twelfth-list-tips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-twelfth end -->
+
+    <!-- section-thirteenth start -->
+    <section data-section="13" class="s7_max_ultra_section s7_max_ultra_section-thirteenth">
+      <p class="s7_max_ultra_thirteenth-title-wrapper s7_max_ultra_item1">
+        <span class="s7_max_ultra_thirteenth-title">{{ 's7maxultra.section-thirteenth.title' | t }}</span>
+      </p>
+      <p class="s7_max_ultra_thirteenth-subtitle s7_max_ultra_item1">{{ 's7maxultra.section-thirteenth.subtitle' | t }}</p>
+      <!-- <p class="s7_max_ultra_thirteenth-des s7_max_ultra_item2">Q10 Ultra is jam-packed with new and improved features that make cleaning a
+        breeze.</p> -->
+      <div class="s7_max_ultra_thirteenth-selling">
+        <div class="s7_max_ultra_thirteenth-selling-item s7_max_ultra_thirteenth-selling-item-1 s7_max_ultra_item3">
+          <img class="s7_max_ultra_thirteenth-selling-item-img s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section13_selling_1.jpg' | file_img_url: 'master' }}"
+            alt="Q7-Max">
+          <img class="s7_max_ultra_thirteenth-selling-item-img s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section13_selling_1_mob.jpg' | file_img_url: 'master' }}"
+            alt="Q7-Max">
+          <p class="s7_max_ultra_thirteenth-selling-item-title">{{ 's7maxultra.section-thirteenth.item1.title' | t }}</p>
+          <p class="s7_max_ultra_thirteenth-selling-item-des">{{ 's7maxultra.section-thirteenth.item1.des_html' | t }}</p>
+        </div>
+        <div>
+          <div class="s7_max_ultra_thirteenth-selling-item s7_max_ultra_thirteenth-selling-item-2 s7_max_ultra_item4">
+            <img class="s7_max_ultra_thirteenth-selling-item-img s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section13_selling_2.jpg' | file_img_url: 'master' }}"
+            alt="Q7-Max">
+            <img class="s7_max_ultra_thirteenth-selling-item-img s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section13_selling_2_mob.jpg' | file_img_url: 'master' }}"
+            alt="Q7-Max">
+            <p class="s7_max_ultra_thirteenth-selling-item-title">{{ 's7maxultra.section-thirteenth.item2.title' | t }}</p>
+            <p class="s7_max_ultra_thirteenth-selling-item-des">{{ 's7maxultra.section-thirteenth.item2.des_html' | t }}</p>
+          </div>
+          <div class="s7_max_ultra_thirteenth-selling-item s7_max_ultra_thirteenth-selling-item-3 s7_max_ultra_item5">
+            <img class="s7_max_ultra_thirteenth-selling-item-img s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section13_selling_3.jpg' | file_img_url: 'master' }}"
+            alt="Q7-Max">
+            <img class="s7_max_ultra_thirteenth-selling-item-img s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section13_selling_3_mob.jpg' | file_img_url: 'master' }}"
+            alt="Q7-Max">
+            <p class="s7_max_ultra_thirteenth-selling-item-title">{{ 's7maxultra.section-thirteenth.item3.title' | t }}</p>
+            <p class="s7_max_ultra_thirteenth-selling-item-des">{{ 's7maxultra.section-thirteenth.item3.des_html' | t }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-thirteenth end -->
+
+
+    <!-- section-fourteenth start -->
+    <section data-section="14" class="s7_max_ultra_section s7_max_ultra_section-fourteenth">
+      <div class="s7_max_ultra_stickybox">
+        <div class="s7_max_ultra_fourteenth-voice">
+          <div class="s7_max_ultra_fourteenth-voice-banner">
+            <img class="s7_max_ultra_item1 s7_max_ultra_EQ-PC" src="{{ 's7_max_ultra_section13_voice_banner.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            <img class="s7_max_ultra_item1 s7_max_ultra_EQ-MOB" src="{{ 's7_max_ultra_section13_voice_banner_mob.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+            <div class="s7_max_ultra_fourteenth-voice-talk s7_max_ultra_item4">{{ 's7maxultra.section-fourteenth.talk' | t }}</div>
+          </div>
+          <div class="s7_max_ultra_fourteenth-voice-text">
+            <div class="s7_max_ultra_fourteenth-voice-text-title s7_max_ultra_item2">{{ 's7maxultra.section-fourteenth.title' | t }}</div>
+            <div class="s7_max_ultra_fourteenth-voice-text-des s7_max_ultra_item3">{{ 's7maxultra.section-fourteenth.des' | t }}</div>
+            <!-- <div class="s7_max_ultra_fourteenth-voice-text-platform s7_max_ultra_item3">
+              <img class="s7_max_ultra_fourteenth-voice-text-platform-1"
+                src="{{ 's7_max_ultra_section13_voice_platform_1.png' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_fourteenth-voice-text-platform-2"
+                src="{{ 's7_max_ultra_section13_voice_platform_2.png' | file_img_url: 'master' }}" alt="Q7-Max">
+              <img class="s7_max_ultra_fourteenth-voice-text-platform-3"
+                src="{{ 's7_max_ultra_section13_voice_platform_3.png' | file_img_url: 'master' }}" alt="Q7-Max">
+            </div> -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- section-fourteenth end -->
+
+    <!-- 相册 start -->
+    <section data-section="15" class="s7_max_ultra_section s7_max_ultra_section-fifteenth">
+      <div class="s7_max_ultra_stickybox">
+        <div class="s7_max_ultra_title s7_max_ultra_p-subtitle">{{ 's7maxultra.section-fifteenth.title' | t }}</div>
+        <div class="s7_max_ultra_movebox">
+          <div class="s7_max_ultra_rolling-box s7_max_ultra_roll1">
+            <div class="s7_max_ultra_rolling-box-wrapper swiper" id="qswiper20">
+              <ul class="s7_max_ultra_cont swiper-wrapper">
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="1">
+                  <picture>
+                    <source
+                      srcset="{{ 's7_max_ultra_pic_1.jpg' | file_img_url: 'master' }}, {{ 's7_max_ultra_pic_1.jpg' | file_img_url: 'master' }} 2x"
+                      media="(min-width:0px)" loading="lazy">
+                    <img src="{{ 's7_max_ultra_pic_1.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="2">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_2.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="3">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_3.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="4">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_4.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="5">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_5.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="6">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_6.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="7">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_7.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="s7_max_ultra_rolling-box s7_max_ultra_roll2">
+            <div class="s7_max_ultra_rolling-box-wrapper swiper" id="qswiper20-1">
+              <ul class="s7_max_ultra_cont s7_max_ultra_ swiper-wrapper">
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="8">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_8.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="9">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_9.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="10">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_10.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="11">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_11.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="12">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_12.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="13">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_13.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="14">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_14.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7_max_ultra_item-box swiper-slide" data-id="15">
+                  <picture>
+                    <img src="{{ 's7_max_ultra_pic_15.jpg' | file_img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s7_max_ultra_pictureDisplay">
+          <div class="s7_max_ultra_albumContent">
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+    <!-- 相册 end -->
+
+    <!-- footer menu start -->
+    <section data-section="16" class="s7_max_ultra_section s7_max_ultra_section-sixteenth">
+      <div class="s7_max_ultra_sixteenth-menu">
+        <div class="s7_max_ultra_sixteenth-menu-item-wrapper">
+          <div class="s7_max_ultra_sixteenth-menu-item">
+            <div class="s7_max_ultra_sixteenth-menu-item-img">
+              <svg class="s7_max_ultra_svg1" version="1.1" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 46.9 63.51" overflow="visible"
+                xml:space="preserve">
+                <path fill="none" stroke="#DB2D30" stroke-width="4" stroke-miterlimit="10" d="M28.3,8.85c2.24,0.67,4.38,1.92,6.16,3.71
+                  c1.67,1.69,2.88,3.71,3.58,5.87" />
+                <path fill="none" stroke="#DB2D30" stroke-width="4" stroke-miterlimit="10" d="M31.08,1.91c3.21,0.98,6.26,2.76,8.8,5.33
+                  C42.29,9.67,44,12.53,45,15.6" />
+                <path fill="none" stroke="#000000" stroke-width="4" stroke-miterlimit="10" d="M26.9,17.86H4c-1.1,0-2,0.9-2,2v39.65
+                  c0,1.1,0.9,2,2,2h22.9c1.1,0,2-0.9,2-2V19.86C28.9,18.75,28.01,17.86,26.9,17.86z" />
+                <path
+                  d="M15.45,57.16c1.85,0,3.35-1.51,3.35-3.37s-1.5-3.37-3.35-3.37s-3.35,1.51-3.35,3.37S13.6,57.16,15.45,57.16z" />
+                <path fill="none" stroke="#000000" stroke-width="4" stroke-miterlimit="10" d="M2,46.78h26.9" />
+              </svg>
+            </div>
+            <p>{{ 's7maxultra.section-sixteenth.item1' | t }}</p>
+          </div>
+        </div>
+
+        <div class="s7_max_ultra_sixteenth-menu-item-wrapper">
+          <div class="s7_max_ultra_sixteenth-menu-item">
+            <div class="s7_max_ultra_sixteenth-menu-item-img">
+              <svg class="s7_max_ultra_svg2" version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 57.2 48"
+                style="enable-background:new 0 0 57.2 48;" xml:space="preserve">
+                <path class="s7_max_ultra_st0" d="M26.4,44.1H0.2v3.6h26.2V44.1z" />
+                <path class="s7_max_ultra_st0" d="M22,33H9.4c-1.2,0-2.4-0.2-3.6-0.7c-1.1-0.5-2.2-1.1-3-2c-0.9-0.8-1.6-1.9-2-3C0.2,26.3,0,25.1,0,23.9
+	c0-1.2,0.2-2.4,0.7-3.5c0.5-1.1,1.2-2.1,2-3c0.9-0.8,1.9-1.5,3-2s2.4-0.7,3.6-0.7h30.4c0.7,0,1.5-0.1,2.1-0.4s1.3-0.7,1.8-1.2
+	c0.5-0.5,0.9-1.1,1.2-1.8c0.3-0.7,0.4-1.4,0.4-2.1S45.1,7.7,44.9,7c-0.3-0.7-0.7-1.3-1.2-1.8c-0.5-0.5-1.1-0.9-1.8-1.2
+	s-1.4-0.4-2.1-0.4H0.2V0h39.6c2.4,0,4.8,1,6.5,2.7c1.7,1.7,2.7,4,2.7,6.5s-1,4.8-2.7,6.5c-1.7,1.7-4.1,2.7-6.5,2.7H9.4
+	c-1.5,0-2.9,0.6-3.9,1.6c-1,1-1.6,2.4-1.6,3.9s0.6,2.9,1.6,3.9s2.4,1.6,3.9,1.6H22L22,33L22,33z" />
+                <path class="s7_max_ultra_st1" d="M40.9,48c-3.2,0-6.2-1.2-8.6-3.3c-2.4-2.1-3.9-5-4.3-8.1l-2.5-2.5l7.4-7.4c0,0,0.1-0.1,0.2-0.1
+	c0.1,0,0.1,0,0.2,0s0.1,0.1,0.1,0.1c0,0.1,0,0.1,0,0.2l-1.5,5.5c-0.5,1.8-0.4,3.6,0.1,5.4c0.6,1.7,1.6,3.3,3.1,4.4s3.2,1.8,5,2
+	s3.7-0.2,5.3-1l1.7,3.2C45.1,47.5,43,48,40.9,48z" />
+                <path class="s7_max_ultra_st1" d="M50.6,41.8c0,0-0.1,0.1-0.2,0.1c-0.1,0-0.1,0-0.2,0s-0.1-0.1-0.1-0.1s0-0.1,0-0.2l0.7-4.7
+	c0.3-1.7,0.1-3.4-0.6-5c-0.7-1.6-1.7-3-3.1-4s-3-1.7-4.7-1.8c-1.7-0.2-3.4,0.1-5,0.8l-1.5-3.3c1.8-0.8,3.8-1.3,5.8-1.2
+	s3.9,0.5,5.7,1.4c1.8,0.9,3.3,2.2,4.5,3.8c1.2,1.6,2,3.4,2.4,5.3l0.3-0.3l2.6,2.6L50.6,41.8z" />
+              </svg>
+            </div>
+            <p>{{ 's7maxultra.section-sixteenth.item2' | t }}</p>
+          </div>
+        </div>
+        <div class="s7_max_ultra_sixteenth-menu-item-wrapper">
+          <div class="s7_max_ultra_sixteenth-menu-item">
+            <div class="s7_max_ultra_sixteenth-menu-item-img">
+              <svg class="s7_max_ultra_svg3" version="1.1" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 56 56" overflow="visible"
+                xml:space="preserve">
+                <path fill="none" stroke="#000000" stroke-width="3" stroke-miterlimit="10" d="M28,54.5c14.64,0,26.5-11.86,26.5-26.5
+	S42.64,1.5,28,1.5S1.5,13.36,1.5,28S13.36,54.5,28,54.5z" />
+                <path fill="none" stroke="#000000" stroke-miterlimit="10" d="M28,34.08c3.36,0,6.08-2.72,6.08-6.08s-2.72-6.08-6.08-6.08
+	s-6.08,2.72-6.08,6.08S24.64,34.08,28,34.08z" />
+                <path fill="none" stroke="#E60012" stroke-width="3" stroke-miterlimit="10" d="M40.49,14.1c0,0-3.48,0.65-6.08,3.8
+	c-2.39,2.93-2.28,5.54-2.28,5.54" />
+                <path fill="none" stroke="#E60012" stroke-width="3" stroke-miterlimit="10" d="M27.46,9.32c0,0-2.06,2.82-1.74,6.95
+	c0.33,3.8,2.17,5.65,2.17,5.65" />
+                <path fill="none" stroke="#E60012" stroke-width="3" stroke-miterlimit="10" d="M14.21,15.4c0,0,0.65,3.48,3.8,6.08
+	c2.93,2.5,5.54,2.28,5.54,2.28" />
+                <path fill="none" stroke="#E60012" stroke-width="3" stroke-miterlimit="10" d="M9.32,28.22c0,0,2.82,2.06,6.95,1.85
+	c3.8-0.22,5.65-2.06,5.65-2.06" />
+                <path fill="none" stroke="#E60012" stroke-width="3" stroke-miterlimit="10" d="M15.51,41.68c0,0,3.48-0.65,6.08-3.8
+	c2.39-2.93,2.28-5.54,2.28-5.54" />
+                <path fill="none" stroke="#E60012" stroke-width="3" stroke-miterlimit="10" d="M28.54,46.57c0,0,2.06-2.82,1.74-6.95
+	c-0.33-3.8-2.17-5.65-2.17-5.65" />
+                <path fill="none" stroke="#E60012" stroke-width="3" stroke-miterlimit="10" d="M41.79,40.49c0,0-0.65-3.48-3.8-6.08
+	c-2.93-2.5-5.54-2.28-5.54-2.28" />
+                <path fill="none" stroke="#E60012" stroke-width="3" stroke-miterlimit="10" d="M46.57,27.67c0,0-2.82-2.06-6.95-1.85
+	c-3.8,0.22-5.65,2.06-5.65,2.06" />
+                <path fill="none" stroke="#E60012" stroke-width="3" stroke-miterlimit="10" d="M28,34.08c3.36,0,6.08-2.72,6.08-6.08
+	s-2.72-6.08-6.08-6.08s-6.08,2.72-6.08,6.08S24.64,34.08,28,34.08z" />
+                <path fill="none" stroke="#000000" stroke-width="3" stroke-miterlimit="10" d="M28,46.68c10.32,0,18.68-8.36,18.68-18.68
+	S38.32,9.32,28,9.32S9.32,17.68,9.32,28S17.68,46.68,28,46.68z" />
+              </svg>
+              <svg class="s7_max_ultra_svg4" version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55.9 48.6"
+                style="enable-background:new 0 0 55.9 48.6;" xml:space="preserve">
+                <path class="s7_max_ultra_menu-st5" d="M41.8,10.4L10.9,33.1l3.6,4.9l30.9-22.6L41.8,10.4z" />
+                <path class="s7_max_ultra_menu-st6" d="M43.4,2.2L2.1,32.3l10.3,14.1l41.3-30.1L43.4,2.2z" />
+                <path class="s7_max_ultra_menu-st6" d="M7.5,28.4c6-4.3,17.6,8.7,25.6,3" />
+                <path class="s7_max_ultra_menu-st6" d="M24.2,16.2c6-4.3,17.6,8.7,25.6,3" />
+                <path class="s7_max_ultra_menu-st6" d="M2,43.2l4.7-3.4" />
+                <path class="s7_max_ultra_menu-st6" d="M48.5,9.3l4.7-3.4" />
+                <path class="s7_max_ultra_menu-st6" d="M48.3,4l5.1,7" />
+                <path class="s7_max_ultra_menu-st6" d="M2.4,37.6l5.2,7" />
+              </svg>
+            </div>
+            <p>{{ 's7maxultra.section-sixteenth.item3' | t }}</p>
+          </div>
+        </div>
+        <div class="s7_max_ultra_sixteenth-menu-item-wrapper">
+          <div class="s7_max_ultra_sixteenth-menu-item">
+            <div class="s7_max_ultra_sixteenth-menu-item-img">
+              <svg class="s7_max_ultra_svg5" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M48.5721 47.6686C48.181 47.6686 47.806 47.5117 47.5295 47.2324C47.2529 46.9531 47.0976 46.5743 47.0976 46.1794V43.8838C47.1206 42.3316 46.8378 40.7902 46.2656 39.3494C45.6933 37.9086 44.8431 36.5971 43.7644 35.4912C42.6857 34.3853 41.4001 33.5071 39.9822 32.9076C38.5643 32.3082 37.0426 31.9995 35.5055 31.9995C33.9685 31.9995 32.4467 32.3082 31.0289 32.9076C29.611 33.5071 28.3253 34.3853 27.2466 35.4912C26.1679 36.5971 25.3177 37.9086 24.7455 39.3494C24.1733 40.7902 23.8905 42.3316 23.9135 43.8838V46.1794C23.9135 46.5743 23.7581 46.9531 23.4816 47.2324C23.2051 47.5117 22.83 47.6686 22.439 47.6686C22.0479 47.6686 21.6728 47.5117 21.3963 47.2324C21.1198 46.9531 20.9644 46.5743 20.9644 46.1794V43.8838C20.9387 41.9387 21.2958 40.0077 22.015 38.2031C22.7342 36.3985 23.8012 34.7562 25.154 33.3715C26.5068 31.9868 28.1185 30.8873 29.8955 30.1369C31.6725 29.3864 33.5794 29 35.5055 29C37.4316 29 39.3386 29.3864 41.1156 30.1369C42.8926 30.8873 44.5043 31.9868 45.8571 33.3715C47.2099 34.7562 48.2769 36.3985 48.9961 38.2031C49.7153 40.0077 50.0724 41.9387 50.0466 43.8838V46.1794C50.0466 46.5743 49.8913 46.9531 49.6148 47.2324C49.3382 47.5117 48.9632 47.6686 48.5721 47.6686Z"
+                  fill="#231815" stroke="black" />
+                <path
+                  d="M41.4881 75.2071H20.2154C19.3495 75.2057 18.5195 74.8577 17.9073 74.2393C17.295 73.621 16.9504 72.7827 16.9491 71.9082V50.9697C16.9497 50.0948 17.294 49.2558 17.9063 48.6369C18.5187 48.018 19.3491 47.6696 20.2154 47.6682H50.7955C51.6618 47.6696 52.4922 48.018 53.1045 48.6369C53.7169 49.2558 54.0611 50.0948 54.0618 50.9697V54.0401C55.0778 54.2285 56.0679 54.5388 57.0109 54.9646V50.9697C57.0088 49.3055 56.3533 47.7101 55.1882 46.5333C54.023 45.3565 52.4433 44.6945 50.7955 44.6924H20.2154C18.5676 44.6945 16.9879 45.3565 15.8227 46.5333C14.6576 47.7101 14.0021 49.3055 14 50.9697L14 71.9082C14.0021 73.5724 14.6576 75.1679 15.8227 76.3446C16.9879 77.5214 18.5676 78.1834 20.2154 78.1855H44.8012C43.5371 77.3902 42.4167 76.383 41.4881 75.2071Z"
+                  fill="#231815" stroke="black" />
+                <path
+                  d="M53.5287 65.0665L54.1269 65.6811L54.7094 66.2905L55.2815 66.9103C59.5985 71.6564 62.1106 76.0112 61.0314 77.1012C60.5321 77.6054 59.3384 77.3323 57.7365 76.4629C55.7621 77.7125 53.4522 78.3116 51.1261 78.1775C48.7999 78.0434 46.5725 77.1827 44.7518 75.7144L48.4706 71.9585C48.9936 72.0972 49.547 72.0606 50.0477 71.8543C50.5484 71.6481 50.9692 71.2832 51.2469 70.8146C51.5245 70.346 51.6441 69.799 51.5875 69.2559C51.531 68.7128 51.3013 68.2029 50.9332 67.803C50.565 67.403 50.0783 67.1345 49.5461 67.038C49.0139 66.9414 48.465 67.022 47.982 67.2676C47.4991 67.5131 47.1081 67.9104 46.8679 68.3997C46.6278 68.889 46.5514 69.4438 46.6502 69.9807L46.6944 70.1777L42.9756 73.9336C41.5216 72.0942 40.6695 69.8439 40.5372 67.4941C40.4049 65.1442 40.9989 62.8108 42.237 60.8168C41.3736 59.1989 41.1032 57.9934 41.6025 57.4891C42.8222 56.2599 48.1559 59.6507 53.5183 65.0639L53.5287 65.0665Z"
+                  fill="url(#paint0_linear_1321_6170)" />
+                <path
+                  d="M61.4759 57.037C61.7243 57.2875 61.9176 57.5882 62.0431 57.9194C62.1686 58.2505 62.2234 58.6047 62.2041 58.9588C62.1847 59.3128 62.0915 59.6587 61.9306 59.9739C61.7697 60.2891 61.5447 60.5664 61.2704 60.7877C62.2578 62.37 62.8434 64.1739 62.9755 66.0395C63.1075 67.9051 62.7817 69.7747 62.0272 71.4828C60.5449 69.0191 58.1965 66.2298 55.2969 63.2934L54.626 62.621C51.9708 59.9945 49.4378 57.8775 47.1909 56.496C48.8798 55.7355 50.7283 55.4074 52.5727 55.5407C54.4171 55.674 56.2004 56.2646 57.7648 57.2603C57.9842 56.984 58.2587 56.7575 58.5705 56.5955C58.8823 56.4335 59.2244 56.3397 59.5745 56.3201C59.9246 56.3005 60.2749 56.3557 60.6025 56.4819C60.9301 56.6081 61.2277 56.8027 61.4759 57.0528V57.037Z"
+                  fill="url(#paint1_linear_1321_6170)" />
+                <path
+                  d="M35.5068 55.5039H35.5042C34.5017 55.5039 33.689 56.3247 33.689 57.3372V65.1615C33.689 66.1741 34.5017 66.9948 35.5042 66.9948H35.5068C36.5093 66.9948 37.322 66.1741 37.322 65.1615V57.3372C37.322 56.3247 36.5093 55.5039 35.5068 55.5039Z"
+                  fill="#040000" stroke="black" />
+                <defs>
+                  <linearGradient id="paint0_linear_1321_6170" x1="50.9074" y1="64.5491" x2="50.9074" y2="83.4284"
+                    gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#DB2D30" />
+                    <stop offset="1" stop-color="#DB2C30" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="paint1_linear_1321_6170" x1="55.0941" y1="61.0766" x2="55.0941" y2="75.4593"
+                    gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#DB2D30" />
+                    <stop offset="1" stop-color="#DB2C30" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p>{{ 's7maxultra.section-sixteenth.item4' | t }}</p>
+          </div>
+        </div>
+        <div class="s7_max_ultra_sixteenth-menu-item-wrapper">
+          <div class="s7_max_ultra_sixteenth-menu-item">
+            <div class="s7_max_ultra_sixteenth-menu-item-img">
+              <svg class="s7_max_ultra_svg6" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M59.1508 68.5291C69.6164 58.0606 69.6164 41.1101 59.1508 30.6416L40.2275 49.5701L59.1508 68.5291Z"
+                  fill="url(#paint0_linear_1321_6155)" />
+                <path
+                  d="M40.8056 56.4168C44.1661 56.4168 46.8903 53.6919 46.8903 50.3305C46.8903 46.9691 44.1661 44.2441 40.8056 44.2441C37.4451 44.2441 34.7209 46.9691 34.7209 50.3305C34.7209 53.6919 37.4451 56.4168 40.8056 56.4168Z"
+                  fill="#DB2D30" />
+                <path
+                  d="M46.6772 61.0424C44.7605 62.138 42.5701 62.7466 40.2275 62.7466C32.9867 62.7466 27.0846 56.8428 27.0846 49.6001C27.0846 42.3573 32.9867 36.4536 40.2275 36.4536C42.5701 36.4536 44.7605 37.0622 46.6772 38.1578L49.1719 35.6319C46.5859 33.9582 43.5132 32.9844 40.197 32.9844C31.0396 32.9844 23.5859 40.4401 23.5859 49.6001C23.5859 58.76 31.0396 66.2158 40.197 66.2158C43.5132 66.2158 46.5859 65.242 49.1719 63.5682L46.6772 61.0424Z"
+                  fill="#040000" />
+                <path
+                  d="M55.2567 69.6238C51.0583 72.7887 45.8559 74.6451 40.2276 74.6451C26.4154 74.6451 15.1588 63.4158 15.1588 49.5694C15.1588 35.7534 26.385 24.4936 40.2276 24.4936C45.8559 24.4936 51.0583 26.3804 55.2567 29.5149L57.721 27.0499C52.8836 23.2764 46.8294 21.0244 40.2276 21.0244C24.4987 21.0244 11.7209 33.8057 11.7209 49.5389C11.7209 65.2721 24.4987 78.0534 40.2276 78.0534C46.8294 78.0534 52.8836 75.8015 57.721 72.028L55.2567 69.6238Z"
+                  fill="#040000" />
+                <defs>
+                  <linearGradient id="paint0_linear_1321_6155" x1="40.2154" y1="49.5762" x2="66.9998" y2="49.5762"
+                    gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#DB2D30" />
+                    <stop offset="1" stop-color="#DB2C30" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p>{{ 's7maxultra.section-sixteenth.item5' | t }}</p>
+          </div>
+        </div>
+        <div class="s7_max_ultra_sixteenth-menu-item-wrapper">
+          <div class="s7_max_ultra_sixteenth-menu-item">
+            <div class="s7_max_ultra_sixteenth-menu-item-img">
+              <svg class="s7_max_ultra_svg7" version="1.1" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 235.07 293.46"
+                overflow="visible" xml:space="preserve">
+                <g>
+                  <rect x="5" y="5" fill="none" stroke="#040000" stroke-miterlimit="10" width="175.18" height="54.14" />
+                  <rect x="5" y="236.84" fill="none" width="175.18" height="54.14" />
+                  <path fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" d="M92.59,59.14" />
+                  <g>
+                    <line fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" x1="4.55" y1="59.14"
+                      x2="180.19" y2="59.14" />
+                    <line fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" x1="4.55" y1="117.52"
+                      x2="164.04" y2="117.52" />
+                    <line fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" x1="4.55" y1="175.9"
+                      x2="147.89" y2="175.9" />
+                    <line fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" x1="4.55" y1="234.27"
+                      x2="131.74" y2="234.27" />
+                  </g>
+                  <polyline fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" points="180.19,272.25 180.19,288.46 5,288.46 
+		5,5 180.19,5 180.19,148.04 	" />
+                  <line fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" x1="92.59" y1="59.14"
+                    x2="92.59" y2="234.27" />
+                  <rect x="5" y="59.14" fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10"
+                    width="18.25" height="175.13" />
+                  <polyline fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" points="161.94,167.05 161.94,59.14 
+		180.19,59.14 180.19,148.04 	" />
+                  <line fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" x1="23.25" y1="90.19"
+                    x2="161.94" y2="90.19" />
+                  <line fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" x1="23.25" y1="146.73"
+                    x2="161.94" y2="146.73" />
+                  <line fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" x1="23.25" y1="203.27"
+                    x2="135.88" y2="203.27" />
+                  <path fill="none" stroke="#DB2D30" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-miterlimit="10" d="
+		M193.66,190.78c0,0,15.15,16.29,16.51,33.48c1.36,17.18-11.08,31.04-27.59,31.04" />
+                  <line fill="none" stroke="#040000" stroke-width="10" stroke-miterlimit="10" x1="92.37" y1="175.65"
+                    x2="155.43" y2="175.65" />
+                  <path fill="none" stroke="#DB2D30" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-miterlimit="10" d="
+		M230.07,222.37c0,27.55-22.33,49.88-49.88,49.88c-27.55,0-49.88-22.33-49.88-49.88s49.88-74.33,49.88-74.33
+		S230.07,194.82,230.07,222.37z" />
+                </g>
+              </svg>
+            </div>
+            <p>{{ 's7maxultra.section-sixteenth.item6' | t }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- footer menu end -->
+
+    <!-- 产品尺寸图 start -->
+    <section data-section="17" class="s7_max_ultra_section s7_max_ultra_section-seventeenth">
+      <div class="s7_max_ultra_seventeenth-box">
+        <div class="s7_max_ultra_seventeenth-ct">
+          <div class="s7_max_ultra_seventeenth-ct-title">{{ 's7maxultra.section-seventeenth.title' | t }}</div>
+          <div class="s7_max_ultra_seventeenth-ct-line"></div>
+          <div class="s7_max_ultra_seventeenth-ct-pname">{{ 's7maxultra.section-seventeenth.pname1' | t }}</div>
+          <div class="s7_max_ultra_seventeenth-ct-size">{{ 's7maxultra.section-seventeenth.size1' | t }}</div>
+          <div class="s7_max_ultra_seventeenth-ct-pname">{{ 's7maxultra.section-seventeenth.pname2' | t }}</div>
+          <div class="s7_max_ultra_seventeenth-ct-size">{{ 's7maxultra.section-seventeenth.size2' | t }}</div>
+        </div>
+        <div class="s7_max_ultra_seventeenth-banner">
+          <img src="{{ 's7_max_ultra_section17_banner.jpg' | file_img_url: 'master' }}" alt="Q7-Max">
+        </div>
+      </div>
+    </section>
+    <!-- 产品尺寸图 end -->
+
+    <section data-section="18" class="s7_max_ultra_section s7_max_ultra_email-container">
+      <div class="s7_max_ultra_text-area">
+        <!-- form元素要保留 -->
+        <section class="s7_max_ultra_email s7_max_ultra_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="s7_max_ultra_newsletter--form s7_max_ultra_py-9 s7_max_ultra_space-responsive">
+            <div class="s7_max_ultra_note s7_max_ultra_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <!-- <p class="s7_max_ultra_p-desc s7_max_ultra_email-red">{{ 's7maxultra.email-container.email.tips' | t }}</p> -->
+          <h2 class="s7_max_ultra_p-title">{{ 's7maxultra.email-container.email.h2' | t }}</h2>
+          <p class="s7_max_ultra_p-desc">{{ 's7maxultra.email-container.email.label' | t }}</p>
+          <div class="s7_max_ultra_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-s7-max-ultra">
+            <div class="s7_max_ultra_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="Email" autocorrect="off"
+                autocapitalize="off">
+              <span class="s7_max_ultra_bg-primary">
+                <button id="Subscribe" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg class="s7_max_ultra_Subscription" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                      <image class="s7_max_ultra_Subscription" x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="s7_max_ultra_newsletter__submit-text--small">
+                    <span class="s7_max_ultra_icon s7_max_ultra_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+        </section>
+      </div>
+    </section>
+
+    <!-- <section data-section="18" class="s7_max_ultra_section s7_max_ultra_contrast-container">
+      <div class="s7_max_ultra_contrast-title">{{ 's7maxultra.compare.item1' | t }}</div>
+      <div class="s7_max_ultra_contrast-banner">
+        <img class="s7_max_ultra_q10_black" src="{{ 's7_max_ultra_q10_black.jpg' | file_img_url: 'master' }}" alt="Q7-Max-Plus">
+        <img class="s7_max_ultra_q10_white" src="{{ 's7_max_ultra_q10_white.jpg' | file_img_url: 'master' }}" alt="Q7-Max-Plus">
+      </div>
+      <div class="s7_max_ultra_contrast-switch">
+        <div class="s7_max_ultra_contrast-switch-dot s7_max_ultra_active s7_max_ultra_black" data-id="1">
+          <div class="s7_max_ultra_contrast-switch-dot-circle"></div>
+        </div>
+        <div class="s7_max_ultra_contrast-switch-dot s7_max_ultra_white" data-id="2">
+          <div class="s7_max_ultra_contrast-switch-dot-circle"></div>
+        </div>
+      </div>
+      <table class="s7_max_ultra_compare-table">
+        <tr>
+          <td>
+            {% if section.settings.open_purchase1 %}
+            <button class="s7_max_ultra_buy-now purchase-sales-channel-btn" product-name="Q7-Plus" data-toggle="modal"
+              data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+            <button class="s7_max_ultra_buy-now">{{ section.settings.btn_text1 }}</button>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item1-1' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item2-1' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item3-1' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item4-1' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item5-1' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item6-1' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item7-1' | t }}</p>
+          </td>
+        </tr>
+      </table>
+    </section> -->
+
+    <section data-section="19" class="s7_max_ultra_section s7_max_ultra_contrast-container s7_max_ultra_EQ-PC">
+      <div class="s7_max_ultra_section-tenth-title">
+        <p class="s7_max_ultra_p-title">{{ 's7maxultra.compare.title' | t }}</p>
+      </div>
+      <table class="s7_max_ultra_compare-table">
+        <tr>
+          <th>{{ 's7maxultra.compare.item1' | t }}</th>
+          <th>{{ 's7maxultra.compare.item2' | t }}</th>
+        </tr>
+        <tr>
+          {% case shop.locale %}
+            {% when 'ko' %}
+            <td><img src="{{ 's7_max_ultra_q10_white.jpg' | file_img_url: 'master' }}" alt="Q7-Max-Ultra"></td>
+            {% else %}
+            <td><img src="{{ 's7_max_ultra_s7_max_ultra_black.jpg' | file_img_url: 'master' }}" alt="Q7-Max-Ultra"></td>
+          {% endcase %}
+          <td><img src="{{ 's7_max_ultra_s7_maxv_ultra.jpg' | file_img_url: 'master' }}" alt="Q7-Max"></td>
+        </tr>
+        <tr>
+          <td>
+            {% if section.settings.open_purchase1 %}
+              <button class="s7_max_ultra_buy-now purchase-sales-channel-btn" product-name="S7-Max-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+            <a role="button" href="{{ section.settings.btn_link1 }}"><button class="s7_max_ultra_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% endif %}
+          </td>
+          <td>
+            {% if section.settings.open_purchase2 %}
+              <button class="s7_max_ultra_buy-now purchase-sales-channel-btn" product-name="S7-MaxV-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+            <a role="button" href="{{ section.settings.btn_link2 }}"><button class="s7_max_ultra_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item1-1' | t }}</p>
+          </td>
+          <td>
+            <p>{{ 's7maxultra.compare.item1-2' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item2-1' | t }}</p>
+          </td>
+          <td>
+            <p>{{ 's7maxultra.compare.item2-2' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item3-1' | t }}</p>
+          </td>
+          <td>
+            <p>{{ 's7maxultra.compare.item3-2' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item4-1' | t }}</p>
+          </td>
+          <td>
+            <p>{{ 's7maxultra.compare.item4-2' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item5-1' | t }}</p>
+          </td>
+          <td>
+            <p>{{ 's7maxultra.compare.item5-2' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item6-1' | t }}</p>
+          </td>
+          <td>
+            <p>{{ 's7maxultra.compare.item6-2' | t }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>{{ 's7maxultra.compare.item7-1' | t }}</p>
+          </td>
+          <td>
+            <p>{{ 's7maxultra.compare.item7-2' | t }}</p>
+          </td>
+        </tr>
+      </table>
+      <div class="s7_max_ultra_see-more-div">
+        <a class="s7_max_ultra_see-more-a" href="/pages/robot-vacuum-cleaner-compare">{{ 's7maxultra.compare.see_more_btn' | t }}</a>
+      </div>
+    </section>
+    <section data-section="19-1" class="s7_max_ultra_section s7_max_ultra_contrast-container s7_max_ultra_EQ-MOB-FL">
+      <div class="s7_max_ultra_section-tenth-title">
+        <p class="s7_max_ultra_p-title">{{ 's7maxultra.compare.title' | t }}</p>
+        <p class="s7_max_ultra_p-subtitle">{{ 's7maxultra.compare.subtitle' | t }}</p>
+      </div>
+      <div class="s7_max_ultra_compare">
+        <div class="s7_max_ultra_left">
+          <div class="s7_max_ultra_info">
+            {% case shop.locale %}
+              {% when 'ko' %}
+              <img alt="This is a image" src="{{ 's7_max_ultra_q10_white.jpg' | file_img_url: 'master' }}">
+              {% else %}
+              <img alt="This is a image" src="{{ 's7_max_ultra_s7_max_ultra_black.jpg' | file_img_url: 'master' }}">
+            {% endcase %}
+            <h5>{{ 's7maxultra.compare.item1' | t }}</h5>
+            {% if section.settings.open_purchase1 %}
+            <button class="s7_max_ultra_buy-now purchase-sales-channel-btn" product-name="S7-Max-Ultra" data-toggle="modal"
+              data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+              {% if section.settings.btn_text1.size > 0 %}
+              <a role="button" href="{{ section.settings.btn_link1 }}"><button class="s7_max_ultra_buy-now">{{ section.settings.btn_text1 }}</button></a>
+              {% endif %}
+            {% endif %}
+          </div>
+          <div class="s7_max_ultra_info">
+            <img alt="This is a image" src="{{ 's7_max_ultra_s7_maxv_ultra.jpg' | file_img_url: 'master' }}">
+            <h5>{{ 's7maxultra.compare.item2' | t }}</h5>
+            {% if section.settings.open_purchase2 %}
+            <button class="s7_max_ultra_buy-now purchase-sales-channel-btn" product-name="S7-MaxV-Ultra" data-toggle="modal"
+              data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+              {% if section.settings.btn_text2.size > 0 %}
+              <a role="button" href="{{ section.settings.btn_link2 }}"><button class="s7_max_ultra_buy-now">{{ section.settings.btn_text2 }}</button></a>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+        <div class="s7_max_ultra_right">
+          <div class="s7_max_ultra_function">
+            <p>{{ 's7maxultra.compare.item1-1' | t }}</p>
+            <p>{{ 's7maxultra.compare.item2-1' | t }}</p>
+            <p>{{ 's7maxultra.compare.item3-1' | t }}</p>
+            <p>{{ 's7maxultra.compare.item4-1' | t }}</p>
+            <p>{{ 's7maxultra.compare.item5-1' | t }}</p>
+            <p>{{ 's7maxultra.compare.item6-1' | t }}</p>
+            <p>{{ 's7maxultra.compare.item7-1' | t }}</p>
+          </div>
+          <div class="s7_max_ultra_function">
+            <p>{{ 's7maxultra.compare.item1-2' | t }}</p>
+            <p>{{ 's7maxultra.compare.item2-2' | t }}</p>
+            <p>{{ 's7maxultra.compare.item3-2' | t }}</p>
+            <p>{{ 's7maxultra.compare.item4-2' | t }}</p>
+            <p>{{ 's7maxultra.compare.item5-2' | t }}</p>
+            <p>{{ 's7maxultra.compare.item6-2' | t }}</p>
+            <p>{{ 's7maxultra.compare.item7-2' | t }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="s7_max_ultra_see-more-div">
+        <a class="s7_max_ultra_see-more-a" href="/pages/robot-vacuum-cleaner-compare">{{ 's7maxultra.compare.see_more_btn' | t }}</a>
+      </div>
+    </section>
+
+
+    <section data-section="20" class="s7_max_ultra_section s7_max_ultra_notes-container">
+      <!-- <p>{{ 's7maxultra.notes-container.comment.comment_html' | t }}</p> -->
+      <p>{{ 's7maxultra.notes-container.comment.comment1_html' | t }}</p>
+      <p>{{ 's7maxultra.notes-container.comment.comment2_html' | t }}</p>
+      <p>{{ 's7maxultra.notes-container.comment.comment3_html' | t }}</p>
+      <p>{{ 's7maxultra.notes-container.comment.comment4_html' | t }}</p>
+      <p>{{ 's7maxultra.notes-container.comment.comment5_html' | t }}</p>
+      <p>{{ 's7maxultra.notes-container.comment.comment6_html' | t }}</p>
+      <p>{{ 's7maxultra.notes-container.comment.comment7_html' | t }}</p>
+      <p>{{ 's7maxultra.notes-container.comment.comment8_html' | t }}</p>
+    </section>
+  </div>
+  <div class="s7_max_ultra_full_screen_video">
+    <button type="button" class="s7_max_ultra_video-close s7_max_ultra_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="s7_max_ultra_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="s7_max_ultra_full_video" role="document">
+      <div class="s7_max_ultra_modal-body">
+        <div class="s7_max_ultra_embed-responsive s7_max_ultra_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="s7_max_ultra_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ 's7maxultra.section-second.youtubeVideo' | t }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script defer src="{{ 's7_max_ultra_main.js' | asset_url }}"></script>
+
+{% schema %}
+{
+"name": "page",
+"settings": [
+{
+"type": "checkbox",
+"id": "isShowVacuum",
+"label": "isShowVacuum",
+"default": false
+},
+{
+"type": "checkbox",
+"id": "showPurchase",
+"label": "Show purchase btn",
+"default": false
+},
+
+{
+"type": "text",
+"id": "purchaseText",
+"label": "purchase btn text",
+"default": "Purchase Now"
+},
+{
+"type": "text",
+"id": "btn_text1",
+"label": "compare btn text 1",
+"default": "Coming Soon"
+},
+{
+"type": "checkbox",
+"id": "open_purchase1",
+"label": "compare btn 1 open purchase",
+"default": false
+}, 
+{
+"type": "url",
+"id": "btn_link1",
+"label": "btn link1"
+}, 
+{
+"type": "text",
+"id": "btn_text2",
+"label": "compare btn text 2",
+"default": "Coming Soon"
+}, 
+{
+"type": "checkbox",
+"id": "open_purchase2",
+"label": "compare btn 2 open purchase",
+"default": false
+}, 
+{
+"type": "url",
+"id": "btn_link2",
+"label": "btn link2"
+}, 
+{
+"type": "checkbox",
+"id": "show_recommend",
+"label": "Show recommend navigation",
+"default": false
+}, {
+"type": "text",
+"id": "recommend_product_title",
+"label": "Recommend product title",
+"default": "Roborock S7 MaxV"
+}, {
+"type": "text",
+"id": "recommend_product_btn",
+"label": "Recommend product button",
+"default": "Buy now"
+}
+],
+"blocks": [
+{
+"type": "recommend_product",
+"name": "Recommend product",
+"settings": [
+{
+"type": "header",
+"content": "Recommend product"
+},
+{
+"type": "image_picker",
+"id": "image",
+"label": "Product image",
+"info": "180 x 180.jpg recommended"
+},
+{
+"type": "text",
+"id": "product_name",
+"label": "Product name"
+},
+{
+"type": "text",
+"id": "product_class_name_prefix",
+"label": "Product class name prefix for SEO"
+}, {
+"type": "text",
+"id": "link1",
+"label": "link1"
+}, {
+"type": "image_picker",
+"id": "link_image1",
+"label": "link image 1",
+"info": "70 x 25.jpg recommended"
+}, {
+"type": "text",
+"id": "link2",
+"label": "link2"
+}, {
+"type": "image_picker",
+"id": "link_image2",
+"label": "link image 2",
+"info": "70 x 25.jpg recommended"
+}, {
+"type": "text",
+"id": "link3",
+"label": "link3"
+}, {
+"type": "image_picker",
+"id": "link_image3",
+"label": "link image 3",
+"info": "70 x 25.jpg recommended"
+}, {
+"type": "text",
+"id": "link4",
+"label": "link4"
+}, {
+"type": "image_picker",
+"id": "link_image4",
+"label": "link image 4",
+"info": "70 x 25.jpg recommended"
+}, {
+"type": "text",
+"id": "link5",
+"label": "link5"
+}, {
+"type": "image_picker",
+"id": "link_image5",
+"label": "link image 5",
+"info": "70 x 25.jpg recommended"
+}, {
+"type": "text",
+"id": "link6",
+"label": "link6"
+}, {
+"type": "image_picker",
+"id": "link_image6",
+"label": "link image 6",
+"info": "70 x 25.jpg recommended"
+}, {
+"type": "text",
+"id": "link7",
+"label": "link7"
+}, {
+"type": "image_picker",
+"id": "link_image7",
+"label": "link image 7",
+"info": "70 x 25.jpg recommended"
+}, {
+"type": "text",
+"id": "link8",
+"label": "link8"
+}, {
+"type": "image_picker",
+"id": "link_image8",
+"label": "link image 8",
+"info": "70 x 25.jpg recommended"
+}, {
+"type": "text",
+"id": "link9",
+"label": "link9"
+}, {
+"type": "image_picker",
+"id": "link_image9",
+"label": "link image 9",
+"info": "70 x 25.jpg recommended"
+}
+]
+}
+]
+}
+{% endschema %}

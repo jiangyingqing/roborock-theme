@@ -1,0 +1,1781 @@
+<script src="//cdnjs.cloudflare.com/ajax/libs/gsap/2.0.1/TweenMax.min.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/animation.gsap.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js" type="text/javascript"></script>
+<link rel="stylesheet" href="{{ 'heros-dyad-index.css' | asset_url }}">
+<style>
+  .dyad-award-p{
+    padding: 0;
+    margin: 40px 0 0 0;
+    display: flex;
+    align-items: center;
+  }
+  .dyad-award-img{
+    width: 80px;
+  }
+  .dyad-award-img2{
+    width: 100px;
+    margin-left: 40px;
+  }
+  @media (max-width: 1128px) {
+    .dyad-award-p{
+      margin: 32px 0 0 0;
+    }
+    .dyad-award-img{
+      width: 70px;
+    }
+    .dyad-award-img2{
+      width: 87px;
+      margin-left: 32px;
+    }
+  }
+  @media (max-width: 750px) {
+    .dyad-award-p{
+      margin: 20px 0 0 0;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .dyad-award-img2{
+      width: 70px;
+      margin-left: 0;
+      margin-top: 20px;
+    }
+  }
+</style>
+
+<main role="main" id="root">
+
+  <div class="as-video-close modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true"> 
+    <button type="button" class="video-close modal-close m-1 p-2 bg-transparent border-0 position-fixed" data-dismiss="modal" aria-label="Close">
+      <img class="ico-close" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="modal-video modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content border-0">
+        <div class="modal-body p-0">
+          <div class="embed-responsive embed-responsive-16by9">
+            <iframe allowfullscreen="" src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtube_embed }}?enablejsapi=1&amp;modestbranding=1&amp;showinfo=0&amp;rel=0&amp;theme=light&amp;color=white&amp;controls=1&amp;disablekb=1">
+</iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="heros overflow-hidden">
+    <div class="as-brush-trigger"></div>
+    <div class="position-relative">
+      <div class="position-absolute w-100 h-100" style="z-index: 1;">
+        <div class="container h-100">
+          <div class="row h-100 pb-9 space-responsive align-items-sm-center">
+            <div class="col-11 offset-1 pl-md-8">
+              <h1 data-aos="fade-up" class="display-1 font-family-bold pt-6 pt-sm-0">{{ 'dyad.heros.title_html' | t }}</h1>
+              <p data-aos="fade-up" class="display-4 font-family-bold pt-3 space-responsive">{{ 'dyad.heros.subtitle_html' | t }}</p>
+              <div data-aos="fade-up" class="d-sm-inline-flex mt-5 space-responsive">
+                <button class="btn d-flex mr-3 mr-sm-4 p-0" data-toggle="modal" data-target="#videoModal">
+                  <span class="mr-1">{{ 'dyad.heros.video' | t }}</span>
+                  <svg height=32 viewBox="0 0 32 32" width=32 xmlns=http://www.w3.org/2000/svg>
+                    <path
+                      d="m16 0c-8.837 0-16 7.163-16 16s7.163 16 16 16 16-7.163 16-16-7.163-16-16-16zm0 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zm-4-20 12 7-12 7z" />
+                  </svg>
+                </button>
+                {% if section.settings.show_purchase %}
+                <button class="btn p-0 mt-1 mt-sm-0 mr-3 mr-sm-4" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+                  {{ section.settings.purchaseText }} >
+                </button>
+                {% endif %}
+                {% render 'roborock-subscribe' %}
+              </div>
+              <p data-aos="fade-up" class="dyad-award-p">
+                {% comment %} <picture>
+                  <source media="(max-width:752px)" srcset="{{ 'dyad-award-mobile.png' | asset_img_url: 'master' }}">
+                  <img alt="dyad" class="dyad-award-img" src="{{ 'dyad-award.png' | asset_img_url: 'master' }}">
+                </picture> {% endcomment %}
+                <!-- <img alt="trusted reviews badge recommended" class="dyad-award-img2" src="{{ 'trusted-reviews-badge-recommended.png' | asset_img_url: 'master' }}"> -->
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="position-relative">
+        <picture class="">
+          <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 750px" data-srcset="
+              {{ 'heros-dyad-banner-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'heros-dyad-banner-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'heros-dyad-banner-m.jpg' | asset_img_url: '634x' }} 634w,
+              {{ 'heros-dyad-banner-m.jpg' | asset_img_url: '750x' }} 750w">
+          <img alt="{{ 'dyad.heros.alt1' | t }}" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ 'heros-dyad-banner.jpg' | asset_img_url: '752x' }} 752w,
+              {{ 'heros-dyad-banner.jpg' | asset_img_url: '1146x' }} 1146w,
+              {{ 'heros-dyad-banner.jpg' | asset_img_url: '1561x' }} 1561w,
+              {{ 'heros-dyad-banner.jpg' | asset_img_url: '1920x' }} 1920w,
+              {{ 'heros-dyad-banner.jpg' | asset_img_url: '2240x' }} 2240w,
+              {{ 'heros-dyad-banner.jpg' | asset_img_url: '2560x' }} 2560w" src="{{ 'heros-dyad-banner.jpg' | asset_img_url: 'master' }}">
+        </picture>
+      </div>
+      <div class="as-banner-trigger"></div>
+    </div>
+  </section>
+
+  <section class="scrollmagic-section overflow-hidden position-relative" style="z-index: 2;">
+    <div class="container">
+      <div class="position-relative">
+        <div class="position-absolute w-100 as-scrollmagic-triggers">
+          <div style="height:50vh;"></div>
+          <div class="as-scrollmagic-setpin"></div>
+          <div class="as-scrollmagic-trigger1"></div>
+          <div class="as-scrollmagic-trigger2"></div>
+          <div class="as-height-vh height-vh"></div>
+          <div class="height-vh"></div>
+          <div class="height-vh"></div>
+          <div class="height-vh"></div>
+          <div class="height-vh"></div>
+          <div class="height-vh"></div>
+          <div class="height-vh"></div>
+          <div class="as-scrollmagic-trigger3"></div>
+          <div class="height-vh"></div>
+          <div class="height-vh"></div>
+          <div class="height-vh"></div>
+          <div class="height-vh"></div>
+          <div class="as-scrollmagic-trigger4"></div>
+          <div class="height-vh"></div>
+          <div class="height-vh"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="as-scrollmagic">
+      <div class="banner-video-wrapper as-vh100 overflow-hidden" style="height: 100vh;">
+        <div class="as-scrollmagic-col">
+          <div class="as-scrollmagic-bg position-absolute w-100 h-100" style="background-color: #FDFDFD;">
+            <div class="container h-100">
+              <div class="row h-100 no-gutters align-items-center justify-content-center position-relative">
+                <div class="col-12 col-sm-4 offset-sm-6">
+                  <picture>
+                    <source media="(max-width: 751.98px)"
+                      sizes="(max-width: 750px) 100vw, 750px"
+                      srcset="
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '50x' }} 50w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '169x' }} 169w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '243x' }} 243w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '310x' }} 310w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '357x' }} 357w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '403x' }} 403w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '446x' }} 446w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '483x' }} 483w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '522x' }} 522w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '555x' }} 555w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '587x' }} 587w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '618x' }} 618w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '649x' }} 649w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '681x' }} 681w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '714x' }} 714w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '745x' }} 745w,
+                      {{ 'heros-dyad-dyad-product.png' | asset_img_url: '750x' }} 750w"
+                    >
+                    <img alt="{{ 'dyad.scrollmagic.alt1' | t }}" class="as-scrollmagic-product lazyload lazypreload img-fluid" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-dyad-product.png' | asset_img_url: 'master' }}" srcset="
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '750x' }} 750w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '815x' }} 815w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '878x' }} 878w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '935x' }} 935w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '993x' }} 993w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1049x' }} 1049w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1104x' }} 1104w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1158x' }} 1158w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1211x' }} 1211w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1263x' }} 1263w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1316x' }} 1316w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1366x' }} 1366w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1415x' }} 1415w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1466x' }} 1466w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1514x' }} 1514w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1563x' }} 1563w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1610x' }} 1610w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '1655x' }} 1655w,
+                    {{ 'heros-dyad-dyad-product.png' | asset_img_url: '2880x' }} 2880w">
+                  </picture>
+                </div>
+                <div class="col-11 col-sm-10 scrollmagic-product-desp as-scrollmagic-product-desp position-absolute h-100 d-flex align-items-center">
+                  <div>
+                    <div class="row align-items-center">
+                      <div class="col-2 col-sm-1">
+                        <img class="img-fluid lazyload" src="{{ 'heros-dyad-icon1.png' | asset_img_url: 'master' }}">
+                      </div>
+                      <h2 class="col-10 display-4 font-family-bold py-3">{{ 'dyad.scrollmagic.desp1_html' | t }}</h2>
+                    </div>
+                    <div class="row align-items-center">
+                      <div class="col-2 col-sm-1">
+                        <img class="img-fluid lazyload" src="{{ 'heros-dyad-icon2.png' | asset_img_url: 'master' }}">
+                      </div>
+                      <h2 class="col-10 display-4 font-family-bold py-3">{{ 'dyad.scrollmagic.desp2_html' | t }}</h2>
+                    </div>
+                    <div class="row align-items-center">
+                      <div class="col-2 col-sm-1">
+                        <img class="img-fluid lazyload" src="{{ 'heros-dyad-icon3.png' | asset_img_url: 'master' }}">
+                      </div>
+                      <h2 class="col-10 display-4 font-family-bold py-3">{{ 'dyad.scrollmagic.desp3_html' | t }}</h2>
+                    </div>
+                    <div class="row align-items-center">
+                      <div class="col-2 col-sm-1">
+                        <img class="img-fluid lazyload" src="{{ 'heros-dyad-icon4.png' | asset_img_url: 'master' }}">
+                      </div>
+                      <h2 class="col-10 display-4 font-family-bold py-3">{{ 'dyad.scrollmagic.desp4_html' | t }}</h2>
+                    </div>
+                    <div class="row align-items-center">
+                      <div class="col-2 col-sm-1">
+                        <img class="img-fluid lazyload" src="{{ 'heros-dyad-icon5.png' | asset_img_url: 'master' }}">
+                      </div>
+                      <h2 class="col-10 display-4 font-family-bold py-3">{{ 'dyad.scrollmagic.desp5_html' | t }}</h2>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scrollmagic-col0 as-scrollmagic-col0">
+          <div class="as-scrollmagic-bg0 position-absolute w-100 h-100 overflow-hidden">
+            <div class="container h-100">
+              <div class="row no-gutters justify-content-center h-100">
+                <div class="col-9 col-sm-6 col-md-4 px-md-4 align-self-end dyadpower as-dyadpower">
+                  <div class="position-relative">
+                    <div class="as-c04 d-none">
+                      <img src="{{ 'heros-dyad-dyadpower1.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower2.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower3.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower4.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower5.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower6.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower7.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower8.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower9.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower10.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower11.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower12.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower13.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower14.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower15.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower16.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower17.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower18.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower19.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower20.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower21.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower22.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower23.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower24.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower25.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower26.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower27.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower28.png' | asset_img_url: 'master' }}">
+                      <img src="{{ 'heros-dyad-dyadpower29.png' | asset_img_url: 'master' }}">
+                    </div>
+                    <img alt="{{ 'dyad.scrollmagic.alt2' | t }}" class="as-scrollmagic-product img-fluid lazyload" id="myimg4" src="{{ 'heros-dyad-dyadpower1.png' | asset_img_url: 'master' }}">
+                    <div class="dyadpower-title as-dyadpower-title display-1 font-family-bold position-absolute">{{ 'dyad.scrollmagic.title_html' | t }}</div>
+                    <div class="dyadpower-clean as-dyadpower-clean position-absolute w-100 h-100">
+                      <div class="as-c05 d-none">
+                        <img alt="{{ 'dyad.scrollmagic.alt2' | t }}" src="{{ 'heros-dyad-catchup.png' | asset_img_url: 'master' }}">
+                        <img alt="{{ 'dyad.scrollmagic.alt2' | t }}" src="{{ 'heros-dyad-catchup-clean.png' | asset_img_url: 'master' }}">
+                      </div>
+                      <img alt="{{ 'dyad.scrollmagic.alt2' | t }}" class="catchup-clean lazyload position-absolute" id="myimg5" src="{{ 'heros-dyad-catchup.png' | asset_img_url: 'master' }}">
+                      <img alt="{{ 'dyad.scrollmagic.alt2' | t }}" class="stains-clean lazyload position-absolute" src="{{ 'heros-dyad-stains.png' | asset_img_url: 'master' }}">
+                    </div>
+                    <div class="scrollmagic-mask position-absolute bg-white"></div>
+                    <div class="dyadpower-desp as-dyadpower-desp text-center position-absolute">
+                      <h2 class="display-3 font-family-bold">{{ 'dyad.scrollmagic.subtitle1_html' | t }}</h2>
+                      <p class="lead pb-5 pt-2 space-responsive">{{ 'dyad.scrollmagic.subdesp1_html' | t }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scrollmagic-col1 as-scrollmagic-col1">
+          <section class="as-scrollmagic-bg1 position-absolute w-100 d-flex align-items-center" style="min-height: 100%;">
+            <div class="container py-8 space-responsive">
+              <div class="row justify-content-center justify-content-sm-start">
+                <h2 class="display-3 col-11 col-md-10 offset-md-1 font-family-bold">{{ 'dyad.scrollmagic.subtitle2_html' | t }}</h2>
+                <p class="col-11 col-md-10 col-lg-6 offset-md-1 lead pt-3 pb-4 space-responsive">{{ 'dyad.scrollmagic.subdesp2_html' | t }}</p>
+              </div>
+              <div class="row justify-content-center">
+                <div class="col-12 col-md-10">
+                  <div class="as-video5-trigger"></div>
+                  <div class="position-relative">
+                    <video class="w-100 as-video5 as-replay-video d-none d-sm-block" style="object-fit: fill;border-radius: 18px;" muted webkit-playsinline="true" x5-playsinline  x5-video-player-type="h5" x5-video-orientation="portraint" playsinline>
+                      <source src="{{ 'heros-dyad-clean-while-you-clean.mp4' | asset_url }}" type="video/mp4" />
+                    </video>
+                    <video class="w-100 as-videom5 as-replay-video d-block d-sm-none" style="object-fit: fill;border-radius: 18px;" muted webkit-playsinline="true" x5-playsinline  x5-video-player-type="h5" x5-video-orientation="portraint" playsinline autoplay>
+                      <source src="{{ 'heros-dyad-clean-while-you-clean-m.mp4' | asset_url }}" type="video/mp4" />
+                    </video>
+                    <div class="svg-replay position-absolute as-replay d-none d-sm-block">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59">
+                        <defs>
+                          <style>
+                            .cls-1 {
+                              fill: #fff;
+                            }
+                          </style>
+                        </defs>
+                        <title></title>
+                        <g id="图层_2" data-name="图层 2">
+                          <g id="图层_1-2" data-name="图层 1">
+                            <path class="cls-1"
+                              d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z" />
+                            <path class="cls-1"
+                              d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z" />
+                          </g>
+                        </g>
+                      </svg>
+                    </div>
+                    <div class="svg-replay position-absolute as-replay d-sm-none">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59">
+                        <defs>
+                          <style>
+                            .cls-1 {
+                              fill: #fff;
+                            }
+                          </style>
+                        </defs>
+                        <title></title>
+                        <g id="图层_2" data-name="图层 2">
+                          <g id="图层_1-2" data-name="图层 1">
+                            <path class="cls-1"
+                              d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z" />
+                            <path class="cls-1"
+                              d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z" />
+                          </g>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="scrollmagic-col2 as-scrollmagic-col2 w-100 h-100 position-relative" style="z-index: 2;">
+          <div class="as-c03 d-none">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" class="w-100 lazyload as-banner-mask-wrapperbg1" src="{{ 'heros-dyad-disappear-grimy-water01.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water02.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water03.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water04.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water05.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water06.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water07.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water08.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water09.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water10.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water11.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water12.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water13.png' | asset_img_url: 'master' }}">
+          </div>
+          <div class="as-c03m d-none">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" class="w-100 lazyload d-none as-banner-mask-wrapperbg2" src="{{ 'heros-dyad-disappear-grimy-water01-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water02-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water03-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water04-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water05-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water06-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water07-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water08-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water09-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water10-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water11-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water12-m.png' | asset_img_url: 'master' }}">
+            <img alt="{{ 'dyad.scrollmagic.alt3' | t }}" src="{{ 'heros-dyad-disappear-grimy-water13-m.png' | asset_img_url: 'master' }}">
+          </div>
+          <div class="baner-mask-container as-baner-mask-container position-absolute w-100 h-100 d-flex justify-content-center align-items-center">
+            <div class="banner-mask-wrapper as-banner-mask-wrapper1 d-none d-sm-inline-block" id="myimg3" style="background-image: url({{ 'heros-dyad-disappear-grimy-water01.png' | asset_img_url: 'master' }});height:200%;"></div>
+            <div id="myimg3m" class="banner-mask-wrapper as-banner-mask-wrapper2 d-inline-block d-sm-none" style="background-image: url();"></div>
+          </div>
+          <div class="w-100 h-100 position-absolute" style="z-index: 1;">
+            <div class="container h-100">
+              <div class="row justify-content-center justify-content-sm-start h-100">
+                <div class="col-11 col-sm-3 align-self-sm-center pb-9 space-responsive">
+                  <div class="section-desp as-suction-desp ease-in-out">
+                    <h2 class="display-3 font-family-bold pb-sm-5 pt-7 pt-sm-0">{{ 'dyad.scrollmagic.subtitle3_html' | t }}</h2>
+                    <p class="lead ease-in-out">{{ 'dyad.scrollmagic.subdesp3_html' | t }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <video class="video-summary1 w-100 h-100 as-video as-video1 position-relative d-none d-sm-block" style="object-fit: cover;" muted webkit-playsinline="true" x5-playsinline  x5-video-player-type="h5" x5-video-orientation="portraint" playsinline loop autoplay>
+            <source src="{{ 'heros-dyad-disappear-grimy-water.mp4' | asset_url }}" type="video/mp4" />
+          </video>
+          <video class="video-summary2 w-100 h-100 as-video as-video2 position-relative d-block d-sm-none" style="object-fit: cover;" muted webkit-playsinline="true" x5-playsinline  x5-video-player-type="h5" x5-video-orientation="portraint" playsinline loop autoplay>
+            <source src="{{ 'heros-dyad-disappear-grimy-water-m.mp4' | asset_url }}" type="video/mp4" />
+          </video>
+          <div class="position-relative" style="z-index: 1;">
+            <section class="as-cleaner cleaner-section bg-white position-absolute w-100">
+              <div class="container">
+                <div class="row justify-content-center pt-9 space-responsive">
+                  <div class="col-12 col-sm-7 pt-8 space-responsive">
+                    <div class="position-relative">
+                      <!--<div class="cleaner-title-wrap ease-in-out mb-8 space-responsive">
+                        <h2 class="cleaner-title display-2 font-family-bold">{{ 'dyad.better_cleaning_edge_to_edge.title_html' | t }}</h2>
+                      </div>-->
+                      <div class="cleaner-title-wrap ease-in-out mb-8 space-responsive">
+                        <h2 class="cleaner-title1 ease-in-out d-inline-block display-2 font-family-bold">{{ 'dyad.better_cleaning_edge_to_edge.title1_html' | t }}</h2>
+                        <br/>
+                        <h2 class="cleaner-title2 ease-in-out d-inline-block display-2 font-family-bold">{{ 'dyad.better_cleaning_edge_to_edge.title2_html' | t }}</h2>
+                      </div>
+                      <div class="as-cleaner-trigger"></div>
+                      <div class="cleaner-picture-wrap position-relative">
+                        <img class="cleaner-edge-left ease-in-out lazyload position-absolute" src="{{ 'heros-dyad-edge-to-edge.png' | asset_img_url: 'master' }}" style="width:45.48%;z-index:1;top: 17.8%;left: 1%;">
+                        <figure class="mb-0 embed-responsive embed-responsive-1332by1211 position-relative">
+                          <picture class="embed-responsive-item">
+                            <img alt="{{ 'dyad.better_cleaning_edge_to_edge.alt1' | t }}" class="w-100 lazyload" src="{{ 'heros-dyad-bettercleaning.png' | asset_img_url: 'master' }}">
+                          </picture> 
+                        </figure>
+                        <img class="cleaner-edge-right ease-in-out lazyload position-absolute" src="{{ 'heros-dyad-edge-to-edge0.png' | asset_img_url: 'master' }}" style="width:45.48%;z-index:1;top: 17.8%;right: 1%;">
+                      </div>
+                    </div>
+                    </div>
+                  </div>
+                </div> 
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="overflow-hidden pb-9 space-responsive">
+    <div class="container">
+      <div class="row justify-content-center justify-content-sm-start">
+        <p data-aos="fade-up" class="col-11 col-md-4 offset-md-1 lead pb-7 space-responsive">{{ 'dyad.better_cleaning_edge_to_edge.desp_html' | t }}</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10">
+          <div class="as-video3-trigger"></div>
+          <div class="position-relative">
+            <video class="w-100 as-video3 as-replay-video d-none d-sm-block" style="object-fit: fill;border-radius: 18px;" muted webkit-playsinline playsinline autoplay>
+              <source src="{{ 'heros-dyad-clean-better-with-more-rollers.mp4' | asset_url }}" type="video/mp4" />
+            </video>
+            <video class="w-100 as-videom3 as-replay-video d-block d-sm-none" style="object-fit: fill;border-radius: 18px;" muted webkit-playsinline playsinline autoplay>
+              <source src="{{ 'heros-dyad-clean-better-with-more-rollers-m.mp4' | asset_url }}" type="video/mp4" />
+            </video>
+            <div class="svg-replay position-absolute as-replay d-none d-sm-block">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59">
+                <defs>
+                  <style>
+                    .cls-1 {
+                      fill: #fff;
+                    }
+                  </style>
+                </defs>
+                <title></title>
+                <g id="图层_2" data-name="图层 2">
+                  <g id="图层_1-2" data-name="图层 1">
+                    <path class="cls-1"
+                      d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z" />
+                    <path class="cls-1"
+                      d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="svg-replay position-absolute as-replay d-block d-sm-none">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59">
+                <defs>
+                  <style>
+                    .cls-1 {
+                      fill: #fff;
+                    }
+                  </style>
+                </defs>
+                <title></title>
+                <g id="图层_2" data-name="图层 2">
+                  <g id="图层_1-2" data-name="图层 1">
+                    <path class="cls-1"
+                      d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z" />
+                    <path class="cls-1"
+                      d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-white postion-relative">
+    <div class="position-absolute w-100 as-dustbag-triggers">
+      <div class="as-dustbag-setpin"></div>
+      <div class="as-dustbag-trigger1"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+    </div>
+    <div class="as-dustbag">
+      <section class="dustbag-section battery-section overflow-hidden py-6 space-responsive">
+        <div class="container">
+          <div class="position-relative">
+            <div class="row justify-content-center justify-content-sm-start justify-content-md-center">
+              <h2 class="col-11 display-3 text-md-center font-family-bold as-c02-title">{{ 'dyad.move_fast_and_smooth.title_html' | t }}</h2>
+              <p class="col-11 col-md-6 lead text-md-center ease-in-out pt-3 pb-6 space-responsive">{{ 'dyad.move_fast_and_smooth.desp_html' | t }}</p>
+            </div>
+            <div class="row justify-content-center justify-content-sm-start justify-content-md-center">
+              <div class="col-12 col-sm-10">
+                <div class="row no-gutters">
+                  <div class="dustbag-box-pc text-center overflow-hidden col-12 col-sm-6">
+                    <div class="dustbag-frame"></div>
+                  </div>
+                  <div class="as-dustbag-box dustbag-box text-center overflow-hidden col-12">
+                    <div class="position-absolute w-100 h-100 d-flex align-items-center justify-content-end pr-5 space-responsive">
+                      <div>
+                        <div class="as-scrollbar scrollbar active"></div>
+                        <div class="as-scrollbar scrollbar"></div>
+                      </div>
+                    </div>
+                    <div class="d-none d-sm-block">
+                      <video class="as-scrollvideo w-100" style="border-radius: 18px;" muted webkit-playsinline="true" x5-playsinline  x5-video-player-type="h5" x5-video-orientation="portraint" playsinline autoplay loop>
+                        <source src="{{ 'heros-dyad-movefast.mp4' | asset_url }}" type="video/mp4" />
+                      </video>
+                      <video class="as-scrollvideo w-100" style="border-radius: 18px;" muted webkit-playsinline="true" x5-playsinline  x5-video-player-type="h5" x5-video-orientation="portraint" playsinline autoplay loop>
+                        <source src="{{ 'heros-dyad-smooth.mp4' | asset_url }}" type="video/mp4" />
+                      </video>
+                    </div>
+                    <div class="d-block d-sm-none">
+                      <video class="as-scrollvideo-m w-100" style="border-radius: 18px;" muted webkit-playsinline="true" x5-playsinline  x5-video-player-type="h5" x5-video-orientation="portraint" playsinline autoplay loop>
+                        <source src="{{ 'heros-dyad-movefast-m.mp4' | asset_url }}" type="video/mp4" />
+                      </video>
+                      <video class="as-scrollvideo-m w-100" style="border-radius: 18px;" muted webkit-playsinline="true" x5-playsinline  x5-video-player-type="h5" x5-video-orientation="portraint" playsinline autoplay loop>
+                        <source src="{{ 'heros-dyad-smooth-m.mp4' | asset_url }}" type="video/mp4" />
+                      </video>
+                    </div>
+                    <div class="as-c02" style="display: none;">
+                      <img class="w-100" src="">
+                      <img class="w-100" src="">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <section class="container overflow-hidden pt-8 space-responsive">
+        <div class="row justify-content-center justify-content-sm-start">
+            <h2 class="col-11 offset-md-1 display-3  font-family-bold">{{ 'dyad.no_cleaning_after_cleaning.title_html' | t }}</h2>
+            <p class="col-11 col-md-6 offset-md-1 lead pt-3 pb-6 space-responsive">{{ 'dyad.no_cleaning_after_cleaning.desp_html' | t }}</p>
+
+              <div class="w-100"></div>
+              
+              <div class="col-12 col-sm-4 offset-md-1">
+                <picture>
+                  <img alt="{{ 'dyad.no_cleaning_after_cleaning.alt1' | t }}" class="lazyload w-100 h-100" src="{{ 'heros-dyad-no-cleaning-after.jpg' | asset_img_url: 'master' }}" style="object-fit: cover;border-radius: 18px;">
+                </picture>
+              </div>
+              <div class="col-12 col-sm-6 mt-3 mt-sm-0">
+                <div class="as-video4-trigger"></div>
+                <div class="position-relative h-100">
+                  <video class="d-block w-100 h-100 as-video4 as-replay-video" style="object-fit: cover;border-radius: 18px;" muted webkit-playsinline="true" x5-playsinline  x5-video-player-type="h5" x5-video-orientation="portraint" playsinline autoplay>
+                    <source src="{{ 'heros-dyad-no-cleaning-after.mp4' | asset_url }}" type="video/mp4" />
+                  </video>
+                  <div class="svg-replay position-absolute as-replay">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59">
+                      <defs>
+                        <style>
+                          .cls-1 {
+                            fill: #fff;
+                          }
+                        </style>
+                      </defs>
+                      <title></title>
+                      <g id="图层_2" data-name="图层 2">
+                        <g id="图层_1-2" data-name="图层 1">
+                          <path class="cls-1"
+                            d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z" />
+                          <path class="cls-1"
+                            d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z" />
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section data-aos="fade-up" class="dust-collection-section mx-auto py-6 space-responsive overflow-hidden">
+    <div class="container py-8 space-responsive">
+      <div class="row justify-content-center justify-content-sm-start">
+        <h2 class="col-11 col-md-4 offset-md-1 display-3 font-family-bold">{{ 'dyad.smarter_than_your_verage_cleaner.title_html' | t }}</h2>
+        <div class="w-100"></div>
+        <p class="col-11 col-md-5 offset-md-1 lead pt-4 space-responsive">{{ 'dyad.smarter_than_your_verage_cleaner.desp_html' | t }}</p>
+      </div>
+    </div>
+    <picture>
+      <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 750px" data-srcset="
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner-m.gif' | asset_img_url: '320x' }} 320w,
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner-m.gif' | asset_img_url: '489x' }} 489w,
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner-m.gif' | asset_img_url: '634x' }} 634w,
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner-m.gif' | asset_img_url: '750x' }} 750w">
+      <img class="w-100 lazyload mt-n5 mt-sm-0" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner.gif' | asset_img_url: '752x' }} 752w,
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner.gif' | asset_img_url: '1146x' }} 1146w,
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner.gif' | asset_img_url: '1561x' }} 1561w,
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner.gif' | asset_img_url: '1920x' }} 1920w,
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner.gif' | asset_img_url: '2240x' }} 2240w,
+          {{ 'heros-dyad-smarter-than-your-verage-cleaner.gif' | asset_img_url: '2560x' }} 2560w" src="/assets/images/heros/dyad/smarter-than-your-verage-cleaner.gif"  alt="{{ 'dyad.smarter_than_your_verage_cleaner.alt1' | t }}">
+    </picture>
+  </section>
+
+  <section class="container pt-7 space-responsive overflow-hidden">
+    <div class="row justify-content-center">
+      <div class="col-11 col-sm-5 align-self-center">
+        <h2 class="display-3 font-family-bold">{{ 'dyad.listen_out_for_alerts.title_html' | t }}</h2>
+        <p class="lead pt-3 pb-6 pr-7 space-responsive">{{ 'dyad.listen_out_for_alerts.desp_html' | t }}</p>
+        
+        <div class="row pb-5 pb-md-0">
+          <div class="col-5 col-md-3 pb-6 space-responsive">
+            <picture>
+              <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 750px" data-srcset="
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '320x' }} 320w,
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '489x' }} 489w,
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '634x' }} 634w,
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '750x' }} 750w">
+              <img class="img-fluid lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '752x' }} 752w,
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '1146x' }} 1146w,
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '1561x' }} 1561w,
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '1920x' }} 1920w,
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '2240x' }} 2240w,
+                  {{ 'heros-dyad-sounds.gif' | asset_img_url: '2560x' }} 2560w" src="/assets/images/heros/dyad/sounds.gif">
+            </picture>
+          </div>
+          <!--<div class="w-100"></div>
+          <div data-aos="fade-up" class="col-5 col-sm-6 col-md-5 col-lg-4 position-relative d-flex align-items-center mt-4 space-responsive">
+            <i class="lead mt-1 pl-6 ml-4 space-responsive position-absolute" style="color: #585858">{{ 'dyad.listen_out_for_alerts.dialog1_html' | t }}</i>
+            <picture>
+              <img class="img-fluid lazyload mt-n1 mt-sm-n2 mt-md-n3" src="{{ 'heros-dyad-dialog1.png' | asset_img_url: 'master' }}">
+            </picture>
+          </div>
+          <div class="w-100"></div>
+          <div data-aos="fade-up" class="col-7 col-sm-9 col-md-7 col-lg-6 position-relative d-flex align-items-center mt-4 space-responsive">
+            <i class="lead mt-1 pl-6 ml-4 space-responsive position-absolute" style="color: #303030">{{ 'dyad.listen_out_for_alerts.dialog2_html' | t }}</i>
+            <picture>
+              <img class="img-fluid lazyload mt-n1 mt-sm-n2 mt-md-n3" src="{{ 'heros-dyad-dialog2.png' | asset_img_url: 'master' }}">
+            </picture>
+          </div>
+          <div class="w-100"></div>
+          <div data-aos="fade-up" class="col-10 col-sm-12 col-md-9 col-lg-8 position-relative d-flex align-items-center mt-4 space-responsive">
+            <i class="lead mt-1 pl-6 ml-4 space-responsive position-absolute" style="color: #303030">{{ 'dyad.listen_out_for_alerts.dialog3_html' | t }}</i>
+            <picture>
+              <img class="img-fluid lazyload mt-n1 mt-sm-n2 mt-md-n3" src="{{ 'heros-dyad-dialog3.png' | asset_img_url: 'master' }}">
+            </picture>
+          </div>-->
+
+          <div class="col-12">
+            <div data-aos="fade-up" class="d-inline-block position-relative mt-4 space-responsive">
+              <picture>
+                <img class="dialog-img lazyload position-absolute" src="{{ 'heros-dyad-dialog1.png' | asset_img_url: 'master' }}" style="bottom: 0;">
+              </picture>
+              <div class="dialog-box row no-gutters position-relative rounded-pill overflow-hidden" style="margin-left: 16px;background: #ecedee;">
+                <!--<img class="dialog-img lazyload position-absolute" src="{{ 'heros-dyad-dialog1.jpg' | asset_img_url: 'master' }}" style="bottom: 0;right: 0;">-->
+                <i class="col-auto align-self-center lead px-6 space-responsive" style="color: #585858">{{ 'dyad.listen_out_for_alerts.dialog1_html' | t }}</i>
+              </div>
+            </div>
+            <div class="w-100"></div>
+            <div data-aos="fade-up" class="d-inline-block position-relative mt-4 space-responsive">
+              <picture>
+                <img class="dialog-img lazyload position-absolute" src="{{ 'heros-dyad-dialog2.png' | asset_img_url: 'master' }}" style="bottom: 0;">
+              </picture>
+              <div class="dialog-box row no-gutters position-relative rounded-pill overflow-hidden" style="margin-left: 16px;background: #e0e1e3;">
+                <!--<img class="dialog-img lazyload position-absolute" src="{{ 'heros-dyad-dialog2.jpg' | asset_img_url: 'master' }}" style="bottom: 0;right: 0;">-->
+                <i class="col-auto align-self-center lead px-6 space-responsive" style="color: #303030">{{ 'dyad.listen_out_for_alerts.dialog2_html' | t }}</i>
+              </div>
+            </div>
+            <div class="w-100"></div>
+            <div data-aos="fade-up" class="d-inline-block position-relative mt-4 space-responsive">
+              <picture>
+                <img class="dialog-img lazyload position-absolute" src="{{ 'heros-dyad-dialog3.png' | asset_img_url: 'master' }}" style="bottom: 0;">
+              </picture>
+              <div class="dialog-box row no-gutters position-relative rounded-pill overflow-hidden" style="margin-left: 16px;background: #c6c6c6;">
+                <!--<img class="dialog-img lazyload position-absolute" src="{{ 'heros-dyad-dialog3.jpg' | asset_img_url: 'master' }}" style="bottom: 0;right: 0;">-->
+                <i class="col-auto align-self-center lead px-6 space-responsive" style="color: #303030">{{ 'dyad.listen_out_for_alerts.dialog3_html' | t }}</i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-5">
+        <picture>
+          <img alt="{{ 'dyad.listen_out_for_alerts.alt1' | t }}" class="img-fluid lazyload" src="{{ 'heros-dyad-alerts.jpg' | asset_img_url: 'master' }}" style="border-radius: 38px;">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="clean-senction overflow-hidden">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-11 col-md-10">
+          <div data-aos="fade-up" class="row pt-9 space-responsive">
+            <h2 class="col-12 display-3 font-family-bold">{{ 'dyad.not_just_for_spills_and_stains.title_html' | t }}</h2>
+            <p class="col-12 col-md-6 lead pt-3 pb-6 space-responsive">{{ 'dyad.not_just_for_spills_and_stains.desp_html' | t }}</p>
+            <div class="clean-info col-12 col-md-10 display-3">
+              <div class="row">
+                <div class="col-6 col-md-3 py-5 space-responsive">
+                  <span class="clean-data font-family-bold">{{ 'dyad.not_just_for_spills_and_stains.data1_html' | t }}</span>
+                  <div class="clean-desp">{{ 'dyad.not_just_for_spills_and_stains.name1_html' | t }}</div>
+                </div>
+                <div class="col-6 col-md-3 py-5 space-responsive">
+                  <span class="clean-data font-family-bold">{{ 'dyad.not_just_for_spills_and_stains.data2_html' | t }}</span>
+                  <div class="clean-desp">{{ 'dyad.not_just_for_spills_and_stains.name2_html' | t }}</div>
+                </div>
+                <div class="w-100"></div>
+                <div class="col-6 col-md-3 py-5 space-responsive">
+                  <span class="clean-data font-family-bold">{{ 'dyad.not_just_for_spills_and_stains.data3_html' | t }}</span>
+                  <div class="clean-desp">{{ 'dyad.not_just_for_spills_and_stains.name3_html' | t }}</div>
+                </div>
+                <div class="col-6 col-md-3 py-5 space-responsive">
+                  <span class="clean-data font-family-bold"><div class="lead text-body d-none">Up to </div>{{ 'dyad.not_just_for_spills_and_stains.data4_html' | t }}</span>
+                  <div class="clean-desp pr-sm-2">{{ 'dyad.not_just_for_spills_and_stains.name4_html' | t }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row justify-content-end mt-n9 space-responsive">
+        <div class="col-12 col-md-7 mt-n9 space-responsive">
+          <picture>
+            <img alt="{{ 'dyad.not_just_for_spills_and_stains.alt1' | t }}" class="img-fluid lazyload rounded-lg mt-9 mt-md-n9" src="{{ 'heros-dyad-deep-clean.png' | asset_img_url: 'master' }}">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--颜色切换轮播-->
+  <section class="container pt-8 space-responsive overflow-hidden">
+    <div class="row justify-content-center justify-content-sm-start">
+      <div class="col-7 offset-sm-1 d-sm-block d-none">
+        <div id="mycarousel1" class="carousel slide" data-interval="4000" data-ride="carousel">
+          <div class="d-none">
+            <a class="as-carousel1-control-prev" href="#mycarousel1" role="button" data-slide="prev"></a>
+            <ol>
+              <li class="as-carousel1-indicator" data-target="#mycarousel1" data-slide-to="0"></li>
+              <li class="as-carousel1-indicator" data-target="#mycarousel1" data-slide-to="1"></li>	
+              <li class="as-carousel1-indicator" data-target="#mycarousel1" data-slide-to="2"></li>
+              <li class="as-carousel1-indicator" data-target="#mycarousel1" data-slide-to="3"></li>	
+              <li class="as-carousel1-indicator" data-target="#mycarousel1" data-slide-to="4"></li>
+              <li class="as-carousel1-indicator" data-target="#mycarousel1" data-slide-to="5"></li>	
+              <li class="as-carousel1-indicator" data-target="#mycarousel1" data-slide-to="6"></li>
+              <li class="as-carousel1-indicator" data-target="#mycarousel1" data-slide-to="7"></li>	
+            </ol>
+            <a class="as-carousel1-control-next" href="#mycarousel1" role="button" data-slide="next"></a>
+          </div>
+          <div class="carousel-inner overflow-hidden" role="listbox" style="border-radius: 24px;transform: translateY(0);">
+            <div class="carousel-item active">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-1.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-2.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-3.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-4.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-5.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-6.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-7.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-8.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-3">
+        <div id="mycarousel2" class="carousel slide" data-interval="4000" data-ride="carousel">
+          <div class="carousel-inner overflow-hidden" role="listbox" style="border-radius: 24px;transform: translateY(0);">
+            <div class="carousel-item active">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-2.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="{{ 'dyad.carousel.alt2' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-2.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-2.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-3.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="{{ 'dyad.carousel.alt3' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-3.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-3.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-4.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="{{ 'dyad.carousel.alt4' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-4.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-4.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-5.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="{{ 'dyad.carousel.alt5' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-5.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-5.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-6.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="{{ 'dyad.carousel.alt6' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-6.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-6.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-7.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="{{ 'dyad.carousel.alt7' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-7.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-7.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-8.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="{{ 'dyad.carousel.alt8' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-8.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-8.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+            <div class="carousel-item">
+              <figure class="mb-0">
+              <picture class="img-wrap">
+                <source media="(max-width: 751.98px)"
+                  sizes="(max-width: 750px) 100vw, 750px"
+                  srcset="
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '50x' }} 50w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '169x' }} 169w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '243x' }} 243w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '310x' }} 310w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '357x' }} 357w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '403x' }} 403w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '446x' }} 446w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '483x' }} 483w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '522x' }} 522w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '555x' }} 555w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '587x' }} 587w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '618x' }} 618w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '649x' }} 649w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '681x' }} 681w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '714x' }} 714w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '745x' }} 745w,
+                  {{ 'heros-dyad-1-1.jpg' | asset_img_url: '750x' }} 750w"
+                >
+                <img alt="{{ 'dyad.carousel.alt1' | t }}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ 'heros-dyad-1-1.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '815x' }} 815w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '878x' }} 878w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '935x' }} 935w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '993x' }} 993w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1049x' }} 1049w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1104x' }} 1104w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1158x' }} 1158w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1211x' }} 1211w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1263x' }} 1263w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1316x' }} 1316w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1366x' }} 1366w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1415x' }} 1415w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1466x' }} 1466w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1514x' }} 1514w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1563x' }} 1563w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1610x' }} 1610w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '1655x' }} 1655w,
+                {{ 'heros-dyad-1-1.jpg' | asset_img_url: '2880x' }} 2880w">
+              </picture>
+              </figure>
+            </div>
+          </div>
+          <div class="d-flex justify-content-center justify-content-sm-start pt-4 space-responsive">
+            <a class="as-carousel2-control-prev carousel-control-prev position-static d-none d-md-block" style="color: #6E6E6E;" href="#mycarousel2" role="button" data-slide="prev">
+              <<span class="sr-only">Previous</span>
+            </a>
+            <ol class="carousel-indicators position-static mx-0 d-flex align-items-center">
+              <li class="as-carousel2-indicator active" data-target="#mycarousel2" data-slide-to="0"></li>
+              <li class="as-carousel2-indicator ml-2" data-target="#mycarousel2" data-slide-to="1"></li>	
+              <li class="as-carousel2-indicator ml-2" data-target="#mycarousel2" data-slide-to="2"></li>	
+              <li class="as-carousel2-indicator ml-2" data-target="#mycarousel2" data-slide-to="3"></li>	
+              <li class="as-carousel2-indicator ml-2" data-target="#mycarousel2" data-slide-to="4"></li>	
+              <li class="as-carousel2-indicator ml-2" data-target="#mycarousel2" data-slide-to="5"></li>	
+              <li class="as-carousel2-indicator ml-2" data-target="#mycarousel2" data-slide-to="6"></li>	
+              <li class="as-carousel2-indicator ml-2" data-target="#mycarousel2" data-slide-to="7"></li>	
+            </ol>
+            <a class="as-carousel2-control-next carousel-control-next position-static d-none d-md-block" style="color: #6E6E6E;" href="#mycarousel2" role="button" data-slide="next">
+              ><span class="sr-only">Next</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dust-collection-section mx-auto position-relative overflow-hidden">
+    <div class="container pt-7 space-responsive">
+      <div class="row justify-content-center justify-content-sm-start pt-7 space-responsive">
+        <h2 class="col-11 col-sm-7 offset-sm-1 display-3 font-family-bold">{{ 'dyad.even_stronger_cleaning.title_html' | t }}</h2>
+        <div class="w-100"></div>
+        <p class="col-11 col-sm-4 offset-sm-1 lead py-6 space-responsive">{{ 'dyad.even_stronger_cleaning.desp_html' | t }}</p>
+        <div class="col-11 col-sm-10 offset-sm-1">
+          <div class="row">
+            <div class="col-3 col-sm-1 pt-3 space-responsive">
+              <img class="img-fluid lazyload" src="{{ 'heros-dyad-unilever.png' | asset_img_url: 'master' }}">
+            </div>
+          </div>
+        </div>
+        <p class="col-11 col-sm-6 offset-sm-1 small text-black-50 pt-8 pb-3 mt-9 space-responsive d-none d-sm-block">{{ 'dyad.even_stronger_cleaning.tip_html' | t }}</p>
+      </div>
+    </div>
+    <div class="position-customize w-100 h-100 mt-n9 mt-sm-0" style="top: 0;z-index:-1">
+      <div class="position-absolute w-100 d-sm-none" style="bottom: 0;">
+        <div class="container">
+          <div class="row justify-content-center justify-content-sm-start">
+            <p class="col-11 col-sm-6 offset-sm-1 small text-black-50 pt-8 pb-3 mt-9 space-responsive line-height-1" style="word-break: break-word;">{{ 'dyad.even_stronger_cleaning.tip_html' | t }}</p>
+          </div>
+        </div>
+      </div>
+      <picture>
+        <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 750px" data-srcset="
+            {{ 'heros-dyad-stronger-cleaning-m.jpg' | asset_img_url: '320x' }} 320w,
+            {{ 'heros-dyad-stronger-cleaning-m.jpg' | asset_img_url: '489x' }} 489w,
+            {{ 'heros-dyad-stronger-cleaning-m.jpg' | asset_img_url: '634x' }} 634w,
+            {{ 'heros-dyad-stronger-cleaning-m.jpg' | asset_img_url: '750x' }} 750w">
+        <img alt="{{ 'dyad.even_stronger_cleaning.alt2' | t }}" class="w-100 h-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+            {{ 'heros-dyad-stronger-cleaning.jpg' | asset_img_url: '752x' }} 752w,
+            {{ 'heros-dyad-stronger-cleaning.jpg' | asset_img_url: '1146x' }} 1146w,
+            {{ 'heros-dyad-stronger-cleaning.jpg' | asset_img_url: '1561x' }} 1561w,
+            {{ 'heros-dyad-stronger-cleaning.jpg' | asset_img_url: '1920x' }} 1920w,
+            {{ 'heros-dyad-stronger-cleaning.jpg' | asset_img_url: '2240x' }} 2240w,
+            {{ 'heros-dyad-stronger-cleaning.jpg' | asset_img_url: '2560x' }} 2560w" src="{{ 'heros-dyad-stronger-cleaning.jpg' | asset_img_url: 'master' }}" style="object-fit: cover;">
+      </picture>
+    </div>
+  </section>
+
+  <section class="footnote py-8 space-responsive overflow-hidden">
+    <div class="container small text-grey py-5 space-responsive border-top border-secondary">
+      <p class="d-flex py-2">{{ 'dyad.footnotes.note1_html' | t }}</p>
+      <p class="d-flex py-2">{{ 'dyad.footnotes.note2_html' | t }}</p>
+      <p class="d-flex py-2">{{ 'dyad.footnotes.note3_html' | t }}</p>
+      <p class="d-flex py-2">{{ 'dyad.footnotes.note4_html' | t }}</p>
+      <p class="d-flex py-2">{{ 'dyad.footnotes.note5_html' | t }}</p>
+      <p class="d-flex py-2">{{ 'dyad.footnotes.note6_html' | t }}</p>
+    </div>
+  </section>
+
+</main>
+<script defer src="{{ 'heros-dyad-index.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "youtube_embed",
+      "label": "Embed of youtube video"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_purchase",
+      "label": "Show purchase btn",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "purchaseText",
+      "label": "purchase btn text",
+      "default": "Purchase Now"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recommend",
+      "label": "Show recommend navigation",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "recommend_product_title",
+      "label": "Recommend product title",
+      "default": "Roborock Dyad"
+    },
+    {
+      "type": "text",
+      "id": "recommend_product_btn",
+      "label": "Recommend product button",
+      "default": "Buy now"
+    }
+  ],
+    "blocks": [
+    {
+      "type": "recommend_product",
+      "name": "Recommend product",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Recommend product"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "image",
+          "label":     "Product image",
+          "info":      "180 x 180.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "product_name",
+          "label":     "Product name"
+        },
+        {
+          "type":      "text",
+          "id":        "link1",
+          "label":     "link1"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "link_image1",
+          "label":     "link image 1",
+          "info":      "70 x 25.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "link2",
+          "label":     "link2"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "link_image2",
+          "label":     "link image 2",
+          "info":      "70 x 25.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "link3",
+          "label":     "link3"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "link_image3",
+          "label":     "link image 3",
+          "info":      "70 x 25.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "link4",
+          "label":     "link4"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "link_image4",
+          "label":     "link image 4",
+          "info":      "70 x 25.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "link5",
+          "label":     "link5"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "link_image5",
+          "label":     "link image 5",
+          "info":      "70 x 25.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "link6",
+          "label":     "link6"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "link_image6",
+          "label":     "link image 6",
+          "info":      "70 x 25.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "link7",
+          "label":     "link7"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "link_image7",
+          "label":     "link image 7",
+          "info":      "70 x 25.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "link8",
+          "label":     "link8"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "link_image8",
+          "label":     "link image 8",
+          "info":      "70 x 25.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "link9",
+          "label":     "link9"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "link_image9",
+          "label":     "link image 9",
+          "info":      "70 x 25.jpg recommended"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

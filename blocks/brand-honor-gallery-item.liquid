@@ -1,0 +1,98 @@
+{% stylesheet %}
+  .ro-brand__honor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 248px;
+    height: 224px;
+    padding: 2px 0;
+    text-align: center;
+    transition: background 0.2s ease-in-out;
+  }
+  .ro-brand__honor img {
+    width: 200px;
+    height: 200px;
+    transition: transform 0.2s ease-in-out;
+  }
+  .ro-brand__honor p {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 216px;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+    margin: 0;
+    color: var(--second-color);
+  }
+  .honor-hover {
+    border-radius: 8px;
+    background: var(--bg-color);
+    cursor: pointer;
+  }
+
+  @media (min-width: 1184px) {
+    .honor-hover img {
+      transform: scale(1.1);
+    }
+  }
+  @media (max-width: 1183px) {
+    .ro-brand__honor {
+      width: 180px;
+      height: 180px;
+      padding: 0;
+    }
+    .ro-brand__honor img {
+      width: 180px;
+      height: 180px;
+    }
+
+    .ro-brand__honor p {
+      width: 172px;
+      bottom: 0;
+    }
+  }
+{% endstylesheet %}
+<li class="ro-brand__honor" role="option" tabIndex="-1">
+  <img 
+    src="{{ block.settings.image | img_url: 'master' }}" 
+    alt="{{ block.settings.image_alt }}" 
+    loading="lazy"
+    width="200"
+    height="200"
+  />
+  <p class="ro-brand__honor-des">{{ block.settings.description }}</p>
+</li>
+
+{% schema %}
+{
+  "name": "荣誉墙卡片",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "图片",
+      "info": "图片尺寸：220 x 220.png"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "图片Alt"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "描述"
+    }
+  ],
+  "presets": [
+    {
+      "name": "荣誉墙卡片"
+    }
+  ]
+}
+{% endschema %}

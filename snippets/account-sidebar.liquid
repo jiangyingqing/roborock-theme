@@ -1,0 +1,83 @@
+<div class="account-sidebar h-100 p-4 p-md-6 bg-white rounded-lg">
+  <div class="row h-100 align-content-between">
+    <div class="col-12">
+      <div>
+        <p class="h6 font-semibold line-height-1 mb-1 mb-md-2">
+          {{ 'customer.sidebar.hi' | t }}, {% if customer.first_name and customer.last_name %}{{ customer.first_name }} {{ customer.last_name }}{% else %}{{ customer.email | split: '@' | first }}{% endif %}!
+        </p>
+        <p class="mb-0 text-muted line-height-1">{{ customer.email }}</p>
+      </div>
+      <div class="my-4 my-md-0 border-top d-block d-md-none"></div>
+      <div class="pt-md-6">
+        <ul class="list-unstyled my-n3">
+          <li class="py-3">
+            <a class="nav-link-group {% if request.page_type contains 'customers/account' or request.page_type contains 'customers/order' %}active{% endif %}"
+              href="{{ routes.account_url }}">
+              <div class="d-flex align-items-center">
+                <svg width="18" height="18" viewBox="0 0 49 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.28816 7.59558C3.33038 7.59558 0.932617 9.91549 0.932617 12.7772V47.0517C0.932617 49.9135 3.33037 52.2334 6.28816 52.2334H43.3728C46.3306 52.2334 48.7284 49.9135 48.7284 47.0517V12.7772C48.7284 9.91549 46.3306 7.59558 43.3728 7.59558H6.28816ZM10.263 20.6693C10.263 19.4881 11.2527 18.5305 12.4736 18.5305H37.1873C38.4082 18.5305 39.3979 19.4881 39.3979 20.6693C39.3979 21.8506 38.4082 22.8082 37.1873 22.8082H12.4736C11.2527 22.8082 10.263 21.8506 10.263 20.6693ZM10.263 29.9146C10.263 28.7333 11.2527 27.7757 12.4736 27.7757H37.1873C38.4082 27.7757 39.3979 28.7333 39.3979 29.9146C39.3979 31.0958 38.4082 32.0534 37.1873 32.0534H12.4736C11.2527 32.0534 10.263 31.0958 10.263 29.9146ZM12.4736 37.0209C11.2527 37.0209 10.263 37.9785 10.263 39.1598C10.263 40.341 11.2527 41.2986 12.4736 41.2986H25.6917C26.9126 41.2986 27.9023 40.341 27.9023 39.1598C27.9023 37.9785 26.9126 37.0209 25.6917 37.0209H12.4736Z" fill="#C4C4C4"/>
+                  <path d="M10.263 4.18963C10.263 2.00466 12.0937 0.233398 14.352 0.233398C16.6103 0.233398 18.441 2.00466 18.441 4.18963V6.00541H10.263V4.18963Z" fill="#C4C4C4"/>
+                  <path d="M31.2201 4.18963C31.2201 2.00466 33.0508 0.233398 35.3091 0.233398C37.5674 0.233398 39.3981 2.00466 39.3981 4.18963V6.00541H31.2201V4.18963Z" fill="#C4C4C4"/>
+                </svg>
+                <span class="lead ml-3 line-height-1">{{ 'customer.sidebar.account' | t }}</span>
+              </div>
+            </a>
+          </li>
+          <li class="py-3">
+            <a class="nav-link-group  {% if request.page_type contains 'customers/addresses' %}active{% endif %}"  
+              href="{{ routes.account_addresses_url }}">
+              <div class="d-flex align-items-center">
+                <svg width="18" height="18" viewBox="0 0 48 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M4.23826 35.6252L3.79559 35.1371C1.43003 31.6855 0.0585938 27.5821 0.0585938 23.1796C0.0585938 10.915 10.7016 0.972656 23.8305 0.972656C36.9593 0.972656 47.6023 10.915 47.6023 23.1796C47.6023 27.5606 46.2443 31.6453 43.9 35.0863C43.8784 35.1181 43.8417 35.1371 43.8024 35.1371C43.7682 35.1371 43.7357 35.1516 43.7135 35.1767L29.3654 51.3493C26.4518 54.6334 21.2009 54.6403 18.2781 51.3638L4.23826 35.6252ZM23.8305 32.6968C29.4571 32.6968 34.0184 28.4358 34.0184 23.1796C34.0184 17.9233 29.4571 13.6623 23.8305 13.6623C18.2038 13.6623 13.6425 17.9233 13.6425 23.1796C13.6425 28.4358 18.2038 32.6968 23.8305 32.6968Z" fill="#C4C4C4"/>
+                </svg>
+                <span class="lead ml-3 line-height-1" style="padding-top: 2px;">{{ 'customer.sidebar.addresses' | t }}</span>
+              </div>
+            </a>
+          </li>
+          <li class="py-3">
+            <a class="nav-link-group"  
+              href="https://usaccount.roborock.com/content">
+              <div class="d-flex align-items-center">
+                <svg width="18" height="18" viewBox="0 0 53 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M11.9301 0.84668H41.6315C42.7683 0.84668 43.8279 1.40323 44.4472 2.32561L52.1262 13.7627C52.9739 15.0253 52.8139 16.6859 51.7397 17.7751L29.2097 40.6212C27.8848 41.9647 25.6675 41.9622 24.3458 40.6158L1.91338 17.7642C0.848562 16.6795 0.687021 15.0314 1.5221 13.7724L9.10425 2.3408C9.72181 1.4097 10.7867 0.84668 11.9301 0.84668ZM18.1504 13.624C17.0022 13.624 16.0714 14.5246 16.0714 15.6355C16.0714 16.7464 17.0022 17.6469 18.1504 17.6469H35.5221C36.6703 17.6469 37.6011 16.7464 37.6011 15.6355C37.6011 14.5246 36.6703 13.624 35.5221 13.624H18.1504Z" fill="#C4C4C4"/>
+                </svg>
+                <span class="lead ml-3 line-height-1" style="padding-top: 2px;">{{ 'customer.sidebar.pointscenter' | t }}</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-md-9 py-md-9"></div>
+    <div class="col-12">
+      <div class="my-4 my-md-0 border-top"></div>
+      <div class="py-md-4 line-height-1">
+        <a class="nav-link-group text-decoration-none as-log-out" data-href="https://usaccount.roborock.com/singleSignOut?service=https://us.roborock.com" href="{{ routes.account_logout_url }}">
+          <div class="d-flex align-items-center">
+            <svg width="18" height="18" viewBox="0 0 43 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.4258 35.5196V4.64053C22.4258 2.22284 24.6678 0.382737 27.1332 0.77701L38.7454 2.63407C40.6994 2.94657 42.1327 4.58135 42.1327 6.4976V32.8085C42.1327 34.6174 40.8521 36.1909 39.0347 36.6152L27.4226 39.3262C24.8762 39.9207 22.4258 38.0539 22.4258 35.5196Z" fill="#C4C4C4"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M37.8341 7.07308H15.1127V31.9235H37.8341V7.07308ZM15.1127 3.15713C12.8774 3.15713 11.0653 4.91036 11.0653 7.07308V31.9235C11.0653 34.0862 12.8774 35.8395 15.1127 35.8395H37.8341C40.0694 35.8395 41.8815 34.0862 41.8815 31.9235V7.07308C41.8815 4.91036 40.0694 3.15713 37.8341 3.15713H15.1127Z" fill="#C4C4C4"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M2.47063 16.4882H15.1127V20.4041H2.47063V16.4882Z" fill="#C4C4C4"/>
+              <path d="M1.12248 16.973L3.79992 14.7144C5.10915 13.6099 7.15352 13.2565 7.15352 14.9371V22.0785C7.15352 23.7287 5.17295 23.1213 3.85103 22.0785L1.17359 19.9663C0.201509 19.1995 0.177109 17.7705 1.12248 16.973Z" fill="#C4C4C4"/>
+            </svg>
+            <span class="lead ml-3 line-height-1">{{ 'layout.customer.log_out' | t }}</span>
+          </div>
+          
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  var logout = document.querySelector('.as-log-out')
+  logout && logout.addEventListener('click', function(){
+    setCookie('rk_user_login',true,7)
+  })
+  function setCookie(cname,cvalue,exdays)
+  {
+    var d = new Date();
+    d.setTime(d.getTime()+(exdays*24*60*60*1000));
+    var expires = "expires="+d.toGMTString();
+    document.cookie = cname + "=" + cvalue + "; " + expires;
+  }
+</script>

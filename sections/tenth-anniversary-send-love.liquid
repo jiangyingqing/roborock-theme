@@ -1,0 +1,183 @@
+<style>
+  .tenth-anniversary-send-love{
+    background-color: #fff;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    {% comment %} width: 100%; {% endcomment %}
+    padding:100px 0 372px;
+  }
+  .tenth-anniversary-send-love .title{
+    font-family: ProximaNova-Semibold;
+    font-size: 80px;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #EA0029 0%, #FF6517 100%); /* 渐变颜色 */
+    color: transparent;
+    /* For Safari */
+    background-clip: text;
+    text-align: center;
+    
+  }
+  .tenth-anniversary-send-love .title span{
+    text-align: center;
+    width:100%;
+    display:block;
+  }
+  .tenth-anniversary-send-love .m {
+    display: none;
+  }
+  @media (max-width: 2100px) {
+    .tenth-anniversary-send-love .title {
+      font-size: 70px;
+    }
+
+  }
+  @media (max-width: 1700px) {
+    .tenth-anniversary-send-love .title {
+      font-size: 65px;
+    }
+
+  }
+  @media (max-width: 1600px) {
+    .tenth-anniversary-send-love .title {
+      font-size: 60px;
+    }
+
+  }
+  @media (max-width: 1500px) {
+    .tenth-anniversary-send-love .title {
+      font-size: 55px;
+    }
+
+  }
+  @media (max-width: 1400px) {
+    .tenth-anniversary-send-love .title {
+      font-size: 50px;
+    }
+
+  }
+  @media (max-width: 1300px) {
+    .tenth-anniversary-send-love .title {
+      font-size: 45px;
+    }
+
+
+  }
+  @media (max-width: 1200px) {
+    .tenth-anniversary-send-love .title {
+      font-size: 40px;
+    }
+
+
+  @media (max-width: 750px) {
+    .tenth-anniversary-send-love .pc {
+      display: none;
+    }
+    .tenth-anniversary-send-love .m {
+      display: block;
+    }
+    .tenth-anniversary-send-love{
+      padding:184px 0 184px;
+      overflow: hidden;
+    }
+    .tenth-anniversary-send-love .title{
+      font-size: 32px;
+      line-height: 38px;
+      text-align: center;
+      width: 100%;
+      background: linear-gradient(0deg, #EA0029 0%, #FF6517 60%);
+      color: transparent;
+      /* For Safari */
+      background-clip: text;
+    } 
+    .tenth-anniversary-send-love .title span{
+      text-align: center;
+      width:initial;
+    }
+  }
+</style>
+<script src="{{ 'jquery.js' | asset_url }}" type="text/javascript"></script>
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'split-type.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+
+{% if section.settings.show_section5 %}
+  <div class="tenth-anniversary-send-love">
+    {% if section.settings.text_pc and section.settings.text_pc !='' %}
+      <div class="title pc">{{ section.settings.text_pc }}</div>
+    {% endif %}
+    {% if section.settings.text_m and section.settings.text_m !='' %}
+      <div class="title m">{{ section.settings.text_m }}</div>
+    {% endif %}
+  </div>
+{% endif %}
+
+<script>
+  
+  function tenthAnLove() {
+    let tenth_love_triggers = {
+      pin: true,
+      markers:false,
+      pinSpacing: true,
+      trigger: $('.tenth-anniversary-send-love'),
+      start: isPhone ? 'center center':'center-=18% center',
+      end: isPhone ? 'bottom+=10% center':'center+=100% center',
+      scrub: true,
+      toggleActions: 'play play reverse reverse',
+      invalidateOnRefresh: true,
+      onEnter: () => tenth_love_tl.scrollTrigger.spacer.style.backgroundColor = "#ffffff" ,
+      onEnterBack:()=> tenth_love_tl.scrollTrigger.spacer.style.backgroundColor = "#ffffff"
+    };
+    let tenth_love_tl = gsap.timeline({
+      scrollTrigger: tenth_love_triggers,
+    });
+
+    {% comment %} console.log('tenthFontSize',tenthPreviousWidth,tenthFontSize) {% endcomment %}
+    tenth_love_tl.fromTo(
+      $('.tenth-anniversary-send-love .title'),
+      {
+        scale:1
+      },
+      {
+        ease: "power1.out",
+        scale:isPhone ? 2.16 : 1.75
+      }
+    ); 
+  }
+
+  $(document).ready(function () {
+    gsap.registerPlugin(ScrollTrigger) 
+    tenthAnLove();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "tenth Section5",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section5",
+      "label": "tenth Section5",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text_pc",
+      "label": "text_pc title"
+    },
+    {
+      "type": "text",
+      "id": "text_m",
+      "label": "text_m title"
+    }
+  ],
+  "blocks": [],
+  "presets": []
+}
+{% endschema %}

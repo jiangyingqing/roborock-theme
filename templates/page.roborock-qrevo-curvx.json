@@ -1,0 +1,224 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-qrevo-curvx": {
+      "type": "roborock-qrevo-curvx",
+      "blocks": {
+        "recommend_product_7NhXQn": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Vivian_S_ID.png",
+            "product_name": "Qrevo CurvX",
+            "product_class_name_prefix": "roborock-qrevo-curvx",
+            "link1": "https://ozon.ru/product/robot-pylesos-roborock-qrevo-curvx-white-russkaya-versiya-2524128601/?hs=1&utm_source=site&utm_medium=cpc&utm_campaign=vendor_org_2259900_roborock.ru&utm_content=qrevocurvx",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": ""
+          }
+        },
+        "recommend_product_jrYmW6": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Vivian_ID.png",
+            "product_name": "Qrevo Curv",
+            "product_class_name_prefix": "roborock-qrevo-curv",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-qrevo-curv-white-russkaya-versiya-1722241393/?_bctx=CAQQykY&at=RltyDP9vnIWZ4ORqHmQQREzF90G423SOxk52PS4rKAx0&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": ""
+          }
+        },
+        "recommend_product_3kiagi": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Vivian_C_ID.png",
+            "product_name": "Qrevo CurvC",
+            "product_class_name_prefix": "roborock-qrevo-curvc",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-qrevo-curvc-white-russkaya-versiya-1891417389/?_bctx=CAQQykY&at=28t02oqpKUBoBqqJikZZpQ4UPyyqkqi3L9womcYYQ0OR&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": "",
+            "link10": "",
+            "link11": "",
+            "link12": "",
+            "link13": "",
+            "link14": "",
+            "link15": "",
+            "link16": "",
+            "link17": "",
+            "link18": "",
+            "link19": ""
+          }
+        },
+        "dimensions_product1_hzAXeB": {
+          "type": "dimensions_product1",
+          "settings": {
+            "dimensions_image": "shopify://shop_images/Roborock_Qrevo_CurvX_Size.png",
+            "dimensions_name": "Roborock Qrevo",
+            "dimensions_name_special": "CurvX",
+            "dimensions_name_postfix": "",
+            "dimensions_label_1": "Робот",
+            "dimensions_info_1": "350 x 352 x 79,8 мм",
+            "dimensions_label_2": "Док-станция",
+            "dimensions_info_2": "450 x 450 x 450 мм"
+          }
+        },
+        "dimensions_product2_fEraPz": {
+          "type": "dimensions_product2",
+          "settings": {
+            "dimensions_image": "shopify://shop_images/Roborock_Qrevo_Curv_Size.png",
+            "dimensions_name": "Roborock Qrevo",
+            "dimensions_name_special": "Curv",
+            "dimensions_name_postfix": "",
+            "dimensions_label_1": "Робот",
+            "dimensions_info_1": "352 x 347 x 103 мм",
+            "dimensions_label_2": "Док-станция",
+            "dimensions_info_2": "450 x 450 x 450 мм"
+          }
+        },
+        "dimensions_product3_HFxapf": {
+          "type": "dimensions_product3",
+          "settings": {
+            "dimensions_image": "shopify://shop_images/Roborock_Qrevo_CurvC_Size.png",
+            "dimensions_name": "Roborock Qrevo",
+            "dimensions_name_special": "CurvC",
+            "dimensions_name_postfix": "",
+            "dimensions_label_1": "Робот",
+            "dimensions_info_1": "352 x 352 x 98 мм",
+            "dimensions_label_2": "Док-станция",
+            "dimensions_info_2": "450 x 450 x 450 мм"
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_7NhXQn",
+        "recommend_product_jrYmW6",
+        "recommend_product_3kiagi",
+        "dimensions_product1_hzAXeB",
+        "dimensions_product2_fEraPz",
+        "dimensions_product3_HFxapf"
+      ],
+      "settings": {
+        "showYoutubeBtnOrVideo": false,
+        "youtubeVideoId": "",
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "btn_text1": "Купить",
+        "open_purchase1": true,
+        "btn_link1": "",
+        "btn_text2": "Купить",
+        "open_purchase2": true,
+        "btn_link2": "",
+        "btn_text3": "Купить",
+        "open_purchase3": true,
+        "btn_link3": "",
+        "show_recommend": true,
+        "recommend_product_title": "Серия Roborock Qrevo Curv",
+        "recommend_product_btn": "Купить",
+        "show_compare_product": true,
+        "show_product1": true,
+        "show_product2": true,
+        "show_product3": true
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_hnkQdW": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_f6MDM3": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_HR43yg": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        },
+        "channel_hkqDmz": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_hnkQdW",
+        "channel_f6MDM3",
+        "channel_HR43yg",
+        "channel_hkqDmz"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "back_to_top_con_6wAW4L": {
+      "type": "back-to-top-con",
+      "name": "Back To Top",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-qrevo-curvx",
+    "saleschannel",
+    "back_to_top_con_6wAW4L"
+  ]
+}

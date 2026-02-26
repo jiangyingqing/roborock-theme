@@ -1,0 +1,476 @@
+<style>
+  #shopify-section-1592899922048 ._feature-products-section .carousel-control-prev {
+    width: 100%;
+    transform: translate(-100%) !important;
+    opacity: 1 !important;
+  }
+
+  #shopify-section-1592899922048 ._feature-products-section .carousel-control-next {
+    transform: translate(100%) !important;
+    opacity: 1 !important;
+  }
+
+  .carousel-control-next:focus {
+    opacity: 1;
+  }
+
+  .carousel-control-next:hover {
+    opacity: 1;
+  }
+
+  .carousel-control-prev:focus {
+    opacity: 1;
+  }
+
+  .carousel-control-prev:hover {
+    opacity: 1;
+  }
+
+  .icon-next-wrap {
+    background-color: #fff;
+  }
+
+  .products-more-btn {
+    width: 150px;
+  }
+
+  .products-more-btn:hover {
+    opacity: 0.8;
+  }
+
+  .learn-more-btn {
+    color: #000;
+    background-color: #fff;
+    border-color: #000 !important;
+    margin-top: 15px;
+    width: 150px;
+    white-space: nowrap;
+  }
+
+  .learn-more-btn:hover {
+    opacity: 0.8;
+  }
+
+  @media (max-width: 1488px) {
+    .learn-more-btn {
+      margin-top: 8px;
+    }
+  }
+
+  @media (max-width: 1128px) {
+    .learn-more-btn {
+      margin-top: 0;
+      margin-left: 10px;
+      border-color: #fff;
+    }
+  }
+
+  @media (max-width: 752px) {
+    .learn-more-btn {
+      margin-top: 10px;
+      margin-left: 0;
+      border-color: #fff;
+    }
+  }
+
+  @media (max-width: 418px) {
+    .learn-more-btn {
+      margin-top: 10px;
+      margin-left: 0;
+      border-color: #fff;
+    }
+  }
+</style>
+
+<style>
+  /* 官网相关更新 */
+  .products,
+  .products .carousel-control-prev {
+    background: #F9F9F9 !important;
+  }
+
+  .products .products-main-box {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+
+  .products .products-img {
+    width: 75%;
+  }
+
+  .products .products-content {
+    width: 25%;
+    background: #fff;
+    padding-top: 75px;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-bottom: 48px;
+  }
+
+  .products-content-title {
+    color: #000;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 54px;
+    text-align: left;
+  }
+
+  .products-content-line {
+    width: 40px;
+    height: 3px;
+    background: #000;
+    margin-top: 24px;
+  }
+
+  .products-content {
+    position: relative;
+  }
+
+  .products-content-minor-title {
+    margin-top: 50px;
+    color: #000;
+    font-weight: 500;
+    line-height: 32px;
+    font-size: 24px;
+    text-align: left;
+  }
+
+  .products-content-paragraph {
+    margin-top: 12px;
+    color: #000;
+    font-size: 18px;
+    line-height: 26px;
+    text-align: left;
+    padding-bottom: 70px;
+  }
+
+  .products-content-btn {
+    position: absolute;
+    bottom: 48px;
+    display: flex;
+    z-index: 9;
+  }
+
+  .products-content-btn-a-buy {
+    display: inline-block;
+    margin-right: 16px;
+  }
+
+  .products-content-btn-a-more {
+    display: inline-block;
+  }
+
+  .products-content-btn-buy {
+    display: inline-block;
+    padding: 0 27px;
+    height: 42px;
+    line-height: 42px;
+    border-radius: 100px;
+    background: #EB0029;
+    color: #FFF;
+    text-align: center;
+    font-family: ProximaNova-Semibold;
+    font-size: 14px;
+    border: none;
+  }
+
+  .products-content-btn-buy:hover {
+    background: #c50022;
+  }
+
+  .products-content-btn-more {
+    display: inline-block;
+    padding: 0 20px;
+    height: 42px;
+    line-height: 42px;
+    border-radius: 100px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    text-align: center;
+    font-family: ProximaNova-Semibold;
+    font-size: 14px;
+  }
+
+  .products-content-btn-more:hover {
+    /* opacity: 0.8; */
+  }
+
+
+  .new-active .carousel-indicator.active {
+    border: 0.125rem solid #f5f2ee !important;
+    background-color: #eb0029 !important;
+  }
+
+  @media (max-width: 1488px) {
+    .products .products-img {
+      width: 70%;
+    }
+
+    .products .products-content {
+      width: 30%;
+      background: #fff;
+      padding-top: 70px;
+      padding-left: 35px;
+      padding-right: 35px;
+      padding-bottom: 43px;
+    }
+
+    .products-content-btn {
+      bottom: 43px;
+    }
+  }
+
+  @media (max-width: 1128px) {
+    .products .products-img {
+      width: 60%;
+    }
+
+    .products .products-content {
+      width: 40%;
+      background: #fff;
+      padding-top: 35px;
+      padding-left: 10px;
+      padding-right: 10px;
+      padding-bottom: 20px;
+    }
+
+    .products-content-btn {
+      bottom: 20px;
+    }
+  }
+
+
+
+  @media (max-width: 750px) {
+    .products .products-main-box {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .products .products-img {
+      width: 100%;
+    }
+
+    .products .products-content {
+      width: 100%;
+      padding-top: 40px;
+      padding-left: 32px;
+      padding-right: 32px;
+      padding-bottom: 40px;
+    }
+
+    .products-content-title {
+      font-size: 24px;
+      line-height: 28px;
+      height: 28px;
+    }
+
+    .products-content-line {
+      height: 2px;
+      margin-top: 18px;
+    }
+
+    .products-content {
+      position: relative;
+    }
+
+    .products-content-minor-title {
+      margin-top: 32px;
+      font-size: 18px;
+      line-height: 27px;
+    }
+
+    .products-content-paragraph {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      padding-bottom: 1px;
+    }
+
+    .products-content-btn {
+      position: relative;
+      display: flex;
+      margin-top: 32px;
+      z-index: 9;
+    }
+
+    .products-content-btn-a-buy {
+      margin-right: 16px;
+    }
+
+    .products-content-btn-a-more {}
+
+    .products-content-btn-buy {}
+
+    .products-content-btn-more {}
+
+
+  }
+</style>
+
+<section class="products pt-8 pb-7 space-responsive _feature-products-section new-active">
+  <div class="container pt-1 pt-sm-0">
+    <div class="row justify-content-center pb-6 space-responsive">
+      <div class="col-10 col-sm-9 text-center">
+        <h2 class="line-height-1">{{ section.settings.title}}</h2>
+      </div>
+    </div>
+    <div class="as-carousel carousel slide py-6">
+      <ol class="carousel-indicators as-carousel-indicators">
+        {% for block in section.blocks %}
+        <li
+          class="carousel-indicator as-carousel-indicator rounded-circle bg-dark{% if forloop.first %} active{% endif %}"
+          data-slide-to="{{ forloop.index0 }}"></li>
+        {% endfor %}
+      </ol>
+      <div class="carousel-inner as-carousel-slides">
+        {% for block in section.blocks %}
+        <div class="carousel-item px-3 as-carousel-slide{% if forloop.first %} active{% endif %}">
+          <div class="bg-white products-main-box">
+            <div class="products-img">
+              <a href="{{ block.settings.link }}">
+                <picture class="products-img-pd">
+                  <img alt="{{ block.settings.desktop_image_alt }}" class="img-fluid lazyload" loading="lazy"
+                    src="{{ block.settings.desktop_image | img_url: 'master' }}">
+                </picture>
+              </a>
+            </div>
+            <div class="products-content">
+              <div class="products-content-title">{{ block.settings.title }}</div>
+              <div class="products-content-line"></div>
+              <div class="products-content-minor-title">{{ block.settings.minor_title }}</div>
+              <div class="products-content-paragraph">{{ block.settings.paragraph }}</div>
+              <div class="products-content-btn">
+                {% if block.settings.buy_now_link.size > 0 %}
+                <a class="products-content-btn-a-buy" href="{{ block.settings.buy_now_link }}">
+                  <button class="products-content-btn-buy">{{ 'general.index.buy_now' | t }}</button>
+                </a>
+                {% endif %}
+                <a class="products-content-btn-a-more" href="{{ block.settings.link }}">
+                  <button class="products-content-btn-more">Daha ətraflı</button>
+                  {% comment %} <button class="products-content-btn-more">{{ 'general.index.learn_more' | t }}</button> {% endcomment %}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+        <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+          <svg class="svg-primary" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="svg-hover" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+        <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+          <svg class="svg-primary" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="svg-hover" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="sr-only">Next</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+"name": "Carousel",
+"settings": [
+{
+"type": "text",
+"id": "title",
+"label": "Heading",
+"default": "Banner title"
+}
+],
+"blocks": [
+{
+"type": "carousel",
+"name": "Carousel item",
+"settings": [
+{
+"type": "header",
+"content": "Carousel item"
+},
+{
+"type": "image_picker",
+"id": "desktop_image",
+"label": "Image",
+"info": "1035px x 690px.jpg recommended"
+},
+{
+"type": "text",
+"id": "desktop_image_alt",
+"label": "Alt",
+"info": "Image alt"
+},
+{
+"type": "text",
+"id": "title",
+"label": "Heading",
+"default": "Banner title"
+},
+{
+"type": "text",
+"id": "minor_title",
+"label": "Minor Title"
+},
+{
+"type": "text",
+"id": "paragraph",
+"label": "Paragraph",
+"default": "Banner description"
+},
+{
+"type": "url",
+"id": "link",
+"label": "Banner link"
+},
+{
+"type": "url",
+"id": "buy_now_link",
+"label": "Buy now link"
+}
+]
+}
+],
+"presets": [
+{
+"name": "Carousel - customize",
+"category": "Carousel"
+}
+]
+}
+{% endschema %}
+
+<script>
+  setTimeout(()=>{
+    const innerList = document.querySelectorAll("#shopify-section-1592899922048 .carousel-inner.as-carousel-slides > div > div")
+
+    let innerIndex = 0
+    if( innerList.length % 2 === 0 ){
+      innerIndex = innerList.length / 2 + 1
+    }else{
+      innerIndex = Math.floor(innerList.length / 2)
+    }
+
+    innerList.forEach(e=> e.style.opacity = 0)
+    innerList[innerIndex].style.opacity = 1
+    
+  },1000)
+</script>

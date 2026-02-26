@@ -1,0 +1,2 @@
+/*! For license information please see saros-z70src_i18n_ru_less.chunk.js.LICENSE.txt */
+"use strict";(self.webpackChunkforeign_project=self.webpackChunkforeign_project||[]).push([["src_i18n_ru_less"],{"./src/i18n/ru.less":function(e,s,r){r.r(s)}}]);

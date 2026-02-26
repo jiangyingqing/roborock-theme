@@ -1,0 +1,1489 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script><script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'MotionPath3.11.5.min.js' | asset_url }}"></script>
+
+<link href="{{ 'flexi_flexi_main.css' | asset_url }}" rel="stylesheet">
+{% render 'recommend-product' %}
+
+  <div class="flexi_flexi_product-container">
+    <section data-section="1" class="flexi_flexi_section flexi_flexi_section-first">
+      <div class="flexi_flexi_stickybox">
+        <img class="flexi_flexi_section1-img flexi_flexi_EQ-PC" src="{{ 'flexi_flexi_section1-img.jpg' | file_img_url: 'master' }}" alt="">
+        <img class="flexi_flexi_section1-img flexi_flexi_EQ-MOB" src="{{ 'flexi_flexi_section1-img-mb.jpg' | file_img_url: 'master' }}" alt="">
+        <div class="flexi_flexi_text-block">
+          <svg width="403" height="51" viewBox="0 0 403 51" fill="none" xmlns="http://www.w3.org/2000/svg" class="flexi_flexi_big-title">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M393.767 0H402.484V6.88666H393.767V0ZM278.953 1.54732H284.024H287.67H308.461V10.2646H287.67V18.7349H304.611V27.4522H287.67V45.0385H278.953V1.54732ZM312.101 1.54732H320.818V44.6325H312.101V1.54732ZM334.529 32.0724C335.898 34.3139 338.367 35.8135 341.18 35.8135C343.301 35.8135 345.219 34.9636 346.628 33.5834L355.222 36.6853C352.309 41.3926 347.108 44.5308 341.18 44.5308C332.078 44.5308 324.675 37.1284 324.675 28.0261C324.675 18.9238 332.078 11.5213 341.18 11.5213C350.282 11.5213 357.685 18.9238 357.685 28.0261C357.685 29.4281 357.51 30.7866 357.176 32.0796H349.236L349.236 32.0724H334.529ZM334.498 24.0307H347.865C346.502 21.7611 344.018 20.2386 341.18 20.2386C338.346 20.2386 335.861 21.761 334.498 24.0307ZM390.026 44.4945H379.129L373.612 36.1007L368.095 44.4945H357.198L368.164 27.8118L357.198 11.1291H368.095L373.612 19.5229L379.129 11.1291H390.026L379.06 27.8118L390.026 44.4945ZM402.484 11.2671H393.767V44.9086H402.484V11.2671Z" fill="#DA162B"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M71.7215 1.45312H80.4388V13.9194C82.7597 12.6725 85.4117 11.9647 88.2262 11.9647C97.3285 11.9647 104.731 19.3672 104.731 28.4695C104.731 37.5718 97.3285 44.9742 88.2262 44.9742C85.4117 44.9742 82.7597 44.2664 80.4388 43.0195V44.5383H71.7215V28.4695V1.45312ZM80.4388 28.4695C80.4388 32.7627 83.933 36.2569 88.2262 36.2569C92.5195 36.2569 96.0137 32.7627 96.0137 28.4695C96.0137 24.1762 92.5195 20.682 88.2262 20.682C83.933 20.682 80.4388 24.1762 80.4388 28.4695ZM241.847 1.45312H233.129V44.5383H241.847V36.6561L243.883 34.3077L252.271 44.8071H264.613L249.601 27.7147L263.349 11.863H252.453L241.847 23.5544V1.45312ZM27.5103 50.793L19.1794 31.9345H8.71729V44.8071H0V31.9345V1.72191V1.51113H19.5122C27.8953 1.51113 34.7239 8.33241 34.7239 16.7228C34.7239 22.1183 31.9031 26.865 27.6582 29.5661L35.443 46.9864L27.5103 50.793ZM8.71729 23.2099V10.2284H19.5122C23.0936 10.2284 26.0066 13.1415 26.0066 16.7228C26.0066 20.3042 23.0936 23.2172 19.5122 23.2172H8.71729V23.2099ZM52.6742 44.887C43.5719 44.887 36.1695 37.4846 36.1695 28.3823C36.1695 19.28 43.5719 11.8776 52.6742 11.8776C61.7765 11.8776 69.179 19.28 69.179 28.3823C69.179 37.4846 61.7765 44.887 52.6742 44.887ZM52.6742 20.5948C48.381 20.5948 44.8868 24.089 44.8868 28.3823C44.8868 32.6755 48.381 36.1697 52.6742 36.1697C56.9675 36.1697 60.4617 32.6755 60.4617 28.3823C60.4617 24.089 56.9675 20.5948 52.6742 20.5948ZM106.954 28.3823C106.954 37.4846 114.356 44.887 123.459 44.887C132.561 44.887 139.963 37.4846 139.963 28.3823C139.963 19.28 132.561 11.8776 123.459 11.8776C114.356 11.8776 106.954 19.28 106.954 28.3823ZM115.671 28.3823C115.671 24.089 119.165 20.5948 123.459 20.5948C127.752 20.5948 131.246 24.089 131.246 28.3823C131.246 32.6755 127.752 36.1697 123.459 36.1697C119.165 36.1697 115.671 32.6755 115.671 28.3823ZM178.537 44.887C169.435 44.887 162.033 37.4846 162.033 28.3823C162.033 19.28 169.435 11.8776 178.537 11.8776C187.64 11.8776 195.042 19.28 195.042 28.3823C195.042 37.4846 187.64 44.887 178.537 44.887ZM178.537 20.5948C174.244 20.5948 170.75 24.089 170.75 28.3823C170.75 32.6755 174.244 36.1697 178.537 36.1697C182.831 36.1697 186.325 32.6755 186.325 28.3823C186.325 24.089 182.831 20.5948 178.537 20.5948ZM150.824 12.1754H142.106V44.7417H150.824V28.0818C152.538 25.4654 156.353 20.9411 160.58 20.7183L160.122 12.0156C156.94 12.1876 153.787 13.3809 150.824 15.5172V12.1754ZM214.678 36.1697C217.395 36.1697 219.785 34.775 221.179 32.661H230.616C228.727 39.693 222.298 44.887 214.678 44.887C205.575 44.887 198.173 37.4846 198.173 28.3823C198.173 19.28 205.575 11.8776 214.678 11.8776C222.262 11.8776 228.662 17.0208 230.587 23.9946H221.107C219.705 21.946 217.344 20.5948 214.678 20.5948C210.385 20.5948 206.89 24.089 206.89 28.3823C206.89 32.6755 210.385 36.1697 214.678 36.1697Z" fill="black"/>
+          </svg>
+          <p class="flexi_flexi_p-subtitle">Flex Your Clean</p>
+          <div class="flexi_flexi_btn-group">
+            <p class="flexi_flexi_button flexi_flexi_p-button flexi_flexi_button-sub" id="product_subscription_b">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="17" viewBox="0 0 22 17" fill="none" class="flexi_flexi_icon-sub">
+                <path d="M19 0.950195H3C1.34315 0.950195 0 2.29334 0 3.9502V13.9502C0 15.607 1.34315 16.9502 3 16.9502H19C20.6569 16.9502 22 15.607 22 13.9502V3.9502C22 2.29334 20.6569 0.950195 19 0.950195Z" fill="#DA162B"/>
+                <path d="M3 6.9502L10.65 9.8202C10.88 9.9002 11.13 9.9002 11.35 9.8202L19 6.9502" stroke="white" stroke-width="2"/>
+              </svg>
+              Subscribe</p>
+            {% if section.settings.showPurchase %}
+            <p class="flexi_flexi_button flexi_flexi_p-button flexi_flexi_button-buy" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+              {{ section.settings.purchaseText }}
+            </p>
+            {% endif %}
+          </div>
+          <div class="flexi_flexi_EQ-PC">
+            <div class="flexi_flexi_award">
+              <div class="flexi_flexi_award-reddot">
+                <img src="{{ 'flexi_flexi_section1-reddot.png' | file_img_url: 'master' }}" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="2" class="flexi_flexi_section flexi_flexi_section-second">
+      <div class="flexi_flexi_page-height">
+        <div class="flexi_flexi_page-stickybox">
+          <div class="flexi_flexi_content-block">
+            <div class="flexi_flexi_EQ-MOB">
+              <div class="flexi_flexi_award">
+                <div class="flexi_flexi_award-reddot">
+                  <img src="{{ 'flexi_flexi_section1-reddot_m.png' | file_img_url: 'master' }}" alt="">
+                </div>
+              </div>
+            </div>
+            <canvas id="image-sequence1" class="flexi_flexi_EQ-PC"></canvas>
+            <div class="flexi_flexi_left-canvas flexi_flexi_canvas-masker flexi_flexi_EQ-PC"></div>
+            <div class="flexi_flexi_right-canvas flexi_flexi_canvas-masker flexi_flexi_EQ-PC"></div>
+            <img class="flexi_flexi_sofa-img flexi_flexi_EQ-PC" src="{{ 'flexi_flexi_section1-left.png' | file_img_url: 'master' }}" alt="">
+            <div class="flexi_flexi_desc-block">
+              <p class="flexi_flexi_p-desc">Introducing Roborock Flexi - the ultimate flexible solution for all your cleaning needs. Leveraging Roborock's vast expertise in home cleaning, it excels in handling wet and dry messes, delivering edge-to-edge cleaning performance, and effortlessly navigating beneath low-profile furniture. Enhanced with smart features like adaptive cleaning and self-cleaning, plus app compatibility, it offers effortless and worry-free operation.</p>
+              <!-- 主视频露出 start -->
+              {% if section.settings.showMainLive %}
+              <div class="flexi_flexi_video-block flexi_flexi_EQ-PC flexi_flexi_videoBtn">
+                <video class="flexi_flexi_video" autoplay muted loop webkit-playsinline="true" playsinline="true">
+                  <source src="{{ 'flexi_flexi_section1-video.mp4' | file_url }}" />
+                </video>
+                <div class="flexi_flexi_play-block">
+                  <img class="flexi_flexi_play" src="{{ 'flexi_flexi_play.png' | file_img_url: 'master' }}" alt="">
+                </div>
+              </div>
+              {% endif %}
+              <!-- 主视频露出 end -->
+            </div>
+            <div class="flexi_flexi_highlight-block flexi_flexi_EQ-PC">
+              <div class="flexi_flexi_p1-block">
+                <p class="flexi_flexi_p-highlight flexi_flexi_p1">Effortlessly Tackles <span class="flexi_flexi_red">Wet and Dry</span> Messes in One Sweep</p>
+              </div>
+              <div class="flexi_flexi_p2-block">
+                <p class="flexi_flexi_p-highlight flexi_flexi_p2"><span class="flexi_flexi_red">Edge-to-Edge</span> Cleaning: No Corner Left Untouched</p>
+              </div>
+              <div class="flexi_flexi_p3-block">
+                <p class="flexi_flexi_p-highlight flexi_flexi_p3"><span class="flexi_flexi_red">Reaches Everywhere</span>, Even Under Low Furniture</p>
+              </div>
+              <div class="flexi_flexi_p4-block">
+                <p class="flexi_flexi_p-highlight flexi_flexi_p4">Self-Cleaning and Drying Roller: A Fresh Roller at All Times</p>
+              </div>
+              <div class="flexi_flexi_p5-block">
+                <p class="flexi_flexi_p-highlight flexi_flexi_p5"><span class="flexi_flexi_red">DirTect®</span>: Automatically Adapts Cleaning and Self-Cleaning</p>
+              </div>
+              <div class="flexi_flexi_p6-block">
+                <p class="flexi_flexi_p-highlight flexi_flexi_p6"><span class="flexi_flexi_red">Intelligent App</span> and <span class="flexi_flexi_red">Voice Alerts</span> for a Convenient Clean</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 主视频露出 start -->
+      {% if section.settings.showMainLive %}
+      <div class="flexi_flexi_video-mobile flexi_flexi_EQ-MOB-FL flexi_flexi_videoBtn">
+        <div class="flexi_flexi_video-block">
+          <video class="flexi_flexi_video" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'flexi_flexi_section1-video.mp4' | file_url }}" />
+          </video>
+          <div class="flexi_flexi_play-block">
+            <img class="flexi_flexi_play" src="{{ 'flexi_flexi_play.png' | file_img_url: 'master' }}" alt="">
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      <!-- 主视频露出 end -->
+      <div class="flexi_flexi_sofa-block flexi_flexi_EQ-MOB">
+        <img class="flexi_flexi_img flexi_flexi_left" src="{{ 'flexi_flexi_section1-left-mb.png' | file_img_url: 'master' }}" alt="">
+        <img class="flexi_flexi_img flexi_flexi_right" src="{{ 'flexi_flexi_section1-right-mb.png' | file_img_url: 'master' }}" alt="">
+      </div>
+      <div class="flexi_flexi_highlight-block flexi_flexi_EQ-MOB">
+        <p class="flexi_flexi_p-highlight">Effortlessly Tackles <span class="flexi_flexi_red">Wet and Dry</span> Messes in One Sweep</p>
+        <p class="flexi_flexi_p-highlight"><span class="flexi_flexi_red">Edge-to-Edge</span> Cleaning: No Corner Left Untouched</p>
+        <p class="flexi_flexi_p-highlight"><span class="flexi_flexi_red">Reaches Everywhere</span>, Even Under Low Furniture</p>
+        <p class="flexi_flexi_p-highlight">Self-Cleaning and Drying Roller: A Fresh Roller at All Times</p>
+        <p class="flexi_flexi_p-highlight"><span class="flexi_flexi_red">DirTect®</span>: Automatically Adapts Cleaning and Self-Cleaning</p>
+        <p class="flexi_flexi_p-highlight"><span class="flexi_flexi_red">Intelligent App</span> and <span class="flexi_flexi_red">Voice Alerts</span> for a Convenient Clean</p>
+        <p class="flexi_flexi_p-highlight">error</p>
+      </div>
+    </section>
+    <section data-section="3" class="flexi_flexi_section flexi_flexi_section-third">
+      <div class="flexi_flexi_page-stickybox">
+        <div class="flexi_flexi_content-block">
+          <div class="flexi_flexi_img-back">
+            <img class="flexi_flexi_section3-img flexi_flexi_img4" src="{{ 'flexi_flexi_section3-4.png' | file_img_url: 'master' }}" alt="">
+            <img class="flexi_flexi_section3-img flexi_flexi_img3" src="{{ 'flexi_flexi_section3-3.png' | file_img_url: 'master' }}" alt="">
+            <img class="flexi_flexi_section3-img flexi_flexi_img2" src="{{ 'flexi_flexi_section3-2.png' | file_img_url: 'master' }}" alt="">
+            <img class="flexi_flexi_section3-img flexi_flexi_img1" src="{{ 'flexi_flexi_section3-1.png' | file_img_url: 'master' }}" alt="">
+
+            <div class="flexi_flexi_white-line"></div>
+            <p class="flexi_flexi_line-text flexi_flexi_p-subtitle flexi_flexi_bold flexi_flexi_center">One-Stroke Wet & Dry Cleaning</p>
+          </div>
+          <p class="flexi_flexi_p-desc flexi_flexi_center">Cleaning should be efficient, so your precious time is spent on more important matters. From cooking mess to your little ones’ playful chaos, Roborock Flexi has it all covered with a single stroke. With 17,000 Pa<sup>1</sup> suction power, it’s ensured to meet your high standards of home cleanliness and tidiness.</p>
+        </div>
+        <div class="flexi_flexi_title-block">
+          <p class="flexi_flexi_title flexi_flexi_bold flexi_flexi_center">Enjoy Cleanliness, But Not the Cleaning Itself?</p>
+        </div>
+      </div>
+    </section>
+    <section data-section="4" class="flexi_flexi_section flexi_flexi_section-forth">
+      <div class="flexi_flexi_page-stickybox">
+        <div class="flexi_flexi_content-block">
+          <div class="flexi_flexi_left-block">
+            <img class="flexi_flexi_litter" src="{{ 'flexi_flexi_section4-litter.png' | file_img_url: 'master' }}" alt="">
+            <img class="flexi_flexi_dashboard" src="{{ 'flexi_flexi_section4-dashboard.png' | file_img_url: 'master' }}" alt="">
+            <svg class="flexi_flexi_line flexi_flexi_line1" width="243" height="117" viewBox="0 0 243 117" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M238.724 116.689C236.489 116.689 234.626 114.972 234.455 112.712C234.025 107.791 233.337 103.099 232.363 98.5214C231.733 95.5174 230.959 92.4847 230.042 89.5092C229.154 86.5337 228.123 83.5869 226.977 80.7259C225.831 77.8362 224.57 74.9752 223.166 72.1714C221.791 69.3962 220.272 66.621 218.639 63.9317C215.402 58.5815 211.677 53.4317 207.58 48.6824C205.517 46.3078 203.368 43.9903 201.134 41.7873C199.271 39.9849 197.38 38.2111 195.432 36.5517C194.229 35.5217 192.997 34.5203 191.765 33.519C191.077 32.9754 190.39 32.4604 189.702 31.9454C189.072 31.4877 188.441 31.0013 187.782 30.5435C187.152 30.0858 186.493 29.628 185.834 29.1702C181.565 26.252 177.067 23.5912 172.483 21.2738C167.813 18.9278 162.942 16.925 158.014 15.2657C153 13.5776 147.843 12.233 142.629 11.2888C137.3 10.3161 131.856 9.71527 126.412 9.48639C123.633 9.37195 120.854 9.37195 118.075 9.48639C115.353 9.57222 112.574 9.77249 109.852 10.0586C104.494 10.6308 99.1653 11.5749 94.0081 12.891C88.9369 14.1785 83.8944 15.8379 79.0237 17.8406C74.2104 19.8147 69.5116 22.1321 65.0421 24.7643C62.8073 26.0803 60.6012 27.4536 58.4811 28.9127L56.0744 30.6007C55.2435 31.2016 54.384 31.831 53.5245 32.489C52.1492 33.5476 50.8026 34.6348 49.4561 35.722C46.9348 37.8391 44.4995 40.0707 42.1501 42.3882C39.1131 45.4208 36.2194 48.6538 33.5548 52.0012C30.8903 55.3486 28.3977 58.8676 26.1343 62.5011C23.8708 66.106 21.808 69.8826 19.9743 73.7164C18.1693 77.5215 16.5362 81.4697 15.161 85.4752C13.7857 89.452 12.6397 93.5719 11.7229 97.6631C10.8634 101.497 10.233 105.416 9.77463 109.307C9.66003 110.337 9.54542 111.396 9.45947 112.426C9.25891 114.801 7.19605 116.546 4.81803 116.346C2.44001 116.145 0.69231 114.085 0.892866 111.711C0.978818 110.595 1.09342 109.479 1.20803 108.363C1.66644 104.158 2.38271 99.9519 3.29954 95.8321C4.27367 91.3975 5.50565 86.9915 6.9955 82.7C8.48534 78.3798 10.233 74.1169 12.1813 70.0256C14.1582 65.8772 16.393 61.8145 18.7996 57.9521C21.235 54.0611 23.9281 50.256 26.7932 46.6511C29.6583 43.0462 32.7813 39.5557 36.0475 36.3228C38.5687 33.8051 41.2046 31.4018 43.8978 29.1416C45.3303 27.94 46.7915 26.7956 48.2527 25.6512C49.1695 24.9359 50.0864 24.2493 51.0318 23.5912L53.5818 21.8174C55.8738 20.2438 58.2519 18.7561 60.6585 17.3542C65.4719 14.5504 70.5144 12.0327 75.7002 9.91554C80.9433 7.76977 86.3583 5.96733 91.8307 4.59404C97.3889 3.19214 103.119 2.16217 108.878 1.53274C111.8 1.21803 114.78 1.01776 117.702 0.931927C120.682 0.817486 123.662 0.846096 126.67 0.931927C132.515 1.16081 138.36 1.81884 144.09 2.84881C149.705 3.87878 155.264 5.3379 160.65 7.14035C165.95 8.91418 171.193 11.1172 176.236 13.6349C181.193 16.124 186.035 18.985 190.619 22.1321C191.335 22.6185 192.023 23.1049 192.71 23.5912C193.398 24.0776 194.086 24.5926 194.745 25.079C195.489 25.6512 196.234 26.2234 196.979 26.7956C198.326 27.8542 199.644 28.9413 200.933 30.0285C203.025 31.831 205.087 33.7193 207.064 35.6647C209.471 38.0394 211.82 40.5285 214.027 43.1034C218.439 48.2246 222.421 53.7464 225.917 59.5257C227.664 62.4153 229.297 65.3908 230.787 68.3949C232.277 71.3989 233.652 74.4888 234.884 77.5787C236.088 80.64 237.205 83.8444 238.179 87.0487C239.153 90.2531 239.984 93.5146 240.672 96.7476C241.703 101.669 242.448 106.704 242.878 111.768V112.083C243.078 114.457 241.302 116.517 238.953 116.689C238.838 116.689 238.724 116.689 238.638 116.689H238.724Z"
+                fill="url(#paint0_linear_3_159)" />
+              <defs>
+                <linearGradient id="paint0_linear_3_159" x1="1.00747" y1="58.7818" x2="243.021" y2="58.7818"
+                  gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#172A88" />
+                  <stop offset="0.07" stop-color="#1B2A85" />
+                  <stop offset="0.16" stop-color="#292A7E" />
+                  <stop offset="0.25" stop-color="#402B73" />
+                  <stop offset="0.34" stop-color="#612B63" />
+                  <stop offset="0.43" stop-color="#8A2C4F" />
+                  <stop offset="0.53" stop-color="#BC2D36" />
+                  <stop offset="0.6" stop-color="#E72F22" />
+                  <stop offset="0.65" stop-color="#BC2D36" />
+                  <stop offset="0.71" stop-color="#8A2C4F" />
+                  <stop offset="0.78" stop-color="#612B63" />
+                  <stop offset="0.84" stop-color="#402B73" />
+                  <stop offset="0.9" stop-color="#292A7E" />
+                  <stop offset="0.95" stop-color="#1B2A85" />
+                  <stop offset="1" stop-color="#172A88" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <svg class="flexi_flexi_line flexi_flexi_line2" width="243" height="117" viewBox="0 0 243 117" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M238.724 116.689C236.489 116.689 234.626 114.972 234.455 112.712C234.025 107.791 233.337 103.099 232.363 98.5214C231.733 95.5174 230.959 92.4847 230.042 89.5092C229.154 86.5337 228.123 83.5869 226.977 80.7259C225.831 77.8362 224.57 74.9752 223.166 72.1714C221.791 69.3962 220.272 66.621 218.639 63.9317C215.402 58.5815 211.677 53.4317 207.58 48.6824C205.517 46.3078 203.368 43.9903 201.134 41.7873C199.271 39.9849 197.38 38.2111 195.432 36.5517C194.229 35.5217 192.997 34.5203 191.765 33.519C191.077 32.9754 190.39 32.4604 189.702 31.9454C189.072 31.4877 188.441 31.0013 187.782 30.5435C187.152 30.0858 186.493 29.628 185.834 29.1702C181.565 26.252 177.067 23.5912 172.483 21.2738C167.813 18.9278 162.942 16.925 158.014 15.2657C153 13.5776 147.843 12.233 142.629 11.2888C137.3 10.3161 131.856 9.71527 126.412 9.48639C123.633 9.37195 120.854 9.37195 118.075 9.48639C115.353 9.57222 112.574 9.77249 109.852 10.0586C104.494 10.6308 99.1653 11.5749 94.0081 12.891C88.9369 14.1785 83.8944 15.8379 79.0237 17.8406C74.2104 19.8147 69.5116 22.1321 65.0421 24.7643C62.8073 26.0803 60.6012 27.4536 58.4811 28.9127L56.0744 30.6007C55.2435 31.2016 54.384 31.831 53.5245 32.489C52.1492 33.5476 50.8026 34.6348 49.4561 35.722C46.9348 37.8391 44.4995 40.0707 42.1501 42.3882C39.1131 45.4208 36.2194 48.6538 33.5548 52.0012C30.8903 55.3486 28.3977 58.8676 26.1343 62.5011C23.8708 66.106 21.808 69.8826 19.9743 73.7164C18.1693 77.5215 16.5362 81.4697 15.161 85.4752C13.7857 89.452 12.6397 93.5719 11.7229 97.6631C10.8634 101.497 10.233 105.416 9.77463 109.307C9.66003 110.337 9.54542 111.396 9.45947 112.426C9.25891 114.801 7.19605 116.546 4.81803 116.346C2.44001 116.145 0.69231 114.085 0.892866 111.711C0.978818 110.595 1.09342 109.479 1.20803 108.363C1.66644 104.158 2.38271 99.9519 3.29954 95.8321C4.27367 91.3975 5.50565 86.9915 6.9955 82.7C8.48534 78.3798 10.233 74.1169 12.1813 70.0256C14.1582 65.8772 16.393 61.8145 18.7996 57.9521C21.235 54.0611 23.9281 50.256 26.7932 46.6511C29.6583 43.0462 32.7813 39.5557 36.0475 36.3228C38.5687 33.8051 41.2046 31.4018 43.8978 29.1416C45.3303 27.94 46.7915 26.7956 48.2527 25.6512C49.1695 24.9359 50.0864 24.2493 51.0318 23.5912L53.5818 21.8174C55.8738 20.2438 58.2519 18.7561 60.6585 17.3542C65.4719 14.5504 70.5144 12.0327 75.7002 9.91554C80.9433 7.76977 86.3583 5.96733 91.8307 4.59404C97.3889 3.19214 103.119 2.16217 108.878 1.53274C111.8 1.21803 114.78 1.01776 117.702 0.931927C120.682 0.817486 123.662 0.846096 126.67 0.931927C132.515 1.16081 138.36 1.81884 144.09 2.84881C149.705 3.87878 155.264 5.3379 160.65 7.14035C165.95 8.91418 171.193 11.1172 176.236 13.6349C181.193 16.124 186.035 18.985 190.619 22.1321C191.335 22.6185 192.023 23.1049 192.71 23.5912C193.398 24.0776 194.086 24.5926 194.745 25.079C195.489 25.6512 196.234 26.2234 196.979 26.7956C198.326 27.8542 199.644 28.9413 200.933 30.0285C203.025 31.831 205.087 33.7193 207.064 35.6647C209.471 38.0394 211.82 40.5285 214.027 43.1034C218.439 48.2246 222.421 53.7464 225.917 59.5257C227.664 62.4153 229.297 65.3908 230.787 68.3949C232.277 71.3989 233.652 74.4888 234.884 77.5787C236.088 80.64 237.205 83.8444 238.179 87.0487C239.153 90.2531 239.984 93.5146 240.672 96.7476C241.703 101.669 242.448 106.704 242.878 111.768V112.083C243.078 114.457 241.302 116.517 238.953 116.689C238.838 116.689 238.724 116.689 238.638 116.689H238.724Z"
+                fill="url(#paint1_linear_3_159)" />
+              <defs>
+                <linearGradient id="paint1_linear_3_159" x1="1.00747" y1="58.7818" x2="243.021" y2="58.7818"
+                  gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#172A88" />
+                  <stop offset="1" stop-color="#172A88" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="flexi_flexi_right-block">
+            <p class="flexi_flexi_p-subtitle flexi_flexi_bold">Smart Cleaning for Ultimate Efficiency</p>
+            <p class="flexi_flexi_p-desc">With DirTect® adaptive cleaning capability, Roborock Flexi adjusts its cleaning power according to dirt levels on the floor, ensuring a thorough and time-saving cleaning experience. When self-cleaning at the base, DirTect® checks if your roller has been cleaned effectively and switches to Deep Clean mode if it detects that the roller is still dirty after washing.</p>
+          </div>
+        </div>
+        <div class="flexi_flexi_bottom-block flexi_flexi_EQ-PC">
+          <img src="{{ 'flexi_flexi_section4-bottom.jpg' | file_img_url: 'master' }}" alt="">
+        </div>
+      </div>
+    </section>
+    <section data-section="5" class="flexi_flexi_section flexi_flexi_section-fifth">
+      <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+        <source src="{{ 'flexi_flexi_section5.mp4' | file_url }}" />
+      </video>
+      <p class="flexi_flexi_p-subtitle flexi_flexi_bold flexi_flexi_center">Always Clean, Always Fresh</p>
+      <p class="flexi_flexi_p-desc flexi_flexi_center">Incorporating Roborock’s automatic self-drying & cleaning technology for wet-dry vacuums, Roborock Flexi self-cleans with a roller scrape and water spray module, ensuring a sparkling clean result while cleaning your floor.</p>
+    </section>
+    <section data-section="6" class="flexi_flexi_section flexi_flexi_section-sixth">
+      <div class="flexi_flexi_page-stickybox">
+        <div class="flexi_flexi_content-block">
+          <canvas id="image-sequence6"></canvas>
+          {% case shop.locale %}
+            {% when 'ko' %}
+            <p class="flexi_flexi_p-back-title flexi_flexi_p-back-title-ko flexi_flexi_bold flexi_flexi_center">55℃</p>
+            {% else %}
+            <p class="flexi_flexi_p-back-title flexi_flexi_bold flexi_flexi_center">55℃</p>
+          {% endcase %}
+          <div class="flexi_flexi_black"></div>
+          <div class="flexi_flexi_section6-title-block flexi_flexi_EQ-PC">
+            <p class="flexi_flexi_p-bigtitle flexi_flexi_bold">60℃</p>
+            <p class="flexi_flexi_p-smalltitle">Hot Water Self-cleaning</p>
+          </div>
+          <div class="flexi_flexi_EQ-MOB"></div>
+          <div class="flexi_flexi_center-line">
+            <div class="flexi_flexi_line">
+              <div class="flexi_flexi_b1">
+                <p class="flexi_flexi_p-subtitle flexi_flexi_bold">30 min</p>
+                <p class="flexi_flexi_p-desc flexi_flexi_bold">Auto Brush-Drying</p>
+              </div>
+              <div class="flexi_flexi_b3">
+                <p class="flexi_flexi_p-subtitle flexi_flexi_bold">99.9%<sup>4</sup></p>
+                <p class="flexi_flexi_p-desc flexi_flexi_bold">Bacteria Removal Rate</p>
+              </div>
+              <div class="flexi_flexi_b4">
+                <img srcset="{{ 'flexi_flexi_tuvlabel.png' | file_img_url: 'master' }}, {{ 'flexi_flexi_tuvlabel4xx.png' | file_img_url: 'master' }} 2x" src="{{ 'flexi_flexi_tuvlabel.png' | file_img_url: 'master' }}" alt="" loading="lazy" />
+              </div>
+            </div>
+            <!-- <div class="flexi_flexi_line">
+              <div class="flexi_flexi_b1">
+
+              </div>
+              <div class="flexi_flexi_b3">
+
+              </div>
+            </div> -->
+          </div>
+          <p class="flexi_flexi_sub flexi_flexi_p-subtitle flexi_flexi_bold flexi_flexi_center">And You Can Forget about Roller Cleaning</p>
+          <p class="flexi_flexi_desc flexi_flexi_p-desc flexi_flexi_center">With Roborock Flexi’s hot water self-cleaning and hot air self-drying feature, the roller is being scraped and washed in two directions with 60℃<sup>2</sup> (140℉) hot water, complemented by the flow of 55℃<sup>3</sup> (131℉) heated air, guaranteeing a hygiene and odor-free experience in 30 min.</p>
+        </div>
+      </div>
+    </section>
+    <section data-section="7" class="flexi_flexi_section flexi_flexi_section-seventh">
+      <div class="flexi_flexi_page-stickybox">
+        <div class="flexi_flexi_content-block">
+          <div class="flexi_flexi_img-block">
+            <!-- <div class="flexi_flexi_angle-text">
+              <p class="flexi_flexi_p-bigger-subtitle flexi_flexi_bold">0°</p>
+            </div> -->
+            <div class="flexi_flexi_left">
+              <img src="{{ 'flexi_flexi_section7-left.png' | file_img_url: 'master' }}" alt="">
+              <div class="flexi_flexi_draw-line">
+                <div class="flexi_flexi_ball-block">
+                  <svg width="608" height="590" viewBox="0 0 608 590" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path id="line-path"
+                      d="M1.79269 589C1.74857 588.167 1.70627 587.334 1.66581 586.5C1.22364 577.389 1 568.221 1 559C1 250.825 250.825 1 559 1C575.17 1 591.179 1.68779 607 3.0357"
+                      stroke="white" stroke-width="2" />
+                  </svg>
+                  <div class="flexi_flexi_ball"></div>
+                  <div class="flexi_flexi_line-ball"></div>
+                  <div class="flexi_flexi_masker-block">
+                    <div class="flexi_flexi_masker"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flexi_flexi_height-text">
+                <svg width="24" height="70" viewBox="0 0 19 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1H18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M9.5 1L9.5 51" stroke="white" stroke-width="0.7" stroke-linecap="round"
+                    stroke-linejoin="round" stroke-dasharray="2 2" />
+                  <path d="M1 51H18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <p class="flexi_flexi_p-bigger-subtitle flexi_flexi_bold">15 cm<sup>5</sup></p>
+              </div>
+            </div>
+            <div class="flexi_flexi_right flexi_flexi_EQ-PC"></div>
+            <div class="flexi_flexi_right flexi_flexi_EQ-MOB"></div>
+          </div>
+          <p class="flexi_flexi_p-subtitle flexi_flexi_bold">Flexibility is the Key</p>
+          <p class="flexi_flexi_p-desc flexi_flexi_center">Roborock Flexi features FlatReach™ technology for thorough cleaning under low furniture. </p>
+        </div>
+        <div class="flexi_flexi_title-block">
+          <p class="flexi_flexi_title flexi_flexi_bold flexi_flexi_center">Bottoms and Corners, We Have Them Covered</p>
+        </div>
+      </div>
+    </section>
+    <section data-section="9" class="flexi_flexi_section flexi_flexi_section-ninth">
+      <div class="flexi_flexi_page-stickybox">
+        <div class="flexi_flexi_content-block">
+          <div class="flexi_flexi_left-block">
+            <p class="flexi_flexi_p-subtitle flexi_flexi_bold">Edge-to-Edge Cleaning</p>
+            <p class="flexi_flexi_p-desc">Roborock Flexi easily reaches edges and corners with side margins of less than 1 mm<sup>6</sup>.</p>
+          </div>
+          <div class="flexi_flexi_right-block">
+            <!-- <canvas id="image-sequence9"></canvas> -->
+            <img class="flexi_flexi_section9-img" src="{{ 'flexi_flexi_section9-img.png' | file_img_url: 'master' }}" alt="">
+            <div class="flexi_flexi_left-masker"></div>
+            <div class="flexi_flexi_right-masker"></div>
+            <div class="flexi_flexi_top-masker"></div>
+            <div class="flexi_flexi_bottom-masker"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="10" class="flexi_flexi_section flexi_flexi_section-tenth">
+      <div class="flexi_flexi_page-stickybox">
+        <div class="flexi_flexi_content-block">
+          <div class="flexi_flexi_top-block">
+            <img class="flexi_flexi_img flexi_flexi_img1 flexi_flexi_EQ-PC" src="{{ 'flexi_flexi_section10-1.jpg' | file_img_url: 'master' }}" alt="">
+            <img class="flexi_flexi_img flexi_flexi_img1 flexi_flexi_EQ-MOB" src="{{ 'flexi_flexi_section10-1-mb.jpg' | file_img_url: 'master' }}" alt="">
+            <div class="flexi_flexi_text-block flexi_flexi_EQ-PC">
+              <p class="flexi_flexi_p-subtitle flexi_flexi_bold">All in Reach, All in Sound</p>
+              <p class="flexi_flexi_p-desc">With an LED screen accessible at your fingertips, monitoring modes and status becomes effortless. Roborock Flexi also provides real-time updates and operational reminders through convenient voice alerts.</p>
+            </div>
+          </div>
+          <div class="flexi_flexi_bottom-block">
+            <div class="flexi_flexi_tip-block">
+              <div class="flexi_flexi_tip flexi_flexi_tip1">
+                <p class="flexi_flexi_p-desc">Auto</p>
+              </div>
+              <div class="flexi_flexi_tip flexi_flexi_tip2">
+                <p class="flexi_flexi_p-desc">Cleaning rollers</p>
+              </div>
+              <div class="flexi_flexi_tip flexi_flexi_tip3">
+                <p class="flexi_flexi_p-desc">Empty the dirty water tank</p>
+              </div>
+            </div>
+            <img class="flexi_flexi_img flexi_flexi_img2 flexi_flexi_EQ-PC" src="{{ 'flexi_flexi_section10-2.jpg' | file_img_url: 'master' }}" alt="">
+            <img class="flexi_flexi_img flexi_flexi_img2 flexi_flexi_EQ-MOB" src="{{ 'flexi_flexi_section10-2-mb.jpg' | file_img_url: 'master' }}" alt="">
+          </div>
+          <div class="flexi_flexi_text-block flexi_flexi_EQ-MOB">
+            <p class="flexi_flexi_p-subtitle flexi_flexi_bold">All in Reach, All in Sound</p>
+            <p class="flexi_flexi_p-desc">With an LED screen accessible at your fingertips, monitoring modes and status becomes effortless. Roborock Flexi also provides real-time updates and operational reminders through convenient voice alerts.</p>
+          </div>
+        </div>
+        <div class="flexi_flexi_title-block">
+          <p class="flexi_flexi_title flexi_flexi_bold flexi_flexi_center">Effortless Clean, Now Elevated with Intelligence</p>
+        </div>
+      </div>
+    </section>
+    <section data-section="11" class="flexi_flexi_section flexi_flexi_section-eleventh">
+      <div class="flexi_flexi_page-stickybox">
+        <div class="flexi_flexi_content-block">
+          <div class="flexi_flexi_top-block">
+            <div class="flexi_flexi_left-block flexi_flexi_EQ-PC">
+              {% case shop.locale %}
+                {% when 'de' %}
+                <img class="flexi_flexi_img flexi_flexi_img1" src="{{ 'flexi_flexi_section11-left1-de.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img2" src="{{ 'flexi_flexi_section11-left2.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img3" src="{{ 'flexi_flexi_section11-left3.png' | file_img_url: 'master' }}" alt="">
+                {% when 'fr' %}
+                <img class="flexi_flexi_img flexi_flexi_img1" src="{{ 'flexi_flexi_section11-left1-fr.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img2" src="{{ 'flexi_flexi_section11-left2.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img3" src="{{ 'flexi_flexi_section11-left3.png' | file_img_url: 'master' }}" alt="">
+                {% when 'es' %}
+                <img class="flexi_flexi_img flexi_flexi_img1" src="{{ 'flexi_flexi_section11-left1-es.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img2" src="{{ 'flexi_flexi_section11-left2.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img3" src="{{ 'flexi_flexi_section11-left3.png' | file_img_url: 'master' }}" alt="">
+                {% when 'it' %}
+                <img class="flexi_flexi_img flexi_flexi_img1" src="{{ 'flexi_flexi_section11-left1-it.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img2" src="{{ 'flexi_flexi_section11-left2.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img3" src="{{ 'flexi_flexi_section11-left3.png' | file_img_url: 'master' }}" alt="">
+                {% else %}
+                <img class="flexi_flexi_img flexi_flexi_img1" src="{{ 'flexi_flexi_section11-left1.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img2" src="{{ 'flexi_flexi_section11-left2.png' | file_img_url: 'master' }}" alt="">
+                <img class="flexi_flexi_img flexi_flexi_img3" src="{{ 'flexi_flexi_section11-left3.png' | file_img_url: 'master' }}" alt="">
+              {% endcase %}
+            </div>
+            <div class="flexi_flexi_center-block">
+              <div class="flexi_flexi_card flexi_flexi_center-top">
+                <p class="flexi_flexi_p-desc flexi_flexi_mobile">Self-Cleaning Water Temperature</p>
+                <div class="flexi_flexi_white-line">
+                  <p class="flexi_flexi_card-btn flexi_flexi_p-tips">Room</br>Temperature</p>
+                  <p class="flexi_flexi_card-btn flexi_flexi_p-tips">Warm</p>
+                  <p class="flexi_flexi_card-btn flexi_flexi_p-tips flexi_flexi_blue">Hot</p>
+                </div>
+              </div>
+              <div class="flexi_flexi_card flexi_flexi_center-bottom">
+                <p class="flexi_flexi_p-desc flexi_flexi_mobile">Maintenance</p>
+                <div class="flexi_flexi_white-line">
+                  <div class="flexi_flexi_card-btn">
+                    <svg width="83" height="83" viewBox="0 0 83 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip0_237_554)">
+                        <path d="M24.5168 35.6919L36.8981 49.5851" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M44.1194 29.8081L56.5925 43.8076" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M42.1499 30.4058L54.623 44.3787" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M40.1936 30.9902L52.7061 45.0163" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M38.2373 31.5742L50.7104 45.5604" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M36.2679 32.1587L48.7541 46.1582" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M34.3115 32.7563L46.7847 46.7426" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M32.3552 33.3408L44.8546 47.3536" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M30.3858 33.9253L42.8983 47.9513" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M28.4294 34.5229L40.942 48.5357" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M26.4731 35.1074L38.9857 49.1335" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M43.9224 64.4745L42.465 62.8408" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M45.8787 63.8769L44.4214 62.2432" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M36.1365 49.1733C36.2153 49.253 36.3072 49.346 36.4123 49.4124C36.5436 49.5054 36.7011 49.5585 36.8718 49.5984C37.1081 49.6515 37.3445 49.6382 37.5414 49.5718"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M22.101 33.4473L36.1366 49.1734" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M37.5414 49.5718L60.5576 42.665" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M22.915 34.3502L45.9838 27.4302" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M45.6818 31.176L45.7081 30.5518" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M46.0232 30.2197C46.0232 30.2197 45.9969 30.2197 45.9838 30.2197" stroke="#54565A" stroke-width="0.7"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M24.5168 35.6922C24.5168 35.6922 24.4906 35.6789 24.4906 35.6656C24.4906 35.6656 24.4643 35.6656 24.4643 35.6523H24.438C24.4118 35.6523 24.3987 35.6523 24.3724 35.6523C24.3461 35.6523 24.333 35.6656 24.3067 35.6789C24.3067 35.6789 24.2805 35.6922 24.2805 35.7055C24.2805 35.7188 24.2542 35.732 24.2542 35.732C24.2542 35.732 24.228 35.7586 24.228 35.7719"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M44.1194 29.808C44.1194 29.808 44.0931 29.7947 44.0931 29.7814C44.0931 29.7814 44.0668 29.7814 44.0668 29.7681C44.0668 29.7548 44.0406 29.7681 44.0406 29.7681C44.0143 29.7681 44.0012 29.7681 43.9749 29.7681C43.9487 29.7681 43.9355 29.7814 43.9093 29.7947C43.9093 29.7947 43.883 29.808 43.883 29.8212C43.883 29.8345 43.8568 29.8478 43.8568 29.8478C43.8568 29.8478 43.8305 29.8744 43.8305 29.8877C43.8305 29.9009 43.8174 29.9275 43.8042 29.9408C43.8042 29.9408 43.8042 29.9673 43.7911 29.9806C43.7911 29.9806 43.7911 30.0072 43.778 30.0205C43.778 30.0205 43.778 30.0338 43.778 30.047C43.778 30.0603 43.778 30.0603 43.778 30.0736C43.778 30.0736 43.778 30.1002 43.778 30.1134C43.778 30.1134 43.778 30.1267 43.778 30.14C43.778 30.1533 43.778 30.1533 43.778 30.1931"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M42.1499 30.4056C42.1499 30.4056 42.1236 30.3923 42.1236 30.379C42.1236 30.379 42.0974 30.379 42.0974 30.3657H42.0711C42.0449 30.3657 42.0317 30.3657 42.0055 30.3657C41.9792 30.3657 41.9661 30.379 41.9398 30.3923C41.9398 30.3923 41.9136 30.4056 41.9136 30.4189C41.9136 30.4321 41.8873 30.4454 41.8873 30.4454C41.8873 30.4454 41.861 30.472 41.861 30.4853C41.861 30.4985 41.8479 30.5251 41.8348 30.5384C41.8348 30.5384 41.8348 30.565 41.8217 30.5782C41.8085 30.5915 41.8217 30.6048 41.8085 30.6181C41.8085 30.6181 41.8085 30.6314 41.8085 30.6446C41.8085 30.6446 41.8085 30.6579 41.8085 30.6712C41.8085 30.6845 41.8085 30.6978 41.8085 30.7111C41.8085 30.7111 41.8085 30.7243 41.8085 30.7376C41.8085 30.7376 41.8085 30.7509 41.8085 30.7908"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M40.1936 30.99C40.1936 30.99 40.1673 30.9768 40.1673 30.9635C40.1673 30.9635 40.1411 30.9635 40.1411 30.9502H40.1148C40.0886 30.9502 40.0754 30.9502 40.0492 30.9502C40.0229 30.9502 40.0098 30.9635 39.9835 30.9768C39.9835 30.9768 39.9573 30.99 39.9573 31.0033L39.931 31.0299C39.931 31.0299 39.9179 31.0565 39.9048 31.0697C39.8916 31.083 39.8916 31.1096 39.8785 31.1229C39.8785 31.1229 39.8785 31.1494 39.8654 31.1627C39.8522 31.176 39.8654 31.1893 39.8522 31.2026C39.8522 31.2026 39.8522 31.2158 39.8522 31.2291C39.8522 31.2291 39.8522 31.2424 39.8522 31.2557C39.8522 31.2557 39.8522 31.2823 39.8522 31.2955C39.8522 31.2955 39.8522 31.3088 39.8522 31.3221C39.8522 31.3221 39.8522 31.3354 39.8522 31.3752"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M38.2373 31.5745C38.2373 31.5745 38.211 31.5612 38.211 31.548C38.211 31.548 38.1848 31.548 38.1848 31.5347H38.1585C38.1323 31.5347 38.1191 31.5347 38.0929 31.5347C38.0666 31.5347 38.0535 31.548 38.0272 31.5612C38.0272 31.5612 38.001 31.5745 38.001 31.5878C38.001 31.6011 37.9747 31.6144 37.9747 31.6144C37.9747 31.6144 37.9485 31.6409 37.9485 31.6542C37.9485 31.6675 37.9353 31.6941 37.9222 31.7073C37.9222 31.7073 37.9222 31.7339 37.9091 31.7472C37.8959 31.7605 37.9091 31.7737 37.8959 31.787C37.8959 31.787 37.8959 31.8003 37.8959 31.8136C37.8959 31.8136 37.8959 31.8269 37.8959 31.8402C37.8959 31.8402 37.8959 31.8667 37.8959 31.88C37.8959 31.88 37.8959 31.8933 37.8959 31.9066C37.8959 31.9066 37.8959 31.9199 37.8959 31.9597"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M36.2679 32.159C36.2679 32.159 36.2416 32.1457 36.2416 32.1324C36.2416 32.1324 36.2153 32.1324 36.2153 32.1191H36.1891C36.1628 32.1191 36.1497 32.1191 36.1234 32.1191C36.0972 32.1191 36.084 32.1324 36.0578 32.1457C36.0578 32.1457 36.0315 32.159 36.0315 32.1723L36.0053 32.1988C36.0053 32.1988 35.979 32.2254 35.979 32.2387C35.979 32.252 35.9659 32.2785 35.9527 32.2918C35.9527 32.2918 35.9527 32.3184 35.9396 32.3317C35.9265 32.3449 35.9396 32.3582 35.9265 32.3715C35.9265 32.3715 35.9265 32.3848 35.9265 32.3981C35.9265 32.4114 35.9265 32.4113 35.9265 32.4246C35.9265 32.4246 35.9265 32.4512 35.9265 32.4645C35.9265 32.4645 35.9265 32.4778 35.9265 32.491C35.9265 32.5043 35.9265 32.5043 35.9265 32.5442"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M34.3115 32.7567C34.3115 32.7567 34.2853 32.7434 34.2853 32.7301C34.2853 32.7301 34.259 32.7301 34.259 32.7168C34.259 32.7036 34.2327 32.7168 34.2327 32.7168C34.2065 32.7168 34.1934 32.7168 34.1671 32.7168C34.1408 32.7168 34.1277 32.7301 34.1015 32.7434C34.1015 32.7434 34.0752 32.7567 34.0752 32.77C34.0752 32.7833 34.0489 32.7965 34.0489 32.7965C34.0489 32.7965 34.0227 32.8231 34.0227 32.8364C34.0227 32.8497 34.0095 32.8762 33.9964 32.8895C33.9964 32.8895 33.9964 32.9161 33.9833 32.9294C33.9702 32.9426 33.9833 32.9559 33.9702 32.9692C33.9702 32.9692 33.9702 32.9825 33.9702 32.9958C33.9702 32.9958 33.9702 33.0091 33.9702 33.0223C33.9702 33.0356 33.9702 33.0489 33.9702 33.0622C33.9702 33.0622 33.9702 33.0755 33.9702 33.0887C33.9702 33.0887 33.9702 33.102 33.9702 33.1419"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M32.3552 33.3411C32.3552 33.3411 32.329 33.3278 32.329 33.3146C32.329 33.3146 32.3027 33.3146 32.3027 33.3013H32.2764C32.2502 33.3013 32.2371 33.3013 32.2108 33.3013C32.1845 33.3013 32.1714 33.3146 32.1452 33.3278C32.1452 33.3278 32.1189 33.3411 32.1189 33.3544L32.0926 33.381C32.0926 33.381 32.0664 33.4075 32.0664 33.4208C32.0664 33.4341 32.0401 33.4607 32.0401 33.4739C32.0401 33.4739 32.0401 33.5005 32.027 33.5138C32.0139 33.5271 32.027 33.5403 32.0139 33.5536C32.0139 33.5536 32.0139 33.5669 32.0139 33.5802C32.0139 33.5802 32.0139 33.5935 32.0139 33.6068C32.0139 33.6068 32.0139 33.6333 32.0139 33.6466C32.0139 33.6466 32.0139 33.6599 32.0139 33.6732C32.0139 33.6732 32.0139 33.6865 32.0139 33.7263"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M30.3858 33.9256C30.3858 33.9256 30.3595 33.9124 30.3595 33.8991C30.3595 33.8991 30.3333 33.8991 30.3333 33.8858C30.3333 33.8725 30.307 33.8858 30.307 33.8858C30.2807 33.8858 30.2676 33.8858 30.2413 33.8858C30.2151 33.8858 30.202 33.8991 30.1757 33.9123C30.1757 33.9123 30.1494 33.9256 30.1494 33.9389C30.1494 33.9522 30.1232 33.9655 30.1232 33.9655C30.1232 33.9655 30.0969 33.992 30.0969 34.0053C30.0969 34.0186 30.0838 34.0452 30.0707 34.0585C30.0707 34.0585 30.0707 34.085 30.0575 34.0983C30.0444 34.1116 30.0575 34.1249 30.0444 34.1381C30.0444 34.1381 30.0444 34.1514 30.0444 34.1647C30.0444 34.178 30.0444 34.178 30.0444 34.1913C30.0444 34.1913 30.0444 34.2178 30.0444 34.2311C30.0444 34.2311 30.0444 34.2444 30.0444 34.2577C30.0444 34.2577 30.0444 34.271 30.0444 34.3108"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M28.4294 34.5232C28.4294 34.5232 28.4032 34.51 28.4032 34.4967C28.4032 34.4967 28.3769 34.4967 28.3769 34.4834H28.3507C28.3244 34.4834 28.3113 34.4834 28.285 34.4834C28.2588 34.4834 28.2456 34.4967 28.2194 34.51C28.2194 34.51 28.1931 34.5232 28.1931 34.5365C28.1931 34.5498 28.1669 34.5631 28.1669 34.5631C28.1669 34.5631 28.1406 34.5897 28.1406 34.6029C28.1406 34.6162 28.1143 34.6428 28.1143 34.6561C28.1143 34.6561 28.1143 34.6826 28.1012 34.6959C28.0881 34.7092 28.1012 34.7225 28.0881 34.7358C28.0881 34.7358 28.0881 34.749 28.0881 34.7623C28.0881 34.7623 28.0881 34.7756 28.0881 34.7889C28.0881 34.8022 28.0881 34.8155 28.0881 34.8287C28.0881 34.8287 28.0881 34.842 28.0881 34.8553C28.0881 34.8553 28.0881 34.8686 28.0881 34.9084"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M26.4731 35.1078C26.4731 35.1078 26.4469 35.0945 26.4469 35.0812C26.4469 35.0812 26.4206 35.0812 26.4206 35.0679C26.4206 35.0546 26.3944 35.0679 26.3944 35.0679C26.3681 35.0679 26.355 35.0679 26.3287 35.0679C26.3025 35.0679 26.2893 35.0812 26.2631 35.0945C26.2631 35.0945 26.2368 35.1078 26.2368 35.121C26.2368 35.1343 26.2106 35.1476 26.2106 35.1476C26.2106 35.1476 26.1974 35.1742 26.1843 35.1875C26.1712 35.2007 26.1712 35.2273 26.158 35.2406C26.158 35.2406 26.158 35.2671 26.1449 35.2804C26.1449 35.2804 26.1449 35.307 26.1318 35.3203C26.1318 35.3203 26.1318 35.3336 26.1318 35.3468C26.1318 35.3468 26.1318 35.3601 26.1318 35.3734C26.1318 35.3734 26.1318 35.4 26.1318 35.4133C26.1318 35.4133 26.1318 35.4265 26.1318 35.4398C26.1318 35.4531 26.1318 35.4531 26.1318 35.4929"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M43.9224 64.4746C43.9224 64.4746 43.9487 64.4879 43.9618 64.5012C43.9618 64.5012 43.9881 64.5012 44.0012 64.5145C44.0012 64.5145 44.0275 64.5145 44.0406 64.5145C44.0668 64.5145 44.08 64.5145 44.1062 64.5145C44.1325 64.5145 44.1456 64.5012 44.1719 64.4746C44.1719 64.4746 44.1981 64.4614 44.2113 64.4481C44.2113 64.4481 44.2375 64.4215 44.2507 64.4082C44.2507 64.3949 44.2769 64.3817 44.2901 64.3551C44.2901 64.3418 44.3163 64.3153 44.3294 64.2887C44.3294 64.2887 44.3294 64.2621 44.3426 64.2488C44.3557 64.2356 44.3426 64.2223 44.3557 64.1957C44.3557 64.1957 44.3557 64.1824 44.3557 64.1692C44.3557 64.1692 44.3557 64.1426 44.3557 64.1293C44.3557 64.116 44.3557 64.1027 44.3557 64.0895V64.0629C44.3557 64.0629 44.3557 64.0496 44.3557 64.0098"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M45.8787 63.877C45.8787 63.877 45.905 63.8903 45.9181 63.9036C45.9181 63.9036 45.9444 63.9036 45.9575 63.9168C45.9575 63.9168 45.9838 63.9168 45.9969 63.9168C46.0231 63.9168 46.0363 63.9168 46.0625 63.9168C46.0888 63.9168 46.1019 63.9036 46.1282 63.877C46.1282 63.877 46.1544 63.8637 46.1676 63.8504C46.1676 63.8504 46.1938 63.8239 46.207 63.8106C46.2201 63.7973 46.2332 63.784 46.2464 63.7575C46.2464 63.7442 46.2726 63.7176 46.2857 63.691C46.2857 63.691 46.2857 63.6645 46.2989 63.6512C46.2989 63.6379 46.2989 63.6246 46.312 63.5981C46.312 63.5981 46.312 63.5848 46.312 63.5715C46.312 63.5715 46.312 63.5449 46.312 63.5316C46.312 63.5316 46.312 63.5051 46.312 63.4918V63.4652C46.312 63.4652 46.312 63.452 46.312 63.4121"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M59.7699 42.8774L45.9838 27.4302" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M26.0661 35.4927L26.0267 37.392" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M28.0356 34.9082L27.9831 36.8076" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M29.9919 34.3105L29.9394 36.2099" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M31.9482 33.7261L31.9088 35.6254" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M33.9176 33.1416L33.8651 35.041" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M35.874 32.5571L35.8214 34.4432" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M37.8303 31.9595L37.7777 33.8588" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M39.7997 31.375L39.7472 33.2744" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M41.756 30.791L41.7035 32.6771" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M43.7123 30.1929L43.6598 32.0922" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M45.6818 31.1758V31.561" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M45.9838 27.4302L46.0232 30.2194" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M43.8305 64.1958C43.8305 64.1958 43.8305 64.2356 43.8305 64.2489C43.8305 64.2489 43.8305 64.2622 43.8305 64.2755C43.8305 64.2888 43.8305 64.3021 43.8305 64.3153V64.3419C43.8305 64.3419 43.8305 64.3552 43.8305 64.3685C43.8305 64.3818 43.8305 64.395 43.8436 64.4083C43.8436 64.4083 43.8436 64.4349 43.8568 64.4349C43.8568 64.4349 43.8699 64.4614 43.883 64.4614"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M45.7868 63.6113C45.7868 63.6113 45.7868 63.6512 45.7868 63.6645C45.7868 63.6777 45.7868 63.6777 45.7868 63.691C45.7868 63.7043 45.7868 63.7176 45.7868 63.7309V63.7574C45.7868 63.7574 45.7868 63.7707 45.7868 63.784C45.7868 63.7973 45.7868 63.8106 45.8 63.8238C45.8131 63.8371 45.8 63.8504 45.8131 63.8504C45.8131 63.8504 45.8262 63.877 45.8394 63.877"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M45.8656 30.2593C45.8656 30.2593 45.8393 30.2858 45.8262 30.3124C45.8131 30.339 45.7999 30.3523 45.7737 30.3788C45.7474 30.4054 45.7474 30.4319 45.7343 30.4585C45.7343 30.4851 45.708 30.5116 45.708 30.5515"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M45.8656 30.2596L45.9838 30.2197" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M22.101 33.4471L45.0253 26.5669" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M60.3738 42.4263C60.4526 42.506 60.5051 42.5989 60.5577 42.6654" stroke="#54565A" stroke-width="0.7"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M46.916 27.3242L60.3738 42.4261" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M45.0253 26.567C45.196 26.5138 45.3667 26.5138 45.5242 26.5404C45.6818 26.567 45.8525 26.6068 46.01 26.6732C46.1676 26.7396 46.3251 26.8193 46.4696 26.9389C46.6271 27.0451 46.7715 27.1779 46.916 27.3373"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M43.3841 54.8052L43.8305 64.1957" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M44.3557 64.0364L44.6839 54.4067" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M45.3404 54.2075L45.7868 63.6114" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M46.3251 63.4519L46.6402 53.8223" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M45.9838 30.2197L57.761 43.4356" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M64.8904 47.1279L38.4999 55.0574" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M38.4999 55.0576C38.3423 55.1107 38.1717 55.124 38.0141 55.0975C37.9353 55.0975 37.8697 55.0709 37.7909 55.0576"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M39.4977 52.4673C39.4977 52.4673 39.4583 52.547 39.4452 52.5735C39.419 52.6134 39.4058 52.64 39.3796 52.6665C39.3533 52.6931 39.3271 52.7196 39.3008 52.7462C39.2745 52.7728 39.2483 52.7861 39.222 52.7993C39.2089 52.7993 39.1826 52.8126 39.1695 52.8259"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M38.4999 55.0575C38.7362 54.9911 38.9069 54.8583 39.0645 54.6724" stroke="#54565A" stroke-width="0.7"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M39.1695 52.8262L37.2788 53.3974H37.2526C37.2526 53.3974 37.2001 53.4239 37.1738 53.4239C37.1475 53.4239 37.1081 53.4372 37.0819 53.4505C37.0425 53.4505 37.0162 53.4505 36.9769 53.4638C36.9375 53.4638 36.8981 53.4638 36.8587 53.4638C36.8587 53.4638 36.8456 53.4638 36.8324 53.4638H36.7274C36.6224 53.4638 36.5042 53.4638 36.3991 53.4505C36.2941 53.4372 36.1891 53.4107 36.0972 53.3841C36.0053 53.3575 35.9134 53.331 35.8346 53.2911C35.7558 53.2513 35.677 53.2247 35.5982 53.1849C35.5195 53.145 35.4538 53.1052 35.3882 53.0653C35.3225 53.0255 35.2569 52.9723 35.1912 52.9192C35.1256 52.8661 35.0599 52.813 34.9943 52.7465L34.7973 52.5606C32.4603 49.9573 30.1363 47.354 27.7992 44.7506C25.5803 42.2801 23.3614 39.7964 21.1425 37.3259C19.6851 35.6921 18.2277 34.0717 16.7704 32.438"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M39.4977 52.4673C39.6028 53.1712 39.5371 54.0612 39.0513 54.6721" stroke="#54565A" stroke-width="0.7"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M17.8995 36.9668C17.8995 36.9668 17.9783 36.9004 18.0177 36.8606C18.0833 36.8074 18.1621 36.7543 18.2409 36.7012C18.2934 36.6746 18.3328 36.6481 18.3853 36.6215C18.4116 36.6215 18.4378 36.5949 18.4641 36.5816C18.5297 36.5551 18.6085 36.5285 18.6873 36.502"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M18.6873 36.5153L18.9499 36.4224" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M60.8071 49.5718L37.4232 56.5848" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M37.6465 54.8184C37.6465 54.8184 37.6465 54.8848 37.6465 54.9113C37.6465 54.9379 37.6596 54.9645 37.6727 54.9777C37.6859 55.0043 37.699 55.0176 37.7253 55.0309C37.7253 55.0309 37.7515 55.0442 37.7647 55.0442"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M24.7663 46.5835C24.6612 46.464 24.5431 46.3445 24.4118 46.2249C24.333 46.1585 24.2542 46.0788 24.1755 46.0124C24.1361 45.9726 24.0967 45.946 24.0573 45.9061C23.9522 45.8132 23.8341 45.7335 23.7159 45.6405C23.6109 45.5608 23.5058 45.4944 23.3877 45.428C23.2826 45.3616 23.1776 45.3084 23.0726 45.242C22.9807 45.1889 22.8756 45.1358 22.7837 45.0959C22.6918 45.0561 22.613 45.0162 22.5211 44.9764C22.4423 44.9365 22.3636 44.91 22.2717 44.8834C22.1929 44.8568 22.1272 44.8303 22.0485 44.8037C21.9828 44.7772 21.904 44.7639 21.8384 44.7373"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M25.3177 47.1945L24.7663 46.5835" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M37.397 56.598C37.2788 56.6379 37.1475 56.6512 37.0162 56.6645C36.8849 56.6645 36.7405 56.6645 36.5961 56.6512C36.4517 56.6379 36.3072 56.598 36.1628 56.5582C36.0184 56.5184 35.8871 56.4652 35.7558 56.4121C35.6376 56.359 35.5194 56.3058 35.4013 56.2394C35.2962 56.1863 35.2043 56.1199 35.0993 56.0535C35.0074 55.9871 34.9155 55.9339 34.8367 55.8542C34.7448 55.7878 34.6529 55.7081 34.5741 55.6284C34.4822 55.5487 34.3903 55.4558 34.3115 55.3628"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M34.2984 55.363L33.9833 55.0044" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M33.9702 54.991C33.9702 54.991 33.852 54.8714 33.7864 54.8183C33.7864 54.8183 33.7601 54.7917 33.747 54.7917C33.6945 54.7519 33.6288 54.712 33.5632 54.6722C33.4975 54.6323 33.4187 54.5925 33.34 54.5526C33.2743 54.5261 33.1955 54.4995 33.1299 54.473C33.0642 54.4597 33.0117 54.4464 32.9592 54.4331C32.9067 54.4331 32.8673 54.4331 32.8279 54.4331C32.8148 54.4331 32.7885 54.4331 32.7754 54.4331L32.4734 54.5261C32.3027 54.5792 32.1058 54.6058 31.922 54.6323C31.725 54.6456 31.5281 54.6323 31.318 54.6323C31.0948 54.6058 30.8716 54.5659 30.6484 54.5128C30.412 54.4597 30.1757 54.38 29.9394 54.287C29.6899 54.194 29.4536 54.0745 29.2173 53.9549C28.9678 53.8221 28.7315 53.676 28.5083 53.5166C28.285 53.3572 28.075 53.1979 27.8649 53.0252C27.6811 52.8658 27.5104 52.7064 27.3528 52.5337C27.2084 52.3876 27.0771 52.2283 26.959 52.0821C26.8539 51.9493 26.7489 51.8032 26.6701 51.6571C26.5913 51.5243 26.5125 51.4048 26.46 51.2719C26.4075 51.1524 26.355 51.0329 26.3025 50.9266C26.2631 50.8203 26.2237 50.7141 26.1974 50.6078C26.1843 50.5414 26.158 50.475 26.158 50.3953C26.158 50.3953 26.158 50.3687 26.158 50.3555L26.1318 50.0101L26.1055 47.9248"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M26.1055 48.4163C26.0793 48.3366 26.0399 48.2569 26.0005 48.1639C25.9611 48.071 25.9086 47.978 25.8429 47.885C25.7904 47.8053 25.7379 47.7123 25.6722 47.6327C25.6197 47.553 25.5672 47.4865 25.5016 47.4069C25.5016 47.4069 25.4884 47.3936 25.4753 47.3803C25.4228 47.3139 25.3703 47.2607 25.3177 47.1943"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M20.6042 44.2588C20.7617 44.3385 20.9324 44.4182 21.09 44.4846C21.3394 44.5908 21.5889 44.6838 21.8384 44.7502"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M16.7047 32.876C16.7047 32.876 16.7047 32.8893 16.7047 32.9025C16.7047 32.9822 16.7178 33.0619 16.7441 33.1549C16.7704 33.2479 16.8097 33.3409 16.8623 33.4471C16.9148 33.5534 16.9804 33.6596 17.0723 33.7792C17.1642 33.8987 17.2693 34.0182 17.3875 34.1511"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M25.3177 44.9497C25.3703 45.0161 25.4228 45.0825 25.4884 45.1622C25.541 45.2419 25.5935 45.3083 25.646 45.4013C25.6985 45.481 25.751 45.574 25.8035 45.6669C25.8561 45.7599 25.9086 45.8529 25.948 45.9592C26.0005 46.0654 26.0399 46.1717 26.0793 46.2912C26.1187 46.4108 26.158 46.5303 26.1712 46.6498C26.1974 46.7694 26.2106 46.8889 26.2106 47.0217L26.1712 47.3671C26.1712 47.3671 26.1318 47.4999 26.1187 47.553C26.1187 47.6194 26.0924 47.6991 26.0924 47.7655C26.0924 47.8187 26.0924 47.8851 26.0924 47.9382"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M21.9959 42.3994C21.9959 42.3994 22.1272 42.4393 22.1929 42.4658C22.2585 42.4924 22.3242 42.519 22.403 42.5455C22.4817 42.5721 22.5474 42.6119 22.6262 42.6518C22.7049 42.6916 22.7837 42.7315 22.8756 42.7846C22.9675 42.8377 23.0463 42.8776 23.1513 42.944C23.2433 42.9971 23.3483 43.0635 23.4402 43.1299C23.5452 43.1963 23.6503 43.276 23.7553 43.3557C23.8603 43.4354 23.9654 43.5284 24.0836 43.6214C24.2017 43.7144 24.3068 43.8339 24.4249 43.9402C24.5431 44.0597 24.6481 44.1792 24.7663 44.3253"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M18.7923 35.7188C18.7923 35.7188 18.8317 35.7852 18.858 35.825C18.8842 35.8649 18.8974 35.9047 18.9236 35.9445C18.9368 35.9844 18.963 36.0242 18.9761 36.0774C18.9893 36.1172 19.0024 36.1703 19.0155 36.2235C19.0155 36.2633 19.0287 36.3165 19.0287 36.3563"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M25.3177 44.9495L24.7532 44.3252" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M21.996 42.3997C21.7465 42.3333 21.4839 42.2536 21.2213 42.1606C20.9587 42.0677 20.6961 41.9481 20.4467 41.8153C20.1841 41.6825 19.9346 41.5364 19.6851 41.3637C19.4357 41.2043 19.1993 41.0184 18.9893 40.8324C18.7661 40.6465 18.5691 40.4472 18.3984 40.248C18.2277 40.0488 18.0702 39.8495 17.9389 39.6503C17.8076 39.4511 17.7026 39.2518 17.6369 39.0792C17.5581 38.8932 17.5056 38.7338 17.4794 38.5744C17.4531 38.4416 17.44 38.3354 17.44 38.2158"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M17.3743 34.1377L18.7923 35.7183" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M37.0556 56.6646V67.4099" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M32.8935 52.0689C32.8935 52.0689 32.946 52.0689 32.9723 52.0557C32.9986 52.0557 33.0379 52.0557 33.0773 52.0557C33.1167 52.0557 33.1561 52.0689 33.1955 52.0822C33.2349 52.0955 33.2874 52.1088 33.3268 52.1354C33.3793 52.1619 33.4318 52.1885 33.4844 52.2283C33.5369 52.2682 33.5894 52.308 33.6419 52.3612C33.6944 52.4143 33.7601 52.4674 33.8126 52.5338C33.8651 52.6002 33.9176 52.6666 33.9702 52.7463"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M32.6178 52.1485L32.8935 52.0688" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M33.9702 52.7466L34.2984 53.1185" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M34.2984 53.1182C34.3903 53.2111 34.4822 53.2908 34.5741 53.3705C34.666 53.4502 34.7579 53.5166 34.8498 53.583C34.9418 53.6495 35.0337 53.7026 35.1387 53.769C35.2437 53.8221 35.3488 53.8885 35.4669 53.9417C35.5851 53.9948 35.7033 54.0479 35.8477 54.1011C35.979 54.1542 36.1365 54.194 36.281 54.2339C36.4385 54.2737 36.5961 54.3003 36.7405 54.3136C36.8849 54.3268 37.0294 54.3268 37.1607 54.3136C37.292 54.3136 37.4101 54.287 37.5152 54.2472L37.6202 54.3268V54.8449"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M32.6178 52.1486C32.4603 52.2017 32.2764 52.2283 32.0926 52.2415C31.9088 52.2548 31.7119 52.2548 31.5018 52.2415C31.2917 52.2283 31.0685 52.2017 30.8322 52.1486C30.5958 52.0954 30.3595 52.029 30.11 51.9493C29.8606 51.8696 29.6111 51.7634 29.3617 51.6438C29.1122 51.5243 28.8627 51.3915 28.6133 51.2454C28.3638 51.0993 28.1406 50.9399 27.9305 50.7805C27.7205 50.6211 27.5366 50.4617 27.3791 50.3023C27.2215 50.1429 27.0771 49.9968 26.9589 49.864C26.8408 49.7179 26.7357 49.5851 26.6438 49.4523C26.5519 49.3194 26.4863 49.1999 26.4206 49.0804C26.355 48.9608 26.3025 48.8546 26.2631 48.7483C26.2237 48.642 26.1843 48.5491 26.158 48.4561C26.1318 48.3631 26.1186 48.2834 26.1055 48.2037C26.1055 48.124 26.0793 48.0443 26.0793 47.9779C26.0793 47.9647 26.0793 47.9381 26.0793 47.9248"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M59.5992 59.7592C59.5992 59.7592 59.6254 59.7724 59.6386 59.7857C59.6386 59.7857 59.6648 59.7857 59.678 59.799C59.678 59.799 59.7042 59.799 59.7173 59.799C59.7436 59.799 59.7567 59.799 59.783 59.799C59.8093 59.799 59.8224 59.7857 59.8486 59.7592C59.8486 59.7592 59.8749 59.7459 59.888 59.7326C59.888 59.7326 59.9143 59.706 59.9274 59.6927C59.9406 59.6795 59.9537 59.6662 59.9668 59.6396C59.9668 59.6263 59.9931 59.5998 60.0062 59.5732C60.0062 59.5732 60.0062 59.5466 60.0193 59.5334C60.0193 59.5201 60.0193 59.5068 60.0325 59.4802C60.0325 59.4802 60.0325 59.4669 60.0325 59.4537C60.0325 59.4537 60.0325 59.4271 60.0325 59.4138C60.0325 59.4138 60.0325 59.3873 60.0325 59.374V59.3474C60.0325 59.3474 60.0325 59.3341 60.0325 59.2943C60.0981 58.3778 60.4132 49.6514 60.4132 49.6514"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M59.5992 59.7594L58.1812 58.1655" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M59.5073 59.4937C59.5073 59.4937 59.5073 59.5335 59.5073 59.5468C59.5073 59.5601 59.5073 59.5601 59.5073 59.5733C59.5073 59.5866 59.5073 59.5999 59.5073 59.6132V59.6398C59.5073 59.6398 59.5073 59.653 59.5073 59.6663C59.5073 59.6796 59.5073 59.6929 59.5204 59.7062C59.5336 59.7195 59.5204 59.7327 59.5336 59.7327C59.5336 59.7327 59.5467 59.746 59.5598 59.7593"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M59.0609 50.0898L59.5073 59.4937" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M60.9515 60.9281L60.8071 49.5718L61.3323 49.4124L64.444 48.4827H64.4703C64.4703 48.4827 64.5885 48.4296 64.641 48.403C64.6541 48.403 64.6804 48.3897 64.6935 48.3764C64.7591 48.3366 64.8248 48.2967 64.8904 48.2436C64.9429 48.1905 64.9955 48.1373 65.048 48.0842C65.1005 48.0178 65.1399 47.9514 65.1662 47.885C65.2055 47.8053 65.2318 47.7256 65.2449 47.6459C65.2581 47.5662 65.2712 47.4732 65.2712 47.3935V46.9552C65.3368 46.9021 65.4025 46.8357 65.4681 46.756C65.9539 46.1583 66.0196 45.2684 65.9145 44.5511L68.0415 43.9136C68.0415 43.9136 68.1072 43.887 68.1466 43.8737C68.1728 43.8737 68.2122 43.8472 68.2385 43.8339C68.2647 43.8206 68.291 43.8073 68.3173 43.794C68.3435 43.7808 68.3698 43.7675 68.396 43.7542C68.4223 43.7409 68.4354 43.7276 68.4617 43.7144C68.5405 43.6612 68.593 43.5948 68.6455 43.5417C68.698 43.4886 68.7243 43.4089 68.7505 43.3557C68.7768 43.2893 68.7768 43.2229 68.7768 43.1698C68.7768 43.1167 68.7637 43.0502 68.7243 42.9838C68.698 42.9174 68.6586 42.8643 68.6061 42.7979V42.7713L47.5856 19.2352C47.5199 19.1688 47.4543 19.1024 47.3886 19.0227C47.3099 18.943 47.2311 18.8633 47.1523 18.7836C47.0604 18.7039 46.9685 18.6109 46.8766 18.5312H46.8635C46.7847 18.4515 46.6928 18.3984 46.6009 18.3585C46.509 18.3187 46.4171 18.2921 46.3251 18.2789C46.2201 18.2656 46.1151 18.2789 46.01 18.2789C45.9575 18.2789 45.905 18.2921 45.8525 18.3054C45.8 18.3054 45.7606 18.332 45.7212 18.332C45.6818 18.332 45.6424 18.3585 45.603 18.3585L15.1423 27.51C15.1423 27.51 15.0504 27.5366 15.011 27.5499C14.9716 27.5631 14.9322 27.5764 14.8928 27.5897C14.8534 27.603 14.8272 27.6163 14.7878 27.6428C14.709 27.6827 14.6302 27.7358 14.5646 27.8155C14.4989 27.8819 14.4464 27.9616 14.407 28.0413C14.3676 28.121 14.3414 28.2007 14.3151 28.2937C14.2889 28.4132 14.2757 28.5327 14.2626 28.6656C14.2626 28.7718 14.2626 28.8914 14.2889 28.9976C14.302 29.0906 14.3283 29.1836 14.3545 29.2766C14.3676 29.343 14.3939 29.3961 14.407 29.4625C14.407 29.4891 14.407 29.5024 14.4202 29.5289L14.5515 29.861C14.5515 29.861 14.604 29.9539 14.6302 29.9938C14.6565 30.0336 14.6828 30.0868 14.7221 30.1266C14.7221 30.1266 14.7353 30.1399 14.7484 30.1532C14.7747 30.193 14.814 30.2329 14.8534 30.2727C15.4968 31.0032 16.127 31.7072 16.7704 32.4244C16.7704 32.4244 16.731 32.544 16.7178 32.6104C16.7047 32.6901 16.6916 32.7831 16.6916 32.8628L16.7178 34.9481C16.7178 34.9481 16.7178 34.9481 16.7178 34.9614C16.7178 35.0676 16.731 35.1739 16.7572 35.2801C16.7835 35.3997 16.8229 35.5059 16.8754 35.6255C16.9279 35.745 16.9936 35.8778 17.0723 35.9974C17.0855 36.0239 17.1117 36.0505 17.1249 36.0771C17.2036 36.1833 17.2824 36.2896 17.3743 36.3958L17.8864 36.967C17.8864 36.967 17.8207 37.0334 17.7813 37.0732C17.7157 37.1662 17.65 37.2592 17.5975 37.3522C17.545 37.4584 17.4925 37.578 17.4662 37.6975C17.4268 37.8303 17.4137 37.9764 17.4137 38.1225C17.4137 38.1491 17.4137 38.1757 17.4137 38.2022L17.44 40.2875C17.44 40.4071 17.44 40.5266 17.4794 40.6462C17.4794 40.7126 17.5056 40.7923 17.5188 40.8587C17.545 40.9649 17.5844 41.0712 17.6238 41.1907C17.7026 41.39 17.7945 41.6025 17.9126 41.8017C18.0439 42.0142 18.1884 42.2267 18.359 42.4393C18.5297 42.6518 18.7267 42.8643 18.9367 43.0635C19.1468 43.2628 19.37 43.4487 19.6064 43.6347C19.8427 43.8073 20.079 43.9667 20.3416 44.1128C20.4335 44.166 20.5123 44.2058 20.6042 44.2589L20.7749 53.3573C20.7749 53.7026 20.8799 54.0479 21.0769 54.3402C21.1294 54.4198 21.1819 54.4863 21.2344 54.5527L34.259 69.1631L34.2853 69.1897C34.3903 69.3092 34.5085 69.4155 34.6398 69.4952C34.7842 69.5882 34.9549 69.6679 35.1256 69.7077C35.165 69.7077 35.2175 69.721 35.2569 69.7343C35.4407 69.7608 35.6245 69.7343 35.8083 69.6944L36.2416 69.5616C36.2416 69.5616 36.3335 69.535 36.3729 69.5085C36.5436 69.4288 36.7011 69.296 36.8193 69.0834C36.8849 68.9772 36.9375 68.8576 36.9769 68.6983C37.0162 68.5522 37.0556 68.3662 37.0556 68.1006V67.4232L58.1943 61.0743L58.9296 61.8978C59.1003 62.0837 59.2316 62.19 59.3629 62.2564C59.4942 62.3228 59.5992 62.3626 59.7174 62.3892C59.8749 62.429 60.0325 62.4158 60.1638 62.3759C60.2032 62.3759 60.2425 62.3493 60.2819 62.3228C60.3345 62.2962 60.3738 62.2697 60.4132 62.2431C60.5314 62.1634 60.6233 62.0571 60.7152 61.8978C60.7809 61.7915 60.8334 61.672 60.8728 61.5258C60.9122 61.3797 60.9515 61.1938 60.9384 60.9281H60.9515Z"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M64.8904 47.1278C65.0348 47.088 65.153 47.0216 65.258 46.9419" stroke="#54565A" stroke-width="0.7"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M39.9967 65.6433L38.5655 64.0361" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M41.953 65.0588L40.5219 63.4517" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M39.9966 65.6436C39.9966 65.6436 40.0229 65.6569 40.036 65.6702C40.036 65.6702 40.0623 65.6702 40.0754 65.6834C40.0754 65.6834 40.1017 65.6834 40.1148 65.6834C40.1411 65.6834 40.1542 65.6834 40.1805 65.6834C40.2067 65.6834 40.2198 65.6702 40.2461 65.6436C40.2461 65.6436 40.2724 65.6303 40.2855 65.617C40.2855 65.617 40.3118 65.5905 40.3249 65.5772C40.3249 65.5639 40.3511 65.5506 40.3643 65.524C40.3643 65.5108 40.3905 65.4842 40.4037 65.4576C40.4037 65.4576 40.4037 65.4311 40.4168 65.4178C40.4168 65.4045 40.4168 65.3912 40.4299 65.3647C40.4299 65.3647 40.4299 65.3514 40.4299 65.3381C40.4299 65.3381 40.4299 65.3115 40.4299 65.2983C40.4299 65.285 40.4299 65.2717 40.4299 65.2584V65.2318C40.4299 65.2318 40.4299 65.2186 40.4299 65.1787"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M41.953 65.0591C41.953 65.0591 41.9792 65.0724 41.9924 65.0857C41.9924 65.0857 42.0186 65.0857 42.0317 65.099C42.0449 65.1122 42.058 65.099 42.0711 65.099C42.0974 65.099 42.1105 65.099 42.1368 65.099C42.163 65.099 42.1762 65.0857 42.2024 65.0591C42.2024 65.0591 42.2287 65.0458 42.2418 65.0325C42.2418 65.0325 42.2681 65.006 42.2812 64.9927C42.2812 64.9794 42.3075 64.9661 42.3206 64.9396C42.3337 64.913 42.3469 64.8997 42.36 64.8732C42.36 64.8732 42.36 64.8466 42.3731 64.8333C42.3731 64.82 42.3731 64.8068 42.3862 64.7802C42.3862 64.7802 42.3862 64.7669 42.3862 64.7536C42.3862 64.7536 42.3862 64.7271 42.3862 64.7138C42.3862 64.7138 42.3862 64.6872 42.3862 64.6739V64.6474C42.3862 64.6474 42.3862 64.6341 42.3862 64.5942"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M39.9048 65.3779C39.9048 65.3779 39.9048 65.4178 39.9048 65.4311C39.9048 65.4443 39.9048 65.4443 39.9048 65.4576C39.9048 65.4709 39.9048 65.4842 39.9048 65.4975C39.9048 65.5108 39.9048 65.524 39.9048 65.524C39.9048 65.524 39.9048 65.5373 39.9048 65.5506C39.9048 65.5639 39.9048 65.5772 39.9179 65.5905C39.931 65.6037 39.9179 65.617 39.931 65.617C39.931 65.617 39.9441 65.6436 39.9573 65.6436"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M41.8611 64.7935C41.8611 64.7935 41.8611 64.8333 41.8611 64.8466C41.8611 64.8466 41.8611 64.8599 41.8611 64.8732C41.8611 64.8864 41.8611 64.8997 41.8611 64.913V64.9396C41.8611 64.9396 41.8611 64.9528 41.8611 64.9661C41.8611 64.9794 41.8611 64.9927 41.8742 65.006C41.8742 65.006 41.8742 65.0325 41.8873 65.0325C41.8873 65.0325 41.9004 65.0591 41.9136 65.0591"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M39.4583 55.9741L39.9048 65.3779" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M40.4431 65.2185L40.7582 55.5889" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M41.4278 55.3896L41.8611 64.7935" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M42.3994 64.634L42.7276 55.0044" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M38.0404 66.2278L37.0556 65.1387" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M38.0403 66.2281C38.0403 66.2281 38.0666 66.2413 38.0797 66.2546C38.0797 66.2546 38.106 66.2546 38.1191 66.2679C38.1191 66.2679 38.1454 66.2679 38.1585 66.2679C38.1848 66.2679 38.1979 66.2679 38.2242 66.2679C38.2504 66.2679 38.2635 66.2546 38.2898 66.2281C38.2898 66.2281 38.3161 66.2148 38.3292 66.2015C38.3292 66.2015 38.3555 66.1749 38.3686 66.1617C38.3686 66.1484 38.3948 66.1351 38.408 66.1085C38.408 66.0952 38.4342 66.0687 38.4474 66.0421C38.4474 66.0421 38.4474 66.0155 38.4605 66.0023C38.4605 65.989 38.4605 65.9757 38.4736 65.9491C38.4736 65.9491 38.4736 65.9359 38.4736 65.9226C38.4736 65.9226 38.4736 65.896 38.4736 65.8827C38.4736 65.8827 38.4736 65.8562 38.4736 65.8429V65.8163C38.4736 65.8163 38.4736 65.803 38.4736 65.7632"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M37.9484 65.9624C37.9484 65.9624 37.9484 66.0023 37.9484 66.0155C37.9484 66.0155 37.9484 66.0288 37.9484 66.0421C37.9484 66.0554 37.9484 66.0687 37.9484 66.0819V66.1085C37.9484 66.1085 37.9484 66.1218 37.9484 66.1351C37.9484 66.1484 37.9484 66.1616 37.9616 66.1749C37.9616 66.1749 37.9616 66.2015 37.9747 66.2015C37.9747 66.2015 37.9878 66.228 38.0009 66.228"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M37.502 56.5718L37.9484 65.9623" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M38.4868 65.803L38.8019 56.1733" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M51.7608 62.1106L50.3297 60.5034" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M51.7608 62.1104C51.7608 62.1104 51.7871 62.1237 51.8002 62.1369C51.8002 62.1369 51.8265 62.137 51.8396 62.1502C51.8396 62.1502 51.8658 62.1502 51.879 62.1502C51.9052 62.1502 51.9184 62.1502 51.9446 62.1502C51.9709 62.1502 51.984 62.1369 52.0103 62.1104C52.0103 62.1104 52.0365 62.0971 52.0497 62.0838C52.0497 62.0838 52.0759 62.0573 52.089 62.044C52.089 62.0307 52.1153 62.0174 52.1284 61.9908C52.1284 61.9776 52.1547 61.951 52.1678 61.9244C52.1678 61.9244 52.1678 61.8979 52.181 61.8846C52.181 61.8713 52.181 61.858 52.1941 61.8315C52.1941 61.8315 52.1941 61.8182 52.1941 61.8049C52.1941 61.8049 52.1941 61.7783 52.1941 61.765C52.1941 61.7518 52.1941 61.7385 52.1941 61.7252V61.6986C52.1941 61.6986 52.1941 61.6854 52.1941 61.6455"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M51.6689 61.8447C51.6689 61.8447 51.6689 61.8846 51.6689 61.8979C51.6689 61.8979 51.6689 61.9111 51.6689 61.9244C51.6689 61.9377 51.6689 61.951 51.6689 61.9643V61.9908C51.6689 61.9908 51.6689 62.0041 51.6689 62.0174C51.6689 62.0307 51.6689 62.044 51.682 62.0572C51.682 62.0572 51.682 62.0838 51.6951 62.0838C51.6951 62.0838 51.7083 62.0971 51.7214 62.1104"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M51.2225 52.4541L51.6689 61.8446" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M52.2072 61.6853L52.5223 52.0557" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M47.8351 63.2927L46.4039 61.6855" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M49.7914 62.7082L48.3602 61.1011" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M47.8351 63.2925C47.8351 63.2925 47.8613 63.3058 47.8744 63.3191C47.8744 63.3191 47.9007 63.3191 47.9138 63.3324C47.9138 63.3324 47.9401 63.3324 47.9532 63.3324C47.9795 63.3324 47.9926 63.3324 48.0189 63.3324C48.0451 63.3324 48.0583 63.3191 48.0845 63.2925C48.0845 63.2925 48.1108 63.2792 48.1239 63.266C48.1239 63.266 48.1502 63.2394 48.1633 63.2261C48.1633 63.2128 48.1896 63.1995 48.2027 63.173C48.2027 63.1597 48.2289 63.1331 48.2421 63.1066C48.2421 63.1066 48.2421 63.08 48.2552 63.0667C48.2552 63.0534 48.2552 63.0402 48.2683 63.0136C48.2683 63.0136 48.2683 63.0003 48.2683 62.987C48.2683 62.987 48.2683 62.9605 48.2683 62.9472C48.2683 62.9472 48.2683 62.9206 48.2683 62.9073V62.8808C48.2683 62.8808 48.2683 62.8675 48.2683 62.8276"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M49.7914 62.708C49.7914 62.708 49.8176 62.7213 49.8307 62.7346C49.8439 62.7479 49.857 62.7346 49.8701 62.7479C49.8833 62.7612 49.8964 62.7479 49.9095 62.7479C49.9358 62.7479 49.9489 62.7479 49.9752 62.7479C50.0014 62.7479 50.0146 62.7346 50.0408 62.708C50.0408 62.708 50.0671 62.6948 50.0802 62.6815C50.0802 62.6815 50.1065 62.6549 50.1196 62.6416C50.1196 62.6283 50.1459 62.6151 50.159 62.5885C50.159 62.5752 50.1852 62.5487 50.1984 62.5221C50.1984 62.5221 50.1984 62.4955 50.2115 62.4822C50.2246 62.469 50.2115 62.4557 50.2246 62.4291C50.2246 62.4291 50.2246 62.4158 50.2246 62.4025C50.2246 62.4025 50.2246 62.376 50.2246 62.3627C50.2246 62.3627 50.2246 62.3361 50.2246 62.3229V62.2963C50.2246 62.2963 50.2246 62.283 50.2246 62.2432"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M47.7431 63.0269C47.7431 63.0269 47.7431 63.0667 47.7431 63.08C47.7431 63.08 47.7431 63.0933 47.7431 63.1065C47.7431 63.1198 47.7431 63.1331 47.7431 63.1464C47.7431 63.1597 47.7431 63.173 47.7431 63.173C47.7431 63.173 47.7431 63.1862 47.7431 63.1995C47.7431 63.2128 47.7431 63.2261 47.7563 63.2394C47.7563 63.2394 47.7563 63.2659 47.7694 63.2659C47.7694 63.2659 47.7825 63.2792 47.7957 63.2925"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M49.7126 62.4424C49.7126 62.4424 49.7126 62.4822 49.7126 62.4955C49.7126 62.5088 49.7126 62.5088 49.7126 62.5221C49.7126 62.5354 49.7126 62.5486 49.7126 62.5619V62.5885C49.7126 62.5885 49.7126 62.6018 49.7126 62.6151C49.7126 62.6283 49.7126 62.6416 49.7257 62.6549C49.7257 62.6549 49.7257 62.6815 49.7388 62.6815C49.7388 62.6815 49.752 62.6947 49.7651 62.708"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M47.2967 53.623L47.7431 63.0269" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M48.2815 62.8674L48.6097 53.2378" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M49.2662 53.0386L49.7126 62.4424" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M50.2378 62.2698L50.566 52.6401" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M55.6734 60.9413L54.2292 59.3076" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M57.6429 60.3436L56.1855 58.7231" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M55.6734 60.9414C55.6734 60.9414 55.6997 60.9547 55.7128 60.968C55.7128 60.968 55.7391 60.968 55.7522 60.9813C55.7653 60.9946 55.7785 60.9813 55.7916 60.9813C55.8179 60.9813 55.831 60.9813 55.8572 60.9813C55.8835 60.9813 55.8966 60.968 55.9229 60.9414C55.9229 60.9414 55.9492 60.9282 55.9623 60.9149C55.9623 60.9149 55.9885 60.8883 56.0017 60.875C56.0017 60.8617 56.0279 60.8485 56.0411 60.8219C56.0411 60.8086 56.0673 60.7821 56.0804 60.7555C56.0804 60.7555 56.0805 60.7289 56.0936 60.7156C56.0936 60.7024 56.0936 60.6891 56.1067 60.6625C56.1067 60.6625 56.1067 60.6492 56.1067 60.6359C56.1067 60.6359 56.1067 60.6094 56.1067 60.5961C56.1067 60.5961 56.1067 60.5695 56.1067 60.5563V60.5297C56.1067 60.5297 56.1067 60.5164 56.1067 60.4766"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M57.6429 60.3438C57.6429 60.3438 57.6691 60.3571 57.6823 60.3703C57.6954 60.3836 57.7085 60.3703 57.7217 60.3836C57.7348 60.3969 57.7479 60.3836 57.7611 60.3836C57.7873 60.3836 57.8004 60.3836 57.8267 60.3836C57.853 60.3836 57.8661 60.3703 57.8923 60.3438C57.8923 60.3438 57.9186 60.3305 57.9317 60.3172C57.9317 60.3172 57.958 60.2907 57.9711 60.2774C57.9711 60.2641 57.9974 60.2508 58.0105 60.2242C58.0105 60.211 58.0368 60.1844 58.0499 60.1578C58.0499 60.1578 58.0499 60.1313 58.063 60.118C58.063 60.1047 58.063 60.0914 58.0762 60.0649C58.0762 60.0649 58.0762 60.0516 58.0762 60.0383C58.0762 60.0383 58.0762 60.0117 58.0762 59.9984C58.0762 59.9852 58.0762 59.9719 58.0762 59.9586V59.932C58.0762 59.932 58.0762 59.9188 58.0762 59.8789"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M55.5815 60.6758C55.5815 60.6758 55.5815 60.7156 55.5815 60.7289C55.5815 60.7289 55.5815 60.7422 55.5815 60.7555C55.5815 60.7688 55.5815 60.782 55.5815 60.7953V60.8219C55.5815 60.8219 55.5815 60.8352 55.5815 60.8484C55.5815 60.8617 55.5815 60.875 55.5946 60.8883C55.5946 60.8883 55.5946 60.9149 55.6078 60.9149C55.6078 60.9149 55.6209 60.9281 55.634 60.9414"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M57.551 60.0781C57.551 60.0781 57.551 60.118 57.551 60.1313C57.551 60.1313 57.551 60.1445 57.551 60.1578C57.551 60.1711 57.551 60.1844 57.551 60.1977V60.2242C57.551 60.2242 57.551 60.2375 57.551 60.2508C57.551 60.2641 57.551 60.2774 57.5641 60.2906C57.5641 60.2906 57.5641 60.3172 57.5772 60.3172C57.5772 60.3172 57.5904 60.3305 57.6035 60.3438"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M55.1483 51.272L55.5815 60.6758" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M56.1198 60.5032L56.4481 50.8735" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M57.1046 50.6875L57.551 60.078" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M58.0893 59.9187L58.4044 50.2891" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M53.7171 61.5261L52.286 59.9189" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path
+                          d="M53.7171 61.5259C53.7171 61.5259 53.7434 61.5392 53.7565 61.5525C53.7565 61.5525 53.7827 61.5525 53.7959 61.5658C53.7959 61.5658 53.8221 61.5658 53.8353 61.5658C53.8615 61.5658 53.8747 61.5658 53.9009 61.5658C53.9272 61.5658 53.9403 61.5525 53.9666 61.5259C53.9666 61.5259 53.9928 61.5126 54.006 61.4994C54.006 61.4994 54.0322 61.4728 54.0453 61.4595C54.0453 61.4462 54.0716 61.4329 54.0847 61.4064C54.0847 61.3931 54.111 61.3665 54.1241 61.34C54.1241 61.34 54.1241 61.3134 54.1372 61.3001C54.1372 61.2868 54.1372 61.2736 54.1504 61.247C54.1504 61.247 54.1504 61.2337 54.1504 61.2204C54.1504 61.2204 54.1504 61.1939 54.1504 61.1806C54.1504 61.1673 54.1504 61.154 54.1504 61.1407V61.1142C54.1504 61.1142 54.1504 61.1009 54.1504 61.061"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                          d="M53.6252 61.2603C53.6252 61.2603 53.6252 61.3001 53.6252 61.3134C53.6252 61.3267 53.6252 61.3267 53.6252 61.3399C53.6252 61.3532 53.6252 61.3665 53.6252 61.3798V61.4064C53.6252 61.4064 53.6252 61.4196 53.6252 61.4329C53.6252 61.4462 53.6252 61.4595 53.6383 61.4728C53.6515 61.4861 53.6383 61.4993 53.6515 61.4993C53.6515 61.4993 53.6646 61.5126 53.6777 61.5259"
+                          stroke="#54565A" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M53.1788 51.8564L53.6252 61.2603" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M54.1635 61.1008L54.4786 51.4712" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_237_554">
+                          <rect width="55" height="52" fill="white" transform="translate(14 18)" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                    <div class="flexi_flexi_bottom-area">
+                      <div class="flexi_flexi_pro-line">
+                        <div class="flexi_flexi_pro flexi_flexi_pro1"></div>
+                      </div>
+                      <p class="flexi_flexi_p-bigtips">50%</p>
+                    </div>
+                  </div>
+                  <div class="flexi_flexi_card-btn">
+                    <svg width="83" height="83" viewBox="0 0 83 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip1_237_554)">
+                        <path d="M76.3651 48.9634V50.6529V50.6844" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M76.3651 35.0366V48.9629" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M76.3651 33.3159V35.037" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M4.31746 33.3159V50.6528V50.6843" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M76.3333 48.9631L78.4762 48.8842L78.6825 48.1894V35.7473L78.4762 35.0999L76.3333 35.021" stroke="#54565A"
+                          stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M4.31746 33.3159H76.3651" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M76.3651 50.6841H4.31746" stroke="#54565A" stroke-width="0.7" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                        <path d="M76.3333 50.7472C76.3333 50.7472 76.4286 50.6999 76.4921 50.6841" stroke="#54565A" stroke-width="0.7"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M9 51L13.5 33.5" stroke="#54565A" stroke-width="0.7" />
+                        <path d="M20 51L24.5 33.5" stroke="#54565A" stroke-width="0.7" />
+                        <path d="M31 51L35.5 33.5" stroke="#54565A" stroke-width="0.7" />
+                        <path d="M42 51L46.5 33.5" stroke="#54565A" stroke-width="0.7" />
+                        <path d="M53 51L57.5 33.5" stroke="#54565A" stroke-width="0.7" />
+                        <path d="M64 51L68.5 33.5" stroke="#54565A" stroke-width="0.7" />
+                      </g>
+                      <defs>
+                        <clipPath id="clip1_237_554">
+                          <rect width="75" height="18" fill="white" transform="translate(4 33)" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                    <div class="flexi_flexi_bottom-area">
+                      <div class="flexi_flexi_pro-line">
+                        <div class="flexi_flexi_pro flexi_flexi_pro2"></div>
+                      </div>
+                      <p class="flexi_flexi_p-bigtips">75%</p>
+                    </div>
+                  </div>
+                  <div class="flexi_flexi_card-btn">
+                    <svg width="83" height="83" viewBox="0 0 83 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip2_237_554)">
+                        <path
+                          d="M28.5517 32.7683L27.9493 32.7683L27.9493 34.6539C27.9493 35.6028 28.6995 36.3721 29.626 36.3721L29.8192 36.3721C30.7448 36.3721 31.4959 35.6028 31.4959 34.6539L31.4999 32.7683L30.8975 32.7683L30.8975 34.5779C30.8975 35.2511 30.4006 35.7973 29.7875 35.7973L29.6592 35.7973C29.0462 35.7973 28.5493 35.2511 28.5493 34.5779L28.5534 32.7683L28.5517 32.7683Z"
+                          fill="#76777A" />
+                        <path
+                          d="M27.9525 59.6075C27.9525 60.5564 28.7028 61.3257 29.6292 61.3257L31.4991 61.3257L31.4991 60.7509L29.6625 60.7509C29.0495 60.7509 28.5526 60.2047 28.5526 59.5316L28.5526 58.2239C28.5526 58.2154 28.5526 57.9055 28.5526 57.897L27.9525 57.897L27.9525 59.6082L27.9525 59.6075Z"
+                          fill="#76777A" />
+                        <path
+                          d="M27.9525 42.7408C27.9525 43.6897 28.7028 44.459 29.6292 44.459L31.4991 44.459L31.4991 43.8842L29.6625 43.8842C29.0495 43.8842 28.5526 43.338 28.5526 42.6649L28.5526 41.0737C28.5526 41.0652 28.5526 41.0388 28.5526 41.0303L27.9525 41.0303L27.9525 42.7415L27.9525 42.7408Z"
+                          fill="#76777A" />
+                        <path
+                          d="M30.1878 31.7334L27.9875 29.5976L27.9875 28.7811L29.6073 30.3251L31.4772 28.6254L31.4772 29.414L30.036 30.7372L31.0258 31.7334L30.1878 31.7334Z"
+                          fill="#76777A" />
+                        <path d="M26.9879 31.6596L26.9879 32.2344L31.4983 32.2344L31.4983 31.6596L26.9879 31.6596Z" fill="#76777A" />
+                        <path
+                          d="M27.9663 55.051C27.9371 55.1641 27.9168 55.4004 27.9168 55.6754C27.9168 55.9504 27.9371 56.1867 27.9663 56.2998C28.1165 57.0907 28.7953 57.688 29.6114 57.688L29.8046 57.688C30.6206 57.688 31.2994 57.0907 31.4496 56.2998C31.4788 56.1867 31.4991 55.9504 31.4991 55.6754C31.4991 55.4004 31.4788 55.1641 31.4496 55.051C31.2994 54.2601 30.6206 53.6628 29.8046 53.6628L29.6114 53.6628C28.7953 53.6628 28.1165 54.2601 27.9663 55.051ZM29.7721 54.2376L29.8046 54.2392C30.3348 54.2562 30.7708 54.68 30.8634 55.2369C30.8837 55.3369 30.8967 55.4949 30.8967 55.6754C30.8967 55.8559 30.8837 56.0132 30.8634 56.1139C30.7708 56.6708 30.3348 57.0946 29.8046 57.1116L29.7721 57.1132L29.6438 57.1132C29.099 57.1132 28.6468 56.6817 28.5526 56.1139C28.5323 56.0139 28.5193 55.8559 28.5193 55.6754C28.5193 55.4949 28.5323 55.3376 28.5526 55.2369C28.6468 54.6683 29.099 54.2376 29.6438 54.2376L29.7721 54.2376Z"
+                          fill="#76777A" />
+                        <path
+                          d="M27.9663 46.2786C27.9371 46.3917 27.9168 46.6279 27.9168 46.9029C27.9168 47.1779 27.9371 47.4142 27.9663 47.5273C28.1165 48.3183 28.7953 48.9155 29.6114 48.9155L29.8046 48.9155C30.6206 48.9155 31.2994 48.3183 31.4496 47.5273C31.4788 47.4142 31.4991 47.1779 31.4991 46.9029C31.4991 46.6279 31.4788 46.3917 31.4496 46.2786C31.2994 45.4876 30.6206 44.8904 29.8046 44.8904L29.6114 44.8904C28.7953 44.8904 28.1165 45.4876 27.9663 46.2786ZM29.7721 45.4652L29.8046 45.4667C30.3348 45.4837 30.7708 45.9075 30.8634 46.4645C30.8837 46.5644 30.8967 46.7224 30.8967 46.9029C30.8967 47.0834 30.8837 47.2407 30.8634 47.3414C30.7708 47.8984 30.3348 48.3221 29.8046 48.3392L29.7721 48.3407L29.6438 48.3407C29.099 48.3407 28.6468 47.9092 28.5526 47.3414C28.5323 47.2415 28.5193 47.0834 28.5193 46.9029C28.5193 46.7224 28.5323 46.5652 28.5526 46.4645C28.6468 45.8959 29.099 45.4652 29.6438 45.4652L29.7721 45.4652Z"
+                          fill="#76777A" />
+                        <path
+                          d="M27.9663 38.1785C27.9371 38.2916 27.9168 38.5278 27.9168 38.8028C27.9168 39.0779 27.9371 39.3141 27.9663 39.4272C28.1165 40.2182 28.7953 40.8154 29.6114 40.8154L29.8046 40.8154C30.6206 40.8154 31.2994 40.2182 31.4496 39.4272C31.4788 39.3141 31.4991 39.0779 31.4991 38.8028C31.4991 38.5278 31.4788 38.2916 31.4496 38.1785C31.2994 37.3875 30.6206 36.7903 29.8046 36.7903L29.6114 36.7903C28.7953 36.7903 28.1165 37.3875 27.9663 38.1785ZM29.7721 37.3651L29.8046 37.3666C30.3348 37.3836 30.7708 37.8074 30.8634 38.3644C30.8837 38.4643 30.8967 38.6223 30.8967 38.8028C30.8967 38.9833 30.8837 39.1406 30.8634 39.2413C30.7708 39.7983 30.3348 40.222 29.8046 40.2391L29.7721 40.2406L29.6438 40.2406C29.099 40.2406 28.6468 39.8091 28.5526 39.2413C28.5323 39.1414 28.5193 38.9833 28.5193 38.8028C28.5193 38.6223 28.5323 38.4651 28.5526 38.3644C28.6468 37.7958 29.099 37.3651 29.6438 37.3651L29.7721 37.3651Z"
+                          fill="#76777A" />
+                        <path
+                          d="M27.9663 50.6972C27.9371 50.8065 27.9168 51.0342 27.9168 51.3007C27.9168 51.5672 27.9371 51.7942 27.9663 51.9042C28.0232 52.1931 28.1563 52.4557 28.3431 52.6703L26.9879 52.6703L26.9879 53.2451L29.8038 53.2451C30.6198 53.2451 31.2986 52.668 31.4488 51.9042C31.478 51.7949 31.4983 51.5672 31.4983 51.3007C31.4983 51.0342 31.478 50.8072 31.4488 50.6972C31.2986 49.9334 30.6198 49.3563 29.8038 49.3563L29.6105 49.3563C28.7945 49.3563 28.1157 49.9334 27.9655 50.6972L27.9663 50.6972ZM29.7721 49.9117L29.8046 49.9133C30.3348 49.9295 30.7708 50.3393 30.8634 50.877C30.8837 50.9738 30.8967 51.1264 30.8967 51.2999C30.8967 51.4735 30.8837 51.6268 30.8634 51.7229C30.7708 52.2605 30.3348 52.6703 29.8046 52.6866L29.7721 52.6881L29.6438 52.6881C29.099 52.6881 28.6468 52.2714 28.5526 51.7229C28.5323 51.6261 28.5193 51.4735 28.5193 51.2999C28.5193 51.1264 28.5323 50.973 28.5526 50.877C28.6468 50.3277 29.099 49.9117 29.6438 49.9117L29.7721 49.9117Z"
+                          fill="#76777A" />
+                      </g>
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M33.4036 19.35C33.4036 18.0521 34.4557 17 35.7536 17H43.0295C44.3274 17 45.3795 18.0521 45.3795 19.35V23.7656H52.9227C56.2298 23.7656 58.9107 26.4465 58.9107 29.7536V61.3263C58.9107 64.6333 56.2298 67.3142 52.9227 67.3142H26.988C23.6809 67.3142 21 64.6333 21 61.3263V29.7536C21 26.4465 23.6809 23.7656 26.988 23.7656H33.4036V19.35ZM34.1036 23.7656H44.6795V19.35C44.6795 18.4387 43.9408 17.7 43.0295 17.7H35.7536C34.8423 17.7 34.1036 18.4387 34.1036 19.35V23.7656ZM33.4036 24.4656H26.988C24.0675 24.4656 21.7 26.8331 21.7 29.7536V61.3263C21.7 64.2467 24.0675 66.6142 26.988 66.6142H52.9227C55.8432 66.6142 58.2107 64.2467 58.2107 61.3263V29.7536C58.2107 26.8331 55.8432 24.4656 52.9227 24.4656H45.3795H45.0295H33.7536H33.4036Z"
+                        fill="#54565A" />
+                      <defs>
+                        <clipPath id="clip2_237_554">
+                          <rect width="32.7003" height="4.51039" fill="white" transform="translate(26.9879 61.3257) rotate(-90)" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                    <!-- <div class="flexi_flexi_pro-line">
+                                                              <div class="flexi_flexi_pro flexi_flexi_pro3"></div>
+                                                            </div>
+                                                            <p class="flexi_flexi_p-bigtips">15%</p> -->
+                    <div class="flexi_flexi_bottom-area">
+                      <svg width="21" height="11" viewBox="0 0 21 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1L11 9L20 1" stroke="#C4D5FD" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flexi_flexi_card flexi_flexi_right-block">
+              <img src="{{ 'flexi_flexi_section11-right.png' | file_img_url: 'master' }}" alt="">
+              <div class="flexi_flexi_list-block">
+                <div class="flexi_flexi_list">
+                  <p class="flexi_flexi_p-tips">Scheduled Self-Cleaning and Drying</p>
+                  <div class="flexi_flexi_radio-block">
+                    <div class="flexi_flexi_radio"></div>
+                  </div>
+                </div>
+                <div class="flexi_flexi_list">
+                  <p class="flexi_flexi_p-tips">Start Time</p>
+                  <p class="flexi_flexi_p-tips">16: 47</p>
+                </div>
+                <div class="flexi_flexi_list">
+                  <p class="flexi_flexi_p-tips">Repeat</p>
+                  <p class="flexi_flexi_p-tips">Weekdays</p>
+                </div>
+              </div>
+              <div class="flexi_flexi_white-line">
+                <div class="flexi_flexi_time">
+                  <div class="flexi_flexi_color-back"></div>
+                  <div class="flexi_flexi_hour-list-back">
+                    <div class="flexi_flexi_hour-selected">
+                      <div class="flexi_flexi_hour-selected-list">
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">13</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">14</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">15</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">16</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">17</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">18</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">19</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">20</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">21</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">22</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">23</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flexi_flexi_min-list-back">
+                    <div class="flexi_flexi_min-selected">
+                      <div class="flexi_flexi_min-selected-list">
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">00</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">10</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">20</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">30</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">40</div>
+                        <div class="flexi_flexi_list-item flexi_flexi_p-tips">50</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flexi_flexi_bottom-block">
+            <p class="flexi_flexi_p-subtitle flexi_flexi_bold flexi_flexi_center">Your Cleaning, Your Way</p>
+            <p class="flexi_flexi_p-desc flexi_flexi_center">The Roborock App tailors the cleaning experience to your precise requirements. Unlock a range of intelligent features for customization, including a self-drying and cleaning timer, water temperature adjustment, suction power control, and more.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="12" class="flexi_flexi_section flexi_flexi_section-twelfth">
+      <div class="flexi_flexi_page-stickybox">
+        <div class="flexi_flexi_area-block">
+          <div class="flexi_flexi_title-line flexi_flexi_EQ-PC">
+            <p class="flexi_flexi_p-subtitle flexi_flexi_bold">Long-Lasting Cleanups</p>
+            <p class="flexi_flexi_p-desc">With a substantial 50 min battery life, it delivers prolonged cleaning sessions without interruption, enabling an extensive cleaning coverage (420 sqm/ 4520 sqft<sup>7</sup>) before requiring recharging. </p>
+          </div>
+          <div class="flexi_flexi_center-line">
+            <div class="flexi_flexi_blank"></div>
+            <div class="flexi_flexi_block">
+              <img class="flexi_flexi_img1" src="{{ 'flexi_flexi_section12-left.png' | file_img_url: 'master' }}" alt="">
+            </div>
+            <div class="flexi_flexi_block">
+              <img class="flexi_flexi_img2" src="{{ 'flexi_flexi_section12-center.png' | file_img_url: 'master' }}" alt="">
+            </div>
+            <div class="flexi_flexi_block">
+              <img class="flexi_flexi_img3" src="{{ 'flexi_flexi_section12-right.png' | file_img_url: 'master' }}" alt="">
+            </div>
+            <div class="flexi_flexi_blank"></div>
+          </div>
+          <div class="flexi_flexi_bottom-line">
+            <div class="flexi_flexi_blank"></div>
+            <div class="flexi_flexi_block flexi_flexi_center">
+              <p class="flexi_flexi_p-bottom-title flexi_flexi_bold">730 ml</p>
+              <p class="flexi_flexi_p-desc">Clean Tank size</p>
+            </div>
+            <div class="flexi_flexi_block flexi_flexi_block-center flexi_flexi_center">
+              <p class="flexi_flexi_p-bottom-title flexi_flexi_bold">50 min<sup>8</sup></p>
+              <p class="flexi_flexi_p-desc">Battery Life</p>
+            </div>
+            <div class="flexi_flexi_block flexi_flexi_center">
+              <p class="flexi_flexi_p-bottom-title flexi_flexi_bold">450 ml</p>
+              <p class="flexi_flexi_p-desc">Dirty Tank Size</p>
+            </div>
+            <div class="flexi_flexi_blank"></div>
+          </div>
+          <div class="flexi_flexi_title-line flexi_flexi_EQ-MOB-FL">
+            <p class="flexi_flexi_p-subtitle flexi_flexi_bold">Long-Lasting Cleanups</p>
+            <p class="flexi_flexi_p-desc">With a substantial 50 min battery life, it delivers prolonged cleaning sessions without interruption, enabling an extensive cleaning coverage (420 sqm/ 4520 sqft<sup>7</sup>) before requiring recharging. </p>
+          </div>
+        </div>
+        <div class="flexi_flexi_title-block">
+          <p class="flexi_flexi_title flexi_flexi_bold flexi_flexi_center">Cleaning That Lasts</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="54" class="flexi_flexi_section flexi_flexi_email-container">
+      <div class="flexi_flexi_text-area">
+        <!-- form元素要保留 -->
+        <section class="flexi_flexi_email flexi_flexi_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="flexi_flexi_newsletter--form flexi_flexi_py-9 flexi_flexi_space-responsive">
+            <div class="flexi_flexi_note flexi_flexi_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <h2 class="flexi_flexi_p-title">Следите за новостями</h2>
+          <p class="flexi_flexi_p-desc">Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.</p>
+          <div class="flexi_flexi_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-roborock-flexi-pro">
+            <div class="flexi_flexi_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="Email address" name="contact[email]" id="EmailP"
+                autocorrect="off" autocapitalize="off">
+              <span class="flexi_flexi_bg-primary">
+                <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg class="flexi_flexi_Subscription" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                      <image class="flexi_flexi_Subscription" x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="flexi_flexi_newsletter__submit-text--small">
+                    <span class="flexi_flexi_icon flexi_flexi_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+          <div class="flexi_flexi_agreement">
+            <div>
+              <a href="/pages/privacy-policy">Privacy Policy</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3"
+                  d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F" />
+              </svg>
+            </div>
+            <div>
+              <a href="/pages/user-agreement">User Agreement</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3"
+                  d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F" />
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section data-section="55" class="flexi_flexi_section flexi_flexi_contrast-container1 flexi_flexi_EQ-PC">
+      <div class="flexi_flexi_section-tenth-title">
+        <p class="flexi_flexi_p-title">Available Combinations</p>
+      </div>
+      <table class="flexi_flexi_compare-table">
+        <tr>
+          <th>Roborock Flexi Pro</th>
+          <th>Roborock Flexi</th>
+          <th>Roborock Flexi Lite</th>
+        </tr>
+        <tr>
+          <td><img src="{{ 'flexi_flexi_compare-flexi-pro.png' | file_img_url: 'master' }}" alt="Flexi-Pro"></td>
+          <td><img src="{{ 'flexi_flexi_compare-flexi.png' | file_img_url: 'master' }}" alt="Flexi"></td>
+          <td><img src="{{ 'flexi_flexi_compare-flexi-lite.png' | file_img_url: 'master' }}" alt="Flexi-Lite"></td>
+        </tr>
+        <tr>
+          <td>
+            {% if section.settings.open_purchase1 %}
+            <button class="flexi_flexi_buy-now purchase-sales-channel-btn" product-name="Flexi-Pro" data-toggle="modal"
+              data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+            <a href="{{ section.settings.btn_link1 }}"><button
+                class="flexi_flexi_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% endif %}
+          </td>
+          <td>
+            {% if section.settings.open_purchase2 %}
+            <button class="flexi_flexi_buy-now purchase-sales-channel-btn" product-name="Flexi" data-toggle="modal"
+              data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+            <a href="{{ section.settings.btn_link2 }}"><button
+                class="flexi_flexi_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% endif %}
+          </td>
+          <td>
+            {% if section.settings.open_purchase3 %}
+            <button class="flexi_flexi_buy-now purchase-sales-channel-btn" product-name="Flexi-Lite" data-toggle="modal"
+              data-target="#product-sales-channel">{{ section.settings.btn_text3 }}</button>
+            {% else %}
+            <a href="{{ section.settings.btn_link3 }}"><button
+                class="flexi_flexi_buy-now">{{ section.settings.btn_text3 }}</button></a>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Up to 50 min Battery Life</p>
+          </td>
+          <td>
+            <p>Up to 50 min Battery Life</p>
+          </td>
+          <td>
+            <p>Up to 40 min Battery Life</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>30 min Auto Brush-Drying</p>
+          </td>
+          <td>
+            <p>30 min Auto Brush-Drying</p>
+          </td>
+          <td>
+            <p>60 min Auto Brush-Drying</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>5 kg Weight</p>
+          </td>
+          <td>
+            <p>4.7 kg Weight</p>
+          </td>
+          <td>
+            <p>4 kg Weight</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>730 ml Clean Water Tank Size</p>
+          </td>
+          <td>
+            <p>730 ml Clean Water Tank Size</p>
+          </td>
+          <td>
+            <p>620 ml Clean Water Tank Size</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>450 ml Dirty Tank Size</p>
+          </td>
+          <td>
+            <p>450 ml Dirty Tank Size</p>
+          </td>
+          <td>
+            <p>400 ml Dirty Tank Size</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Double Edges Cleaning Design</p>
+          </td>
+          <td>
+            <p>Double Edges Cleaning Design</p>
+          </td>
+          <td>
+            <p>Single Side Edge Cleaning</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Hot Air Self-Drying</p>
+          </td>
+          <td>
+            <p>Hot Air Self-Drying</p>
+          </td>
+          <td>
+            <p>Hot Air Self-Drying</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Hot Water Self-Washing</p>
+          </td>
+          <td>
+            <p>Hot Water Self-Washing</p>
+          </td>
+          <td>
+            <p>Standard Self-Washing</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>SlideTech Adaptive Wheels</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Built-in Headlight</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>App Compatibility</p>
+          </td>
+          <td>
+            <p>App Compatibility</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+      </table>
+      <div class="flexi_flexi_see-more-div">
+        <a class="flexi_flexi_see-more-a" href="/pages/wet-dry-vacuum-compare">See More Detailed Comparison</a>
+      </div>
+    </section>
+    <section data-section="55-1" class="flexi_flexi_section flexi_flexi_contrast-container1 flexi_flexi_EQ-MOB-FL">
+      <div class="flexi_flexi_section-tenth-title">
+        <p class="flexi_flexi_p-title">Available Combinations</p>
+      </div>
+      <div class="flexi_flexi_compare">
+        <div class="flexi_flexi_left">
+          <div class="flexi_flexi_info">
+            <img src="{{ 'flexi_flexi_compare-flexi-pro.png' | file_img_url: 'master' }}" alt="Flexi-Pro">
+            <h5>Roborock Flexi Pro</h5>
+            {% if section.settings.open_purchase1 %}
+            <button class="flexi_flexi_buy-now purchase-sales-channel-btn" product-name="Flexi-Pro" data-toggle="modal"
+              data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+            {% if section.settings.btn_text1.size > 0 %}
+              <a role="link" href="{{ section.settings.btn_link1 }}"><button class="flexi_flexi_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% endif %}
+            {% endif %}
+          </div>
+          <div class="flexi_flexi_info">
+            <img src="{{ 'flexi_flexi_compare-flexi.png' | file_img_url: 'master' }}" alt="Flexi">
+            <h5>Roborock Flexi</h5>
+            {% if section.settings.open_purchase2 %}
+            <button class="flexi_flexi_buy-now purchase-sales-channel-btn" product-name="Flexi" data-toggle="modal"
+              data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+            {% if section.settings.btn_text2.size > 0 %}
+              <a role="link" href="{{ section.settings.btn_link2 }}"><button class="flexi_flexi_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% endif %}
+            {% endif %}
+          </div>
+          <div class="flexi_flexi_info">
+            <img src="{{ 'flexi_flexi_compare-flexi-lite.png' | file_img_url: 'master' }}" alt="Flexi-Lite">
+            <h5>Roborock Flexi Lite</h5>
+            {% if section.settings.open_purchase3 %}
+            <button class="flexi_flexi_buy-now purchase-sales-channel-btn" product-name="Flexi-Lite" data-toggle="modal"
+              data-target="#product-sales-channel">{{ section.settings.btn_text3 }}</button>
+            {% else %}
+            {% if section.settings.btn_text3.size > 0 %}
+              <a role="link" href="{{ section.settings.btn_link3 }}"><button class="flexi_flexi_buy-now">{{ section.settings.btn_text3 }}</button></a>
+            {% endif %}
+            {% endif %}
+          </div>
+        </div>
+        <div class="flexi_flexi_right">
+          <div class="flexi_flexi_function">
+            <p>Up to 50 min Battery Life</p>
+            <p>30 min Auto Brush-Drying</p>
+            <p>5 kg Weight</p>
+            <p>730 ml Clean Water Tank Size</p>
+            <p>450 ml Dirty Tank Size</p>
+            <p>Double Edges Cleaning Design</p>
+            <p>Hot Air Self-Drying</p>
+            <p>Hot Water Self-Washing</p>
+            <p>SlideTech Adaptive Wheels</p>
+            <p>Built-in Headlight</p>
+            <p>App Compatibility</p>
+          </div>
+          <div class="flexi_flexi_function">
+            <p>Up to 50 min Battery Life</p>
+            <p>30 min Auto Brush-Drying</p>
+            <p>4.7 kg Weight</p>
+            <p>730 ml Clean Water Tank Size</p>
+            <p>450 ml Dirty Tank Size</p>
+            <p>Double Edges Cleaning Design</p>
+            <p>Hot Air Self-Drying</p>
+            <p>Hot Water Self-Washing</p>
+            <p>-</p>
+            <p>-</p>
+            <p>App Compatibility</p>
+          </div>
+          <div class="flexi_flexi_function">
+            <p>Up to 40 min Battery Life</p>
+            <p>60 min Auto Brush-Drying</p>
+            <p>4 kg Weight</p>
+            <p>620 ml Clean Water Tank Size</p>
+            <p>400 ml Dirty Tank Size</p>
+            <p>Single Side Edge Cleaning</p>
+            <p>Hot Air Self-Drying</p>
+            <p>Standard Self-Washing</p>
+            <p>-</p>
+            <p>-</p>
+            <p>-</p>
+          </div>
+        </div>
+      </div>
+      <div class="flexi_flexi_see-more-div">
+        <a class="flexi_flexi_see-more-a" href="/pages/wet-dry-vacuum-compare">See More Detailed Comparison</a>
+      </div>
+    </section>
+
+    <section data-section="57" class="flexi_flexi_section flexi_flexi_notes-container">
+      <p><span style='font-size:1.3em'>*</span> Images and videos are for illustration purposes only and may not exactly represent the product.</p>
+      <p><span>1.</span> Based on internal testing carried out by the manufacturer according to IEC 62885-2:2021/5.11 standards.</p>
+      <p><span>2.</span> Based on internal testing, the water in the clean water tank can be heated up to 60℃ at standard room temperature. The actual temperature will vary due to environmental factors.</p>
+      <p><span>3.</span> Based on internal testing, the water in the clean water tank can be heated up to 55℃  at standard room temperature. The actual temperature will vary due to environmental factors.</p>
+      <p><span>4.</span> Based on testing carried out by TUV Rheinland on Staphylococcus aureus and Escherichia coli under default self-cleaning mode, over 99.9% of bacteria on the roller are effectively removed. Test Report number: 244555550b3 001. Actual results may vary according to the home environment.</p>
+      <p><span>5.</span> Based on internal testing carried out by the manufacturer. Actual results may vary depending on environmental factors.</p>
+      <p><span>6.</span> Based on internal testing. Actual results may vary depending on environmental factors.</p>
+      <p><span>7.</span> Based on internal testing carried out by the manufacturer under ECO mode.</p>
+      <p><span>8.</span> Based on internal testing carried out by the manufacturer under ECO mode.</p>
+    </section>
+  </div>
+  <div class="flexi_flexi_full_screen_video">
+    <button type="button" class="flexi_flexi_video-close flexi_flexi_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="flexi_flexi_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="flexi_flexi_full_video" role="document">
+      <div class="flexi_flexi_modal-body">
+        <div class="flexi_flexi_embed-responsive flexi_flexi_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="flexi_flexi_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.mainLiveYoutubeId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script defer src="{{ 'flexi_flexi_main.js' | asset_url }}"></script>
+
+  {% schema %}
+    {
+      "name": "page",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "showPurchase",
+          "label": "Show purchase btn",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "showMainLive",
+          "label": "Show main live btn",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "mainLiveYoutubeId",
+          "label": "main live YoutubeId",
+          "default": "qFbV2cinSo0"
+        },
+        {
+          "type": "text",
+          "id": "purchaseText",
+          "label": "purchase btn text",
+          "default": "Purchase Now"
+        },
+        {
+          "type": "text",
+          "id": "btn_text1",
+          "label": "compare btn text 1",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase1",
+          "label": "compare btn 1 open purchase",
+          "default": false
+        }, {
+          "type": "url",
+          "id": "btn_link1",
+          "label": "btn link1"
+        }, {
+          "type": "text",
+          "id": "btn_text2",
+          "label": "compare btn text 2",
+          "default": "Coming Soon"
+        }, {
+          "type": "checkbox",
+          "id": "open_purchase2",
+          "label": "compare btn 2 open purchase",
+          "default": false
+        }, {
+          "type": "url",
+          "id": "btn_link2",
+          "label": "btn link2"
+        }, {
+          "type": "text",
+          "id": "btn_text3",
+          "label": "compare btn text 3",
+          "default": "Coming Soon"
+        }, {
+          "type": "checkbox",
+          "id": "open_purchase3",
+          "label": "compare btn 3 open purchase",
+          "default": false
+        }, {
+          "type": "url",
+          "id": "btn_link3",
+          "label": "btn link3"
+        }, {
+          "type": "checkbox",
+          "id": "show_recommend",
+          "label": "Show recommend navigation",
+          "default": false
+        }, {
+          "type": "text",
+          "id": "recommend_product_title",
+          "label": "Recommend product title",
+          "default": "Roborock S7 MaxV"
+        }, {
+          "type": "text",
+          "id": "recommend_product_btn",
+          "label": "Recommend product button",
+          "default": "Buy now"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "recommend_product",
+          "name": "Recommend product",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Recommend product"
+            },
+            {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Product image",
+              "info": "180 x 180.jpg recommended"
+            },
+            {
+              "type": "text",
+              "id": "product_name",
+              "label": "Product name"
+            },
+            {
+              "type": "text",
+              "id": "product_class_name_prefix",
+              "label": "Product class name prefix for SEO"
+            }, {
+              "type": "text",
+              "id": "link1",
+              "label": "link1"
+            }, {
+              "type": "image_picker",
+              "id": "link_image1",
+              "label": "link image 1",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link2",
+              "label": "link2"
+            }, {
+              "type": "image_picker",
+              "id": "link_image2",
+              "label": "link image 2",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link3",
+              "label": "link3"
+            }, {
+              "type": "image_picker",
+              "id": "link_image3",
+              "label": "link image 3",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link4",
+              "label": "link4"
+            }, {
+              "type": "image_picker",
+              "id": "link_image4",
+              "label": "link image 4",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link5",
+              "label": "link5"
+            }, {
+              "type": "image_picker",
+              "id": "link_image5",
+              "label": "link image 5",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link6",
+              "label": "link6"
+            }, {
+              "type": "image_picker",
+              "id": "link_image6",
+              "label": "link image 6",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link7",
+              "label": "link7"
+            }, {
+              "type": "image_picker",
+              "id": "link_image7",
+              "label": "link image 7",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link8",
+              "label": "link8"
+            }, {
+              "type": "image_picker",
+              "id": "link_image8",
+              "label": "link image 8",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link9",
+              "label": "link9"
+            }, {
+              "type": "image_picker",
+              "id": "link_image9",
+              "label": "link image 9",
+              "info": "70 x 25.jpg recommended"
+            }
+          ]
+        }
+      ]
+    }
+  {% endschema %}

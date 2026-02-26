@@ -1,0 +1,391 @@
+<style>
+  #pe-talc-channel-modal {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    font-family: Proxima Nova;
+    display: none;
+    /* pointer-events: none; */
+  }
+  #pe-talc-channel-modal .pe-talc-channel-container {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #000000bf;
+  }
+  #pe-talc-channel-modal .pe-talc-modal {
+    position: absolute;
+    width: calc(var(--body-font-size) * 10.8px);
+    max-height: calc(var(--body-font-size) * 8.4px);
+    background: #ffffff;
+    border-radius: calc(var(--body-font-size) * 0.08px);
+    padding-top: calc(var(--body-font-size) * 0.48px);
+    padding-left: calc(var(--body-font-size) * 0.6px);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+  }
+  #pe-talc-channel-modal .pe-talc-modal-close {
+    position: absolute;
+    border-radius: 50%;
+    overflow: hidden;
+    right: calc(var(--body-font-size) * 0.24px);
+    top: calc(var(--body-font-size) * 0.24px);
+    cursor: pointer;
+    background: #F9F9F9;
+  }
+  #pe-talc-channel-modal .pe-talc-modal-close:active {
+    background: #E0E0E0;
+  }
+  #pe-talc-channel-modal .pe-talc-modal-close svg {
+    width: calc(var(--body-font-size) * 0.4px);
+    height: calc(var(--body-font-size) * 0.4px);
+  }
+  #pe-talc-channel-modal .pe-talc-modal-container {
+    max-height: calc(var(--body-font-size) * 7.9px);
+    overflow-y: auto;
+    /* pointer-events: auto; */
+  }
+  /* 渠道模块 */
+  #pe-talc-channel-modal .pe-talc-list-container {
+    width: calc(var(--body-font-size) * 9.6px);
+  }
+  #pe-talc-channel-modal .pe-talc-title {
+    font-family: 'ProximaNova-Semibold';
+    font-size: calc(var(--body-font-size) * 0.18px);
+    margin-bottom: calc(var(--body-font-size) * 0.16px);
+  }
+  #pe-talc-channel-modal .pe-talc-list {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--body-font-size) * 0.12px);
+    margin-bottom: calc(var(--body-font-size) * 0.16px);
+    /* padding-bottom: calc(var(--body-font-size) * 0.24px); */
+  }
+  #pe-talc-channel-modal .pe-talc-list .pe-talc-product-item {
+    width: calc(var(--body-font-size) * 1.82px);
+    /* min-height: calc(var(--body-font-size) * 2.38px); */
+    border-radius: 4px;
+    padding: calc(var(--body-font-size) * 0.08px) calc(var(--body-font-size) * 0.16px)
+      calc(var(--body-font-size) * 0.16px);
+    border: 1px solid #e8e8e8;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #pe-talc-channel-modal .pe-talc-product-item-active {
+    background: #fffafb !important;
+    border: 1px solid #ea0029 !important;
+  }
+  #pe-talc-channel-modal .pe-talc-product-img {
+    max-width: calc(var(--body-font-size) * 1.3px);
+    overflow: hidden;
+    height: calc(var(--body-font-size) * 1.3px);
+    text-align: center;
+    margin-bottom: calc(var(--body-font-size) * 0.12px);
+  }
+  #pe-talc-channel-modal .pe-talc-product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #pe-talc-channel-modal .pe-talc-product-name {
+    font-family: 'ProximaNova-Semibold';
+    font-size: calc(var(--body-font-size) * 0.16px);
+    line-height: calc(var(--body-font-size) * 0.24px);
+  }
+  #pe-talc-channel-modal .pe-talc-list .pe-talc-channel-item {
+    width: calc(var(--body-font-size) * 1.82px);
+    height: calc(var(--body-font-size) * 0.6px);
+    border-radius: 4px;
+    padding: calc(var(--body-font-size) * 0.15px) calc(var(--body-font-size) * 0.33px);
+    border: 1px solid #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  #pe-talc-channel-modal .pe-talc-channel-item img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #pe-talc-channel-modal .pe-talc-channel-item:active {
+    background: #fffafb !important;
+    border: 1px solid #ea0029 !important;
+  }
+</style>
+
+<style>
+    @media (max-width: 750px)  {
+      #pe-talc-channel-modal .pe-talc-modal {
+        width: calc(var(--body-font-size) * 3.27px);
+        max-height: 70vh;
+        padding-left: calc(var(--body-font-size) * 0.16px);
+        overflow: hidden;
+      }
+      #pe-talc-channel-modal .pe-talc-modal-close {
+        position: absolute;
+        right: calc(var(--body-font-size) * 0.08px);
+        top: calc(var(--body-font-size) * 0.08px);
+      }
+      #pe-talc-channel-modal .pe-talc-modal-container {
+        max-height: 65vh;
+      }
+      #pe-talc-channel-modal .pe-talc-title {
+        font-size: calc(var(--body-font-size) * 0.16px);
+      }
+      #pe-talc-channel-modal .pe-talc-list-container {
+        width: 100%;
+      }
+      #pe-talc-channel-modal .pe-talc-product-name {
+        font-size: calc(var(--body-font-size) * 0.14px);
+        line-height: 120%;
+      }
+      #pe-talc-channel-modal .pe-talc-list .pe-talc-product-item {
+        width: calc(var(--body-font-size) * 1.41px);
+        /* min-height: calc(var(--body-font-size) * 1.9px); */
+      }
+      #pe-talc-channel-modal .pe-talc-list .pe-talc-channel-item {
+        width: calc(var(--body-font-size) * 1.41px);
+        padding: calc(var(--body-font-size) * 0.15px) calc(var(--body-font-size) * 0.12px);
+      }
+      #pe-talc-channel-modal .pe-talc-product-img {
+        max-width: calc(var(--body-font-size) * 1px);
+        height: calc(var(--body-font-size) * 1px);
+      }
+    }
+</style>
+
+<section id="pe-talc-channel-modal">
+  {% comment %} 蒙板 {% endcomment %}
+  <div class="pe-talc-channel-container"></div>
+  <div class="pe-talc-modal" tabindex="-1" role="dialog">
+    <button class="pe-talc-modal-close" type="button" aria-label="Close modal">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.353 14.3529L25.6453 25.6437" stroke="#6C6D6E"/>
+        <path d="M25.647 14.3534L21.4124 18.588M14.3562 25.6457L20.0008 20.0003" stroke="#6C6D6E"/>
+      </svg>
+    </button>
+
+    <div role="dialog" class="pe-talc-modal-container">
+      <div class="pe-talc-list-container">
+        <h2 class="pe-talc-title">{{ section.settings.product_title }}</h2>
+        <div class="pe-talc-list" id="pe-talc-product-area">
+          {% comment %} <div class="pe-talc-product-item" product-name="S8 MaxV Ultra">
+            <div class="pe-talc-product-img">
+              <img loading="lazy" src="{{ 'christmas-playlists-banner.png' | file_img_url: 'master' }}" alt="">
+            </div>
+            <h3 class="pe-talc-product-name">S8 MaxV Ultra</h3>
+          </div> {% endcomment %}
+        </div>
+      </div>
+      {% comment %} 产品渠道列表 {% endcomment %}
+      <div class="pe-talc-list-container" id="pe-talc-channel-box" style="display: none;">
+        <h2 class="pe-talc-title">{{ section.settings.channel_title }}</h2>
+        <div class="pe-talc-list" id="pe-talc-channel-area"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 站点全局所有渠道
+  let linkLists = [];
+  {%- assign index = 0 -%}
+  {% for link in linklists.sales-channel.links %}
+    linkLists[{{ index }}] = {}
+    linkLists[{{ index }}].title = {{ link.title | replace: ' ' , '-' | replace: '+' , 'plus' | downcase | json }}
+    linkLists[{{ index }}].channelTitles = []
+    linkLists[{{ index }}].channelUrls = []
+    {% for channel in link.links %}
+      linkLists[{{ index }}].channelTitles.push({{ channel.title | replace: ' ' , '-' | downcase | json}})
+      linkLists[{{ index }}].channelUrls.push({{ channel.url | json}})
+    {% endfor %}
+  {%- assign index = index | plus: 1 -%}
+  {% endfor %}
+  // 设置当前页面配置渠道
+  let salesChannelList = []
+  {%- assign index = 0 -%}
+  {% for block in section.blocks %}
+    salesChannelList[{{ index }}] = {}
+    salesChannelList[{{ index }}].title = {{ block.settings.title | replace: ' ' , '-' | downcase | json }}
+    salesChannelList[{{ index }}].image = {{ block.settings.image | img_url: 'master' | json }}
+    {%- assign index = index | plus: 1 -%}
+  {% endfor %}
+  let section = {{ section.blocks | json }}
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // 展示渠道列表
+    function showChannel(event, clickedElement) {
+      const productName = clickedElement.getAttribute('product-name').replaceAll(' ', '-').replaceAll('+', 'plus').toLowerCase();
+      // 禁止点击穿透
+      event.stopPropagation();
+      // 设置当前产品的渠道集合
+      let productLink = null;
+      for (const link of linkLists) {
+        if (link.title === productName) {
+          productLink = link;
+        }
+      }
+      // 设置当前产品点击状态
+      setProductClickStyle(clickedElement);
+      // 设置DOM节点
+      document.getElementById('pe-talc-channel-area').innerHTML = getChannelListDOM(productLink);
+      // 设置渠道模块展示
+      document.querySelector('#pe-talc-channel-box').style.display = 'block';
+      // 跳转到渠道
+      document.getElementById('pe-talc-channel-box').scrollIntoView({ behavior: 'smooth' });
+    }
+    // 设置产品点击样式
+    function setProductClickStyle(clickedElement) {
+      // 移除所有active
+      const productItems = document.querySelectorAll('.pe-talc-product-item');
+      productItems.forEach((item) => {
+        item.classList.remove('pe-talc-product-item-active');
+      });
+
+      // 给当前点击的元素添加active
+      clickedElement.classList.add('pe-talc-product-item-active');
+    }
+    // 获取渠道的列表DOM
+    function getChannelListDOM(productLink) {
+      let channelDOM = '';
+      if (productLink && productLink.channelTitles) {
+        for (let i = 0; i < productLink.channelTitles.length; i++) {
+          const channelTitle = productLink.channelTitles[i];
+          for (let j = 0; j < salesChannelList.length; j++) {
+            const salesChannelItem = salesChannelList[j];
+            if (channelTitle === salesChannelItem.title) {
+              channelDOM += `<a class="pe-talc-channel-item" href="${productLink.channelUrls[i]}" target="_blank" rel="nofollow" role="link" aria-label="${salesChannelItem.title} channel url">
+                              <img class="img-fluid lazyload" src="${salesChannelItem.image}" aria-label="${salesChannelItem.title} image" alt="This is a ${salesChannelItem.title} image">
+                            </a>`;
+            }
+          }
+        }
+      }
+      return channelDOM;
+    }
+
+    // 为每个产品项添加点击事件
+    function setProductClick() {
+      const productItems = document.querySelectorAll('.pe-talc-product-item');
+      productItems.forEach((item) => {
+        item.addEventListener('click', function (event) {
+          showChannel(event, this);
+        });
+      });
+    }
+    // 打开弹窗
+    function openModal(skuList) {
+      // 设置点击事件
+      setProductClick();
+      document.querySelector('#pe-talc-channel-modal').style.display = 'block';
+      // 如果sku只有一个, 则默认点击第一个产品
+      if (skuList.length === 1) {
+        const productItem = document.querySelector('.pe-talc-product-item');
+        if(productItem) {
+          showChannel(event, productItem);
+        }
+      }
+    }
+
+    // 关闭弹窗
+    function closeModal(event) {
+      event.stopPropagation();
+      // 隐藏弹窗
+      document.querySelector('#pe-talc-channel-modal').style.display = 'none';
+      // 隐藏渠道模块展示
+      document.querySelector('#pe-talc-channel-box').style.display = 'none';
+      // 清空弹窗渠道列表内容
+      document.getElementById('pe-talc-channel-area').innerHTML = '';
+      // 清空弹窗产品列表内容
+      document.getElementById('pe-talc-product-area').innerHTML = '';
+    }
+    // 关闭按钮
+    const closeButton = document.querySelector('.pe-talc-modal-close');
+    closeButton.addEventListener('click', function (event) {
+      closeModal(event);
+    });
+
+    // 弹窗蒙版点击关闭
+    const modalContainer = document.querySelector('.pe-talc-channel-container');
+    modalContainer.addEventListener('click', function (event) {
+      closeModal(event);
+    });
+    /*
+     * 注入全局方法 用于外部调用显示产品列表以及弹窗
+     * @param {Object} data - 弹窗sku数据
+     * @param {string} data.skuName - sku名称
+     * @param {string} data.skuImage - sku图片地址
+     */
+    window.peTalcShareData = {
+      openChannelModal: function (skuList = []) {
+        let skuDOM = '';
+        for (let i = 0; i < skuList.length; i++) {
+          const skuItem = skuList[i];
+          skuDOM += `<div class="pe-talc-product-item" product-name="${skuItem.skuName}" tabindex="0" aria-label="${skuItem.skuName}">
+                      <div class="pe-talc-product-img">
+                        <img loading="lazy" src="${skuItem.skuImage}" alt="">
+                      </div>
+                      <h3 class="pe-talc-product-name">${skuItem.skuName}</h3>
+                    </div>`;
+        }
+        document.getElementById('pe-talc-product-area').innerHTML = skuDOM;
+        // 打开弹窗
+        openModal(skuList);
+      },
+    };
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Sales Channel Modal",
+  "settings": [
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Model Head 1",
+      "default": "Which model is best for you?"
+    },
+    {
+      "type": "text",
+      "id": "channel_title",
+      "label": "Model Head 2",
+      "default": "Please select the purchasing platform."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "channel",
+      "name": "Sales Channel",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Channel logo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Channel name"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Channel logo",
+          "info": "116px x 30px.png recommended"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

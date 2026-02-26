@@ -1,0 +1,61 @@
+
+<!-- /templates/page.contact.liquid -->
+<link rel="stylesheet" href="{{ 'company-index.css' | asset_url }}">
+
+<main role="main" class="main-content page-home font-title" id="root">
+    
+  <section class="bg-white relative z-surface flex justify-center items-center">
+    <div class="z-raised text-center text-white absolute z-10" style="margin-top: -1%;">
+      <h2 class="headline section-title text-h2 md:text-h1 tracking-tighter">{{ page.title }}</h2>
+    </div>
+    <div class="container-figure controller w-full as-bg-surface">
+      <figure class="figure picture-wrap controller">
+        <picture class="picture img-wrap">
+          <source 
+            data-srcset="{{ 'event-about.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-about@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(max-width: 600px)">
+          <source 
+            data-srcset="{{ 'event-about.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-about@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source 
+            data-srcset="{{ 'event-about.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-about@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload"
+            data-srcset="{{ 'event-about.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-about@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <section style="padding-bottom: 58px" class="w-full text-accents font-header bg-white">
+    <div class='container-footer px-sm pt-lg-double'>
+      <div class="flex flex-wrap justify-center absolute">
+          <ul class="list-reset options-wrapper text-overline w-full mt-lg">
+              <li class="whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-transparent text-accents-light">
+                  <a href='/pages/service-warranty' class='link-reset'>Service & Warranty</a>
+              </li>
+              <li class="whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-transparent text-accents-light">
+                  <a href='/pages/privacy-policy' class='link-reset'>Privacy Policy</a>
+              </li>
+              <li class="whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-transparent text-accents-light">
+                  <a href='/pages/user-agreement' class='link-reset'>User Agreement</a>
+              </li>
+              <li class="whitespace-no-wrap mb-gutter pl-lg leading-none company-border text-accents-light">
+                  <a href='/pages/compliance' class='link-reset'>Compliance</a>
+              </li>
+          </ul>
+      </div>
+      <div style="padding-left: 33%;" class="pt-sm text-h5">
+        <h2 class=" tracking-fast hidden">{{ page.title }}</h2>
+        <div class="markdown-graph mt-spacing">
+          {{ page.content }}
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  {% assign link = 'Home > Compliance' %}
+  {% include 'footer-snippet' %}
+</main>

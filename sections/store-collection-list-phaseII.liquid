@@ -1,0 +1,98 @@
+{% render 'store-collection-list-phaseII', section: section %}
+{% schema %}
+{
+  "name": "Image banner",
+  "blocks": [
+    {
+      "type": "add_one_item",
+      "name": "Add one item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "pc_image_1",
+          "label": "Image for PC"
+        },
+        {
+          "type": "image_picker",
+          "id": "mb_image_1",
+          "label": "Image for Mobile"
+        },
+        {
+          "type": "text",
+          "id": "title_1",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "desp_1",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "link",
+          "info": "If link is set for image, the whole image becomes clickable"
+        }
+      ]
+    },
+    {
+      "type": "add_two_items",
+      "name": "Add two items",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "pc_image_2_1",
+          "label": "Image for PC"
+        },
+        {
+          "type": "image_picker",
+          "id": "mb_image_2_1",
+          "label": "Image for Mobile"
+        },
+        {
+          "type": "text",
+          "id": "title_2_1",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "desp_2_1",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link_2_1",
+          "label": "link",
+          "info": "If link is set for image, the whole image becomes clickable"
+        },
+        {
+          "type": "image_picker",
+          "id": "pc_image_2_2",
+          "label": "Image for PC"
+        },
+        {
+          "type": "image_picker",
+          "id": "mb_image_2_2",
+          "label": "Image for Mobile"
+        },
+        {
+          "type": "text",
+          "id": "title_2_2",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "desp_2_2",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link_2_2",
+          "label": "link",
+          "info": "If link is set for image, the whole image becomes clickable"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

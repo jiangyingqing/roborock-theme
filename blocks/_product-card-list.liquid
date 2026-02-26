@@ -1,0 +1,518 @@
+{% style %}
+  .ro-product-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .productSwiper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  .productSwiper .swiper-slide {
+    width: auto;
+  }
+
+  @media (min-width: 1441px){
+    .ro-product-card{
+      width:calc(100% / 3) !important;
+    }
+  }
+  @media (max-width: 1440px) and (min-width: 1183px){
+    .ro-product-card{
+      width:100%;
+      max-width:50%;
+    }
+  }
+  
+
+  @media (max-width: 1183px) {
+    .productSwiper {
+      width: 100%;
+      height: max-content;
+      margin-top: 32px;
+      --scale-time:0.3s;
+    }
+    .productSwiper .swiper-wrapper .swiper-slide {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      transform: scale(calc(128 / 272));
+      transition-property: transform;
+      transition-duration: var(--scale-time);
+      transition-timing-function: ease-in-out;
+      padding: 0 !important;
+    }
+    .productSwiper  .swiper-wrapper .swiper-slide.swiper-slide-active,
+    .productSwiper  .swiper-wrapper .swiper-slide.swiper-slide-duplicate-active {
+      transform: scale(1);
+    }
+
+    .ro-product-list.pc-hide{
+      padding:0 calc(50% - 312px);
+    }
+    .productSwiper::after {
+      right: 0;
+    }
+
+    .productSwiper .swiper-backface-hidden .swiper-wrapper .swiper-slide {
+      transform: scale(calc(128 / 272));
+    }
+
+    .size-2 .swiper-slide-duplicate-next img,
+    .size-2 .swiper-slide-duplicate-active img,
+    .size-2 .swiper-slide-prev img,
+    .size-2 .swiper-slide-duplicate-prev img {
+      opacity: 0;
+      /* transition: opacity 0.3s ease-in-out; */
+    }
+    .size-2 .swiper-slide-duplicate-next img,
+    .size-2 .swiper-slide-prev img {
+      transition: opacity 0.3s ease-in-out;
+    }
+    .size-2 .swiper-slide-next img {
+      opacity: 1;
+    }
+
+    /* 右滑动画 */
+    @keyframes rightAnimation {
+      from {
+        transform: translateX(100%);
+      }
+      to {
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes leftAnimation {
+      from {
+        transform: translateX(-30%);
+      }
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    .size-2 .swiper-slide-next .ro-product__image{
+      transform: translateX(100%);
+    }
+    
+    .size-2 .ro-swiper_right{
+      animation: rightAnimation .3s forwards;
+    }
+
+    .size-2 .ro-swiper_left{
+      animation: leftAnimation .3s forwards;
+    }
+
+    .productSwiper .ro-product-card .ro-product__image {
+      width: 272px !important;
+      height: 272px !important;
+      margin: 0;
+    }
+    .productSwiper .ro-product-card .ro-product__image img {
+      width: 100% !important;
+    }
+    .productSwiper .ro-product__content {
+      display: none;
+    }
+    .ro-product-texts .ro-product__content {
+      display: block;
+    }
+    .ro-product-texts .ro-product__image {
+      display: none !important;
+    }
+    .ro-product-texts {
+      position: relative;
+    }
+    .ro-product-texts .ro-product-card {
+      position: absolute !important;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) !important;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+      padding: 26px 0 67px;
+    }
+    .ro-product-texts .ro-product-card:first-of-type {
+      position: relative !important;
+      opacity: 1;
+    }
+
+    /* 翻页样式 */
+    .productSwiper .swiper-pagination-lock {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+    .productSwiper .swiper-pagination-bullet:only-child {
+      display: block !important;
+    }
+    .productSwiper .swiper-pagination {
+      bottom: 22px;
+    }
+    .productSwiper .swiper-pagination-bullet {
+      width: 20px;
+      height: 3px;
+      border-radius: 21px;
+      background-color: var(--main-color);
+      opacity: 0.1;
+    }
+    .productSwiper .swiper-pagination-bullet-active {
+      width: 60px;
+      opacity: 1;
+    }
+  }
+  @media (max-width: 767px) {
+    .productSwiper {
+      margin-top: 48px;
+    }
+  }
+{% endstyle %}
+
+
+<div id="{{ block.id }}" class="ro-product-list pad-hide mob-hide ro_reset">
+  {% content_for 'blocks' %}
+</div>
+<div id="{{ block.id }}" class="ro-product-list pc-hide ro_reset">
+  <div class="swiper productSwiper">
+    <div class="swiper-wrapper">
+      {% for block in block.blocks %}
+        {% render block %}
+      {% endfor %}
+    </div>
+    <div class="ro-product-texts">
+      {% for block in block.blocks %}
+        {% render block %}
+      {% endfor %}
+    </div>
+    <!-- 分页器容器 -->
+    <div class="swiper-pagination"></div>
+  </div>
+</div>
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  $(document).ready(function () {
+    (function () {
+      let $block = $('#{{ block.id }}');
+      function fitTextToWidth() {
+        $('#{{ block.id }} .ro-product__content-title').each(function () {
+          let $el = $(this);
+          let originalFontSize = parseFloat($el.css('font-size')); //获取字体大小
+          let containerWidth = 340; //文本宽度
+
+          // 克隆元素
+          const $clone = $el
+            .clone()
+            .css({
+              visibility: 'hidden', // 隐藏但占据空间
+              position: 'absolute', // 防止影响其他元素布局
+              display: 'block', // 显示元素
+              whiteSpace: 'nowrap', //保证换行
+              fontSize: originalFontSize + 'px', //保证大小字体一致
+              fontWeight: '600', //保证字重一致
+            })
+            .appendTo('body'); // 插入到 DOM 中
+
+          // 获取当前元素实际宽度
+          const textWidth = $clone.prop('scrollWidth');
+
+          // 移除克隆元素
+          $clone.remove();
+          //实际宽度大于文本宽度后，实现缩放
+          if (textWidth > containerWidth)
+            $('#{{ block.id }} .ro-product__content-title').css(
+              'font-size',
+              containerWidth / textWidth  * originalFontSize + 'px'
+            );
+        });
+      }
+
+      //缩放文案
+      fitTextToWidth();
+
+      //删除标签
+      !$("#{{ block.id }} .product-tag").length && $("#{{ block.id }} .ro-product-tag").remove();
+      
+      //判断tip是否超过区域，计算left
+      function changeTooltip(){
+        $("#{{ block.id }}.pc-hide .ro-tooltip-wrapper:visible span").each(function(){
+          let $this = $(this);
+          let offsetLeft = $this.offset().left;
+          let offsetRight = $(window).width() -  $this.offset().left - $this.innerWidth();
+          if(offsetLeft > 24 && offsetRight > 24) return;
+          let left = offsetLeft < 24 ? "calc(50% + (24px - " + offsetLeft + "px))" : "calc(50% + " + offsetRight + 'px' + " - 24px)";
+          let afterLeft = offsetLeft < 24 ? "calc(50% - (24px - " + offsetLeft + "px))" : "calc(50% - " + offsetRight + 'px' + " + 24px)";
+          $this.css("left", left);
+          $this.parent().get()[0].style.setProperty("--after-left", afterLeft);
+        });
+      }
+
+      //移动端使用swiper
+      let productSwiper;
+      function setProductSwiper() {
+        let blockSize = $('#{{ block.id }} .ro-product-card').length / 3;
+        $('#{{ block.id }}.pc-hide .productSwiper').addClass('size-' + blockSize);
+
+        let scaletimer = 0;
+        productSwiper = new Swiper('#{{block.id}} .productSwiper', {
+          slidesPerView: 'auto',
+          spaceBetween: blockSize > 1 ? Math.min(-72 + ($(window).width() - 400) / 2, -24) : 0,
+          centeredSlides: true,
+          loop: blockSize > 1 ? true : false,
+          allowSlidePrev:blockSize < 3 ? false :true,
+          pagination: {
+            el: '.swiper-pagination',
+            // clickable: blockSize == 2 ? true : false,
+            clickable:true
+          },
+          on: {
+            init:function(){
+              //初始化添加 active样式
+              console.log("his.activeIndex", this.activeIndex, this.slides);
+              let $slide = $("#{{block.id}} .swiper-wrapper .swiper-slide");
+              $slide.eq(this.activeIndex).addClass("swiper-slide-active");
+              blockSize == 2 && (
+                $slide.eq(this.activeIndex - 1).addClass("swiper-slide-prev"), 
+                $slide.eq(this.activeIndex + 1).find(".ro-product__image").css("transform","translateX(0)"));
+              changeProductSwiper(this);
+
+              //保证初始化完成后 计算位置
+              setTimeout(changeTooltip, 0);
+
+              this.isInitialized = false;
+               // let $productImg0 = $(this.$el).find(".swiper-slide-prev .ro-product__image");
+          
+          // $productImg0.css("transform","translateX(-100%)");
+            },
+            slideChangeTransitionStart: function () {
+              changeScaleEnd(this);
+              if(!this.slides.length || blockSize !== 2) return;
+              const nextIndex = (this.activeIndex + 1) % this.slides.length;
+
+              //设置next 动画效果，并在动画执行后删除动画
+              let $productImg = $(this.slides[nextIndex]).find(".ro-product__image");
+              
+              $productImg.css("transform","translateX(100%)");
+              $(this.slides[this.activeIndex]).find(".ro-product__image").css("transform","translateX(0)")
+              // $(this.$el).find(".swiper-slide-duplicate-active .ro-product__image").css("transform","translateX(0)");
+              
+            },
+            slideChange: function () {
+              if(!this.slides.length) return;
+              changeProductSwiper(this, true);    
+            },
+            touchMove: function () {
+              this.isInitialized = true;
+            },
+            slideChangeTransitionEnd: function () {
+              if(!this.slides.length || blockSize !== 2) return;
+
+              //下一个幻灯片索引
+              const nextIndex = (this.activeIndex + 1) % this.slides.length;
+
+              //设置next 动画效果，并在动画执行后删除动画
+              let $productImg = $(this.slides[nextIndex]).find(".ro-product__image");
+              $productImg.addClass('ro-swiper_right');
+               // $(this.$el).find(".swiper-slide-prev .ro-product__image").addClass('ro-swiper_left');
+              $productImg.css("transform","translateX(0)");
+              // $(this.$el).find(".swiper-slide .ro-product__image").css("transform","translateX(0)");
+              
+              $productImg.on('animationend', function () {
+                $productImg.removeClass("ro-swiper_right");
+                // $(this.$el).find(".ro-swiper_left").removeClass('ro-swiper_left');
+              });
+              // let $productImg0 = $(this.$el).find(".swiper-slide-prev .ro-product__image");
+          
+          // $productImg0.css("transform","translateX(-100%)");
+               // $(this.$el).find(".swiper-slide-duplicate-active .ro-product__image").css("transform","translateX(0)");
+            },
+            progress: function () {
+              //初始化不执行动画缩放
+              if (!this.slides.length || !this.isInitialized || blockSize < 2) return;
+
+              //获取当前幻灯片 prev幻灯片 屏幕距离
+              let activeClient = this.slides[this.activeIndex].getBoundingClientRect();
+              let prevClient = this.slides[this.activeIndex - 1].getBoundingClientRect();
+
+              //获取当前幻灯片中心位置
+              let activeCenter = activeClient.left + activeClient.width / 2;
+
+              //是否首次滑动
+              if(!this.centreDistance){
+                this.centreDistance = activeClient.left + activeClient.width / 2 - prevClient.left - prevClient.width / 2;
+                this.firstCenter = activeClient.left + activeClient.width / 2;
+              }
+
+
+               // 使用节流封装处理函数
+              if(new Date().getTime() - scaletimer >= 100){
+                //计算缩放比例
+                let maxScale = Math.max(1 - this.centreDistance / 272 * Math.abs(this.firstCenter - activeCenter ) / 144 * 0.5, 128 / 272);
+                let minScale =  Math.min( 128 / 272 + this.centreDistance / 272 * Math.abs(this.firstCenter - activeCenter) / 144 * 0.5,1);
+  
+                //设置变化时间
+                this.$el[0].style.setProperty("--scale-time", "0");
+                
+                //设置当前幻灯片缩小
+                this.slides[this.activeIndex].style.transform = "scale(" + maxScale  + ")";
+
+                //设置上一张/下一章放大
+                if( this.swipeDirection == "next") this.slides[this.activeIndex + 1].style.transform = "scale(" + minScale + ")";
+                else if(this.swipeDirection == "prev") this.slides[this.activeIndex - 1].style.transform = "scale(" + minScale + ")";
+
+                //重置节流时间
+                scaletimer = new Date().getTime();
+              }
+            },
+            transitionEnd: function () {
+              changeScaleEnd(this);
+            //   if(this.currentIndex == this.realIndex){
+            //         $(this.$el).find(".swiper-slide-duplicate-active .ro-product__image").css("transform","translateX(0)");
+            //     $(this.$el).find(".swiper-slide-active .ro-product__image").css("transform","translateX(0)");
+            // $(this.$el).find(".swiper-slide-prev .ro-product__image").css("transform","translateX(-100%)");
+            // $(this.$el).find(".swiper-slide-next .ro-product__image").css("transform","translateX(0)");
+            //   }else{
+            //     this.currentIndex = this.realIndex;
+            //   }
+            },
+          },
+        });
+
+
+
+        
+
+        //swiper 改变
+        function changeProductSwiper(swiper, isChange) {
+          //设置文本显示隐藏
+          const texts = $('#{{ block.id }} .ro-product-texts .ro-product-card');
+          texts.each(function () {
+            $(this).attr('aria-hidden', 'true');
+
+            if(!isChange) return;
+
+            $(this).css('opacity', 0);
+            $(this).css('zIndex', 0);
+            $(this).css('position', 'absolute');
+          });
+
+          let realIndex = Number(swiper.slides[swiper.activeIndex]?.dataset?.swiperSlideIndex) || 0;
+          texts.eq(realIndex).attr('aria-hidden', 'false');
+          texts.eq(realIndex).css('zIndex', 1);
+
+          if(!isChange) return;
+
+          texts.eq(swiper.realIndex).css('opacity', 1);
+          texts.eq(swiper.realIndex).css('position', 'relative');
+          swiper.slides[swiper.activeIndex].focus();
+
+          if(blockSize !== 2 ) return;
+
+
+          //三个并且不为第一个允许滑动
+          // if (blockSize == 3){
+            // swiper.realIndex !== 0 && (swiper.allowSlidePrev = true);
+            // return;
+          // // } 
+          // if(this.currentIndex == this.realIndex)
+          //   $(swiper.$el).find(".swiper-slide .ro-product__image").css("transform","translateX(0)");
+          //   $(swiper.$el).find(".swiper-slide-prev .ro-product__image").css("transform","translateX(-100%)");
+          //   $(swiper.$el).find(".swiper-slide-duplicate-next .ro-product__image").css("transform","translateX(0)");
+          
+    
+          
+
+          //如果两个  当前在第二个 禁用翻页函数
+          // if (swiper.realIndex == 1) {
+          //   $(swiper.pagination.$el.children()).on('click.disableOnce', function (e) {
+          //     e.stopImmediatePropagation(); // 阻止其他事件处理程序
+          //     e.preventDefault();           // 阻止默认行为
+          //     return false;                 // 返回 false 禁止冒泡和默认动作
+          //   });
+          // }
+        }
+
+        //保证动画变换后缩放回到初状态
+        function changeScaleEnd(swiper){
+          if(!swiper.slides.length || blockSize == 1) return;
+
+          //变化最后设置最终状态
+          swiper.$el[0].style.setProperty("--scale-time", "0.3s");
+          swiper.slides.forEach((item, index)=>{
+            //当前幻灯片1 其余幻灯片缩放
+            if(index == swiper.activeIndex) item.style.transform = "scale(" + 1  + ")";
+            else item.style.transform = "scale(" + 128 / 272 + ")";
+
+            //最后一轮混灯片，保证复制幻灯片大小一致
+            let length = swiper.slides.length;
+            let realLength = length / 3;
+            if(swiper.activeIndex + realLength >= length) swiper.slides[swiper.activeIndex % realLength + realLength].style.transform = "scale(" + 1  + ")";
+            if(swiper.activeIndex - realLength < 0) swiper.slides[swiper.activeIndex % realLength + realLength].style.transform = "scale(" + 1  + ")";
+          });
+        }
+
+        //两个的情况
+        blockSize == 2 && $('#{{ block.id }}.pc-hide .swiper-wrapper .swiper-slide').click('click', function () {
+          if($(this).hasClass('swiper-slide-prev')) return;
+          productSwiper.slideNext();
+        });
+
+        
+        //三个的情况
+        blockSize == 3 && $('#{{ block.id }}.pc-hide .swiper-wrapper .swiper-slide').click('click', function () {
+          if(productSwiper.realIndex == 0 && $(this).hasClass('swiper-slide-prev')) return;
+          $(this).hasClass('swiper-slide-prev') && productSwiper.slidePrev();
+          $(this).hasClass('swiper-slide-next') && productSwiper.slideNext();
+        });
+
+      }
+
+      function handleSwiper() { 
+        if (!isPc()) {
+          setProductSwiper();
+          $('#{{ block.id }} .productSwiper').on('productClick', function () {
+            //点击tab 更新对应swiper
+            let state = $("#{{ block.id }}.pc-hide .swiper").hasClass("swiper-backface-hidden");
+            if(!state){
+              productSwiper.update();
+              changeTooltip();
+            }
+            // if (productSwiper.realIndex != 0) productSwiper.slideToLoop(0);
+          });
+        }
+        else $block.eq(1).addClass("pc-hide");
+      }
+
+      handleSwiper();
+
+      // 使用防抖封装处理函数
+      let timer;
+      const debouncedResize = ()=>{
+        clearTimeout(timer);
+        timer = setTimeout(()=>{
+          handleSwiper();
+        }, 100)
+      };
+    
+      // 绑定 resize 事件
+      // $(window).on('resize', debouncedResize);
+    })();
+  });
+</script>
+{% schema %}
+{
+  "name": "首页品类产品列表(最多3个)",
+  "tag": null,
+  "settings": [],
+  "blocks": [{ "type": "_product-card" }],
+  "presets": [
+    {
+      "name": "首页品类产品列表"
+    }
+  ]
+}
+{% endschema %}

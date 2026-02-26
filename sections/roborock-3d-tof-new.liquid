@@ -1,0 +1,618 @@
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<link href="{{ 'tof_new_main.css' | asset_url }}" rel="stylesheet">
+
+{% render 'recommend-product' %}
+
+   <div class="tof_new_product-container">
+    <section class="tof_new_section-system">
+      <div class="tof_new_container-width">
+        <div class="tof_new_title">Автономная система StarSight®</div>
+        <div class="tof_new_section-line">
+          <div class="tof_new_line"></div>
+        </div>
+        <div class="tof_new_ecoration">
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          </svg>
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          </svg>
+
+        </div>
+        <div class="tof_new_subtitle">Что такое автономная система StarSight®?</div>
+        <div class="tof_new_container-width tof_new_des1"><span>Автономная система StarSight® компании Roborock оснащена первым в отрасли твердотельным лидаром с двумя передатчиками и 3D-датчиком времени пролета (ToF).<sup>1</sup></span> Ваш робот-пылесос будет видеть окружающее пространство в детальном трехмерном представлении и легко ориентироваться в нем, объезжая препятствия и заезжая под мебель. Таковы возможности этой автономной системы.</div>
+        <div class="tof_new_container-width tof_new_des1"><span>Благодаря 21 600 точкам датчиков* 3D-сканирования и частоте дискретизации в 21 раз выше, чем у системы на базе лидара LDS <sup>2</sup></span>, она обеспечивает точное позиционирование, построение подробных карт и надежное определение препятствий — и все это при невероятно компактных размерах. Эта инновационная система, открывающая возможности для будущих обновлений и расширения функциональности, устанавливает новый уровень производительности роботов-пылесосов.</div>
+        <div class="tof_new_container-width tof_new_note">* Saros 10R и Saros Z70 используют датчик ToF с разрешением QVGA и 21 600 точками датчиков.</div>
+        {% if section.settings.indexVideo  %}
+        <div class="tof_new_video tof_new_section-video tof_new_contron-active">
+          {% if shop.locale == 'zh-TW' %}
+          <video  muted loop webkit-playsinline="true" poster="{{ 'tof_new_system_video1_poster.jpg' | file_img_url: 'master'}}" playsinline="true">
+            <source src="{{ 'tof_new_system_video1_tw.mp4' | file_url }}" type="video/mp4" />
+          </video>
+          {% else %}
+          <video  muted loop webkit-playsinline="true" poster="{{ 'tof_new_system_video1_poster.jpg' | file_img_url: 'master'}}" playsinline="true">
+            <source src="{{ 'tof_new_system_video1.mp4' | file_url }}" type="video/mp4" />
+          </video>
+          {% endif %}
+          <svg class="tof_new_play" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+            <path d="M52.7061 39.9144L32.9464 54.6963L32.9464 25.1325L52.7061 39.9144Z" fill="white"/>
+          </svg>
+          <svg class="tof_new_pause" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M35 28C35 27.4477 34.5523 27 34 27H31C30.4477 27 30 27.4477 30 28V52C30 52.5523 30.4477 53 31 53H34C34.5523 53 35 52.5523 35 52V28ZM50 28C50 27.4477 49.5523 27 49 27H46C45.4477 27 45 27.4477 45 28V52C45 52.5523 45.4477 53 46 53H49C49.5523 53 50 52.5523 50 52V28Z" fill="white"/>
+          </svg>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    <div class="tof_new_container-width tof_new_section-system-line">
+      <div class="tof_new_line"></div>
+    </div>
+    <section class="tof_new_technologies tof_new_container-fadein-up-list" start="40%">
+      <div class="tof_new_container-width">
+        <div class="tof_new_title tof_new_fadein-up">Новая веха в развитии навигационных технологий</div>
+        <div class="tof_new_img tof_new_fadein-up-list tof_new_EQ-PC">
+          <picture>
+            <source srcset="{{ 'tof_new_technologies.png' | file_img_url: 'master' }}"
+          media="(max-width: 751.98px)" loading="lazy">
+            <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+              src="{{ 'tof_new_technologies.png' | file_img_url: 'master' }}" alt="This is a image">
+          </picture>
+        </div>
+        <div class="tof_new_content">
+          <div class="tof_new_item tof_new_item1 tof_new_fadein-up-list">
+            <div class="tof_new_title">До навигации с лидаром</div>
+            <div class="tof_new_des1">Навигация со случайными столкновениями</div>
+            <div class="tof_new_des2">Навигация по гироскопу</div>
+            <div class="tof_new_des3">Визуальное одновременное позиционирование и построение карты (VSLAM)</div>
+          </div>
+          <div class="tof_new_item tof_new_item2 tof_new_fadein-up-list">
+            <div class="tof_new_title">Система навигации с лидаром PreciSense®</div>
+            <div class="tof_new_des1">В сентябре 2016 года компания Roborock начала массовый выпуск системы навигации с лидаром LDS для роботов-пылесосов, которая стала прорывом в отрасли и обеспечила высокую точность позиционирования и построения карт.</div>
+          </div>
+          <div class="tof_new_item tof_new_item3 tof_new_fadein-up-list">
+            <div class="tof_new_title">Автономная система StarSight®</div>
+            <div class="tof_new_des1">В марте 2024 года компания Roborock анонсировала первый в индустрии твердотельный лидар с двумя передатчиками, использующий технологию 3D-сканирования для непревзойденной точности и создания основы для будущих инноваций.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tof_new_technologies-bg">
+        <source srcset="{{ 'tof_new_section3_bg_m.png' | file_img_url: 'master' }}"
+        media="(max-width: 751.98px)" loading="lazy">
+          <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+            src="{{ 'tof_new_section3_bg.png' | file_img_url: 'master' }}" alt="This is a image">
+        </picture>
+      </div>
+    </section>
+    <div class="tof_new_outer-line">
+      <div class="tof_new_line"></div>
+    </div>
+    <!-- section3 -->
+    <section class="tof_new_advantages">
+      <!-- 渐变背景色 -->
+      <div class="tof_new_experience-bg tof_new_system2-bg">
+        <source srcset="{{ 'tof_new_experience_bg_m.png' | file_img_url: 'master' }}"
+        media="(max-width: 751.98px)" loading="lazy">
+          <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+            src="{{ 'tof_new_experience_bg.png' | file_img_url: 'master' }}" alt="This is a image">
+        </picture>
+      </div>
+      <div class="tof_new_container-width">
+        <div class="tof_new_ecoration">
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          </svg>
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          </svg>
+        </div>
+        <!-- section3 system 2.0 - 图片展示 -->
+        <div class="tof_new_title tof_new_fadein-up">Усовершенствованная автономная система StarSight® 2.0</div>
+        <div class="tof_new_system2-subtitle tof_new_fadein-up">Благодаря передовой технологии обхода препятствий по бокам VertiBeam® робот может легко маневрировать вокруг мебели сложной формы и неровных стен и безупречно выполнять уборку даже при наличии проводов.</div>
+        <!-- <div class="tof_new_line"></div> -->
+        <div class="tof_new_system2-content">
+          <div class="tof_new_system2-item tof_new_fadein-up">
+            <div class="tof_new_item-title">Свободно лежащие провода</div>
+            <picture>
+              <img class="tof_new_item-image"
+                src="{{ 'tof_new_section3_system2_cables.png' | file_img_url: 'master' }}" alt="This is a image">
+            </picture>
+          </div>
+          <div class="tof_new_system2-item tof_new_fadein-up">
+            <div class="tof_new_item-title">Неровные стены и мебель сложной формы</div>
+            <picture>
+              <img class="tof_new_item-image"
+                src="{{ 'tof_new_section3_system2_irregular.png' | file_img_url: 'master' }}" alt="This is a image">
+            </picture>
+          </div>
+        </div>
+        <!-- section3 system -->
+        <div class="tof_new_title tof_new_title-line tof_new_fadein-up">Преимущества StarSight® автономной системы</div>
+        <!-- <div class="tof_new_line"></div> -->
+        {% if section.settings.section3Video  %}
+        <div class="tof_new_box1">
+          <div class="tof_new_title tof_new_fadein-up">Компактный дизайн для большей площади уборки</div>
+          <div class="tof_new_item">
+            <div class="tof_new_video tof_new_fadein-up">
+              <video  muted loop webkit-playsinline="true" playsinline="true">
+                <source src="{{ 'tof_new_advantages1.mp4' | file_url }}" type="video/mp4" />
+              </video>
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+                <path d="M52.7061 39.9144L32.9464 54.6963L32.9464 25.1325L52.7061 39.9144Z" fill="white"/>
+              </svg>
+
+            </div>
+            <div class="tof_new_video tof_new_fadein-up">
+              <video  muted loop webkit-playsinline="true" playsinline="true">
+                <source src="{{ 'tof_new_advantages2.mp4' | file_url }}" type="video/mp4" />
+              </video>
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+                <path d="M52.7061 39.9144L32.9464 54.6963L32.9464 25.1325L52.7061 39.9144Z" fill="white"/>
+              </svg>
+            </div>
+            <div class="tof_new_video tof_new_fadein-up">
+              <video  muted loop webkit-playsinline="true" playsinline="true">
+                <source src="{{ 'tof_new_advantages3.mp4' | file_url }}" type="video/mp4" />
+              </video>
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+                <path d="M52.7061 39.9144L32.9464 54.6963L32.9464 25.1325L52.7061 39.9144Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+        <div class="tof_new_box2">
+          <div class="tof_new_title tof_new_fadein-up">3D-датчик для точного построения карты даже в сложных местах</div>
+          <div class="tof_new_content">
+            <div class="tof_new_item tof_new_fadein-up">
+              <div class="tof_new_img">
+                <picture>
+                  <source srcset="{{ 'tof_new_section4_pic1.jpg' | file_img_url: 'master' }}"
+                media="(max-width: 751.98px)" loading="lazy">
+                  <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+                    src="{{ 'tof_new_section4_pic1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                </picture>
+              </div>
+              <div class="tof_new_text">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 1H14V15" stroke="#FF6535"/>
+                  <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+                </svg>
+                Подвесные шкафы
+              </div>
+            </div>
+            <div class="tof_new_item tof_new_fadein-up">
+              <div class="tof_new_img">
+                <picture>
+                  <source srcset="{{ 'tof_new_section4_pic2.jpg' | file_img_url: 'master' }}"
+                media="(max-width: 751.98px)" loading="lazy">
+                  <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+                    src="{{ 'tof_new_section4_pic2.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                </picture>
+              </div>
+              <div class="tof_new_text">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 1H14V15" stroke="#FF6535"/>
+                  <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+                </svg>
+                Мебель с тонкими ножками
+              </div>
+            </div>
+            <div class="tof_new_item tof_new_fadein-up">
+              <div class="tof_new_img">
+                <picture>
+                  <source srcset="{{ 'tof_new_section4_pic3.jpg' | file_img_url: 'master' }}"
+                media="(max-width: 751.98px)" loading="lazy">
+                  <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+                    src="{{ 'tof_new_section4_pic3.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                </picture>
+              </div>
+              <div class="tof_new_text">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 1H14V15" stroke="#FF6535"/>
+                  <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+                </svg>
+                Зоны под мебелью
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tof_new_box3">
+          <div class="tof_new_title tof_new_fadein-up">Уборка без помех благодаря более точному распознаванию препятствий</div>
+          <div class="tof_new_content">
+            <div class="tof_new_item tof_new_fadein-up">
+              <div class="tof_new_img">
+                <picture>
+                  <source srcset="{{ 'tof_new_section5_pic1.jpg' | file_img_url: 'master' }}"
+                media="(max-width: 751.98px)" loading="lazy">
+                  <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+                    src="{{ 'tof_new_section5_pic1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                </picture>
+              </div>
+              <div class="tof_new_text">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 1H14V15" stroke="#FF6535"/>
+                  <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+                </svg>
+                <span> Мелкие предметы*<sup>*</sup> </span>
+                </div>
+            </div>
+            <div class="tof_new_item tof_new_fadein-up">
+              <div class="tof_new_img">
+                <picture>
+                  <source srcset="{{ 'tof_new_section5_pic2.jpg' | file_img_url: 'master' }}"
+                media="(max-width: 751.98px)" loading="lazy">
+                  <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+                    src="{{ 'tof_new_section5_pic2.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                </picture>
+              </div>
+              <div class="tof_new_text">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 1H14V15" stroke="#FF6535"/>
+                  <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+                </svg>
+                <span> Внезапные препятствия </span>
+                </div>
+            </div>
+            <div class="tof_new_item tof_new_fadein-up">
+              <div class="tof_new_img">
+                <picture>
+                  <source srcset="{{ 'tof_new_section5_pic3.jpg' | file_img_url: 'master' }}"
+                media="(max-width: 751.98px)" loading="lazy">
+                  <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+                    src="{{ 'tof_new_section5_pic3.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                </picture>
+              </div>
+              <div class="tof_new_text">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 1H14V15" stroke="#FF6535"/>
+                  <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+                </svg>
+                <span> Распознавание до 108 типов объектов </span>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tof_new_des tof_new_fadein-up">* В соответствии с результатами внутренних испытаний, выполненных производителем, роботы Saros 10R и Saros Z70 способны обнаруживать и обходить кубики от 2 см в ширину и 2 см в высоту. Фактическая точность зависит от внешних факторов.</div>
+      </div>
+      
+      <!-- 渐变背景色 -->
+      <div class="tof_new_experience-bg tof_new_advantages-bg">
+        <source srcset="{{ 'tof_new_experience_bg_m.png' | file_img_url: 'master' }}"
+        media="(max-width: 751.98px)" loading="lazy">
+          <img class="tof_new_second-main-con-img tof_new_second-main-con-1-img"
+            src="{{ 'tof_new_experience_bg.png' | file_img_url: 'master' }}" alt="This is a image">
+        </picture>
+      </div>
+      
+    </section>
+    <!-- 新增模块 what the experts say -->
+    <div class="tof_new_outer-line">
+      <div class="tof_new_line"></div>
+    </div>
+    <section class="tof_new_experts-container">
+      <div class="tof_new_container-width">
+        <div class="tof_new_ecoration">
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          </svg>
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+            <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          </svg>
+        </div>
+        <h2 class="tof_new_title tof_new_fadein-up">Мнение экспертов</h2>
+        <div class="tof_new_expert-list">
+          <div class="tof_new_expert-item tof_new_fadein-up">
+            <div class="tof_new_ecoration">
+              <svg class="tof_new_expert-item-svg" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+                <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+                <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+                <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+                <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+                <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+                <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+                <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+                <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+                <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+                <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+                <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+              </svg>
+            </div>
+            <div class="tof_new_expert-content">"Новая навигация с датчиком времени пролета работает даже без лидарного купола — теперь робот может заезжать под большее количество предметов мебели. Добавьте к этому мощное приложение, и вы получите самый многофункциональный робот-пылесос из всех, что мне доводилось тестировать."</div>
+            <h3 class="tof_new_expert-name">Trusted Reviews</h3>
+          </div>
+          <div class="tof_new_expert-item tof_new_fadein-up">
+            <div class="tof_new_ecoration">
+              <svg class="tof_new_expert-item-svg" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+                <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+                <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+                <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+                <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+                <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+                <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+                <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+                <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+                <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+                <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+                <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+              </svg>
+            </div>
+            <div class="tof_new_expert-content">"Робот в буквальном смысле видит пучок проводов на полу и объезжает его максимально близко, не запутавшись в них. Он даже отмечает их на карте комнаты — так вы будете знать, какие участки требуют вашего внимания. Вдобавок к вышеперечисленному, это еще и один из самых тонких роботов-пылесосов на рынке — он легко проедет под самой низкой мебелью."</div>
+            <h3 class="tof_new_expert-name">Mrwhosetheboss</h3>
+          </div>
+          <div class="tof_new_expert-item tof_new_fadein-up">
+            <div class="tof_new_ecoration">
+              <svg class="tof_new_expert-item-svg" width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+                <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+                <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+                <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+                <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+                <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+                <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+                <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+                <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+                <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+                <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+                <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+              </svg>
+            </div>
+            <div class="tof_new_expert-content">"Этот робот даже тоньше, чем некоторые роликовые щетки пылесосов. Раньше такое сложно было себе представить."</div>
+            <h3 class="tof_new_expert-name">TechRadar</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- what the experts say END -->
+    <div class="tof_new_outer-line">
+      <div class="tof_new_line"></div>
+    </div>
+    
+    <!-- section4 产品列表, 此處不支持where語法，只能通過if判斷 -->
+    {% if section.blocks.size > 0 %}
+    <div class="tof_new_container-width tof_new_experience">
+      <div class="tof_new_ecoration">
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+      </div>
+      {% for system in section.blocks %}
+        {% if system.type == 'Custom' %}
+        <div class="tof_new_title tof_new_fadein-up">{{ system.settings.system_title }}</div>
+        <div class="tof_new_content">
+          {% for product in section.blocks %}
+            {% if product.type == 'Product' %}
+              {% if product.settings.product_system_title == system.settings.system_title %}
+              <div class="tof_new_item tof_new_fadein-up">
+                <div class="tof_new_img">
+                  <picture>
+                      <source
+                        srcset="{{ product.settings.product_image | img_url: 'master' }}"
+                        media="(max-width: 751.98px)"
+                      >
+                      <img
+                        src="{{ product.settings.product_image | img_url: 'master' }}"
+                        alt="{{ product.settings.image_alt }}"
+                      >
+                  </picture>
+                </div>
+                <div class="tof_new_left">
+                  <div class="tof_new_item-title">{{ product.settings.product_name }}</div>
+                  <a href="{{ product.settings.learn_more_url }}" class="tof_new_item-btn">Подробнее</a>
+                </div>
+              </div>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="tof_new_outer-line">
+      <div class="tof_new_line"></div>
+    </div>
+    <section data-section="57" class="tof_new_section tof_new_notes-container">
+      <p>* Изображения приведены только для наглядности; фактическое изделие может немного отличаться.</p>
+      <p><span>1.</span> В 2024 году компания Roborock официально начала использовать эту технологию, став первой на рынке роботов-пылесосов компанией, внедрившей технологию 3D-датчиков ToF с двумя передатчиками.</p>
+      <p><span>2.</span> В соответствии с результатами внутренних испытаний, выполненных производителем с использованием методов расчета частоты дискретизации лидара.</p>
+    </section>
+
+  </div>
+
+  <div class="tof_new_full_screen_video">
+    <button type="button" class="tof_new_video-close tof_new_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="tof_new_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="tof_new_full_video" role="document">
+      <div class="tof_new_modal-body">
+        <div class="tof_new_embed-responsive tof_new_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="tof_new_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script defer src="{{ 'tof_new_main.js' | asset_url }}"></script>
+
+{% render 'back-to-top' %}
+
+{% include 'ga4-data-layer' %}
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "indexVideo",
+        "label": "Show indexVideo",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "section3Video",
+        "label": "Show section3Video",
+        "default": true
+      }
+    ],
+    "blocks": [
+      {
+        "type": "Custom",
+        "name": "Title Blocks",
+        "settings": [
+          {
+            "type": "text",
+            "id": "system_title",
+            "label": "Title"
+          }
+        ]
+      },
+      {
+        "type": "Product",
+        "name": "Product Item",
+        "settings": [
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Info"
+          },
+          {
+            "type": "text",
+            "id": "product_system_title",
+            "label": "Title Block"
+          },
+          {
+            "type": "url",
+            "id": "learn_more_url",
+            "label": "Learn More URL"
+          },
+          {
+            "type": "header",
+            "content": "Product Image Settings"
+          },
+          {
+            "type": "image_picker",
+            "id": "product_image",
+            "label": "Image URL",
+            "info": "249px x 286px.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "image_alt",
+            "label": "Image Alt",
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

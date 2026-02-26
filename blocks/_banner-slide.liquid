@@ -1,0 +1,600 @@
+<li
+  id="{{ block.id }}"
+  class="slide swiper-slide {{ block.settings.media_type }} {{ block.settings.content_theme }} layout-{{ block.settings.content_layout }}"
+  tabindex="0"
+  {% if block.settings.start_time != blank %}
+    data-start-time="{{ block.settings.start_time }}{{ block.settings.timezone }}"
+  {% endif %}
+  {% if block.settings.end_time != blank %}
+    data-end-time="{{ block.settings.end_time }}{{ block.settings.timezone }}"
+  {% endif %}
+  {% if block.settings.media_type == 'video' %}
+    {% if block.settings.pc_video %}
+      data-pc-video-duration="{{ block.settings.pc_video.duration }}"
+    {% endif %}
+    {% if block.settings.mob_video %}
+      data-mob-video-duration="{{ block.settings.mob_video.duration }}"
+    {% endif %}
+  {% endif %}
+>
+  {% comment %} 整张slide的链接 {% endcomment %}
+  {% if block.settings.slide_link != blank %}
+    <a class="slide-link" href="{{ block.settings.slide_link }}" aria-label="{{ block.settings.title }}"></a>
+  {% endif %}
+
+  <div class="slide-overlay" style="justify-content: {{ block.settings.content_layout }}">
+    <div class="slide-content">
+      <div class="slide-tag">{{ block.settings.tag }}</div>
+      <div class="slide-title">{{ block.settings.title }}</div>
+      <div class="slide-desc">{{ block.settings.desc }}</div>
+      <div class="slide-price">
+        <span class="current">{{ block.settings.current_price }}</span>
+        <span class="original">{{ block.settings.original_price }}</span>
+      </div>
+      {% content_for 'blocks' %}
+    </div>
+    <div class="slide-btns">
+      {% if block.settings.primaryBtnText != blank %}
+        {% render 'link',
+          size: 'xl',
+          theme: block.settings.content_theme,
+          url: block.settings.primaryBtnLink,
+          label: block.settings.primaryBtnText,
+          aria_label: block.settings.primaryBtnAriaLabel
+        %}
+      {% endif %}
+
+      {% if block.settings.subBtnText != blank %}
+        {% if block.settings.primaryBtnText != blank %}
+          {% if block.settings.content_theme == 'white' %}
+            {% assign sub_btn_theme = 'white-text' %}
+          {% else %}
+            {% assign sub_btn_theme = 'text' %}
+          {% endif %}
+        {% else %}
+          {% assign sub_btn_theme = block.settings.content_theme %}
+        {% endif %}
+        {% render 'link',
+          size: 'xl',
+          theme: sub_btn_theme,
+          url: block.settings.subBtnLink,
+          label: block.settings.subBtnText,
+          aria_label: block.settings.subBtnAriaLabel
+        %}
+      {% endif %}
+    </div>
+  </div>
+
+  {% if block.settings.media_type == 'video' %}
+    {% if block.settings.pc_video %}
+      {% assign poster = block.settings.pc_video_poster | image_url %}
+      <template class="pc-video">
+        {{
+          block.settings.pc_video
+          | video_tag:
+            autoplay: true,
+            muted: true,
+            loop: true,
+            poster: poster,
+            playsinline: true,
+            x5-playsinline: true,
+            webkit-playsinline: true,
+            aria-hidden: 'true'
+        }}
+      </template>
+    {% endif %}
+    {% if block.settings.mob_video %}
+      {% assign poster = block.settings.mob_video_poster | image_url %}
+      <template class="mob-video">
+        {{
+          block.settings.mob_video
+          | video_tag:
+            autoplay: true,
+            muted: true,
+            loop: true,
+            poster: poster,
+            playsinline: true,
+            x5-playsinline: true,
+            webkit-playsinline: true,
+            aria-hidden: 'true'
+        }}
+      </template>
+    {% endif %}
+  {% else %}
+    <picture style="height: 100%">
+      <source media="(max-width: 1183px)" srcset="{{ block.settings.mob_image | image_url }}">
+      <img
+        width="auto"
+        height="100%"
+        src="{{ block.settings.pc_image | image_url }}"
+        alt=""
+        loading="lazy"
+      >
+    </picture>
+  {% endif %}
+</li>
+
+{% stylesheet %}
+  .ro_banner .slide {
+    --text-color: var(--main-color);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .ro_banner .slide.white {
+    --text-color: #fff;
+  }
+
+  .ro_banner .slide picture,
+  .ro_banner .slide img,
+  .ro_banner .slide video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .ro_banner .slide .slide-link {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+  }
+
+  .ro_banner .slide .slide-overlay {
+    position: absolute;
+    /* 注：该变量在上级banner容器中定义 */
+    top: var(--slide-overlay-top);
+    width: var(--inner-content-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    transform: translateY(-50%);
+    color: var(--text-color);
+  }
+
+  .ro_banner .slide .slide-overlay .slide-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ro_banner .slide .slide-overlay .slide-content .slide-tag {
+    font-size: var(--tag-font-size);
+    line-height: var(--tag-line-height);
+    /* min-height: var(--tag-line-height); */
+    letter-spacing: calc(var(--tag-font-size) * 0.04);
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  .ro_banner .slide .slide-overlay .slide-content .slide-title {
+    width: 60%;
+    font-size: var(--title-font-size);
+    line-height: var(--title-line-height);
+    letter-spacing: calc(var(--title-font-size) * -0.02);
+    font-weight: 600;
+  }
+
+  .ro_banner .slide .slide-overlay .slide-content .slide-desc {
+    width: 60%;
+    font-size: var(--desc-font-size);
+    line-height: var(--desc-line-height);
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+
+  .ro_banner .slide .slide-overlay .slide-content .slide-price {
+    width: 60%;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .ro_banner .slide .slide-overlay .slide-content .slide-price .original {
+    text-decoration-line: line-through;
+    opacity: 0.8;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  /* 倒计时边距设置，由于通过block引入，目前没想到更好的定制样式方式 */
+  .ro_banner .slide .slide-overlay .slide-content .count-down-timer {
+    margin-top: var(--timer-margin-top);
+  }
+
+  .ro_banner .slide .slide-overlay .slide-btns {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: var(--btns-margin-top);
+  }
+
+  /* pc动画效果 */
+  @media (min-width: 1184px) {
+    .swiper-slide-active .slide-overlay {
+      animation: slideContentFadeIn 0.8s ease-out;
+    }
+
+    @keyframes slideContentFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-30%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  /* 移动\pad端适配 */
+  @media (max-width: 1183px) {
+    .ro_banner .slide .slide-overlay {
+      bottom: 51px;
+      text-align: center;
+      transform: translateY(0);
+    }
+
+    .ro_banner .slide:only-child .slide-overlay {
+      bottom: 24px;
+    }
+
+    .ro_banner .slide .slide-overlay .slide-content {
+      align-items: center;
+    }
+
+    .ro_banner .slide .slide-overlay .slide-btns {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ro_banner .slide .slide-overlay .slide-btns .ro-btn {
+      white-space: nowrap;
+      padding: 10px 24px;
+      font-size: 14px;
+    }
+
+    .ro_banner .slide .slide-overlay .slide-content .slide-title,
+    .ro_banner .slide .slide-overlay .slide-content .slide-desc {
+      width: 100%;
+    }
+
+    .ro_banner .slide .slide-overlay .slide-content .slide-price {
+      width: 100%;
+      font-size: 16px;
+      line-height: 20px;
+      justify-content: center;
+    }
+
+    .ro_banner .slide .slide-overlay .slide-content .slide-price .original {
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    /* 移动端对倒计时样式定制, 这种方式与倒计时组件内部dom结构及class命名耦合，但目前没有更好方式 */
+    .ro_banner .slide .slide-overlay .slide-content .count-down-timer {
+      --val-width: 32px;
+      --val-height: 32px;
+      --val-font-size: 16px;
+      --label-font-size: 12px;
+      --unit-font-size: 11px;
+    }
+  }
+
+  /* 移动端适配 */
+  @media (max-width: 767px) {
+    .ro_banner .slide .slide-overlay .slide-content {
+      gap: 4px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Banner slide",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "展示类型",
+      "options": [
+        {
+          "value": "image",
+          "label": "图片"
+        },
+        {
+          "value": "video",
+          "label": "视频"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "header",
+      "content": "产品图"
+    },
+    {
+      "type": "image_picker",
+      "id": "pc_image",
+      "label": "PC端",
+      "info": "主banner建议为 5120 x 1380，营销banner建议 5120 x 960"
+    },
+    {
+      "type": "image_picker",
+      "id": "mob_image",
+      "label": "移动端",
+      "info": "主banner建议为 1800 x 1200，营销banner建议 1800 x 920"
+    },
+    {
+      "type": "header",
+      "content": "产品视频",
+      "info": "视频时长建议控制在5-15秒内"
+    },
+    {
+      "type": "video",
+      "id": "pc_video",
+      "label": "PC端",
+      "info": "主banner建议为 3840 x 1380，营销banner建议 3840 x 960"
+    },
+    {
+      "type": "image_picker",
+      "id": "pc_video_poster",
+      "label": "PC端封面"
+    },
+    {
+      "type": "video",
+      "id": "mob_video",
+      "label": "移动端",
+      "info": "主banner建议为 1800 x 1200，营销banner建议 1800 x 920"
+    },
+    {
+      "type": "image_picker",
+      "id": "mob_video_poster",
+      "label": "移动端封面"
+    },
+    {
+      "type": "header",
+      "content": "产品信息"
+    },
+    {
+      "type": "select",
+      "id": "content_theme",
+      "label": "文字颜色",
+      "info": "请确保文字颜色与背景图协调，以达到最佳视觉体验",
+      "options": [
+        {
+          "value": "dark",
+          "label": "深色"
+        },
+        {
+          "value": "white",
+          "label": "浅色"
+        }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "select",
+      "id": "content_layout",
+      "label": "内容布局方式",
+      "info": "仅对移动端和Pad端有效",
+      "default": "space-between",
+      "options": [
+        {
+          "value": "start",
+          "label": "整体靠上"
+        },
+        {
+          "value": "end",
+          "label": "整体靠下"
+        },
+        {
+          "value": "space-between",
+          "label": "上下分离"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "产品名称"
+    },
+    {
+      "type": "richtext",
+      "id": "desc",
+      "label": "产品描述"
+    },
+    {
+      "type": "header",
+      "content": "价签"
+    },
+    {
+      "type": "text",
+      "id": "current_price",
+      "label": "现价"
+    },
+    {
+      "type": "text",
+      "id": "original_price",
+      "label": "原价"
+    },
+    {
+      "type": "header",
+      "content": "整张Slide链接"
+    },
+    {
+      "type": "url",
+      "id": "slide_link",
+      "label": "地址",
+      "info": "如果配置了当前链接，整张slide将变为可点击"
+    },
+    {
+      "type": "header",
+      "content": "按钮1"
+    },
+    {
+      "type": "url",
+      "id": "primaryBtnLink",
+      "label": "链接"
+    },
+    {
+      "type": "text",
+      "id": "primaryBtnText",
+      "label": "文本"
+    },
+    {
+      "type": "text",
+      "id": "primaryBtnAriaLabel",
+      "label": "无障碍提示",
+      "info": "为屏幕阅读器提供的按钮描述文本，应简洁明确地说明按钮功能，例如：'Learn more about Saros 10' 或者 'Buy now, Saros 10'。注意不要仅重复按钮文本内容，那样对于无障碍没有意义。"
+    },
+    {
+      "type": "header",
+      "content": "按钮2"
+    },
+    {
+      "type": "url",
+      "id": "subBtnLink",
+      "label": "链接"
+    },
+    {
+      "type": "text",
+      "id": "subBtnText",
+      "label": "文本",
+      "default": "Learn More"
+    },
+    {
+      "type": "text",
+      "id": "subBtnAriaLabel",
+      "label": "无障碍提示",
+      "info": "为屏幕阅读器提供的按钮描述文本，应简洁明确地说明按钮功能，例如：'Learn more about Saros 10' 或者 'Buy now, Saros 10'。注意不要仅重复按钮文本内容，那样对于无障碍没有意义。"
+    },
+    {
+      "type": "header",
+      "content": "展示时间",
+      "info": "日期格式如：2025-03-07 10:00:00"
+    },
+    {
+      "type": "select",
+      "id": "timezone",
+      "label": "时区",
+      "options": [
+        {
+          "value": "-05:00",
+          "label": "UTC-5 美国东部",
+          "group": "北美时区"
+        },
+        {
+          "value": "-06:00",
+          "label": "UTC-6 美国中部(墨)",
+          "group": "北美时区"
+        },
+        {
+          "value": "+00:00",
+          "label": "UTC+0 欧洲西部(葡、英)",
+          "group": "欧洲时区"
+        },
+        {
+          "value": "+01:00",
+          "label": "UTC+1 欧洲中部(德、法、意、西、挪威、丹麦、瑞典、瑞士、波兰、捷克、斯洛伐克)",
+          "group": "欧洲时区"
+        },
+        {
+          "value": "+02:00",
+          "label": "UTC+2 欧洲东部(爱沙尼亚、拉脱维亚、芬兰、立陶宛、罗马尼亚)",
+          "group": "欧洲时区"
+        },
+        {
+          "value": "+09:00",
+          "label": "UTC+9 日本标准时间(日、韩)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+10:00",
+          "label": "UTC+10 澳大利亚东部",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+03:00",
+          "label": "UTC+3 莫斯科时区(土耳其、俄罗斯、沙特阿拉伯)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+08:00",
+          "label": "UTC+8 北京时间(香港、台湾、新加坡、马来西亚、印度尼西亚)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+07:00",
+          "label": "UTC+7 中南半岛(泰国、越南)",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+05:30",
+          "label": "UTC+5:30 印度",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+04:00",
+          "label": "UTC+4 阿联酋",
+          "group": "亚太时区"
+        },
+        {
+          "value": "+05:00",
+          "label": "UTC+5 阿塞拜疆",
+          "group": "亚太时区"
+        }
+      ],
+      "default": "+08:00"
+    },
+    {
+      "type": "text",
+      "id": "start_time",
+      "label": "开始时间"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "结束时间"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "count-down-timer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner slide",
+      "blocks": [
+        {
+          "type": "count-down-timer",
+          "settings": {
+            "theme": "dark",
+            "size": "small",
+            "show_unit": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

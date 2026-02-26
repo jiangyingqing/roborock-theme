@@ -1,0 +1,972 @@
+<style>
+  .tenth-anniversary-send-milestones .m {
+    display: none;
+  }
+  .tenth-anniversary-send-milestones {
+    width: 100%;
+    padding-top: 100px;
+    background-color: #fafafa;
+    height: 1080px;
+    overflow: hidden;
+    position: relative;
+  }
+  .tenth-anniversary-send-milestones .title {
+    font-family: ProximaNova-Semibold;
+    font-size: 50px;
+    line-height: 1;
+    color: #000000;
+    padding-left:14.58%;
+    margin-bottom: 70px;
+  }
+  .tenth-anniversary-send-milestones .des{
+    position: absolute;
+    font-family:ProximaNova-Regular;
+    color: #898989;
+    font-size: 14px;
+    line-height: 16.8px;
+    text-align: left;
+    bottom:56px;
+    left:9.94%;
+  }
+  .tenth-anniversary-send-milestones .content .content-top {
+    padding: 0 110px 32px 170px;
+    display: flex;
+    align-items: end;
+    {% comment %} margin-top: -20.4%; {% endcomment %}
+    position: relative;
+    justify-content: space-between;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .year2021{
+    display: flex;
+  }
+  .tenth-anniversary-send-milestones .content .content-top:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.1);
+    left: 0;
+    z-index: 1;
+    bottom: 18.8%;
+    width: 200%;
+    margin-left: -50%;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2017:hover .content-top-item-top-line:before,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2020:hover .content-top-item-top-line:before,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2022:hover .content-top-item-top-line:before,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2024:hover .content-top-item-top-line:before {
+    animation:gradation-an  1s forwards	 ;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2019:hover .content-top-item-top-line:before,
+ 
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2023:hover .content-top-item-top-line:before
+ {
+    animation:gradation-an  1s forwards	 ;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .year2021:hover .content-top-item-top-line:before{
+    animation:gradation-an  1s forwards	 ;
+  
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-Dyad:hover  .tenth-anniversary-send-milestones .content .content-top .content-top-item .content-top-item-top .content-top-item-top-line:before {
+    animation:gradation-an  1s forwards	 ;
+  }
+  @keyframes gradation-an
+  {
+      from {
+        height:0px;
+      }
+      to {
+        height:100%;
+      }
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2019,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2021,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2023
+  {
+    display: flex;
+    flex-direction: column-reverse;
+    {% comment %} transform: translateY(75.6%); {% endcomment %}
+    position: relative;
+    top:292px;
+    z-index: 1;
+    align-self: start;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2019 .content-top-item-img,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2021 .content-top-item-img,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2023 .content-top-item-img{
+    margin-top:20px;
+    margin-left:20px;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2019 .content-top-item-top,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2021 .content-top-item-top,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2023 .content-top-item-top{
+    margin-top:0px !important;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-Dyad .content-top-item-img{
+    margin-top:6px;
+    margin-left:0px;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2023 .content-top-item-img{
+    margin-left:0px;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2021
+  {
+    top:270px;
+    {% comment %} transform: translateY(76.6%); {% endcomment %}
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2023{
+    top:292px;
+    {% comment %} transform: translateY(78%); {% endcomment %}
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product{
+    width: 8%;
+    min-width: 184px;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item .content-top-item-img {
+    width: 7.81%;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item-2017 .content-top-item-img {
+    width: 150px;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item-2020 .content-top-item-img {
+    width: 150px;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item-2022 .content-top-item-img {
+    width: 178px;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item-2024 .content-top-item-img {
+    width: 171px;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item-2019 .content-top-item-img {
+    width: 150px;
+    margin-left:0;
+  }
+
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-Dyad .content-top-item-img{
+    margin-left: 20px !important;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item-2021 .content-top-item-img {
+    width: 150px;
+    margin-left:0;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-Dyad{
+    top:356px;
+    {% comment %} width:163px; {% endcomment %}
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item-2023 .content-top-item-img {
+    width: 162px;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item .content-top-item-img img {
+    width: 100%;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-top-item .content-top-item-top {
+    display: flex;
+    margin-top: 16px;
+    position: relative;
+  }
+  .tenth-anniversary-send-milestones
+    .content
+    .content-top
+    .content-top-item
+    .content-top-item-top
+    .content-top-item-top-line {
+    width: 1px;
+    height: 90%;
+    background-color: rgba(225, 225, 225, 1);
+    top:0;
+    margin-top:5px;
+    {% comment %} overflow: hidden; {% endcomment %}
+    position: absolute;
+  }
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2019 .content-top-item-top-line,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2021 .content-top-item-top-line,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2023 .content-top-item-top-line{
+    bottom:inherit;
+    top:16px;
+  }
+
+
+  .tenth-anniversary-send-milestones
+    .content
+    .content-top
+    .content-top-item
+    .content-top-item-top
+    .content-top-item-top-line:before {
+      content: "";
+      position: absolute;
+      bottom: 0px;
+      width: 3px;
+      left: -1px;
+      height: 0px;
+      background: linear-gradient(to top, rgba(234, 0, 41, 1),rgba(255, 101, 23, 1));
+    }
+
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2019 .content-top-item-top-line:before,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2021 .content-top-item-top-line:before,
+  .tenth-anniversary-send-milestones .content .content-top .content-year-product-2023 .content-top-item-top-line:before{
+    bottom:inherit ;
+    top:0;
+  }
+  .tenth-anniversary-send-milestones
+  .content
+  .content-top
+  .content-top-item
+  .content-top-item-top
+  .content-top-item-top-text{
+    margin-top:0px;
+    width: 156px;
+    margin-left: 20px;
+
+  }
+  .tenth-anniversary-send-milestones
+    .content
+    .content-top
+    .content-top-item
+    .content-top-item-top
+    .content-top-item-top-text
+    div:nth-child(1) {
+    font-family: ProximaNova-Semibold;
+    font-size: 18px;
+    line-height: 24px;
+    color: #000000;
+    margin-bottom: 12px;
+  }
+  .tenth-anniversary-send-milestones
+    .content
+    .content-top
+    .content-top-item
+    .content-top-item-top
+    .content-top-item-top-text
+    div:nth-child(2) {
+    font-family: ProximaNova-Regular;
+    font-size: 14px;
+    line-height: 16px;
+    color: rgba(0, 0, 0, 0.8);
+  }
+  .tenth-anniversary-send-milestones .content-top-item-2019,
+  .tenth-anniversary-send-milestones .content-top-item-2021,
+  .tenth-anniversary-send-milestones .content-top-item-2023{
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .tenth-anniversary-send-milestones .content .year {
+    width: 100%;
+  }
+  .tenth-anniversary-send-milestones .content .year .line {
+    width: 100%;
+    height: 2px;
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+  .tenth-anniversary-send-milestones .content .year .year-number {
+    font-family: ProximaNova-Semibold;
+    font-size: 18px;
+    line-height: 24px;
+    color: #000000;
+    padding: 0 9.4%;
+    display: flex;
+    justify-content: space-between;
+    margin:32px 0;
+    background-color: #fafafa;
+    width: max-content;
+    z-index: 2;
+    position: relative;
+    {% comment %} margin-left: 7%; {% endcomment %}
+  }
+  .tenth-anniversary-send-milestones .content .year .year-number span {
+    padding: 10px;
+    {% comment %} background-color: #fafafa; {% endcomment %}
+  }
+  @media (min-width: 2560px) {
+    .tenth-anniversary-send-milestones .title{
+      padding-left: 22.58% ;
+    }
+  }
+  @media (max-width: 2560px) {
+    .tenth-anniversary-send-milestones .title{
+      padding-left: 22.58% ;
+    }
+  }
+  @media (max-width: 2460px) {
+    .tenth-anniversary-send-milestones .title{
+      padding-left: 20.58% ;
+    }
+  }
+  @media (max-width: 2300px) {
+    .tenth-anniversary-send-milestones .title{
+      padding-left: 18.58% ;
+    }
+  }
+  @media (max-width: 2200px) {
+    .tenth-anniversary-send-milestones .title{
+      padding-left: 16.58% ;
+    }
+  }
+  @media (max-width: 2100px) {
+    .tenth-anniversary-send-milestones .title{
+      padding-left: 15.58% ;
+    }
+  }
+  @media (max-width: 1920px) {
+    .tenth-anniversary-send-milestones .title{
+      padding-left: 14.58% ;
+    }
+  }
+  
+  @media (max-width: 1900px) {
+    .tenth-anniversary-send-milestones .title,
+    .tenth-anniversary-send-milestones .des {
+      zoom: 0.9;
+    }
+    .tenth-anniversary-send-milestones{
+      height:1080px;
+    }
+  }
+  @media (max-width: 1800px) {
+    .tenth-anniversary-send-milestones .title,
+    .tenth-anniversary-send-milestones .des {
+      zoom: 0.86;
+    }
+    .tenth-anniversary-send-milestones{
+      height:1080px;
+    }
+  }
+  @media (max-width: 1700px) {
+    .tenth-anniversary-send-milestones .title,
+    .tenth-anniversary-send-milestones .des {
+      zoom: 0.82;
+    }
+    .tenth-anniversary-send-milestones .content .content-top{
+      scale:0.9;
+      padding: 0 5.83% 32px 5.9%;
+    }
+    .tenth-anniversary-send-milestones{
+      height:1000px;
+    }
+  }
+  @media (max-width: 1600px) {
+    .tenth-anniversary-send-milestones .title,
+    .tenth-anniversary-send-milestones .des {
+      zoom: 0.78;
+    }
+    .tenth-anniversary-send-milestones .content .content-top{
+      scale:0.88;
+      padding: 0 5.83% 32px 3.9%;
+    }
+    .tenth-anniversary-send-milestones{
+      height:980px;
+    }
+  }
+  @media (max-width: 1500px) {
+    .tenth-anniversary-send-milestones .title,
+    .tenth-anniversary-send-milestones .des {
+      zoom: 0.74;
+    }
+    .tenth-anniversary-send-milestones .des{
+      font-size: 16px;
+    }
+    .tenth-anniversary-send-milestones .content .content-top{
+      scale:0.84;
+      padding: 0 5.83% 32px 1.9%;
+    }
+    .tenth-anniversary-send-milestones{
+      height:950px;
+    }
+  }
+  @media (max-width: 1400px) {
+    .tenth-anniversary-send-milestones .title,
+    .tenth-anniversary-send-milestones .des {
+      zoom: 0.74;
+    }
+    .tenth-anniversary-send-milestones .des{
+      font-size: 16px;
+    }
+    .tenth-anniversary-send-milestones .content .content-top{
+      scale:0.8;
+      padding: 0 5.83% 32px 0%;
+      transform: translateX(-3%);
+    }
+    .tenth-anniversary-send-milestones{
+        height:920px;
+    }
+  }
+  @media (max-width: 1300px) {
+    .tenth-anniversary-send-milestones .title,
+    .tenth-anniversary-send-milestones .des {
+      zoom: 0.72;
+    }
+    .tenth-anniversary-send-milestones .des{
+      font-size: 16px;
+    }
+    .tenth-anniversary-send-milestones .content .content-top{
+      scale:0.74;
+      padding: 0 5.83% 32px 0%;
+      transform: translateX(-6%);
+    }
+    .tenth-anniversary-send-milestones{
+      height:890px;
+    }
+  }
+  @media (max-width: 1200px) {
+    .tenth-anniversary-send-milestones .title,
+    .tenth-anniversary-send-milestones .des {
+      zoom: 0.68;
+    }
+    .tenth-anniversary-send-milestones .des{
+      font-size: 16px;
+    }
+    .tenth-anniversary-send-milestones .content .content-top{
+      scale:0.7;
+      padding: 0 5.83% 32px 0%;
+      transform: translateX(-12%);
+    }
+    .tenth-anniversary-send-milestones{
+      height:860px;
+    }
+  }
+
+  @media (max-width: 750px) {
+    .tenth-anniversary-send-milestones .pc {
+      display: none;
+    }
+    .tenth-anniversary-send-milestones .m {
+      display: block;
+    }
+    .tenth-anniversary-send-milestones{
+      padding-top:60px;
+      height:initial;
+    }
+    .tenth-anniversary-send-milestones .title {
+      width: 100%;
+      padding-left:0;
+      text-align: center;
+      font-size:36px;
+      margin-bottom: 50px;
+      padding: 0 11%;
+      zoom: 1;
+
+    }
+    .tenth-anniversary-send-milestones .des{
+      position: relative;
+      bottom:initial;
+      left:initial;
+      width:100%;
+      background-color:#FAFAFA;
+      position: relative;
+      padding:0 20px;
+      padding-bottom:20px;
+      color:#898989;
+      font-family:ProximaNova-Regular;
+      font-size: 14px;
+      line-height: 17px;
+      z-index: 2;
+      zoom: 1;
+    }
+    .tenth-anniversary-send-milestones .content{
+      position: relative;
+    }
+    .tenth-anniversary-send-milestones .content:before{
+      content:'';
+      position: absolute;
+      left:40px;
+      width:1px;
+      height:100%;
+      padding-bottom:174px;
+      background-color:rgba(225, 225, 225, 1);
+      z-index: 1;
+    }
+    .tenth-anniversary-send-milestones .content .box {
+      display:flex;
+    }
+    .tenth-anniversary-send-milestones .content .box .clip{
+      width:100%;
+      clip-path: inset(0 0 0 20px);
+    }
+    .tenth-anniversary-send-milestones .content .box-2024{
+      background-color:#FAFAFA;
+      position: relative;
+      z-index: 2;
+    }
+    .tenth-anniversary-send-milestones .content .box .item-year{
+      font-family: ProximaNova-Semibold;
+      font-size: 16px;
+      line-height: 20px;
+      color: #000000;
+      width: 79px;
+      min-width: 79px;
+      height:45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+      background-color:#FAFAFA;
+    }
+    .tenth-anniversary-send-milestones .content .box .item{
+      margin-left:28px;
+      padding-bottom:50px;
+      max-width: 201px;
+
+    }
+    {% comment %} .tenth-anniversary-send-milestones .content .box .item:hover .gradation:before {
+      animation:gradation-an-m  1s forwards	 ;
+    } {% endcomment %}
+    @keyframes gradation-an-m
+    {
+        from {
+          width:0px;
+        }
+        to {
+          width:80px;
+        }
+    }
+    .tenth-anniversary-send-milestones .content .box .item .gradation{
+      width: 100%;
+      height:1px;
+      background-color: rgba(225, 225, 225, 1);
+      position: relative;
+    }
+    .tenth-anniversary-send-milestones .content .box .item .gradation:before{
+      content:'';
+      position: absolute;
+      left:0;
+      width:0px;
+      height:3px;
+      background: linear-gradient(to right, rgba(234, 0, 41, 1),rgba(255, 101, 23, 1));
+    }
+    .tenth-anniversary-send-milestones .content .box .item .name{
+      font-family: ProximaNova-Semibold;
+      font-size: 16px;
+      line-height: 21px;
+      color: rgba(0, 0, 0, 1);
+      margin-top:12px;
+      margin-bottom:12px;
+    }
+    .tenth-anniversary-send-milestones .content .box .item .des{
+      font-family:ProximaNova-Regular;
+      font-size: 14px;
+      line-height: 17px;
+      color: rgba(0, 0, 0, 0.8);
+      max-width: 250px;
+      padding:0px;
+      zoom:1;
+    }
+    .tenth-anniversary-send-milestones .content .box .item .img{
+      width:120px;
+      margin-top:12px;
+    }
+    .tenth-anniversary-send-milestones .content .box .item .img img{
+      width:100%;
+    }
+    .tenth-anniversary-send-milestones .content .box .item .img-2019{
+      width:104px;
+      padding-left:15px;
+
+    }
+    .tenth-anniversary-send-milestones .content .box .item .img-2020{
+      width:129px;
+    }
+    .tenth-anniversary-send-milestones .content .box .item .img-2022{
+      width:125px;
+    }
+    .tenth-anniversary-send-milestones .content .box .item .img-2023{
+      width:100px;
+    }
+    .tenth-anniversary-send-milestones .content .box .item .img-2024{
+      width:124px;
+    }
+    .tenth-anniversary-send-milestones .content .box .item .img-Dyad{
+      width:108px;
+      margin-left: -18px;
+    }
+    .tenth-anniversary-send-milestones .swiper{
+      max-width: 201px;
+      margin:0;
+      overflow: unset;
+    }
+    .tenth-anniversary-send-milestones .swiper  .swiper-slide{
+      max-width: 201px;
+    }
+
+    .tenth-anniversary-send-milestones  .swiper  .swiper-pagination-bullet{
+      background: #D9D9D9;
+      width: 24px !important;
+      height: 3px !important;
+      border-radius: 0% !important;
+    }
+    .tenth-anniversary-send-milestones .swiper  .swiper-pagination-bullet-active{
+      width:24px;
+      height:3px;
+      background: linear-gradient(90deg, #EA0029 0%, #FF6517 100%);
+      border-radius: 0% !important;
+    }
+    .tenth-anniversary-send-milestones .swiper-horizontal>.swiper-pagination-bullets, .swiper-pagination-bullets.swiper-pagination-horizontal{
+      left: 133px;
+      width:inherit;
+    }
+  }
+</style>
+<script src="{{ 'jquery.js' | asset_url }}" type="text/javascript"></script>
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script> 
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'split-type.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+
+
+{% if section.settings.show_section3 %}
+  <div class="tenth-anniversary-send-milestones">
+    <div class="title">{{ section.settings.title }}</div>
+    <div class="des pc">{{ section.settings.des }}</div>
+    <div class="content pc">
+      <div class="year">
+        <div class="content-top">
+            {%- for block in section.blocks -%}
+              {% if block.settings.year and block.settings.year == '2017' %}
+                <div class="content-year-product content-year-product-{{ block.settings.year }}">
+                  <div class="content-top-item content-top-item-{{ block.settings.year }}">
+                    <div class="content-top-item-img">
+                      <img src="{{ block.settings.item_pc_image  | img_url:'master' }}" alt="">
+                    </div>
+                    <div class="content-top-item-top">
+                      <div class="content-top-item-top-line" ></div>
+                      <div class="content-top-item-top-text">
+                        <div>{{ block.settings.name }}</div>
+                        <div>{{ block.settings.item_des }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="year-number">{{ block.settings.year }}</div>
+                </div>
+              {% endif %}
+              {% if block.settings.year and block.settings.year == '2019' %}
+                <div class="content-year-product content-year-product-{{ block.settings.year }}">
+                  <div class="content-top-item content-top-item-{{ block.settings.year }}">
+                    <div class="content-top-item-img">
+                      <img src="{{ block.settings.item_pc_image  | img_url:'master' }}" alt="">
+                    </div>
+                    <div class="content-top-item-top">
+                      <div class="content-top-item-top-line"></div>
+                      <div class="content-top-item-top-text">
+                        <div>{{ block.settings.name }}</div>
+                        <div>{{ block.settings.item_des }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="year-number">{{ block.settings.year }}</div>
+                </div>
+              {% endif %}
+              {% if block.settings.year and block.settings.year == '2020' %}
+                <div class="content-year-product content-year-product-{{ block.settings.year }}"">
+                  <div class="content-top-item content-top-item-{{ block.settings.year }}">
+                    <div class="content-top-item-img">
+                      <img src="{{ block.settings.item_pc_image  | img_url:'master' }}" alt="">
+                    </div>
+                    <div class="content-top-item-top">
+                      <div class="content-top-item-top-line"></div>
+                      <div class="content-top-item-top-text">
+                        <div>{{ block.settings.name }}</div>
+                        <div>{{ block.settings.item_des }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="year-number">{{ block.settings.year }}</div>
+                </div>
+              {% endif %}
+            {%- endfor -%}
+            <div class="year2021">
+              {%- for block in section.blocks  -%}
+                {% if block.settings.year and block.settings.year == '2021' and block.settings.name == 'S7' %}
+                  <div class="content-year-product content-year-product-{{ block.settings.year }}">
+                      <div class="content-top-item content-top-item-{{ block.settings.year }}">
+                              <div class="content-top-item-img">
+                                <img src="{{ block.settings.item_pc_image  | img_url:'master' }}" alt="">
+                              </div>
+                              <div class="content-top-item-top">
+                                <div class="content-top-item-top-line"></div>
+                                <div class="content-top-item-top-text">
+                                  <div>{{ block.settings.name }}</div>
+                                  <div>{{ block.settings.item_des }}</div>
+                                </div>
+                              </div>
+                      </div>
+                      <div class="year-number">{{ block.settings.year }}</div>
+                  </div>
+                {% endif %}
+                {% if block.settings.year and block.settings.year == '2021' and block.settings.name != 'S7' %}
+                  <div class="content-year-product content-year-product-{{ block.settings.year }} content-year-product-{{ block.settings.name }}">
+                      <div class="content-top-item content-top-item-{{ block.settings.year }}">
+                        <div class="content-top-item-img">
+                          <img src="{{ block.settings.item_pc_image  | img_url:'master' }}" alt="">
+                        </div>
+                        <div class="content-top-item-top">
+                                {% comment %} <div class="content-top-item-top-line"></div> {% endcomment %}
+                                <div class="content-top-item-top-text">
+                                  <div>{{ block.settings.name }}</div>
+                                  <div>{{ block.settings.item_des }}</div>
+                                </div>
+                        </div>
+                      </div>
+                      {% comment %} <div class="year-number">{{ block.settings.year }}</div> {% endcomment %}
+                  </div>
+                {% endif %}
+              {%- endfor -%}
+            </div>
+            {%- for block in section.blocks -%}
+              {% if block.settings.year and block.settings.year == '2022' %}
+                <div class="content-year-product content-year-product-{{ block.settings.year }}"">
+                  <div class="content-top-item content-top-item-{{ block.settings.year }}">
+                    <div class="content-top-item-img">
+                      <img src="{{ block.settings.item_pc_image  | img_url:'master' }}" alt="">
+                    </div>
+                    <div class="content-top-item-top">
+                      <div class="content-top-item-top-line"></div>
+                      <div class="content-top-item-top-text">
+                        <div>{{ block.settings.name }}</div>
+                        <div>{{ block.settings.item_des }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="year-number">{{ block.settings.year }}</div>
+                </div>
+              {% endif %}
+              {% if block.settings.year and block.settings.year == '2023' %}
+                <div class="content-year-product content-year-product-{{ block.settings.year }}"">
+                  <div class="content-top-item content-top-item-{{ block.settings.year }}">
+                    <div class="content-top-item-img">
+                      <img src="{{ block.settings.item_pc_image  | img_url:'master' }}" alt="">
+                    </div>
+                    <div class="content-top-item-top">
+                      <div class="content-top-item-top-line"></div>
+                      <div class="content-top-item-top-text">
+                        <div>{{ block.settings.name }}</div>
+                        <div>{{ block.settings.item_des }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="year-number">{{ block.settings.year }}</div>
+                </div>
+              {% endif %}
+              {% if block.settings.year and block.settings.year == '2024' %}
+                <div class="content-year-product content-year-product-{{ block.settings.year }}"">
+                  <div class="content-top-item content-top-item-{{ block.settings.year }}">
+                    <div class="content-top-item-img">
+                      <img src="{{ block.settings.item_pc_image  | img_url:'master' }}" alt="">
+                    </div>
+                    <div class="content-top-item-top">
+                      <div class="content-top-item-top-line"></div>
+                      <div class="content-top-item-top-text">
+                        <div>{{ block.settings.name }}</div>
+                        <div>{{ block.settings.item_des }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="year-number">{{ block.settings.year }}</div>
+                </div>
+              {% endif %}
+            {%- endfor -%}
+        </div>
+      </div>
+    </div>
+    <div class="content m">
+      {%- for block in section.blocks limit:3 -%}
+        {% if block.settings.year and block.settings.year == '2017' %}
+          <div class="box">
+            <div class="item-year">{{ block.settings.year }}</div>
+            <div class="item">
+              <div class="gradation"></div>
+              <div class="name">{{ block.settings.name }}</div>
+              <div class="des">{{ block.settings.item_des }}</div>
+              <div class="img img-{{ block.settings.year }}">
+                <img src="{{ block.settings.item_mob_image  | img_url:'master' }}"  alt="">
+              </div>
+            </div>
+          </div>
+        {% endif %}
+        {% if block.settings.year and block.settings.year == '2019' %}
+          <div class="box">
+            <div class="item-year">{{ block.settings.year }}</div>
+            <div class="item">
+              <div class="gradation"></div>
+              <div class="name">{{ block.settings.name }}</div>
+              <div class="des">{{ block.settings.item_des }}</div>
+              <div class="img">
+                <img src="{{ block.settings.item_mob_image  | img_url:'master' }}"  alt="">
+              </div>
+            </div>
+          </div>
+        {% endif %}
+        {% if block.settings.year and block.settings.year == '2020' %}
+          <div class="box">
+            <div class="item-year">{{ block.settings.year }}</div>
+            <div class="item">
+              <div class="gradation"></div>
+              <div class="name">{{ block.settings.name }}</div>
+              <div class="des">{{ block.settings.item_des }}</div>
+              <div class="img">
+                <img src="{{ block.settings.item_mob_image  | img_url:'master' }}"  alt="">
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {%- endfor -%}
+          <div class="box">
+            <div class="item-year">2021</div>
+            <div class="clip">
+              <div class="swiper">
+                <div class="swiper-wrapper">
+                    {%- for block in section.blocks -%}
+                      {% if block.settings.year and block.settings.year == '2021' and block.settings.name == 'S7' %}
+                        <div class="swiper-slide">
+                              <div class="item">
+                                <div class="gradation"></div>
+                                <div class="name">{{ block.settings.name }}</div>
+                                <div class="des">{{ block.settings.item_des }}</div>
+                                <div class="img">
+                                  <img src="{{ block.settings.item_mob_image  | img_url:'master' }}"  alt="">
+                                </div>
+                              </div>
+                        </div>
+                      {% endif %}
+                      {% if block.settings.year and block.settings.year == '2021' and block.settings.name == 'Dyad' %}
+                            <div class="swiper-slide">
+                              <div class="item">
+                                <div class="gradation"></div>
+                                <div class="name">{{ block.settings.name }}</div>
+                                <div class="des">{{ block.settings.item_des }}</div>
+                                <div class="img img-{{ block.settings.name }}">
+                                  <img src="{{ block.settings.item_mob_image  | img_url:'master' }}"  alt="">
+                                </div>
+                              </div>
+                            </div>
+                      {% endif %}
+                    {%- endfor -%}
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+          </div>
+      {% assign total_products = section.blocks.size %}
+      {% assign start_index = total_products | minus: 3 %}
+      {%- for block in section.blocks offset: start_index limit: 3 -%}
+        {% if block.settings.year and block.settings.year == '2022' %}
+          <div class="box">
+            <div class="item-year">{{ block.settings.year }}</div>
+            <div class="item">
+              <div class="gradation"></div>
+              <div class="name">{{ block.settings.name }}</div>
+              <div class="des">{{ block.settings.item_des }}</div>
+              <div class="img">
+                <img src="{{ block.settings.item_mob_image  | img_url:'master' }}"  alt="">
+              </div>
+            </div>
+          </div>
+        {% endif %}
+        {% if block.settings.year and block.settings.year == '2023' %}
+          <div class="box">
+            <div class="item-year">{{ block.settings.year }}</div>
+            <div class="item">
+              <div class="gradation"></div>
+              <div class="name">{{ block.settings.name }}</div>
+              <div class="des">{{ block.settings.item_des }}</div>
+              <div class="img">
+                <img src="{{ block.settings.item_mob_image  | img_url:'master' }}"  alt="">
+              </div>
+            </div>
+          </div>
+        {% endif %}
+        {% if block.settings.year and block.settings.year == '2024' %}
+          <div class="box box-{{ block.settings.year }}">
+            <div class="item-year">{{ block.settings.year }}</div>
+            <div class="item">
+              <div class="gradation"></div>
+              <div class="name">{{ block.settings.name }}</div>
+              <div class="des">{{ block.settings.item_des }}</div>
+              <div class="img">
+                <img src="{{ block.settings.item_mob_image  | img_url:'master' }}"  alt="">
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {%- endfor -%}
+      <div class="des m">{{ section.settings.des }}</div>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  // 获取页面的宽度 并且判断是pc还是m
+  {% comment %} const ScreenWidth = document.documentElement.clientWidth || window.innerWidth;
+  let isPhone = ScreenWidth < 751 ? true : false; {% endcomment %}
+  
+  $(document).ready(function () {
+    {% comment %} console.log('swiper') {% endcomment %}
+    
+    let mySwiper = new Swiper('.tenth-anniversary-send-milestones .swiper', {
+      autoplay: false,//可选选项，自动滑动
+      spaceBetween:0,
+      pagination: {
+        el: '.tenth-anniversary-send-milestones .swiper-pagination',
+      },
+    })
+  });
+</script>
+
+{% schema %}
+{
+  "name": "tenth Section3",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section3",
+      "label": "tenth Section3",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "des",
+      "label": "Section1 des"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section1 title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "product's item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "product's name"
+        },
+        {
+          "type": "text",
+          "id": "year",
+          "label": "product's year"
+        },
+        {
+          "type": "image_picker",
+          "id": "item_pc_image",
+          "label": "product Item image for pc（size：440*490）"
+        },
+        {
+          "type": "image_picker",
+          "id": "item_mob_image",
+          "label": "product Item image for mobile（size：327*364）"
+        },
+        {
+          "type": "text",
+          "id": "item_des",
+          "label": "product Item des"
+        }
+      ]
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

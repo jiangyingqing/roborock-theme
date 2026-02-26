@@ -1,0 +1,387 @@
+{% if section.settings.show_recommend %}
+    <div class="navigation-recommend" id="navigation-recommend">
+        <div class="recommend-top">
+            <h2 class="recommend-top-title">{{ section.settings.recommend_product_title }}</h2>
+            <a class="recommend-buy-now" href="/pages/authorised-retailers">{{ section.settings.recommend_product_btn }}</a>
+        </div>
+        <div class="recommend-bottom">
+            {% for block in section.blocks %}
+            {% if block.type == 'recommend_product' %}
+            {% if block.settings.product_class_name_prefix != '' %}
+            <div class="{{ block.settings.product_class_name_prefix }}-top-bar-purchase navigation-item">
+                {% else %}
+                <div class="navigation-item">
+                    {% endif %}
+                    <div class="item-left">
+                        <img alt="{{ block.settings.product_name }}" src="{{ block.settings.image | img_url: 'master' }}">
+                        <p class="item-name">{{ block.settings.product_name }}</p>
+                    </div>
+                    <div class="item-right">
+                        {% if block.settings.link1 and block.settings.link1 != '' and block.settings.link_image1 and block.settings.link_image1 != ''%}
+                            <a href="{{ block.settings.link1 }}">
+                                <img alt="store" src="{{ block.settings.link_image1 | img_url: 'master' }}">
+                            </a>
+                        {% endif %}
+                        {% if block.settings.link2 and block.settings.link2 != '' and block.settings.link_image2 and block.settings.link_image2 != ''%}
+                            <a href="{{ block.settings.link2 }}">
+                                <img alt="store" src="{{ block.settings.link_image2 | img_url: 'master' }}">
+                            </a>
+                        {% endif %}
+                        {% if block.settings.link3 and block.settings.link3 != '' and block.settings.link_image3 and block.settings.link_image3 != ''%}
+                            <a href="{{ block.settings.link3 }}">
+                                <img alt="store" src="{{ block.settings.link_image3 | img_url: 'master' }}">
+                            </a>
+                        {% endif %}
+                        {% if block.settings.link4 and block.settings.link4 != '' and block.settings.link_image4 and block.settings.link_image4 != ''%}
+                            <a href="{{ block.settings.link4 }}">
+                                <img alt="store" src="{{ block.settings.link_image4 | img_url: 'master' }}">
+                            </a>
+                        {% endif %}
+                        {% if block.settings.link5 and block.settings.link5 != '' and block.settings.link_image5 and block.settings.link_image5 != ''%}
+                            <a href="{{ block.settings.link5 }}">
+                                <img alt="store" src="{{ block.settings.link_image5 | img_url: 'master' }}">
+                            </a>
+                        {% endif %}
+                        {% if block.settings.link6 and block.settings.link6 != '' and block.settings.link_image6 and block.settings.link_image6 != ''%}
+                            <a href="{{ block.settings.link6 }}">
+                                <img alt="store" src="{{ block.settings.link_image6 | img_url: 'master' }}">
+                            </a>
+                        {% endif %}
+                        {% if block.settings.link7 and block.settings.link7 != '' and block.settings.link_image7 and block.settings.link_image7 != ''%}
+                            <a href="{{ block.settings.link7 }}">
+                                <img alt="store" src="{{ block.settings.link_image7 | img_url: 'master' }}">
+                            </a>
+                        {% endif %}
+                        {% if block.settings.link8 and block.settings.link8 != '' and block.settings.link_image8 and block.settings.link_image8 != ''%}
+                            <a href="{{ block.settings.link8 }}">
+                                <img alt="store" src="{{ block.settings.link_image8 | img_url: 'master' }}">
+                            </a>
+                        {% endif %}
+                        {% if block.settings.link9 and block.settings.link9 != '' and block.settings.link_image9 and block.settings.link_image9 != ''%}
+                            <a href="{{ block.settings.link9 }}">
+                                <img alt="store" src="{{ block.settings.link_image9 | img_url: 'master' }}">
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        <script>
+            const buyNowBtn = document.getElementById('recommend-buy-now'),
+                navigationArea = document.getElementById("navigation-recommend"),
+                recommendTopArea = navigationArea.querySelector(".recommend-top"),
+                recommendBottomArea = navigationArea.querySelector(".recommend-bottom")
+            buyNowBtn.addEventListener("click", e => {
+                if(recommendBottomArea.classList.contains('navigation-active')){
+                    recommendBottomArea.classList.remove('navigation-active')
+                } else {
+                    recommendBottomArea.classList.add('navigation-active')
+                }
+            })
+            document.addEventListener("click", e => {
+                const { top } =  recommendTopArea.getBoundingClientRect(),
+                    { bottom } = recommendBottomArea.getBoundingClientRect();
+                if(e.clientY > bottom || e.clientY < top){
+                    recommendBottomArea.classList.remove('navigation-active')
+                }
+            })
+            window.addEventListener('resize', setHeight)
+            function setHeight(){
+                let img = document.querySelector('.navigation-recommend .recommend-bottom .navigation-item .item-left img')
+                let height = img ? img.offsetHeight : 0;
+                let elements = document.querySelectorAll('.navigation-recommend .recommend-bottom .navigation-item .item-right')
+                for(const element of elements){
+                    element.style.height = height + 'px'
+                }
+            }
+            setHeight()
+            // 兼容 topbar的fixed
+            let topBarHeight = document.getElementById('shopify-section-topbar').offsetHeight
+            document.querySelector('.navigation-recommend').style.top = topBarHeight + 'px'
+            document.querySelector('.site-wrapper').style.marginTop = topBarHeight + 'px'
+
+        </script>
+        <style>
+            /* 覆盖导航栏的定位方式，避免压盖当前组件 */
+            .page-header {
+              position: relative !important;
+            }
+
+            .site-wrapper{
+              margin-top:0
+            }
+          
+            #shopify-section-header-global{
+                position: relative;
+            }
+            #shopify-section-header{
+                position: relative;
+            }
+            #navigation-recommend{
+                --nav-height: 70;
+            }
+            .navigation-recommend button:focus{
+                outline: none;
+            }
+            .navigation-recommend .recommend-bottom::-webkit-scrollbar {
+                /*滚动条整体样式*/
+                width: 8px; /*高宽分别对应横竖滚动条的尺寸*/
+                height: 8px;
+            }
+
+            .navigation-recommend .recommend-bottom::-webkit-scrollbar-thumb {
+                /*滚动条里面小方块*/
+                -webkit-box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6);
+                background: rgba(255, 255, 255, 0.4);
+            }
+
+            .navigation-recommend .recommend-bottom::-webkit-scrollbar-track {
+                /*滚动条里面轨道*/
+                -webkit-box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.3);
+            }
+            .navigation-recommend{
+                width: 100%;
+                position: sticky;
+                top: 0;
+                z-index: 999;
+                height: calc(var(--nav-height) * 1px);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                color: #ffffff;
+                background-color: rgba(27, 27, 31, 0.8);
+                margin-bottom: calc(var(--nav-height) * -1px);
+            }
+            .navigation-recommend .recommend-top{
+                height: calc(var(--nav-height) * 1px);
+                display: flex;
+                justify-content: space-between;
+                font-size: 18px;
+                width: 100%;
+                align-items: center;
+                padding: 0 4%;
+                /*color: rgba(27, 27, 31, 1);*/
+                font-weight: bold;
+            }
+           .navigation-recommend .recommend-top .recommend-top-title{
+              font-size: 18px;
+              font-weight: bold;
+            }
+            .navigation-recommend .recommend-top .recommend-buy-now{
+                background-color: rgba(235, 0, 41, 1);
+                border-radius: 20px;
+                font-size: 14px;
+                border: none;
+                height: 30px;
+                color: #ffffff;
+                padding: 0 15px;
+                display: flex;
+                line-height: 26px;
+            }
+            .navigation-recommend .recommend-bottom{
+                background-color: transparent;
+                display: none;
+                width: 100%;
+                position: absolute;
+                top: calc(var(--nav-height) * 1px);
+                padding: 0 calc(4% + 10px) 10px calc(4% + 10px);
+                max-height: calc(100vh - 150px);
+                overflow-y: auto;
+            }
+            .navigation-recommend .recommend-bottom .navigation-item{
+                flex: 0 0 25%;
+                display: flex;
+                /*flex-direction: column;*/
+                justify-content: center;
+                align-items: center;
+                position: relative;
+                max-height: 250px;
+                padding: 12px 0;
+            }
+            .navigation-recommend .recommend-bottom .navigation-item .item-left .item-name{
+                padding: 5px 0;
+                font-size: 14px;
+                width: 100%;
+                align-self: flex-start;
+                display: flex;
+                justify-content: center;
+                /*color: rgba(27, 27, 31, 1);*/
+                font-weight: bold;
+                /*transform: translateY(-5px);*/
+            }
+            .navigation-recommend .recommend-bottom .navigation-item:nth-child(4n+1):before{
+                width: calc(400% + 20px);
+                height: 1px;
+                background-color: rgba(255, 255, 255, 1);
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -10px;
+                transform: scaleY(0.5);
+            }
+            .navigation-recommend .recommend-bottom .navigation-item .item-left{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                flex: 1 1 40%;
+            }
+            .navigation-recommend .recommend-bottom .navigation-item .item-left img{
+                width: 100%;
+                max-width: 180px;
+            }
+            .navigation-recommend .recommend-bottom .navigation-item .item-left p{
+                font-size: 14px;
+            }
+            .navigation-recommend .recommend-bottom .navigation-item .item-right{
+                display: flex;
+                flex-direction: column;
+                max-height: 80%;
+                flex: 1 1 60%;
+                flex-wrap: wrap;
+                align-content: flex-start;
+                height: 80%;
+            }
+            .navigation-recommend .recommend-bottom .navigation-item .item-right a{
+                flex: 0 1 33.33%;
+                border-bottom: 1px solid rgba(122, 122, 122, 1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 30%;
+                margin-left: 3.33%;
+            }
+            .navigation-recommend .recommend-bottom .navigation-item .item-right a:nth-child(3n+1){
+                border-top: 1px solid rgba(122, 122, 122, 1);
+            }
+            .navigation-recommend .recommend-bottom .navigation-item .item-right a img{
+                width: 100%;
+                max-width: 75px;
+            }
+            .navigation-recommend .recommend-bottom .navigation-item .item-right a:hover img{
+                opacity: 0.8;
+            }
+            .navigation-recommend .navigation-active{
+                display: flex !important;
+                flex-wrap: wrap;
+                background-color: rgba(27, 27, 31, 0.8) !important;
+            }
+
+            /*@media (max-width:1920px) {*/
+            /*    .navigation-recommend .recommend-bottom .navigation-item{*/
+            /*        flex: 0 0 20%;*/
+            /*    }*/
+            /*    .navigation-recommend .recommend-bottom .navigation-item:nth-child(6n+1):before{*/
+            /*        display: none;*/
+            /*    }*/
+            /*    .navigation-recommend .recommend-bottom .navigation-item:nth-child(5n+1):before{*/
+            /*        width: calc(500% + 20px);*/
+            /*        height: 1px;*/
+            /*        background-color: rgba(255, 255, 255, 1);;*/
+            /*        content: "";*/
+            /*        position: absolute;*/
+            /*        transform: translatex(-10px) scaleY(0.5);*/
+            /*        top: 0;*/
+            /*        display: block;*/
+            /*    }*/
+            /*}*/
+
+            @media (max-width:1536px) {
+                #navigation-recommend{
+                    --nav-height: 50;
+                }
+                .navigation-recommend .recommend-top{
+                    font-size: 16px;
+                }
+                .navigation-recommend .recommend-top .recommend-top-title{
+                  font-size: 16px;
+                }
+                .navigation-recommend .recommend-top button{
+                    font-size: 12px;
+                    height: 26px;
+                    transform: scale(0.88);
+                }
+                .navigation-recommend .recommend-bottom{
+                    max-height: calc(100vh - 130px);
+                }
+                /*.navigation-recommend .recommend-bottom .navigation-item{*/
+                /*    flex: 0 0 25%;*/
+                /*}*/
+                /*.navigation-recommend .recommend-bottom .navigation-item:nth-child(5n+1):before{*/
+                /*    display: none;*/
+                /*}*/
+                /*.navigation-recommend .recommend-bottom .navigation-item:nth-child(4n+1):before{*/
+                /*    width: calc(400% + 20px);*/
+                /*    height: 1px;*/
+                /*    background-color: rgba(255, 255, 255, 1);;*/
+                /*    content: "";*/
+                /*    position: absolute;*/
+                /*    transform: translatex(-10px) scaleY(0.5);*/
+                /*    top: 0;*/
+                /*    display: block;*/
+                /*}*/
+            }
+            @media (max-width:1360px) {
+                .navigation-recommend .recommend-bottom .navigation-item{
+                    flex: 0 0 33.33%;
+                }
+                .navigation-recommend .recommend-bottom .navigation-item:nth-child(4n+1):before{
+                    display: none;
+                }
+                .navigation-recommend .recommend-bottom .navigation-item:nth-child(3n+1):before{
+                    width: calc(300% + 20px);
+                    height: 1px;
+                    background-color: rgba(255, 255, 255, 1);;
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: -10px;
+                    transform: scaleY(0.5);
+                    display: block;
+                }
+            }
+            @media (max-width:960px) {
+                .navigation-recommend .recommend-bottom .navigation-item{
+                    flex: 0 0 50%;
+                }
+                .navigation-recommend .recommend-bottom .navigation-item:nth-child(3n+1):before{
+                    display: none;
+                }
+                .navigation-recommend .recommend-bottom .navigation-item:nth-child(2n+1):before{
+                    width: calc(200% + 20px);
+                    height: 1px;
+                    background-color: rgba(255, 255, 255, 1);;
+                    content: "";
+                    position: absolute;
+                    transform: scaleY(0.5);
+                    top: 0;
+                    left: -10px;
+                    display: block;
+                }
+            }
+            @media (max-width:600px) {
+                .navigation-recommend .recommend-bottom .navigation-item{
+                    flex: 0 0 100%;
+                }
+                .navigation-recommend .recommend-bottom .navigation-item:nth-child(2n+1):before{
+                    display: none;
+                }
+                .navigation-recommend .recommend-bottom .navigation-item:nth-child(n+1):before{
+                    width: calc(100% + 20px);
+                    height: 1px;
+                    background-color: rgba(255, 255, 255, 1);;
+                    content: "";
+                    position: absolute;
+                    transform: scaleY(0.5);
+                    top: 0;
+                    left: -10px;
+                    display: block;
+                }
+            }
+        </style>
+{% endif %}

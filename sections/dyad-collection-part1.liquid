@@ -1,0 +1,63 @@
+<section class="overflow-hidden">
+  <div class="position-relative">
+    {% if section.settings.image_link != blank %}
+    <a href="{{ section.settings.image_link }}" class="stretched-link"></a>
+    {% endif %}
+    <div class="position-absolute card-img-overlay p-0">
+      <div class="container h-100">
+        <div class="text-center text-white h-100 row justify-content-center">
+          <h1 class="display-1 font-family-bold font-weight-bold col-12 col-sm-12 align-self-center mb-8 mb-md-7 lh-response">{{ section.settings.title }}</h1>
+        </div>
+      </div>
+    </div>
+    <div>
+      <figure class="img-padding-bottom m-0 d-block">
+        <picture>
+          <source media="(max-width: 751.98px)"
+            sizes="(max-width: 750px) 100vw, 750px"
+            srcset="{{ section.settings.mobile_image | img_url: 'master' }}"
+          >
+          <img alt="{{ section.settings.alt}}" class="lazyload lazypreload w-100" sizes="(max-width: 2880px) 100vw, 2880px" src="{{ isection.settings.desktop_image | img_url: 'master' }}" srcset="{{ section.settings.desktop_image | img_url: 'master' }}">
+        </picture>
+      </figure>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+"name": "Top Banner",
+"settings": [
+  {
+    "type": "header",
+    "content": "First banner"
+  },
+  {
+    "type": "image_picker",
+    "id": "desktop_image",
+    "label": "Image"
+  },
+  {
+    "type": "image_picker",
+    "id": "mobile_image",
+    "label": "Mobile Image"
+  },
+  {
+    "type": "url",
+    "id": "image_link",
+    "label": "Link",
+    "info": "If link is set for image, the whole image becomes clickable."
+  },
+  {
+    "type": "text",
+    "id": "title",
+    "label": "Heading",
+    "default": "Banner title"
+  },
+  {
+    "type": "text",
+    "id": "alt",
+    "label": "Image alt"
+  }
+]
+}
+{% endschema %}

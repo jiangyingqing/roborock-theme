@@ -1,0 +1,226 @@
+{% stylesheet %}
+  .ro-bright__item {
+    position: relative;
+    cursor: pointer;
+    width: 368px !important;
+    height: 460px !important;
+    color: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .ro-bright__item:last-child {
+    margin-right: 0;
+  }
+
+  .ro-bright__content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 240px;
+    padding: 24px;
+    background: linear-gradient(180deg, 
+      rgba(0, 0, 0, 0.56) 0%, 
+      rgba(0, 0, 0, 0.557) 6.67%, 
+      rgba(0, 0, 0, 0.54) 13.33%, 
+      rgba(0, 0, 0, 0.514) 20%, 
+      rgba(0, 0, 0, 0.48) 26.67%, 
+      rgba(0, 0, 0, 0.43) 33.33%, 
+      rgba(0, 0, 0, 0.373) 40%, 
+      rgba(0, 0, 0, 0.314) 46.67%, 
+      rgba(0, 0, 0, 0.247) 53.33%, 
+      rgba(0, 0, 0, 0.184) 60%, 
+      rgba(0, 0, 0, 0.13) 66.67%, 
+      rgba(0, 0, 0, 0.082) 73.33%, 
+      rgba(0, 0, 0, 0.047) 80%, 
+      rgba(0, 0, 0, 0.02) 86.67%, 
+      rgba(0, 0, 0, 0.004) 93.33%, 
+      rgba(0, 0, 0, 0) 100%);
+  }
+
+  .ro-bright__item img,
+  .ro-bright__item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .is-video img{
+    display: none;
+  }
+
+  .ro-bright__item-tip {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #fff;
+  }
+
+  .ro-bright__item-title {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 28px;
+    vertical-align: middle;
+    padding: 4px 0 8px;
+    color: #fff;
+  }
+
+  .ro-bright__item-desc {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #fff;
+  }
+
+  @media (max-width: 1183px){
+    .ro-bright__item {
+      width: 296px;
+      height: 370px;
+    }
+
+    .ro-bright__content {
+      height: 250px;
+      padding: 16px;
+    } 
+
+    .ro-bright__item-title {
+      font-size: 16px; 
+      line-height: 20px;
+    }
+  } 
+
+{% endstylesheet %}
+<li
+  id="{{ block.id }}"
+  class="swiper-slide ro-bright__item"
+  role="listitem"
+  aria-roledescription="slide"
+  tabindex="0"
+>
+  <div class="ro-bright__content">
+    <p class="ro-bright__item-tip">{{ block.settings.sub_title }}</p>
+    <h3 class="ro-bright__item-title">{{ block.settings.title }}</h3>
+    <p class="ro-bright__item-desc">{{ block.settings.description }}</p>
+  </div>
+    {% if block.settings.show_type == 'is-img' %}
+    <img
+      class="{{ block.settings.show_type }}"
+      src="{{block.settings.image | img_url: 'master'}}"
+      alt="{{block.settings.image_alt | default: block.settings.title }}"
+      loading="lazy"
+      width="368"
+      height="460"
+    />
+    {% else %}
+      {{
+        block.settings.video
+        | video_tag:
+          class:block.settings.show_type,
+          autoplay: false,
+          loop: true,
+          muted: true,
+          webkitPlaysinline: true,
+          playsinline: true,
+          type: 'video/mp4',
+          aria-hidden:true
+      }}
+    {% endif %}
+</li>
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  (function () {
+    const $video = $('#{{ block.id }} video:visible');
+    if($video.length == 0) return;
+    
+    // 监听 loadedmetadata 事件
+    $video.on('loadedmetadata', function () {
+      $video[0].currentTime = 0.001;
+    });
+
+    // 手动加载视频
+    $video[0]?.load();
+
+    //PC 绑定是否hover 播放
+    if (isPc())
+      $('#{{ block.id }}').hover(
+        function () {
+          $video[0].play();
+        },
+        function () {
+          $video[0].pause();
+          $video[0].currentTime = 0.001;
+        }
+      );
+  })();
+</script>
+{% schema %}
+{
+  "name": "亮点卡片",
+  "tag": null,
+  "settings": [
+    {
+      "content": "文案",
+      "type": "header"
+    },
+    {
+      "type": "text",
+      "id": "sub_title",
+      "label": "副标题"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "描述"
+    },
+    {
+      "content": "媒体",
+      "type": "header"
+    },
+    {
+      "type": "select",
+      "id": "show_type",
+      "label": "选择展示文件类型",
+      "options": [
+        {
+          "value": "is-img",
+          "label": "图片"
+        },
+        {
+          "value": "is-video",
+          "label": "视频"
+        }
+      ],
+      "default": "is-video",
+      "info": "图片或者视频，默认视频"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "图片",
+      "info": "图片尺寸:368 x 460"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "视频",
+      "info": "视频尺寸:368 x 460.mp4"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "图片/视频alt描述，默认为标题"
+    }
+  ],
+  "presets": [
+    {
+      "name": "亮点卡片"
+    }
+  ]
+}
+{% endschema %}

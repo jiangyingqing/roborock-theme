@@ -1,0 +1,121 @@
+{% layout 'bootstrap' %}
+<!-- /templates/page.contact.liquid -->
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'company-index.css' | asset_url }}">
+<style>
+  html,body{
+    font-size: 16px;
+    background-color:transparent;
+  }
+</style>
+<!--about us页Breadcrumb-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Roborock",   
+    "item": "{{ shop.url }}"   
+  },{
+    "@type": "ListItem",
+    "position": 2,
+    "name": "About Us",  
+    "item": "{{ shop.url }}/pages/about-us"  
+  }]
+}
+</script>
+
+
+<!-- /templates/page.contact.liquid -->
+
+<div class="rte hidden">
+  {{ page.content }}
+</div>
+
+
+<main role="main" class="main-content page-home font-title" id="root">
+    
+  <section class="bg-white relative z-nav2nd flex justify-center items-center">
+    <div class="z-raised text-center text-white absolute z-10 pb-lg">
+      <h1 class="display-4">{{ 'contact.general.About_Us' | t }}</h1>
+    </div>
+    <div class="container-figure controller w-full as-bg-surfase">
+      <figure class="figure picture-wrap controller w-full">
+        <picture class="picture img-wrap">
+          <source 
+            data-srcset="{{ 'event-service-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-service-m@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(max-width: 600px)">
+          <source 
+            data-srcset="{{ 'event-service.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-service@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source 
+            data-srcset="{{ 'event-service.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-service@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload"
+            data-srcset="{{ 'event-service.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-service@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="{{ 'contact.general.About_roborock' | t }}"
+            title="{{ 'contact.general.About_roborock' | t }}">
+        </picture>
+      </figure>
+    </div>
+  </section>
+  <div class="dropdown bg-white sm:hidden block">
+    <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      {{ 'contact.general.About_Us' | t }}
+    </button>
+    <div class="dropdown-menu bg-white p-3" aria-labelledby="dropdownMenuButton">
+      <a href='/pages/about-us' class="as-dropdown-target bg-white link-reset block text-selected py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.About_Us' | t }}</a>
+      <a href='/pages/contact-us' class="as-dropdown-target bg-white link-reset block text-accents py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.Contact_Us' | t }}</a>
+    </div>
+  </div>
+  <!-- <section class="sm:hidden block bg-white z-nav2nd relative">
+    <div class="as-dropdown text-accents py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.About_Us' | t }}
+      <i class="as-dropdown-ico ico inline-block ico-keyboard_arrow_left inline-flex items-center relative ml-xs down"></i>
+    </div>
+    <div class="absolute w-full as-dropdown-box hidden">
+      <a href='/pages/about-us' class="as-dropdown-target bg-white link-reset block text-selected py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.About_Us' | t }}</a>
+      <a href='/pages/contact-us' class="as-dropdown-target bg-white link-reset block text-accents py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.Contact_Us' | t }}</a>
+    </div>
+  </section> -->
+
+  <div class="as-surface z-surface fixed w-full h-full pin-t pin-l hidden"  style="background: rgba(0, 0, 0, .8)"></div>
+
+  <section class="w-full text-accents font-header bg-white">
+    <div class="container py-5 space-responsive">
+      <div class='container-footer px-sm py-0 sm:py-lg-double flex flex-col sm:flex-row'>
+        <div class="flex-wrap justify-center w-1/3 sm:flex hidden">
+          <ul class="list-reset options-wrapper w-full mt-lg">
+            <li class="small whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-border text-accents-light pl-4 mb-4 space-responsive">
+              <a href='/pages/about-us' class='link-reset'>{{ 'contact.general.About_Us' | t }}</a>
+            </li>
+            <li class="small whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-transparent text-accents-light pl-4 mb-4 space-responsive">
+              <a href='/pages/contact-us' class='link-reset'>{{ 'contact.general.Contact_Us' | t }}</a>
+            </li>
+          </ul>
+        </div>
+        <div class="pt-sm text-h5 w-full sm:w-2/3">
+          <div class="markdown-graph mt-spacing">
+            {{ page.content }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  {%- comment -%}
+  {% assign pageLink = '/pages/company' %}
+  {% if shop.locale == 'ko' %}
+    {% assign last = '회사 소개' %}
+  {% elsif shop.locale == 'sl-SI'%}
+    {% assign last = 'O nas' %}
+  {% else %}
+    {% assign last = 'About Us' %}
+  {% endif%}
+  {% include 'footer-snippet' %}
+  {%- endcomment -%}
+</main>
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<!-- <script defer src="{{ 'company-index.js' | asset_url }}"></script> -->

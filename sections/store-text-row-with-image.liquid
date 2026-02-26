@@ -1,0 +1,61 @@
+<section class="after-sale-section bg-white">
+  <div class="container border-bottom pb-5 pb-sm-0">
+    <div class="row justify-content-center py-6 space-responsive">
+      <div class="col-12 col-md-8">
+        <div class="row justify-content-sm-between position-relative">
+          {% for block in section.blocks %}
+          <div class="col-6 col-sm-auto py-4 py-sm-0">
+            <div class="after-sale-icon mx-auto">
+              <figure class="mb-0 embed-responsive embed-responsive-1by1">
+                <picture class="embed-responsive-item">
+                  <img class="img-fluid lazyload" src="{{ block.settings.image | img_url: 'master' }}" 
+                    {% if block.settings.image_alt%}alt="{{ block.settings.image_alt }}"{% endif %}>
+                </picture>
+              </figure>
+            </div>
+            <p class="h6 font-weight-bold text-center pt-2 mt-sm-n2 pt-sm-4">{{ block.settings.title }}</p>
+          </div>
+          {% endfor %}
+          <div class="w-100 border-top absolute-center d-sm-none"></div>
+          <div class="h-100 border-right absolute-center d-sm-none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Text row with image",
+  "blocks": [
+    {
+      "type": "text_row_with_image",
+      "name": "Text row with image",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Text row with image"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "image",
+          "label":     "Image for PC and Mob",
+          "info":      "64px x 64px.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "title",
+          "label":     "Heading",
+          "default":   "Text"
+        },
+        {
+          "type":      "text",
+          "id":        "image_alt",
+          "label":     "Alt",
+          "info":      "Image alt"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

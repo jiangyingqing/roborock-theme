@@ -1,0 +1,123 @@
+{% comment %}
+  The contents of the product.liquid template can be found in /sections/product-template.liquid
+{% endcomment %}
+{% comment %} <link rel="stylesheet" href="{{ 'index.css' | asset_url }}"> {% endcomment %}
+<link rel="stylesheet" href="{{ 'event-index.css' | asset_url }}">
+<main>
+  <section class="bg-white relative z-surface flex justify-center items-center">
+    <div class="z-raised text-center text-white absolute z-10" style="margin-top: -1%;">
+      <h2 class="headline section-title text-h2 md:text-h1 tracking-tighter">News</h2>
+    </div>
+    <div class="container-figure controller w-full as-bg-surface">
+      <figure class="figure picture-wrap controller">
+        <picture class="picture img-wrap">
+          <source 
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(max-width: 600px)">
+          <source 
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source 
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload"
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="container-footer text-accents font-header px-sm py-lg-double">
+    <div class="flex flex-wrap justify-center event-md:justify-between">
+      <div class="bg-white mb-lg" style="width: 480px;">
+        <img class="w-full lazyload"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            data-srcset="{{ 'event-list0.png' | asset_img_url: '1200x' }} 1x, {{ 'event-list0.png' | asset_img_url: '2400x' }} 2x"
+            alt="">
+        <div class="px-gutter py-lg flex flex-col justify-between text-footnotes">
+          <p class="font-medium" style="color: #44B2DC;">Press release</p>
+          <p class="text-accents text-h6 font-header leading-normal mt-sm">Smart and Ease of Use Robot Vacuum</p>
+          <p class="text-accents-light font-medium mt-lg">2018.10.23</p>
+        </div>
+      </div>
+      <div class="bg-white mb-lg" style="width: 480px;">
+        <img class="w-full lazyload"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            data-srcset="{{ 'event-list0.png' | asset_img_url: '1200x' }} 1x, {{ 'event-list0.png' | asset_img_url: '2400x' }} 2x"
+            alt="">
+        <div class="px-gutter py-lg flex flex-col justify-between text-footnotes">
+          <p class="font-medium" style="color: #44B2DC;">Press release</p>
+          <p class="text-accents text-h6 font-header leading-normal mt-sm">Smart and Ease of Use Robot Vacuum Cleaner and contact options you need.</p>
+          <p class="text-accents-light font-medium mt-lg">2018.10.23</p>
+        </div>
+      </div>
+      <div class="bg-white mb-lg" style="width: 480px;">
+        <img class="w-full lazyload"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            data-srcset="{{ 'event-list0.png' | asset_img_url: '1200x' }} 1x, {{ 'event-list0.png' | asset_img_url: '2400x' }} 2x"
+            alt="">
+        <div class="px-gutter py-lg flex flex-col justify-between text-footnotes">
+          <p class="font-medium" style="color: #44B2DC;">Press release</p>
+          <p class="text-accents text-h6 font-header leading-normal mt-sm">Smart and Ease of Use Robot Vacuum Cleaner and contact options you need.</p>
+          <p class="text-accents-light font-medium mt-lg">2018.10.23</p>
+        </div>
+      </div>
+      <div class="bg-white mb-lg" style="width: 480px;">
+        <img class="w-full lazyload"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            data-srcset="{{ 'event-list0.png' | asset_img_url: '1200x' }} 1x, {{ 'event-list0.png' | asset_img_url: '2400x' }} 2x"
+            alt="">
+        <div class="px-gutter py-lg flex flex-col justify-between text-footnotes">
+          <p class="font-medium" style="color: #C89F6C;">Media coverage</p>
+          <p class="text-accents text-h6 font-header leading-normal mt-sm">Smart and Ease of Use Robot Vacuum Cleaner and contact options you need.</p>
+          <p class="text-accents-light font-medium mt-lg">2018.10.23</p>
+        </div>
+      </div>
+      <div class="bg-white mb-lg" style="width: 480px;">
+        <img class="w-full lazyload"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            data-srcset="{{ 'event-list0.png' | asset_img_url: '1200x' }} 1x, {{ 'event-list0.png' | asset_img_url: '2400x' }} 2x"
+            alt="">
+        <div class="px-gutter py-lg flex flex-col justify-between text-footnotes">
+          <p class="font-medium" style="color: #44B2DC;">Press release</p>
+          <p class="text-accents text-h6 font-header leading-normal mt-sm">Smart and Ease of Use Robot Vacuum Cleaner and contact options you need.</p>
+          <p class="text-accents-light font-medium mt-lg">2018.10.23</p>
+        </div>
+      </div>
+      <div class="bg-white mb-lg" style="width: 480px;">
+        <img class="w-full lazyload"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            data-srcset="{{ 'event-list0.png' | asset_img_url: '1200x' }} 1x, {{ 'event-list0.png' | asset_img_url: '2400x' }} 2x"
+            alt="">
+        <div class="px-gutter py-lg flex flex-col justify-between text-footnotes">
+          <p class="font-medium" style="color: #C89F6C;">Media coverage</p>
+          <p class="text-accents text-h6 font-header leading-normal mt-sm">Smart and Ease of Use Robot Vacuum Cleaner and contact options you need.</p>
+          <p class="text-accents-light font-medium mt-lg">2018.10.23</p>
+        </div>
+      </div>
+    </div>
+    <div class="container-footer flex justify-between w-500 my-lg">
+      <div class="w-40 h-40 bg-white flex justify-center items-center rounded-full font-caption text-accents">
+        <
+      </div>
+      <div class='flex items-center font-caption text-accents'>
+        <span>1</span>/<span></span>12</span>
+      </div>
+      <div class="w-40 h-40 bg-white flex justify-center items-center rounded-full font-caption text-accents">
+        >
+      </div>
+    </div>
+  </section>
+
+  {% section "cs" %}
+
+   {% section "footer" %}
+  <section class="container-footer text-accents font-header px-sm" style="margin-top: 93px;">
+    <div class="w-full border-border border-solid border-b-1 flex justify-start">
+      <span class="inline-block leading-loose text-footnotes pb-sm">Home > News</span>
+    </div>
+  </section>
+</main>
+

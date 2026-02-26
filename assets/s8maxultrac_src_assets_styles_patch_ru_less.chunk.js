@@ -1,0 +1,2 @@
+/*! For license information please see s8maxultrac_src_assets_styles_patch_ru_less.chunk.js.LICENSE.txt */
+"use strict";(self.webpackChunkforeign_project=self.webpackChunkforeign_project||[]).push([["src_assets_styles_patch_ru_less"],{"./src/assets/styles/patch_ru.less":function(s,e,t){t.r(e)}}]);

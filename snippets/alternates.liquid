@@ -1,0 +1,44 @@
+{% if page.url %}
+{% assign path = page.url %}
+{% elsif collection.url %}
+{% assign path = collection.url %}
+{% elsif article.url %}
+{% assign path = article.url %}
+{% elsif blog.url %}
+{% assign path = blog.url %}
+{% elsif product.url %}
+{% assign path = product.url %}
+{% else %}
+{% assign path = '/' %}
+{% endif %}
+{% unless blog.url %}
+  {% unless page.handle contains '-redirect-b' or page.handle contains '-redirect-c' %}
+    {% if path != '/pages/patents' %}
+      {% unless page.handle contains 'roborock-s4' %}
+        <link rel="alternate" hreflang="x-default" href="https://global.roborock.com{{ path }}" />
+      {% endunless %}
+      {% unless page.handle contains 'roborock-s4' %}
+        <link rel="alternate" hreflang="en-us" href="https://us.roborock.com{{ path }}" />
+      {% endunless %}
+      <link rel="alternate" hreflang="de" href="https://de.roborock.com{{ path }}" />
+      <link rel="alternate" hreflang="fr" href="https://fr.roborock.com{{ path }}" />
+      <link rel="alternate" hreflang="es" href="https://es.roborock.com{{ path }}" />
+      {% unless page.handle contains 'roborock-e4' or page.handle contains 'roborock-s4' %}
+        <link rel="alternate" hreflang="no" href="https://no.roborock.com{{ path }}" />
+      {% endunless %}
+      {% unless page.handle contains 'roborock-e4' or page.handle contains 'roborock-s4' or page.handle contains 'roborock-h6' %}
+        <link rel="alternate" hreflang="en-ca" href="https://ca.roborock.com{{ path }}" />
+      {% endunless %}
+      {% unless page.handle contains 'roborock-e4' or page.handle contains 'roborock-s4' %}
+        <link rel="alternate" hreflang="sl-SI" href="https://si.roborock.com{{ path }}" />
+      {% endunless %}
+      
+      {% unless page.handle contains 'help-me-choose' or page.handle contains 'roborock-s4' or page.handle contains 'roborock-h6' %}
+        <link rel="alternate" hreflang="ko" href="https://kr.roborock.com{{ path }}" />
+      {% endunless %}
+      {% unless page.handle contains 'help-me-choose' or page.handle contains 'roborock-e4' or page.handle contains 'roborock-s4' or page.handle contains 'roborock-h6' %}
+        <link rel="alternate" hreflang="sv-SE" href="https://se.roborock.com{{ path }}" />
+      {% endunless %}
+    {% endif %}
+  {% endunless %}
+{% endunless %}

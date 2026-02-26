@@ -1,0 +1,11 @@
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    {% if settings.favicon %}
+      {% assign image_size = settings.favicon.width | append:'x' %}
+      "logo": "https:{{ settings.favicon | img_url: image_size }}",
+    {% endif %}
+    "url": "{{ shop.secure_url }}{{ page.url }}"
+  }
+</script>

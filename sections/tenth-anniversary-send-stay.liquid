@@ -1,0 +1,456 @@
+<style>
+    .tenth-anniversary-send-stay {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      background-color: #fff;
+    }
+    .tenth-anniversary-send-stay .m {
+      display: none;
+    }
+    .tenth-anniversary-send-stay .left {
+      margin-top: 160px;
+      margin-left: 14.58%;
+      width: 395px;
+    }
+    .tenth-anniversary-send-stay .left .title {
+      font-family: ProximaNova-Semibold;
+      font-size: 50px;
+      line-height: 1;
+      color: #000000;
+      width: 100%;
+    }
+    .tenth-anniversary-send-stay .left .des {
+      font-family: ProximaNova-Regular;
+      font-size: 20px;
+      line-height: 26px;
+      color: #4b4b4b;
+      width: 100%;
+      margin-top: 24px;
+    }
+    .tenth-anniversary-send-stay .left .form {
+      width: 100%;
+      position: relative;
+      margin-top: 54px;
+    }
+    .tenth-anniversary-send-stay .left .form #Email {
+      padding-bottom: 16px;
+      width: 100%;
+      border: 0;
+      position: relative;
+      border-bottom: 1px solid;
+      border-color: #000000;
+      font-family: ProximaNova-Regular;
+      font-size: 18px;
+      line-height: 1;
+      color: #000000;
+      border-radius: 0 !important;/*強制圓角為0*/
+      -webkit-appearance: none;/*解决iPhone 瀏覽器上的圓角問題，禁用瀏覽器的默認樣式*/
+    }
+
+    .tenth-anniversary-send-stay .left .form #Email::placeholder {
+      font-family: ProximaNova-Regular;
+      color: #ababab;
+      font-size: 18px;
+      line-height: 1px;
+    }
+    .tenth-anniversary-send-stay .left .form .normal,
+    .tenth-anniversary-send-stay .left .form .click,
+    .tenth-anniversary-send-stay .left .form .success{
+      position: absolute;
+      right: 0;
+      top: 0;
+      cursor: pointer;
+    }
+    .tenth-anniversary-send-stay .left .form button{
+      position: absolute;
+      right: -19px;
+      top: 0;
+      cursor: pointer;
+      padding: 0;
+      height: 41px;
+      z-index: 999;
+    }
+    .tenth-anniversary-send-stay .left .form #Email:focus {
+      outline: none !important;
+      border-image: linear-gradient(90deg, #ea0029 0%, #ff6517 100%) 1 !important;
+    }
+    .tenth-anniversary-send-stay .left .privacy {
+      margin-top: 24px;
+      width: 197px;
+      display: flex;
+      justify-content: space-between;
+      font-family: ProximaNova-Regular;
+      color: #000000;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .tenth-anniversary-send-stay .left .privacy a{
+      color: #000000;
+      position: relative;
+    }
+    .tenth-anniversary-send-stay .left .privacy a:before{
+      position: absolute;
+      content: '';
+      width: 100%;
+      bottom: 0;
+      height: 1px;
+      transform: scaleY(0.3);
+      background: #000;
+    }
+    .tenth-anniversary-send-stay .left .click,
+    .tenth-anniversary-send-stay .left .success {
+      display: none;
+    }
+    .tenth-anniversary-send-stay .right {
+      width: 1179px;
+    }
+    .tenth-anniversary-send-stay .right img {
+      width: 100%;
+    }
+    .tenth-anniversary-send-stay .errorTips{
+      position: absolute;
+      left: 0;
+      bottom: -32px;
+      font-size: 14px;
+      line-height: 122.5%;
+      color: #FFFFFF;
+      background-color: #a1a1a1;
+      border-radius: 9px;
+      padding: 5px 15px;
+      z-index: 20;
+      display: none;
+  }
+  .tenth-anniversary-send-stay .errorTips svg{
+      margin-right: 5px;
+  }
+  .tenth-anniversary-send-stay .errorTips:before {
+      content: "";
+      width: 0px;
+      height: 0px;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 5px solid #a1a1a1;
+      position: absolute;
+      top: -5px;
+      left: 20px;
+  }
+  @media (min-width: 2560px) {
+    .tenth-anniversary-send-stay .left{
+      margin-left:22.58%
+    }
+  }
+  @media (max-width: 2560px) {
+    .tenth-anniversary-send-stay .left{
+      margin-left:22.58%
+    }
+  }
+  @media (max-width: 2460px) {
+    .tenth-anniversary-send-stay .left{
+      margin-left:20.58%
+    }
+  }
+  @media (max-width: 2300px) {
+    .tenth-anniversary-send-stay .left{
+      margin-left:18.58%
+    }
+  }
+  @media (max-width: 2200px) {
+    .tenth-anniversary-send-stay .left{
+      margin-left:16.58%
+    }
+  }
+  @media (max-width: 2100px) {
+    .tenth-anniversary-send-stay .left{
+      margin-left:15.58%
+    }
+  }
+  @media (max-width: 1920px) {
+    .tenth-anniversary-send-stay .left{
+      margin-left:14.58%
+    }
+  }
+    @media (max-width: 1900px) {
+      .tenth-anniversary-send-stay {
+        zoom: 0.9;
+      }
+    }
+    @media (max-width: 1800px) {
+      .tenth-anniversary-send-stay {
+        zoom: 0.86;
+      }
+    }
+    @media (max-width: 1700px) {
+      .tenth-anniversary-send-stay {
+        zoom: 0.82;
+      }
+    }
+    @media (max-width: 1600px) {
+      .tenth-anniversary-send-stay {
+        zoom: 0.78;
+      }
+    }
+    @media (max-width: 1500px) {
+      .tenth-anniversary-send-stay {
+        zoom: 0.76;
+      }
+    }
+    @media (max-width: 1400px) {
+      .tenth-anniversary-send-stay {
+        zoom: 0.76;
+      }
+    }
+    @media (max-width: 1300px) {
+      .tenth-anniversary-send-stay {
+        zoom: 0.74;
+      }
+    }
+    @media (max-width: 1200px) {
+      .tenth-anniversary-send-stay {
+        zoom: 0.72;
+      }
+    }
+    @media (max-width: 750px) {
+      .tenth-anniversary-send-stay {
+        zoom: 1;
+        flex-direction: column-reverse;
+      }
+      .tenth-anniversary-send-stay .pc {
+        display: none;
+      }
+      .tenth-anniversary-send-stay .m {
+        display: block;
+      }
+      .tenth-anniversary-send-stay .right {
+        width: 100%;
+      }
+      .tenth-anniversary-send-stay .left {
+        border-top: 1px solid #e1e1e1;
+        padding: 20px;
+        padding-top: 48px;
+        margin-top: 0;
+        margin-left: 0;
+        width: 100%;
+      }
+      .tenth-anniversary-send-stay .left .title {
+        font-size: 36px;
+        line-height: 1;
+        text-align: center;
+      }
+      .tenth-anniversary-send-stay .left .des {
+        font-size: 15px;
+        line-height: 18px;
+        width: 80%;
+      }
+      .tenth-anniversary-send-stay .left .form {
+        width: 100%;
+        margin-top: 32px;
+      }
+      .tenth-anniversary-send-stay .left .form input::placeholder {
+        font-size: 16px;
+      }
+      .tenth-anniversary-send-stay .left .privacy {
+        font-size: 13px;
+        margin-top: 22px;
+        margin-bottom: 80px;
+      }
+    }
+</style>
+<script src="{{ 'jquery.js' | asset_url }}" type="text/javascript"></script>
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+
+{% if section.settings.show_section11 %}
+  <div class="tenth-anniversary-send-stay">
+    <div class="left">
+      {% if section.settings.title and section.settings.title != '' %}
+        <div class="title">{{ section.settings.title }}</div>
+      {% endif %}
+      {% if section.settings.des and section.settings.des != '' %}
+        <div class="des">{{ section.settings.des }}</div>
+      {% endif %}
+      <div class="form" >
+        {% form 'customer' %}
+          {% if page.url %}
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}_{{ page.url }}">
+          {% else %}
+            <input type="hidden" name="contact[tags]" value="home">
+          {% endif %}
+          {% if section.settings.address and section.settings.address != '' %}
+            <input
+              type="text"
+              value="{% if customer %}{{ customer.email }}{% endif %}"
+              name="contact[email]"
+              id="Email"
+              placeholder="{{ section.settings.address }}"
+            >
+          {% endif %}
+          <button
+            id="Subscribe"
+            type="submit"
+            class="btn newsletter__submit btn-pd SubscriptionButtons {{ page.url | replace: '/pages/', '' }}_subscription"
+            aria-label="Subscription now"
+          ></button>
+          <div class="errorTips">
+            <svg width="10" height="11" viewBox="0 0 10 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="5" cy="5.22583" r="4.5" fill="#A1A1A1" stroke="white"/><path d="M2.14258 2.36792L7.96076 8.1861" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="errormsg">This is not a valid email address!</span>
+          </div>
+        {% endform %}
+
+        <div class="normal">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M19.6679 5.54289C20.0584 5.15237 20.6916 5.15237 21.0821 5.54289L29.2071 13.6679C29.5976 14.0584 29.5976 14.6916 29.2071 15.0821L21.0821 23.2071C20.6916 23.5976 20.0584 23.5976 19.6679 23.2071C19.2774 22.8166 19.2774 22.1834 19.6679 21.7929L26.0858 15.375L7.5 15.375C6.94771 15.375 6.5 14.9273 6.5 14.375C6.5 13.8227 6.94771 13.375 7.5 13.375L26.0858 13.375L19.6679 6.95711C19.2774 6.56658 19.2774 5.93342 19.6679 5.54289Z" fill="black" />
+          </svg>
+        </div>
+        <div class="success">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M27 7.5L13.25 21.25L7 15" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+        <div class="click">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M19.6679 5.54289C20.0584 5.15237 20.6916 5.15237 21.0821 5.54289L29.2071 13.6679C29.5976 14.0584 29.5976 14.6916 29.2071 15.0821L21.0821 23.2071C20.6916 23.5976 20.0584 23.5976 19.6679 23.2071C19.2774 22.8166 19.2774 22.1834 19.6679 21.7929L26.0858 15.375L7.5 15.375C6.94772 15.375 6.5 14.9273 6.5 14.375C6.5 13.8227 6.94772 13.375 7.5 13.375L26.0858 13.375L19.6679 6.95711C19.2774 6.56658 19.2774 5.93342 19.6679 5.54289Z" fill="url(#paint0_linear_655_4137)" />
+              <defs>
+                <linearGradient id="paint0_linear_655_4137" x1="29.5" y1="14.375" x2="6.5" y2="14.375" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#EA0029" />
+                  <stop offset="1" stop-color="#FF6517" />
+                </linearGradient>
+              </defs>
+            </svg>
+        </div>
+      </div>
+      <div class="privacy">
+        {% if section.settings.privacy_url and section.settings.privacy_url != '' and section.settings.privacy != '' %}
+          <a href="{{ section.settings.privacy_url }}">{{ section.settings.privacy }}</a>
+        {% endif %}
+        {% if section.settings.agreement_url
+          and section.settings.agreement_url != ''
+          and section.settings.agreement != ''
+        %}
+          <a href="{{ section.settings.agreement_url }}">{{ section.settings.agreement }}</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="right">
+      {% if section.settings.pc_image and section.settings.pc_image != '' %}
+        <img class="pc" src="{{ section.settings.pc_image | img_url: 'master' }}" alt="">
+      {% endif %}
+      {% if section.settings.m_image and section.settings.m_image != '' %}
+        <img class="m" src="{{ section.settings.m_image | img_url: 'master' }}" alt="">
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  $(document).ready(function () {
+    $('.tenth-anniversary-send-stay  .left  #Subscribe').click(() => {
+      $('.tenth-anniversary-send-stay  .left  .normal').hide();
+      $('.tenth-anniversary-send-stay  .left  .click').show();
+      $('.tenth-anniversary-send-stay  .left  .privacy a').css('color', '#7A7A7A');
+
+      // 邮箱提交验证部分
+      let email = document.querySelector('.tenth-anniversary-send-stay #Email');
+      let errEle = document.querySelector('.tenth-anniversary-send-stay .errorTips');
+      let errMsg = document.querySelector('.tenth-anniversary-send-stay .errormsg');
+      let newText=document.createTextNode('This is not a valid email address!');
+      let emptyText=document.createTextNode('Заполните это поле.');
+      let reg = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+      setTimeout(() => {
+          errEle.style.display = 'none';
+      }, 4000);
+      if(email.value == '') {
+          errEle.style.display = 'block';
+          errMsg.innerHTML = '';
+          errMsg.appendChild(emptyText);
+          event.preventDefault();
+          return false;
+      }else if(!reg.test(email.value)) {
+          errEle.style.display = 'block';
+          errMsg.innerHTML = '';
+          errMsg.appendChild(newText);
+          event.preventDefault();
+          return false;
+      };
+      if(reg.test(email.value)) {
+          localStorage.setItem("subscribeWay", "indexLeftBottom");
+          localStorage.setItem("email",email.value);
+          
+      }
+    });
+    if(window.location.search.indexOf('customer') > -1 || (window.location.search !== '' && window.location.hash.indexOf('contact_form') > -1)) {
+      $('.tenth-anniversary-send-stay  .left  .normal').hide();
+      $('.tenth-anniversary-send-stay  .left  .click').hide();
+      $('.tenth-anniversary-send-stay  .left  .success').show();
+      // 给 email 设置值
+
+      let email = document.querySelector('.tenth-anniversary-send-stay #Email');
+      email.value = localStorage.getItem("email");
+    }
+
+  });
+</script>
+
+{% schema %}
+{
+  "name": "tenth show_section11",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section11",
+      "label": "tenth show_section11",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section11 title"
+    },
+    {
+      "type": "text",
+      "id": "des",
+      "label": "Section11 des"
+    },
+    {
+      "type": "image_picker",
+      "id": "pc_image",
+      "label": "（size：1179 × 668）"
+    },
+    {
+      "type": "image_picker",
+      "id": "m_image",
+      "label": " mobile（size：375x 598）"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Section11 address"
+    },
+    {
+      "type": "text",
+      "id": "privacy",
+      "label": "Section11 privacy"
+    },
+    {
+      "type": "text",
+      "id": "agreement",
+      "label": "Section11 agreement"
+    },
+    {
+      "type": "text",
+      "id": "privacy_url",
+      "label": "Section11 privacy_url"
+    },
+    {
+      "type": "text",
+      "id": "agreement_url",
+      "label": "Section11 agreement_url"
+    }
+  ],
+  "blocks": [],
+  "presets": []
+}
+{% endschema %}

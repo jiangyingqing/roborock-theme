@@ -1,0 +1,522 @@
+<style>
+  body {
+    overflow-x: hidden;
+  }
+  .tenth-anniversary-video {
+    width: 100%;
+    position: relative;
+    {% comment %} overflow: hidden; {% endcomment %}
+    {% comment %} height: 100%; {% endcomment %}
+    {% comment %} max-height: calc(100vh - 60px); {% endcomment %}
+  }
+  .tenth-anniversary-video .m {
+    display: none;
+  }
+  .tenth-anniversary-video .smv-video-wrapper {
+    {% comment %} position: relative; {% endcomment %}
+    height: 100%;
+  }
+  .tenth-anniversary-video .smv-video-wrapper .youtube-tip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 16px 32px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-top-right-radius: 16px;
+  }
+  .tenth-anniversary-video .smv-video-wrapper .youtube-tip .text {
+    font-family: ProximaNova-Regular;
+    font-size: 13px;
+    line-height: 1;
+    color: #ffffff;
+  }
+  .tenth-anniversary-video .smv-video-wrapper .youtube-tip .logo {
+    margin-top: 8px;
+    width: 95px;
+  }
+  .tenth-anniversary-video .smv-video-wrapper .youtube-tip .logo svg {
+    width: 100%;
+    pointer-events: none;
+  } 
+  .tenth-anniversary-video .smv-video-wrapper video {
+    width: 100%;
+    height:100% ;
+    {% comment %} max-height: calc(100vh - 60px); {% endcomment %}
+    {% comment %} object-fit: fill; {% endcomment %}
+    display: block;
+  }
+  .tenth-anniversary-video .section-title {
+    top: 50%;
+    margin-left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 80px;
+    line-height: 104px;
+    position: absolute;
+    font-family: ProximaNova-Semibold;
+    z-index: 1;
+  }
+  .tenth-anniversary-video .tip {
+    position: fixed;
+    bottom: 5%;
+    right: 0px;
+    z-index: 9999;
+    width: 199px;
+    padding: 16px 16px 16px 24px;
+    background: linear-gradient(98.29deg, #e47a3c 0%, #d01326 100%);
+    display: flex;
+    justify-content: space-between;
+    border-top-left-radius: 16px;
+    border-bottom-left-radius: 16px;
+  }
+  .tenth-anniversary-video .tip .ifa_text div:nth-child(1) {
+    font-family: ProximaNova-Regular;
+    font-size: 14px;
+    line-height: 14 px;
+    color: #202121;
+  }
+  .tenth-anniversary-video .tip .ifa_text div:nth-child(2) {
+    font-family: ProximaNova-Bold;
+    font-size: 24px;
+    line-height: 24px;
+    color: #202121;
+  }
+  .tenth-anniversary-video .tip .ifa_img {
+    display: flex;
+    align-items: center;
+  }
+  .tenth-anniversary-video .sound {
+    position: absolute;
+    left: 2%;
+    top: 32px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding:10px;
+  }
+
+  .tenth-anniversary-video .sound svg {
+    width: 100%;
+    pointer-events: none;
+  }
+  .tenth-anniversary-video .sound .sound_on {
+    display: none;
+  }
+  @media (min-width: 2180px) {
+    {% comment %} .tenth-anniversary-video .smv-video-wrapper video {
+      margin-top:-10%
+    } {% endcomment %}
+  }
+  @media (max-width: 1900px) {
+    .tenth-anniversary-video .smv-video-wrapper .youtube-tip,
+    .tenth-anniversary-video .tip  {
+      zoom: 0.9;
+    }
+
+  }
+  @media (max-width: 1800px) {
+    .tenth-anniversary-video .smv-video-wrapper .youtube-tip,
+    .tenth-anniversary-video .tip  {
+      zoom: 0.86;
+    }
+    .tenth-anniversary-video .sound{
+      width:40px;
+      height:40px;
+      padding:8px;
+    }
+  }
+  @media (max-width: 1700px) {
+    .tenth-anniversary-video .section-title {
+      font-size: 58px;
+    }
+    .sports-marketing-list .snl-item .snl-item-video .snl-item-video-profession {
+      font-size: 15px;
+    }
+    .tenth-anniversary-video .smv-video-wrapper .youtube-tip,
+    .tenth-anniversary-video .tip  {
+      zoom: 0.82;
+    }
+    .tenth-anniversary-video .sound{
+      width:38px;
+      height:38px;
+      padding:8px;
+
+    }
+  }
+  @media (max-width: 1600px) {
+    .tenth-anniversary-video .section-title {
+      font-size: 46px;
+    }
+    .sports-marketing-list .snl-item .snl-item-video .snl-item-video-profession {
+      font-size: 15px;
+    }
+    .tenth-anniversary-video .smv-video-wrapper .youtube-tip,
+    .tenth-anniversary-video .tip  {
+      zoom: 0.78;
+    }
+    .tenth-anniversary-video .sound{
+      width:36px;
+      height:36px;
+      padding:8px;
+
+    }
+  }
+  @media (max-width: 1500px) {
+    .tenth-anniversary-video .section-title {
+      font-size: 34px;
+    }
+    .sports-marketing-list .snl-item .snl-item-video .snl-item-video-profession {
+      font-size: 14px;
+    }
+    .tenth-anniversary-video .smv-video-wrapper .youtube-tip,
+    .tenth-anniversary-video .tip  {
+      zoom: 0.72;
+    }
+    .tenth-anniversary-video .sound{
+      width:34px;
+      height:34px;
+      padding:8px;
+
+    }
+  }
+  @media (max-width: 1400px) {
+    .tenth-anniversary-video .section-title {
+      font-size: 30px;
+    }
+    .sports-marketing-list .snl-item .snl-item-video .snl-item-video-profession {
+      font-size: 13px;
+    }
+    .tenth-anniversary-video .smv-video-wrapper .youtube-tip,
+    .tenth-anniversary-video .tip  {
+      zoom: 0.68;
+    }
+    .tenth-anniversary-video .sound{
+      width:32px;
+      height:32px;
+      padding:8px;
+
+    }
+  }
+  @media (max-width: 1300px) {
+    .tenth-anniversary-video .section-title {
+      font-size: 26px;
+    }
+    .sports-marketing-list .snl-item .snl-item-video .snl-item-video-profession {
+      font-size: 13px;
+    }
+    .tenth-anniversary-video .smv-video-wrapper .youtube-tip,
+    .tenth-anniversary-video .tip  {
+      zoom: 0.62;
+    }
+    .tenth-anniversary-video .sound{
+      width:30px;
+      height:30px;
+      padding:8px;
+
+    }
+  }
+  @media (max-width: 1200px) {
+    .tenth-anniversary-video .section-title {
+      font-size: 20px;
+    }
+    .sports-marketing-list .snl-item .snl-item-video .snl-item-video-profession {
+      font-size: 12px;
+    }
+    .tenth-anniversary-video .smv-video-wrapper .youtube-tip,
+    .tenth-anniversary-video .tip  {
+      zoom: 0.6;
+    }
+    .tenth-anniversary-video .sound{
+      width:28px;
+      height:28px;
+    }
+  }
+  @media (min-width: 750px) {
+    .tenth-anniversary-video .sound:hover {
+      background-color: rgba(0, 0, 0, 0.65);
+    }
+  }
+  {% comment %} @media screen and (min-width: 300px) and (max-width: 600px) { {% endcomment %}
+  @media screen and (min-width: 750px) and (max-height: 1100px) {
+    .tenth-anniversary-video .tip{ 
+      bottom: 6%;
+    }
+  }
+  @media screen and (min-width: 750px) and (max-height: 900px)  {
+    .tenth-anniversary-video .tip{
+      bottom: 7%;
+    }
+  }
+  @media (max-width: 750px) {
+    .tenth-anniversary-video {
+      margin-top: 0px;
+      overflow: initial;
+      max-height: 100%;
+      overflow-x: hidden;
+    }
+    .tenth-anniversary-video .smv-video-wrapper video {
+    }
+    .tenth-anniversary-video .smv-video-wrapper {
+    
+    }
+    .tenth-anniversary-video .pc {
+      display: none;
+    }
+    .tenth-anniversary-video .m {
+      display: block;
+    }
+    .tenth-anniversary-video .tip {
+      width: 136px;
+      padding: 14px 11px 10px 24px!important;
+      border-top-left-radius: 0px;
+      bottom: 62px;
+      z-index: 99999;
+      border-radius: 16px 0px 0px 16px;
+      zoom:1;
+    }
+    .tenth-anniversary-video .tip .ifa_text {
+      display: flex;
+      flex-direction: column;
+      width: 130%;
+    }
+    .tenth-anniversary-video .tip .ifa_text div:nth-child(1) {
+      font-family: ProximaNova-Regular;
+      font-size: 13px;
+      line-height: 1;
+      color: #202121;
+    }
+    .tenth-anniversary-video .tip .ifa_text div:nth-child(2) {
+      font-family: ProximaNova-Bold;
+      font-size: 16px;
+      line-height: 1;
+      color: #202121;
+      margin-top: 4px;
+    }
+    .tenth-anniversary-video .tip .ifa_img {
+      position: absolute;
+      right: 11px;
+      bottom: 7px;
+    }
+    .tenth-anniversary-video .sound {
+      right: 16px;
+      left:initial;
+      top: 24.25px;
+      z-index: 1;
+      width: 44px;
+      height: 44px;
+    }
+    .tenth-anniversary-video .section-title {
+      width: 100%;
+      text-align: center;
+      font-size: 44px;
+    }
+  }
+</style>
+<script src="{{ 'jquery.js' | asset_url }}" type="text/javascript"></script>
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+
+{% if section.settings.show_section1 %}
+  <div class="tenth-anniversary-video">
+    <div class="sound">
+      <div id="sound" class="sound_off">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23 9L17 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 9L23 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div id="sound" class="sound_on">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19.07 4.92999C20.9447 6.80527 21.9979 9.34835 21.9979 12C21.9979 14.6516 20.9447 17.1947 19.07 19.07M15.54 8.45999C16.4774 9.39763 17.004 10.6692 17.004 11.995C17.004 13.3208 16.4774 14.5924 15.54 15.53" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    {% if section.settings.video and section.settings.video != '' %}
+      <div class="smv-video-wrapper pc">
+        {% comment %}
+          <video aria-label="This is a video" autoplay loop muted webkit-playsinline="true" playsinline="true">
+            <source src="{{ section.settings.video }}" type="video/mp4" />
+          </video>
+        {% endcomment %}
+        {{
+          section.settings.video
+          | video_tag:
+            autoplay: true,
+            loop: true,
+            muted: true,
+            id: 'secondVideo',
+            webkit-playsinline: true,
+            playsinline: true
+        }}
+        {% if section.settings.youtube_video_show and section.settings.youtube_url and section.settings.youtube_url != '' %}
+          <a class="youtube-tip" href="{{ section.settings.youtube_url }}">
+            <div class="text">{{ section.settings.youtube_text }}</div>
+            <div class="logo">
+              <svg width="95" height="20" viewBox="0 0 95 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_783_10)">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M26.984 0.597594C28.2883 0.92685 29.3134 1.89345 29.6625 3.12346C30.2934 5.35064 30.2959 10.0002 30.2959 10.0002C30.2959 10.0002 30.2959 14.6498 29.6625 16.877C29.3134 18.107 28.2883 19.0736 26.984 19.4028C24.6223 20.0002 15.1479 20.0002 15.1479 20.0002C15.1479 20.0002 5.67362 20.0002 3.3119 19.4028C2.0076 19.0736 0.982598 18.107 0.633451 16.877C0 14.6498 0 10.0002 0 10.0002C0 10.0002 0 5.35064 0.633451 3.12346C0.982598 1.89345 2.0076 0.92685 3.3119 0.597594C5.67362 0.000228882 15.1479 0.000228882 15.1479 0.000228882C15.1479 0.000228882 24.6223 0.000228882 26.984 0.597594ZM19.9866 10.0004L12.1158 14.2854V5.71535L19.9866 10.0004Z" fill="white"/>
+                <path d="M36.6927 13.0036L33.291 1.4185H36.2588L37.4509 6.67012C37.7551 7.96363 37.9771 9.06664 38.1217 9.97915H38.209C38.3088 9.32534 38.5332 8.22939 38.8799 6.68894L40.1143 1.4185H43.0821L39.638 13.0036V18.561H36.6903V13.0036H36.6927Z" fill="white"/>
+                <path d="M43.9748 18.1937C43.3763 17.8127 42.9498 17.22 42.6954 16.4157C42.4435 15.6114 42.3164 14.5437 42.3164 13.2078V11.3898C42.3164 10.0422 42.461 8.95807 42.7503 8.14198C43.0396 7.3259 43.491 6.72854 44.1045 6.3546C44.718 5.98066 45.5235 5.79251 46.5211 5.79251C47.5037 5.79251 48.2893 5.98301 48.8828 6.36401C49.4738 6.74499 49.9078 7.34236 50.1821 8.15139C50.4564 8.96277 50.5936 10.0422 50.5936 11.3898V13.2078C50.5936 14.5437 50.459 15.6161 50.1922 16.4251C49.9253 17.2365 49.4913 17.8292 48.8927 18.2031C48.2942 18.5771 47.4812 18.7652 46.4562 18.7652C45.3988 18.7675 44.5734 18.5747 43.9748 18.1937ZM47.3316 16.2323C47.4962 15.8231 47.581 15.1575 47.581 14.2309V10.3292C47.581 9.43079 47.4987 8.77227 47.3316 8.35835C47.1645 7.94208 46.8728 7.73512 46.4537 7.73512C46.0498 7.73512 45.7629 7.94208 45.5984 8.35835C45.4312 8.77463 45.349 9.43079 45.349 10.3292V14.2309C45.349 15.1575 45.4287 15.8254 45.5884 16.2323C45.748 16.6415 46.0347 16.8461 46.4537 16.8461C46.8728 16.8461 47.1645 16.6415 47.3316 16.2323Z" fill="white"/>
+                <path d="M60.2477 18.5634H57.9084L57.6491 17.03H57.5843C56.9482 18.1871 55.9956 18.7656 54.7237 18.7656C53.8434 18.7656 53.1925 18.4928 52.7735 17.9496C52.3546 17.4039 52.145 16.5526 52.145 15.3955V6.03754H55.1353V15.2308C55.1353 15.7906 55.2001 16.188 55.3297 16.4256C55.4594 16.6631 55.6764 16.783 55.9806 16.783C56.24 16.783 56.4894 16.7078 56.7288 16.5573C56.9683 16.4067 57.1428 16.2162 57.26 15.9858V6.03519H60.2477V18.5634Z" fill="white"/>
+                <path d="M68.3701 3.68761H65.4024V18.5629H62.477V3.68761H59.5093V1.42045H68.3701V3.68761Z" fill="white"/>
+                <path d="M75.5827 18.5634H73.2434L72.984 17.03H72.9192C72.2833 18.1871 71.3306 18.7656 70.0587 18.7656C69.1783 18.7656 68.5275 18.4928 68.1085 17.9496C67.6895 17.4039 67.48 16.5526 67.48 15.3955V6.03754H70.4702V15.2308C70.4702 15.7906 70.535 16.188 70.6647 16.4256C70.7944 16.6631 71.0113 16.783 71.3157 16.783C71.575 16.783 71.8244 16.7078 72.0638 16.5573C72.3032 16.4067 72.4778 16.2162 72.595 15.9858V6.03519H75.5827V18.5634Z" fill="white"/>
+                <path d="M85.4785 8.03872C85.2964 7.24851 85.0046 6.67702 84.6006 6.32189C84.1966 5.96677 83.6404 5.79038 82.9322 5.79038C82.3835 5.79038 81.8698 5.93619 81.3934 6.23017C80.9171 6.52415 80.548 6.9075 80.2886 7.38491H80.2662V0.785683H77.3857V18.5608H79.8547L80.1589 17.3755H80.2238C80.4557 17.7988 80.8024 18.1304 81.2638 18.3774C81.7251 18.622 82.2389 18.7443 82.8025 18.7443C83.8126 18.7443 84.5582 18.3045 85.0346 17.4272C85.5109 16.5476 85.7502 15.1765 85.7502 13.3092V11.3266C85.7502 9.92724 85.658 8.82894 85.4785 8.03872ZM82.7376 13.1492C82.7376 14.0617 82.6977 14.7767 82.6179 15.2941C82.5382 15.8115 82.4059 16.1808 82.2164 16.3971C82.0294 16.6158 81.775 16.724 81.4582 16.724C81.2114 16.724 80.9844 16.6699 80.7749 16.5594C80.5655 16.4512 80.3959 16.2866 80.2662 16.0702V8.96064C80.3659 8.61962 80.5406 8.34211 80.7874 8.12339C81.0318 7.90467 81.3012 7.79648 81.5879 7.79648C81.8923 7.79648 82.1266 7.90937 82.2913 8.1328C82.4583 8.35857 82.573 8.73487 82.6379 9.26638C82.7027 9.79789 82.7352 10.5528 82.7352 11.5335V13.1492H82.7376Z" fill="white"/>
+                <path d="M89.9921 13.8712C89.9921 14.6755 90.0171 15.2776 90.067 15.6798C90.1168 16.0819 90.2216 16.3736 90.3812 16.5594C90.5408 16.7428 90.7852 16.8345 91.1169 16.8345C91.5633 16.8345 91.8726 16.6699 92.0371 16.343C92.2043 16.0161 92.2941 15.4705 92.309 14.7085L94.8877 14.8519C94.9027 14.9601 94.9101 15.1106 94.9101 15.3011C94.9101 16.4582 94.5734 17.3237 93.9026 17.8952C93.2318 18.4667 92.2816 18.7536 91.0546 18.7536C89.5807 18.7536 88.5482 18.3185 87.9571 17.446C87.3636 16.5735 87.0693 15.2259 87.0693 13.4008V11.2136C87.0693 9.33454 87.3761 7.96107 87.9896 7.0956C88.6031 6.23013 89.653 5.79739 91.1418 5.79739C92.1668 5.79739 92.9549 5.97378 93.5036 6.3289C94.0522 6.68402 94.4387 7.23435 94.6632 7.98459C94.8877 8.73482 94.9999 9.76963 94.9999 11.0913V13.2362H89.9921V13.8712ZM90.3712 7.96813C90.2191 8.14451 90.1194 8.43379 90.067 8.83595C90.0171 9.23812 89.9921 9.84724 89.9921 10.6657V11.5641H92.1793V10.6657C92.1793 9.86135 92.1494 9.25223 92.0921 8.83595C92.0347 8.41968 91.9299 8.12805 91.7778 7.95637C91.6257 7.78704 91.3912 7.70002 91.0745 7.70002C90.7553 7.70237 90.5209 7.79174 90.3712 7.96813Z" fill="white"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_783_10">
+                <rect width="95" height="20" fill="white"/>
+                </clipPath>
+                </defs>
+              </svg>
+            </div>
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if section.settings.videom and section.settings.videom != '' %}
+      <div class="smv-video-wrapper m">
+        {% comment %}
+          <video aria-label="This is a video" autoplay loop muted webkit-playsinline="true" playsinline="true">
+            <source src="{{ section.settings.video }}" type="video/mp4" />
+          </video>
+        {% endcomment %}
+        {{
+          section.settings.videom
+          | video_tag:
+            autoplay: true,
+            loop: true,
+            muted: true,
+            id: 'secondVideom',
+            webkit-playsinline: true,
+            playsinline: true
+        }}
+      </div>
+    {% endif %}
+    {% if section.settings.ifa_show and section.settings.ifa_url and section.settings.ifa_url != '' %}
+      <a class="tip" href="{{ section.settings.ifa_url }}">
+        <div class="ifa_text">
+          <div>{{ section.settings.ifa_text }}</div>
+          <div>{{ section.settings.ifa_year }}</div>
+        </div>
+        <div class="ifa_img">
+          <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.92871 12.5H11.9998H15.5353H17.3031H18.187H18.6289" stroke="black" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+            <path d="M12.8838 18.6871L13.7677 17.8032L15.5354 16.0355L19.071 12.4999L15.5354 8.9644L13.7677 7.19664L12.8838 6.31275" stroke="black" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </a>
+    {% endif %}
+  </div>
+{% endif %}
+
+<script>
+  {% comment %} document.getElementById('sound').addEventListener('click', function (event) {
+    {% comment %} console.log('Div clicked',event); {% endcomment %}
+    console.log('Div clicked',event.target.className);
+  }); {% endcomment %}
+   $('.tenth-anniversary-video #sound').on('click', function (event) {
+    // 获取 event.target 的 class 属性
+    var targetClass = event.target.className;
+    console.log(targetClass);
+    if (targetClass == 'sound_off') {
+      $('.tenth-anniversary-video .sound').find('.sound_off').hide();
+      $('.tenth-anniversary-video .sound').find('.sound_on').show();
+      $('#secondVideo')[0].muted = false;
+      $('#secondVideom')[0].muted = false;
+    } else {
+      $('#secondVideo')[0].muted = true;
+      $('#secondVideom')[0].muted = true;
+      $('.tenth-anniversary-video .sound').find('.sound_on').hide();
+      $('.tenth-anniversary-video .sound').find('.sound_off').show();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "tenth Section1",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section1",
+      "label": "tenth Section1",
+      "default": true
+    },
+
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Section1 Video"
+    },
+    {
+      "type": "video",
+      "id": "videom",
+      "label": "Section1 Video mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "sound_off_image",
+      "label": "sound_off_image",
+      "info": "44px x 44px.png recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "sound_on_image",
+      "label": "sound_on_image",
+      "info": "44px x 44px.png recommended"
+    },
+    {
+      "type": "text",
+      "id": "ifa_url",
+      "label": "Section1 ifa_url"
+    },
+    {
+      "type": "text",
+      "id": "youtube_url",
+      "label": "Section1 youtube_url"
+    },
+    {
+      "type": "text",
+      "id": "youtube_text",
+      "label": "Section1 youtube_text"
+    },
+    {
+      "type": "text",
+      "id": "ifa_text",
+      "label": "Section1 ifa_text"
+    },
+    {
+      "type": "text",
+      "id": "ifa_year",
+      "label": "Section1 ifa_year"
+    },
+    {
+      "type": "checkbox",
+      "id": "ifa_show",
+      "label": "tenth ifa show",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "youtube_video_show",
+      "label": "tenth youtube_video show",
+      "default": true
+    },
+  ],
+  "blocks": [],
+  "presets": []
+}
+{% endschema %}

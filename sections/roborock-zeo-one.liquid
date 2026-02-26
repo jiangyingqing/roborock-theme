@@ -1,0 +1,1738 @@
+{% render 'recommend-product' %}
+
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+
+<script defer src="{{ 'tweenMax1.20.3.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ZeoOne_main.js' | asset_url }}"></script>
+<link href="{{ 'ZeoOne_main.css' | asset_url }}" rel="stylesheet">
+<div class="ZeoOne_container">
+  <section data-section="1" class="ZeoOne_section ZeoOne_section-first">
+      <div class="ZeoOne_video-sticky-box">
+          <div class="ZeoOne_video-box">
+              <video class="ZeoOne_EQ-PC" autoplay muted webkit-playsinline="true" playsinline="true">
+                  <source src="{{ 'ZeoOne_section1_KV.mp4' | file_url }}" type="video/mp4">
+              </video>
+              <video class="ZeoOne_EQ-MOB" autoplay muted webkit-playsinline="true" playsinline="true">
+                  <source src="{{ 'ZeoOne_section1_KV_m.mp4' | file_url }}" type="video/mp4">
+              </video>
+          </div>
+      </div>
+
+      <div class="ZeoOne_gradient"></div>
+
+      <div class="ZeoOne_s1-animation">
+          <div class="ZeoOne_s1-title ZeoOne_EQ-PC">
+              {% if shop.locale == 'zh-TW' or  shop.locale == 'ko' %}
+              <svg width="636" height="82" viewBox="0 0 425 82" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  class="">
+                  <text x="-25%" y="98%" font-family="ProximaNova-Bold" fill="#181818">Roborock H1</text>
+              </svg>
+              {% else %}
+              <svg width="425" height="82" viewBox="0 0 425 82" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  class="">
+                  <text x="0" y="98%" font-family="ProximaNova-Bold" fill="#181818">Zeo One</text>
+              </svg>
+              {% endif %}
+          </div>
+          <div class="ZeoOne_s1-title ZeoOne_EQ-MOB">
+
+              {% if shop.locale == 'zh-TW' or  shop.locale == 'ko' %}
+              <svg width="350" height="42" viewBox="0 0 235 42" fill="none" xmlns="http://www.w3.org/2000/svg"
+              class="">
+                  <text x="-23%" y="98%"  font-family="ProximaNova-Bold" fill="#181818">Roborock H1</text>
+              </svg>
+              {% else %}
+              <svg width="235" height="42" viewBox="0 0 235 42" fill="none" xmlns="http://www.w3.org/2000/svg"
+              class="">
+                  <text x="0%" y="98%"  font-family="ProximaNova-Bold" fill="#181818">Zeo One</text>
+              </svg>
+              {% endif %}
+          </div>
+          <p class="ZeoOne_subtitle">Стирайте с уверенностью в каждом убороте</p>
+          <div class="ZeoOne_btnbox">
+              <p class="ZeoOne_p-play ZeoOne_videoBtn">Воспроизвести видео
+                  <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="11.5" cy="11.5" r="10.5" stroke="black" stroke-width="2" />
+                      <path d="M15.3333 11.5008L9.58325 15.7691L9.58325 7.23257L15.3333 11.5008Z" fill="#181818" />
+                  </svg>
+              </p>
+              {% if section.settings.showPurchase %}
+              <button class="ZeoOne_purchase-btn" data-toggle="modal"
+                  data-target="#sales-channel-modal-of-{{ page.handle }}">
+                  {{ section.settings.purchaseText }} >
+              </button>
+              {% endif %}
+              {% if section.settings.showLive and section.settings.LiveBtn.size > 0 and section.settings.LiveUrl.size > 0 %}
+              <a target="_balnk" href="{{ section.settings.LiveUrl }}" class="ZeoOne_live">
+                  <span>{{ section.settings.LiveBtn }}</span>
+                  <svg width="27" height="22" viewBox="0 0 27 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                          d="M19.7595 4.38473V17.0918C19.7595 18.9563 18.2392 20.4766 16.3747 20.4766H4.38473C2.52026 20.4766 1 18.9563 1 17.0918V4.38473C1 2.52026 2.52026 1 4.38473 1H16.3747C18.2392 1 19.7595 2.52026 19.7595 4.38473Z"
+                          stroke="#1D1D1D" stroke-width="1.9" stroke-miterlimit="10" />
+                      <path
+                          d="M26.5003 4.06915C26.5003 3.58152 25.7258 3.38073 25.3243 3.75362L19.7595 9.08888V12.4162L25.3816 17.7515C25.7832 18.1244 26.5577 17.9236 26.5577 17.436L26.5003 4.06915Z"
+                          fill="#151515" />
+                      <path
+                          d="M13.6907 10.291L9.07841 7.52882C8.77228 7.33905 8.38452 7.57099 8.38452 7.92945V13.4539C8.38452 13.8123 8.77228 14.0443 9.07841 13.8545L13.7111 11.0923C13.9968 10.9236 13.9968 10.4597 13.6907 10.291Z"
+                          fill="#151515" />
+                  </svg>
+              </a>
+              {% endif %}
+
+              <p id="product_subscription_b" class="ZeoOne_subscribe">Подписаться
+                  <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="1" y="1" width="22" height="16" rx="3" stroke="#1D1D1D" stroke-width="1.9"
+                          stroke-miterlimit="10" />
+                      <path d="M4 7L11.6489 9.86833C11.8753 9.95322 12.1247 9.95322 12.3511 9.86833L20 7"
+                          stroke="#1D1D1D" stroke-width="2" />
+                  </svg>
+              </p>
+              {% if section.settings.show_try and section.settings.btn_try_text.size > 0 and section.settings.btn_try_link.size > 0 %}
+              <a target="_balnk" href="{{ section.settings.btn_try_link }}" class="ZeoOne_live">
+                <span style="color:#FF4C13">{{ section.settings.btn_try_text }}</span>
+              <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M18.1905 1.5H4.85714C3.27919 1.5 2 2.77919 2 4.35714V18.6429C2 20.2208 3.27919 21.5 4.85714 21.5H18.1905C19.7684 21.5 21.0476 20.2208 21.0476 18.6429V4.35714C21.0476 2.77919 19.7684 1.5 18.1905 1.5Z"
+                  stroke="#FF4C13" stroke-width="2" stroke-miterlimit="10" />
+                <circle cx="11.5239" cy="13.4048" r="4.2381" stroke="#FF4C13" stroke-width="2" />
+                <path d="M4.85718 5.59521L18.1905 5.59521" stroke="#FF4C13" stroke-width="1.9" />
+              </svg>
+              </a>
+              {% endif %}
+          </div>
+      </div>
+
+  </section>
+  <section data-section="2" class="ZeoOne_section ZeoOne_section-second">
+      <div class="ZeoOne_s2-text-box ZeoOne_text-box ZeoOne_EQ-PC">
+          <p class="ZeoOne_s2-p-container" id="s2-p-container-pc"></p>
+      </div>
+      <div class="ZeoOne_s2-text-box ZeoOne_text-box ZeoOne_EQ-MOB">
+          <p class="ZeoOne_s2-p-container" id="s2-p-container-mob"></p>
+      </div>
+  </section>
+  <section data-section="3" class="ZeoOne_section ZeoOne_section-third">
+      <div class="ZeoOne_card-box">
+          <div class="ZeoOne_card ZeoOne_card0">
+              <div class="ZeoOne_content">
+                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Anti-Allergy.jpg' | file_img_url: 'master'}}" alt="">
+                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Anti-Allergy_m.jpg' | file_img_url: 'master'}}" alt="">
+                  <div class="ZeoOne_text-box">
+                      <h3 class="ZeoOne_title">Удаление стойких пятен и гигиеническая чистка</h3>
+                      <p class="ZeoOne_desc">Очистит глубже, чем вы можете себе представить</p>
+                  </div>
+              </div>
+
+          </div>
+          <div class="ZeoOne_card ZeoOne_card1">
+              <div class="ZeoOne_content">
+                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Zeo-cycle.jpg' | file_img_url: 'master'}}" alt="">
+                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Zeo-cycle_m.jpg' | file_img_url: 'master'}}" alt="">
+                  <div class="ZeoOne_text-box">
+                      <h3 class="ZeoOne_title">Технология сушки Zeo-cycle®</h3>
+                      <p class="ZeoOne_desc">Бережная и мощная сушка для разных типов одежды</p>
+                  </div>
+              </div>
+
+          </div>
+          <div class="ZeoOne_card ZeoOne_card2">
+              <div class="ZeoOne_content">
+                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_LintClear.jpg' | file_img_url: 'master'}}" alt="">
+                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_LintClear_m.jpg' | file_img_url: 'master'}}" alt="">
+                  <div class="ZeoOne_text-box">
+                      <h3 class="ZeoOne_title">Система самоочистки Roborock LintClear®</h3>
+                      <p class="ZeoOne_desc">Попрощайтесь с ворсом и трудностями обслуживания</p>
+                  </div>
+              </div>
+          </div>
+
+          <div class="ZeoOne_card ZeoOne_card3">
+              <div class="ZeoOne_content">
+                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Smart_dosing.jpg' | file_img_url: 'master'}}" alt="">
+                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Smart_dosing_m.jpg' | file_img_url: 'master'}}" alt="">
+                  <div class="ZeoOne_text-box">
+                      <h3 class="ZeoOne_title">Автодозирование</h3>
+                      <p class="ZeoOne_desc">Работает в течение 30 дней без обслуживания<sup>1</sup> с оптимизированным использованием моющих средств </p>
+                  </div>
+              </div>
+          </div>
+
+          {% if shop.locale == 'en-Global' or shop.locale == 'ko'  or shop.locale == 'ru' %}
+          <div class="ZeoOne_card ZeoOne_card4">
+            <div class="ZeoOne_content">
+              {% if shop.locale == 'ru' %}
+              <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Laundry_Aftercare_ru.png' | file_img_url: 'master'}}" alt="">
+              <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Laundry_Aftercare_m_ru.png' | file_img_url: 'master'}}" alt="">
+              {% else %}
+              <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Laundry_Aftercare.jpg' | file_img_url: 'master'}}" alt="">
+              <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Laundry_Aftercare_m.png' | file_img_url: 'master'}}" alt="">
+              {% endif %}
+
+
+                <div class="ZeoOne_text-box">
+                    <h3 class="ZeoOne_title">Последующий уход за бельем</h3>
+                    <p class="ZeoOne_desc">Roborock Zeo One обеспечивает свежесть и сухость вашего белья на протяжении полных 24 часов</p>
+                </div>
+            </div>
+          </div>
+          {% endif %}
+          <div
+            {% if shop.locale == 'en-Global' or shop.locale == 'ko'  or shop.locale == 'ru'  %}
+              class="ZeoOne_card ZeoOne_card5"
+            {% else %}
+              class="ZeoOne_card ZeoOne_card4"
+            {% endif %}
+          >
+              <div class="ZeoOne_content">
+                  {% if shop.locale == 'zh-TW' %}
+                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Roborock_App_tw.jpg' | file_img_url: 'master'}}" alt="">
+                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Roborock_App_m_tw.jpg' | file_img_url: 'master'}}" alt="">
+                  {% elsif shop.locale == 'ko' %}
+                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Roborock_App_kr.jpg' | file_img_url: 'master'}}" alt="">
+                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Roborock_App_m_kr.jpg' | file_img_url: 'master'}}" alt="">
+                  {% elsif shop.locale == 'en-Global' %}
+                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Roborock_App_gl.jpg' | file_img_url: 'master'}}" alt="">
+                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Roborock_App_m_gl.jpg' | file_img_url: 'master'}}" alt="">
+                  {% elsif shop.locale == 'ru' %}
+                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Roborock_App_ru.png' | file_img_url: 'master'}}" alt="">
+                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Roborock_App_m_ru.png' | file_img_url: 'master'}}" alt="">
+                  {% else %}
+                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section3_hl_Roborock_App.jpg' | file_img_url: 'master'}}" alt="">
+                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section3_hl_Roborock_App_m.jpg' | file_img_url: 'master'}}" alt="">
+                  {% endif %}
+                  <div class="ZeoOne_text-box">
+                      <h3 class="ZeoOne_title">Приложение Roborock App</h3>
+                      <p class="ZeoOne_desc">Будьте в курсе происходящего, и никогда не пропускайте цикл стирки</p>
+                  </div>
+              </div>
+
+          </div>
+      </div>
+  </section>
+  <div id="ae-wrapper">
+      <!-- Global、Kr隐藏左侧锚点 -->
+      <div
+        id="ae-nav"
+        {% if shop.locale == 'en-Global' or shop.locale == 'ko' %}
+        class="ZeoOne_ae-h6 ZeoOne_hidden"
+        {% else %}
+        class="ZeoOne_ae-h6"
+        {% endif %}
+      >
+          <a href="#" data-id="1" class="ZeoOne_ae-active ZeoOne_ae-common">
+              <svg>
+                  <circle cx="9" cy="9" r="8" />
+              </svg>
+              <span data-datalayer="НЕПРЕВЗОЙДЕННАЯ ЧИСТОТА">
+                  НЕПРЕВЗОЙДЕННАЯ ЧИСТОТА</span>
+          </a>
+          <a href="#" data-id="2" class="ZeoOne_ae-common">
+              <svg>
+                  <circle cx="9" cy="9" r="8" />
+              </svg>
+              <span data-datalayer="ИННОВАЦИОННАЯ ТЕХНОЛОГИЯ СУШКИ">
+                  ИННОВАЦИОННАЯ ТЕХНОЛОГИЯ СУШКИ</span>
+          </a>
+          <a href="#" data-id="3" class="ZeoOne_ae-common">
+              <svg>
+                  <circle cx="9" cy="9" r="8" />
+              </svg>
+              <span data-datalayer="ИНТЕЛЛЕКТУАЛЬНАЯ РАБОТА">
+                  ИНТЕЛЛЕКТУАЛЬНАЯ РАБОТА</span>
+          </a>
+      </div>
+      <div id="ae-design" class="ZeoOne_ae-section" data-id="1">
+          <section data-section="4" class="ZeoOne_section ZeoOne_section-fourth">
+              <h3 class="ZeoOne_s4-subtitle ZeoOne_subtitle">«Все в одном»</h3>
+              <h2 class="ZeoOne_s4-title ZeoOne_title">Непревзойденное удобство для наилучшего ухода за тканями</h2>
+              <p class="ZeoOne_s4-desc ZeoOne_desc">Zeo One делает уход за вашим бельем простым, беззаботным и экономит время, особенно для занятых людей, позволяя освободить драгоценное время для важных моментов.</p>
+              <div class="ZeoOne_fa-box">
+                  <canvas id="s4Canvas"></canvas>
+              </div>
+              <div
+                {% if shop.locale == 'ko' or shop.locale == 'en-Global' or shop.locale == 'de' %}
+                  class="ZeoOne_img-box ZeoOne_img-box-long"
+                {% else %}
+                  class="ZeoOne_img-box"
+                {% endif %}
+              >
+                  <div class="ZeoOne_blank ZeoOne_EQ-PC"></div>
+                  <div class="ZeoOne_item">
+                      {% if shop.locale == 'ko' or shop.locale == 'en-Global' or shop.locale == 'de' %}
+                        <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section4_Large_pc_long.jpg' | file_img_url: 'master'}}" alt="">
+                      {% else %}
+                        <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section4_Large_pc.jpg' | file_img_url: 'master'}}" alt="">
+                      {% endif %}
+                      <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section4_Large_m.jpg' | file_img_url: 'master'}}" alt="">
+                      <div class="ZeoOne_text-box">
+                          <div class="ZeoOne_box1">
+                              <span>10kr</span>
+                              <p>Стиральная машина </p>
+                          </div>
+                          <div class="ZeoOne_line"></div>
+                          <div class="ZeoOne_box2">
+                              <span>6kr</span>
+                              <p>Сушильная машина</p>
+                          </div>
+                      </div>
+                      <h3>Большая вместимость</h3>
+                  </div>
+                  {% if shop.locale != 'zh-TW' and shop.locale != 'ko' and shop.locale != 'de' and shop.locale != 'en-Global'and shop.locale != 'ru' %}
+                      <div class="ZeoOne_item">
+                          <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section4_time-saving.jpg' | file_img_url: 'master'}}" alt="">
+                          <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section4_time-saving_m.jpg' | file_img_url: 'master'}}" alt="">
+                          <div class="ZeoOne_text-box ZeoOne_column">
+                              <span>1 час</span>
+                              <p>Быстрая стирка и сушка за 1 час</p>
+                          </div>
+                          <h3>Экономия времени</h3>
+                          <div class="ZeoOne_absolute-box">
+                              <span>Стирка</span>
+                              <span>Сушка </span>
+                          </div>
+                      </div>
+                  {% endif %}
+                  <div class="ZeoOne_item">
+                      {% if shop.locale == 'ko' or shop.locale == 'en-Global' or shop.locale == 'de' %}
+                        <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section4_easy_long.jpg' | file_img_url: 'master'}}" alt="">
+                      {% elsif shop.locale == 'ru' %}
+                        <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section4_easy_ru.png' | file_img_url: 'master'}}" alt="">
+                      {% else %}
+                        <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section4_easy.jpg' | file_img_url: 'master'}}" alt="">
+                      {% endif %}
+
+
+                    {% if shop.locale == 'ru' %}
+                    <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section4_easy_m_ru.png' | file_img_url: 'master'}}" alt="">
+
+                    {% else %}
+                    <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section4_easy_m.jpg' | file_img_url: 'master'}}" alt="">
+
+                    {% endif %}
+
+
+
+
+
+                      <div class="ZeoOne_text-box ZeoOne_column">
+                          <span>2-в-1</span>
+                          <p>экономия пространства</p>
+                      </div>
+                      <h3>Простая установка</h3>
+                  </div>
+                  <div class="ZeoOne_blank ZeoOne_EQ-PC"></div>
+              </div>
+          </section>
+          <section data-section="5" class="ZeoOne_section ZeoOne_section-fifth">
+              <div class="ZeoOne_content">
+                  <div class="ZeoOne_img-box">
+                      <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section5_sr.jpg' | file_img_url: 'master'}}" alt="">
+                      <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section5_sr_m.jpg' | file_img_url: 'master'}}" alt="">
+                  </div>
+                  <div class="ZeoOne_text-box">
+                      <h3 class="ZeoOne_s5-subtitle">Удаление стойких пятен</h3>
+                      <h2 class="ZeoOne_s5-title">Удаление стойких пятен еще никогда не было таким простым</h2>
+                      <p class="ZeoOne_s5-desc">Zeo One без лишних усилий справляется даже с самыми стойкими пятнами при стирке, — от устойчивых пятен красного вина до пятен кетчупа, кофе, губной помады и многого другого<sup>2</sup>.</p>
+                  </div>
+
+              </div>
+          </section>
+          <section data-section="6" class="ZeoOne_section ZeoOne_section-sixth">
+              <div class="ZeoOne_content">
+                  <div class="ZeoOne_text-box">
+                      <h3 class="ZeoOne_s6-subtitle">Гигиеническая чистка</h3>
+                      <h2 class="ZeoOne_s6-title">Очищает глубже, чем можно увидеть невооруженным глазом</h2>
+                      <p class="ZeoOne_s6-desc">Насладитесь непревзойденной чистотой способствующих здоровью результатов антиаллергенной гигиенической чистки. Zeo One удаляет бактерии, клещей, перхоть домашних животных, пыльцу и аллергены, что делает эту стиральную машину идеальным выбором для семьи с домашними питомцами<sup>3</sup>. </p>
+                      <div class="ZeoOne_s6-tuv ZeoOne_tuv">
+                          <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section6_hc_logo.png' | file_img_url: 'master'}}" alt="">
+                          <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section6_hc_logo_m.png' | file_img_url: 'master'}}" alt="">
+                      </div>
+                      <div class="ZeoOne_s6-cleaning ZeoOne_cleaning">
+                          <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section6_bacteria.png' | file_img_url: 'master'}}" alt="">
+                          <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section6_bacteria_m.png' | file_img_url: 'master'}}" alt="">
+                          <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section6_mites.png' | file_img_url: 'master'}}" alt="">
+                          <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section6_mites_m.png' | file_img_url: 'master'}}" alt="">
+                          <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section6_dander.png' | file_img_url: 'master'}}" alt="">
+                          <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section6_dander_m.png' | file_img_url: 'master'}}" alt="">
+                          <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section6_pollen.png' | file_img_url: 'master'}}" alt="">
+                          <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section6_pollen_m.png' | file_img_url: 'master'}}" alt="">
+                          <div class="ZeoOne_name">
+                              <span>бактерии </span>
+                              <span>клещи</span>
+                              <span>перхоть</span>
+                              <span>пыльца</span>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="ZeoOne_img-box">
+                      <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section6_hc.jpg' | file_img_url: 'master'}}" alt="">
+                      <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section6_hc_m.jpg' | file_img_url: 'master'}}" alt="">
+                  </div>
+              </div>
+          </section>
+      </div>
+      <div class="ZeoOne_ae-section" data-id="2">
+          <section data-section="7" class="ZeoOne_section ZeoOne_section-seventh">
+              <div class="ZeoOne_content">
+                  <div class="ZeoOne_text-box">
+                      <h3 class="ZeoOne_s7-subtitle">Инновационная технология сушки Zeo-cycle®</h3>
+                      <h2 class="ZeoOne_s7-title">Бережная сушка. Прекрасный уход. </h2>
+                      <p class="ZeoOne_s7-desc">Откройте для себя мощность технологии сушки Zeo-cycle®, вдохновленной цеолитом, которая защищает вашу одежду от усадки и повреждений, одновременно обеспечивая яркий блеск без использования экстремальных температур. </p>
+                      <div class="ZeoOne_bot-flex">
+                          <span class="ZeoOne_s7-btn">Узнайте больше о технологии сушки Zeo-cycle®</span>
+                          <div class="ZeoOne_s7-arrow">
+                              <svg width="42" height="42" viewBox="0 0 42 42" fill="none"
+                                  xmlns="http://www.w3.org/2000/svg">
+                                  <circle cx="21" cy="21" r="21" fill="#E12B2B" />
+                                  <circle cx="21" cy="21" r="21" fill="url(#paint0_linear_3616_1533)"
+                                      fill-opacity="0.6" />
+                                  <path
+                                      d="M25.7719 22.498C26.6004 22.498 27.2719 21.8265 27.2719 20.998C27.2719 20.1696 26.6004 19.498 25.7719 19.498L25.7719 22.498ZM14.3174 22.498L25.7719 22.498L25.7719 19.498L14.3174 19.498L14.3174 22.498Z"
+                                      fill="white" />
+                                  <path d="M20.999 13.3623L28.6354 20.9987L20.999 28.635" stroke="white" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round" />
+                                  <defs>
+                                      <linearGradient id="paint0_linear_3616_1533" x1="27.2045" y1="37.7045" x2="6.68182"
+                                          y2="7.63636" gradientUnits="userSpaceOnUse">
+                                          <stop stop-color="#DA2C2C" />
+                                          <stop offset="1" stop-color="#FF541E" />
+                                      </linearGradient>
+                                  </defs>
+                              </svg>
+                          </div>
+
+                      </div>
+
+                  </div>
+                  <div class="ZeoOne_video-box">
+                      <video class="ZeoOne_EQ-PC" autoplay muted webkit-playsinline="true" playsinline="true">
+                          <source
+                              src="{{ 'ZeoOne_section7_zeo_cycle_video.mp4' | file_url }}"
+                              type="video/mp4">
+                      </video>
+                      <video class="ZeoOne_EQ-MOB" autoplay muted webkit-playsinline="true" playsinline="true">
+                          <source
+                              src="{{ 'ZeoOne_section7_zeo_cycle_video_m.mp4' | file_url }}"
+                              type="video/mp4">
+                      </video>
+
+                  </div>
+
+              </div>
+              <div class="ZeoOne_popup">
+                  <div class="ZeoOne_popup-content">
+                      <div class="ZeoOne_popup-flex">
+                          <div class="ZeoOne_grad"></div>
+                          <div class="ZeoOne_item">
+                              <div class="ZeoOne_left">
+                                  <h2 class="ZeoOne_title">Что такое технология сушки Zeo-cycle®？</h2>
+                                  <p class="ZeoOne_desc">В отличии от традиционной технологии сушки, технология сушки Zeo-cycle®эффективно захватывает влагу из влажной одежды, без применения экстремальных температур, благодаря высокой способности zeolite к абсорбцииводяного пара.</p>
+                                  <p class="ZeoOne_desc">Zeoliteобладаютсильной абсорбцией благодаря своему уникальному строению. Общая поверхность zeolite, используемого в Zeo-cycle® для абсорбции водного пара, составляет 288 000 кв. м.<sup>9</sup>, чтов 41 143 раза больше его физической площади<sup>10</sup>. С помощью мощого потока воздуха вся поверхность может быть полностью задействована в течение минуты, что повышает эффективность сушки без необходимости применения высоких температур.</p>
+                                  <div class="ZeoOne_bot">
+                                      <p><span>288,000</span> кв. м</p>
+                                      <p class="ZeoOne_normal"> абсорбции водного пара, составляет</p>
+                                      <p><span>41,143</span> раза больше его физической площади</p>
+                                      {% if shop.locale == 'de' or shop.locale == 'en-Global' or shop.locale == 'ko' %}
+                                      <p class="ZeoOne_normal">* На основе внутреннего тестирования, проведенного производителем с использованием модуля Roborock Zeo One.</p>
+                                      {% endif %}
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_right">
+                                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section7_learn_more_1.jpg' | file_img_url: 'master'}}" alt="">
+                                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section7_learn_more_1_m.jpg' | file_img_url: 'master'}}" alt="">
+                              </div>
+                          </div>
+                          <div class="ZeoOne_item">
+                              <div class="ZeoOne_left">
+                                  <h2 class="ZeoOne_title">Как работает Zeo-cycle®?</h2>
+                                  <p class="ZeoOne_desc">Zeo-cycle® разработана с уникальной системой двойной циркуляции воздуха :</p>
+                                  <p class="ZeoOne_desc">Воздух постоянно циркулирует, и направляя его к цеолит . Осушенный воздух затем возвращается в барабан, продолжая процесс удаления влаги из одежды.</p>
+                                  <p class="ZeoOne_desc">Регенерационный воздушный контур обрабатывает цеолит, удаляя влагу и восстанавливая его способность цеолит абсорбции.</p>
+                              </div>
+                              <div class="ZeoOne_right">
+                                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section7_learn_more_2.jpg' | file_img_url: 'master'}}" alt="">
+                                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section7_learn_more_2_m.jpg' | file_img_url: 'master'}}" alt="">
+                              </div>
+                          </div>
+                          <div class="ZeoOne_item">
+                              <div class="ZeoOne_left">
+                                  <h2 class="ZeoOne_title">Почему Zeo-cycle®?</h2>
+                                  <p class="ZeoOne_desc">Знаете ли вы, что сушка одежды при высоких температурах не всегда является оптимальным решением? Традиционная технология конденсационной сушкиобычно работают при температурах выше 80 или даже 100 градусов. Такие высокие температуры могут ослаблять волокна ткани, нанося необратимый ущерб одежде, особенно шерстяным и шелковым изделиям. СZeo-cycle® вы можете не беспокоиться о усадке, деформации или потере цвета. </p>
+                                  <p class="ZeoOne_desc">Идеальная температура для стирки и сушки шерстяных свитеров составляет от 30 до 40 градусов. С режимом стирки и сушки шерстяных вещей Zeo One вы можете быть уверены, что температура остается стабильной в этом оптимальном диапазоне8<sup>11</sup>, обеспечивая вашим деликатным предметам гардероба необходимый уход.</p>
+                              </div>
+                              <div class="ZeoOne_right">
+                                  <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section7_learn_more_3.jpg' | file_img_url: 'master'}}" alt="">
+                                  <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section7_learn_more_3_m.jpg' | file_img_url: 'master'}}" alt="">
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="ZeoOne_operate">
+                      <div class="ZeoOne_progress"><span class="ZeoOne_progress-content"></span></div>
+                      <svg class="ZeoOne_close" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"
+                          fill="none">
+                          <circle cx="16" cy="16" r="15.5" transform="rotate(90 16 16)" stroke="#B0B0B0" />
+                          <path d="M21.5254 10.4727L9.77837 22.2212" stroke="#737373" stroke-width="2" />
+                          <path d="M21.5264 22.2227L17.1207 17.817M9.77782 10.4756L15.6513 16.3484" stroke="#737373"
+                              stroke-width="2" />
+                      </svg>
+                  </div>
+
+              </div>
+          </section>
+      </div>
+      <div class="ZeoOne_ae-section" data-id="3">
+          <section data-section="8-10" class="ZeoOne_section ZeoOne_section-eighth-to-tenth">
+              <section data-section="8" class="ZeoOne_section ZeoOne_section-eighth">
+                  <div class="ZeoOne_eighth-to-seventh"></div>
+                  <div class="ZeoOne_eighth-box">
+                      <div class="ZeoOne_eighth-img-box">
+                          <img class="ZeoOne_EQ-PC ZeoOne_eighth-img" src="{{ 'ZeoOne_section8_ultimate.jpg' | file_img_url: 'master' }}" alt="">
+                          <img class="ZeoOne_EQ-MOB ZeoOne_eighth-img" src="{{ 'ZeoOne_section8_ultimate_m.jpg' | file_img_url: 'master' }}" alt="">
+                      </div>
+                      <div class="ZeoOne_eighth-text-box">
+                          <div class="ZeoOne_eighth-text-title">
+                              Непревзойденный уход за вашими шерстяными вещами
+                          </div>
+                          <div class="ZeoOne_eighth-text-des">
+                              Zeo One позволяет выполнять безопасную стирку и сушку деликатной шерстяной одежды при умеренных температурах, что предотвращает усадку и дает возможность избежать суеты.
+                          </div>
+                          {% if shop.locale == 'zh-TW' or shop.locale == 'en-Global' or shop.locale == 'ko' %}
+                          <div class="ZeoOne_eighth-text-icon">
+                              <img src="{{ 'ZeoOne_section8_sign1.png' | file_img_url: 'master' }}" alt="" class="ZeoOne_eighth-icon">
+                              <img src="{{ 'ZeoOne_section8_sign2.png' | file_img_url: 'master' }}" alt="" class="ZeoOne_eighth-icon">
+                          </div>
+                          {% endif %}
+                      </div>
+                  </div>
+              </section>
+              {% if shop.locale != 'zh-TW' and shop.locale != 'ko' and shop.locale != 'en-Global' and shop.locale != 'de' and shop.locale != 'ru' %}
+              <section data-section="9" class="ZeoOne_section ZeoOne_section-ninth">
+
+                  <div class="ZeoOne_ninth-box">
+                      <div class="ZeoOne_ninth-img-box ZeoOne_EQ-MOB">
+                          <img src="{{ 'ZeoOne_section9_fast.jpg' | file_img_url: 'master' }}" alt="" class="ZeoOne_ninth-img">
+                          <div class="ZeoOne_ninth-img-text-box">
+                              <div class="ZeoOne_ninth-img-text">
+                                  <div class="ZeoOne_ninth-img-text-one">
+                                      <div class="ZeoOne_ninth-img-text-one-num">45</div>
+                                      <div class="ZeoOne_ninth-img-text-one-unit">мин</div>
+                                  </div>
+                                  <div class="ZeoOne_ninth-img-text-two">Быстрая сушка</div>
+                              </div>
+                          </div>
+                      </div>
+                      <div class="ZeoOne_ninth-text-box">
+                          <div class="ZeoOne_ninth-text-title">
+                              Быстрая сушка. Без экстремального нагрева.
+                          </div>
+                          <div class="ZeoOne_ninth-text-des">
+                              Отличное поглощение водяного пара для более эффективной сушки благодаря технологии цеолитной сушки.
+                          </div>
+                      </div>
+                      <div class="ZeoOne_ninth-img-box ZeoOne_EQ-PC">
+                          <img src="{{ 'ZeoOne_section9_fast.jpg' | file_img_url: 'master' }}" alt="" class="ZeoOne_ninth-img">
+                          <div class="ZeoOne_ninth-img-text-box">
+                              <div class="ZeoOne_ninth-img-text">
+                                  <div class="ZeoOne_ninth-img-text-one">
+                                      <div class="ZeoOne_ninth-img-text-one-num">45</div>
+                                      <div class="ZeoOne_ninth-img-text-one-unit">мин</div>
+                                  </div>
+                                  <div class="ZeoOne_ninth-img-text-two">Быстрая сушка</div>
+                              </div>
+                          </div>
+
+                      </div>
+                  </div>
+              </section>
+              {% endif %}
+              <section data-section="10" class="ZeoOne_section ZeoOne_section-tenth">
+
+                  <div class="ZeoOne_tenth-box">
+                      <div class="ZeoOne_tenth-img-box">
+                          <img src="{{ 'ZeoOne_section10_smart.jpg' | file_img_url: 'master' }}" alt="" class="ZeoOne_tenth-img ZeoOne_EQ-PC">
+                          <img src="{{ 'ZeoOne_section10_smart_m.jpg' | file_img_url: 'master' }}" alt="" class="ZeoOne_tenth-img ZeoOne_EQ-MOB">
+                      </div>
+                      <div class="ZeoOne_tenth-text-box">
+                          <div class="ZeoOne_tenth-text-title">
+                              Интеллектуальное управление температурой
+                          </div>
+                          <div class="ZeoOne_tenth-text-des">
+                              Наши интеллектуальные датчики NTC на основе ИИ занимаются мониторингом оптимальной температуры, предотвращая чрезмерную сушку и обеспечивая отличную работу.
+                          </div>
+                          <div class="ZeoOne_tenth-text-icon">
+                              <!-- <img src="{{ 'ZeoOne_section10_times.png' | file_img_url: 'master' }}" alt="" class="ZeoOne_tenth-icon"> -->
+                              <div class="ZeoOne_tenth-text-icon-tip">наблюдение за температуры</div>
+                              <div class="ZeoOne_tenth-text-icon-con">
+                                  <div class="ZeoOne_tenth-text-icon-num">100 </div>
+                                  <div class="ZeoOne_tenth-text-icon-unit">раз/с</div>
+                              </div>
+
+                          </div>
+                      </div>
+                  </div>
+              </section>
+
+          </section>
+          {% if shop.locale != 'nb' and shop.locale != 'sv' %}
+          <section data-section="11" class="ZeoOne_section ZeoOne_section-eleventh">
+              <div class="ZeoOne_eleventh-box">
+                  <div class="ZeoOne_eleventh-video-box">
+                          <video id="section11_lint_video_pc" class="ZeoOne_eleventh-video ZeoOne_EQ-PC" autoplay muted  webkit-playsinline="true"
+                              playsinline="true">
+                              <source src="{{ 'ZeoOne_section11_lint_video.mp4' | file_url }}" type="video/mp4">
+                          </video>
+                          <video id="section11_lint_video_mob" class="ZeoOne_eleventh-video ZeoOne_EQ-MOB" autoplay muted webkit-playsinline="true" playsinline="true">
+                              <source src="{{ 'ZeoOne_section11_lint_video_m.mp4' | file_url }}" type="video/mp4">
+                          </video>
+                  </div>
+                  <div class="ZeoOne_eleventh-text-box">
+                      <div class="ZeoOne_eleventh-text-title1">
+                          Система самоочистки Roborock LintClear®
+                      </div>
+                      <div class="ZeoOne_eleventh-text-title2">
+                          Попрощайтесь с ворсом и трудностями обслуживания
+                      </div>
+                      <div class="ZeoOne_eleventh-text-des">
+                          Автоматически собирает ворс<sup>4</sup> и удаляет его из фильтра через отдельный водопровод, устраняя необходимость ручной очистки.
+                      </div>
+                      {% if shop.locale == 'ko' %}
+                      <div class="ZeoOne_eleventh-text-des ZeoOne_eleventh-text-des2">
+                          error
+                      </div>
+                      {% elsif shop.locale == 'zh-TW' %}
+                      <div class="ZeoOne_eleventh-text-des ZeoOne_eleventh-text-des2">
+                          error
+                      </div>
+                      {% endif %}
+                  </div>
+
+              </div>
+
+          </section>
+          {% endif %}
+
+          <section data-section="12" class="ZeoOne_section ZeoOne_section-twelfth">
+              <div class="ZeoOne_animation-box" id="anchor1">
+                  <div class="ZeoOne_img-box">
+                      <canvas id="s3Canvas"></canvas>
+                  </div>
+                  <div class="ZeoOne_text-box">
+                      <div class="ZeoOne_text-container">
+                          <p class="ZeoOne_tip">Интеллектуальное автодозирование</p>
+                          <p class="ZeoOne_title">Получайте идеальную чистоту каждый раз </p>
+                          <p class="ZeoOne_desc">Автоматически дозирует моющее средство в зависимости от веса одежды, устраняя необходимость добавления моющего средства вручную. Можно также настроить дозирование в приложении Roborock App для персонализированного ухода.</p>
+                          <div class="ZeoOne_info ZeoOne_time">
+                              <p class="ZeoOne_num">30 дней</p>
+                              <p class="ZeoOne_name">без обслуживания<sup>5</sup></p>
+                          </div>
+                          <div class="ZeoOne_info ZeoOne_detergent">
+                              <p class="ZeoOne_num">580 мл</p>
+                              <p class="ZeoOne_name">моющего средства</p>
+                          </div>
+                          <div class="ZeoOne_info ZeoOne_softener">
+                              <p class="ZeoOne_num">420 мл</p>
+                              <p class="ZeoOne_name">кондиционер</p>
+                          </div>
+                      </div>
+
+                  </div>
+                  <div class="ZeoOne_app-box">
+                      <div class="ZeoOne_app-img">
+                        {% if shop.locale == 'zh-TW' %}
+                          <img src="{{ 'ZeoOne_section12_app_tw.jpg' | file_img_url: 'master' }}">
+                        {% elsif shop.locale == 'ko' %}
+                          <img src="{{ 'ZeoOne_section12_app_kr.jpg' | file_img_url: 'master' }}">
+                        {% elsif shop.locale == 'ru' %}
+                          <img src="{{ 'ZeoOne_section12_app_ru.png' | file_img_url: 'master' }}">
+                        {% else %}
+                          <img src="{{ 'ZeoOne_section12_app.jpg' | file_img_url: 'master' }}">
+                        {% endif %}
+                      </div>
+                  </div>
+              </div>
+          </section>
+
+          {% if shop.locale == 'en-Global' or shop.locale == 'ko' or shop.locale == 'ru' %}
+          <section data-section="22" class="ZeoOne_section ZeoOne_section-twenty-two">
+            <div class="ZeoOne_twenty-two-top">
+              <div class="ZeoOne_twenty-two-24-hour">
+                24 часа последующего ухода за
+              </div>
+              <div class="ZeoOne_twenty-two-title">
+                бельем для абсолютного спокойствия
+              </div>
+            </div>
+            <p class="ZeoOne_twenty-two-desc ZeoOne_EQ-MOB">
+              Забудьте о беспокойстве о влажном белье забытом в стиральной машине. Благодаря инновационной функции последующего ухода за бельем при помощи системы циркуляции воздуха, стиральная машина Roborock Zeo One поддерживает свежесть и сухость вашего белья на протяжении полных 24 часов, обеспечивая идеальное состояние вашей одежды.
+            </p>
+            <div class="ZeoOne_twenty-two-imgbox">
+              {% if shop.locale ==  'ru' %}
+              <img src="{{ 'ZeoOne_section22_24_hour_ru.png' | file_img_url: 'master' }}" alt=""
+              class="ZeoOne_twenty-two-img ZeoOne_EQ-PC">
+               <img src="{{ 'ZeoOne_section22_24_hour_m_ru.png' | file_img_url: 'master' }}" alt=""
+              class="ZeoOne_twenty-two-img ZeoOne_EQ-MOB">
+              {% else %}
+              <img src="{{ 'ZeoOne_section22_24_hour.png' | file_img_url: 'master' }}" alt=""
+              class="ZeoOne_twenty-two-img ZeoOne_EQ-PC">
+               <img src="{{ 'ZeoOne_section22_24_hour_m.png' | file_img_url: 'master' }}" alt=""
+              class="ZeoOne_twenty-two-img ZeoOne_EQ-MOB">
+              {% endif %}
+
+
+
+              <p class="ZeoOne_section-twenty-two-text">24</p>
+              <p class="ZeoOne_twenty-two-desc ZeoOne_EQ-PC">
+                Забудьте о беспокойстве о влажном белье забытом в стиральной машине. Благодаря инновационной функции последующего ухода за бельем при помощи системы циркуляции воздуха, стиральная машина Roborock Zeo One поддерживает свежесть и сухость вашего белья на протяжении полных 24 часов, обеспечивая идеальное состояние вашей одежды.
+              </p>
+              <p class="ZeoOne_twenty-two-tips ZeoOne_EQ-PC">
+                * Функцию последующего ухода за бельем необходимо активировать вручную в приложении Roborock
+              </p>
+            </div>
+            <p class="ZeoOne_twenty-two-tips ZeoOne_EQ-MOB">
+              * Функцию последующего ухода за бельем необходимо активировать вручную в приложении Roborock
+            </p>
+          </section>
+          {% endif %}
+
+          <section data-section="13" class="ZeoOne_section ZeoOne_section-thirteenth">
+              <section data-section="13-1" class="ZeoOne_section ZeoOne_section-thirteenth-1">
+                  <div class="ZeoOne_thirteenth-1-top">
+                      <div class="ZeoOne_thirteenth-1-app">
+                          Приложение Roborock App
+                      </div>
+                      <div class="ZeoOne_thirteenth-1-title">
+                          Больше функций и возможностей одним нажатием
+                      </div>
+                  </div>
+                  <div class="ZeoOne_thirteenth-1-imgbox">
+                      <!-- <img src="{{ 'ZeoOne_section13_video.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_thirteenth-1-img-back ZeoOne_EQ-PC">
+                      <img src="{{ 'ZeoOne_section13_video_m.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_thirteenth-1-img-back ZeoOne_EQ-MOB"> -->
+
+                          <video  id="section13_video_pc" class="ZeoOne_thirteenth-1-img-back ZeoOne_EQ-PC"   muted webkit-playsinline="true" playsinline="true">
+                              <source src="{{ 'ZeoOne_section13_video.mp4' | file_url }}" type="video/mp4">
+                          </video>
+                          <video id="section13_video_mob" class="ZeoOne_thirteenth-1-img-back ZeoOne_EQ-MOB"   muted webkit-playsinline="true" playsinline="true">
+                              <source src="{{ 'ZeoOne_section13_video_m.mp4' | file_url }}" type="video/mp4">
+                          </video>
+
+                      <div class="ZeoOne_thirteenth-1-img-con">
+                          {% if shop.locale == 'zh-TW' %}
+                          <img src="{{ 'ZeoOne_section13_watch_tw.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-watch ZeoOne_ ZeoOne_EQ-PC">
+                          {% elsif shop.locale == 'ko' %}
+                          <img src="{{ 'ZeoOne_section13_watch_kr.png' | file_img_url: 'master' }}" alt=""
+                            class="ZeoOne_thirteenth-1-img-watch ZeoOne_ ZeoOne_EQ-PC">
+                          {% elsif shop.locale == 'ru' %}
+                            <img src="{{ 'ZeoOne_section13_watch_ru.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-watch ZeoOne_ ZeoOne_EQ-PC">
+                          {% else %}
+                          <img src="{{ 'ZeoOne_section13_watch.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-watch ZeoOne_ ZeoOne_EQ-PC">
+                          {% endif %}
+
+
+                          <img src="{{ 'ZeoOne_section13_phone.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-phone ZeoOne_ ZeoOne_EQ-PC">
+
+
+                          {% if shop.locale == 'ko' %}
+                          <img src="{{ 'ZeoOne_section13_product_ko.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-product ZeoOne_ ZeoOne_EQ-PC">
+                          {% elsif shop.locale == 'ru' %}
+                          <img src="{{ 'ZeoOne_section13_product_ru.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-product ZeoOne_ ZeoOne_EQ-PC">
+                          {% else %}
+                          <img src="{{ 'ZeoOne_section13_product.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-product ZeoOne_ ZeoOne_EQ-PC">
+                          {% endif %}
+
+                          {% if shop.locale == 'zh-TW' %}
+                          <img src="{{ 'ZeoOne_section13_watch_m_tw.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-watch ZeoOne_EQ-MOB">
+                          {% elsif shop.locale == 'ko' %}
+                          <img src="{{ 'ZeoOne_section13_watch_m_kr.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-watch ZeoOne_EQ-MOB">
+                          {% elsif shop.locale == 'ru' %}
+                          <img src="{{ 'ZeoOne_section13_watch_m_ru.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-watch ZeoOne_EQ-MOB">
+                          {% else %}
+                          <img src="{{ 'ZeoOne_section13_watch_m.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-watch ZeoOne_EQ-MOB">
+                          {% endif %}
+
+
+                          <img src="{{ 'ZeoOne_section13_phone_m.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-phone ZeoOne_EQ-MOB">
+                          {% if shop.locale == 'ko' %}
+                          <img src="{{ 'ZeoOne_section13_product_m_ko.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-product ZeoOne_EQ-MOB">
+                          {% elsif shop.locale == 'ru' %}
+                          <img src="{{ 'ZeoOne_section13_product_m_ru.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-product ZeoOne_EQ-MOB">
+                          {% else %}
+                          <img src="{{ 'ZeoOne_section13_product_m.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-1-img-product ZeoOne_EQ-MOB">
+                          {% endif %}
+                      </div>
+                  </div>
+              </section>
+              <section data-section="13-2" class="ZeoOne_section ZeoOne_section-thirteenth-2">
+                  <div class="ZeoOne_thirteenth-2-left">
+                      <div class="ZeoOne_thirteenth-2-title">Уведомления в реальном времени<sup>6</sup></div>
+                      <div class="ZeoOne_thirteenth-2-des">Удаленно запускайте звуковые запросы приложения и управляйте ими, а также получайте уведомления на телефон и часы для своего удобства. </div>
+                      <div class="ZeoOne_thirteenth-2-img">
+                        {% if shop.locale == 'zh-TW' %}
+                          <img src="{{ 'ZeoOne_section13_Real-time1_tw.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-2-img-left ZeoOne_EQ-PC">
+                          <img src="{{ 'ZeoOne_section13_Real-time1_m_tw.png' | file_img_url: 'master' }}" alt=""
+                              class="ZeoOne_thirteenth-2-img-left ZeoOne_EQ-MOB">
+                        {% elsif shop.locale == 'ko' %}
+                          <img src="{{ 'ZeoOne_section13_Real-time1_kr.png' | file_img_url: 'master' }}" alt=""
+                            class="ZeoOne_thirteenth-2-img-left ZeoOne_EQ-PC">
+                          <img src="{{ 'ZeoOne_section13_Real-time1_m_kr.png' | file_img_url: 'master' }}" alt=""
+                            class="ZeoOne_thirteenth-2-img-left ZeoOne_EQ-MOB">
+                        {% elsif shop.locale == 'ru' %}
+                          <img src="{{ 'ZeoOne_section13_Real-time1_ru.png' | file_img_url: 'master' }}" alt=""
+                            class="ZeoOne_thirteenth-2-img-left ZeoOne_EQ-PC">
+                          <img src="{{ 'ZeoOne_section13_Real-time1_m_ru.png' | file_img_url: 'master' }}" alt=""
+                            class="ZeoOne_thirteenth-2-img-left ZeoOne_EQ-MOB">
+                        {% else %}
+                              <video id="section13_Real-time1" class="ZeoOne_thirteenth-2-img-left"  autoplay muted webkit-playsinline="true" playsinline="true">
+                                  <source src="{{ 'ZeoOne_section13_Real-time1.mp4' | file_url }}" type="video/mp4">
+                              </video>
+                        {% endif %}
+                      </div>
+                  </div>
+                  <div class="ZeoOne_thirteenth-2-right">
+                      <img src="{{ 'ZeoOne_section13_Real-time2.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_thirteenth-2-img-right ZeoOne_EQ-PC">
+                      <img src="{{ 'ZeoOne_section13_Real-time2_m.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_thirteenth-2-img-right ZeoOne_EQ-MOB">
+
+                  </div>
+              </section>
+              <section data-section="13-3" class="ZeoOne_section ZeoOne_section-thirteenth-3">
+                  <div class="ZeoOne_thirteenth-3-box">
+                      <div class="ZeoOne_thirteenth-3-left">
+                          <div class="ZeoOne_thirteenth-3-title">Нажмите. Нажмите. И все будет чистото. </div>
+                          <div class="ZeoOne_thirteenth-3-des">С 27 режимами интеллектуальных программ стирки и сушки, идеально разработанных для ваших потребностей, ваша одежда будет непревзойденно чистой. </div>
+                          <div class="ZeoOne_thirteenth-3-imgbox">
+                            {% if shop.locale == 'zh-TW' %}
+                              <img src="{{ 'ZeoOne_section13_Real-time3_tw.png' | file_img_url: 'master' }}" alt=""
+                                class="ZeoOne_thirteenth-3-img ZeoOne_EQ-PC">
+                              <img src="{{ 'ZeoOne_section13_Real-time3_m_tw.png' | file_img_url: 'master' }}" alt=""
+                                  class="ZeoOne_thirteenth-3-img ZeoOne_ ZeoOne_EQ-MOB">
+                            {% elsif shop.locale == 'ko' %}
+                              <img src="{{ 'ZeoOne_section13_Real-time3_kr.png' | file_img_url: 'master' }}" alt=""
+                                class="ZeoOne_thirteenth-3-img ZeoOne_EQ-PC">
+                              <img src="{{ 'ZeoOne_section13_Real-time3_m_kr.png' | file_img_url: 'master' }}" alt=""
+                                class="ZeoOne_thirteenth-3-img ZeoOne_ ZeoOne_EQ-MOB">
+                            {% elsif shop.locale == 'ru' %}
+                              <img src="{{ 'ZeoOne_section13_Real-time3_ru.png' | file_img_url: 'master' }}" alt=""
+                                class="ZeoOne_thirteenth-3-img ZeoOne_EQ-PC">
+                              <img src="{{ 'ZeoOne_section13_Real-time3_m_ru.png' | file_img_url: 'master' }}" alt=""
+                                class="ZeoOne_thirteenth-3-img ZeoOne_ ZeoOne_EQ-MOB">
+                            {% else %}
+                              <img src="{{ 'ZeoOne_section13_Real-time3.png' | file_img_url: 'master' }}" alt=""
+                                  class="ZeoOne_thirteenth-3-img ZeoOne_EQ-PC">
+                              <img src="{{ 'ZeoOne_section13_Real-time3_m.png' | file_img_url: 'master' }}" alt=""
+                                  class="ZeoOne_thirteenth-3-img ZeoOne_ ZeoOne_EQ-MOB">
+                            {% endif %}
+                          </div>
+                      </div>
+                      <div class="ZeoOne_thirteenth-3-right">
+                          <div class="ZeoOne_thirteenth-3-iconbox">
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon1">
+
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_1.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Смешанная
+                                      </div>
+                                  </div>
+
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon2">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_2.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Быстрая
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon3">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          {% if shop.locale == 'zh-TW' or shop.locale == 'ru' %}
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_3_1.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                          {% else %}
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_3.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                          {% endif %}
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom ZeoOne_EQ-PC">Синтетика</div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom ZeoOne_EQ-MOB">Синтетика</div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon4">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_4.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Шелк
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon5">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_5.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Пух
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon6">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_6.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Освежение воздухом
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon7">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_7.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Антиаллергенная
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon8">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_8.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Дезинфекция
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon9">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_9.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Интенсивная
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon10">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_10.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Бережная
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon11">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_11.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Детская одежда
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon12">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_12.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Спортивная одежда
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon13">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_13.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Постельное белье
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon14">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_14.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                      <div class="ZeoOne_thirteenth-3-icon-bottom">Нижнее белье
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon ZeoOne_thirteenth-3-icon15">
+                                  <div class="ZeoOne_thirteenth-3-icon-box">
+                                      <div class="ZeoOne_thirteenth-3-icon-top">
+                                          <img src="{{ 'ZeoOne_section13_modes_icon_15.png' | file_img_url: 'master' }}" alt=""
+                                              class="ZeoOne_thirteenth-3-icon-top-icon">
+                                      </div>
+                                  </div>
+                                  <div class="ZeoOne_thirteenth-3-icon-bottom">Сезон</div>
+                              </div>
+                              <div class="ZeoOne_thirteenth-3-icon-after"></div>
+                              <div class="ZeoOne_thirteenth-3-icon-after"></div>
+                              <div class="ZeoOne_thirteenth-3-more">И больше……</div>
+                              </div>
+                          </div>
+
+                  </div>
+              </section>
+          </section>
+          <section data-section="14" class="ZeoOne_section ZeoOne_section-fourteenth">
+              <div class="ZeoOne_fourteenth-box">
+                  <div class="ZeoOne_fourteenth-left">
+                      <div class="ZeoOne_fourteenth-title">Запланируйте предпочитаемое время начала стирки<sup>7</sup></div>
+                      <div class="ZeoOne_fourteenth-des">Запланируйте старт стирки на время непикового потребления электроэнергии. Экономьте энергию и стоимость ее потребления в пиковые периоды..</div>
+                      <div class="ZeoOne_fourteenth-time">
+                          <div class="ZeoOne_fourteenth-time-bg-color"></div>
+                          <div class="ZeoOne_fourteenth-time-bg-box">
+                              <div class="ZeoOne_fourteenth-time-bg-item"></div>
+                              <div class="ZeoOne_fourteenth-time-bg-item"></div>
+                              <div class="ZeoOne_fourteenth-time-bg-item"></div>
+                          </div>
+                          <div class="ZeoOne_fourteenth-time-date">
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item">Сегодня</div>
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item"></div>
+                          </div>
+                          <div class="ZeoOne_fourteenth-time-hour">
+                              <div class="ZeoOne_time-item">13</div>
+                              <div class="ZeoOne_time-item">14</div>
+                              <div class="ZeoOne_time-item">15</div>
+                              <div class="ZeoOne_time-item">16</div>
+                              <div class="ZeoOne_time-item">17</div>
+                              <div class="ZeoOne_time-item">18</div>
+                              <div class="ZeoOne_time-item">19</div>
+                              <div class="ZeoOne_time-item">20</div>
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item">22</div>
+                              <div class="ZeoOne_time-item">23</div>
+                              <div class="ZeoOne_time-item">24</div>
+                              <div class="ZeoOne_time-item">25</div>
+                              <div class="ZeoOne_time-item">26</div>
+                              <div class="ZeoOne_time-item">27</div>
+                              <div class="ZeoOne_time-item">28</div>
+                              <div class="ZeoOne_time-item">29</div>
+
+
+                          </div>
+                          <div class="ZeoOne_fourteenth-time-min">
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item">00</div>
+                              <div class="ZeoOne_time-item">10</div>
+                              <div class="ZeoOne_time-item">20</div>
+                              <div class="ZeoOne_time-item">30</div>
+                              <div class="ZeoOne_time-item">40</div>
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item"></div>
+                              <div class="ZeoOne_time-item"></div>
+                          </div>
+                          <div class="ZeoOne_fourteenth-time-show">
+                              <div class="ZeoOne_fourteenth-time-date-show">
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show">Завтра</div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                              </div>
+                              <div class="ZeoOne_fourteenth-time-hour-show">
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-ite-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show">21</div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                              </div>
+                              <div class="ZeoOne_fourteenth-time-min-show">
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show">50</div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                                  <div class="ZeoOne_time-item-show"></div>
+                              </div>
+                          </div>
+                      </div>
+
+
+                  </div>
+                  <div class="ZeoOne_fourteenth-right">
+                      {% if shop.locale == 'zh-TW' %}
+                      <img src="{{ 'ZeoOne_section14_scheduled_2_tw.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_fourteenth-right-img ZeoOne_EQ-PC">
+                      <img src="{{ 'ZeoOne_section14_scheduled_2_m_tw.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_fourteenth-right-img ZeoOne_EQ-MOB">
+                      {% elsif shop.locale == 'ko' %}
+                      <img src="{{ 'ZeoOne_section14_scheduled_2_ko.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_fourteenth-right-img ZeoOne_EQ-PC">
+                      <img src="{{ 'ZeoOne_section14_scheduled_2_m_ko.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_fourteenth-right-img ZeoOne_EQ-MOB">
+                      {% elsif shop.locale == 'ru' %}
+                      <img src="{{ 'ZeoOne_section14_scheduled_2_ru.png' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_fourteenth-right-img ZeoOne_EQ-PC">
+                      <img src="{{ 'ZeoOne_section14_scheduled_2_m_ru.png' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_fourteenth-right-img ZeoOne_EQ-MOB">
+                      {% else %}
+                      <img src="{{ 'ZeoOne_section14_scheduled_2.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_fourteenth-right-img ZeoOne_EQ-PC">
+                      <img src="{{ 'ZeoOne_section14_scheduled_2_m.jpg' | file_img_url: 'master' }}" alt=""
+                          class="ZeoOne_fourteenth-right-img ZeoOne_EQ-MOB">
+                      {% endif %}
+                  </div>
+
+
+              </div>
+          </section>
+
+          <section data-section="15" class="ZeoOne_section ZeoOne_section-fifteenth">
+              <div class="ZeoOne_section-content">
+                  <div class="ZeoOne_img-container">
+                      <img src="{{ 'ZeoOne_section15_bg.jpg' | file_img_url: 'master' }}" alt="" class="ZeoOne_full-bg">
+                      {% if shop.locale == 'zh-TW' %}
+                        <img src="{{ 'ZeoOne_section15_app_tw.png' | file_img_url: 'master' }}" alt="" class="ZeoOne_app">
+                      {% elsif shop.locale == 'ko' %}
+                        <img src="{{ 'ZeoOne_section15_app_kr.png' | file_img_url: 'master' }}" alt="" class="ZeoOne_app">
+                      {% elsif shop.locale == 'ru' %}
+                        <img src="{{ 'ZeoOne_section15_app_ru.png' | file_img_url: 'master' }}" alt="" class="ZeoOne_app">
+                      {% else %}
+                        <img src="{{ 'ZeoOne_section15_app.png' | file_img_url: 'master' }}" alt="" class="ZeoOne_app">
+                      {% endif %}
+                  </div>
+                  <div class="ZeoOne_text-container">
+                      <p class="ZeoOne_title">Настройте свою очистку</p>
+                      <p class="ZeoOne_desc">Настройте режимы стирки и сушки при помощи настраиваемых параметров, таких как температура воды, количество циклов полоскания, уровни сухости и других, для непревзойденного ухода за одеждой при стирке.</p>
+                  </div>
+              </div>
+          </section>
+          <section data-section="16" class="ZeoOne_section ZeoOne_section-sixteenth">
+              <div class="ZeoOne_section-content">
+                  <div class="ZeoOne_img-container ZeoOne_row">
+                      {% if shop.locale == 'zh-TW' %}
+                        <video class="ZeoOne_left ZeoOne_td" id="section16-phone-video" muted webkit-playsinline="true" playsinline="true">
+                          <source src="{{ 'ZeoOne_section16_phone_video_tw.mp4' | file_url  }}"  type="video/mp4">
+                        </video>
+                      {% elsif shop.locale == 'ko' %}
+                        <video class="ZeoOne_left ZeoOne_td" id="section16-phone-video" muted webkit-playsinline="true" playsinline="true">
+                          <source src="{{ 'ZeoOne_section16_phone_video_kr.mp4' | file_url  }}"  type="video/mp4">
+                        </video>
+                      {% elsif shop.locale == 'ru' %}
+                        <video class="ZeoOne_left ZeoOne_td" id="section16-phone-video" muted webkit-playsinline="true" playsinline="true">
+                          <source src="{{ 'ZeoOne_section16_phone_video_ru.mp4' | file_url  }}"  type="video/mp4">
+                        </video>
+                      {% else %}
+                        <video class="ZeoOne_left ZeoOne_td" id="section16-phone-video" muted webkit-playsinline="true" playsinline="true">
+                            <source src="{{ 'ZeoOne_section16_phone_video.mp4' | file_url  }}"  type="video/mp4">
+                        </video>
+                      {% endif %}
+                      <video class="ZeoOne_right ZeoOne_td" autoplay loop muted webkit-playsinline="true" playsinline="true">
+                          <source src="{{ 'ZeoOne_section16_drum_clean_video.mp4' | file_url  }}"  type="video/mp4">
+                      </video>
+                  </div>
+                  <div class="ZeoOne_text-container">
+                      <p class="ZeoOne_tip">Очистка барабана</p>
+                      <p class="ZeoOne_title">Безупречный барабан для идеального ухода за одеждой </p>
+                      <p class="ZeoOne_desc">Очистка барабана внутри и снаружи без усилий для беспроблемного опыта стирки. Получайте автоматические напоминания о необходимости обслуживания в приложении Roborock App<sup>8</sup>.</p>
+                  </div>
+              </div>
+          </section>
+          <section data-section="17" class="ZeoOne_section ZeoOne_section-seventeenth">
+              <div class="ZeoOne_section-content ZeoOne_row">
+                  <div class="ZeoOne_left ZeoOne_td">
+                      <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section17_1.jpg' | file_img_url: 'master' }}" alt="">
+                      <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section17_1_m.jpg' | file_img_url: 'master' }}" alt="">
+                      <div class="ZeoOne_text-container">
+                          <p class="ZeoOne_tip">Автоматическое определение загрузки</p>
+                          <p class="ZeoOne_title">Экономьте время, экономьте электроэнергию</p>
+                          <p class="ZeoOne_desc">Автоматически настраивает количество воды и время сушки в соответствии с весом одежды, экономит электроэнергию и время одновременно тщательно стирая и высушивая вашу одежду.</p>
+                      </div>
+                  </div>
+                  <div class="ZeoOne_right ZeoOne_td">
+                      <img class="ZeoOne_EQ-PC" src="{{ 'ZeoOne_section17_2.jpg' | file_img_url: 'master' }}" alt="">
+                      <img class="ZeoOne_EQ-MOB" src="{{ 'ZeoOne_section17_2_m.jpg' | file_img_url: 'master' }}" alt="">
+                      <div class="ZeoOne_text-container">
+                          <p class="ZeoOne_tip">Мотор с прямым приводом </p>
+                          <p class="ZeoOne_title">Улучшенная продуктивность с минимизацией проблем</p>
+                          <p class="ZeoOne_desc">Попробуйте улучшенную продуктивность стирки и повышенную надежность с помощью мотора с прямым приводом без ременной передачи.</p>
+                      </div>
+                  </div>
+              </div>
+          </section>
+      </div>
+  </div>
+  <section data-section="18" class="ZeoOne_section ZeoOne_section-eighteenth ZeoOne_icons-container">
+      <div class="ZeoOne_icons">
+          <div class="ZeoOne_icon-item">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg" class="ZeoOne_icon">
+                  <path d="M40.5458 67.4583H21.1894V36.9137L14.7639 41.3646L11.9392 33.5054L20.7052 26.6047C20.739 26.5778 20.7907 26.5617 20.844 26.5617L26.1802 26.5743C28.3161 29.7484 32.0254 31.7351 35.9982 31.7351C39.9709 31.7351 43.6802 29.7484 45.8161 26.5743L51.1523 26.5617C51.2057 26.5617 51.2555 26.5778 51.2911 26.6047L60.0571 33.5054L57.2324 41.3646L50.807 36.9137V49.2364C51.7557 49.0325 52.7382 48.9216 53.7474 48.9216C54.2885 48.9216 54.8224 48.9556 55.3475 49.0164V45.6009L57.0527 46.7829C57.6436 47.1906 58.3734 47.2979 59.0551 47.078C59.7368 46.858 60.2672 46.3466 60.5146 45.6635L64.854 33.593C65.2064 32.6095 64.8932 31.5169 64.0744 30.8714L54.0945 23.0139C53.265 22.3594 52.2202 22 51.1541 22H51.1416L43.1089 22.0179L42.4841 23.2786C41.3112 25.6444 38.7659 27.1715 35.9964 27.1715C33.2269 27.1715 30.6816 25.6426 29.5086 23.2786L28.8874 22.0179L20.8547 22H20.8423C19.7761 22 18.7331 22.3594 17.9036 23.0139L7.92372 30.8714C7.10318 31.5169 6.78992 32.6113 7.14412 33.593L11.4782 45.6492C11.7149 46.3198 12.2596 46.8527 12.9324 47.0726C13.607 47.2926 14.3599 47.1835 14.949 46.7776L16.6506 45.5991V68.4704C16.6506 70.4268 18.2632 72.0165 20.2442 72.0165H43.1302C42.0018 70.686 41.119 69.1428 40.5458 67.4547V67.4583Z" fill="#231815"/>
+                  <path d="M53.9355 52.6753C48.3484 52.6753 43.8203 57.2245 43.8203 62.8377C43.8203 68.451 48.3484 73.0002 53.9355 73.0002C59.5226 73.0002 64.0507 68.451 64.0507 62.8377C64.0507 57.2245 59.5226 52.6753 53.9355 52.6753ZM57.9047 63.7837H55.007V67.0848H52.88V63.7837H49.9663V61.7773H52.88V58.5889H55.007V61.7773H57.9047V63.7837Z" fill="url(#paint0_linear_3410_3467)"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_3410_3467" x1="43.8203" y1="62.8377" x2="64.0507" y2="62.8377" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  </defs>
+              </svg>
+              <span class="ZeoOne_text">Добавление одежды</span>
+          </div>
+          <div class="ZeoOne_icon-item">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg" class="ZeoOne_icon">
+                  <path d="M50.5507 20.1311C45.7897 15.3701 39.5334 12.9917 33.2812 13V16.5489C38.6254 16.5406 43.9737 18.5732 48.0432 22.6428C52.1127 26.7123 54.1412 32.0564 54.1371 37.4047H57.6859C57.6901 31.1525 55.3158 24.8962 50.5549 20.1352L50.5507 20.1311ZM33.2812 19.8228V23.3717C36.8801 23.3675 40.4748 24.7296 43.2156 27.4704C45.9522 30.207 47.3184 33.8059 47.3142 37.4047H50.8631C50.8673 32.8978 49.1595 28.3909 45.7273 24.9629C42.295 21.5348 37.7881 19.8228 33.2854 19.827L33.2812 19.8228ZM33.2812 26.6498V30.1987C35.1307 30.1903 36.9801 30.8901 38.3879 32.298C39.7958 33.7059 40.4956 35.5553 40.4873 37.4047H44.0361C44.0445 34.6472 42.9948 31.8898 40.8996 29.7905C38.8045 27.6911 36.0429 26.6456 33.2854 26.654L33.2812 26.6498Z" fill="url(#paint0_linear_3410_3487)"/>
+                  <path d="M24.4179 60.1517C18.4948 60.1517 13.6797 55.3325 13.6797 49.4135C13.6797 43.4946 18.499 38.6753 24.4179 38.6753C30.3368 38.6753 35.1561 43.4946 35.1561 49.4135C35.1561 55.3325 30.3368 60.1517 24.4179 60.1517ZM24.4179 42.5699C20.6441 42.5699 17.5743 45.6397 17.5743 49.4135C17.5743 53.1873 20.6441 56.2572 24.4179 56.2572C28.1917 56.2572 31.2615 53.1873 31.2615 49.4135C31.2615 45.6397 28.1917 42.5699 24.4179 42.5699Z" fill="#231815"/>
+                  <path d="M40.28 41.97V65.8332C40.28 67.6492 38.8013 69.1279 36.9853 69.1279H11.1102C9.29414 69.1279 7.81544 67.6492 7.81544 65.8332V29.474C7.81544 27.6579 9.29414 26.1792 11.1102 26.1792H29.2961V22.3638H11.1102C7.19064 22.3638 4 25.5502 4 29.474V65.8332C4 69.7527 7.19064 72.9434 11.1102 72.9434H36.9853C40.9048 72.9434 44.0955 69.7527 44.0955 65.8332V41.97H40.28Z" fill="#231815"/>
+                  <path d="M13.2344 30.4944H29.3625V34.893H13.2344C12.5262 34.893 11.9473 34.3182 11.9473 33.6059V31.7773C11.9473 31.0692 12.5221 30.4902 13.2344 30.4902V30.4944Z" fill="#231815"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_3410_3487" x1="8.92656" y1="35.8135" x2="60.7974" y2="35.8135" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  </defs>
+              </svg>
+              <span class="ZeoOne_text">Управление по Wifi</span>
+          </div>
+          <div class="ZeoOne_icon-item">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg" class="ZeoOne_icon">
+                  <path d="M33.2937 67.5599H9.03106C7.60385 67.5599 6.44108 66.3974 6.44108 64.9706V42.5809C6.44108 41.1541 7.60385 39.9916 9.03106 39.9916H44.7075C46.1347 39.9916 47.2974 41.1541 47.2974 42.5809V44.3887C48.8569 44.5092 50.3463 44.8669 51.7385 45.4228V42.5809C51.7385 38.7048 48.5846 35.5518 44.7075 35.5518H9.03106C5.15386 35.5556 2 38.7086 2 42.5848V64.9745C2 68.8506 5.15386 72.0036 9.03106 72.0036H37.5753C35.8642 70.8334 34.402 69.3211 33.2937 67.5638V67.5599Z" fill="#231815"/>
+                  <path d="M14.8367 35.8317H10.6484V35.1163C10.6484 26.1744 17.9245 18.9004 26.8689 18.9004C35.8132 18.9004 43.0854 26.1744 43.0854 35.1125V35.5595H38.8971V35.1125C38.8971 28.4799 33.4994 23.0875 26.8689 23.0875C20.2384 23.0875 14.8406 28.4838 14.8406 35.1125V35.8278L14.8367 35.8317Z" fill="#231815"/>
+                  <path d="M55.9667 68.695C55.9084 68.4928 55.8462 68.2906 55.7878 68.0924C55.5895 67.6569 55.3873 67.2254 55.1889 66.79L54.5473 65.7014C54.3606 65.4137 54.1739 65.1221 53.9873 64.8344C53.7812 64.5467 53.5789 64.259 53.3728 63.9674C53.1356 63.6525 52.9023 63.3376 52.6651 63.0227C52.3617 62.6572 52.0623 62.2918 51.759 61.9302C51.3701 61.4676 50.9812 61.0011 50.5923 60.5384C50.1723 60.0719 49.7523 59.6014 49.3323 59.1349C49.3168 59.1194 49.2818 59.1194 49.2584 59.1116C49.2351 59.0688 49.2234 59.0183 49.1884 58.9833C48.7995 58.5867 48.4107 58.1941 48.0218 57.8014C47.9051 57.677 47.7884 57.5526 47.6679 57.4321C46.0112 55.7836 44.269 54.2363 42.4179 52.8095C40.9596 51.682 39.4546 50.6246 37.7863 49.8237C37.0746 49.4815 36.3435 49.1977 35.5269 49.225C35.0291 49.2405 34.7374 49.4116 34.6169 49.882C34.5585 50.1153 34.578 50.3835 34.6169 50.6284C34.7374 51.371 35.0563 52.0475 35.4102 52.7045C35.5113 52.895 35.5074 53.0428 35.3985 53.2255C34.8074 54.1858 34.368 55.2083 34.0841 56.3007C33.9596 56.7828 33.878 57.2804 33.7769 57.7703C33.7419 58.2174 33.7069 58.6645 33.6719 59.1155C33.6719 59.4498 33.6797 59.7803 33.6835 60.1146C33.7147 60.3596 33.7458 60.6045 33.773 60.8533C33.8313 61.1993 33.8935 61.5453 33.9519 61.8952L34.2474 63.0227C34.3758 63.3687 34.5041 63.7147 34.6324 64.0646L35.2274 65.2387C35.5619 65.7519 35.8924 66.2651 36.2346 66.7705C36.258 66.8055 36.3941 66.825 36.4213 66.7977C36.9463 66.2846 37.4635 65.7636 37.9807 65.2465C38.3813 64.8694 38.7818 64.4884 39.1824 64.1113C39.5324 63.7653 39.8824 63.4193 40.2324 63.0732C40.2635 62.9722 40.3257 62.875 40.3257 62.7739C40.3257 62.5095 40.3063 62.249 40.2907 61.9847C40.4074 61.6231 40.5279 61.2615 40.6446 60.9C40.8196 60.6823 40.9985 60.4645 41.1735 60.2507C41.8268 59.6559 42.6085 59.5004 43.4524 59.6326C44.199 59.7492 44.7746 60.1613 45.2062 60.7794C45.4396 61.1643 45.5912 61.5803 45.6496 62.0274C45.6223 62.319 45.5951 62.6067 45.564 62.8983L45.5562 62.9411C45.5562 62.9411 45.5485 62.9683 45.5446 62.9838C45.3851 63.2832 45.2296 63.5864 45.0701 63.8858C45.0546 63.9052 45.0429 63.9208 45.0273 63.9402C45.0118 63.948 45.004 63.9558 45.004 63.9713C44.7007 64.259 44.3779 64.5156 43.9929 64.6867C43.4679 64.8966 42.9312 64.9705 42.3713 64.8305C42.309 64.815 42.2118 64.85 42.1613 64.8927C41.9124 65.1299 41.6751 65.3787 41.4301 65.6236C41.1813 65.8686 40.9324 66.1135 40.6835 66.3623C40.5474 66.4984 40.4229 66.6422 40.2907 66.7822C39.8746 67.1904 39.4585 67.5986 39.0424 68.0068C38.8052 68.2401 38.5641 68.4734 38.3268 68.7066C38.2335 68.7999 38.2763 68.8544 38.3852 68.8816C38.6029 69.041 38.8246 69.1965 39.0424 69.3559C39.5479 69.6436 40.0535 69.9313 40.5629 70.219C41.6285 70.7866 42.7913 71.0665 43.9618 71.2959C44.374 71.3776 44.8057 71.3581 45.2296 71.4009C46.0073 71.4786 46.7851 71.4553 47.5551 71.3309C48.1618 71.2298 48.7684 71.086 49.3556 70.9032C49.9079 70.7322 50.4406 70.4834 50.9812 70.2734C51.3701 70.0751 51.7551 69.873 52.1478 69.6864C52.2373 69.6436 52.3656 69.6436 52.459 69.6747C52.6223 69.7252 52.774 69.8108 52.9295 69.8808C53.3223 70.0402 53.7034 70.2307 54.1078 70.3473C54.4695 70.4523 54.8545 70.5028 55.2317 70.5222C55.6634 70.5417 55.9939 70.2462 56.0639 69.8535C56.0795 69.6591 56.0912 69.4648 56.1067 69.2704C56.06 69.0838 56.0134 68.8933 55.9667 68.7066V68.695Z" fill="url(#paint0_linear_3410_3585)"/>
+                  <path d="M57.9609 58.6838C57.957 58.5672 57.9493 58.4506 57.9454 58.3378C57.9376 58.3223 57.9259 58.3067 57.9182 58.2912C57.9065 58.1162 57.8948 57.9452 57.8871 57.7702C57.8326 57.4825 57.7782 57.1909 57.7237 56.9032C57.6148 56.5106 57.5098 56.1179 57.4009 55.7252C57.2765 55.3792 57.1482 55.0332 57.0237 54.6872C57.0237 54.6872 57.0082 54.66 57.0043 54.6483C56.9926 54.6289 56.9809 54.6056 56.9732 54.5861C56.8293 54.2868 56.6854 53.9913 56.5415 53.6919C56.4248 53.4936 56.316 53.2915 56.1915 53.0971C56.1293 52.9999 56.1332 52.9455 56.2226 52.8599C57.0471 52.0707 57.3232 51.1415 56.9732 50.0257C56.5493 48.6806 55.1726 48.0235 53.9321 48.2529C53.3371 48.3618 52.8432 48.6534 52.4349 49.0966C52.361 49.1782 52.3026 49.1938 52.1976 49.1316C51.2527 48.56 50.2454 48.1324 49.1799 47.8253C48.2271 47.5531 47.2549 47.4015 46.2749 47.3782C45.5399 47.3587 44.801 47.4326 44.066 47.4987C43.0511 47.592 42.0866 47.903 41.1455 48.284C41.0794 48.3112 41.0172 48.3501 40.9277 48.4006C42.5377 49.4076 44.0349 50.5078 45.4466 51.713C46.2749 52.4206 47.0838 53.1515 47.9005 53.8708C47.9549 53.8708 48.0093 53.863 48.0599 53.8591C48.0055 53.863 47.951 53.8669 47.9005 53.8708C48.2077 54.174 48.5149 54.4773 48.8182 54.7805C49.1877 55.146 49.5571 55.5075 49.9266 55.873L51.0193 56.9538C51.2954 57.257 51.5677 57.5603 51.8438 57.8635C52.1626 58.1979 52.4776 58.5283 52.7965 58.8627C53.0571 59.1659 53.3176 59.4692 53.5782 59.7724C53.8543 60.0912 54.1265 60.4061 54.4026 60.7249C54.706 61.1059 55.0054 61.4869 55.3087 61.8679C55.5032 62.1362 55.6937 62.4044 55.8882 62.6727C56.2343 63.1898 56.5843 63.7069 56.9304 64.2239C56.9537 64.2239 56.9771 64.2278 57.0004 64.2317C57.1754 63.7107 57.3504 63.1937 57.5254 62.6727C57.5993 62.3539 57.6732 62.039 57.7471 61.7202C57.8054 61.3742 57.8598 61.0243 57.9182 60.6783C57.9454 60.3439 57.9726 60.0135 57.9998 59.6791C57.9882 59.3448 57.9765 59.0143 57.9648 58.68L57.9609 58.6838Z" fill="url(#paint1_linear_3410_3585)"/>
+                  <path d="M26.8683 47.7598H26.8644C25.5543 47.7598 24.4922 48.8215 24.4922 50.1313V55.6636C24.4922 56.9734 25.5543 58.0352 26.8644 58.0352H26.8683C28.1784 58.0352 29.2405 56.9734 29.2405 55.6636V50.1313C29.2405 48.8215 28.1784 47.7598 26.8683 47.7598Z" fill="#0B0506"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_3410_3585" x1="33.6641" y1="60.3324" x2="56.1067" y2="60.3324" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint1_linear_3410_3585" x1="40.92" y1="55.803" x2="57.9959" y2="55.803" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  </defs>
+              </svg>
+              <span class="ZeoOne_text">Блокировка от детей</span>
+          </div>
+          <div class="ZeoOne_icon-item">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg" class="ZeoOne_icon">
+                  <path d="M23.7824 58.2797C26.8785 61.2517 30.9428 62.7792 35.2323 62.5793C43.1321 62.2134 49.6208 55.7074 49.9998 47.7682C50.2662 42.1825 47.5229 36.8457 42.8356 33.8435C42.359 33.538 42.0062 33.0741 41.8411 32.5348C41.7735 32.316 41.7398 32.0897 41.7398 31.8597L41.7398 30.2756C41.7398 26.2626 38.4898 23.0002 34.5005 23.0002C30.5112 23.0002 27.2613 26.2664 27.2613 30.2756L27.2613 31.8597C27.2613 32.663 26.8485 33.406 26.1617 33.8473C21.6658 36.7326 18.9825 41.6469 18.9825 46.9988C18.9825 51.3022 20.6863 55.3076 23.7861 58.2797L23.7824 58.2797ZM30.4512 30.2756C30.4512 28.0315 32.2676 26.206 34.5005 26.206C36.7335 26.206 38.5499 28.0315 38.5499 30.2756L38.5499 31.8597C38.5499 31.9162 38.5536 31.9766 38.5574 32.0331L30.4474 32.0331C30.4474 31.9766 30.4512 31.9162 30.4512 31.8597L30.4512 30.2756ZM27.8767 36.5515C28.4359 36.1932 28.9125 35.7482 29.3028 35.239L39.702 35.239C40.0923 35.7482 40.5726 36.1932 41.1243 36.5477C44.8509 38.9352 47.0313 43.1744 46.8174 47.6136C46.5134 53.9159 41.3607 59.083 35.0897 59.3734C34.8908 59.381 34.6957 59.3885 34.5005 59.3885C31.3106 59.3885 28.3083 58.1816 25.9928 55.9601C23.5309 53.5991 22.1762 50.4159 22.1762 46.9988C22.1762 42.7482 24.3078 38.8446 27.8805 36.5515L27.8767 36.5515Z" fill="#231815" stroke="black"/>
+                  <path d="M60.1256 64.5869L53.7271 59.471C53.4086 59.2158 53.0288 59.0923 52.6491 59.0923C52.1387 59.0923 51.6282 59.3187 51.2893 59.755C50.6932 60.5123 50.8197 61.6112 51.5711 62.2121L57.9656 67.328C58.7169 67.929 59.8112 67.8014 60.4033 67.0441C60.9995 66.2867 60.8729 65.1878 60.1216 64.5869L60.1256 64.5869Z" fill="url(#paint0_linear_3410_3604)" stroke="#D1271E" stroke-width="2"/>
+                  <path d="M55.1837 46.803C55.1837 47.7702 55.9595 48.5522 56.9191 48.5522L63.2646 48.5522C64.2242 48.5522 65 47.7702 65 46.803C65 45.8358 64.2242 45.0538 63.2646 45.0538L56.9191 45.0538C55.9595 45.0538 55.1837 45.8358 55.1837 46.803Z" fill="url(#paint1_linear_3410_3604)" stroke="#D1271E" stroke-width="2"/>
+                  <path d="M16.6236 59.0923C16.2439 59.0923 15.8641 59.2158 15.5456 59.471L9.14707 64.5869C8.39574 65.1878 8.26916 66.2867 8.86532 67.0441C9.46149 67.8014 10.5517 67.929 11.3031 67.328L17.7016 62.2121C18.453 61.6112 18.5795 60.5123 17.9834 59.755C17.6404 59.3187 17.1341 59.0923 16.6236 59.0923Z" fill="url(#paint2_linear_3410_3604)" stroke="#D1271E" stroke-width="2"/>
+                  <path d="M33.6149 68.1916C33.3895 68.4972 33.2635 68.8761 33.2798 69.2839L33.5989 77.47C33.6365 78.4313 34.4458 79.1855 35.4091 79.1552C36.3724 79.125 37.1223 78.3233 37.0846 77.362L36.7655 69.1759C36.7279 68.2145 35.9187 67.4603 34.9553 67.4906C34.4006 67.5077 33.9179 67.7808 33.6149 68.1916Z" fill="url(#paint3_linear_3410_3604)" stroke="#D1271E" stroke-width="2"/>
+                  <path d="M5.73551 48.5522L12.081 48.5522C13.0406 48.5522 13.8164 47.7702 13.8164 46.803C13.8164 45.8358 13.0406 45.0538 12.081 45.0538L5.73551 45.0538C4.77593 45.0538 4.0001 45.8358 4.0001 46.803C4.0001 47.7702 4.77593 48.5522 5.73551 48.5522Z" fill="url(#paint4_linear_3410_3604)" stroke="#D1271E" stroke-width="2"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_3410_3604" x1="60.7831" y1="63.3975" x2="50.9096" y2="63.3975" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint1_linear_3410_3604" x1="65" y1="46.803" x2="55.1837" y2="46.803" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint2_linear_3410_3604" x1="18.3631" y1="67.7067" x2="8.48966" y2="67.7067" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint3_linear_3410_3604" x1="41.5801" y1="71.905" x2="35.7194" y2="79.8509" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint4_linear_3410_3604" x1="13.8164" y1="46.803" x2="4.0001" y2="46.803" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  </defs>
+              </svg>
+              <span class="ZeoOne_text">Внутренняя подсветка</span>
+          </div>
+          <div class="ZeoOne_icon-item">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg" class="ZeoOne_icon">
+                  <path d="M26.6452 68.9894C14.9017 66.7511 7.14176 55.3602 9.34639 43.6029C10.3651 38.1703 13.3856 33.367 17.8505 30.0772C17.8585 30.0692 17.8665 30.0612 17.8784 30.0573L17.9182 30.0294C20.286 28.3685 23.1512 26.7037 25.5906 25.3735C25.6026 25.3735 25.6105 25.3655 25.6225 25.3655L25.9329 25.2898L25.901 25.2062C28.6986 23.6927 30.8555 22.6532 30.8953 22.6333L32.0016 22.1036L14.651 22L14.7744 22.3744C14.8182 22.5098 15.4589 24.4415 16.1593 26.409C10.6517 30.2046 6.71596 36.0753 5.44252 42.87C2.83597 56.7781 12.0126 70.248 25.901 72.8926L26.2512 72.9563L26.9317 69.328L26.9198 69.0412L26.6452 68.9894Z" fill="#231815"/>
+                  <path d="M36.1005 23.1068L35.7503 23.0352L35.0698 26.6675L35.0817 26.9543L35.3563 27.006C47.0997 29.2444 54.8597 40.6353 52.6551 52.3926C51.6363 57.8252 48.6159 62.6285 44.1509 65.9183C44.143 65.9223 44.135 65.9302 44.1311 65.9342L44.0873 65.9661C41.7195 67.6269 38.8543 69.2918 36.4148 70.622C36.4029 70.622 36.3949 70.63 36.383 70.63L36.0726 70.7057L36.1044 70.7893C33.3069 72.3028 31.15 73.3423 31.1102 73.3622L30.0039 73.8919L47.3544 73.9955L47.2311 73.6211C47.1873 73.4857 46.5466 71.554 45.8462 69.5865C51.3498 65.7908 55.2855 59.9202 56.559 53.1254C59.1655 39.2174 49.9888 25.7475 36.1005 23.1029V23.1068Z" fill="#231815"/>
+                  <path d="M32.8357 34.8089L23.4533 46.9668C23.0742 47.4602 23.4275 48.1708 24.0478 48.1708H28.3427C28.7993 48.1708 29.1525 48.5737 29.0879 49.0263L27.6965 58.6992C27.5888 59.4596 28.5667 59.8715 29.0362 59.2604L38.5478 46.9351C38.9269 46.4417 38.5736 45.7311 37.9533 45.7311H33.5077C33.0468 45.7311 32.6978 45.3237 32.7624 44.8756L34.1754 35.3792C34.2874 34.6143 33.3095 34.2024 32.8357 34.8135V34.8089Z" fill="url(#paint0_linear_3410_3557)"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_3410_3557" x1="23.2939" y1="47.0347" x2="38.7029" y2="47.0347" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  </defs>
+              </svg>
+              <span class="ZeoOne_text">Функция запоминания при отключении электричества</span>
+          </div>
+          <div class="ZeoOne_icon-item">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg" class="ZeoOne_icon">
+                  <g clip-path="url(#clip0_4341_57)">
+                  <path d="M52.262 72.6526H12.738C9.57374 72.6526 7 70.0596 7 66.8716V40.781C7 37.593 9.57374 35 12.738 35H52.262C55.4263 35 58 37.593 58 40.781V66.8716C58 70.0596 55.4263 72.6526 52.262 72.6526ZM12.738 39.5588C12.0677 39.5588 11.525 40.1096 11.525 40.781V66.8716C11.525 67.547 12.0717 68.0938 12.738 68.0938H52.262C52.9323 68.0938 53.475 67.543 53.475 66.8716V40.781C53.475 40.1056 52.9283 39.5588 52.262 39.5588H12.738Z" fill="#231815"/>
+                  <path d="M41.7407 75.4307H23.3169C22.0691 75.4307 21.0576 76.4506 21.0576 77.6984C21.0576 78.9369 22.0616 79.9493 23.3002 79.9493H41.7407C42.9885 79.9493 44 78.9378 44 77.69C44 76.4422 42.9885 75.4307 41.7407 75.4307Z" fill="#231815"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M31.9798 46.4092L25.6791 53.8223H25.6831C25.5435 53.9831 25.6592 54.2364 25.8707 54.2364H30.5316V62.0001H32.3871H32.6146H34.4701V54.2364H39.1304C39.3419 54.2364 39.4576 53.9871 39.318 53.8223L33.0173 46.4092C32.746 46.0876 32.2512 46.0876 31.9798 46.4092Z" fill="url(#paint0_linear_4341_57)"/>
+                  </g>
+                  <defs>
+                  <linearGradient id="paint0_linear_4341_57" x1="25.6221" y1="54.084" x2="39.379" y2="54.084" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <clipPath id="clip0_4341_57">
+                  <rect width="51" height="44.9492" fill="white" transform="translate(7 35)"/>
+                  </clipPath>
+                  </defs>
+              </svg>
+              <span class="ZeoOne_text">Обновление прошивки</span>
+          </div>
+          <div class="ZeoOne_icon-item">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg" class="ZeoOne_icon">
+                  <path d="M38.0051 52.3086C37.0635 52.3086 36.179 52.6767 35.5145 53.3508C34.8501 54.0205 34.4805 54.9164 34.4805 55.8655C34.4805 57.8257 36.0646 59.4179 38.0051 59.4179C39.9501 59.4179 41.5298 57.8213 41.5298 55.8655C41.5298 54.9164 41.1646 54.0249 40.4957 53.3508C39.8313 52.6811 38.9468 52.3086 38.0051 52.3086Z" fill="url(#paint0_linear_3410_3534)"/>
+                  <path d="M21.3333 52.3086C19.3883 52.3086 17.8086 53.9008 17.8086 55.8611C17.8086 57.8213 19.3883 59.4135 21.3333 59.4135C23.2782 59.4135 24.8579 57.8213 24.8579 55.8611C24.8579 54.912 24.4927 54.0205 23.8239 53.3464C23.1594 52.6767 22.2749 52.3042 21.3333 52.3042V52.3086Z" fill="url(#paint1_linear_3410_3534)"/>
+                  <path d="M38.0051 64.8906C36.0602 64.8906 34.4805 66.4828 34.4805 68.443C34.4805 70.4033 36.0646 71.9955 38.0051 71.9955C39.9457 71.9955 41.5298 70.4033 41.5298 68.443C41.5298 66.4828 39.9457 64.8906 38.0051 64.8906Z" fill="url(#paint2_linear_3410_3534)"/>
+                  <path d="M15.5247 64.8906C13.5797 64.8906 12 66.4828 12 68.443C12 70.4033 13.5841 71.9955 15.5247 71.9955C17.4652 71.9955 19.0494 70.4033 19.0494 68.443C19.0494 66.4828 17.4652 64.8906 15.5247 64.8906Z" fill="url(#paint3_linear_3410_3534)"/>
+                  <path d="M57.1958 55.8654C57.1958 53.9051 55.6117 52.313 53.6712 52.313C52.7295 52.313 51.845 52.6811 51.1806 53.3552C50.5161 54.0249 50.1465 54.9208 50.1465 55.8698C50.1465 57.8301 51.7306 59.4223 53.6712 59.4223C55.6117 59.4223 57.1958 57.8301 57.1958 55.8698V55.8654Z" fill="url(#paint4_linear_3410_3534)"/>
+                  <path d="M59.4758 64.8906C57.5309 64.8906 55.9512 66.4828 55.9512 68.443C55.9512 70.4033 57.5353 71.9955 59.4758 71.9955C61.4164 71.9955 63.0005 70.4033 63.0005 68.443C63.0005 66.4828 61.4164 64.8906 59.4758 64.8906Z" fill="url(#paint5_linear_3410_3534)"/>
+                  <path d="M51.9775 37.8506L43.4056 24.9093C43.322 24.7852 43.234 24.6654 43.146 24.5457L40.4354 28.3465L48.3472 40.2943C48.6948 40.8176 48.5056 41.3099 48.4044 41.4962C48.3032 41.6825 48.0084 42.1126 47.3835 42.1126H28.638C28.0088 42.1126 27.714 41.6825 27.6172 41.4962C27.5204 41.3099 27.3267 40.8221 27.6744 40.2943L35.4762 28.515L35.485 28.5017L36.2418 27.3575L39.6477 22.2129C39.1197 22.0754 38.5696 22 38.0108 22C35.837 22 33.8173 23.0866 32.6116 24.9093L24.0397 37.8506C22.9044 39.5625 22.7988 41.7534 23.7625 43.5673C24.7261 45.3812 26.5919 46.5122 28.6336 46.5122H47.3791C49.4209 46.5122 51.2866 45.3857 52.2503 43.5673C53.214 41.7534 53.1084 39.5625 51.9731 37.8506H51.9775Z" fill="#231815"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_3410_3534" x1="34.4805" y1="55.8655" x2="41.5342" y2="55.8655" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint1_linear_3410_3534" x1="17.8042" y1="22" x2="24.8579" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint2_linear_3410_3534" x1="11.9991" y1="68.443" x2="12.4391" y2="68.443" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint3_linear_3410_3534" x1="12" y1="68.443" x2="19.0538" y2="68.443" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint4_linear_3410_3534" x1="50.1421" y1="55.8654" x2="57.1958" y2="55.8654" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  <linearGradient id="paint5_linear_3410_3534" x1="55.9512" y1="68.443" x2="63.0005" y2="68.443" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  </defs>
+              </svg>
+              <span class="ZeoOne_text">Система интеллектуального распыления</span>
+          </div>
+          <div class="ZeoOne_icon-item">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg" class="ZeoOne_icon">
+                  <path d="M30.9269 29.9134C30.5844 29.8541 30.2329 29.9401 29.956 30.1476C29.679 30.3551 29.4973 30.6664 29.4586 31.0104L28.4132 39.896C28.3477 40.4445 28.6485 40.9692 29.1578 41.1946C30.632 41.8468 31.5851 43.2996 31.591 44.9006C31.591 44.9095 31.591 44.9154 31.591 44.9243C31.591 45.4283 31.8919 45.882 32.3565 46.0806L40.654 49.6414C40.8148 49.7096 40.9846 49.7451 41.1544 49.7451C41.3241 49.7451 41.5088 49.7096 41.6726 49.6354C41.9972 49.4902 42.2444 49.2174 42.3546 48.8824C42.849 47.397 43.0992 45.8523 43.0992 44.2899C43.0992 37.1594 37.9795 31.1141 30.9269 29.9163V29.9134ZM40.3115 46.7507L34.066 44.0705C33.8129 42.1226 32.693 40.3852 31.0252 39.3386L31.8055 32.6944C36.952 34.159 40.5647 38.8405 40.5647 44.2869C40.5647 45.117 40.4783 45.9413 40.3085 46.7507H40.3115Z" fill="#231815" stroke="black" stroke-width="0.6"/>
+                  <path d="M23.1624 44.9217C23.1624 43.3118 24.1185 41.8501 25.5957 41.1949C26.102 40.9695 26.4028 40.4448 26.3403 39.8963L25.2949 31.0107C25.2532 30.6668 25.0745 30.3554 24.7975 30.1479C24.5205 29.9404 24.1691 29.8574 23.8266 29.9137C16.774 31.1115 11.6543 37.1568 11.6543 44.2872C11.6543 45.8497 11.9045 47.3943 12.3989 48.8797C12.512 49.2147 12.7592 49.4875 13.0809 49.6328C13.2447 49.7069 13.4234 49.7425 13.5991 49.7425C13.7748 49.7425 13.9416 49.7069 14.0995 49.6387L22.397 46.078C22.8616 45.8793 23.1624 45.4198 23.1624 44.9157V44.9217ZM14.439 46.751C14.2692 45.9416 14.1829 45.1173 14.1829 44.2872C14.1829 38.8408 17.7926 34.1593 22.942 32.6947L23.7224 39.3389C22.0575 40.3855 20.9377 42.1229 20.6815 44.0708L14.436 46.751H14.439Z" fill="#231815" stroke="black" stroke-width="0.6"/>
+                  <path d="M30.9825 68.2933C29.8061 68.4741 28.5999 68.572 27.3728 68.572C14.4589 68.572 3.95149 58.1121 3.95149 45.2565C3.95149 32.401 14.4619 21.9411 27.3758 21.9411C40.2897 21.9411 50.7972 32.401 50.7972 45.2565C50.7972 47.1718 50.5589 49.0308 50.1211 50.8097C50.8925 51.1477 51.5536 51.7258 51.9915 52.4759L52.4799 53.3179C53.3049 50.7771 53.7546 48.0672 53.7546 45.2536C53.7516 30.7793 41.9188 19 27.3758 19C12.8328 19 1 30.7793 1 45.2565C1 59.7338 12.8328 71.5131 27.3758 71.5131C29.1479 71.5131 30.8813 71.3382 32.5551 71.0032L30.9825 68.2933Z" fill="#231815" stroke="black" stroke-width="0.8"/>
+                  <path d="M54.563 61.8444L50.3397 54.5599C49.756 53.5518 48.6749 52.9292 47.5044 52.9292H39.055C37.8845 52.9292 36.8034 53.5488 36.2196 54.5599L31.9964 61.8444C31.4127 62.8525 31.4127 64.0948 31.9964 65.1028L36.2196 72.3874C36.8034 73.3954 37.8845 74.0181 39.055 74.0181H47.5044C48.6749 74.0181 49.756 73.3984 50.3397 72.3874L54.563 65.1028C55.1467 64.0948 55.1467 62.8525 54.563 61.8444ZM39.4183 67.786C38.3521 67.786 37.4884 66.9262 37.4884 65.8648C37.4884 64.8034 38.3521 63.9435 39.4183 63.9435C40.4846 63.9435 41.3483 64.8034 41.3483 65.8648C41.3483 66.9262 40.4846 67.786 39.4183 67.786ZM43.2812 61.5865C42.2149 61.5865 41.3512 60.7267 41.3512 59.6653C41.3512 58.6039 42.2149 57.7441 43.2812 57.7441C44.3474 57.7441 45.2111 58.6039 45.2111 59.6653C45.2111 60.7267 44.3474 61.5865 43.2812 61.5865ZM47.3466 67.786C46.2803 67.786 45.4166 66.9262 45.4166 65.8648C45.4166 64.8034 46.2803 63.9435 47.3466 63.9435C48.4128 63.9435 49.2765 64.8034 49.2765 65.8648C49.2765 66.9262 48.4128 67.786 47.3466 67.786Z" fill="url(#paint0_linear_3410_3511)"/>
+                  <path d="M31.769 57.2758C27.382 58.9806 22.3874 57.9992 18.9802 54.7231L24.3679 50.7265C26.1102 51.6397 28.1831 51.7345 30.0058 50.9815L33.8747 53.8485L35.203 51.6901L30.8993 48.4999C30.5151 48.2153 30.0058 48.1708 29.577 48.3843C29.5531 48.3961 29.5263 48.411 29.5025 48.4258C28.1027 49.2263 26.3544 49.1344 25.05 48.1856C24.6002 47.8595 23.9927 47.8654 23.5489 48.1945L16.3414 53.5401C16.0614 53.7477 15.8828 54.059 15.8411 54.4029C15.7994 54.7468 15.9036 55.0907 16.124 55.3576C18.9951 58.7997 23.1468 60.629 27.376 60.629C28.198 60.629 29.026 60.5519 29.845 60.4126L31.772 57.2788L31.769 57.2758Z" fill="#231815" stroke="black" stroke-width="0.6"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_3410_3511" x1="31.5556" y1="63.4751" x2="55.0008" y2="63.4751" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C30D23"/>
+                  <stop offset="1" stop-color="#EA5514"/>
+                  </linearGradient>
+                  </defs>
+              </svg>
+              <span class="ZeoOne_text">Барабан из нержавеющей стали</span>
+          </div>
+      </div>
+  </section>
+  <section data-section="19" class="ZeoOne_section ZeoOne_section-nineteenth">
+      {% if shop.locale == 'ko' %}
+          <div class="ZeoOne_section-content ZeoOne_colors-img-content ZeoOne_nineteenth-2 ZeoOne_row">
+              <img class="ZeoOne_colors-img" src="{{ 'ZeoOne_section19_colors_ko.jpg' | file_img_url: 'master' }}" alt="" />
+              <p class="ZeoOne_colors-title">error</p>
+          </div>
+      {% elsif shop.locale == 'ru' %}
+
+      {% elsif shop.locale != 'zh-TW' %}
+          <div class="ZeoOne_section-content ZeoOne_nineteenth-1 ZeoOne_row">
+              <img src="{{ 'ZeoOne_section19_colors.jpg' | file_img_url: 'master' }}" alt="">
+              <div class="ZeoOne_colors">
+                  <div class="ZeoOne_circles">
+                      <span class="ZeoOne_circle ZeoOne_white"></span>
+                      <span class="ZeoOne_circle ZeoOne_grey"></span>
+                  </div>
+                  <span class="ZeoOne_text">Доступно в 2 цветах</span>
+              </div>
+          </div>
+      {% endif %}
+      <div class="ZeoOne_section-content ZeoOne_nineteenth-2 ZeoOne_row">
+          <div class="ZeoOne_dimensions">
+              <p class="ZeoOne_title">Размеры Zeo One</p>
+              <p class="ZeoOne_size">595 x 850 x 660 mm</p>
+          </div>
+          {% if shop.locale == 'ru' %}
+          <img src="{{ 'ZeoOne_section19_dimension_ru.png' | file_img_url: 'master' }}" alt="">
+          {% else %}
+          <img src="{{ 'ZeoOne_section19_dimension.jpg' | file_img_url: 'master' }}" alt="">
+          {% endif %}
+
+
+      </div>
+  </section>
+  <section data-section="20" class="ZeoOne_section ZeoOne_email-container">
+      <div class="ZeoOne_text-area">
+          <!-- form元素要保留 -->
+          <section class="ZeoOne_email ZeoOne_container">
+              {% form 'customer' %}
+              {{ form.errors | default_errors }}
+              {% if form.posted_successfully? %}
+              <div class="ZeoOne_newsletter--form ZeoOne_py-9 ZeoOne_space-responsive">
+                  <div class="ZeoOne_note ZeoOne_form-success">{{ 'general.index.subscription_success' | t }}</div>
+              </div>
+              {% else %}
+              <h2 class="ZeoOne_p-title">Следите за новостями</h2>
+              <p class="ZeoOne_p-desc">Подписывайтесь на оповещения о наличии товаров, эксклюзивных предложениях, акциях и многом другом.</p>
+              <div class="ZeoOne_p-input">
+                  <input type="hidden" name="contact[tags]" value="zeo-one">
+                  <div class="ZeoOne_input-box" style="border: 1px solid #d6d6d6;">
+                      <input style="outline: none;" type="email" required
+                          value="{% if customer %}{{ customer.email }}{% endif %}"
+                          placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="Email"
+                          autocorrect="off" autocapitalize="off">
+                      <span class="ZeoOne_bg-primary">
+                          <button id="Subscribe" type="submit" aria-label="Subscription now">
+                              <span>
+                                  <svg class="ZeoOne_Subscription" xmlns="http://www.w3.org/2000/svg"
+                                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                                      <image class="ZeoOne_Subscription" x="0px" y="0px" width="24px" height="25px"
+                                          xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                                  </svg>
+                              </span>
+                              <span class="ZeoOne_newsletter__submit-text--small">
+                                  <span class="ZeoOne_icon ZeoOne_icon-arrow-right" aria-hidden="true"></span>
+                              </span>
+                          </button>
+                      </span>
+                  </div>
+              </div>
+              {% endif %}
+              {% endform %}
+          </section>
+      </div>
+  </section>
+  <section data-section="21" class="ZeoOne_section ZeoOne_notes-container">
+      <p><span style='font-size:1.3em'>*</span> Изображения и видеоролики приведены исключительно в иллюстративных целях и могут представлять продукт не точным образом.</p>
+      <p><span>1.</span> На основе внутреннего тестирования, проведенного производителем. Расчет проведен на основе загрузки стиральной машины семьи из трех человек при условии частоты стирок раз в два дня. Отдельные результаты могут отличаться.</p>
+      {% if shop.locale != 'zh-TW' %}
+          <p><span>2.</span> Сертифицировано по стандартам IEC 60456: 2022, сертификат № 4840123157301 от TÜV SÜD.</p>
+      {% endif %}
+      <p><span>3.</span> Сертифицировано по стандартам IEC 60335-1: 2020, сертификат № 4840123142501 от TÜV SÜD</p>
+      <p><span>4.</span> Примите во внимание, что слово «ворс» означает «ворс от тканей», а не шерсть котов и собак.</p>
+      {% if shop.locale != 'ko' and shop.locale != 'en-Global' and shop.locale != 'de' and shop.locale != 'nb'  and shop.locale != 'sv'  and shop.locale != 'ru'%}
+        <p>error</p>
+      {% endif %}
+      <p><span>5.</span> На основе внутреннего тестирования, проведенного производителем. Расчет проведен на основе загрузки стиральной машины семьи из трех человек при условии частоты стирок раз в два дня. Отдельные результаты могут отличаться.</p>
+      <p><span>6.</span> Примите во внимание, что реальное время стирки/сушки может отличаться в зависимости от объема загрузки.</p>
+      <p><span>7.</span> Примите во внимание, что время начала цикла можно установить в пределах 24 часов.</p>
+      <p><span>8.</span> Напоминание приложения будет запущено после 30 циклов стирки и сушки.</p>
+      <p><span>9.</span> На основе внутреннего тестирования, проведенного производителем. </p>
+
+      {% if shop.locale == 'ko' or shop.locale == 'en-Global' or shop.locale == 'de'  %}
+      <p><span>10.</span> На основе внутреннего тестирования, проведенного производителем..</p>
+      <p><span>11.</span> На основе внутреннего тестирования, проведенного производителем.</p>
+      <p>error</p>
+      {% elsif shop.locale == 'nb' or shop.locale == 'sv' %}
+      <p><span>10.</span> На основе внутреннего тестирования, проведенного производителем..</p>
+      {% elsif  shop.locale == 'ru' %}
+      <p><span>10.</span> На основе внутреннего тестирования, проведенного производителем..</p>
+      <p><span>11.</span> На основе внутреннего тестирования, проведенного производителем.</p>
+      {% else %}
+
+      {% endif %}
+  </section>
+</div>
+<div class="ZeoOne_full_screen_video">
+  <button type="button" class="ZeoOne_video-close ZeoOne_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="ZeoOne_ico-close"
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+  </button>
+  <div class="ZeoOne_full_video" role="document">
+      <div class="ZeoOne_modal-body">
+          <div class="ZeoOne_embed-responsive ZeoOne_embed-responsive-16by9">
+              {% comment %} q5eh1AufmCQ {% endcomment %}
+              <iframe class="ZeoOne_as-youtube-video" id="youtubeVideoFrame"
+                  src="https://www.youtube-nocookie.com/embed/z4EK_kQon_Y?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+                  allowfullscreen>
+              </iframe>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+{% schema %}
+{
+"name": "page",
+"settings": [
+{
+"type": "checkbox",
+"id": "showPurchase",
+"label": "Show purchase btn",
+"default": false
+},
+{
+"type": "text",
+"id": "purchaseText",
+"label": "purchase btn text",
+"default": "Purchase Now"
+},
+{
+"type": "text",
+"id": "btn_text1",
+"label": "compare btn text 1",
+"default": "Coming Soon"
+},
+{
+"type": "checkbox",
+"id": "open_purchase1",
+"label": "compare btn 1 open purchase",
+"default": false
+},
+{
+"type": "text",
+"id": "btn_text2",
+"label": "compare btn text 2",
+"default": "Coming Soon"
+},
+{
+"type": "checkbox",
+"id": "open_purchase2",
+"label": "compare btn 2 open purchase",
+"default": true
+},
+{
+"type": "text",
+"id": "btn_text3",
+"label": "compare btn text 3",
+"default": "Coming Soon"
+},
+{
+"type": "checkbox",
+"id": "open_purchase3",
+"label": "compare btn 3 open purchase",
+"default": false
+},
+{
+"type": "checkbox",
+"id": "show_recommend",
+"label": "Show recommend navigation",
+"default": false
+},
+{
+"type": "text",
+"id": "recommend_product_title",
+"label": "Recommend product title",
+"default": "Roborock S7 MaxV"
+},
+{
+"type": "text",
+"id": "recommend_product_btn",
+"label": "Recommend product button",
+"default": "Buy now"
+},
+{
+"type": "checkbox",
+"id": "showLive",
+"label": "Show Live",
+"default": false
+},
+{
+"type": "text",
+"id": "LiveBtn",
+"label": "Live Button",
+"default": "LIVE"
+},
+{
+"type": "text",
+"id": "LiveUrl",
+"label": "Live Url",
+"default": "https://www.instagram.com/roborockde/"
+}
+],
+"blocks": [
+{
+"type": "recommend_product",
+"name": "Recommend product",
+"settings": [
+{
+"type": "header",
+"content": "Recommend product"
+},
+{
+"type": "image_picker",
+"id": "image",
+"label": "Product image",
+"info": "180 x 180.jpg recommended"
+},
+{
+"type": "text",
+"id": "product_name",
+"label": "Product name"
+},
+{
+"type": "text",
+"id": "product_class_name_prefix",
+"label": "Product class name prefix for SEO"
+},
+{
+"type": "text",
+"id": "link1",
+"label": "link1"
+},
+{
+"type": "image_picker",
+"id": "link_image1",
+"label": "link image 1",
+"info": "70 x 25.jpg recommended"
+},
+{
+"type": "text",
+"id": "link2",
+"label": "link2"
+},
+{
+"type": "image_picker",
+"id": "link_image2",
+"label": "link image 2",
+"info": "70 x 25.jpg recommended"
+},
+{
+"type": "text",
+"id": "link3",
+"label": "link3"
+},
+{
+"type": "image_picker",
+"id": "link_image3",
+"label": "link image 3",
+"info": "70 x 25.jpg recommended"
+},
+{
+"type": "text",
+"id": "link4",
+"label": "link4"
+},
+{
+"type": "image_picker",
+"id": "link_image4",
+"label": "link image 4",
+"info": "70 x 25.jpg recommended"
+},
+{
+"type": "text",
+"id": "link5",
+"label": "link5"
+},
+{
+"type": "image_picker",
+"id": "link_image5",
+"label": "link image 5",
+"info": "70 x 25.jpg recommended"
+},
+{
+"type": "text",
+"id": "link6",
+"label": "link6"
+},
+{
+"type": "image_picker",
+"id": "link_image6",
+"label": "link image 6",
+"info": "70 x 25.jpg recommended"
+},
+{
+"type": "text",
+"id": "link7",
+"label": "link7"
+},
+{
+"type": "image_picker",
+"id": "link_image7",
+"label": "link image 7",
+"info": "70 x 25.jpg recommended"
+},
+{
+"type": "text",
+"id": "link8",
+"label": "link8"
+},
+{
+"type": "image_picker",
+"id": "link_image8",
+"label": "link image 8",
+"info": "70 x 25.jpg recommended"
+},
+{
+"type": "text",
+"id": "link9",
+"label": "link9"
+},
+{
+"type": "image_picker",
+"id": "link_image9",
+"label": "link image 9",
+"info": "70 x 25.jpg recommended"
+}
+]
+}
+]
+}
+{% endschema %}

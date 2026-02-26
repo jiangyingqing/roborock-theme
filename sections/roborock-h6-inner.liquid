@@ -1,0 +1,245 @@
+{% layout 'bootstrap' %}
+<link rel="stylesheet" href="{{ 'heros-H6-h6-inner-index.css' | asset_url }}">
+<main role="main" id="root">
+  <section class="section section-banner position-relative">
+    <div class="container position-relative">
+    {% if shop.locale == 'ko' %}
+      <div class="container-figure-wrap">
+        <picture class="">
+          <source media="(max-width: 751.98px)"
+            sizes="(max-width: 720px) 100vw, 720px"
+            srcset="
+              {{ 'heros-H6-h6-inner-banner1-m-kr.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'heros-H6-h6-inner-banner1-m-kr.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'heros-H6-h6-inner-banner1-m-kr.jpg' | asset_img_url: '634x' }} 634w">
+          <img alt="{{ 'h6-inner.banner1-img-alt' | t }}" class="d-block w-100" sizes="(max-width: 2560px) 100vw, 2560px" src="{{ 'heros-H6-h6-inner-banner1-kr.jpg' | asset_img_url: 'master' }}" srcset="
+              {{ 'heros-H6-h6-inner-banner1-kr.jpg' | asset_img_url: '750x' }} 750w,
+              {{ 'heros-H6-h6-inner-banner1-kr.jpg' | asset_img_url: '1039x' }} 1039w,
+              {{ 'heros-H6-h6-inner-banner1-kr.jpg' | asset_img_url: '1294x' }} 1294w,
+              {{ 'heros-H6-h6-inner-banner1-kr.jpg' | asset_img_url: '1512x' }} 1512w,
+              {{ 'heros-H6-h6-inner-banner1-kr.jpg' | asset_img_url: '1712x' }} 1712w,
+              {{ 'heros-H6-h6-inner-banner1-kr.jpg' | asset_img_url: '1886x' }} 1886w,
+              {{ 'heros-H6-h6-inner-banner1-kr.jpg' | asset_img_url: '2560x' }} 2560w" title="{{ 'h6-inner.banner1-img-alt' | t }}">
+        </picture>
+      </div>
+      <div class="zoom-item zoom-item1 zoom-item1-kr">
+        <div class="zoom-point"></div>
+        <div class="zoom-target">
+          <img alt="{{ 'h6-inner.banner1-img1-alt' | t }}" src="{{ 'heros-H6-h6-inner-p1-1-kr.png' | asset_img_url: 'master' }}" title="{{ 'h6-inner.banner1-img1-alt' | t }}">
+        </div>
+      </div>
+      <div class="zoom-item zoom-item2 zoom-item2-kr">
+        <div class="zoom-point"></div>
+        <div class="zoom-target">
+          <img alt="{{ 'h6-inner.banner1-img2-alt' | t }}" src="{{ 'heros-H6-h6-inner-p1-2-kr.png' | asset_img_url: 'master' }}" title="{{ 'h6-inner.banner1-img2-alt' | t }}">
+        </div>
+      </div>
+      <div class="zoom-item zoom-item3 zoom-item3-kr">
+        <div class="zoom-point"></div>
+        <div class="zoom-target">
+          <img alt="{{ 'h6-inner.banner1-img3-alt' | t }}" src="{{ 'heros-H6-h6-inner-p1-3-kr.png' | asset_img_url: 'master' }}" title="{{ 'h6-inner.banner1-img3-alt' | t }}">
+        </div>
+      </div>
+    {% else %}
+      <div class="container-figure-wrap">
+        <picture class="">
+          <source media="(max-width: 751.98px)"
+            sizes="(max-width: 720px) 100vw, 720px"
+            srcset="
+              {{ 'heros-H6-h6-inner-banner1-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'heros-H6-h6-inner-banner1-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'heros-H6-h6-inner-banner1-m.jpg' | asset_img_url: '634x' }} 634w">
+          <img alt="{{ 'h6-inner.banner1-img-alt' | t }}" class="d-block w-100" sizes="(max-width: 2560px) 100vw, 2560px" src="{{ 'heros-H6-h6-inner-banner1.jpg' | asset_img_url: 'master' }}" srcset="
+              {{ 'heros-H6-h6-inner-banner1.jpg' | asset_img_url: '750x' }} 750w,
+              {{ 'heros-H6-h6-inner-banner1.jpg' | asset_img_url: '1039x' }} 1039w,
+              {{ 'heros-H6-h6-inner-banner1.jpg' | asset_img_url: '1294x' }} 1294w,
+              {{ 'heros-H6-h6-inner-banner1.jpg' | asset_img_url: '1512x' }} 1512w,
+              {{ 'heros-H6-h6-inner-banner1.jpg' | asset_img_url: '1712x' }} 1712w,
+              {{ 'heros-H6-h6-inner-banner1.jpg' | asset_img_url: '1886x' }} 1886w,
+              {{ 'heros-H6-h6-inner-banner1.jpg' | asset_img_url: '2560x' }} 2560w" title="{{ 'h6-inner.banner1-img-alt' | t }}">
+        </picture>
+      </div>
+      <div class="zoom-item zoom-item1">
+        <div class="zoom-point"></div>
+        <div class="zoom-target">
+          <img alt="{{ 'h6-inner.banner1-img1-alt' | t }}" src="{{ 'heros-H6-h6-inner-p1-1.png' | asset_img_url: 'master' }}">
+        </div>
+      </div>
+      <div class="zoom-item zoom-item2">
+        <div class="zoom-point"></div>
+        <div class="zoom-target">
+          <img alt="{{ 'h6-inner.banner1-img2-alt' | t }}" src="{{ 'heros-H6-h6-inner-p1-2.png' | asset_img_url: 'master' }}">
+        </div>
+      </div>
+      <div class="zoom-item zoom-item3">
+        <div class="zoom-point"></div>
+        <div class="zoom-target">
+          <img alt="{{ 'h6-inner.banner1-img3-alt' | t }}" src="{{ 'heros-H6-h6-inner-p1-3.png' | asset_img_url: 'master' }}">
+        </div>
+      </div>
+    {% endif %}
+    </div>
+    <div class="banner-content mt-3 mt-sm-6 mt-md-7 mt-lg-9 py-3 py-sm-0 w-100">
+      <div class="container">
+        <div class="banner1-text text-white">
+          <h1 class="">{{ 'h6-inner.banner1-title' | t }}</h1>
+          <p class="h4">{{ 'h6-inner.banner1-text' | t }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-allergens text-white py-3 py-sm-6 py-md-7 py-lg-9">
+    <div class="container">
+      <p class="h4 text-center mt-3">{{ 'h6-inner.banner2-text' | t }}</p>
+      <div class="allergens-list d-flex justify-content-between my-lg-9 my-md-7 my-sm-6 my-5">
+        <div class="allergens-item mt-sm-0 mt-5">
+          <img alt="{{ 'h6-inner.banner2-img1-alt' | t }}" src="{{ 'heros-H6-h6-inner-p2-1.png' | asset_img_url: 'master' }}" title="{{ 'h6-inner.banner2-img1-alt' | t }}">
+          <p class="h5 text-center mt-lg-6 mt-md-5 mt-sm-4 mt-2">{{ 'h6-inner.banner2-item1_html' | t }}</p>
+        </div>
+        <div class="allergens-item mt-sm-0 mt-5">
+          <img alt="{{ 'h6-inner.banner2-img2-alt' | t }}" src="{{ 'heros-H6-h6-inner-p2-2.png' | asset_img_url: 'master' }}" title="{{ 'h6-inner.banner2-img2-alt' | t }}">
+          <p class="h5 text-center mt-lg-6 mt-md-5 mt-sm-4 mt-2">{{ 'h6-inner.banner2-item2_html' | t }}</p>
+        </div>
+        <div class="allergens-item mt-sm-0 mt-5">
+          <img alt="{{ 'h6-inner.banner2-img3-alt' | t }}" src="{{ 'heros-H6-h6-inner-p2-3.png' | asset_img_url: 'master' }}" title="{{ 'h6-inner.banner2-img3-alt' | t }}">
+          <p class="h5 text-center mt-lg-6 mt-md-5 mt-sm-4 mt-2">{{ 'h6-inner.banner2-item3_html' | t }}</p>
+        </div>
+        <div class="allergens-item mt-sm-0 mt-5">
+          <img alt="{{ 'h6-inner.banner2-img4-alt' | t }}" src="{{ 'heros-H6-h6-inner-p2-4.png' | asset_img_url: 'master' }}" title="{{ 'h6-inner.banner2-img4-alt' | t }}">
+          <p class="h5 text-center mt-lg-6 mt-md-5 mt-sm-4 mt-2">{{ 'h6-inner.banner2-item4_html' | t }}</p>
+        </div>
+        <div class="allergens-item mt-sm-0 mt-5">
+          <img alt="{{ 'h6-inner.banner2-img5-alt' | t }}" src="{{ 'heros-H6-h6-inner-p2-5.png' | asset_img_url: 'master' }}" title="{{ 'h6-inner.banner2-img5-alt' | t }}">
+          <p class="h5 text-center mt-lg-6 mt-md-5 mt-sm-4 mt-2">{{ 'h6-inner.banner2-item5_html' | t }}</p>
+        </div>
+        <div class="allergens-item mt-sm-0 mt-5">
+          <img alt="{{ 'h6-inner.banner2-img6-alt' | t }}" src="{{ 'heros-H6-h6-inner-p2-6.png' | asset_img_url: 'master' }}" title="{{ 'h6-inner.banner2-img6-alt' | t }}">
+          <p class="h5 text-center mt-lg-6 mt-md-5 mt-sm-4 mt-2">{{ 'h6-inner.banner2-item6_html' | t }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-longer position-relative">
+    <div class="container">
+      <div class="container-figure-wrap">
+        <picture class="">
+          <source media="(max-width: 751.98px)"
+            sizes="(max-width: 720px) 100vw, 720px"
+            srcset="
+              {{ 'heros-H6-h6-inner-banner3-m.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'heros-H6-h6-inner-banner3-m.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'heros-H6-h6-inner-banner3-m.jpg' | asset_img_url: '634x' }} 634w">
+          <img alt="{{ 'h6-inner.banner3-img-alt' | t }}" class="d-block w-100" sizes="(max-width: 2560px) 100vw, 2560px" src="{{ 'heros-H6-h6-inner-banner3.jpg' | asset_img_url: 'master' }}" srcset="
+              {{ 'heros-H6-h6-inner-banner3.jpg' | asset_img_url: '750x' }} 750w,
+              {{ 'heros-H6-h6-inner-banner3.jpg' | asset_img_url: '1039x' }} 1039w,
+              {{ 'heros-H6-h6-inner-banner3.jpg' | asset_img_url: '1294x' }} 1294w,
+              {{ 'heros-H6-h6-inner-banner3.jpg' | asset_img_url: '1512x' }} 1512w,
+              {{ 'heros-H6-h6-inner-banner3.jpg' | asset_img_url: '1712x' }} 1712w,
+              {{ 'heros-H6-h6-inner-banner3.jpg' | asset_img_url: '1886x' }} 1886w,
+              {{ 'heros-H6-h6-inner-banner3.jpg' | asset_img_url: '2560x' }} 2560w" title="{{ 'h6-inner.banner3-img-alt' | t }}">
+        </picture>
+      </div>
+    </div>
+    <div class="banner-content mt-lg-7 mt-md-6 mt-sm-5 mt-3 py-3 py-sm-0 w-100">
+      <div class="container">
+        <p class="h4 text-center">{{ 'h6-inner.banner3-text' | t }}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section-test">
+    <div class="container">
+      <div class="py-sm-5 py-lg-9 py-md-6">
+        <div class="container-figure-wrap">
+          <picture class="">
+            <source media="(max-width: 751.98px)"
+              sizes="(max-width: 720px) 100vw, 720px"
+              srcset="
+                {{ 'heros-H6-h6-inner-banner4-m.jpg' | asset_img_url: '320x' }} 320w,
+                {{ 'heros-H6-h6-inner-banner4-m.jpg' | asset_img_url: '489x' }} 489w,
+                {{ 'heros-H6-h6-inner-banner4-m.jpg' | asset_img_url: '634x' }} 634w">
+            <img alt="{{ 'h6-inner.banner4-img-alt' | t }}" class="banner-bg d-block" sizes="(max-width: 2560px) 100vw, 2560px" src="{{ 'heros-H6-h6-inner-banner4.jpg' | asset_img_url: 'master' }}" srcset="
+                {{ 'heros-H6-h6-inner-banner4.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-H6-h6-inner-banner4.jpg' | asset_img_url: '1039x' }} 1039w,
+                {{ 'heros-H6-h6-inner-banner4.jpg' | asset_img_url: '1294x' }} 1294w,
+                {{ 'heros-H6-h6-inner-banner4.jpg' | asset_img_url: '1512x' }} 1512w,
+                {{ 'heros-H6-h6-inner-banner4.jpg' | asset_img_url: '1712x' }} 1712w,
+                {{ 'heros-H6-h6-inner-banner4.jpg' | asset_img_url: '1886x' }} 1886w,
+                {{ 'heros-H6-h6-inner-banner4.jpg' | asset_img_url: '2560x' }} 2560w" title="{{ 'h6-inner.banner4-img-alt' | t }}">
+          </picture>
+        </div>
+        <div class="section-test-text px-2 px-sm-0">
+          <p class="h4 text-center text-sm-left">{{ 'h6-inner.banner4-text' | t }}</p>
+        </div>
+        <div class="section-test-img-btn mt-md-6 mt-sm-5">
+          <img alt="" src="{{ 'heros-H6-h6-inner-p4-1.png' | asset_img_url: 'master' }}">
+          {% if section.settings.video_show %}
+            <button id="myModalTrigger2" type="button" data-toggle="modal" data-target="#myModal2" class=" px-0 h4 text-sm-white popup-video-btn mt-lg-4 mt-md-3 mt-2 d-flex align-items-center">{{ 'h6-inner.banner4-video' | t }} 
+              <svg class="ml-2" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="m16 0c-8.837 0-16 7.163-16 16s7.163 16 16 16 16-7.163 16-16-7.163-16-16-16zm0 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zm-4-20 12 7-12 7z"/></svg>
+            </button>
+          {% endif %}
+        </div>
+        <div class="test-data mt-md-5 mt-4">
+          <h2 class="text-center text-sm-left">{{ 'h6-inner.banner4-table-title' | t }}</h2>
+          <div class="mt-3 test-data-wrapper">
+            <div class="test-data-table">
+              <div class="p-2"></div>
+              <div class="p-2 table-prop">{{ 'h6-inner.banner4-table-row1' | t }}</div>
+              <div class="p-2 table-prop">{{ 'h6-inner.banner4-table-row2' | t }}</div>
+              <div class="p-2 table-prop">{{ 'h6-inner.banner4-table-row3' | t }}</div>
+              <div class="p-2 table-prop">{{ 'h6-inner.banner4-table-row4' | t }}</div>
+              <div class="p-2 table-prop">{{ 'h6-inner.banner4-table-column1' | t }}</div>
+              <div class="p-2">>99.99</div>
+              <div class="p-2">>99.99</div>
+              <div class="p-2">>99.99</div>
+              <div class="p-2">>99.99</div>
+              <div class="p-2 table-prop">{{ 'h6-inner.banner4-table-column2' | t }}</div>
+              <div class="p-2">79.70</div>
+              <div class="p-2">98.37</div>
+              <div class="p-2">93.61</div>
+              <div class="p-2">99.12</div>
+              <div class="p-2 table-prop">{{ 'h6-inner.banner4-table-column3' | t }}</div>
+              <div class="p-2">93.33</div>
+              <div class="p-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="myModal2" class="modal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header p-0 border-0">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">
+              </span>
+            </button>
+          </div>
+          <div class="embed-responsive embed-responsive-16by9">
+            <iframe allowfullscreen="" src="https://www.youtube-nocookie.com/embed/{{ section.settings.video_link }}?enablejsapi=1&amp;modestbranding=1&amp;showinfo=0&amp;rel=0&amp;theme=light&amp;color=white&amp;controls=1&amp;disablekb=1">
+</iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script defer src="{{ 'heros-H6-h6-inner-index.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "page",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id":  "video_show",
+      "label":  "show video?"
+    },
+    {
+      "type": "text",
+      "id": "video_link",
+      "label":  "video link"
+    }
+  ]
+}
+{% endschema %}

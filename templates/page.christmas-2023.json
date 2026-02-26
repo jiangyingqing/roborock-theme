@@ -1,0 +1,145 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "christmas-header": {
+      "type": "christmas-header",
+      "settings": {
+        "show_header": true,
+        "title": "THAT SATISFYING FEELING",
+        "subtitle": "HAPPY HOLIDAY!"
+      }
+    },
+    "christmas-letter": {
+      "type": "christmas-letter",
+      "blocks": {
+        "a538204e-c884-41df-99ac-07ae182bf603": {
+          "type": "text",
+          "settings": {
+            "list_item": "Dear Roborockers,"
+          }
+        },
+        "df9ad461-ac44-4357-9545-51e52bdefd60": {
+          "type": "text",
+          "settings": {
+            "list_item": "As we approach the festive season, I wanted to take a moment to extend my warmest wishes to you and your loved ones on behalf of the entire Roborock family. The holiday season is a time for joy, reflection, and gratitude, and we are immensely grateful for your continued support and trust in our products."
+          }
+        },
+        "5aba3072-f858-4ab2-96fe-5c4202a0e21d": {
+          "type": "text",
+          "settings": {
+            "list_item": "This year has been filled with challenges, but it has also highlighted the importance of coming together as a community. At Roborock, we strive to provide you with innovative and reliable home cleaning solutions, and your satisfaction is our greatest reward."
+          }
+        },
+        "0518c7fa-7d71-4e72-8d31-7e07121f6325": {
+          "type": "text",
+          "settings": {
+            "list_item": "As you gather with family and friends to celebrate the holidays, may your homes be filled with warmth and laughter. May the spirit of the season bring you moments of joy and peace. And as we usher in the New Year, may it be filled with prosperity, good health, and exciting new opportunities."
+          }
+        },
+        "d0be8330-b439-41b1-9f9c-dead2a2d0093": {
+          "type": "text",
+          "settings": {
+            "list_item": "Thank you for choosing Roborock as your trusted companion in home cleaning. We look forward to continuing to serve you in the coming year and beyond. Your trust and presence in the Roborock community inspire us to continue on this sincere journey of enhancing your moments."
+          }
+        },
+        "15250c00-cc85-4fe1-9b24-5b865a905bc9": {
+          "type": "text",
+          "settings": {
+            "list_item": "May your holidays be Merry and Bright!"
+          }
+        }
+      },
+      "block_order": [
+        "a538204e-c884-41df-99ac-07ae182bf603",
+        "df9ad461-ac44-4357-9545-51e52bdefd60",
+        "5aba3072-f858-4ab2-96fe-5c4202a0e21d",
+        "0518c7fa-7d71-4e72-8d31-7e07121f6325",
+        "d0be8330-b439-41b1-9f9c-dead2a2d0093",
+        "15250c00-cc85-4fe1-9b24-5b865a905bc9"
+      ],
+      "settings": {
+        "show_letter": true,
+        "writer": "Quan Gang",
+        "inscriber": "President of Roborock"
+      }
+    },
+    "christmas-footer": {
+      "type": "christmas-footer",
+      "blocks": {
+        "61009bf3-d06c-42ac-aaae-09860233fbde": {
+          "type": "text",
+          "settings": {
+            "song_name": "Don't Stop The Music",
+            "song_singer": "Rihanna"
+          }
+        },
+        "7a6ad36c-4d07-413c-b311-0f0f4ce791d9": {
+          "type": "text",
+          "settings": {
+            "song_name": "All I Want for Chrismas is You",
+            "song_singer": "Mariah Carey"
+          }
+        },
+        "35dc97bd-6fdd-4176-8b5f-fb2ec1a656e7": {
+          "type": "text",
+          "settings": {
+            "song_name": "Je te donne",
+            "song_singer": "Jean Jacques Goldman, Michael Jones"
+          }
+        },
+        "27b7a4e2-0389-454b-aa5f-c2e0ee0abd57": {
+          "type": "text",
+          "settings": {
+            "song_name": "Laissez-moi danser",
+            "song_singer": "Dalida"
+          }
+        },
+        "734a979f-e5f0-4817-a145-b1ed8ebeeee0": {
+          "type": "text",
+          "settings": {
+            "song_name": "Whenever, Whenever",
+            "song_singer": "Shakira"
+          }
+        }
+      },
+      "block_order": [
+        "61009bf3-d06c-42ac-aaae-09860233fbde",
+        "7a6ad36c-4d07-413c-b311-0f0f4ce791d9",
+        "35dc97bd-6fdd-4176-8b5f-fb2ec1a656e7",
+        "27b7a4e2-0389-454b-aa5f-c2e0ee0abd57",
+        "734a979f-e5f0-4817-a145-b1ed8ebeeee0"
+      ],
+      "settings": {
+        "show_playlists": true,
+        "playlists_title": "Roborock Playlists",
+        "playlists_subtitle": "",
+        "playlists_des": "Mix the cleaning hustle with some music vibes! Our special playlist is here to turn your cleaning hours into your jam time. Jump into the awesome tunes we've picked just for you on Spotify!",
+        "playlists_box_image": "shopify:\/\/shop_images\/Enjoy_yourself.jpg",
+        "playlists_box_title": "Enjoy yourself",
+        "playlists_box_des": "Turn the cleaning time into time for you",
+        "playlists_btn_text": "Listen on Spotify",
+        "playlists_link": "https:\/\/open.spotify.com\/playlist\/7ycXzT3VFRe9ZHoT83hqay?si=c62ef5b0aa0f49c5",
+        "show_email": true,
+        "email_title": "Следите за новостями",
+        "footer_text1": "Политика конфиденциальности",
+        "footer_link1": "https:\/\/global.roborock.com\/pages\/privacy-policy",
+        "footer_text2": "Пользовательское соглашение",
+        "footer_link2": "https:\/\/global.roborock.com\/pages\/user-agreement"
+      }
+    }
+  },
+  "order": [
+    "christmas-header",
+    "christmas-letter",
+    "christmas-footer"
+  ]
+}

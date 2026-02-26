@@ -1,0 +1,141 @@
+{% style %}
+  .ro-highlights {
+    position: relative;
+    width: 944px;
+    margin: 120px auto 80px;
+    text-align: center;
+  }
+
+  .ro-highlight {
+    display: inline;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 44px;
+    vertical-align: middle;
+    color: var(--main-color);
+  }
+
+  .ro-highlights p {
+    opacity: 0.3;
+  }
+
+  .ro-highlight__gsap {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .ro-highlight__gsap .word {
+    opacity: 0;
+    display: inline !important;
+  }
+  /* .ro-highlight__gsap .char {
+    opacity: 0;
+    display: inline !important;
+  } */
+
+  @media (max-width: 1183px) {
+    .ro-highlights {
+      width: 534px;
+    }
+    .ro-highlight {
+      font-size: 32px;
+      line-height: 36px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .ro-highlights {
+      width: var(--inner-content-width);
+      margin: 100px auto 60px;
+      text-align: left;
+    }
+  }
+{% endstyle %}
+
+<script defer="defer" src="{{ 'split-type.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<div id="{{ block.id }}" class="ro-highlights">
+  <p class="ro-highlight">{{ block.settings.highlight_texts }}</p>
+  <div class="ro-highlight ro-highlight__gsap" aria-hidden="true">{{ block.settings.highlight_texts }}</div>
+</div>
+
+<script>
+  (function () {
+    function handleScroll() {
+      //得到动画部分文案
+      const highlightChar = $('#{{block.id}} .ro-highlight__gsap').get(0);
+
+      //分割文案成单词
+      const highlightTexts = new SplitType(highlightChar, {
+        types: 'words',
+        tagName: 'span'
+      });
+
+      //无障碍处理
+      highlightTexts.words.forEach((word) => {
+        word.setAttribute('aria-hidden', 'true');
+      });
+
+      //绑定滚动动画
+      let trigger = {
+        pin: false,
+        pinSpacing: true,
+        trigger: highlightChar,
+        start: 'top 90%',
+        end: 'bottom 10%',
+        scrub: true,
+        {% comment %} toggleActions: 'play play reverse reverse', {% endcomment %}
+        preventOverlaps: true,
+      };
+      let scrollTimeline = gsap.timeline({
+        scrollTrigger: trigger,
+      });
+
+      scrollTimeline.fromTo(
+        highlightTexts.words,
+        {
+          opacity:0
+        },
+        {
+          opacity: 1,
+          duration: 0.3,
+          stagger: 0.3,
+        }
+      );
+      scrollTimeline.to({}, {}, '+=1');
+    }
+
+    
+
+    document.addEventListener('DOMContentLoaded', function () {
+      
+      $('#{{ block.id }}.ro-highlights').on('highlightClick', function () {
+       //点击tab 更新对应gsap
+         handleScroll();
+      });
+      
+      {% comment %} if($("#{{ block.id }}.ro-highlights").is(':visible')) {% endcomment %}
+      handleScroll();
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "高亮文案片段列表",
+  "tag": null,
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "highlight_texts",
+      "label": "文案"
+    }
+  ],
+  "presets": [
+    {
+      "name": "高亮文案片段列表"
+    }
+  ]
+}
+{% endschema %}

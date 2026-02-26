@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="{{ 'store-collectionPage-index.css' | asset_url }}">
+{% layout 'bootstrap' %}
+<style>
+  .btn{
+    font-size: 14px;
+  }
+</style>
+<main class="overflow-hidden" role="main" id="root">
+  {% include 'back-to-top' %}
+  
+  {% section 'store-collection-content-phaseII-acc' %}
+  {% section 'store-collection-text-row-with-image-phaseII-acc' %}
+  {% section 'store-collection-sweeper-banner-phaseII-acc' %}
+  {% section 'store-collection-vacuum-cleaner-banner-phaseII-acc' %}
+  {% section 'store-collection-list-phaseII-acc' %}
+  {% section 'store-collection-product-phaseII-acc' %}
+  {% section 'store-collection-information-phaseII-acc' %}
+</main>
+
+
+<!--产品页Breadcrumb-->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Roborock Store",
+      "item": "{{ shop.url }}/pages/roborock-store"
+    }]
+  }
+</script>
+<script type="text/javascript">
+  var dataLayer = dataLayer || [];
+  dataLayer.push({
+    event: 'crto_homepage',
+    crto: {
+      email: ''
+    }
+  });
+</script> 
+<script defer src="{{ 'store-collectionPage-index.js' | asset_url }}"></script>

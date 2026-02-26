@@ -1,0 +1,302 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "ces-landing": {
+      "type": "ces-landing",
+      "blocks": {
+        "c7a557cc-1811-4c8e-b79d-a051203a9545": {
+          "type": "newly_launched",
+          "settings": {
+            "image": "shopify://shop_images/S8_MaxV_Ultra-B.png",
+            "image_mob": "shopify://shop_images/S8_MaxV_Ultra-B_6560e053-c161-4b52-a0ed-62241e3f9e93.png",
+            "title": "S8 MaxV Ultra",
+            "desc1": "FlexiArm Design™ Side Brush&Edge Mop",
+            "desc2": "VibraRise™ 3.0 Mopping System",
+            "desc3": "Reactive AI 2.0 Obstacle Recognition",
+            "desc4": "\"Hello Rocky\" Intelligent Voice Assistant",
+            "btn_text": "Подробнее",
+            "btn_link": "shopify://pages/roborock-s8-maxv-ultra"
+          }
+        },
+        "c7a557cc-1811": {
+          "type": "newly_launched",
+          "settings": {
+            "image": "shopify://shop_images/S8_Max_Ultra-B.png",
+            "image_mob": "shopify://shop_images/S8_Max_Ultra-B_36f2fe0d-cc4c-490e-97e3-7437b215e987.png",
+            "title": "S8 Max Ultra",
+            "desc1": "FlexiArm Design™ Side Brush&Edge Mop",
+            "desc2": "VibraRise™ 3.0 Mopping System",
+            "desc3": "Reactive 3D Obstacle Recognition",
+            "desc4": "",
+            "btn_text": "Подробнее",
+            "btn_link": "shopify://pages/roborock-s8-max-ultra"
+          }
+        },
+        "c7a557cc-1988": {
+          "type": "newly_launched",
+          "settings": {
+            "image": "shopify://shop_images/Q_Revo_MaxV-W.png",
+            "image_mob": "shopify://shop_images/Q_Revo_MaxV_6b206f60-0146-4a80-98d3-63c0ad5e73e6.png",
+            "title": "Roborock Qrevo MaxV",
+            "desc1": "FlexiArm Design™ Edge Mopping System",
+            "desc2": "Multifunctional Dock 2.0",
+            "desc3": "Hello Rocky Intelligent Voice Assistant",
+            "desc4": "Reactive AI Obstacle Recognition",
+            "btn_text": "Подробнее",
+            "btn_link": "shopify://pages/roborock-q-revo-maxv"
+          }
+        },
+        "3c0c18fb-1537-41c9-8696-1f78f636cb2f": {
+          "type": "newly_launched",
+          "settings": {
+            "image": "shopify://shop_images/Q_Revo_Pro-B.png",
+            "image_mob": "shopify://shop_images/Q_Revo_Pro-B_f2421dd5-57ce-4afc-b9cb-27bac0b66427.png",
+            "title": "Roborock Qrevo Pro",
+            "desc1": "FlexiArm Design™ Edge Mopping System",
+            "desc2": "Multifunctional Dock 2.0",
+            "desc3": "7000Pa HyperForce™ Suction Power",
+            "desc4": "",
+            "btn_text": "Подробнее",
+            "btn_link": "shopify://pages/roborock-q-revo-pro-1"
+          }
+        },
+        "633d7419-3a7e-44de-b679-45ab094a21b8": {
+          "type": "newly_launched",
+          "settings": {
+            "image": "shopify://shop_images/Flexi_Pro.png",
+            "image_mob": "shopify://shop_images/Flexi_Pro_15ac8380-263e-4f21-8185-5a46780fa5f6.png",
+            "title": "Roborock Flexi Pro",
+            "desc1": "Roborock RevoBrush® 2.0 for a Clean Roller at All Times",
+            "desc2": "FlatReach Body Design for Cleaning under Low Profile Furnitures",
+            "desc3": "DirTect® Smart Cleaning & Self-Cleaning",
+            "desc4": "Intelligent App and Voice Alert",
+            "btn_text": "Подробнее",
+            "btn_link": "shopify://pages/roborock-flexi-pro"
+          }
+        },
+        "803a7242-bdad-4034-9b51-0820c977bb29": {
+          "type": "newly_launched",
+          "settings": {
+            "image": "shopify://shop_images/Flexi_Lite.png",
+            "image_mob": "shopify://shop_images/Flexi_Lite_28b5c6d1-c768-4bc6-8289-ec36f8a92415.png",
+            "title": "Roborock Flexi Lite",
+            "desc1": "Roborock RevoBrush® 2.0 for a Clean Roller at All Times",
+            "desc2": "FlatReach Body Design for Cleaning under Low Profile Furnitures",
+            "desc3": "DirTect® Smart Cleaning & Self-Cleaning",
+            "desc4": "Lightweight Design",
+            "btn_text": "Подробнее",
+            "btn_link": "shopify://pages/roborock-flexi-lite"
+          }
+        },
+        "16d3aff8-c950-4c78-b38b-1c99a42c2629": {
+          "type": "roborock_schedule",
+          "settings": {
+            "title": "PEPCOM's Digital Experience!",
+            "time": "2024.01.08 7:00-10:00 PM PST",
+            "site": "The Mirage"
+          }
+        },
+        "1d9a6782-ad30-490e-9957-85454823f89b": {
+          "type": "roborock_schedule",
+          "settings": {
+            "title": "#RoborockTechTalk Panel Discussion",
+            "time": "2024.01.10 2:00-4:00 PM PST",
+            "site": "Venetian, Floor 3, Room Lido 3003"
+          }
+        },
+        "d308ffcb-7aa2": {
+          "type": "press_releases",
+          "settings": {
+            "image": "shopify://shop_images/20240112-113925.jpg",
+            "title": "Roborock and Leading Analyst Firm Release White Paper with Insights on The Role of Smart Cleaning Technology in Shaping Future Lifestyles at 2024 Consumer Electronics Show",
+            "time": "January 11, 2024",
+            "blog_link": "https://newsroom.roborock.com/us/news/roborock-and-leading-analyst-firm-release-white-paper-with-insights-on-the-role-of-smart-cleaning-technology-in-shaping-future-lifestyles-at-2024-consumer-electronics-show"
+          }
+        },
+        "d308ffcb-7aa2-4186-b34d-90bd5d72561b": {
+          "type": "press_releases",
+          "settings": {
+            "image": "shopify://shop_images/20240109-104139.jpg",
+            "title": "Roborock Unveils New Fleet Of Smart Home Cleaning Devices at 2024 Consumer Electronics Show With Next-Generation Robotic Intelligence",
+            "time": "January 8, 2024",
+            "blog_link": "https://newsroom.roborock.com/us/news/roborock-unveils-new-fleet-of-smart-home-cleaning-devices-at-2024-consumer-electronics-show-with-next-generation-robotic-intelligence"
+          }
+        },
+        "moments_first_aXeNi9": {
+          "type": "moments_first",
+          "settings": {
+            "image": "shopify://shop_images/XH_2226-opq706711149.jpg"
+          }
+        },
+        "moments_first_AMmPhi": {
+          "type": "moments_first",
+          "settings": {
+            "image": "shopify://shop_images/XH_1951-opq706681076.jpg"
+          }
+        },
+        "moments_first_VrbD7w": {
+          "type": "moments_first",
+          "settings": {
+            "image": "shopify://shop_images/XH_2484-opq707347223.jpg"
+          }
+        },
+        "c1217902-fb14-4c2b-a01c-87a18515c960": {
+          "type": "moments_first",
+          "settings": {
+            "image": "shopify://shop_images/1_c2cc733b-08ae-40f4-a68f-463e3d7f8bdc.jpg"
+          }
+        },
+        "7627bd43-f6c6-4dfa-9f60-a0d73635d7ae": {
+          "type": "moments_first",
+          "settings": {
+            "image": "shopify://shop_images/2_4dbf885f-6e8a-4d33-aa77-5fa0f569b3d8.jpg"
+          }
+        },
+        "c639d940-30e8-4d7d-b890-b2aaa4cce868": {
+          "type": "moments_first",
+          "settings": {
+            "image": "shopify://shop_images/3_f74e1fb9-20ea-48da-bff5-33222d146fc5.jpg"
+          }
+        },
+        "ef80f55d-4a29-4173-9342-94de92356da9": {
+          "type": "moments_first",
+          "settings": {
+            "image": "shopify://shop_images/4_5ca55d82-b7b9-4a69-b181-1a139237b1f9.jpg"
+          }
+        },
+        "b3d98fc1-1cf2-44bc-83d7-9af6336f7181": {
+          "type": "moments_first",
+          "settings": {
+            "image": "shopify://shop_images/5_244f9adc-175f-4ce6-863e-765d5c49924e.jpg"
+          }
+        },
+        "13183eaf-cea9-4090-a913-2fef1892bb9f": {
+          "type": "moments_first",
+          "settings": {
+            "image": "shopify://shop_images/6_6561bbdb-23a5-470a-9c3b-676b9ce780c7.jpg"
+          }
+        },
+        "moments_second_3YtJkE": {
+          "type": "moments_second",
+          "settings": {
+            "image": "shopify://shop_images/XH_2222-opq706710126.jpg"
+          }
+        },
+        "moments_second_XJ4AE4": {
+          "type": "moments_second",
+          "settings": {
+            "image": "shopify://shop_images/XH_1660-opq706680600.jpg"
+          }
+        },
+        "moments_second_icQCme": {
+          "type": "moments_second",
+          "settings": {
+            "image": "shopify://shop_images/XH_2489-opq707347204.jpg"
+          }
+        },
+        "70d001ec-5b41-415b-9416-cdc75a234032": {
+          "type": "moments_second",
+          "settings": {
+            "image": "shopify://shop_images/7_1501c87b-86e8-4176-902f-eef8af26469a.jpg"
+          }
+        },
+        "2e977d07-7d84-4415-a1e2-4f6bc8eeaf9f": {
+          "type": "moments_second",
+          "settings": {
+            "image": "shopify://shop_images/8_994a6fcf-6258-4574-91d4-25009dea6749.jpg"
+          }
+        },
+        "6e489276-e7fc-4aed-84dd-feeb8c85bf37": {
+          "type": "moments_second",
+          "settings": {
+            "image": "shopify://shop_images/9.jpg"
+          }
+        },
+        "3da5efd2-343a-45e6-acde-07444677e580": {
+          "type": "moments_second",
+          "settings": {
+            "image": "shopify://shop_images/10.jpg"
+          }
+        },
+        "ac3d2f6a-f67f-4d04-8b6f-2b4016486f7c": {
+          "type": "moments_second",
+          "settings": {
+            "image": "shopify://shop_images/11_a662318f-52da-4da3-9183-ce410299accb.jpg"
+          }
+        },
+        "5fa51390-70f9-4ff8-8c84-ed61a45c8639": {
+          "type": "moments_second",
+          "settings": {
+            "image": "shopify://shop_images/12_1d046a9f-672b-4871-b0b7-19eb1921fb58.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "c7a557cc-1811-4c8e-b79d-a051203a9545",
+        "c7a557cc-1811",
+        "c7a557cc-1988",
+        "3c0c18fb-1537-41c9-8696-1f78f636cb2f",
+        "633d7419-3a7e-44de-b679-45ab094a21b8",
+        "803a7242-bdad-4034-9b51-0820c977bb29",
+        "16d3aff8-c950-4c78-b38b-1c99a42c2629",
+        "1d9a6782-ad30-490e-9957-85454823f89b",
+        "d308ffcb-7aa2",
+        "d308ffcb-7aa2-4186-b34d-90bd5d72561b",
+        "moments_first_aXeNi9",
+        "moments_first_AMmPhi",
+        "moments_first_VrbD7w",
+        "c1217902-fb14-4c2b-a01c-87a18515c960",
+        "7627bd43-f6c6-4dfa-9f60-a0d73635d7ae",
+        "c639d940-30e8-4d7d-b890-b2aaa4cce868",
+        "ef80f55d-4a29-4173-9342-94de92356da9",
+        "b3d98fc1-1cf2-44bc-83d7-9af6336f7181",
+        "13183eaf-cea9-4090-a913-2fef1892bb9f",
+        "moments_second_3YtJkE",
+        "moments_second_XJ4AE4",
+        "moments_second_icQCme",
+        "70d001ec-5b41-415b-9416-cdc75a234032",
+        "2e977d07-7d84-4415-a1e2-4f6bc8eeaf9f",
+        "6e489276-e7fc-4aed-84dd-feeb8c85bf37",
+        "3da5efd2-343a-45e6-acde-07444677e580",
+        "ac3d2f6a-f67f-4d04-8b6f-2b4016486f7c",
+        "5fa51390-70f9-4ff8-8c84-ed61a45c8639"
+      ],
+      "settings": {
+        "showLive": false,
+        "Livelink": "",
+        "Livelinkbtn": "KOL LIVE",
+        "showVideo": true,
+        "youtubelink": "mUr7YlTkFII",
+        "whitepaperlink": "https://drive.google.com/file/d/1JIn_0z4GExg1Mk24kQtCzpyQys-s-xS_/view",
+        "showNewly": true,
+        "showPress": true,
+        "showMoments": true
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    }
+  },
+  "order": [
+    "ces-landing",
+    "subscription-popup"
+  ]
+}

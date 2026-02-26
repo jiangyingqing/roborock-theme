@@ -1,0 +1,8 @@
+<a class="ro-btn {{ class }} theme-{{ theme }} size-{{ size }}" href="{{ url }}" aria-label="{{ aria_label }}" style="width: {{ width | default: 'auto' }};">
+    {% if asset_icon and asset_icon != blank %}
+    <img class="icon" src="{{ asset_icon | asset_url }}" width="auto" height="16px" alt="" />
+    {% elsif icon_url and icon_url != blank %}
+    <img class="icon" src="{{ icon_url | image_url }}" width="auto" height="16px" alt="" />
+    {% endif %}
+    {{ label }}
+</a>

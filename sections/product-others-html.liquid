@@ -1,0 +1,442 @@
+{% include 'product-html' section: section, enable_block: true %}
+{% schema %}
+{
+  "name": "Product specs",
+  "settings": [
+    {
+      "type": "header",
+      "content": "What's in the Box"
+    },
+    {
+      "label": "Enable What's in the Box",
+      "id": "enable_WhatsintheBox",
+      "type": "checkbox",
+      "default": false
+    },
+    {
+      "id": "secitiontitle",
+      "type": "text",
+      "label": "What's in the Box title"
+    },
+    {
+      "type": "header",
+      "content": "Product video"
+    },
+    {
+      "type": "text",
+      "id": "videolink",
+      "label": "Product Video link"
+    },
+    {
+      "type": "header",
+      "content": "Compare"
+    },
+    {
+      "type": "url",
+      "id": "compare_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Customer Reviews"
+    },
+    {
+      "label": "Enable Customer Reviews",
+      "id": "enable_customer_reviews_box",
+      "type": "checkbox",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "bannertitle",
+      "label": "title",
+      "default": "Banner title"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Background image for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image_xs",
+      "label": "Background image for moblie"
+    },
+    {
+      "type": "header",
+      "content": "reviews"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo1",
+      "label": "Comment image"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait1",
+      "label": "Avatar"
+    },
+    {
+      "type": "text",
+      "id": "reviews1",
+      "label": "Comment description",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews1name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews1desp",
+      "label": "Author Introduction"
+    },
+    {
+      "type": "text",
+      "id": "prize_alt1",
+      "label": "Comment image alt"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo2",
+      "label": "Comment image"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait2",
+      "label": "Avatar"
+    },
+    {
+      "type": "text",
+      "id": "reviews2",
+      "label": "Comment description",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews2name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews2desp",
+      "label": "Author Introduction"
+    },
+    {
+      "type": "text",
+      "id": "prize_alt2",
+      "label": "Comment image alt"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo3",
+      "label": "Comment image"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait3",
+      "label": "Avatar"
+    },
+    {
+      "type": "text",
+      "id": "reviews3",
+      "label": "Comment description",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews3name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews3desp",
+      "label": "Author Introduction"
+    },
+    {
+      "type": "text",
+      "id": "prize_alt3",
+      "label": "Comment image alt"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo4",
+      "label": "Comment image"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait4",
+      "label": "Avatar"
+    },
+    {
+      "type": "text",
+      "id": "reviews4",
+      "label": "Comment description",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews4name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews4desp",
+      "label": "Author Introduction"
+    },
+    {
+      "type": "text",
+      "id": "prize_alt4",
+      "label": "Comment image alt"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "WhatsintheBox",
+      "name": "Add What's in the Box",
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Product name"
+        },
+        {
+          "id": "productimg",
+          "type": "image_picker",
+          "label": "Product image"
+        },
+        {
+          "id": "alt",
+          "type": "text",
+          "label": "Product alt"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{%- comment -%}
+{% include 'product-html' section: section, enable_block: false %}
+
+{
+  "name": "Product specs",
+  "settings": [
+    {
+      "type": "header",
+      "content": "What's in the Box"
+    },
+    {
+      "label": "Enable What's in the Box",
+      "id": "enable_WhatsintheBox",
+      "type": "checkbox",
+      "default": false
+    },
+    {
+      "id": "secitiontitle",
+      "type": "text",
+      "label": "WhatsintheBox title"
+    },
+    {
+      "id": "title1",
+      "type": "text",
+      "label": "Product1 name"
+    },
+    {
+      "id": "productimg1",
+      "type": "image_picker",
+      "label": "Product1 image"
+    },
+    {
+      "id": "title2",
+      "type": "text",
+      "label": "Product2 name"
+    },
+    {
+      "id": "productimg2",
+      "type": "image_picker",
+      "label": "Product2 image"
+    },
+    {
+      "id": "title3",
+      "type": "text",
+      "label": "Product3 name"
+    },
+    {
+      "id": "productimg3",
+      "type": "image_picker",
+      "label": "Product3 image"
+    },
+    {
+      "id": "title4",
+      "type": "text",
+      "label": "Product4 name"
+    },
+    {
+      "id": "productimg4",
+      "type": "image_picker",
+      "label": "Product4 image"
+    },
+    {
+      "type": "header",
+      "content": "Product video"
+    },
+    {
+      "type": "text",
+      "id": "videolink",
+      "label": "Product video link"
+    },
+    {
+      "type": "header",
+      "content": "Compare"
+    },
+    {
+      "type": "url",
+      "id": "compare_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Customer Reviews"
+    },
+    {
+      "label": "Enable Customer Reviews",
+      "id": "enable_customer_reviews_box",
+      "type": "checkbox",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "bannertitle",
+      "label": "title",
+      "default": "Banner title"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "backgourd image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image_xs",
+      "label": "backgourd image @2x for moblie"
+    },
+    {
+      "type": "header",
+      "content": "reviews"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo1",
+      "label": "prize logo image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait1",
+      "label": "author portrait image @2x for pc"
+    },
+    {
+      "type": "text",
+      "id": "reviews1",
+      "label": "Customer review",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews1name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews1desp",
+      "label": "Author description"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo2",
+      "label": "prize logo image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait2",
+      "label": "author portrait image @2x for pc"
+    },
+    {
+      "type": "text",
+      "id": "reviews2",
+      "label": "Customer review",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews2name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews2desp",
+      "label": "Author description"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo3",
+      "label": "prize logo image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait3",
+      "label": "author portrait image @2x for pc"
+    },
+    {
+      "type": "text",
+      "id": "reviews3",
+      "label": "Customer review",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews3name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews3desp",
+      "label": "Author description"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo4",
+      "label": "prize logo image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait4",
+      "label": "author portrait image @2x for pc"
+    },
+    {
+      "type": "text",
+      "id": "reviews4",
+      "label": "Customer review",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews4name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews4desp",
+      "label": "Author description"
+    }
+  ]
+}
+{%- endcomment -%}

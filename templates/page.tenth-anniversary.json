@@ -1,0 +1,700 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "tenth-anniversary-video": {
+      "type": "tenth-anniversary-video",
+      "settings": {
+        "show_section1": true,
+        "ifa_url": "https://global.roborock.com/pages/ifa-2024",
+        "youtube_url": "https://www.baidu.com",
+        "youtube_text": "Link to",
+        "ifa_text": "Click and Explore",
+        "ifa_year": "IFA 2024",
+        "ifa_show": true,
+        "youtube_video_show": false
+      }
+    },
+    "tenth-anniversary-send-word": {
+      "type": "tenth-anniversary-send-word",
+      "settings": {
+        "show_section2": true,
+        "text": "For ten years, our commitment to a user-centric approach has been the guiding star that has shaped our vision and driven our success. As we celebrate this milestone, we remain dedicated to listening, learning, and evolving with our users.",
+        "logo": "shopify://shop_images/tenth_logo.png",
+        "logo_m": "shopify://shop_images/tenth_logo.png",
+        "signature": "shopify://shop_images/signature.png",
+        "signature_m": "shopify://shop_images/tenth_signature_m.png",
+        "sign_name": "QUAN GANG, ROBOROCK PRESIDENT",
+        "linkedln_url": "https://www.linkedin.com/in/quan-gang-ab41bb2/",
+        "linkedln_text": "LinkedIn"
+      }
+    },
+    "tenth-anniversary-send-milestones": {
+      "type": "tenth-anniversary-send-milestones",
+      "blocks": {
+        "text_2017": {
+          "type": "text",
+          "settings": {
+            "name": "S5",
+            "year": "2017",
+            "item_pc_image": "shopify://shop_images/10th-s5.png",
+            "item_mob_image": "shopify://shop_images/10th-s5.png",
+            "item_des": "Launched the first Roborock branded robot vacuum."
+          }
+        },
+        "text_2019": {
+          "type": "text",
+          "settings": {
+            "name": "S5 Max",
+            "year": "2019",
+            "item_pc_image": "shopify://shop_images/10th-S5Max.png",
+            "item_mob_image": "shopify://shop_images/10th-S5Max.png",
+            "item_des": "Precision mopping, taking cleanliness to the next level."
+          }
+        },
+        "text_2020": {
+          "type": "text",
+          "settings": {
+            "name": "S6 MaxV",
+            "year": "2020",
+            "item_pc_image": "shopify://shop_images/10th-S6MaxV.png",
+            "item_mob_image": "shopify://shop_images/10th-S6MaxV.png",
+            "item_des": "Pioneered dual-camera tech for smarter obstacle avoidance."
+          }
+        },
+        "text_2021": {
+          "type": "text",
+          "settings": {
+            "name": "S7",
+            "year": "2021",
+            "item_pc_image": "shopify://shop_images/10th-S7.png",
+            "item_mob_image": "shopify://shop_images/10th-S7.png",
+            "item_des": "Combined ultrasonic mopping with the innovative VibraRise system."
+          }
+        },
+        "text_2021_2": {
+          "type": "text",
+          "settings": {
+            "name": "Dyad",
+            "year": "2021",
+            "item_pc_image": "shopify://shop_images/10th-Dyad.png",
+            "item_mob_image": "shopify://shop_images/10th-Dyad.png",
+            "item_des": "Delivered edge-to-edge wet/dry cleaning."
+          }
+        },
+        "text_2022": {
+          "type": "text",
+          "settings": {
+            "name": "S7 MaxV Ultra",
+            "year": "2022",
+            "item_pc_image": "shopify://shop_images/10th-S7MaxVUltra.png",
+            "item_mob_image": "shopify://shop_images/10th-S7MaxVUltra.png",
+            "item_des": "Unveiled the multipurpose dock."
+          }
+        },
+        "text_2023": {
+          "type": "text",
+          "settings": {
+            "name": "Zeo One",
+            "year": "2023",
+            "item_pc_image": "shopify://shop_images/10th-ZeoOne.png",
+            "item_mob_image": "shopify://shop_images/10th-ZeoOne.png",
+            "item_des": "Featured the unique Zeo Cycle tech."
+          }
+        },
+        "text_2024": {
+          "type": "text",
+          "settings": {
+            "name": "S8 MaxV Ultra",
+            "year": "2024",
+            "item_pc_image": "shopify://shop_images/10th-S8MaxVUltra.png",
+            "item_mob_image": "shopify://shop_images/10th-S8MaxVUltra.png",
+            "item_des": "Set the standard as the world's first Matter-certified robot vacuum cleaner."
+          }
+        }
+      },
+      "block_order": [
+        "text_2017",
+        "text_2019",
+        "text_2020",
+        "text_2021",
+        "text_2021_2",
+        "text_2022",
+        "text_2023",
+        "text_2024"
+      ],
+      "settings": {
+        "show_section3": true,
+        "des": "*The product model listed is for reference only. The actual models available may vary according to the specific market launch conditions.",
+        "title": "Innovative Milestones"
+      }
+    },
+    "tenth-anniversary-send-numbers": {
+      "type": "tenth-anniversary-send-numbers",
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "item_title": "No.1",
+            "item_des": "in Global RVC Sales"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "item_title": "170<span>+</span>",
+            "item_des": "Countries and Regions"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "item_title": "15 <span>Million+</span>",
+            "item_des": "Household"
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "item_title": "1 <span>Million+</span>",
+            "item_des": "APP Active Users"
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "text_3",
+        "text_4"
+      ],
+      "settings": {
+        "show_section4": true,
+        "title": "Numbers at A Glance"
+      }
+    },
+    "tenth-anniversary-send-love": {
+      "type": "tenth-anniversary-send-love",
+      "settings": {
+        "show_section5": true,
+        "text_pc": "LOVE,<br>ROCKING LIFE WITH YOU!",
+        "text_m": "LOVE,<br>ROCKING<br>LIFE<br>WITH<br>YOU!"
+      }
+    },
+    "tenth-anniversary-send-six-video": {
+      "type": "tenth-anniversary-send-six-video",
+      "settings": {
+        "show_section6": true,
+        "tenth_six_youtobe_link": "nGcX7IZ2zBc"
+      }
+    },
+    "tenth-anniversary-send-user": {
+      "type": "tenth-anniversary-send-user",
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "item_title": "Matt Stamburski",
+            "item_des": "We used to have a robot vacuum cleaner from a competitor brand but since we got our first Roborock, there’s no going back to the competition. We have two cats John and Pixar and, as you can imagine, cat hair is everywhere. A robot vacuum is a life saver. I now have the Roborock S8 Max V Ultra complete with its self-cleaning dock. Not only does it vacuum with tons of power, it mops the floors! This saves me a ton of time and gives me more time to pet my kitties!",
+            "item_pc_image": "shopify://shop_images/Matt_Stamburski.png",
+            "item_mob_image": "shopify://shop_images/Matt_Stamburski.png"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "item_title": "Anthony M.",
+            "item_des": "I recently started developing some physical health issues which makes it harder for me to keep my apartment clean. Not to mention I have two pets (including a fuzzy dog who loves to shed her fur all over the place). So, I invested in a Roborock S7 Max Ultra. This machine is truly impressive, it handles everything that I throw at it with ease: dust, dirt, crumbs, kitty litter, and even endless piles of dog fur. Now I'm able to spend more time and energy playing with my dog and less time and energy cleaning up after her – for that I am very grateful.",
+            "item_pc_image": "shopify://shop_images/Anthony_M.png",
+            "item_mob_image": "shopify://shop_images/Anthony_M.png"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "item_title": "Jan & Nadine. Bacon & Schnitzel",
+            "item_des": "The first time we saw a Roborock vacuum robot was at someone's house in our family and we were impressed by the cleaning and route planning.That convinced us so much that we had to have a Roborock ourselves and that was 6 years ago. This robot now vacuums our upper floor and has cleaned a total of 40,000 m².For the ground floor, we bought a Roborock S7 MaxV Ultra vacuum & mop robot with docking station in March 2023 and it makes our everyday life so much easier.Because of our mini pigs Bacon & Schnitzel, the robot vacuums and mops the living room, dining room and kitchen every day, and even the entire ground floor twice a week, and it has already cleaned 25,000 m² in this short time.It works perfectly and we only have to replace the wearing parts regularly. Our mini pigs mainly lose skin flakes, hair/bristles and leave cute footprints on the floor and everything is reliably cleaned by the Roborock.Even in the summer, when both of them lose all their hair/bristles, the S7 MaxV always got everything clean.",
+            "item_pc_image": "shopify://shop_images/Jan_Nadine_Bacon_Schnitzel.png",
+            "item_mob_image": "shopify://shop_images/Jan_Nadine_Bacon_Schnitzel.png"
+          }
+        },
+        "text_yxQLmX": {
+          "type": "text",
+          "settings": {
+            "item_title": "Luc Riché",
+            "item_des": "Knowing that my wife was against these robots, I didn’t tell her I’d ordered the Roborock S7 maxV. I set it to do a full clean of the house before she came back from work. “Wowwww,” she said, when she arrived, “it’s super clean, thanks!” Then she saw the robot and asked, “What is that?” And I answered with a big smile: “It’s the one who did all the cleaning!” Since then we’ve been super happy with our Roborock for saving so many hours of cleaning!",
+            "item_pc_image": "shopify://shop_images/Luc_Riche.png",
+            "item_mob_image": "shopify://shop_images/Luc_Riche.png"
+          }
+        },
+        "text_XKVTaE": {
+          "type": "text",
+          "settings": {
+            "item_title": "Joel and Teeko (the dog)",
+            "item_des": "I adopted my dog Teeko a couple of years ago and that was the end of cleaning floors for me. After struggling with the mess for a while, I decided to get a Roborock S8 Pro. It was the self-emptying dust bin that caught my eye initially but it was the mopping feature that turned out to be what impressed me most! Overall, the S8 is super low maintenance and reliable. I've got it set to run during our daily lunch walks so we're greeted by freshly cleaned floors every time we come home.",
+            "item_pc_image": "shopify://shop_images/Joel_and_Teeko_the_dog.png",
+            "item_mob_image": "shopify://shop_images/Joel_and_Teeko_the_dog.png"
+          }
+        },
+        "text_gtDCpH": {
+          "type": "text",
+          "settings": {
+            "item_title": "Daniel Backåker",
+            "item_des": "I’d been considering a robot vacuum for a while but everything changed after I inhaled large amounts of paint dust at work, leaving me with the lung capacity of an 85-90-year old. Cleaning became a significant challenge – I could only manage a few minutes at a time. That’s why acquiring a Roborock robot vacuum has truly transformed my life. It has improved the quality of my life and made my daily routine significantly easier. It’s one of the best investments I’ve ever made.",
+            "item_pc_image": "shopify://shop_images/Daniel_Backaker.png",
+            "item_mob_image": "shopify://shop_images/Daniel_Backaker.png"
+          }
+        },
+        "text_6wgtkL": {
+          "type": "text",
+          "settings": {
+            "item_title": "Marie Dumoutier",
+            "item_des": "We used to have a cleaner to help us around the house but when she moved from our neighborhood (which is very remote) we couldn't find anyone to replace her. We tried a Roborock robot vacuum cleaner after seeing a review on Chateau Diaries – YouTube – and even though we were pretty big “robot skeptics” we’ve been very pleased! It saves us a lot of time and allows us more time to do the things we like, like cooking the harvest from the garden!",
+            "item_pc_image": "shopify://shop_images/Soline_DUMOUTIER.png",
+            "item_mob_image": "shopify://shop_images/Soline_DUMOUTIER.png"
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "text_3",
+        "text_yxQLmX",
+        "text_XKVTaE",
+        "text_gtDCpH",
+        "text_6wgtkL"
+      ],
+      "settings": {
+        "show_section7": true,
+        "title": "Real User Experiences"
+      }
+    },
+    "tenth-anniversary-send-logo": {
+      "type": "tenth-anniversary-send-logo",
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "item_des": "",
+            "item_logo": "shopify://shop_images/tenth-Frame1.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-1.png"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "item_des": "Best Robot Vacuum And Mop Combo For Pet Hair: Roborock S8+ Robot Vacuum",
+            "item_logo": "shopify://shop_images/tenth-Frame2.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-2.png"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "item_des": "",
+            "item_logo": "shopify://shop_images/tenth-Frame3.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-3.png"
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "item_des": "",
+            "item_logo": "shopify://shop_images/tenth-Frame4.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-4.png"
+          }
+        },
+        "text_5": {
+          "type": "text",
+          "settings": {
+            "item_des": "",
+            "item_logo": "shopify://shop_images/tenth-Frame5.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-5.png"
+          }
+        },
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "item_des": "",
+            "item_logo": "shopify://shop_images/tenth-Frame6.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-6.png"
+          }
+        },
+        "text_7": {
+          "type": "text",
+          "settings": {
+            "item_des": "",
+            "item_logo": "shopify://shop_images/tenth-Frame7.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-7.png"
+          }
+        },
+        "text_8": {
+          "type": "text",
+          "settings": {
+            "item_des": "",
+            "item_logo": "shopify://shop_images/tenth-Frame8.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-8.png"
+          }
+        },
+        "text_9": {
+          "type": "text",
+          "settings": {
+            "item_des": "",
+            "item_logo": "shopify://shop_images/tenth-Frame9.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-9.png"
+          }
+        },
+        "text_10": {
+          "type": "text",
+          "settings": {
+            "item_des": "",
+            "item_logo": "shopify://shop_images/tenth-Frame10.png",
+            "item_logo_m": "shopify://shop_images/tenth-Frame-m-10.png"
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "text_3",
+        "text_4",
+        "text_5",
+        "text_6",
+        "text_7",
+        "text_8",
+        "text_9",
+        "text_10"
+      ],
+      "settings": {
+        "show_section8": true,
+        "title": "As Seen In"
+      }
+    },
+    "tenth-anniversary-send-say": {
+      "type": "tenth-anniversary-send-say",
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "item_title": "",
+            "item_des": "Pero con la nueva aspiradora Roborock S7 pro ultra de @roborockglobal nuestra vida es muchiismo mas fácil!",
+            "link_url": "https://www.instagram.com/p/ChiBRNcqUMN/",
+            "item_img_pc": "shopify://shop_images/UGC_1.jpg",
+            "item_img_m": "shopify://shop_images/UGC_1.jpg"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "item_title": "",
+            "item_des": "Best friend @roboYo he quedado alucinada al ver que podía aguantar la limpieza diaria casa.",
+            "link_url": "https://www.instagram.com/p/CRlYTqkF1eX/",
+            "item_img_pc": "shopify://shop_images/UGC_2.jpg",
+            "item_img_m": "shopify://shop_images/UGC_2.jpg"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "item_title": "",
+            "item_des": ", gibt’s jetzt fleißige Unterstützung von @roborockglobal. Dank der Hinderniserkennung umfährt der Q7 gekonnt auch alle Füße und trotzdem ist es unter meinen Möbeln nun staubfrei und tip top sauber 😎👌🏼 Wie immer easy auch per App steuerbar und somit jederzeit einsatzbereit.",
+            "link_url": "https://www.instagram.com/p/CgM6FicIsEp/",
+            "item_img_pc": "shopify://shop_images/UGC_3.jpg",
+            "item_img_m": "shopify://shop_images/UGC_3.jpg"
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "item_title": "",
+            "item_des": "Am now frens with Eve the #roborock 🤍",
+            "link_url": "https://www.instagram.com/p/CPHhXIfHMbH/",
+            "item_img_pc": "shopify://shop_images/UGC_4.jpg",
+            "item_img_m": "shopify://shop_images/UGC_4.jpg"
+          }
+        },
+        "text_5": {
+          "type": "text",
+          "settings": {
+            "item_title": "",
+            "item_des": "モッフンサンタよりお利口そうな子が来たよ🙀",
+            "link_url": "https://www.instagram.com/p/CXgSNZVF6uI/",
+            "item_img_pc": "shopify://shop_images/UGC_5.jpg",
+            "item_img_m": "shopify://shop_images/UGC_5.jpg"
+          }
+        },
+        "text_arm38f": {
+          "type": "text",
+          "settings": {
+            "item_title": "",
+            "item_des": "ไปกันเลยเจ้า Roborock 💨 ไปขยี้ฝุ่นให้แหลกคึ !!!",
+            "link_url": "https://www.instagram.com/p/CUH_OT9pyhJ/",
+            "item_img_pc": "shopify://shop_images/UGC_6.jpg",
+            "item_img_m": "shopify://shop_images/UGC_6.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "text_3",
+        "text_4",
+        "text_5",
+        "text_arm38f"
+      ],
+      "settings": {
+        "show_section9": true,
+        "title": "What Our Users Say"
+      }
+    },
+    "tenth-anniversary-send-new-product": {
+      "type": "tenth-anniversary-send-new-product",
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "item_title": "Roborock H5",
+            "item_des1": "1. 158 AW True Suction",
+            "item_des2": "2. 1.55 kg Lightweight",
+            "item_des3": "3. 1.55 kg Lightweight",
+            "item_des4": "4. Auto Boost on Carpet",
+            "item_des5": "",
+            "item_des6": "",
+            "item_img": "shopify://shop_images/H5.png",
+            "item_img_m": "shopify://shop_images/H5.png",
+            "prize": "",
+            "btn_more": "Подробнее",
+            "btn_Acheter": "",
+            "tip": "",
+            "btn_more_link": "https://global.roborock.com/",
+            "btn_Acheter_link": "",
+            "purchase_btn_product_name": "Roborock H5",
+            "btn_more_show": true,
+            "btn_Acheter_show": false,
+            "item_des1_show": true,
+            "item_des2_show": true,
+            "item_des3_show": true,
+            "item_des4_show": true,
+            "item_des5_show": true,
+            "item_des6_show": true
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "item_title": "Roborock Qrevo Slim",
+            "item_des1": "1. PreciSense™ Autonomous System",
+            "item_des2": "2. FlexiArm Side Brush and Mop",
+            "item_des3": "3. DuoRoller Riser® Brush",
+            "item_des4": "4. 11000 Pa HyperForce™ Suction",
+            "item_des5": "",
+            "item_des6": "",
+            "item_img": "shopify://shop_images/Roborock_Qrevo_Slim_B_db77ea41-0a01-4853-8772-7bce35e103a6.png",
+            "item_img_m": "shopify://shop_images/Roborock_Qrevo_Slim_B_db77ea41-0a01-4853-8772-7bce35e103a6.png",
+            "prize": "",
+            "btn_more": "Подробнее",
+            "btn_Acheter": "",
+            "tip": "",
+            "btn_more_link": "http://www.baidu.com",
+            "btn_Acheter_link": "",
+            "purchase_btn_product_name": "Roborock Qrevo Slim",
+            "btn_more_show": true,
+            "btn_Acheter_show": false,
+            "item_des1_show": true,
+            "item_des2_show": true,
+            "item_des3_show": true,
+            "item_des4_show": true,
+            "item_des5_show": true,
+            "item_des6_show": true
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "item_title": "Roborock Qrevo Edge",
+            "item_des1": "1. Dual Anti-Tangle System",
+            "item_des2": "- DuoDivide Main Brush",
+            "item_des3": "- FlexiArm Arc Side Brush",
+            "item_des4": "2. Industry-First Liftable Chassis",
+            "item_des5": "3. Industry-Leading 13000Pa HyperForce™",
+            "item_des6": "4. FlexiArm Technology",
+            "item_img": "shopify://shop_images/Roborock_Qrevo_Edge_W_6e02d90b-e1a8-42f1-8534-fd24c0c46757.png",
+            "item_img_m": "shopify://shop_images/Roborock_Qrevo_Edge_W_6e02d90b-e1a8-42f1-8534-fd24c0c46757.png",
+            "prize": "",
+            "btn_more": "Подробнее",
+            "btn_Acheter": "",
+            "tip": "",
+            "btn_more_link": "http://www.baidu.com",
+            "btn_Acheter_link": "",
+            "purchase_btn_product_name": "Roborock Qrevo Edge",
+            "btn_more_show": true,
+            "btn_Acheter_show": false,
+            "item_des1_show": true,
+            "item_des2_show": true,
+            "item_des3_show": true,
+            "item_des4_show": true,
+            "item_des5_show": true,
+            "item_des6_show": true
+          }
+        },
+        "text_aLEFnk": {
+          "type": "text",
+          "settings": {
+            "item_title": "Roborock Qrevo CurV",
+            "item_des1": "Dual Anti-Tangle System",
+            "item_des2": "- DuoDivide Main Brush",
+            "item_des3": "- FlexiArm Arc Side Brush",
+            "item_des4": "Industry-First Liftable Chassis",
+            "item_des5": "Industry-Leading 13000Pa HyperForce™",
+            "item_des6": "FlexiArm Technology",
+            "item_img": "shopify://shop_images/Roborock_Qrevo_CurV_854bc4b5-c48f-4517-a569-502cc9b459da.png",
+            "item_img_m": "shopify://shop_images/Roborock_Qrevo_CurV_854bc4b5-c48f-4517-a569-502cc9b459da.png",
+            "prize": "",
+            "btn_more": "Подробнее",
+            "btn_Acheter": "",
+            "tip": "",
+            "btn_more_link": "https://global.roborock.com/",
+            "btn_Acheter_link": "",
+            "purchase_btn_product_name": "Roborock Qrevo CurV",
+            "btn_more_show": true,
+            "btn_Acheter_show": false,
+            "item_des1_show": true,
+            "item_des2_show": true,
+            "item_des3_show": true,
+            "item_des4_show": true,
+            "item_des5_show": true,
+            "item_des6_show": true
+          }
+        }
+      },
+      "block_order": [
+        "text_1",
+        "text_2",
+        "text_3",
+        "text_aLEFnk"
+      ],
+      "settings": {
+        "show_section10": true,
+        "title": "New Product Releases",
+        "des": "*Product availablitiy is subjected to regional differences."
+      }
+    },
+    "tenth-anniversary-send-stay": {
+      "type": "tenth-anniversary-send-stay",
+      "settings": {
+        "show_section11": true,
+        "title": "Следите за новостями",
+        "des": "Subscribe now to get more information about Roborock",
+        "pc_image": "shopify://shop_images/tenth-stay.png",
+        "m_image": "shopify://shop_images/tenth-stay-m.png",
+        "address": "Адрес электронной почты",
+        "privacy": "Политика конфиденциальности",
+        "agreement": "Пользовательское соглашение",
+        "privacy_url": "/pages/privacy-policy",
+        "agreement_url": "/pages/user-agreement"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "f0c3b85b-8bfb-4fe6-bad4-7b45cee900f2": {
+          "type": "channel",
+          "settings": {
+            "title": "Roborock",
+            "image": "shopify://shop_images/Roborock_logo.jpg"
+          }
+        },
+        "1598511255998": {
+          "type": "channel",
+          "settings": {
+            "title": "Amazon",
+            "image": "shopify://shop_images/Amazon_logo_771d115c-2d8e-490f-9d00-6ef01365958e.jpg"
+          }
+        },
+        "1598847126570": {
+          "type": "channel",
+          "settings": {
+            "title": "Homedepot",
+            "image": "shopify://shop_images/homedepot-300_150.png"
+          }
+        },
+        "c6fba5a2-fda1-4a79-8152-5b63a5eebaca": {
+          "type": "channel",
+          "settings": {
+            "title": "ebay",
+            "image": "shopify://shop_images/ebay_1c34f379-2c45-4102-b3d1-76bbfbabcb72.png"
+          }
+        },
+        "8470bf64-52bc-480e-b3c8-b80fda915d3d": {
+          "type": "channel",
+          "settings": {
+            "title": "BEST BUY",
+            "image": "shopify://shop_images/bestbuy.png"
+          }
+        },
+        "ed5c589b-be84-492d-a385-b26f0ee3a0d6": {
+          "type": "channel",
+          "settings": {
+            "title": "Target",
+            "image": "shopify://shop_images/Target-Logo.png"
+          }
+        },
+        "8352d100-ff56-4df1-ba73-902828edfebe": {
+          "type": "channel",
+          "settings": {
+            "title": "Walmart",
+            "image": "shopify://shop_images/icon-walmart_e9028a14-4d0c-470f-9a29-60449e568839.png"
+          }
+        },
+        "channel_PaKVkp": {
+          "type": "channel",
+          "settings": {
+            "title": "Find Stores",
+            "image": "shopify://shop_images/Find-Stores-BK.png"
+          }
+        },
+        "channel_4W6zGF": {
+          "type": "channel",
+          "settings": {
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "f0c3b85b-8bfb-4fe6-bad4-7b45cee900f2",
+        "1598511255998",
+        "1598847126570",
+        "c6fba5a2-fda1-4a79-8152-5b63a5eebaca",
+        "8470bf64-52bc-480e-b3c8-b80fda915d3d",
+        "ed5c589b-be84-492d-a385-b26f0ee3a0d6",
+        "8352d100-ff56-4df1-ba73-902828edfebe",
+        "channel_PaKVkp",
+        "channel_4W6zGF"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    }
+  },
+  "order": [
+    "tenth-anniversary-video",
+    "tenth-anniversary-send-word",
+    "tenth-anniversary-send-milestones",
+    "tenth-anniversary-send-numbers",
+    "tenth-anniversary-send-love",
+    "tenth-anniversary-send-six-video",
+    "tenth-anniversary-send-user",
+    "tenth-anniversary-send-logo",
+    "tenth-anniversary-send-say",
+    "tenth-anniversary-send-new-product",
+    "tenth-anniversary-send-stay",
+    "saleschannel"
+  ]
+}

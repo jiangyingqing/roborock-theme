@@ -1,0 +1,231 @@
+<li id="{{ block.id }}" class="prod-series nav-menu" role="none">
+  <button class="nav-menu-toggle GA4-second-nav" id="{{ block.id }}-toggle" aria-controls="{{ block.id }}-panel" aria-expanded="false">
+    {{ block.settings.title }}
+    {{ 'ro_chevron_right.svg' | inline_asset_content }}
+  </button>
+  <div class="prod-list-panel" id="{{ block.id }}-panel" aria-labelledby="{{ block.id }}-toggle">
+    <div class="prod-list-wrapper">
+      <button class="scroll-btn scroll-left" aria-hidden="true" tabindex="-1">
+        {{ 'ro_chevron_left.svg' | inline_asset_content }}
+      </button>
+      <div class="prod-list" role="menu">
+        {% content_for 'blocks' %}
+      </div>
+      <button class="scroll-btn scroll-right" aria-hidden="true" tabindex="-1">
+        {{ 'ro_chevron_right.svg' | inline_asset_content }}
+      </button>
+    </div>
+    {% if block.settings.series_link_label != blank %}
+      {% render 'link', theme: 'light', size: 'l', url: block.settings.series_link_url, label: block.settings.series_link_label, aria_label: '{{ block.settings.series_link_label }}, {{ block.settings.title }}' %}
+    {% endif %}
+  </div>
+</li>
+
+{% stylesheet %}
+.prod-series {
+  --prod-card-width: 152px;
+}
+
+.prod-series .prod-list-panel {
+  display: none;
+}
+
+.prod-series.opened .prod-list-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.prod-series .prod-list-panel .prod-list-wrapper {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hide buttons when there's no overflow */
+.prod-list-panel:not(.has-overflow) .scroll-btn {
+  visibility: hidden;
+}
+
+.prod-series .prod-list {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  padding: 4px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .prod-series .prod-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(auto-fit, var(--prod-card-width));
+    grid-template-rows: repeat(3, max-content);
+  }
+}
+
+.prod-series .prod-list::-webkit-scrollbar {
+  display: none;
+}
+
+.prod-series .scroll-btn {
+  border: none;
+  background: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.prod-series .scroll-btn:hover {
+  background: rgba(0, 0, 0, 0.10);
+}
+
+.prod-series .scroll-btn:disabled {
+  visibility: hidden;
+}
+
+.prod-series .scroll-left {
+  left: 0;
+}
+
+.prod-series .scroll-right {
+  right: 0;
+}
+
+/* pc样式适配 */
+@media (min-width: 1184px) {
+  .prod-series.opened .prod-list-panel {
+    padding: 0 24px;
+    position: absolute;
+    left: var(--series-menu-width);
+    right: 0;
+    top: 0;
+  }
+}
+
+/* 移动及pad端样式适配 */
+@media (max-width: 1183px) {
+  .prod-series {
+    --prod-card-width: 128px;
+  }
+
+  /* 不展示左右滚动箭头 */
+  .prod-series .scroll-btn {
+    display: none;
+  }
+
+  .prod-series.opened .prod-list-panel {
+    gap: 16px;
+    margin: 8px calc(var(--margin-x) * -1);
+  }
+
+  .prod-series .prod-list-panel .prod-list {
+    padding: 0 var(--margin-x);
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "产品系列",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "系列名称",
+    },
+    {
+      "type": "header",
+      "content": "See More链接设置"
+    },
+    {
+      "type": "url",
+      "id": "series_link_url",
+      "label": "链接地址",
+    },
+    {
+      "type": "text",
+      "id": "series_link_label",
+      "label": "链接文案",
+      "default": "See More",
+    },
+  ],
+  "blocks": [{
+    "type": "_nav-prod-card",
+  }],
+  "presets": [{
+    "name": "产品系列"
+  }]
+}
+{% endschema %}
+
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  (function() {
+    const root = document.getElementById('{{ block.id }}');
+
+    if (!root) return;
+
+    const panel = root.querySelector('.prod-list-panel');
+    const list = root.querySelector('.prod-list');
+    const leftBtn = root.querySelector('.scroll-left');
+    const rightBtn = root.querySelector('.scroll-right');
+
+    leftBtn.addEventListener('click', () => scroll(-1));
+    rightBtn.addEventListener('click', () => scroll(1));
+    list.addEventListener('scroll', updateScrollButtons);
+
+    // Show/hide buttons based on content overflow
+    const resizeObserver = new ResizeObserver(() => {
+      const hasOverflow = list.scrollWidth > list.clientWidth;
+      panel.classList.toggle('has-overflow', hasOverflow);
+      updateScrollButtons();
+    });
+
+    resizeObserver.observe(list);
+
+    // pc端监听根元素opened状态切换，同步设置容器高度
+    if (isPc()) {
+      const mutationObserver = new MutationObserver((mutationList, observer) => {
+        mutationList.forEach((mutation) => {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'class' && root.classList.contains('opened')) {
+            // 如果展开了产品系列，需要通过控制父容器高度撑开整个面板（因内部使用了绝对定位实现设计效果）
+            const { height } = root.querySelector('.prod-list-panel').getBoundingClientRect();
+            root.parentElement.style.minHeight = height + 'px';
+          }
+        })
+      });
+    
+      mutationObserver.observe(root, { attributes: true });
+    }
+
+    // Initial check
+    updateScrollButtons();
+
+    function updateScrollButtons() {
+      leftBtn.disabled = list.scrollLeft <= 0;
+      rightBtn.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth;
+    }
+
+    function scroll(direction) {
+      const scrollAmount = list.clientWidth * 0.8;
+      list.scrollBy({
+        left: direction * scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  })();
+</script>

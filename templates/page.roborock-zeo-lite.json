@@ -1,0 +1,67 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-zeo-lite": {
+      "type": "roborock-zeo-lite",
+      "blocks": {
+        "pc_image_list_qHcLja": {
+          "type": "pc_image_list",
+          "settings": {
+            "pc_image": "shopify:\/\/shop_images\/1_529ecba8-327c-4d95-8ba4-2e0c7b9c3d7c.png"
+          }
+        },
+        "pc_image_list_7Xxwmn": {
+          "type": "pc_image_list",
+          "settings": {
+            "pc_image": "shopify:\/\/shop_images\/1_a6fa9da7-7d02-49f0-9728-e2d614f0239c.png"
+          }
+        },
+        "pc_image_list_cVfBPV": {
+          "type": "pc_image_list",
+          "settings": {
+            "pc_image": "shopify:\/\/shop_images\/1_2.png"
+          }
+        },
+        "pc_image_list_nEBDVj": {
+          "type": "pc_image_list",
+          "settings": {
+            "pc_image": "shopify:\/\/shop_images\/1_3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "pc_image_list_qHcLja",
+        "pc_image_list_7Xxwmn",
+        "pc_image_list_cVfBPV",
+        "pc_image_list_nEBDVj"
+      ],
+      "settings": {
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    }
+  },
+  "order": [
+    "roborock-zeo-lite",
+    "subscription-popup"
+  ]
+}

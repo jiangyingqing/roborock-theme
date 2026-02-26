@@ -1,0 +1,501 @@
+{% style %}
+  .mediumSwiper{
+    overflow: visible;
+  }
+  @media (min-width: 1184px) {
+    .ro-medium-list--3 .ro-medium:first-of-type,
+    .ro-medium-list--5 .ro-medium:first-of-type {
+      grid-row: span 2;
+      aspect-ratio: 720 / 760;
+    }
+    .mediumSwiper .swiper-wrapper {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ro-medium-list--2 .ro-medium {
+      aspect-ratio: 720 / 760;
+    }
+    .ro-medium-list--1.swiper-wrapper {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+  @media (max-width: 1183px) {
+    .ro-media-swiper{
+      flex-direction: column;
+    }
+    
+    .mediumSwiper {
+      height: max-content;
+      --animation-duration: 5.5s;
+    }
+    .mediumSwiper .t-list {
+      flex-direction: column;
+    }
+    .mediumSwiper .swiper-pagination {
+      display:flex;
+      align-items: center;
+      justify-content: center;
+      bottom: 24px !important;
+    }
+    .mediumSwiper .swiper-pagination-bullet {
+      width: 20px;
+      height: 3px;
+      border-radius: 21px;
+      background: #ffffff4d;
+      opacity: 1;
+    }
+    .mediumSwiper .swiper-pagination-bullet-active {
+      position: relative;
+      width: 60px;
+      height: 3px;
+      background-color: #ffffff4d;
+      overflow: hidden;
+    }
+
+    .mediumSwiper .swiper-pagination-bullet-active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background-color: #ffffff;
+      z-index: 1;
+      animation: fillWhite var(--animation-duration) linear infinite;
+    }
+
+    /* 定义关键帧动画 */
+    @keyframes fillWhite {
+      from {
+        width: 0;
+      }
+      to {
+        width: 60px;
+      }
+    }
+  }
+  @media (max-width: 767px) {
+    /* .mediumSwiper .swiper-pagination  {
+      bottom: 24px !important;
+    } */
+  }
+{% endstyle %}
+<div id="{{ block.id }}">
+  <div class="swiper mediumSwiper" role="list" aria-label="{{ block.settings.label }}">
+    <ul class="swiper-wrapper ro-media-swiper  ro-medium-list--{{ block.settings.size }} {{ block.settings.phone_type }} " role="list">
+      {% content_for 'blocks' %}
+    </ul>
+    <div class="swiper-pagination"></div>
+  </div>
+</div>
+
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  (function () {
+    const phoneType = '{{ block.settings.phone_type }}';
+    let $mediumSwiper = $('#{{ block.id }} .mediumSwiper');
+    let mediumSwiper;
+      //手机滚动加载视频
+      {% comment %} function scrollVideoMob() {
+        let scrollTop = $(window).scrollTop();
+        let windowHeight = $(window).height();
+        $('#{{ block.id }} .ro-medium').each(function () {
+          let $this = $(this);
+          if (
+            scrollTop + (9 * windowHeight) / 10 >= $this.offset().top &&
+            scrollTop - parseFloat($this.css('padding-top')) / 2 <= $this.offset().top
+          ) {
+            $this.find('video')?.get(0).play();
+          } else {
+            $this.find('video')?.get(0).pause();
+            $this.find('video')?.get(0).currentTime = 0.001;
+          }
+        });
+      } {% endcomment %}
+  
+      let scrollTimer;
+      {% comment %} if (!isPc() && phoneType == 't-list') {
+        $(window)
+          .on('scroll', function () {
+            //MOB滚动展示视频
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(scrollVideoMob, 250);
+          })
+          .trigger('scroll.{{ block.id }}');
+      } {% endcomment %}
+
+      document.addEventListener('DOMContentLoaded', function () {
+
+        //PC端hover视频
+        function hoverPcVideo() {
+  
+        //文本展示
+        function handelTextShow($this) {
+          $this.addClass(`ro-medium__hover`);
+          gsap.fromTo(
+            $this.find($('.ro-medium__model')).get(0),
+            0.3,
+            { height: 0, opacity: 0 },
+            {
+              ease: 'sine.inOut',
+              height: $this.find($('.ro-medium__model div')).get(0).clientHeight,
+              opacity: 1,
+            }
+          );
+
+          lazyLoadVideo($this.get(0));
+          
+          let $thisVideo = $this.find('video').get(0);
+          if(!$thisVideo) return;
+          
+          $thisVideo.play();
+        }
+
+        //文本隐藏
+        function handelTextHidden($this) {
+          $this.removeClass(`ro-medium__hover`);
+          gsap.to($this.find('.ro-medium__model').get(0), 0.3, {
+            ease: 'sine.inOut',
+            height: 0,
+            opacity: 0,
+          });
+          //视频暂停播放
+          let $thisVideo = $this.find('video').get(0);
+
+          if(!$thisVideo) return;
+          
+          $thisVideo.pause();
+          //视频重置
+          $thisVideo.currentTime = 0.001
+        }
+
+        $mediumSwiper.find('.ro-medium').each(function () {
+          let $this = $(this);
+          $this.hover(
+            function () {
+              handelTextShow($this);
+            },
+            function () {
+              handelTextHidden($this);
+            }
+          );
+          $this.focusin(function(event){
+              var targetElement = $(event.target);
+              if(targetElement.is('.ro-medium')) {
+                // 如果是直接聚焦到div上
+                handelTextShow($this);
+                $this.css("z-index","1");
+              } 
+              // else if(targetElement.is('a') && targetElement.closest('.ro-medium').length) {
+                // 如果是聚焦到div内的链接上
+                // handelTextShow($this);
+            // }
+          });
+          
+          $this.focusout(function(event){
+              var relatedTarget = $(event.relatedTarget); // 新获得焦点的元素
+              // 检查新焦点是否仍在当前div内
+              if (!relatedTarget.closest('.ro-medium').is($(this))) {
+                  // 如果焦点移出了当前div
+                  handelTextHidden($this);
+                  $this.css("z-index","0");
+              }
+          });
+        });
+      }
+
+
+      //懒加载视频
+      function lazyLoadVideo(slide) {
+
+        if (!slide || slide.dataset.rendered) return;
+        // 获取 template 元素
+        const template = slide.querySelector('template');
+        // 克隆 template 内容
+
+        // 懒加载机制，从template中创建video标签
+        if (template) {
+          const videoContent = template.content.cloneNode(true);
+
+          //将video标签添加到slide中
+          slide.prepend(videoContent);
+
+          // 将 template 元素移除
+          template.remove();
+
+          const $video = slide.querySelector('video');
+          const $showImg = slide.querySelector('.show-img');
+
+          $video.currentTime = 0.001;
+          $video.pause();
+
+          //加载视频 隐藏封面图
+          function loadVideo() {
+            $showImg.style.display = "none";
+            $video.removeEventListener('loadeddata', loadVideo);
+          }
+          // 监听视频是否已准备好播放
+          $video.addEventListener('loadeddata', loadVideo);
+        }
+
+        slide.dataset.rendered = true;
+      }
+
+      //初始化幻灯片，判断是否播放
+      const baseDelay = JSON.parse('{{ block.settings.delay }}');
+
+      //设置每个幻灯片的动画时长
+      function setAnimationDuration(slides){
+        // 获取幻灯片翻页
+        const swiperPagination = $('#{{ block.id }} .mediumSwiper .swiper-pagination-bullet');
+
+        slides.forEach(function (slide, index) {
+          let swiperSlideIndex = slide.dataset.swiperSlideIndex;
+          let pagination = swiperPagination.eq(swiperSlideIndex).get(0)
+          if (pagination.dataset.durationState){
+            return;
+          }
+
+          //设置每个翻页动画时间
+          let swiperDuration = (Number(slide.dataset.duration) ||  (slide.dataset.duration = baseDelay * 1000));
+          pagination.dataset.durationState = true;
+          pagination.style.setProperty('--animation-duration', swiperDuration + 'ms')
+        });
+      }
+
+      //初始化幻灯片
+      function initSwiper(swiperInstance) {
+
+        const slides = swiperInstance.slides; // 所有幻灯片
+
+        if(!slides || slides.length == 0) return;
+        
+        const activeIndex = swiperInstance.activeIndex; // 当前活动的幻灯片索引
+
+        lazyLoadVideo(slides[activeIndex]); //加载当前视频
+        lazyLoadVideo(slides[activeIndex + 1]); //加载下一个视频
+
+        //设置每个幻灯片的动画时长
+        setAnimationDuration(slides);
+        
+        //判断是否是视频，视频则播放
+        // let slideType = slides[activeIndex].dataset('type');
+        // if (slideType == 'image') return;
+
+        let activeVideo = slides[activeIndex].querySelector('video');
+        if (!activeVideo) return;
+
+        activeVideo.currentTime = 0.001;
+        activeVideo.play();
+      }
+
+      //幻灯片更改
+      function changeSwiper(swiperInstance) {
+
+        const slides = swiperInstance.slides; // 所有幻灯片
+
+        if(!slides || slides.length == 0) return;
+
+        const activeIndex = swiperInstance.activeIndex; // 当前活动的幻灯片索引
+        const previousIndex = swiperInstance.previousIndex; //上一张幻灯片索引
+
+        const delay = Number(slides[activeIndex].dataset.duration);
+
+        lazyLoadVideo(slides[activeIndex + 1]); //加载下一个视频
+
+        //上一页幻灯片为video则暂停
+        let preVideo = slides[previousIndex].querySelector('video'); //上一张幻灯片视频
+        if(preVideo){
+          let preVideo = slides[previousIndex].querySelector('video'); //上一张幻灯片视频
+          preVideo.currentTime = 0.001;
+          preVideo.pause();
+        }
+
+        // 当前幻灯片是否为video，是则播放
+        let activeVideo = slides[activeIndex].querySelector('video');  
+        activeVideo && activeVideo.play();
+
+        // 设置自动播放延迟
+        swiperInstance.params.autoplay.delay = delay - 400;
+      }
+
+
+      //MOB加载swiper
+      function setMobSwiper() {
+
+        //设置第一个幻灯片切换时间
+        let firstSlide = $("#{{ block.id }} .ro-medium").eq(0).get(0);
+        let firstDelay = Number(firstSlide.dataset.duration || null) || baseDelay * 1000;
+
+        mediumSwiper = new Swiper('#{{ block.id }} .mediumSwiper', {
+          // speed: 500, // 初始翻页时间为 .5 秒
+          effect: 'fade', // 设置切换效果为淡入淡出
+          loop: true,
+          a11y: {
+            slideRole: 'listitem',
+          },
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+          },
+          {% if block.settings.autoplay %}
+          autoplay: {
+            delay: firstDelay,
+            disableOnInteraction: false,
+          },
+          {% endif %}
+          on: {
+            init: function () {
+              initSwiper(this);
+            },
+            slideChange: function () {
+              changeSwiper(this);
+            },
+          },
+        });
+      }
+
+      function handleMedia() {
+        if (!isPc() && phoneType == 't-swiper') {
+          //移除pc端展示效果
+          $mediumSwiper.find(".ro-media-swiper").removeClass("ro-media-swiper");
+
+          //设置移动端展示效果
+          setMobSwiper();
+
+          $mediumSwiper.on('mediumSwiperClick', function () {
+            //点击tab 更新对应swiper
+            mediumSwiper.update();
+
+            //重新初始化swiper
+            initSwiper(mediumSwiper);
+            mediumSwiper.autoplay.start();
+            mediumSwiper.slideToLoop(0);
+          });
+        } else if (isPc()) {
+          hoverPcVideo();
+        }
+      }
+      
+      handleMedia();
+
+      // 使用防抖封装处理函数
+      let timer;
+      const debouncedResize = ()=>{
+        clearTimeout(timer);
+        timer = setTimeout(()=>{
+          handleMedia();
+        }, 100)
+      };
+    
+      // 绑定 resize 事件
+      // $(window).on('resize', debouncedResize);
+  });
+
+
+  window.addEventListener('beforeunload', function() {
+      if (mediumSwiper) {
+        mediumSwiper.destroy(true, true); // 销毁Swiper实例
+      }
+  });
+
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "首页品类科技列表(最大6个)",
+  "tag": null,
+  "settings": [
+    {
+      "content": "媒体个数选择",
+      "type": "header"
+    },
+    {
+      "type": "radio",
+      "id": "size",
+      "label": "选择展示图片/视频的个数",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "6",
+          "label": "6"
+        }
+      ],
+      "default": "6"
+    },
+    {
+      "content": "媒体移动端展示选择",
+      "type": "header"
+    },
+    {
+      "type": "radio",
+      "id": "phone_type",
+      "label": "选择在Pad和Mob展示的形式",
+      "options": [
+        {
+          "value": "t-list",
+          "label": "列表滚动"
+        },
+        {
+          "value": "t-swiper",
+          "label": "Swiper幻灯片滚动"
+        }
+      ],
+      "default": "t-swiper"
+    },
+    {
+      "content": "幻灯片设置",
+      "type": "header"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "幻灯片是否轮播",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "delay",
+      "label": "幻灯片轮播时间",
+      "default": 5,
+      "info": "单位为s，默认5s"
+    },
+    {
+      "content": "无障碍",
+      "type": "header"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "科技模块label"
+    }
+  ],
+  "blocks": [{ "type": "_technology-media-card" }],
+  "presets": [
+    {
+      "name": "首页品类科技列表"
+    }
+  ]
+}
+{% endschema %}

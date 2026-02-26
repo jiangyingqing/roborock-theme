@@ -1,0 +1,801 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap-test",
+  "sections": {
+    "banner_7Lz8Uh": {
+      "type": "banner",
+      "blocks": {
+        "banner_slide_7CD6XJ": {
+          "type": "_banner-slide",
+          "name": "Banner slide",
+          "settings": {
+            "media_type": "image",
+            "pc_image": "shopify://shop_images/PC_Roborock_F25_ALT.jpg",
+            "content_theme": "white",
+            "content_layout": "space-between",
+            "tag": "",
+            "title": "",
+            "desc": "",
+            "current_price": "",
+            "original_price": "",
+            "primaryBtnLink": "",
+            "primaryBtnText": "",
+            "primaryBtnAriaLabel": "",
+            "subBtnLink": "",
+            "subBtnText": "",
+            "subBtnAriaLabel": "",
+            "timezone": "+08:00",
+            "start_time": "",
+            "end_time": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "banner_slide_7CD6XJ"
+      ],
+      "name": "Banner",
+      "settings": {
+        "banner_type": "main",
+        "autoplay": true,
+        "interval": 5
+      }
+    },
+    "banner_YbhryM": {
+      "type": "banner",
+      "blocks": {
+        "banner_slide_nACMKX": {
+          "type": "_banner-slide",
+          "name": "Banner slide",
+          "settings": {
+            "media_type": "image",
+            "pc_image": "shopify://shop_images/PC_Qrevo_S.jpg",
+            "content_theme": "white",
+            "content_layout": "space-between",
+            "tag": "",
+            "title": "",
+            "desc": "",
+            "current_price": "",
+            "original_price": "",
+            "primaryBtnLink": "",
+            "primaryBtnText": "",
+            "primaryBtnAriaLabel": "",
+            "subBtnLink": "",
+            "subBtnText": "",
+            "subBtnAriaLabel": "",
+            "timezone": "+08:00",
+            "start_time": "",
+            "end_time": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "banner_slide_nACMKX"
+      ],
+      "name": "Banner",
+      "settings": {
+        "banner_type": "sub",
+        "autoplay": true,
+        "interval": 5
+      }
+    },
+    "home_category_module_panes_j7BqgG": {
+      "type": "home-category-module-panes",
+      "blocks": {
+        "home_category_module_pane_dx7iQ9": {
+          "type": "home-category-module-pane",
+          "settings": {
+            "tab_title": "Robot Vacuums"
+          },
+          "blocks": {
+            "product_card_list_Mr7fUp": {
+              "type": "_product-card-list",
+              "settings": {},
+              "blocks": {
+                "product_card_fi9JHr": {
+                  "type": "_product-card",
+                  "settings": {
+                    "product": "",
+                    "product_image": "shopify://shop_images/1_9022f4ae-84d1-44c9-9550-566235f6b2a2.png",
+                    "product_alt": "",
+                    "product_tag": "HOT",
+                    "product_title": "Saros Z60",
+                    "selling_points": "<p>OmniGrip Foldable 5-Axis Mechanical Arm</p><p>22,000 Pa HyperForce Suction</p><p>AI-Powered Customization</p><p>7.98cm Ultra-Slim Design<br/></p>",
+                    "selling_points_sup": "",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums"
+                  },
+                  "blocks": {}
+                },
+                "product_card_RFaqmz": {
+                  "type": "_product-card",
+                  "settings": {
+                    "product": "",
+                    "product_image": "shopify://shop_images/2023_11_25_39223_2x_3f5cf96d-1368-42d5-9da1-1386f65c606f.png",
+                    "product_alt": "",
+                    "product_tag": "NEW",
+                    "product_title": "Saros 10",
+                    "selling_points": "<p>7.98cm (3.14-inche) Ultra-Thin Design</p><p>Certified Dual Anti-Tangle System</p><p>ReactiveAI 3.0 Obstacle Recognition</p><p>VibraRise 4.0 Mopping System<br/></p>",
+                    "selling_points_sup": "",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums"
+                  },
+                  "blocks": {}
+                },
+                "product_card_aBDcKF": {
+                  "type": "_product-card",
+                  "name": "首页品类产品卡片",
+                  "settings": {
+                    "product": "",
+                    "product_image": "shopify://shop_images/2023_11_25_39223_2x_3f5cf96d-1368-42d5-9da1-1386f65c606f.png",
+                    "product_alt": "",
+                    "product_tag": "HOT",
+                    "product_title": "Saros 10R",
+                    "selling_points": "<p>7.98cm (3.14-inch) Ultra-Slim Design</p><p>StarSight Autonomous System 2.0</p><p>Dual Anti-Tangle System</p><p>Industry-First AdaptiLift Chassis</p>",
+                    "selling_points_sup": "",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_card_fi9JHr",
+                "product_card_RFaqmz",
+                "product_card_aBDcKF"
+              ]
+            },
+            "highlight_text_list_bpjUNT": {
+              "type": "_highlight-text-list",
+              "settings": {
+                "highlight_texts": "Roborock cleaning products redefine smart home hygiene. With advanced technology and powerful performance, they deliver deep, efficient cleaning across every surface and corner of your home."
+              },
+              "blocks": {}
+            },
+            "technology_medium_list_97dwJb": {
+              "type": "_technology-media-list",
+              "settings": {
+                "size": "6",
+                "phone_type": "t-swiper",
+                "autoplay": true,
+                "delay": 5,
+                "label": ""
+              },
+              "blocks": {
+                "technology_medium_card_VgcciN": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-video",
+                    "poster_image": "shopify://shop_images/media4.png",
+                    "media_image": "shopify://shop_images/media4.png",
+                    "image_alt": "",
+                    "title": "Industry-First OmniGrip Mechanical Arm",
+                    "description": "Industry-first mass-produced foldable five-axis mechanical arm on a robotic vacuum, helping users tidy up and achieve a deeper clean.",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums"
+                  },
+                  "blocks": {}
+                },
+                "technology_medium_card_aREwPt": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-image",
+                    "poster_image": "shopify://shop_images/image3.png",
+                    "media_image": "shopify://shop_images/image3.png",
+                    "image_alt": "",
+                    "title": "StarSight Autonomous System",
+                    "description": "StarSight Autonomous System uses 3D ToF perception, precisely scanning environments with detailed laser matrices.",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums"
+                  },
+                  "blocks": {}
+                },
+                "technology_medium_card_9rrazA": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-video",
+                    "poster_image": "shopify://shop_images/a9199431-0665-4e55-a8e4-1f464025130f.jpg",
+                    "media_image": "shopify://shop_images/media2.png",
+                    "image_alt": "",
+                    "title": "Industry-First AdaptiLift Chassis",
+                    "description": "Industry-first AdaptiLift Chassis enables smarter obstacle crossing, self-rescue, and adaptive deep cleaning on high-pile carpets.",
+                    "button_text": "",
+                    "button_link": ""
+                  },
+                  "blocks": {}
+                },
+                "technology_media_card_8qgyxJ": {
+                  "type": "_technology-media-card",
+                  "name": "首页品类科技卡片",
+                  "settings": {
+                    "show_media": "is-image",
+                    "media_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "image_alt": "",
+                    "title": "FlexiArm Edge and Corner Cleaning",
+                    "description": "Retractable robotic arm extends side brush and mop outward, enabling precise edge and corner cleaning for a more thorough result.",
+                    "button_text": "",
+                    "button_link": ""
+                  },
+                  "blocks": {}
+                },
+                "technology_media_card_hciVhY": {
+                  "type": "_technology-media-card",
+                  "name": "首页品类科技卡片",
+                  "settings": {
+                    "show_media": "is-image",
+                    "media_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "image_alt": "",
+                    "title": "Anti-Tangle Technology",
+                    "description": "Innovative brush system ensures efficient, tangle-free hair pickup, delivering thorough cleaning across both open areas and hard-to-reach edges.",
+                    "button_text": "",
+                    "button_link": ""
+                  },
+                  "blocks": {}
+                },
+                "technology_media_card_RwmKAr": {
+                  "type": "_technology-media-card",
+                  "name": "首页品类科技卡片",
+                  "settings": {
+                    "show_media": "is-image",
+                    "media_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "image_alt": "",
+                    "title": "AI-Based Cleaning Algorithm",
+                    "description": "Roborock’s AI-powered cleaning algorithm analyzes cleaning habits and room types to intelligently adapt strategies for greater efficiency and thorough results.",
+                    "button_text": "",
+                    "button_link": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "technology_medium_card_VgcciN",
+                "technology_medium_card_aREwPt",
+                "technology_medium_card_9rrazA",
+                "technology_media_card_8qgyxJ",
+                "technology_media_card_hciVhY",
+                "technology_media_card_RwmKAr"
+              ]
+            }
+          },
+          "block_order": [
+            "product_card_list_Mr7fUp",
+            "highlight_text_list_bpjUNT",
+            "technology_medium_list_97dwJb"
+          ]
+        },
+        "home_category_module_pane_BDexXe": {
+          "type": "home-category-module-pane",
+          "name": "Wet Dry Vacuums",
+          "settings": {
+            "tab_title": "Wet Dry Vacuums"
+          },
+          "blocks": {
+            "product_card_list_Mr7fUp": {
+              "type": "_product-card-list",
+              "settings": {},
+              "blocks": {
+                "product_card_RFaqmz": {
+                  "type": "_product-card",
+                  "name": "Roborock F25 ACE Combo",
+                  "settings": {
+                    "product": "",
+                    "product_image": "shopify://shop_images/2023_11_25_39223_2x_3f5cf96d-1368-42d5-9da1-1386f65c606f.png",
+                    "product_alt": "",
+                    "product_tag": "HOT",
+                    "product_title": "Roborock F25 ACE Combo",
+                    "selling_points": "<p>Ultimate 5-in-1 Cleaning Solution &lt;sup&gt;1&lt;/sup&gt; </p><p>FlatReach: From Edges to Underneath</p><p>JawScrapers: Zero-Tangle, Streak-Free Cleaning</p><p>SlideTech 2.0: Seamless Maneuverability</p><p></p>",
+                    "selling_points_sup": "<p>test information</p>",
+                    "button_text": "",
+                    "button_link": ""
+                  },
+                  "blocks": {}
+                },
+                "product_card_fi9JHr": {
+                  "type": "_product-card",
+                  "name": "Roborock F25 ACE",
+                  "settings": {
+                    "product": "",
+                    "product_image": "shopify://shop_images/1_9022f4ae-84d1-44c9-9550-566235f6b2a2.png",
+                    "product_alt": "",
+                    "product_tag": "HOT",
+                    "product_title": "Roborock F25 ACE",
+                    "selling_points": "<p>One-Stroke Wet-and-Dry Cleaning</p><p>FlatReach: From Edges to Underneath</p><p>JawScrapers: Zero-Tangle, Streak-Free Cleaning</p><p>SlideTech 2.0: Seamless Maneuverability<br/></p>",
+                    "selling_points_sup": "",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums"
+                  },
+                  "blocks": {}
+                },
+                "product_card_fgaEWf": {
+                  "type": "_product-card",
+                  "name": "Roborock F25 Ultra",
+                  "settings": {
+                    "product": "",
+                    "product_image": "shopify://shop_images/2023_11_25_39223.png",
+                    "product_alt": "",
+                    "product_tag": "NEW",
+                    "product_title": "Roborock F25 Ultra",
+                    "selling_points": "<p>VaporFlow: Engineered for Stubborn Messes & Hygienic Cleaning</p><p>WaveFlow: Built for Greasy Buildup</p><p>Elevated 22,000 Pa Suction Power</p><p>JawScrapers: Zero-Tangle, Streak-Free Cleaning</p>",
+                    "selling_points_sup": "",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/user-agreement"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_card_RFaqmz",
+                "product_card_fi9JHr",
+                "product_card_fgaEWf"
+              ]
+            },
+            "highlight_text_list_46WXHK": {
+              "type": "_highlight-text-list",
+              "settings": {
+                "highlight_texts": "Roborock cleaning products redefine smart home hygiene. With advanced technology and powerful performance, they deliver deep, efficient cleaning across every surface and corner of your home."
+              },
+              "blocks": {}
+            },
+            "technology_medium_list_keaTNX": {
+              "type": "_technology-media-list",
+              "settings": {
+                "size": "6",
+                "phone_type": "t-swiper",
+                "autoplay": true,
+                "delay": 5,
+                "label": ""
+              },
+              "blocks": {
+                "technology_medium_card_8JWGcz": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-video",
+                    "poster_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "image_alt": "",
+                    "title": "Industry-First VaporFlow & WaveFlow",
+                    "description": "Industry-first mass-produced wet & dry vacuum cleaner featuring both steam and hot water cleaning modes engineered for stubborn messes & hygienic cleaning.",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums"
+                  },
+                  "blocks": {}
+                },
+                "technology_medium_card_pyfWCd": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-video",
+                    "poster_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "media_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "image_alt": "",
+                    "title": "AI-Enhanced SlideTech 2.0",
+                    "description": "Dual brushless motors independently drive each wheel, assisted by a bi-directional algorithm, delivering smooth and effortless maneuverability whether pushing, pulling or steering.",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/roborock-qrevo-slim"
+                  },
+                  "blocks": {}
+                },
+                "technology_medium_card_kdX6ce": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-video",
+                    "media_image": "shopify://shop_images/media2_195be772-375b-4424-abe0-3767a55d3c62.png",
+                    "image_alt": "",
+                    "title": "DirTect Smart Sensor",
+                    "description": "The built-in smart sensor monitors dirt levels in real time during cleaning and self-washing, automatically adjusting cleaning intensity for optimal performance.",
+                    "button_text": "",
+                    "button_link": ""
+                  },
+                  "blocks": {}
+                },
+                "technology_medium_card_RnxNYE": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-image",
+                    "media_image": "shopify://shop_images/a-bridge-sitting-in-thick-pink-and-purple-fog.jpg",
+                    "image_alt": "",
+                    "title": "JawScrapers Anti-Tangle Design",
+                    "description": "A combination of a shark‑tooth scraper for hair capture and a constant‑pressure scraper to prevent watermarks delivers a zero‑tangle, streak‑free cleaning experience.",
+                    "button_text": "",
+                    "button_link": ""
+                  },
+                  "blocks": {}
+                },
+                "technology_media_card_xMJMpq": {
+                  "type": "_technology-media-card",
+                  "name": "首页品类科技卡片",
+                  "settings": {
+                    "show_media": "is-image",
+                    "poster_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "media_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "image_alt": "",
+                    "title": "FlatReach 2.0 for Underneath Cleaning",
+                    "description": "The slim 12.5 cm body height and five-stage separation system ensure full suction even at 180°, enabling thorough cleaning in tight spaces beneath furniture.",
+                    "button_text": "",
+                    "button_link": ""
+                  },
+                  "blocks": {}
+                },
+                "technology_media_card_mD4kek": {
+                  "type": "_technology-media-card",
+                  "name": "首页品类科技卡片",
+                  "settings": {
+                    "show_media": "is-image",
+                    "poster_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "media_image": "shopify://shop_images/palm-trees-sky.jpg",
+                    "image_alt": "",
+                    "title": "Auto Detergent Dispenser",
+                    "description": "The auto dispenser intelligently releases family-safe detergent as needed, ensuring superior cleaning performance.",
+                    "button_text": "",
+                    "button_link": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "technology_medium_card_8JWGcz",
+                "technology_medium_card_pyfWCd",
+                "technology_medium_card_kdX6ce",
+                "technology_medium_card_RnxNYE",
+                "technology_media_card_xMJMpq",
+                "technology_media_card_mD4kek"
+              ]
+            }
+          },
+          "block_order": [
+            "product_card_list_Mr7fUp",
+            "highlight_text_list_46WXHK",
+            "technology_medium_list_keaTNX"
+          ]
+        },
+        "home_category_module_pane_8nLrqT": {
+          "type": "home-category-module-pane",
+          "name": "Cordless Vacuum",
+          "settings": {
+            "tab_title": "Cordless Vacuum"
+          },
+          "blocks": {
+            "product_card_list_Mr7fUp": {
+              "type": "_product-card-list",
+              "settings": {},
+              "blocks": {
+                "product_card_fi9JHr": {
+                  "type": "_product-card",
+                  "name": "Roborock H60 Hub Series",
+                  "settings": {
+                    "product": "",
+                    "product_image": "shopify://shop_images/1_9022f4ae-84d1-44c9-9550-566235f6b2a2.png",
+                    "product_alt": "",
+                    "product_tag": "NEW",
+                    "product_title": "Roborock H60 Hub Series",
+                    "selling_points": "<p>Auto-Empty Dock</p><p>Strong Suction Power</p><p>Long-Lasting Detachable Battery</p><p>Anti-Tangle Brush for Floors & Carpets<br/></p>",
+                    "selling_points_sup": "",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums-test"
+                  },
+                  "blocks": {}
+                },
+                "product_card_UhLVGd": {
+                  "type": "_product-card",
+                  "name": "Roborock H60 Series",
+                  "settings": {
+                    "product": "",
+                    "product_image": "shopify://shop_images/1_9022f4ae-84d1-44c9-9550-566235f6b2a2.png",
+                    "product_alt": "",
+                    "product_tag": "NEW",
+                    "product_title": "Roborock H60 Series",
+                    "selling_points": "<p>Strong Suction Power</p><p>Long-Lasting Detachable Battery</p><p>Flexible and Bendable Wand</p><p>Anti-Tangle Brush for Floors & Carpets</p>",
+                    "selling_points_sup": "",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_card_fi9JHr",
+                "product_card_UhLVGd"
+              ]
+            },
+            "highlight_text_list_M6LGt9": {
+              "type": "_highlight-text-list",
+              "settings": {
+                "highlight_texts": ""
+              },
+              "blocks": {}
+            },
+            "technology_medium_list_mdynbK": {
+              "type": "_technology-media-list",
+              "settings": {
+                "size": "3",
+                "phone_type": "t-list",
+                "autoplay": true,
+                "delay": 5,
+                "label": ""
+              },
+              "blocks": {
+                "technology_medium_card_tDY8in": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-image",
+                    "poster_image": "shopify://shop_images/Mask-group1.png",
+                    "media_image": "shopify://shop_images/media2_195be772-375b-4424-abe0-3767a55d3c62.png",
+                    "image_alt": "",
+                    "title": "Auto-Dust Evacuation System",
+                    "description": "Automatically evacuates dust into a sealed dust bag via multi-stage filtration, capturing fine particles and debris. This hands-free process reduces maintenance and ensures hygienic cleaning.",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/roborock-qrevo-edge"
+                  },
+                  "blocks": {}
+                },
+                "technology_medium_card_rbyLkM": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-video",
+                    "poster_image": "shopify://shop_images/Mask-group1.png",
+                    "media_image": "shopify://shop_images/Mask-group1.png",
+                    "image_alt": "",
+                    "title": "9-Cyclone Dust Separation System",
+                    "description": "The 9-Cyclone dust separation system generates a strong centrifugal force that settles dust, debris, and other large particles into the dustbin, ensuring that air passes through the filter unobstructed.",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/roborock-qrevo-curvx"
+                  },
+                  "blocks": {}
+                },
+                "technology_medium_card_yUNycM": {
+                  "type": "_technology-media-card",
+                  "settings": {
+                    "show_media": "is-image",
+                    "poster_image": "shopify://shop_images/Mask-group1.png",
+                    "media_image": "shopify://shop_images/a-bridge-sitting-in-thick-pink-and-purple-fog.jpg",
+                    "image_alt": "",
+                    "title": "Anti-Tangle Multi-Surface Brush",
+                    "description": "Engineered with a curved shark-tooth structure and a fiber-rubber roller, the system minimizes tangles while rubber strips vibrate 7,200 times per minute to lift dirt deep from carpets.",
+                    "button_text": "Learn More",
+                    "button_link": "shopify://pages/robot-vacuums"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "technology_medium_card_tDY8in",
+                "technology_medium_card_rbyLkM",
+                "technology_medium_card_yUNycM"
+              ]
+            }
+          },
+          "block_order": [
+            "product_card_list_Mr7fUp",
+            "highlight_text_list_M6LGt9",
+            "technology_medium_list_mdynbK"
+          ]
+        },
+        "home_category_module_pane_ptihbx": {
+          "type": "home-category-module-pane",
+          "name": "首页品类Tab页",
+          "settings": {
+            "tab_title": "Cordless Vacuum Cleaners"
+          },
+          "blocks": {}
+        },
+        "home_category_module_pane_4gmyx7": {
+          "type": "home-category-module-pane",
+          "name": "首页品类Tab页",
+          "settings": {
+            "tab_title": "Washer Dryer"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "home_category_module_pane_dx7iQ9",
+        "home_category_module_pane_BDexXe",
+        "home_category_module_pane_8nLrqT",
+        "home_category_module_pane_ptihbx",
+        "home_category_module_pane_4gmyx7"
+      ],
+      "settings": {}
+    },
+    "brand_module_HFyKmk": {
+      "type": "brand-honor-gallery",
+      "blocks": {
+        "brand_honor_item_azkfbQ": {
+          "type": "brand-honor-gallery-item",
+          "settings": {
+            "image": "shopify://shop_images/image_2564.png",
+            "image_alt": "",
+            "description": ""
+          },
+          "blocks": {}
+        },
+        "brand_honor_item_Mw6eBR": {
+          "type": "brand-honor-gallery-item",
+          "settings": {
+            "image": "shopify://shop_images/image.png",
+            "image_alt": "",
+            "description": "Best Robot Vacuum And Mop Combo For Pet Hair: Roborock S8+ Robot Vacuum"
+          },
+          "blocks": {}
+        },
+        "brand_honor_gallery_item_WiJRL7": {
+          "type": "brand-honor-gallery-item",
+          "settings": {
+            "image": "shopify://shop_images/image-1.png",
+            "image_alt": "",
+            "description": ""
+          },
+          "blocks": {}
+        },
+        "brand_honor_item_aztCkn": {
+          "type": "brand-honor-gallery-item",
+          "settings": {
+            "image": "shopify://shop_images/image5.png",
+            "image_alt": "",
+            "description": ""
+          },
+          "blocks": {}
+        },
+        "brand_honor_gallery_item_rgUfMg": {
+          "type": "brand-honor-gallery-item",
+          "settings": {
+            "image": "shopify://shop_images/image-1.png",
+            "image_alt": "",
+            "description": ""
+          },
+          "blocks": {}
+        },
+        "brand_honor_item_RyGrae": {
+          "type": "brand-honor-gallery-item",
+          "settings": {
+            "image": "shopify://shop_images/image-2.png",
+            "image_alt": "",
+            "description": ""
+          },
+          "blocks": {}
+        },
+        "brand_honor_item_np37D6": {
+          "type": "brand-honor-gallery-item",
+          "settings": {
+            "image": "shopify://shop_images/image-1.png",
+            "image_alt": "",
+            "description": ""
+          },
+          "blocks": {}
+        },
+        "brand_honor_item_Np6HGL": {
+          "type": "brand-honor-gallery-item",
+          "settings": {
+            "image": "shopify://shop_images/image_2564.png",
+            "image_alt": "",
+            "description": ""
+          },
+          "blocks": {}
+        },
+        "brand_honor_gallery_item_KCV7Df": {
+          "type": "brand-honor-gallery-item",
+          "settings": {
+            "image": "shopify://shop_images/image-1.png",
+            "image_alt": "",
+            "description": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "brand_honor_item_azkfbQ",
+        "brand_honor_item_Mw6eBR",
+        "brand_honor_gallery_item_WiJRL7",
+        "brand_honor_item_aztCkn",
+        "brand_honor_gallery_item_rgUfMg",
+        "brand_honor_item_RyGrae",
+        "brand_honor_item_np37D6",
+        "brand_honor_item_Np6HGL",
+        "brand_honor_gallery_item_KCV7Df"
+      ],
+      "settings": {
+        "sub_title": "Best-Selling  RVC Brand",
+        "title": "Global  No.1"
+      }
+    },
+    "brand_honor_DcbdeF": {
+      "type": "brand-honor",
+      "settings": {
+        "sub_title": "Best-Selling  RVC Brand",
+        "title": "Global  No.1",
+        "description": "<p>The data comes from Euromonitor international (Shanghai) Co., Ltd. The sales fiqures of roboticvacuum cleaners worldwide in the first three quarters of 2023  wereused for calculation. Roborock ranks first in the industry.  Theresearch was completed in February 2024.</p>"
+      }
+    },
+    "service_module_EPUgKx": {
+      "type": "service-grid",
+      "blocks": {
+        "service_item_Q6Tyjh": {
+          "type": "service-item",
+          "settings": {
+            "image": "shopify://shop_images/1-1.svg",
+            "title": "Money-back Guarantee",
+            "des": "<p>Free 30-day return policy</p>",
+            "tip": "Free 30-day return policyFree 30-day return policyFree 30-day return policyFree 30-day return policyFree 30-day return policyFree 30-day return policyFree 30-day return policy"
+          },
+          "blocks": {}
+        },
+        "service_item_FP3GAe": {
+          "type": "service-item",
+          "settings": {
+            "image": "shopify://shop_images/34782471.svg",
+            "title": "Free Shipping",
+            "des": "<p>On all vacuums & </p><p>Accessories</p>",
+            "tip": "Free 30-day return policyFree 30-day return policyFree 30-day return policyFree 30-day return policyFree 30-day return policyFree 30-day return policyFree 30-day return policy"
+          },
+          "blocks": {}
+        },
+        "service_item_ULePkB": {
+          "type": "service-item",
+          "settings": {
+            "image": "shopify://shop_images/34782475.svg",
+            "title": "Pay Over Time",
+            "des": "<p>with Affirm</p>",
+            "tip": ""
+          },
+          "blocks": {}
+        },
+        "service_item_XcYnGK": {
+          "type": "service-item",
+          "settings": {
+            "image": "shopify://shop_images/34782474.svg",
+            "title": "1-year Limited Warranty",
+            "des": "<p>Extended warranty chosen</p>",
+            "tip": ""
+          },
+          "blocks": {}
+        },
+        "service_item_yp3TWc": {
+          "type": "service-item",
+          "settings": {
+            "image": "shopify://shop_images/34782473.svg",
+            "title": "Roborock Points Program",
+            "des": "<p>Collect points. Get rewarded.</p>",
+            "tip": ""
+          },
+          "blocks": {}
+        },
+        "service_item_n6EteR": {
+          "type": "service-item",
+          "settings": {
+            "image": "shopify://shop_images/1-1.svg",
+            "title": "Money-back Guarantee",
+            "des": "<p>Free 30-day return policy</p>",
+            "tip": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "service_item_Q6Tyjh",
+        "service_item_FP3GAe",
+        "service_item_ULePkB",
+        "service_item_XcYnGK",
+        "service_item_yp3TWc",
+        "service_item_n6EteR"
+      ],
+      "settings": {
+        "title": "Why Buy From Roborock Store",
+        "tip": "* Services on this page are for reference only. Please refer to the actual store display."
+      }
+    }
+  },
+  "order": [
+    "banner_7Lz8Uh",
+    "banner_YbhryM",
+    "home_category_module_panes_j7BqgG",
+    "brand_module_HFyKmk",
+    "brand_honor_DcbdeF",
+    "service_module_EPUgKx"
+  ]
+}

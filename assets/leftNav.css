@@ -1,0 +1,210 @@
+#ae-wrapper {
+  --ae-height-nav: 60px;
+  --ae-height-box: calc(100vh - var(--ae-height-nav) - 120px);
+  --ae-height-full: calc(100vh - var(--ae-height-nav));
+  --ae-mag-r: 33vh;
+  --ae-gap: calc(15.625vw + -130px);
+}
+#ae-wrapper {
+  padding: 0;
+  margin: 0;
+}
+#ae-wrapper .h6,
+#ae-wrapper h6 {
+  line-height: 1.25em;
+  margin: 0;
+}
+#ae-wrapper .h6, #ae-wrapper h6 {
+  font-size: calc(0.19417vw + 10.27184px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.ae-nav-container {
+  z-index: 20;
+  position: relative;
+  background-color: #fff
+}
+#ae-nav {
+  display: none;
+}
+@media (min-aspect-ratio: 1001 / 1000) {
+  @supports (mix-blend-mode: difference) {
+    #ae-wrapper:not(.ae-performance-low) #ae-nav {
+      display: -webkit-box;
+      display: flex;
+    }
+    #ae-wrapper:not(.ae-performance-low) #ae-design {
+      margin-top: calc(var(--ae-height-nav) - 100vh);
+      /* margin-top: calc(0px - var(--ae-height-box) - var(--ae-height-nav)); */
+    }
+  }
+}
+
+#ae-nav {
+  position: -webkit-sticky;
+  position: sticky;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  flex-direction: column;
+  -webkit-box-pack: justify;
+  justify-content: space-between;
+  -webkit-box-align: center;
+  align-items: center;
+  left: 0;
+  width: calc(9.06149vw + -3.98058px);
+  top: calc(var(--ae-height-nav) + 60px);
+  margin-bottom: 60px !important;
+  /* height: 70vh; */
+  height: var(--ae-height-box);
+  white-space: nowrap;
+  z-index: 100;
+  mix-blend-mode: exclusion;
+}
+#ae-nav svg {
+  left: 6px;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  -webkit-transform: rotate(-90deg);
+  transform: rotate(-90deg);
+  -webkit-transition: all 0.5s ease;
+  transition: all 0.5s ease;
+  opacity: 0;
+  -webkit-transform: scale(0.5) rotate(0);
+  transform: scale(0.5) rotate(0);
+}
+#ae-nav svg circle {
+  stroke: #211d1e;
+  stroke-width: 2px;
+  fill: none;
+  stroke-linecap: butt;
+  stroke-dasharray: 49.9416;
+  stroke-dashoffset: 49.9416;
+  -webkit-transition: stroke 0.5s ease;
+  transition: stroke 0.5s ease;
+}
+#ae-nav a:link,
+#ae-nav a:visited {
+  width: 16px;
+  padding: 28px 7px 2px 7px;
+  color: #211d1e;
+  -webkit-transition: color 0.5s ease;
+  transition: color 0.5s ease;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: 0;
+  -webkit-transition: height 0.5s ease;
+  transition: height 0.5s ease;
+  box-sizing: content-box;
+}
+#ae-nav a:link.ae-active span,
+#ae-nav a:visited.ae-active span {
+  opacity: 1;
+  -webkit-transform: scale(1) rotate(0deg);
+  transform: scale(1) rotate(0deg);
+}
+#ae-nav a:link.ae-active svg,
+#ae-nav a:visited.ae-active svg {
+  opacity: 1;
+  -webkit-transform: scale(1) rotate(-90deg);
+  transform: scale(1) rotate(-90deg);
+}
+#ae-nav a:link.ae-active::before,
+#ae-nav a:visited.ae-active::before {
+  background: 0 0;
+  -webkit-transform: scale(1);
+  transform: scale(1);
+}
+#ae-nav a:link::before,
+#ae-nav a:visited::before {
+  position: absolute;
+  display: block;
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  left: 6px;
+  top: 6px;
+  -webkit-transition: all 0.5s ease;
+  transition: all 0.5s ease;
+  background: #211d1e;
+  box-shadow: inset 0 0 0 2px rgba(30, 32, 34, 0.25);
+  -webkit-transform: scale(0.66);
+  transform: scale(0.66);
+}
+#ae-nav a:link span,
+#ae-nav a:visited span {
+  display: inline-block;
+  -webkit-writing-mode: vertical-rl;
+  -ms-writing-mode: tb-rl;
+  writing-mode: vertical-rl;
+  line-height: 16px;
+  opacity: 0;
+  letter-spacing: 2px;
+  -webkit-transition: all 0.5s ease;
+  transition: all 0.5s ease;
+  -webkit-transform: scale(0.75) rotate(0deg);
+  transform: scale(0.75) rotate(0deg);
+  position: relative;
+}
+#ae-nav a:hover span {
+  opacity: 1;
+  -webkit-transform: scale(1) rotate(0deg);
+  transform: scale(1) rotate(0deg);
+}
+#ae-nav circle {
+  stroke: #fff !important;
+}
+#ae-nav a:link,
+#ae-nav a:visited {
+  color: #fff;
+}
+#ae-nav a:link.ae-active::before,
+#ae-nav a:visited.ae-active::before {
+  background: 0 0;
+}
+#ae-nav a:link::before,
+#ae-nav a:visited::before {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 245, 0.25);
+}
+#ae-nav a[data-id="1"].ae-active,
+#ae-nav a[data-id="1"]:hover {
+  height: var(--ae-nav-1);
+}
+#ae-nav a[data-id="2"].ae-active,
+#ae-nav a[data-id="2"]:hover {
+  height: var(--ae-nav-2);
+}
+#ae-nav a[data-id="3"].ae-active,
+#ae-nav a[data-id="3"]:hover {
+  height: var(--ae-nav-3);
+}
+#ae-nav a[data-id="4"].ae-active,
+#ae-nav a[data-id="4"]:hover {
+  height: var(--ae-nav-4);
+}
+#ae-nav a[data-id="5"].ae-active,
+#ae-nav a[data-id="5"]:hover {
+  height: var(--ae-nav-5);
+}
+#ae-nav a[data-id="6"].ae-active,
+#ae-nav a[data-id="6"]:hover {
+  height: var(--ae-nav-6);
+}
+#ae-nav a[data-id="7"].ae-active,
+#ae-nav a[data-id="7"]:hover {
+  height: var(--ae-nav-7);
+}
+#ae-nav a[data-id="8"].ae-active,
+#ae-nav a[data-id="8"]:hover {
+  height: var(--ae-nav-8);
+}
+#ae-nav a[data-id="9"].ae-active,
+#ae-nav a[data-id="9"]:hover {
+  height: var(--ae-nav-9);
+}

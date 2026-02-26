@@ -1,0 +1,27 @@
+{% layout 'bootstrap' %}
+{% section 'saleschannel' %}
+{% section 'roborock-onxy' %}
+{% include 'back-to-top' %}
+{% include 'ga4-data-layer' %}
+<!--产品页Breadcrumb-->
+<script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Roborock",
+        "item": "{{ shop.url }}"
+  },{
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Products",
+        "item": "{{ shop.url }}/pages/robot-vacuum-cleaner"
+  },{
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Roborock Onxy",
+        "item": "{{ shop.url }}/pages/roborock-aed"
+  }]
+    }</script>

@@ -1,0 +1,82 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "active-garfield": {
+      "type": "active-garfield",
+      "settings": {
+        "garfield_first_logo1": "shopify:\/\/shop_images\/active_garfield_first_logo1.png",
+        "garfield_first_logo2": "shopify:\/\/shop_images\/active_garfield_first_logo2.png",
+        "garfield_first_title": "The Real Fun of Cleaning — Is Not To Clean.",
+        "garfield_first_des1": "Roborock brings the real fun to cleaning everywhere! Join Garfield and friends on an indoor cleaning adventure and win ROBOROCK X THE GARFIELD MOVIE awards! Don't miss your chance to discover the joy of cleaning without the effort!",
+        "garfield_first_des2": "",
+        "garfield_first_img1_pc": "shopify:\/\/shop_images\/active_garfield_first_img1_pc.png",
+        "garfield_first_img1_mob": "shopify:\/\/shop_images\/active_garfield_first_img1_mob.png",
+        "garfield_first_imgName1": "Tickets for advance movie screenings",
+        "showFirstImg1": true,
+        "garfield_first_img2_pc": "shopify:\/\/shop_images\/active_garfield_first_img2_pc.png",
+        "garfield_first_img2_mob": "shopify:\/\/shop_images\/active_garfield_first_img2_mob.png",
+        "garfield_first_imgName2": "Gift Package",
+        "showFirstImg2": true,
+        "garfield_first_main_img_pc": "shopify:\/\/shop_images\/active_garfield_first_main_img_pc.png",
+        "garfield_first_main_img_mob": "shopify:\/\/shop_images\/active_garfield_first_main_img_mob.png",
+        "garfield_first_btn_name1": "S8 MaxV Ultra",
+        "garfield_first_btn_text1": "Подробнее",
+        "garfield_first_btn_jumpUrl1": "shopify:\/\/pages\/roborock-s8-maxv-ultra",
+        "showFirstBtn1": true,
+        "garfield_first_btn_name2": "Roborock Flexi Pro",
+        "garfield_first_btn_text2": "Подробнее",
+        "garfield_first_btn_jumpUrl2": "shopify:\/\/pages\/roborock-flexi-pro",
+        "showFirstBtn2": true,
+        "garfield_second_videoText": "",
+        "garfield_second_videoUrl": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/70c502bd50c140d78a5b7d5fae4f4cfa.mp4",
+        "garfield_second_youtubeVideoId": "1OuRujxBwvg",
+        "garfield_second_img": "shopify:\/\/shop_images\/active_garfield_second_img_EN.jpg",
+        "garfield_fourth_title": "Social Media Campaign",
+        "garfield_fourth_main_img": "shopify:\/\/shop_images\/active_garfield_fourth_main.png",
+        "showFourthConTitle": true,
+        "garfield_fourth_con_title": "100 luckiers will win advance screening tickets OR a gift package!",
+        "showFourthCon1": true,
+        "garfield_fourth_con1": "Follow Roborock's official social media accounts;",
+        "showFourthCon2": true,
+        "garfield_fourth_con2": "Participate in any of the ROBOROCK X THE GARFIELD MOVIE's social campaigns from April 25 to May 30;",
+        "showFourthCon3": true,
+        "garfield_fourth_con3": "Tag your social media posts with <span>#RoborockXTheGarfieldMovie<\/span>.",
+        "showFifth": false,
+        "showSixth": false,
+        "garfield_fifth_title": "",
+        "garfield_fifth_secondary_title": "",
+        "garfield_fifth_des": "",
+        "garfield_fifth_btn_text_noLogin": "",
+        "garfield_fifth_btn_text_login": "",
+        "garfield_fifth_btn_jumpUrl": "",
+        "garfield_sixth_title": "We'll be eagerly awaiting your arrival!",
+        "showSixthCon1": true,
+        "garfield_sixth_con1": "Regal Times Square 13 & RPX, New York City, 5\/23\/24  5:00PM",
+        "showSixthCon2": true,
+        "garfield_sixth_con2": "Regal Irvine Spectrum, 500 Spectrum Center Dr, Irvine, CA 92618, 5\/20\/24 5:00 PM",
+        "showSixthCon3": false,
+        "garfield_sixth_con3": "",
+        "garfield_sixth_img": "shopify:\/\/shop_images\/active_garfield_sixth_img.png",
+        "garfield_seventh_title": "Следите за новостями",
+        "garfield_seventh_label": "Subscribe now for the latest details about the Roborock X The Garfield Moive campaign.",
+        "garfield_seventh_main_img": "shopify:\/\/shop_images\/active_garfield_seventh_main.png",
+        "garfield_seventh_email": "Адрес электронной почты",
+        "garfield_seventh_privacy": "Политика конфиденциальности",
+        "garfield_seventh_user": "Пользовательское соглашение",
+        "garfield_seventh_tip": "©2024 Columbia TriStar Marketing Group. All Rights Reserved."
+      }
+    }
+  },
+  "order": [
+    "active-garfield"
+  ]
+}

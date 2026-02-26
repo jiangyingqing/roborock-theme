@@ -1,0 +1,39 @@
+
+<style>
+.roborock-subscribe-wrapper{
+  display: inline-block;
+}
+.roborock-subscribe-wrapper .subscribe{
+  cursor: pointer;
+  display: inline-block;
+  font-size: 16px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+.roborock-subscribe-wrapper .subscribe svg{
+  margin-left: 12px;
+}
+</style>
+
+<div class="roborock-subscribe-wrapper" id="roborock_subscription_b">
+  <p class="subscribe">
+    subscribe
+    <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="22" height="16" rx="3" stroke="#fff" stroke-width="1.9" stroke-miterlimit="10"/>
+      <path d="M4 7L11.6489 9.86833C11.8753 9.95322 12.1247 9.95322 12.3511 9.86833L20 7" stroke="#fff" stroke-width="2"/>
+    </svg>
+  </p>
+</div>
+
+<script src="{{ 'jquery-1.12.4.min.js' | asset_url }}"></script>
+<script>
+//新品订阅按钮
+$('#roborock_subscription_b').on('click', function(){
+  console.log('订阅',$('#subscribe-modal'));
+  $('#subscribe-modal').css({display: 'block'});
+});
+</script>
+
+
+

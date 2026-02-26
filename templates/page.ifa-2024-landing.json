@@ -1,0 +1,367 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "ifa-2024-landing": {
+      "type": "ifa-2024-landing",
+      "blocks": {
+        "roborock_schedule_eEN3fL": {
+          "type": "roborock_schedule",
+          "settings": {
+            "title": "New Product Launch Keynote",
+            "time": "14:30 - 15:30 05/09/2024",
+            "site": "H9-301, Messe Berlin"
+          }
+        },
+        "roborock_schedule_cbDYYe": {
+          "type": "roborock_schedule",
+          "settings": {
+            "title": "Showstopper",
+            "time": "18:00 - 21:00 05/09/2024",
+            "site": "South Entrance Hall, Messe Berlin"
+          }
+        },
+        "roborock_schedule_JGkq9c": {
+          "type": "roborock_schedule",
+          "settings": {
+            "title": "Roborock IFA Booth Display",
+            "time": "06/09/2024 - 10/09/2024",
+            "site": "H9-301, Messe Berlin"
+          }
+        },
+        "newly_launched_7EtpP4": {
+          "type": "newly_launched",
+          "disabled": true,
+          "settings": {
+            "title": "Roborock Qrevo Curv",
+            "desc1": "Dual Anti-Tangle System",
+            "desc1_1": "-DuoDivide Main Brush",
+            "desc1_2": "-FlexiArm Arc Side Brush",
+            "desc2": "Industry-First AdaptiLift Chassis",
+            "desc2_1": "",
+            "desc2_2": "",
+            "desc3": "Industry-Leading 18,500 Pa HyperForce™",
+            "desc3_1": "",
+            "desc3_2": "",
+            "desc4": "FlexiArm Technology",
+            "des4_1": "",
+            "desc4_2": "",
+            "showVideo": true,
+            "videoYoutuId": "",
+            "showBtnLearn": true,
+            "btnLearnText": "Подробнее",
+            "btnLearnLink": "",
+            "showBtnBuy": true,
+            "btnBuyText": "Buy Now",
+            "btnBuyLink": "",
+            "imageMob": "shopify://shop_images/ifa_2024_launched_main_mob.png",
+            "imagePc": "shopify://shop_images/ifa_2024_launched_main_pc.png"
+          }
+        },
+        "newly_launched_r6xKQb": {
+          "type": "newly_launched",
+          "disabled": true,
+          "settings": {
+            "title": "Roborock Qrevo Slim",
+            "desc1": "PreciSense™ Autonomous System",
+            "desc1_1": "",
+            "desc1_2": "",
+            "desc2": "FlexiArm Side Brush and Mop",
+            "desc2_1": "",
+            "desc2_2": "",
+            "desc3": "DuoRoller Riser® Brush",
+            "desc3_1": "",
+            "desc3_2": "",
+            "desc4": "11000 Pa HyperForce™ Suction",
+            "des4_1": "",
+            "desc4_2": "",
+            "showVideo": true,
+            "videoYoutuId": "",
+            "showBtnLearn": true,
+            "btnLearnText": "Подробнее",
+            "btnLearnLink": "",
+            "showBtnBuy": false,
+            "btnBuyText": "Buy Now",
+            "btnBuyLink": "",
+            "imageMob": "shopify://shop_images/ifa_2024_launched_main_mob.png",
+            "imagePc": "shopify://shop_images/ifa_2024_launched_main_pc.png"
+          }
+        },
+        "newly_launched_3hkcVE": {
+          "type": "newly_launched",
+          "disabled": true,
+          "settings": {
+            "title": "Roborock H5",
+            "desc1": "158 AW True Suction",
+            "desc1_1": "",
+            "desc1_2": "",
+            "desc2": "1.55 kg Lightweight",
+            "desc2_1": "",
+            "desc2_2": "",
+            "desc3": "99.997% 5-Stage Filtration",
+            "desc3_1": "",
+            "desc3_2": "",
+            "desc4": "Auto Boost on Carpet",
+            "des4_1": "",
+            "desc4_2": "",
+            "showVideo": true,
+            "videoYoutuId": "",
+            "showBtnLearn": true,
+            "btnLearnText": "Подробнее",
+            "btnLearnLink": "",
+            "showBtnBuy": false,
+            "btnBuyText": "Buy Now",
+            "btnBuyLink": "",
+            "imageMob": "shopify://shop_images/ifa_2024_launched_main_mob.png",
+            "imagePc": "shopify://shop_images/ifa_2024_launched_main_pc.png"
+          }
+        },
+        "newly_launched_YCxNYw": {
+          "type": "newly_launched",
+          "disabled": true,
+          "settings": {
+            "title": "Roborock Zeo Lite",
+            "desc1": "All in One Washer Dryer",
+            "desc1_1": "",
+            "desc1_2": "",
+            "desc2": "Zeo Cycle Technology",
+            "desc2_1": "",
+            "desc2_2": "",
+            "desc3": "Auto Dosing",
+            "desc3_1": "",
+            "desc3_2": "",
+            "desc4": "Smart APP Control",
+            "des4_1": "",
+            "desc4_2": "",
+            "showVideo": false,
+            "videoYoutuId": "",
+            "showBtnLearn": false,
+            "btnLearnText": "Подробнее",
+            "btnLearnLink": "",
+            "showBtnBuy": false,
+            "btnBuyText": "Buy Now",
+            "btnBuyLink": "",
+            "imageMob": "shopify://shop_images/ifa_2024_launched_main_mob.png",
+            "imagePc": "shopify://shop_images/ifa_2024_launched_main_pc.png"
+          }
+        },
+        "newly_launched_aQGNnz": {
+          "type": "newly_launched",
+          "disabled": true,
+          "settings": {
+            "title": "Roborock Qrevo Edge",
+            "desc1": "Dual Anti-Tangle System",
+            "desc1_1": "-DuoDivide Main Brush",
+            "desc1_2": "-FlexiArm Arc Side Brush",
+            "desc2": "Industry-First AdaptiLift Chassis",
+            "desc2_1": "",
+            "desc2_2": "",
+            "desc3": "Industry-Leading 18500Pa HyperForce™",
+            "desc3_1": "",
+            "desc3_2": "",
+            "desc4": "FlexiArm Technology",
+            "des4_1": "",
+            "desc4_2": "",
+            "showVideo": true,
+            "videoYoutuId": "",
+            "showBtnLearn": true,
+            "btnLearnText": "Подробнее",
+            "btnLearnLink": "",
+            "showBtnBuy": false,
+            "btnBuyText": "Buy Now",
+            "btnBuyLink": "",
+            "imageMob": "shopify://shop_images/ifa_2024_launched_main_mob.png",
+            "imagePc": "shopify://shop_images/ifa_2024_launched_main_pc.png"
+          }
+        },
+        "moments_first_XaKkfH": {
+          "type": "moments_first",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_first_b9Q9pi": {
+          "type": "moments_first",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_first_Vd6Ymg": {
+          "type": "moments_first",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_first_GjRB4T": {
+          "type": "moments_first",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_first_QH8nbT": {
+          "type": "moments_first",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_first_3gCK7c": {
+          "type": "moments_first",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_second_rm7hDB": {
+          "type": "moments_second",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_second_Jqg7Kg": {
+          "type": "moments_second",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_second_aH4nTw": {
+          "type": "moments_second",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_second_hHxRxh": {
+          "type": "moments_second",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_second_z8JkA6": {
+          "type": "moments_second",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        },
+        "moments_second_UB7kPE": {
+          "type": "moments_second",
+          "settings": {
+            "img": "shopify://shop_images/ifa_2024_moments_img1.png"
+          }
+        }
+      },
+      "block_order": [
+        "roborock_schedule_eEN3fL",
+        "roborock_schedule_cbDYYe",
+        "roborock_schedule_JGkq9c",
+        "newly_launched_7EtpP4",
+        "newly_launched_r6xKQb",
+        "newly_launched_3hkcVE",
+        "newly_launched_YCxNYw",
+        "newly_launched_aQGNnz",
+        "moments_first_XaKkfH",
+        "moments_first_b9Q9pi",
+        "moments_first_Vd6Ymg",
+        "moments_first_GjRB4T",
+        "moments_first_QH8nbT",
+        "moments_first_3gCK7c",
+        "moments_second_rm7hDB",
+        "moments_second_Jqg7Kg",
+        "moments_second_aH4nTw",
+        "moments_second_hHxRxh",
+        "moments_second_z8JkA6",
+        "moments_second_UB7kPE"
+      ],
+      "settings": {
+        "bannerPcImg": "shopify://shop_images/ifa_2024_preheat_nanner_pc.jpg",
+        "bannerMobImg": "shopify://shop_images/ifa_2024_preheat_nanner_mob.jpg",
+        "showLive": false,
+        "LiveLink": "",
+        "LiveLinkBtn": "",
+        "showLogoImg1": false,
+        "showLogoImg2": false,
+        "showBannerTitle": false,
+        "bannerTitle": "",
+        "showVideoModule": true,
+        "showVideoText": true,
+        "videoTitle": "Welcome to Roborock IFA 2024",
+        "videoDes": "H9-301, Messe Berlin",
+        "videoYoutuId": "",
+        "showScheduleModule": true,
+        "scheduleTitle": "Roborock Schedule",
+        "scheduleHeader1": "Activity",
+        "scheduleHeader2": "Time",
+        "scheduleHeader3": "Site",
+        "showSchedulePic": false,
+        "showScheduleDes": false,
+        "scheduleJumpLink": "",
+        "scheduleJumpDes": "",
+        "showMapModule": true,
+        "mapTitle": "Map",
+        "mapPicPc": "shopify://shop_images/ifa_2024_map_pc.png",
+        "mapPicMob": "shopify://shop_images/ifa_2024_map_mob.png",
+        "showLaunchedModule": false,
+        "launchedTitle": "Newly Launched",
+        "tip": "*Product availablitiy is subjected to regional differences.",
+        "showPicModule": true,
+        "picImgPc": "shopify://shop_images/ifa_2024_ten_pc.png",
+        "picImgMob": "shopify://shop_images/ifa_2024_ten_mob.png",
+        "picJumpUrl": "https://global.roborock.com/pages/10th",
+        "picDesc": "“For ten years, our commitment to a user-centric approach has been the guiding star that has shaped our vision and driven our success. As we celebrate this milestone, we remain dedicated to listening, learning, and evolving with our users.”",
+        "signImg": "shopify://shop_images/ifa_2024_sign.png",
+        "signTip1": "QUAN GANG,",
+        "signTip2": "ROBOROCK PRESIDENT",
+        "showPressModule": false,
+        "pressTitle": "Press Release",
+        "showPressBtn": false,
+        "btnText": "Media Kit",
+        "btnLink": "https://drive.google.com/drive/folders/12XlMbD_wjQc08KZ0QYtXWCxaK6xXsoWs?usp=drive_link",
+        "showMomentsModule": false,
+        "momentsTitle": "Moments",
+        "showFollowContactModule": true,
+        "followTitle": "Follow Us",
+        "showFacebook": true,
+        "facebookLink": "https://www.facebook.com/RoborockGlobal",
+        "showInstagram": true,
+        "instagramLink": "https://www.instagram.com/roborockglobal",
+        "showTwitter": true,
+        "twitterLink": "https://twitter.com/roborockglobal",
+        "showYoutube": true,
+        "youtubeLink": "https://www.youtube.com/channel/UC86CMysBnOMlRdBJEfihcUQ",
+        "showLinkedin": true,
+        "linkedinLink": "https://www.linkedin.com/company/roborock",
+        "showTiktok": true,
+        "tiktokLink": "https://www.tiktok.com/@roborockglobal",
+        "contactTitle": "Contact Us",
+        "market": "Marketing",
+        "market1": "Press inquiries",
+        "market2": "media@roborock.com",
+        "market3": "Influencer collaboration",
+        "market4": "kol@roborock.com",
+        "distr": "Distribution",
+        "distr1": "sales@roborock.com"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    }
+  },
+  "order": [
+    "ifa-2024-landing",
+    "subscription-popup"
+  ]
+}

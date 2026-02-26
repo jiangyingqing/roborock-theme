@@ -1,0 +1,35 @@
+{% comment %}
+    Renders a list of product's price (regular, sale, unit)
+    Accompanies product listings (collection page, search result) and not updated dynamically
+    Accepts:
+    - variant: {Object} Variant Liquid object (optional)
+    - product: {Object} Product Liquid object (optional)
+    - show_vendor: {Boolean} Show the product's vendor depending on the section setting (optional)
+
+    Usage:
+    {% include 'product-price', product: product %}
+{% endcomment %}
+{%- liquid
+  if product.first_available_variant
+    assign variant = product.first_available_variant
+    assign compare_at_price = variant.compare_at_price
+    assign price = variant.price
+  else
+    assign compare_at_price = 999999
+    assign price = 999999
+  endif
+
+  assign money_price = price | money
+  assign money_compare_at_price = compare_at_price | money
+-%}
+
+<div class="mb-2" style="line-height: 1;">
+  <p class="price text-capitalize as-product-price">
+    <span style="font-size: 18px;">{{ money_price | split: '.' | first }}</span><span style="font-size: 14px;">.{{ money_price | split: '.' | last }}</span>
+  </p>
+  {%- if compare_at_price > price -%}
+  <del class="compare-at-price gray-700 text-capitalize as-product-compare-at-price" style="font-size: 14px;color: #999;">{{ money_compare_at_price }}</del>
+  {%- else -%}
+  <p style="font-size: 14px;">&nbsp;</p>
+  {%- endif -%}
+</div>

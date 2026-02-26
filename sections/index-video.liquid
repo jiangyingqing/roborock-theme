@@ -1,0 +1,101 @@
+{% if section.settings.image_link and section.settings.show_video != true %}<a class="homepage-top-banner-link hp-first-banner-campaign-link" href="{{ section.settings.image_link}}">{% endif %}
+  <section class="heros overflow-hidden">
+    <div class="container px-0">
+      <div class="row no-gutters">
+        <div class="col-12">
+          {% if section.settings.show_content %}
+          <div class="position-absolute w-100 h-100 d-block d-sm-flex align-items-center justify-content-center">
+            <div class="text-white text-center pt-9 pt-sm-0">
+              <h1 class="display-1 font-family-bold">{{ section.settings.title}}</h1>
+              <h2 class="display-4 py-1">{{ section.settings.paragraph}}</h2>
+            </div>
+            <div class="heros-down text-center position-absolute pb-5 space-responsive">
+              <p class="text-white mb-sm-1">{{ 'general.index.learn_more' | t }}</p>
+              <img alt="" class="img-fluid lazyload" src="{{ 'homepage-scrolldown.png' | asset_img_url: 'master' }}">
+            </div>
+          </div>
+          {% endif %}
+          <div class="heros-img-wrap">
+            {% if section.settings.show_video %}
+            <figure class="m-0">
+              <video class="w-100 d-none d-sm-block" autoplay muted loop>
+                <source src="{{ 'video.mp4' | asset_url }}" type="video/mp4">
+              </video>
+            </figure>
+            {% endif %}
+            <figure class="heros-img-pd m-0 d-block{% if section.settings.show_video %} d-sm-none{% endif %}">
+              <picture class="d-block d-sm-none">
+                <img alt="{{ section.settings.alt}}" class="img-fluid lazyload" data-srcset="{{ section.settings.mobile_image | img_url: 'master' }}" src="{{ section.settings.mobile_image | img_url: 'master' }}" srcset="{{ section.settings.mobile_image | img_url: 'master' }}">
+              </picture>
+              <picture class="d-none d-sm-block">
+                <img alt="{{ section.settings.alt}}" class="img-fluid lazyload" data-srcset="{{ section.settings.desktop_image | img_url: 'master' }}" src="{{ section.settings.desktop_image | img_url: 'master' }}" srcset="{{ section.settings.desktop_image | img_url: 'master' }}">
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% if section.settings.image_link and section.settings.show_video != true %}</a>{% endif %}
+  
+  {% schema %}
+  {
+    "name": "Top Banner",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_video",
+        "label": "Show video",
+        "default": false,
+        "info": "If none is set, desktop image will be used."
+      },
+      {
+        "type": "image_picker",
+        "id": "desktop_image",
+        "label": "Image",
+        "info": "2560x1080px.jpg recommended"
+      },
+      {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "Mobile Image",
+        "info": "1200 x 1600px.jpg recommended. If none is set, desktop image will be used."
+      },
+      {
+        "type": "url",
+        "id": "image_link",
+        "label": "Link",
+        "info": "If link is set for image, the whole image becomes clickable."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_content",
+        "label": "Show content",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Banner title"
+      },
+      {
+        "type": "text",
+        "id": "paragraph",
+        "label": "Paragraph",
+        "default": "Banner description"
+      },
+      {
+        "type": "text",
+        "id": "alt",
+        "label": "Image alt"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Video banner - customize",
+        "category": "Video"
+      }
+    ]
+  }
+  {% endschema %}

@@ -1,0 +1,137 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-q-revo-maxv": {
+      "type": "roborock-q-revo-maxv",
+      "blocks": {
+        "recommend_product_hYkQKd": {
+          "type": "recommend_product",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Qrevo_MaxV___360_360.png",
+            "product_name": "Roborock Qrevo MaxV",
+            "product_class_name_prefix": "roborock-qrevo-maxv",
+            "link1": "",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_hYkQKd"
+      ],
+      "settings": {
+        "showPurchase": false,
+        "purchaseText": "Buy Now",
+        "btn_text1": "Coming Soon",
+        "open_purchase1": false,
+        "btn_link1": "",
+        "btn_text2": "Подробнее",
+        "open_purchase2": false,
+        "btn_link2": "shopify://pages/roborock-q-revo",
+        "btn_text3": "",
+        "open_purchase3": false,
+        "btn_link3": "",
+        "show_recommend": false,
+        "recommend_product_title": "Roborock Qrevo MaxV",
+        "recommend_product_btn": "Buy Now"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_JqXYgr": {
+          "type": "channel",
+          "settings": {
+            "title": "Shopee",
+            "image": "shopify://shop_images/shopee-seeklogo_1.svg"
+          }
+        },
+        "channel_F4W7dM": {
+          "type": "channel",
+          "settings": {
+            "title": "Roborock",
+            "image": "shopify://shop_images/Roborock_store.jpg"
+          }
+        },
+        "channel_VzAh8V": {
+          "type": "channel",
+          "settings": {
+            "title": "TikTok",
+            "image": "shopify://shop_images/Tik_Tok_logo.png"
+          }
+        },
+        "channel_CtmM7e": {
+          "type": "channel",
+          "settings": {
+            "title": "Mustafa",
+            "image": "shopify://shop_images/Mustafa_Logo.jpg"
+          }
+        },
+        "channel_LqHXE4": {
+          "type": "channel",
+          "settings": {
+            "title": "Lazada",
+            "image": "shopify://shop_images/Lazada_logo.png"
+          }
+        },
+        "channel_47HNW9": {
+          "type": "channel",
+          "settings": {
+            "title": "Best Denki",
+            "image": "shopify://shop_images/Best_Denki_logo.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "channel_JqXYgr",
+        "channel_F4W7dM",
+        "channel_VzAh8V",
+        "channel_CtmM7e",
+        "channel_LqHXE4",
+        "channel_47HNW9"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_eVjEMt": {
+      "type": "back-to-top-con",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "roborock-q-revo-maxv",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_eVjEMt"
+  ]
+}

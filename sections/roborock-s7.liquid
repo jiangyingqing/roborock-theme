@@ -1,0 +1,953 @@
+<script src="{{ 'jquery-1.12.4.min.js' | asset_url }}"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/gsap/2.0.1/TweenMax.min.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/animation.gsap.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js" type="text/javascript"></script>
+
+<link rel="stylesheet" href="{{ 'heros-s7-index.css' | asset_url }}">
+<style>
+  .award-img-position {
+    width: 1em;
+    height: 1em;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(0.7em, -45%)
+  }
+  .award-text-position {
+    font-size: 14px;
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffffff;
+    width: 90%;
+    text-align: center;
+  }
+  .youm-btn{
+    padding: 8px 20px;
+    border: 1px solid #000000;
+    border-radius: 20px;
+    font-size: 1.3rem;
+    line-height: 100%;
+    font-weight: 600;
+    color: #000000;
+    margin-top: 30px;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .youm-btn:hover{
+    border: 1px solid #E80229;
+    color: #ffffff;
+    background-color: #E80229;
+  }
+  @media (max-width: 750px){
+    .youm-btn{
+      font-size: 1rem;
+      margin-top: 14px;
+    }
+  }
+
+</style>
+
+<main role="main" id="root">
+  <div class="as-video-close modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true"> 
+    <button type="button" class="video-close modal-close m-1 p-2 bg-transparent border-0 position-fixed" data-dismiss="modal" aria-label="Close">
+      <img class="ico-close" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="modal-video modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content border-0">
+        <div class="modal-body p-0">
+          <div class="embed-responsive embed-responsive-16by9">
+            <iframe allowfullscreen="" src="https://www.youtube-nocookie.com/embed/{{ section.settings.s7_youtube_embed }}?enablejsapi=1&amp;modestbranding=1&amp;showinfo=0&amp;rel=0&amp;theme=light&amp;color=white&amp;controls=1&amp;disablekb=1">
+</iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="brush-section heros overflow-hidden position-relative">
+    <div class="as-brush-trigger"></div>
+    <div class="position-relative">
+      <div class="position-absolute w-100 h-100" style="z-index: 1;">
+        <div class="container h-100">
+          <div class="row h-100">
+            <div class="col-12 text-center pt-7 space-responsive">
+              <h1 class="hero-h1 text-white font-family-bold pt-0 pt-sm-4 position-relative">{{ 's7.heros.title' | t }}<img class="award-img-position lazyload" data-srcset="{{ 'heros-s7-best-inventions.png' | asset_img_url: 'master' }}" src="{{ 'heros-s7-best-inventions.png' | asset_img_url: 'master' }}"></h1>
+              <p class="display-4 text-white font-family-bold">{{ 's7.heros.subtitle' | t }}</p>
+              <div class="d-flex justify-content-center mt-5 space-responsive" style="align-items: center;">
+                <button class="heros-btn btn border-white text-white d-flex justify-content-center rounded-pill mr-3 mr-sm-5 px-sm-4" data-toggle="modal" data-target="#videoModal">
+                  <svg height=32 viewBox="0 0 32 32" width=32 xmlns=http://www.w3.org/2000/svg><path d="m16 0c-8.837 0-16 7.163-16 16s7.163 16 16 16 16-7.163 16-16-7.163-16-16-16zm0 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zm-4-20 12 7-12 7z"/></svg>
+                  <span class="ml-1">{{ 's7.heros.videobtn' | t }}</span> 
+                </button>
+                {% if section.settings.show_purchase %}
+                <button class="heros-btn btn btn-primary rounded-pill px-sm-4" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">{{ 'h6.purchase-now' | t }}</button>
+                {% endif %}
+                <div>
+                  {% render 'roborock-subscribe-white' %}
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% if shop.locale == 'ko' %}
+      {% assign bannerVideo = 'heros-s7-roborock-s7-banner-video-white.mp4' %}
+      {% assign bannerVideoM = 'heros-s7-roborock-s7-banner-video-white-m.mp4' %}
+      {% else %}
+      {% assign bannerVideo = 'heros-s7-roborock-s7-banner-video.mp4' %}
+      {% assign bannerVideoM = 'heros-s7-roborock-s7-banner-video-m.mp4' %}
+      {% endif %}
+      <video class="brush-video w-100 d-none d-sm-block mx-auto" muted webkit-playsinline playsinline autoplay loop>
+        <source src="{{ bannerVideo | asset_url }}" type="video/mp4" />
+      </video>
+    </div>
+    <p class="award-text-position">From TIME.  2021 TIME USA LLC. All rights reserved. Used under license.</p>
+    <video class="brush-video w-100 d-block d-sm-none" muted webkit-playsinline playsinline autoplay loop>
+      <source src="{{ bannerVideoM | asset_url }}" type="video/mp4" />
+    </video>
+  </section>
+
+  <section class="summary-section as-summary-section overflow-hidden position-relative" style="z-index: -1;">
+    <div class="container">
+      <div class="position-relative">
+        <div class="position-absolute w-100 as-summary-triggers">
+          <div class="as-summary-trigger1"></div>
+          <div class="as-summary-space-trigger1">
+            <div class="py-9 space-responsive"></div>
+            <div class="py-9 space-responsive"></div>
+            <div class="py-9 space-responsive"></div>
+          </div>
+          <div class="py-9 space-responsive"></div>
+          <div class="py-9 space-responsive"></div>
+          <div class="as-summary-trigger2"></div>
+          <div class="py-9 space-responsive"></div>
+          <div class="container-img-cover"><picture class="img-padding-bottom-half"></picture></div>
+          <!--<div class="d-block d-sm-none" style="height: 40vh;"></div>-->
+          <div class="w-100 position-absolute row no-gutters" style="z-index: 1;">
+            <div class="as-summary-desp-col col-12 position-absolute">
+              <h2 class="display-2 font-family-bold translateY50 text-white text-center">{{ 's7.a_sonic_sea_change_in_robot_cleaning.title' | t }}</h2>
+            </div>
+          </div>
+          <div class="d-none d-sm-block" style="height: 100vh;"></div>
+          <div class="d-block d-sm-none" style="height: 75vh;"></div>
+          <div class="w-100 position-absolute row no-gutters" style="z-index: 1;">
+            <div class="as-summary-desp-col col-12 col-sm-6 offset-sm-3 position-absolute">
+              <p class="lead translateY50 text-white text-center" {% if shop.locale == 'ko' %}style="letter-spacing: 4px;line-height: 1.7;"{% endif %}>{{ 's7.a_sonic_sea_change_in_robot_cleaning.desp_html' | t }}</p>
+            </div>
+          </div>
+          <div class="d-none d-sm-block" style="height: 100vh;"></div>
+          <div class="d-block d-sm-none" style="height: 75vh;"></div>
+          <div class="w-100 position-absolute row no-gutters justify-content-center" style="z-index: 1;">
+            <div class="col-12 position-absolute">
+              <div class="translateY50 text-white text-center">
+                <h3 class="display-3 font-family-bold py-3">{{ 's7.a_sonic_sea_change_in_robot_cleaning.subtitle1_html' | t }}</h3>
+                <h3 class="display-3 font-family-bold py-3">{{ 's7.a_sonic_sea_change_in_robot_cleaning.subtitle2_html' | t }}</h3>
+                <h3 class="display-3 font-family-bold py-3">{{ 's7.a_sonic_sea_change_in_robot_cleaning.subtitle3_html' | t }}</h3>
+                <h3 class="display-3 font-family-bold py-3">{{ 's7.a_sonic_sea_change_in_robot_cleaning.subtitle4_html' | t }}</h3>
+                <h3 class="display-3 font-family-bold py-3">{{ 's7.a_sonic_sea_change_in_robot_cleaning.subtitle5_html' | t }}</h3>
+              </div>
+            </div>
+          </div>
+          <div class="as-introducing-vibrarise-trigger"></div>
+        </div>
+        <div class="as-img-padding-bottom-half container-img-cover"><picture class="img-padding-bottom-half"></picture></div>
+        <div class="as-summary-setpin"></div>
+        <div class="w-100 h-100 row no-gutters" style="z-index: 1;">
+          <div class="summary-picture-col as-summary-picture-col col-12 col-sm-10 offset-sm-1">
+            <div class="translateY50 as-summary-picture">
+              <div class="row no-gutters justify-content-center">
+                <div class="col-6 col-sm-5 pl-2 pl-sm-5 pl-md-7 pt-9 mt-7 space-responsive">
+                  <picture>
+                    <img alt="{{ 's7.a_sonic_sea_change_in_robot_cleaning.alt1' | t }}" class="w-100 lazyload summary-picture1 as-summary-picture1" src="{{ 'heros-s7-roborock-s7-white.png' | asset_img_url: 'master' }}" title="{{ 's7.a_sonic_sea_change_in_robot_cleaning.alt1' | t }}">
+                  </picture>
+                </div>
+                {% if shop.locale == 'ko' %}
+                {% assign s7Right = 'heros-s7-roborock-s7-right.png' %}
+                {% else %}
+                {% assign s7Right = 'heros-s7-roborock-s7-black.png' %}
+                {% endif %}
+                <div class="col-6 col-sm-5 pr-sm-3 pr-md-5">
+                  <picture>
+                    <img alt="{{ 's7.a_sonic_sea_change_in_robot_cleaning.alt2' | t }}" class="w-100 lazyload" src="{{ s7Right | asset_img_url: 'master' }}" title="{{ 's7.a_sonic_sea_change_in_robot_cleaning.alt2' | t }}">
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="py-9 space-responsive"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="as-introducing-vibrarise-section introducing-vibrarise-section bg-white overflow-hidden position-relative">
+    <div class="as-introducing-vibrarise-space position-absolute w-100" style="height:50vh"></div>
+    <div class="introducing-vibrarise as-introducing-vibrarise position-relative container pb-7 space-responsive">
+      <div class="text-center pb-4 pt-6 py-sm-7 py-md-8 py-lg-9">
+        <h2 class="display-2 font-family-bold">{{ 's7.introducing_vibrarise.title' | t }}</h2>
+        <p class="display-4 font-family-bold">{{ 's7.introducing_vibrarise.desp_html' | t }}</p>
+        <div class="youm-btn">{{ 's7.introducing_vibrarise.btn' | t }}</div>
+      </div>
+      <div class="position-relative">
+        <ul class="p-0">
+          <li class="as-video-wrap row justify-content-end position-relative">
+            <div class="col-12 col-sm-5 text-right">
+              {% if shop.locale == 'ko' %}
+              {% assign introducingVibrarise1 = 'heros-s7-roborock-s7-mop-with-the-power-of-sound-white.mp4' %}
+              {% else %}
+              {% assign introducingVibrarise1 = 'heros-s7-roborock-s7-mop-with-the-power-of-sound.mp4' %}
+              {% endif %}
+              <video class="introducing-vibrarise-video as-video mw-100" muted webkit-playsinline playsinline loop>
+                <source src="{{ introducingVibrarise1 | asset_url }}" type="video/mp4" />
+              </video>
+              <div class="as-video-wrap1-trigger position-absolute" style="top: 50%;"></div>
+              <!--<div class="svg-replay position-absolute as-mobile-replay">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59"><defs><style>.cls-1{fill:#fff;}</style></defs><title>资源 1</title><g id="图层_2" data-name="图层 2"><g id="图层_1-2" data-name="图层 1"><path class="cls-1" d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z"/><path class="cls-1" d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z"/></g></g></svg>
+              </div>-->
+            </div>
+            <div class="col-12 col-sm-6 align-self-center pb-8 space-responsive">
+              <div class="row no-gutters pt-4 pb-5 py-sm-0">
+                <div class="col-7 col-sm-6 offset-1">
+                  <h3 class="display-3 font-family-bold">{{ 's7.introducing_vibrarise.subtitle1_html' | t }}</h2>
+                </div>
+                <div class="col-10 col-md-6 offset-1">
+                  <p class="lead pt-2">{{ 's7.introducing_vibrarise.desp1_html' | t }}</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="as-video-wrap as-video-wrap1 video-wrap2 ease-in-out row flex-row-reverse justify-content-end mt-n8 space-responsive">
+            <div class="col-12 col-sm-5 text-left">
+              {% if shop.locale == 'ko' %}
+              {% assign introducingVibrarise2 = 'heros-s7-roborock-s7-ready-to-rise-up-white.mp4' %}
+              {% else %}
+              {% assign introducingVibrarise2 = 'heros-s7-roborock-s7-ready-to-rise-up.mp4' %}
+              {% endif %}
+              <video class="introducing-vibrarise-video as-video mw-100" muted webkit-playsinline playsinline loop>
+                <source src="{{ introducingVibrarise2 | asset_url }}" type="video/mp4" />
+              </video>
+            </div>
+            <div class="col-12 col-sm-6 align-self-center pt-8 space-responsive">
+              <div class="row no-gutters mt-n4 mt-sm-0">
+                <div class="col-10 col-md-7 offset-1 offset-md-4 pl-md-5">
+                  <h3 class="display-3 font-family-bold">{{ 's7.introducing_vibrarise.subtitle2_html' | t }}</h2>
+                  <p class="lead pt-2">{{ 's7.introducing_vibrarise.desp2_html' | t }}</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  {% if section.settings.show_certified_bacteria_buster %}
+  <section class="bacteria-buster-section pt-8 pb-6 space-responsive">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-8">
+          <div class="row justify-content-center">
+            <div class="col-12 col-sm-9 text-center">
+              <h2 class="display-3 font-family-bold">{{ 's7.bacteria_buster.title' | t }}</h2>
+              <p class="lead space-responsive pt-2 space-responsive">{{ 's7.bacteria_buster.desp_html' | t }}</p>
+            </div>
+            <div class="w-100"></div>
+            <picture class="col-4 col-sm-2 pt-3 space-responsive">
+              <img alt="{{ 's7.bacteria_buster.alt1' | t }}" class="w-100 lazyload" src="{{ 'heros-s7-bacteria-buster-icon.png' | asset_img_url: 'master' }}">
+            </picture>
+          </div>
+        </div>
+        <div class="col-9 pt-5 space-responsive d-none d-sm-block">
+          <picture>
+            <img alt="{{ 's7.bacteria_buster.alt2' | t }}" class="w-100 lazyload" data-sizes="(max-width: 1431px) 1431px" data-srcset="
+                {{ 'heros-s7-bacteria-buster.png' | asset_img_url: '752x' }} 752w,
+                {{ 'heros-s7-bacteria-buster.png' | asset_img_url: '1146x' }} 1146w,
+                {{ 'heros-s7-bacteria-buster.png' | asset_img_url: '1431x' }} 1431w" src="{{ 'heros-s7-bacteria-buster.png' | asset_img_url: 'master' }}">
+          </picture>
+        </div>
+      </div>
+    </div>
+    <picture>
+      <img alt="" class="w-100 lazyload pt-5 space-responsive d-block d-sm-none" data-sizes="(max-width: 750px) 750px" data-srcset="
+          {{ 'heros-s7-bacteria-buster-m.png' | asset_img_url: '320x' }} 320w,
+          {{ 'heros-s7-bacteria-buster-m.png' | asset_img_url: '489x' }} 489w,
+          {{ 'heros-s7-bacteria-buster-m.png' | asset_img_url: '634x' }} 634w,
+          {{ 'heros-s7-bacteria-buster-m.png' | asset_img_url: '750x' }} 750w" src="{{ 'heros-s7-bacteria-buster-m.png' | asset_img_url: 'master' }}" title="">
+    </picture>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-7">
+          <table class="bacteria-buster-table w-100" border="1" align="left">
+            <tbody>
+              <tr>
+              <th>{{ 's7.bacteria_buster.th1' | t }}</th>
+              <th>{{ 's7.bacteria_buster.th2' | t }}</th>
+              <th>{{ 's7.bacteria_buster.th3' | t }}</th>
+              <th>{{ 's7.bacteria_buster.th4' | t }}</th>
+              </tr>
+              <tr>
+              <td>{{ 's7.bacteria_buster.tr1td1' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr1td2' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr1td3' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr1td4' | t }}</td>
+              </tr>
+              <tr>
+              <td>{{ 's7.bacteria_buster.tr2td1' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr2td2' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr2td3' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr2td4' | t }}</td>
+              </tr>
+              <tr>
+              <td>{{ 's7.bacteria_buster.tr3td1' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr3td2' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr3td3' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr3td4' | t }}</td>
+              </tr>
+              <tr>
+              <td>{{ 's7.bacteria_buster.tr4td1' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr4td2' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr4td3' | t }}</td>
+              <td>{{ 's7.bacteria_buster.tr4td4' | t }}</td>
+              </tr>
+            </tbody>
+          
+          </table>
+        </div>
+        <div class="col-12 col-sm-7">
+          <p class="bacteria-buster-tip pt-3 space-responsive">{{ 's7.bacteria_buster.tip' | t }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+  <div class="recognition-senction py-9 space-responsive overflow-hidden">
+    <div class="container">
+      <div class="row text-white text-center pb-sm-5 pb-md-6 pb-lg-9">
+        <h2 class="display-2 col-12 font-family-bold pb-3 space-responsive">{{ 's7.ultrasonic_carpet_recognition.title' | t }}</h2>
+        <!--<p class="display-4 col-12 font-family-bold py-3 space-responsive">{{ 's7.ultrasonic_carpet_recognition.subtitle' | t }}</p>-->
+        <p class="col-12 col-md-6 offset-md-3 lead pb-5 space-responsive">{{ 's7.ultrasonic_carpet_recognition.desp_html' | t }}</p>
+      </div>
+      <div class="row no-gutters justify-content-center flex-sm-row-reverse">
+        <div class="col-12 col-sm-6 p-1">
+          <picture>
+            <img alt="{{ 's7.ultrasonic_carpet_recognition.alt3' | t }}" class="w-100 lazyload" src="{{ section.settings.recognition3 | img_url: 'master' }}" title="{{ 's7.ultrasonic_carpet_recognition.alt3' | t }}">
+          </picture>
+        </div>
+        <div class="col-12 col-sm-3 mt-2 mt-sm-0">
+          <div class="row no-gutters">
+            <div class="col-6 col-sm-12 p-1">
+              <div class="position-relative">
+                <div class="as-recognition-trigger recognition-trigger position-absolute"></div>
+                <div class="recognition-circle-wrap as-recognition-circle-wrap active position-absolute w-100 h-100 overflow-hidden">
+                  <div class="recognition-circle d-flex position-absolute"></div>
+                  <img class="recognition-circle-img position-absolute" src="{{ 'heros-s7-recognition1-circle.png' | asset_img_url: 'master' }}">
+                </div>
+                {% if shop.locale == 'ko' %}
+                {% assign recognition1 = 'heros-s7-recognition1-white.jpg' %}
+                {% else %}
+                {% assign recognition1 = 'heros-s7-recognition1.jpg' %}
+                {% endif %}
+                <picture>
+                  <img alt="{{ 's7.ultrasonic_carpet_recognition.alt1' | t }}" class="w-100 lazyload" src="{{ recognition1 | asset_img_url: 'master' }}" title="{{ 's7.ultrasonic_carpet_recognition.alt1' | t }}">
+                </picture>
+              </div>
+            </div>
+            <div class="col-6 col-sm-12 p-1">
+              <picture>
+                <img alt="{{ 's7.ultrasonic_carpet_recognition.alt2' | t }}" class="w-100 lazyload" src="{{ section.settings.recognition2 | img_url: 'master' }}" title="{{ 's7.ultrasonic_carpet_recognition.alt2' | t }}">
+              </picture>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="brush-section overflow-hidden as-video-wrap">
+    <div class="as-brush-trigger"></div>
+    <div class="container">
+      <div class="row text-center pt-8 space-responsive">
+        <h2 class="display-2 col-12 font-family-bold">{{ 's7.upgraded_floating_brush.title' | t }}</h2>
+        <p class="display-4 col-12 font-family-bold py-3 space-responsive">{{ 's7.upgraded_floating_brush.subtitle' | t }}</p>
+        <p class="col-12 col-md-6 offset-md-3 lead pb-5 space-responsive">{{ 's7.upgraded_floating_brush.desp_html' | t }}</p>
+      </div>
+      <div class="row no-gutters justify-content-center flex-sm-row-reverse">
+        <div class="col-10">
+          <div class="brush-picture position-relative">
+            <video class="brush-video w-100 as-video as-video-replay" muted webkit-playsinline playsinline>
+              <source src="{{ 'heros-s7-roborock-s7-all-new-all-rubber-brush.mp4' | asset_url }}" type="video/mp4" />
+            </video>
+            <div class="svg-replay position-absolute as-replay">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59"><defs><style>.cls-1{fill: #fff!important;}</style></defs><title></title><g id="图层_2" data-name="图层 2"><g id="图层_1-2" data-name="图层 1"><path class="cls-1" d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z"/><path class="cls-1" d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z"/></g></g></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brush-section pt-9 space-responsive overflow-hidden">
+    <div class="container">
+      <div class="row text-center pb-5 space-responsive">
+        <h2 class="display-2 col-12 font-family-bold">{{ 's7.allnew_allrubber_brush.title' | t }}</h2>
+        <p class="display-4 col-12 font-family-bold py-3 space-responsive">{{ 's7.allnew_allrubber_brush.subtitle' | t }}</p>
+        <p class="col-12 col-md-6 offset-md-3 lead pb-5 space-responsive">{{ 's7.allnew_allrubber_brush.desp_html' | t }}</p>
+      </div>
+      <div class="row no-gutters justify-content-center flex-sm-row-reverse">
+        <div class="col-10">
+          <div class="brush-picture">
+            {% if shop.locale == 'ko' %}
+            {% assign upgradedFloatingBrush = 'heros-s7-roborock-s7-upgraded-floating-brush-white.jpg' %}
+            {% assign upgradedFloatingBrushM = 'heros-s7-roborock-s7-upgraded-floating-brush-white-m.jpg' %}
+            {% else %}
+            {% assign upgradedFloatingBrush = 'heros-s7-roborock-s7-upgraded-floating-brush.jpg' %}
+            {% assign upgradedFloatingBrushM = 'heros-s7-roborock-s7-upgraded-floating-brush-m.jpg' %}
+            {% endif %}
+            <picture class="w-100">
+              <source media="(max-width: 751.98px)"
+                data-sizes="(max-width: 750px) 750px"
+                data-srcset="
+                  {{ upgradedFloatingBrushM | asset_img_url: '320x' }} 320w,
+                  {{ upgradedFloatingBrushM | asset_img_url: '489x' }} 489w,
+                  {{ upgradedFloatingBrushM | asset_img_url: '634x' }} 634w,
+                  {{ upgradedFloatingBrushM | asset_img_url: '750x' }} 750w">
+              <img alt="{{ 's7.allnew_allrubber_brush.alt' | t }}" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+                  {{ upgradedFloatingBrush | asset_img_url: '752x' }} 752w,
+                  {{ upgradedFloatingBrush | asset_img_url: '1146x' }} 1146w,
+                  {{ upgradedFloatingBrush | asset_img_url: '1561x' }} 1561w,
+                  {{ upgradedFloatingBrush | asset_img_url: '1920x' }} 1920w,
+                  {{ upgradedFloatingBrush | asset_img_url: '2320x' }} 2320w" src="{{ upgradedFloatingBrush | asset_img_url: 'master' }}" title="{{ 's7.allnew_allrubber_brush.alt' | t }}">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="suction-section pt-8 space-responsive overflow-hidden">
+    <div class="as-suction-trigger"></div>
+    <div class="container">
+      <div class="position-relative">
+        <div class="w-100 h-100 position-customize row no-gutters">
+          <div class="col-12 col-sm-4 align-self-center">
+            <div class="section-desp text-align as-suction-desp ease-in-out">
+              <h2 class="display-3 font-family-bold pb-3">{{ 's7.hard_driving_suction.title' | t }}</h2>
+              <p class="lead ease-in-out">{{ 's7.hard_driving_suction.desp_html' | t }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="container-img-cover mt-sm-0">
+          {% if shop.locale == 'ko' %}
+          {% assign hardDrivingSuction = 'heros-s7-roborock-s7-hard-driving-suction-white.jpg' %}
+          {% assign hardDrivingSuctionM = 'heros-s7-roborock-s7-hard-driving-suction-white-m.jpg' %}
+          {% else %}
+          {% assign hardDrivingSuction = 'heros-s7-roborock-s7-hard-driving-suction.jpg' %}
+          {% assign hardDrivingSuctionM = 'heros-s7-roborock-s7-hard-driving-suction-m.jpg' %}
+          {% endif %}
+          <picture class="img-padding-bottom1">
+            <source media="(max-width: 751.98px)"
+              data-sizes="(max-width: 750px) 750px"
+              data-srcset="
+                {{ hardDrivingSuctionM | asset_img_url: '320x' }} 320w,
+                {{ hardDrivingSuctionM | asset_img_url: '489x' }} 489w,
+                {{ hardDrivingSuctionM | asset_img_url: '634x' }} 634w,
+                {{ hardDrivingSuctionM | asset_img_url: '750x' }} 750w">
+            <img alt="{{ 's7.hard_driving_suction.alt' | t }}" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+                {{ hardDrivingSuction | asset_img_url: '752x' }} 752w,
+                {{ hardDrivingSuction | asset_img_url: '1146x' }} 1146w,
+                {{ hardDrivingSuction | asset_img_url: '1561x' }} 1561w,
+                {{ hardDrivingSuction | asset_img_url: '1920x' }} 1920w,
+                {{ hardDrivingSuction | asset_img_url: '2240x' }} 2240w,
+                {{ hardDrivingSuction | asset_img_url: '2560x' }} 2560w" src="{{ hardDrivingSuction | asset_img_url: 'master' }}" title="{{ 's7.hard_driving_suction.alt' | t }}">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="clean-senction pt-7 space-responsive overflow-hidden">
+    <div class="container">
+      <div class="row text-center pb-4 pb-sm-5 pb-md-6">
+        <h2 class="col-12 display-3 font-family-bold pb-3">{{ 's7.clean_on_and_on_and_on.title' | t }}</h2>
+        <p class="col-12 col-md-6 offset-md-3 lead pb-5 space-responsive">{{ 's7.clean_on_and_on_and_on.desp_html' | t }}</p>
+        <div class="clean-info col-12 col-sm-8 offset-sm-2 text-black-40 display-1">
+          <div class="row justify-content-center">
+            <div class="col-4">
+              <span class="clean-data font-family-bold">{{ 's7.clean_on_and_on_and_on.data1_html' | t }}</span>
+              <div class="clean-desp">{{ 's7.clean_on_and_on_and_on.desp1_html' | t }}</div>
+            </div>
+            <div class="col-4">
+              <span class="clean-data font-family-bold">{{ 's7.clean_on_and_on_and_on.data2_html' | t }}</span>
+              <div class="clean-desp">{{ 's7.clean_on_and_on_and_on.desp2_html' | t }}</div>
+            </div>
+            <div class="col-4">
+              <span class="clean-data font-family-bold">{{ 's7.clean_on_and_on_and_on.data3_html' | t }}</span>
+              <div class="clean-desp">{{ 's7.clean_on_and_on_and_on.desp3_html' | t }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="position-relative as-outOfmask-wrap">
+        <div class="as-clean-trigger1"></div>
+        <div class="container-img-cover position-absolute">
+          <div class="img-padding-bottom"></div>
+          <div class="mask"><div class="outOfmask ease-in-out as-outOfmask"></div></div>
+        </div>
+        <div class="container-img-cover as-outOfmask-pic">
+          <picture class="img-padding-bottom3">
+            <source media="(max-width: 751.98px)"
+              data-sizes="(max-width: 750px) 750px"
+              data-srcset="
+                {{ 'heros-s7-roborock-s7-clean-on-and-on-and-on-m.jpg' | asset_img_url: '320x' }} 320w,
+                {{ 'heros-s7-roborock-s7-clean-on-and-on-and-on-m.jpg' | asset_img_url: '489x' }} 489w,
+                {{ 'heros-s7-roborock-s7-clean-on-and-on-and-on-m.jpg' | asset_img_url: '634x' }} 634w,
+                {{ 'heros-s7-roborock-s7-clean-on-and-on-and-on-m.jpg' | asset_img_url: '750x' }} 750w">
+            <img alt="{{ 's7.clean_on_and_on_and_on.alt' | t }}" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+                {{ 'heros-s7-roborock-s7-clean-on-and-on-and-on.jpg' | asset_img_url: '752x' }} 752w,
+                {{ 'heros-s7-roborock-s7-clean-on-and-on-and-on.jpg' | asset_img_url: '1146x' }} 1146w,
+                {{ 'heros-s7-roborock-s7-clean-on-and-on-and-on.jpg' | asset_img_url: '1561x' }} 1561w,
+                {{ 'heros-s7-roborock-s7-clean-on-and-on-and-on.jpg' | asset_img_url: '1920x' }} 1920w,
+                {{ 'heros-s7-roborock-s7-clean-on-and-on-and-on.jpg' | asset_img_url: '2320x' }} 2320w" src="{{ 'heros-s7-roborock-s7-clean-on-and-on-and-on.jpg' | asset_img_url: 'master' }}" title="{{ 's7.clean_on_and_on_and_on.alt' | t }}">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-wrap overflow-hidden">
+    <div class="text-center pt-9 pb-8 space-responsive">
+      <h2 class="display-3 font-family-bold mt-n3 mb-n4 my-sm-0 px-3">{{ 's7.total_control_at_your_fingertips.title' | t }}</h2>
+    </div>
+    <div class="carousel">
+      <div class="siema">
+        {% for block in section.blocks %}
+        <div class="carousel-page">
+          <picture>
+            <img alt="{{ block.settings.alt }}" class="w-100 lazyload" data-sizes="(max-width: 1800px) 1800x" data-srcset="
+                {{ block.settings.image | img_url: '320x' }} 320w,
+                {{ block.settings.image | img_url: '489x' }} 489w,
+                {{ block.settings.image | img_url: '634x' }} 634w,
+                {{ block.settings.image | img_url: '752x' }} 752w,
+                {{ block.settings.image | img_url: '1146x' }} 1146w,
+                {{ block.settings.image | img_url: '1561x' }} 1561w" src="{{ block.settings.image | img_url: 'master' }}" title="{{ block.settings.alt }}">
+          </picture>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="paginations pt-4 space-responsive"></div>
+      <button class="prev ease-in-out d-none d-lg-block p-9 space-responsive">
+        <svg xmlns="http://www.w3.org/2000/svg" width="69" height="126"><path stroke="#FFF" stroke-width="4" opacity=".502" fill="none" d="M5.064 2.743L64.321 62 5.064 121.257"/></svg>
+      </button>
+      <button class="next ease-in-out d-none d-lg-block p-9 space-responsive">
+        <svg xmlns="http://www.w3.org/2000/svg" width="69" height="126"><path stroke="#FFF" stroke-width="4" opacity=".502" fill="none" d="M5.064 2.743L64.321 62 5.064 121.257"/></svg>
+      </button>
+    </div>
+    <div class="carousel-desp-wrap py-5 space-responsive">
+      {% for block in section.blocks %}
+      <div class="carousel-desp text-center{% if forloop.first %} active{% endif %}">
+        <h3 class="display-4 col-12 font-family-bold pb-3 space-responsive">{{ block.settings.title }}</h3>
+        <p class="lead">{{ block.settings.desp }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if section.settings.show_s7_entry != true %}
+  <section class="dock-section overflow-hidden">
+    <div class="container">
+      <div class="position-relative">
+        <div class="w-100 h-100 {% if section.settings.onxylink %}position-absolute{% else %}position-customize{% endif %} row no-gutters">
+          <div class="col-12 col-sm-4 {% if section.settings.onxylayout == 'left' %}offset-sm-6{% else %}position-customize{% endif %} {% if section.settings.onxylink %}align-self-sm-center pt-5{% else %}align-self-center pt-6{% endif %} pt-sm-0">
+            <div class="{% if section.settings.onxylink %}text-sm-left {% endif %}text-center">
+              {% if section.settings.onxylink %}
+              <h2 class="display-3 font-family-bold pb-2 pb-sm-3">{{ 's7.clean_often_empty_rarely.newtitle' | t }}</h2>
+              <p class="{% if section.settings.onxylayout == 'left' %}display-4{% else %}lead{% endif %} pb-5 space-responsive">{{ 's7.clean_often_empty_rarely.newsubtitle' | t }}</p>
+              {% else %}
+              <h2 class="display-3 font-family-bold pb-2 pb-sm-3">{{ 's7.clean_often_empty_rarely.title' | t }}</h2>
+              <p class="lead font-family-bold">{{ 's7.clean_often_empty_rarely.desp1_html' | t }}</p>
+              <p class="lead font-family-bold">{{ 's7.clean_often_empty_rarely.desp2_html' | t }}</p>
+              <p class="footnote-p px-5 px-sm-0 pt-2">{{ 's7.clean_often_empty_rarely.tip' | t }}</p>
+              {% endif %}
+              {% if section.settings.onxylink %}
+              <a class="lead text-body font-family-bold" href="{{ section.settings.onxylink }}">{{ 'general.index.learn_more' | t }} ></a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="container-img-cover mt-sm-0" {% if section.settings.onxylink %}{% else %}style="margin-top: -120px;"{% endif %}>
+          <picture class="{% if section.settings.onxylink %}{% else %}img-padding-bottom2{% endif %}">
+            <source media="(max-width: 751.98px)"
+              data-sizes="(max-width: 750px) 750px"
+              data-srcset="
+                {{ section.settings.onxyimagemob | img_url: '320x' }} 320w,
+                {{ section.settings.onxyimagemob | img_url: '489x' }} 489w,
+                {{ section.settings.onxyimagemob | img_url: '634x' }} 634w,
+                {{ section.settings.onxyimagemob | img_url: '750x' }} 750w">
+            <img alt="{{ 's7.clean_often_empty_rarely.alt' | t }}" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+                {{ section.settings.onxyimagepc | img_url: '752x' }} 752w,
+                {{ section.settings.onxyimagepc | img_url: '1146x' }} 1146w,
+                {{ section.settings.onxyimagepc | img_url: '1561x' }} 1561w,
+                {{ section.settings.onxyimagepc | img_url: '1920x' }} 1920w,
+                {{ section.settings.onxyimagepc | img_url: '2240x' }} 2240w,
+                {{ section.settings.onxyimagepc | img_url: '2560x' }} 2560w" src="{{ section.settings.onxyimagepc | img_url: 'master' }}" title="{{ 's7.clean_often_empty_rarely.alt' | t }}">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %} 
+
+  {% if section.settings.show_s7_entry %}
+    <section class="overflow-hidden container-entry">
+      <div class="row">
+        <div class="col-12 col-md-6 s7-col-1-padding mx-auto">
+          <div class="h-100" style="background-image:url('{{ 's7-entry-back-img-pc.jpg' | asset_img_url: 'master' }}');">
+            <div class="d-flex justify-content-center align-items-center">
+              <div class="text-center w-responsive py-5 space-responsive">
+                <h6 class="s7-entry-title s7-entry-subtitle-padding">{{ 's7.new_product_entry.title_1_1' | t }}</h6>
+                <h4 class="display-3 s7-entry-subtitle-padding s7-entry-subtitle">{{ 's7.new_product_entry.subtitle_2_1_html' | t }}</h4>
+                <a class="text-body s7-entry-btn" href='{{ section.settings.learn_more_link_1 }}'>{{ 's7.new_product_entry.btn_text_1' | t }}</a>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center align-items-center">
+              <div class="col-11">
+                <picture>
+                  <source data-srcset="{{ section.settings.new_product_entry_mb_1 | img_url: 'master' }}" media="(max-width: 767.98px)"/>
+                  <img alt="" class="lazyload img-fluid h-100 w-100" data-sizes="auto" src="{{ section.settings.new_product_entry_pc_1 | img_url: 'master' }}" style="object-fit:cover;">
+                </picture>
+              </div>
+            </div>
+          </div>
+          {% comment %} <div class="mt-sm-0">
+            <picture class="picture">
+              <source data-srcset="{{ 's7-entry-back-img-pc.png' | asset_img_url: 'master' }}" media="(min-width: 768px)"
+                srcset="{{ 's7-entry-back-img-pc.png' | asset_img_url: 'master' }}">
+              <img alt="" class="img lazyload h-100 w-100" data-srcset="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}" src="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}" srcset="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}">
+            </picture>
+          </div> {% endcomment %}
+        </div>
+
+        <div class="col-12 col-md-6 s7-col-2-padding mx-auto">
+          <div class="h-100" style="background-image:url('{{ 's7-entry-back-img-pc.jpg' | asset_img_url: 'master' }}');">
+            <div class="d-flex justify-content-center align-items-center">
+              <div class="text-center w-responsive py-5 space-responsive">
+                <h6 class="s7-entry-title s7-entry-subtitle-padding">{{ 's7.new_product_entry.title_1_2' | t }}</h6>
+                <h4 class="display-3 s7-entry-subtitle-padding s7-entry-subtitle">{{ 's7.new_product_entry.subtitle_2_2_html' | t }}</h4>
+                <a class="text-body s7-entry-btn" href='{{ section.settings.learn_more_link_2 }}'>{{ 's7.new_product_entry.btn_text_2' | t }}</a>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center align-items-center">
+              <div class="col-11">
+                <picture>
+                  <source data-srcset="{{ section.settings.new_product_entry_mb_2 | img_url: 'master' }}" media="(max-width: 767.98px)"/>
+                  <img alt="" class="lazyload img-fluid h-100 w-100" data-sizes="auto" src="{{ section.settings.new_product_entry_pc_2 | img_url: 'master' }}" style="object-fit:cover;">
+                </picture>
+              </div>
+            </div>
+          </div>
+          {% comment %} <div class="mt-sm-0">
+            <picture class="picture">
+              <source data-srcset="{{ 's7-entry-back-img-pc.png' | asset_img_url: 'master' }}" media="(min-width: 768px)"
+                srcset="{{ 's7-entry-back-img-pc.png' | asset_img_url: 'master' }}">
+              <img alt="" class="img lazyloaded h-100 w-100" data-srcset="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}" src="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}" srcset="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}">
+            </picture>
+          </div> {% endcomment %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+
+  <section class="features overflow-hidden">
+    <div class="as-features-trigger"></div>
+    <div class="container py-7 space-responsive">
+      <div class="row">
+        <div class="as-feature-box1 feature-box col-6 col-sm-4 py-5 space-responsive">
+          <img class="features-img" src="{{ 'heros-s7-feature-icon1.png' | asset_img_url: 'master' }}">
+          <h3 class="features-desc pt-4 space-responsive">{{ 's7.features.title1_html' | t }}</h3>
+        </div>
+        <div class="as-feature-box2 feature-box col-6 col-sm-4 py-5 space-responsive">
+          <img class="features-img" src="{{ 'heros-s7-feature-icon2.png' | asset_img_url: 'master' }}">
+          <h3 class="features-desc pt-4 space-responsive">{{ 's7.features.title2_html' | t }}</h3>
+        </div>
+        <div class="as-feature-box2 feature-box col-6 col-sm-4 py-5 space-responsive">
+          <img class="features-img" src="{{ 'heros-s7-feature-icon3.png' | asset_img_url: 'master' }}">
+          <h3 class="features-desc pt-4 space-responsive">{{ 's7.features.title3_html' | t }}</h3>
+        </div>
+        <div class="as-feature-box2 feature-box col-6 col-sm-4 py-5 space-responsive">
+          <img class="features-img" src="{{ 'heros-s7-feature-icon4.png' | asset_img_url: 'master' }}">
+          <h3 class="features-desc pt-4 space-responsive">{{ 's7.features.title4_html' | t }}</h3>
+        </div>
+        <div class="as-feature-box3 feature-box col-6 col-sm-4 py-5 space-responsive">
+          <img class="features-img" src="{{ 'heros-s7-feature-icon5.png' | asset_img_url: 'master' }}">
+          <h3 class="features-desc pt-4 space-responsive">{{ 's7.features.title5_html' | t }}</h3>
+        </div>
+        <div class="as-feature-box3 feature-box col-6 col-sm-4 py-5 space-responsive">
+          <img class="features-img" src="{{ 'heros-s7-feature-icon6.png' | asset_img_url: 'master' }}">
+          <h3 class="features-desc pt-4 space-responsive">{{ 's7.features.title6_html' | t }}</h3>
+        </div>
+        <div class="as-feature-box3 feature-box col-6 col-sm-4 py-5 space-responsive">
+          <img class="features-img" src="{{ 'heros-s7-feature-icon7.png' | asset_img_url: 'master' }}">
+          <h3 class="features-desc pt-4 space-responsive">{{ 's7.features.title7_html' | t }}</h3>
+        </div>
+        <div class="as-feature-box1 feature-box col-6 col-sm-4 py-5 space-responsive">
+          <img class="features-img" src="{{ 'heros-s7-feature-icon8.png' | asset_img_url: 'master' }}">
+          <h3 class="features-desc pt-4 space-responsive">{{ 's7.features.title8_html' | t }}</h3>
+        </div>
+        <div class="as-feature-box1 feature-box col-6 col-sm-4 py-5 space-responsive">
+          <img class="features-img" src="{{ 'heros-s7-feature-icon9.png' | asset_img_url: 'master' }}">
+          <h3 class="features-desc pt-4 space-responsive">{{ 's7.features.title9_html' | t }}</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="email container">
+    {% form 'customer' %}
+    {{ form.errors | default_errors }}
+      {% if form.posted_successfully? %}
+        <div class="newsletter--form py-9 space-responsive">
+          <div class="note form-success">{{ 'general.index.subscription_success' | t }}</div>
+        </div>
+      {% else %}
+      <div class="text-center pt-6">
+        <p class="h4 py-3">{{ 's7.email.title' | t }}</p>
+        <label for="Email" class="lead newsletter__label hidden-label text-grey mb-0">{{ 's7.email.desp' | t }}</label>
+      </div>
+      <div class="row justify-content-center py-8">
+        <div class="col-12 col-sm-6 col-md-4">
+          <input type="hidden" name="contact[tags]" value="S7">
+          <div class="newsletter--form">
+            <div class="input-group rounded-pill row no-gutters overflow-hidden" style="border: 1px solid #d6d6d6;">
+              <input class="col-10 input-group-field newsletter__input border-0 px-4" style="outline: none;" type="email" required value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="Email" autocorrect="off" autocapitalize="off">
+              <span class="col-2 input-group-btn bg-primary text-center">
+                <button id="Subscribe" type="submit"
+                  class="btn newsletter__submit py-3"
+                  aria-label="Subscription now">
+                  <span class="newsletter__submit-text--large">
+                    <svg 
+                    xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                    width="24px" height="25px">
+                    <image  x="0px" y="0px" width="24px" height="25px"  xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="newsletter__submit-text--small">
+                    <span class="icon icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    {% endform %}
+  </section>
+
+  <section class="footnote py-8 space-responsive overflow-hidden">
+    <div class="container text-grey py-5 space-responsive border-top border-bottom border-secondary">
+      <div class="d-flex py-2">
+        <p class="pr-2">&nbsp;*</p>
+        <p>{{ 's7.footnotes.tip' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">1.</p>
+        <p>{{ 's7.footnotes.note1' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">2.</p>
+        <p>{{ 's7.footnotes.note2' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">3.</p>
+        <p>{{ 's7.footnotes.note3' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">4.</p>
+        <p>{{ 's7.footnotes.note4' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">5.</p>
+        <p>{{ 's7.footnotes.note5' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">6.</p>
+        <p>{{ 's7.footnotes.note6' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">7.</p>
+        <p>{{ 's7.footnotes.note7' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">8.</p>
+        <p>{{ 's7.footnotes.note8' | t }}</p>
+      </div>
+    </div>
+  </section>
+
+  {% render "component-out-s7-pro-ultra" %}
+</main>
+
+<script defer src="{{ 'heros-s7-index.js' | asset_url }}"></script>
+<script>
+  (function(){
+    function fvisible() {
+        $('body').css({'overflow': 'visible'});
+        $('.full_screen_more').hide();
+    }
+
+    $('.youm-btn').on('click', function() {
+        $('body').css({'overflow': 'hidden'});
+        $('.full_screen_more').show();
+    });
+    $('.separation_layer').on('click', function() {
+        fvisible();
+    });
+    $('.power_more').on('click', function(event) {
+        event.preventDefault();	
+        event.stopPropagation();
+    });
+    $('.full_screen_more .more-close').on('click', function() {
+        fvisible();
+    });
+
+    $(".s7pro_videoPlaybtn").on("click", function () {
+        $("#readyVideo")[0] && $("#readyVideo")[0].play();
+        $("#readyVideo1")[0] && $("#readyVideo1")[0].play();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "page",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_s7_entry",
+      "default": false,
+      "label": "show S7 entry"
+    },
+    {
+      "type": "text",
+      "id": "s7_youtube_embed",
+      "label": "embed : s7 youtube video"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_purchase",
+      "label": "show purchase?",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "recognition2",
+      "label": "recognition section image2"
+    },
+    {
+      "type": "image_picker",
+      "id": "recognition3",
+      "label": "recognition section image3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_certified_bacteria_buster",
+      "label": "Show Certified Bacteria Buster",
+      "default": true
+    },
+    {
+      "type":      "select",
+      "id":        "onxylayout",
+      "label":     "Onxy image alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "right",
+          "label": "right"
+        }
+      ],
+      "default":   "left"
+    },
+    {
+      "type": "image_picker",
+      "id": "onxyimagepc",
+      "label": "Onxy image for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "onxyimagemob",
+      "label": "Onxy image for mob"
+    },
+    {
+      "type": "image_picker",
+      "id": "new_product_entry_pc_1",
+      "label": "first new product entry image for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "new_product_entry_mb_1",
+      "label": "first new product entry image for mb"
+    },
+    {
+      "type": "image_picker",
+      "id": "new_product_entry_pc_2",
+      "label": "second new product entry image for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "new_product_entry_mb_2",
+      "label": "second new product entry image for mb"
+    },
+    {
+      "type": "url",
+      "id": "learn_more_link_1",
+      "label":"btn_link"
+    },
+    {
+      "type": "url",
+      "id": "learn_more_link_2",
+      "label":"btn_link"
+    },
+    {
+      "type": "url",
+      "id": "onxylink",
+      "label": "Onxy link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "app_control",
+      "name": "App Control",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product title"
+        },
+        {
+          "type": "text",
+          "id": "desp",
+          "label": "Product desp"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Product alt"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,619 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script><script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.ces.js' | asset_url }}"></script>
+
+<link href="{{ 'cespages_main.css' | asset_url }}" rel="stylesheet">
+  
+  <div class="cespages_product-container">
+    <section data-section="1" class="cespages_section cespages_section-first">
+      <div class="cespages_basemap">
+        <picture>
+          <source srcset="{{ 'cespages_ces_banner_mob.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+          <img src="{{ 'cespages_ces_banner.jpg' | file_img_url: 'master' }}" alt="This is a picture"/>
+        </picture>
+      </div>
+      <div class="cespages_text-area">
+        <h2 class="cespages_p-title">Rocking Life<br/>With You</h2>
+        {% if section.settings.showLive %}
+        <a role="button" href="{{ section.settings.Livelink }}"><button class="cespages_playbtn">{{ section.settings.Livelinkbtn }}
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29.9997 16.0001C29.9997 8.26811 23.7317 2.00009 15.9997 2.00009C8.26769 2.00009 1.99967 8.26811 1.99967 16.0001C1.99967 23.7321 8.26769 30.0001 15.9997 30.0001C23.7317 30.0001 29.9997 23.7321 29.9997 16.0001Z" fill="black" fill-opacity="0.9"/><path d="M20.8333 16.0001L14 20.0001V12.0001L20.8333 16.0001Z" fill="white"/>
+          </svg>
+        </button></a>
+        {% endif %}
+      </div>
+    </section>
+    <section data-section="2" class="cespages_section cespages_section-second">
+      <div class="cespages_stickyBox">
+        <h2 class="cespages_p-subtitle">Welcome to Roborock CES 2024</h2>
+        <!-- form元素要保留 -->
+        <section class="cespages_email-container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="cespages_newsletter--form cespages_py-9 cespages_space-responsive">
+            <div class="cespages_note cespages_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <h2 class="cespages_p-title">Subscription</h2>
+          <p class="cespages_p-desc">Stay Tuned For Our Latest Movements At CES2024 And More!</p>
+          <div class="cespages_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-ces_landing">
+            <div class="cespages_input-box">
+              <input type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP" autocorrect="off"
+                autocapitalize="off">
+              <span class="cespages_bg-primary">
+                <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="24" fill="#E9002A"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M25.8751 13.836L26.5822 14.5431L34.7072 22.6681L35.4143 23.3752L34.7072 24.0823L26.5822 32.2073L25.8751 32.9144L24.4609 31.5002L25.168 30.7931L31.5859 24.3752H14.0001L13.0001 24.3752V22.3752L14.0001 22.3752H31.5859L25.168 15.9573L24.4609 15.2502L25.8751 13.836Z" fill="white"/>
+                  </svg>  
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+          <div class="cespages_agreement">
+            <div>
+              <a href="/pages/privacy-policy">Privacy Policy</a>
+            </div>
+            <div>
+              <a href="/pages/user-agreement">User Agreement</a>
+            </div>
+          </div>
+        </section>
+
+        {% if section.settings.showVideo %}
+        <div class="cespages_video_box cespages_videoBtn">
+          {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, id:'secondVideo', webkit-playsinline:true, playsinline:true }}
+          <!-- <video id="secondVideo" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'section.settings.video' | img_url: 'master' }}" />
+          </video> -->
+          <svg class="cespages_playbtn" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M56.2494 30.0001C56.2494 15.5026 44.4969 3.75012 29.9994 3.75012C15.5019 3.75012 3.74939 15.5026 3.74939 30.0001C3.74939 44.4976 15.5019 56.2501 29.9994 56.2501C44.4969 56.2501 56.2494 44.4976 56.2494 30.0001Z" fill="black" fill-opacity="0.9"/><path d="M39.0625 30.0001L26.25 37.5001V22.5001L39.0625 30.0001Z" fill="white"/>
+          </svg> 
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    <section data-section="3" class="cespages_section cespages_section-third">
+      <div class="cespages_substance">
+        <h2 class="cespages_p-subtitle">Map</h2>
+        <div class="cespages_videobox cespages_EQ-PC">
+          <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'cespages_map2800.mp4' | file_url }}" />
+          </video>
+          <div class="cespages_line"></div>
+        </div>
+        <div class="cespages_picturebox cespages_EQ-MOB">
+          <picture>
+            <source srcset="{{ 'cespages_mapbg_mob.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+            <img src="{{ 'cespages_mapbg_mob.jpg' | file_img_url: 'master' }}" alt="This is a picture"/>
+          </picture>
+          <div class="swiper" id="zoomswiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"> 
+                <div class="swiper-zoom-container">
+                  <picture>
+                    <source srcset="{{ 'cespages_map_mob.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                    <img src="{{ 'cespages_map_mob.jpg' | file_img_url: 'master' }}" alt="This is a picture"/>
+                  </picture>
+                </div> <!-- 缩放图片 -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <p>CES 2024 | Jan 9-12 Booth #9029, North Hall, LVCC</p> -->
+      </div>
+    </section>
+    {% if section.settings.showNewly %}
+    <section data-section="5" class="cespages_section cespages_section-fifth">
+      <div class="cespages_substance">
+        <h2 class="cespages_p-subtitle">Newly Launched</h2>
+        <div class="cespages_product_list">
+          {% for block in section.blocks %}
+            {% if block.type == 'newly_launched' %}
+              <div class="cespages_card">
+                <div class="cespages_pic_box">
+                  <a role="button" href="{{ block.settings.btn_link }}"><picture>
+                    <source srcset="{{ block.settings.image_mob | img_url: 'master' }}" media="(max-width: 751.98px)">
+                    <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}"/>
+                  </picture></a>
+                </div>
+                <div class="cespages_card_abso">
+                  <div class="cespages_content">
+                    <a role="button" href="{{ block.settings.btn_link }}"><h3>{{ block.settings.title }}</h3></a>
+                    <p>{{ block.settings.desc1 }}</p>
+                    <p>{{ block.settings.desc2 }}</p>
+                    <p>{{ block.settings.desc3 }}</p>
+                    <p>{{ block.settings.desc4 }}</p>
+                  </div>
+                  {% if block.settings.btn_link %}
+                  <a role="button" href="{{ block.settings.btn_link }}"><button>{{ block.settings.btn_text }}</button></a>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="cespages_tips">* Product availability is subjected to regional differences</div>
+      </div>
+    </section>
+    {% endif %}
+    <section data-section="4" class="cespages_section cespages_section-forth">
+      <div class="cespages_substance">
+        <h2 class="cespages_p-subtitle">Roborock Schedule</h2>
+        <div class="cespages_tabulation">
+          <div class="cespages_line cespages_bold"></div>
+          <div class="cespages_rows cespages_bolds">
+            <p class="cespages_p1">Activity</p>
+            <p class="cespages_center">Time</p>
+            <p class="cespages_p3">Site</p>
+          </div>
+          <div class="cespages_line cespages_bold"></div>
+          {% for block in section.blocks %}
+            {% if block.type == 'roborock_schedule' %}
+              <div class="cespages_rows">
+                <p class="cespages_p1">{{ block.settings.title }}</p>
+                <p class="cespages_center">{{ block.settings.time }}</p>
+                <p class="cespages_p3">{{ block.settings.site }}</p>
+              </div>
+              <div class="cespages_line"></div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="cespages_pic_box">
+          <a role="button" aria-label="This is a link" href="{{ section.settings.whitepaperlink }}"><picture>
+            <source srcset="{{ 'cespages_section-forth_mob.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+            <img src="{{ 'cespages_section-forth.jpg' | file_img_url: 'master' }}" alt="This is a picture"/>
+          </picture></a>
+        </div>
+        {% if section.settings.whitepaperlink %}
+        <a role="button" aria-label="This is a link" href="{{ section.settings.whitepaperlink }}"><div class="cespages_tips">Click here to download the full version of whitepaper</div></a>
+        {% endif %}
+      </div>
+    </section>
+    {% if section.settings.showPress %}
+    <section data-section="6" class="cespages_section cespages_section-sixth">
+      <div class="cespages_substance">
+        <h2 class="cespages_p-subtitle">Press Releases</h2>
+        <div class="cespages_mediaMod">
+          {% for block in section.blocks %}
+            {% if block.type == 'press_releases' %}
+              <div class="cespages_card">
+                <a role="link" aria-label="This is a link" href="{{ block.settings.blog_link }}"><picture>
+                  <source srcset="{{ block.settings.image | img_url: 'master' }}" media="(max-width: 751.98px)">
+                  <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}"/>
+                </picture></a>
+                <a role="link" aria-label="This is a link" href="{{ block.settings.blog_link }}"><h3>{{ block.settings.title }}</h3></a>
+                <p>{{ block.settings.time }}</p>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="cespages_titleMod">
+          <a href="https://bit.ly/roborockces2024"><button>Media Kit
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_542_60)">
+              <path d="M9 12H23" stroke="white" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+              <path d="M17 5L24 12L17 19" stroke="white" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/></g><defs><clipPath id="clip0_542_60"><rect width="24" height="24" fill="white"/></clipPath></defs>
+            </svg>
+          </button></a>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+    {% if section.settings.showMoments %}
+    <section data-section="51" class="cespages_section cespages_album">
+      <div class="cespages_stickybox cespages_EQ-PC-FL">
+        <div class="cespages_titleMod">
+          <div class="cespages_title cespages_p-subtitle">Moments</div>
+          <!-- <button>error</button> -->
+        </div>
+        <div class="cespages_movebox">
+          <div class="cespages_rolling-box cespages_roll1">
+            <div class="cespages_rolling-box-wrapper swiper" id="qSwiperAlbum">
+              <ul class="cespages_cont swiper-wrapper">
+                {% for block in section.blocks %}
+                  {% if block.type == 'moments_first' %}
+                    <li class="cespages_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ block.settings.image | img_url: 'master' }}" loading="lazy">
+                      </picture>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+
+          <div class="cespages_rolling-box cespages_roll2">
+            <div class="cespages_rolling-box-wrapper swiper" id="qSwiperAlbum-1">
+              <ul class="cespages_cont cespages_ swiper-wrapper">
+                {% for block in section.blocks %}
+                  {% if block.type == 'moments_second' %}
+                    <li class="cespages_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ block.settings.image | img_url: 'master' }}" loading="lazy">
+                      </picture>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cespages_stickybox cespages_EQ-MOB-FL">
+        <div class="cespages_title cespages_p-subtitle">Moments</div>
+        <div class="swiper cespages_movebox" id="qSwiperAlbum_mob">
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              {% if block.type == 'moments_first' %}
+                <div class="swiper-slide cespages_move-item">
+                  <picture>
+                    <img src="{{ block.settings.image | img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </div>
+              {% endif %}
+            {% endfor %}
+            {% for block in section.blocks %}
+              {% if block.type == 'moments_second' %}
+                <div class="swiper-slide cespages_move-item">
+                  <picture>
+                    <img src="{{ block.settings.image | img_url: 'master' }}" loading="lazy">
+                  </picture>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="swiper-scrollbar cespages_scrollbar"></div>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+    <section data-section="8" class="cespages_section cespages_section-eighth">
+      <div class="cespages_substance">
+        <div class="cespages_follows">
+          <h3 class="cespages_p-subtitle">Follow Us</h3>
+          <div class="cespages_iconlist">
+            <a role="link" aria-label="facebook" target="_blank" href="https://www.facebook.com/RoborockGlobal" class="cespages_follow-link cespages_facebook">
+              <svg class="cespages_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Facebook"><g id="Facebook_2">
+                <path id="back" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#6B6E78"/>
+                <path id="Shape" d="M26.1016 37.6115V24.5542H29.7059L30.1836 20.0546H26.1016L26.1077 17.8025C26.1077 16.6289 26.2192 16.0001 27.9048 16.0001H30.1581V11.5H26.5532C22.2231 11.5 20.6991 13.6828 20.6991 17.3536V20.0551H18V24.5547H20.6991V37.6115H26.1016Z" fill="white"/></g></g>
+              </svg>
+              <svg class="cespages_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Facebook"><g id="Facebook_2">
+                <path id="back" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#38393B"/>
+                <path id="Shape" d="M26.1016 37.6115V24.5542H29.7059L30.1836 20.0546H26.1016L26.1077 17.8025C26.1077 16.6289 26.2192 16.0001 27.9048 16.0001H30.1581V11.5H26.5532C22.2231 11.5 20.6991 13.6828 20.6991 17.3536V20.0551H18V24.5547H20.6991V37.6115H26.1016Z" fill="white"/></g></g>
+              </svg>
+            </a>
+            <a role="link" aria-label="instagram" target="_blank" href="https://www.instagram.com/roborockglobal" class="cespages_follow-link cespages_instagram">
+              <svg class="cespages_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Instagram"><g id="Instagram_2"><g id="back">
+                <path id="path-1" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#6B6E78"/></g><g id="Shape Clipped">
+                <mask id="mask0_542_75" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><path id="path-1_2" fill-rule="evenodd" clip-rule="evenodd" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="white"/></mask><g mask="url(#mask0_542_75)">
+                <path id="Shape" fill-rule="evenodd" clip-rule="evenodd" d="M24.0012 11.2002C20.5248 11.2002 20.0886 11.2154 18.7232 11.2775C17.3605 11.3399 16.4304 11.5557 15.6165 11.8722C14.7747 12.1991 14.0605 12.6365 13.349 13.3482C12.637 14.0597 12.1997 14.7738 11.8717 15.6154C11.5544 16.4296 11.3384 17.36 11.277 18.7221C11.216 20.0875 11.2 20.524 11.2 24.0003C11.2 27.4766 11.2154 27.9116 11.2773 29.2769C11.34 30.6396 11.5557 31.5697 11.872 32.3836C12.1992 33.2255 12.6365 33.9396 13.3482 34.6511C14.0594 35.3631 14.7736 35.8015 15.6149 36.1285C16.4293 36.445 17.3597 36.6607 18.7222 36.7231C20.0875 36.7853 20.5235 36.8005 23.9996 36.8005C27.4761 36.8005 27.9111 36.7853 29.2764 36.7231C30.6391 36.6607 31.5703 36.445 32.3847 36.1285C33.2263 35.8015 33.9394 35.3631 34.6506 34.6511C35.3626 33.9396 35.7999 33.2255 36.1279 32.3839C36.4426 31.5697 36.6586 30.6393 36.7226 29.2772C36.784 27.9118 36.8 27.4766 36.8 24.0003C36.8 20.524 36.784 20.0878 36.7226 18.7224C36.6586 17.3597 36.4426 16.4296 36.1279 15.6157C35.7999 14.7738 35.3626 14.0597 34.6506 13.3482C33.9386 12.6362 33.2266 12.1989 32.3839 11.8722C31.5679 11.5557 30.6372 11.3399 29.2745 11.2775C27.9092 11.2154 27.4745 11.2002 23.9972 11.2002H24.0012ZM23.5742 13.5068H23.5745L24.0012 13.5069C27.4188 13.5069 27.8239 13.5192 29.1735 13.5805C30.4215 13.6376 31.0988 13.8461 31.55 14.0213C32.1474 14.2533 32.5732 14.5306 33.021 14.9786C33.469 15.4266 33.7463 15.8533 33.9789 16.4507C34.1541 16.9013 34.3629 17.5787 34.4197 18.8267C34.481 20.176 34.4943 20.5814 34.4943 23.9974C34.4943 27.4134 34.481 27.8188 34.4197 29.1681C34.3626 30.4161 34.1541 31.0935 33.9789 31.5441C33.7469 32.1415 33.469 32.5668 33.021 33.0146C32.573 33.4626 32.1476 33.7399 31.55 33.9719C31.0994 34.1479 30.4215 34.3559 29.1735 34.413C27.8241 34.4743 27.4188 34.4876 24.0012 34.4876C20.5832 34.4876 20.1782 34.4743 18.8288 34.413C17.5808 34.3554 16.9035 34.1468 16.452 33.9716C15.8547 33.7396 15.428 33.4623 14.98 33.0143C14.532 32.5663 14.2546 32.1407 14.0221 31.5431C13.8469 31.0924 13.6381 30.4151 13.5813 29.167C13.52 27.8177 13.5077 27.4124 13.5077 23.9942C13.5077 20.576 13.52 20.1728 13.5813 18.8235C13.6384 17.5755 13.8469 16.8981 14.0221 16.4469C14.2541 15.8496 14.532 15.4229 14.98 14.9749C15.428 14.5269 15.8547 14.2496 16.452 14.017C16.9032 13.841 17.5808 13.633 18.8288 13.5757C20.0096 13.5224 20.4672 13.5064 22.8529 13.5037V13.5069C23.0758 13.5065 23.3155 13.5066 23.5742 13.5068ZM29.2977 17.1677C29.2977 16.3194 29.9857 15.6322 30.8338 15.6322V15.6317C31.6818 15.6317 32.3698 16.3197 32.3698 17.1677C32.3698 18.0157 31.6818 18.7037 30.8338 18.7037C29.9857 18.7037 29.2977 18.0157 29.2977 17.1677ZM24.0009 17.4269C20.3708 17.4271 17.4277 20.3702 17.4277 24.0003C17.4277 27.6305 20.371 30.5724 24.0012 30.5724C27.6313 30.5724 30.5735 27.6305 30.5735 24.0003C30.5735 20.3702 27.6311 17.4269 24.0009 17.4269ZM28.2679 24.0003C28.2679 21.6438 26.3574 19.7336 24.0012 19.7336C21.6446 19.7336 19.7344 21.6438 19.7344 24.0003C19.7344 26.3566 21.6446 28.267 24.0012 28.267C26.3574 28.267 28.2679 26.3566 28.2679 24.0003Z" fill="white"/></g></g></g></g>
+              </svg>
+              <svg class="cespages_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Instagram"><g id="Instagram_2"><g id="back"><path id="path-1" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#38393B"/></g><g id="Shape Clipped">
+                <mask id="mask0_542_114" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+                <path id="path-1_2" fill-rule="evenodd" clip-rule="evenodd" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="white"/>
+                </mask>
+                <g mask="url(#mask0_542_114)">
+                <path id="Shape" fill-rule="evenodd" clip-rule="evenodd" d="M24.0012 11.2002C20.5248 11.2002 20.0886 11.2154 18.7232 11.2775C17.3605 11.3399 16.4304 11.5557 15.6165 11.8722C14.7747 12.1991 14.0605 12.6365 13.349 13.3482C12.637 14.0597 12.1997 14.7738 11.8717 15.6154C11.5544 16.4296 11.3384 17.36 11.277 18.7221C11.216 20.0875 11.2 20.524 11.2 24.0003C11.2 27.4766 11.2154 27.9116 11.2773 29.2769C11.34 30.6396 11.5557 31.5697 11.872 32.3836C12.1992 33.2255 12.6365 33.9396 13.3482 34.6511C14.0594 35.3631 14.7736 35.8015 15.6149 36.1285C16.4293 36.445 17.3597 36.6607 18.7222 36.7231C20.0875 36.7853 20.5235 36.8005 23.9996 36.8005C27.4761 36.8005 27.9111 36.7853 29.2764 36.7231C30.6391 36.6607 31.5703 36.445 32.3847 36.1285C33.2263 35.8015 33.9394 35.3631 34.6506 34.6511C35.3626 33.9396 35.7999 33.2255 36.1279 32.3839C36.4426 31.5697 36.6586 30.6393 36.7226 29.2772C36.784 27.9118 36.8 27.4766 36.8 24.0003C36.8 20.524 36.784 20.0878 36.7226 18.7224C36.6586 17.3597 36.4426 16.4296 36.1279 15.6157C35.7999 14.7738 35.3626 14.0597 34.6506 13.3482C33.9386 12.6362 33.2266 12.1989 32.3839 11.8722C31.5679 11.5557 30.6372 11.3399 29.2745 11.2775C27.9092 11.2154 27.4745 11.2002 23.9972 11.2002H24.0012ZM23.5742 13.5068H23.5745L24.0012 13.5069C27.4188 13.5069 27.8239 13.5192 29.1735 13.5805C30.4215 13.6376 31.0988 13.8461 31.55 14.0213C32.1474 14.2533 32.5732 14.5306 33.021 14.9786C33.469 15.4266 33.7463 15.8533 33.9789 16.4507C34.1541 16.9013 34.3629 17.5787 34.4197 18.8267C34.481 20.176 34.4943 20.5814 34.4943 23.9974C34.4943 27.4134 34.481 27.8188 34.4197 29.1681C34.3626 30.4161 34.1541 31.0935 33.9789 31.5441C33.7469 32.1415 33.469 32.5668 33.021 33.0146C32.573 33.4626 32.1476 33.7399 31.55 33.9719C31.0994 34.1479 30.4215 34.3559 29.1735 34.413C27.8241 34.4743 27.4188 34.4876 24.0012 34.4876C20.5832 34.4876 20.1782 34.4743 18.8288 34.413C17.5808 34.3554 16.9035 34.1468 16.452 33.9716C15.8547 33.7396 15.428 33.4623 14.98 33.0143C14.532 32.5663 14.2546 32.1407 14.0221 31.5431C13.8469 31.0924 13.6381 30.4151 13.5813 29.167C13.52 27.8177 13.5077 27.4124 13.5077 23.9942C13.5077 20.576 13.52 20.1728 13.5813 18.8235C13.6384 17.5755 13.8469 16.8981 14.0221 16.4469C14.2541 15.8496 14.532 15.4229 14.98 14.9749C15.428 14.5269 15.8547 14.2496 16.452 14.017C16.9032 13.841 17.5808 13.633 18.8288 13.5757C20.0096 13.5224 20.4672 13.5064 22.8529 13.5037V13.5069C23.0758 13.5065 23.3155 13.5066 23.5742 13.5068ZM29.2977 17.1677C29.2977 16.3194 29.9857 15.6322 30.8338 15.6322V15.6317C31.6818 15.6317 32.3698 16.3197 32.3698 17.1677C32.3698 18.0157 31.6818 18.7037 30.8338 18.7037C29.9857 18.7037 29.2977 18.0157 29.2977 17.1677ZM24.0009 17.4269C20.3708 17.4271 17.4277 20.3702 17.4277 24.0003C17.4277 27.6305 20.371 30.5724 24.0012 30.5724C27.6313 30.5724 30.5735 27.6305 30.5735 24.0003C30.5735 20.3702 27.6311 17.4269 24.0009 17.4269ZM28.2679 24.0003C28.2679 21.6438 26.3574 19.7336 24.0012 19.7336C21.6446 19.7336 19.7344 21.6438 19.7344 24.0003C19.7344 26.3566 21.6446 28.267 24.0012 28.267C26.3574 28.267 28.2679 26.3566 28.2679 24.0003Z" fill="white"/></g></g></g></g>
+              </svg>
+            </a>
+            <a role="link" aria-label="twitter" target="_blank" href="https://twitter.com/roborockglobal" class="cespages_follow-link cespages_twitter">
+              <svg class="cespages_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Twitter"><rect width="48" height="48" rx="24" fill="#6B6E78"/><g id="Twitter_2">
+                <path id="Vector" d="M26.1201 22.0399L34.327 12.5H32.3823L25.2562 20.7834L19.5646 12.5H13L21.6068 25.0259L13 35.03H14.9449L22.4702 26.2825L28.481 35.03H35.0455L26.1196 22.0399H26.1201ZM23.4563 25.1363L22.5842 23.889L15.6457 13.9641H18.6329L24.2324 21.9738L25.1045 23.2211L32.3832 33.6325H29.3959L23.4563 25.1368V25.1363Z" fill="white"/></g></g>
+              </svg>
+              <svg class="cespages_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Twitter"><rect width="48" height="48" rx="24" fill="#38393B"/><g id="Twitter_2">
+                <path id="Vector" d="M26.1201 22.0399L34.327 12.5H32.3823L25.2562 20.7834L19.5646 12.5H13L21.6068 25.0259L13 35.03H14.9449L22.4702 26.2825L28.481 35.03H35.0455L26.1196 22.0399H26.1201ZM23.4563 25.1363L22.5842 23.889L15.6457 13.9641H18.6329L24.2324 21.9738L25.1045 23.2211L32.3832 33.6325H29.3959L23.4563 25.1368V25.1363Z" fill="white"/></g></g>
+              </svg>
+            </a>
+            <a role="link" aria-label="youtube" target="_blank" href="https://www.youtube.com/channel/UC86CMysBnOMlRdBJEfihcUQ" class="cespages_follow-link cespages_youtube">
+              <svg class="cespages_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Youtube"><g id="Youtube_2">
+                <path id="back" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#6B6E78"/>
+                <path id="Fill-1" d="M36.265 18.0734C35.9706 16.9424 35.1031 16.0518 34.0016 15.7495C32.0053 15.2002 24 15.2002 24 15.2002C24 15.2002 15.9946 15.2002 13.9982 15.7495C12.8967 16.0518 12.0292 16.9424 11.7348 18.0734C11.2 20.1232 11.2 24.4002 11.2 24.4002C11.2 24.4002 11.2 28.677 11.7348 30.727C12.0292 31.858 12.8967 32.7486 13.9982 33.051C15.9946 33.6002 24 33.6002 24 33.6002C24 33.6002 32.0053 33.6002 34.0016 33.051C35.1031 32.7486 35.9706 31.858 36.265 30.727C36.8 28.677 36.8 24.4002 36.8 24.4002C36.8 24.4002 36.8 20.1232 36.265 18.0734Z" fill="white"/>
+                <path id="Fill-2" d="M21.6001 28.7998V20.7998L28.0001 24.8L21.6001 28.7998Z" fill="#6B6E78"/></g></g>
+              </svg>
+              <svg class="cespages_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Youtube"><g id="Youtube_2">
+                <path id="back" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#38393B"/>
+                <path id="Fill-1" d="M36.265 18.0734C35.9706 16.9424 35.1031 16.0518 34.0016 15.7495C32.0053 15.2002 24 15.2002 24 15.2002C24 15.2002 15.9946 15.2002 13.9982 15.7495C12.8967 16.0518 12.0292 16.9424 11.7348 18.0734C11.2 20.1232 11.2 24.4002 11.2 24.4002C11.2 24.4002 11.2 28.677 11.7348 30.727C12.0292 31.858 12.8967 32.7486 13.9982 33.051C15.9946 33.6002 24 33.6002 24 33.6002C24 33.6002 32.0053 33.6002 34.0016 33.051C35.1031 32.7486 35.9706 31.858 36.265 30.727C36.8 28.677 36.8 24.4002 36.8 24.4002C36.8 24.4002 36.8 20.1232 36.265 18.0734Z" fill="white"/>
+                <path id="Fill-2" d="M21.6001 28.7998V20.7998L28.0001 24.8L21.6001 28.7998Z" fill="#38393B"/></g></g>
+              </svg>
+            </a> 
+            <a role="link" aria-label="linkedin" target="_blank" href="https://www.linkedin.com/company/roborock" class="cespages_follow-link cespages_linkedin">
+              <svg class="cespages_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="LinkedIN">
+                <g id="LinkedIN_2">
+                <path id="back" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#6B6E78"/>
+                <path id="Shape" fill-rule="evenodd" clip-rule="evenodd" d="M18.4414 13.3949C18.4414 14.8928 17.3138 16.0915 15.5034 16.0915H15.4702C13.727 16.0915 12.6001 14.8928 12.6001 13.3949C12.6001 11.8653 13.7613 10.7002 15.5376 10.7002C17.3138 10.7002 18.4077 11.8653 18.4414 13.3949ZM18.0993 18.2206V33.8213H12.907V18.2206H18.0993ZM36.8245 33.8215L36.8247 24.8766C36.8247 20.0847 34.2632 17.8545 30.8464 17.8545C28.0897 17.8545 26.8554 19.3687 26.1663 20.431V18.2213H20.9734C21.0418 19.6851 20.9734 33.8219 20.9734 33.8219H26.1663V25.1092C26.1663 24.643 26.2 24.1779 26.3373 23.844C26.7125 22.9126 27.567 21.9482 29.0014 21.9482C30.8811 21.9482 31.6324 23.3787 31.6324 25.4751V33.8215H36.8245Z" fill="white"/>
+                </g>
+                </g>
+              </svg>
+              <svg class="cespages_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="LinkedIN">
+                <g id="LinkedIN_2">
+                <path id="back" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#38393B"/>
+                <path id="Shape" fill-rule="evenodd" clip-rule="evenodd" d="M18.4414 13.3949C18.4414 14.8928 17.3138 16.0915 15.5034 16.0915H15.4702C13.727 16.0915 12.6001 14.8928 12.6001 13.3949C12.6001 11.8653 13.7613 10.7002 15.5376 10.7002C17.3138 10.7002 18.4077 11.8653 18.4414 13.3949ZM18.0993 18.2206V33.8213H12.907V18.2206H18.0993ZM36.8245 33.8215L36.8247 24.8766C36.8247 20.0847 34.2632 17.8545 30.8464 17.8545C28.0897 17.8545 26.8554 19.3687 26.1663 20.431V18.2213H20.9734C21.0418 19.6851 20.9734 33.8219 20.9734 33.8219H26.1663V25.1092C26.1663 24.643 26.2 24.1779 26.3373 23.844C26.7125 22.9126 27.567 21.9482 29.0014 21.9482C30.8811 21.9482 31.6324 23.3787 31.6324 25.4751V33.8215H36.8245Z" fill="white"/>
+                </g>
+                </g>
+              </svg>
+            </a>
+            <a role="link" aria-label="tiktok" target="_blank" href="https://www.tiktok.com/@roborockglobal" class="cespages_follow-link cespages_tiktok">
+              <svg class="cespages_svg-primary" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="LinkedIN">
+                <g id="LinkedIN_2">
+                <path id="back" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#6B6E78"/>
+                <path id="Vector" d="M33.1517 14.9527C32.9619 14.8546 32.7771 14.7471 32.598 14.6305C32.0773 14.2862 31.5998 13.8806 31.1759 13.4223C30.1154 12.2088 29.7193 10.9777 29.5734 10.1158H29.5793C29.4574 9.40039 29.5078 8.9375 29.5154 8.9375H24.6849V27.616C24.6849 27.8668 24.6849 28.1146 24.6744 28.3596C24.6744 28.39 24.6715 28.4182 24.6697 28.451C24.6697 28.4645 24.6697 28.4785 24.6668 28.4926C24.6668 28.4961 24.6668 28.4996 24.6668 28.5031C24.6158 29.1733 24.401 29.8207 24.0412 30.3884C23.6813 30.956 23.1875 31.4266 22.6031 31.7586C21.994 32.1051 21.3052 32.2868 20.6045 32.2859C18.3539 32.2859 16.5299 30.4508 16.5299 28.1844C16.5299 25.918 18.3539 24.0828 20.6045 24.0828C21.0305 24.0824 21.4539 24.1495 21.859 24.2814L21.8648 19.3631C20.6351 19.2042 19.3859 19.302 18.1959 19.6501C17.0059 19.9982 15.9009 20.5892 14.9507 21.3857C14.1182 22.1091 13.4182 22.9723 12.8824 23.9363C12.6785 24.2879 11.9091 25.7006 11.816 27.9934C11.7574 29.2947 12.1482 30.643 12.3345 31.2002V31.2119C12.4517 31.54 12.9058 32.6598 13.6459 33.6037C14.2426 34.3609 14.9476 35.026 15.7382 35.5777V35.566L15.75 35.5777C18.0884 37.1668 20.6812 37.0625 20.6812 37.0625C21.13 37.0443 22.6336 37.0625 24.341 36.2533C26.2347 35.3563 27.3129 34.0197 27.3129 34.0197C28.0016 33.2211 28.5493 32.3111 28.9324 31.3285C29.3695 30.1795 29.5154 28.8014 29.5154 28.2506V18.3412C29.574 18.3764 30.3545 18.8926 30.3545 18.8926C30.3545 18.8926 31.4789 19.6133 33.2332 20.0826C34.4918 20.4166 36.1875 20.4869 36.1875 20.4869V15.6916C35.5933 15.7561 34.3869 15.5686 33.1517 14.9527Z" fill="white"/>
+                </g>
+                </g>
+              </svg>
+              <svg class="cespages_svg-hover" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="LinkedIN">
+                <g id="LinkedIN_2">
+                <path id="back" d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#38393B"/>
+                <path id="Vector" d="M33.1517 14.9527C32.9619 14.8546 32.7771 14.7471 32.598 14.6305C32.0773 14.2862 31.5998 13.8806 31.1759 13.4223C30.1154 12.2088 29.7193 10.9777 29.5734 10.1158H29.5793C29.4574 9.40039 29.5078 8.9375 29.5154 8.9375H24.6849V27.616C24.6849 27.8668 24.6849 28.1146 24.6744 28.3596C24.6744 28.39 24.6715 28.4182 24.6697 28.451C24.6697 28.4645 24.6697 28.4785 24.6668 28.4926C24.6668 28.4961 24.6668 28.4996 24.6668 28.5031C24.6158 29.1733 24.401 29.8207 24.0412 30.3884C23.6813 30.956 23.1875 31.4266 22.6031 31.7586C21.994 32.1051 21.3052 32.2868 20.6045 32.2859C18.3539 32.2859 16.5299 30.4508 16.5299 28.1844C16.5299 25.918 18.3539 24.0828 20.6045 24.0828C21.0305 24.0824 21.4539 24.1495 21.859 24.2814L21.8648 19.3631C20.6351 19.2042 19.3859 19.302 18.1959 19.6501C17.0059 19.9982 15.9009 20.5892 14.9507 21.3857C14.1182 22.1091 13.4182 22.9723 12.8824 23.9363C12.6785 24.2879 11.9091 25.7006 11.816 27.9934C11.7574 29.2947 12.1482 30.643 12.3345 31.2002V31.2119C12.4517 31.54 12.9058 32.6598 13.6459 33.6037C14.2426 34.3609 14.9476 35.026 15.7382 35.5777V35.566L15.75 35.5777C18.0884 37.1668 20.6812 37.0625 20.6812 37.0625C21.13 37.0443 22.6336 37.0625 24.341 36.2533C26.2347 35.3563 27.3129 34.0197 27.3129 34.0197C28.0016 33.2211 28.5493 32.3111 28.9324 31.3285C29.3695 30.1795 29.5154 28.8014 29.5154 28.2506V18.3412C29.574 18.3764 30.3545 18.8926 30.3545 18.8926C30.3545 18.8926 31.4789 19.6133 33.2332 20.0826C34.4918 20.4166 36.1875 20.4869 36.1875 20.4869V15.6916C35.5933 15.7561 34.3869 15.5686 33.1517 14.9527Z" fill="white"/>
+                </g>
+                </g>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="cespages_line"></div>
+        <div class="cespages_contact">
+          <h3 class="cespages_p-subtitle">Contact Us</h3>
+          <div class="cespages_information_list">
+            <div>
+              <p class="cespages_subtitle">Marketing</p>
+              <p class="cespages_desc">Press inquiries</p>
+              <p class="cespages_infor">media@roborock.com</p>
+              <p class="cespages_desc">Influencer collaboration</p>
+              <p class="cespages_infor">kol@roborock.com</p>
+            </div>
+            <div class="cespages_line"></div>
+            <div>
+              <p class="cespages_subtitle">Distribution</p>
+              <p class="cespages_infor">sales@roborock.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <div class="cespages_full_screen_video">
+    <button type="button" class="cespages_video-close cespages_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="cespages_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="cespages_full_video" role="document">
+      <div class="cespages_modal-body">
+        <div class="cespages_embed-responsive cespages_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="cespages_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubelink }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script defer src="{{ 'cespages_main.js' | asset_url }}"></script>
+
+  {% schema %}
+    {
+      "name": "CES landing page",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "showLive",
+          "label": "Show live button",
+          "default": false
+        },
+        {
+          "type": "url",
+          "id": "Livelink",
+          "label": "Live button link"
+        },
+        {
+          "type": "text",
+          "id": "Livelinkbtn",
+          "label": "Live button text",
+          "default": "Kol Live"
+        },
+        {
+          "type": "header",
+          "content": "Subscribe to videos"
+        },
+        {
+          "type": "checkbox",
+          "id": "showVideo",
+          "label": "Show video",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "youtubelink",
+          "label": "Youtube address code"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Local video address"
+        },
+        {
+          "type": "header",
+          "content": "White Paper Link"
+        },
+        {
+          "type": "url",
+          "id": "whitepaperlink",
+          "label": "White Paper Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "showNewly",
+          "label": "Show Newly Launched",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "showPress",
+          "label": "Show Press Releases",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "showMoments",
+          "label": "Show Moments",
+          "default": false
+        }
+      ],
+      "blocks": [
+        {
+          "type": "newly_launched",
+          "name": "Newly Launched",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Product list"
+            }, {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Product image for PC",
+              "info": "688 x 712.png recommended"
+            }, {
+              "type": "image_picker",
+              "id": "image_mob",
+              "label": "Product image for Mobile",
+              "info": "670 x 420.png recommended"
+            }, {
+              "type": "text",
+              "id": "title",
+              "label": "Product name"
+            }, {
+              "type": "text",
+              "id": "desc1",
+              "label": "Product desc1"
+            }, {
+              "type": "text",
+              "id": "desc2",
+              "label": "Product desc2"
+            }, {
+              "type": "text",
+              "id": "desc3",
+              "label": "Product desc3"
+            }, {
+              "type": "text",
+              "id": "desc4",
+              "label": "Product desc4"
+            }, {
+              "type": "text",
+              "id": "btn_text",
+              "label": "Button text",
+              "default": "Подробнее"
+            }, {
+              "type": "url",
+              "id": "btn_link",
+              "label": "Button link"
+            }
+          ]
+        },
+        {
+          "type": "roborock_schedule",
+          "name": "Roborock Schedule",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Schedule"
+            }, {
+              "type": "text",
+              "id": "title",
+              "label": "Activity"
+            }, {
+              "type": "text",
+              "id": "time",
+              "label": "Time"
+            }, {
+              "type": "text",
+              "id": "site",
+              "label": "Site"
+            }
+          ]
+        },
+        {
+          "type": "press_releases",
+          "name": "Press Releases",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Press Releases"
+            }, {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Blog image",
+              "info": "1376 x 712.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "title",
+              "label": "Blog title"
+            }, {
+              "type": "text",
+              "id": "time",
+              "label": "Blog time"
+            }, {
+              "type": "url",
+              "id": "blog_link",
+              "label": "Button blog"
+            }
+          ]
+        },
+        {
+          "type": "moments_first",
+          "name": "Moments first line",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Moments first line"
+            }, {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Moments image",
+              "info": "500 x 300.jpg or 1000 x 600.jpg recommended, Minimum configuration of three"
+            }
+          ]
+        },
+        {
+          "type": "moments_second",
+          "name": "Moments second line",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Moments second line"
+            }, {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Moments image",
+              "info": "500 x 300.jpg or 1000 x 600.jpg recommended, Minimum configuration of three"
+            }
+          ]
+        }
+      ]
+    }
+  {% endschema %}
+

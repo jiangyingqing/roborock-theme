@@ -1,0 +1,321 @@
+{% style %}
+  .ro-medium {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    aspect-ratio: 720 / 380;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .ro-medium img,
+  .ro-medium video {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ro-medium.is-video video,
+  .ro-medium.is-image img {
+    display: block;
+  }
+
+  /* .ro-medium.is-video video {
+    z-index: -1;
+  } */
+   .ro-medium.is-video .show-img {
+    display:block;
+    position: absolute;
+  }
+  
+  .ro-medium__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding-bottom: 32px;
+    min-height: 260px;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(
+      180deg,
+      #00000000 0%,
+      #00000001 6.67%,
+      #00000005 13.33%,
+      #0000000c 20%,
+      #00000015 26.67%,
+      #00000021 33.33%,
+      #0000002f 40%,
+      #0000003f 46.67%,
+      #00000050 53.33%,
+      #0000005f 60%,
+      #0000006e 66.67%,
+      #0000007a 73.33%,
+      #00000083 80%,
+      #0000008a 86.67%,
+      #0000008e 93.33%,
+      #0000008f 100%
+    );
+  }
+  .ro-medium__content .ro-medium__title {
+    font-weight: 600 ;
+    font-size: 24px ;
+    line-height: 28px ;
+    max-width: 520px ;
+    color: #fff;
+  }
+  .ro-medium__content .ro-medium__model{
+    max-width: 520px;
+  }
+  .ro-medium__content .ro-medium__des {
+    font-size: 16px;
+    line-height: 1.25;
+    padding-top: 12px;
+  }
+  .ro-medium__content .ro-medium__btn {
+    margin-top: 24px;
+  }
+  @media (min-width: 1184px) {
+    .ro-medium__model {
+      height: 0;
+      opacity: 0;
+    }
+    .ro-medium__hover {
+      opacity: 1;
+    }
+    a h2.ro-medium__title{
+      display: none;
+    }
+  }
+  @media (max-width: 1183px) {
+    .ro-medium {
+      aspect-ratio: 768 / 504;
+    }
+    .t-swiper .ro-medium__content {
+      padding-bottom: 51px;
+    }
+    .t-list .ro-medium__content{
+      padding-bottom: 24px;
+    }
+    .ro-medium__content .ro-medium__title, .ro-medium__content .ro-medium__model {
+      max-width: 536px;
+    }
+    .ro-medium__content > h2.ro-medium__title{
+      display: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .ro-medium {
+      aspect-ratio: 390 / 520;
+    }
+    .ro-medium__mark {
+      height: 53.84%;
+    }
+    .ro-medium__content {
+      align-items: flex-start;
+      text-align: left;
+      padding-left:var(--margin-x);
+    }
+
+    .t-swiper .ro-medium__content{
+      padding-bottom: 59px;
+    }
+    
+    .ro-medium__content .ro-medium__title {
+      font-size: 24px;
+      line-height: 28px;
+      text-decoration: underline;
+    }
+    .ro-medium__content .ro-medium__des {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .ro-medium__content .ro-medium__title, .ro-medium__content .ro-medium__model {
+      max-width: calc(100% - 2 * var(--margin-x));
+    }
+    .ro-medium__btn {
+      display: none;
+    }
+  }
+{% endstyle %}
+<li
+  id="{{ block.id }}"
+  class="swiper-slide ro-medium {{ block.settings.show_media}}"
+  role="listitem"
+  tabindex="0"
+   {% if block.settings.show_media == 'is-video' %}
+  data-duration="{{ block.settings.media_video.duration }}"
+  {% endif %}
+>
+  {% if block.settings.show_media == 'is-image' %}
+    <img
+      src="{{ block.settings.media_image | img_url: 'master' }}"
+      alt="{{ block.settings.image_alt | default: block.settings.title }}"
+      loading="lazy"
+      width="720"
+      height="380"
+    >
+  {% else %}
+    {% assign poster = block.settings.poster_image | img_url: 'master'  %}
+    <img class="show-img" src="{{ block.settings.poster_image | img_url: 'master' }}" alt="{{ block.settings.image_alt | default: block.settings.title }}" aria-hidden="true" width="720" height="380" loading="lazy" />
+    <template>
+      {{
+        block.settings.media_video
+        | video_tag:
+          autoplay: true,
+          loop: true,
+          muted: true,
+          webkitPlaysinline: true,
+          playsinline: true,
+          type: 'video/mp4'
+      }}
+    </template>
+  {% endif %}
+  <div class="ro-medium__content">
+    {%- capture combined_text -%}
+      {{ block.settings.button_text }} {{ block.settings.title }}
+    {%- endcapture -%}
+    <a href="{{block.settings.button_link}}" aria-label="{{ combined_text }}">
+      <h2 class="ro-medium__title">{{ block.settings.title }}</h2>
+    </a>
+    <h2 class="ro-medium__title">{{ block.settings.title }}</h2>
+    <div class="ro-medium__model">
+      <div>
+        <p class="ro-medium__des">{{ block.settings.description }}</p>
+        {% if block.settings.button_text != blank %}
+          {%
+            render 'link',
+            theme: 'white',
+            size: 'l',
+            width: '',
+            url: {{block.settings.button_link}},
+            label: {{block.settings.button_text}},
+            aria_label:{{combined_text}}
+            class: 'ro-medium__btn'
+          %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</li>
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  (function () {
+    let observer;
+    const phoneType = '{{ block.settings.phone_type }}';
+    let $video = $('#{{ block.id }} video');
+
+  if ($video.length && phoneType == 't-list' && !isPc()) {
+    observer = new IntersectionObserver(
+      ([entry]) => {
+        const ratio = entry.intersectionRatio;
+        if (ratio >= 0.5) {
+          $video.play();
+        } else if (ratio === 0) {
+          $video.pause();
+          $video.currentTime = 0;
+        }
+      },
+      {
+        threshold: [0, 0.5],
+      }
+    );
+
+    observer.observe(videoRef.value);
+  } else {
+
+    observer?.disconnect();
+  }
+})();
+</script>
+{% schema %}
+{
+  "name": "首页品类科技卡片",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "媒体"
+    },
+    {
+      "type": "radio",
+      "id": "show_media",
+      "label": "展示类型",
+      "options": [
+        {
+          "value": "is-video",
+          "label": "视频"
+        },
+        {
+          "value": "is-image",
+          "label": "图片"
+        }
+      ],
+      "default": "is-video",
+      "info": "选择展示图片/视频，默认展示视频"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "视频封面",
+      "info": "封面尺寸：720 x 380"
+    },
+    {
+      "type": "video",
+      "id": "media_video",
+      "label": "视频",
+      "info": "视频尺寸：720 x 380.mp4"
+    },
+    {
+      "type": "image_picker",
+      "id": "media_image",
+      "label": "图片",
+      "info": "图片尺寸：720 x 380"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "科技视频/图片Alt",
+      "info": "请输入视频/图片Alt，默认为标题"
+    },
+    {
+      "type": "header",
+      "content": "卡片文案"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "描述"
+    },
+    {
+      "type": "header",
+      "content": "按钮"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "文案"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "链接"
+    }
+  ],
+  "presets": [
+    {
+      "name": "首页品类科技卡片"
+    }
+  ]
+}
+{% endschema %}

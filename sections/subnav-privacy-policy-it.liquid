@@ -1,0 +1,117 @@
+  <section class="sm:hidden block bg-white relative z-nav2nd">
+    <div class="as-dropdown text-footnotes text-accents py-md px-md flex items-center border-border border-b-1">Informativa sulla privacy
+      <i class="as-dropdown-ico ico inline-block ico-keyboard_arrow_left inline-flex items-center relative ml-xs down"></i>
+    </div>
+    <div class="absolute bg-white w-full as-dropdown-box hidden">
+      {% if section.settings.Service_Warranty %}
+      <a href='{{ section.settings.url1 }}' class="as-dropdown-target link-reset text-footnotes block text-accents py-md px-md flex items-center border-border border-b-1">{{ 'general.Service.Service_Warranty' | t }}</a>
+      {% endif %}
+
+      {% if section.settings.Privacy_Policy %}
+      <a href='{{ section.settings.url2 }}' class="as-dropdown-target link-reset text-footnotes block text-selected py-md px-md flex items-center border-border border-b-1">Informativa sulla privacy</a>
+      {% endif %}
+
+      {% if section.settings.User_Agreement %}
+      <a href='{{ section.settings.url3 }}' class="as-dropdown-target link-reset text-footnotes block text-accents py-md px-md flex items-center border-border border-b-1">Contratto con l'utente</a>
+      {% endif %}
+      
+      {% if section.settings.Compliance %}
+      <a href='{{ section.settings.url4 }}' class="as-dropdown-target link-reset text-footnotes block text-accents py-md px-md flex items-center border-border border-b-1">{{ 'general.Service.Compliance' | t }}</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <div class="as-surface z-surface fixed w-full h-full pin-t pin-l hidden"  style="background: rgba(0, 0, 0, .8)"></div>
+
+  <section class="w-full text-accents font-header bg-white">
+    <div class='container-footer px-sm py-0 sm:py-lg-double flex flex-col sm:flex-row'>
+      <div class="flex-wrap justify-center w-1/3 sm:flex hidden">
+        <ul class="list-reset options-wrapper text-overline w-full mt-lg">
+          {% if section.settings.Service_Warranty %}
+          <li class="whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-transparent text-accents-light">
+              <a href='{{ section.settings.url1 }}' class='link-reset'>{{ 'general.Service.Service_Warranty' | t }}</a>
+          </li>
+          {% endif %}
+
+          {% if section.settings.Privacy_Policy %}
+          <li class="whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-border text-accents-light">
+              <a href='{{ section.settings.url2 }}' class='link-reset'>Informativa sulla privacy</a>
+          </li>
+          {% endif %}
+
+          {% if section.settings.User_Agreement %}
+          <li class="whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-transparent text-accents-light">
+              <a href='{{ section.settings.url3 }}' class='link-reset'>Contratto con l'utente</a>
+          </li>
+          {% endif %}
+
+          {% if section.settings.Compliance %}
+          <li class="whitespace-no-wrap mb-gutter pl-lg leading-none company-transparent text-accents-light">
+              <a href='{{ section.settings.url4 }}' class='link-reset'>{{ 'general.Service.Compliance' | t }}</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="pt-sm text-h5 w-full sm:w-2/3">
+        <h2 class=" tracking-fast hidden">{{ page.title }}</h2>
+        <div class="markdown-graph mt-spacing">
+          {{ page.content }}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% schema %}
+  {
+    "name": "support nav",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "Service_Warranty",
+        "label": "show Service & Warranty",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "url1",
+        "label": "link: Service & Warranty",
+        "default": "/pages/service-warranty"
+      },
+      {
+        "type": "checkbox",
+        "id": "Privacy_Policy",
+        "label": "show Privacy Policy",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "url2",
+        "label": "link: Privacy Policy",
+        "default": "/pages/privacy-policy"
+      },
+      {
+        "type": "checkbox",
+        "id": "User_Agreement",
+        "label": "show User Agreement",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "url3",
+        "label": "link: User Agreement",
+        "default": "/pages/user-agreement"
+      },
+      {
+        "type": "checkbox",
+        "id": "Compliance",
+        "label": "show Compliance",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "url4",
+        "label": "link: Compliance",
+        "default": "/pages/compliance"
+      }
+    ]
+  }
+  {% endschema %}

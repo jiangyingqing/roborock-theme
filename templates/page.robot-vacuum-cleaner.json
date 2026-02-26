@@ -1,0 +1,771 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "wrapper": "div#root.overflow-hidden[role=main]",
+  "sections": {
+    "robot-vacuum-cleaner-doc": {
+      "type": "robot-vacuum-cleaner-doc",
+      "settings": {}
+    },
+    "new-product-header": {
+      "type": "new-product-header",
+      "settings": {
+        "title": "Интеллектуальный робот пылесос",
+        "alt": "Интеллектуальный робот пылесос",
+        "img1": "shopify://shop_images/1919_690-2.jpg",
+        "img2": "shopify://shop_images/750_1098-1.jpg"
+      }
+    },
+    "product_carousel_corre_if3hmp": {
+      "type": "product-carousel-corre",
+      "blocks": {
+        "second_recommended_z3hGWP": {
+          "type": "second_recommended",
+          "name": "Saros Z70",
+          "settings": {
+            "image_pc": "shopify://shop_images/Saros_Z70_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Saros_Z70_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Saros Z70",
+            "product_desp1": "5-осевой складной механический манипулятор OmniGrip™",
+            "product_desp2": "Система HyperForce® с мощностью всасывания 22 000 Па",
+            "product_desp3": "Индивидуальная настройка на базе ИИ",
+            "product_desp4": "Ультратонкий дизайн толщиной 7,98 см",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-saros-z70",
+            "alt": "saros-z70"
+          }
+        },
+        "second_recommended_9Bhad6": {
+          "type": "second_recommended",
+          "name": "Saros 10R",
+          "settings": {
+            "image_pc": "shopify://shop_images/CP_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/CP_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Saros 10R",
+            "product_desp1": "Ультратонкий дизайн толщиной 7,98 см",
+            "product_desp2": "Сертифицированная двойная система защиты от наматывания",
+            "product_desp3": "Система распознавания препятствий ReactiveAI 3.0",
+            "product_desp4": "Система влажной уборки VibraRise® 4.0",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-saros-10r",
+            "alt": "saros-10r"
+          }
+        },
+        "first_recommended_74KLdx": {
+          "type": "first_recommended",
+          "name": "Saros 10R",
+          "disabled": true,
+          "settings": {
+            "image_pc": "shopify://shop_images/CP_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/CP_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Saros 10R",
+            "product_desp1": "Ультратонкий дизайн толщиной 7,98 см",
+            "product_desp2": "Сертифицированная двойная система защиты от наматывания",
+            "product_desp3": "Система распознавания препятствий ReactiveAI 3.0",
+            "product_desp4": "Система влажной уборки VibraRise® 4.0",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-saros-10r",
+            "alt": "saros-10r"
+          }
+        }
+      },
+      "block_order": [
+        "second_recommended_z3hGWP",
+        "second_recommended_9Bhad6",
+        "first_recommended_74KLdx"
+      ],
+      "name": "Серия Saros",
+      "settings": {
+        "first_recommended_product_title": "Серия Saros",
+        "second_recommended_product_title": "Серия Saros",
+        "three_recommended_product_title1": "Серия Saros"
+      }
+    },
+    "product_carousel_corre_B6kBph": {
+      "type": "product-carousel-corre",
+      "blocks": {
+        "first_recommended_JVy6mH": {
+          "type": "first_recommended",
+          "disabled": true,
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_S8_MaxV_Ultra_Black_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_S8_MaxV_Ultra_Black_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "S8 MaxV Ultra",
+            "product_desp1": "RockDock® Ultra 8 в 1",
+            "product_desp2": "Сверхвысокая мощность всасывания 10 000 Па",
+            "product_desp3": "Инновационная система уборки по контуру и в углах",
+            "product_desp4": "Система влажной уборки VibraRise3.0",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-s8-maxv-ultra",
+            "alt": "s8-maxv-ultra"
+          }
+        },
+        "three_recommended_aiiWhJ": {
+          "type": "three_recommended",
+          "name": "S9 MaxV Ultra",
+          "settings": {
+            "image_pc": "shopify://shop_images/VD_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/VD_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "S9 MaxV Ultra",
+            "product_desp1": "Ультратонкий дизайн толщиной 7,98 см",
+            "product_desp2": "Автономная система навигации StarSight® 2.0",
+            "product_desp3": "Двойная система защиты от наматывания",
+            "product_desp4": "Первый в отрасли корпус AdaptiLift®",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-s9-maxv-ultra",
+            "alt": "s9-maxv-ultra"
+          }
+        },
+        "three_recommended_MbFFPw": {
+          "type": "three_recommended",
+          "name": "S8 MaxV Ultra",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_S8_MaxV_Ultra_Black_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_S8_MaxV_Ultra_Black_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "S8 MaxV Ultra",
+            "product_desp1": "RockDock® Ultra 8 в 1",
+            "product_desp2": "Сверхвысокая мощность всасывания 10 000 Па",
+            "product_desp3": "Инновационная система уборки по контуру и в углах",
+            "product_desp4": "Система влажной уборки VibraRise3.0",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-s8-maxv-ultra",
+            "alt": "s8-maxv-ultra"
+          }
+        },
+        "three_recommended_NeJtRH": {
+          "type": "three_recommended",
+          "name": "S8 Max Ultra",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_S8_Max_Ultra_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_S8_Max_Ultra_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "S8 Max Ultra",
+            "product_desp1": "RockDock® Ultra 8 в 1",
+            "product_desp2": "Система HyperForce® с мощностью всасывания 8000 Па",
+            "product_desp3": "Инновационная система уборки по контуру и в углах",
+            "product_desp4": "Система влажной уборки VibraRise3.0",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-s8-max-ultra",
+            "alt": "s8-max-ultra"
+          }
+        },
+        "three_recommended_miEJhG": {
+          "type": "three_recommended",
+          "name": "Серия Roborock S8 Pro",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Talc_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Talc_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Серия Roborock S8 Pro",
+            "product_desp1": "Автовыгрузка мусора",
+            "product_desp2": "Система HyperForce® с мощностью всасывания 10 000 Па",
+            "product_desp3": "Система уборки шваброй VibraRise® 2.0",
+            "product_desp4": "Технология обхода препятствий ReactiveTech",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-s8-pro-series",
+            "alt": "cерия-roborock-s8-pro"
+          }
+        }
+      },
+      "block_order": [
+        "first_recommended_JVy6mH",
+        "three_recommended_aiiWhJ",
+        "three_recommended_MbFFPw",
+        "three_recommended_NeJtRH",
+        "three_recommended_miEJhG"
+      ],
+      "name": "Серия S",
+      "settings": {
+        "first_recommended_product_title": "Серия S",
+        "second_recommended_product_title": "Серия S",
+        "three_recommended_product_title1": "Серия S"
+      }
+    },
+    "product_carousel_corre_wRRhmF": {
+      "type": "product-carousel-corre",
+      "blocks": {
+        "three_recommended_hMg4BR": {
+          "type": "three_recommended",
+          "name": "Qrevo CurvX",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Qrevo_CurvX_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Qrevo_CurvX_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo CurvX",
+            "product_desp1": "Ультратонкий дизайн толщиной 7,98 см",
+            "product_desp2": "Первый в отрасли корпус AdaptiLift®",
+            "product_desp3": "Двойная система защиты от наматывания",
+            "product_desp4": "Система HyperForce® с мощностью всасывания 22 000 Па",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-qrevo-curv-series",
+            "alt": "roborock-qrevo-curvx"
+          }
+        },
+        "three_recommended_WzAHw3": {
+          "type": "three_recommended",
+          "name": "Qrevo Curv",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Qrevo_Curv_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Qrevo_Curv_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo Curv",
+            "product_desp1": "Двойная система защиты от наматывания",
+            "product_desp2": "Основная щетка DuoDivide®",
+            "product_desp3": "Изогнутая боковая щетка FlexiArm®",
+            "product_desp4": "Первый в отрасли корпус AdaptiLift®",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-qrevo-curv-series",
+            "alt": "roborock-qrevo-curv"
+          }
+        },
+        "three_recommended_KPgyQr": {
+          "type": "three_recommended",
+          "name": "Qrevo CurvC",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Qrevo_CurvC_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Qrevo_CurvC_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo CurvC",
+            "product_desp1": "Двойная система защиты от наматывания",
+            "product_desp2": "Мощное всасывание HyperForce®",
+            "product_desp3": "Боковая щетка и протирочная салфетка FlexiArm®",
+            "product_desp4": "Многофункциональная док-станция 3.0",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-qrevo-curv-series",
+            "alt": "roborock-qrevo-curvc"
+          }
+        },
+        "three_recommended_pdXyU3": {
+          "type": "three_recommended",
+          "name": "Qrevo EdgeT",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Qrevo_EdgeT_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Qrevo_EdgeT_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo EdgeT",
+            "product_desp1": "Ультратонкий дизайн толщиной 7,98 см",
+            "product_desp2": "Двойная система защиты от наматывания",
+            "product_desp3": "Система HyperForce® с мощностью всасывания 18 500 Па",
+            "product_desp4": "Многофункциональная док-станция 3.0",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-qrevo-edge-series",
+            "alt": "roborock-qrevo-edget"
+          }
+        },
+        "three_recommended_FiRYmU": {
+          "type": "three_recommended",
+          "name": "Qrevo Edge",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Qrevo_Edge_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Qrevo_Edge_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo Edge",
+            "product_desp1": "Двойная система защиты от наматывания",
+            "product_desp2": "Основная щетка DuoDivide®",
+            "product_desp3": "Изогнутая боковая щетка FlexiArm®",
+            "product_desp4": "Первый в отрасли корпус AdaptiLift®",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-qrevo-edge-series",
+            "alt": "roborock-qrevo-edge"
+          }
+        },
+        "three_recommended_MKxHye": {
+          "type": "three_recommended",
+          "name": "Qrevo EdgeC",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Qrevo_EdgeC_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Qrevo_EdgeC_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo EdgeC",
+            "product_desp1": "Двойная система защиты от наматывания",
+            "product_desp2": "Мощное всасывание HyperForce®",
+            "product_desp3": "Боковая щетка и протирочная салфетка FlexiArm®",
+            "product_desp4": "Многофункциональная док-станция 3.0",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-qrevo-edge-series",
+            "alt": "roborock-qrevo-edgec"
+          }
+        },
+        "three_recommended_UCbypy": {
+          "type": "three_recommended",
+          "name": "Qrevo Pro",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Qrevo_Pro_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Qrevo_Pro_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo Pro",
+            "product_desp1": "Многофункциональная док-станция 2.0",
+            "product_desp2": "Система влажной уборки по контуру FlexiArm Design®",
+            "product_desp3": "Подъем салфетки на 10 мм",
+            "product_desp4": "",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-q-revo-pro",
+            "alt": ""
+          }
+        },
+        "three_recommended_G8pCth": {
+          "type": "three_recommended",
+          "name": "Qrevo S",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Qrevo_S_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Qrevo_S_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo S",
+            "product_desp1": "Многофункциональная док-станция",
+            "product_desp2": "Система HyperForce с мощностью всасывания 7000 Па",
+            "product_desp3": "Две подъемные вращающиеся салфетки",
+            "product_desp4": "",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-qrevo-s",
+            "alt": ""
+          }
+        },
+        "three_recommended_iwwqtQ": {
+          "type": "three_recommended",
+          "name": "Qrevo C Pro",
+          "disabled": true,
+          "settings": {
+            "image_pc": "shopify://shop_images/Qrevo_C_Pro_White_Robot_Vacuum_Cleaner.png",
+            "image_m": "shopify://shop_images/Qrevo_C_Pro_White_Robot_Vacuum_Cleaner.png",
+            "product_title": "Qrevo C Pro",
+            "product_desp1": "Автопромывка салфетки в горячей воде",
+            "product_desp2": "Двойная система защиты от наматывания",
+            "product_desp3": "18,500 Па система всасывания HyperForce®",
+            "product_desp4": "Уборка по контуру FlexiArm®",
+            "buy_link": "",
+            "product_link": "",
+            "alt": "roborock-qrevo-c-pro"
+          }
+        },
+        "three_recommended_FYjdmK": {
+          "type": "three_recommended",
+          "name": "Qrevo C",
+          "settings": {
+            "image_pc": "shopify://shop_images/PE_Pro_White.jpg",
+            "image_m": "shopify://shop_images/PE_Pro_White.jpg",
+            "product_title": "Qrevo C",
+            "product_desp1": "Двойная система защиты от наматывания",
+            "product_desp2": "Система HyperForce® с мощностью всасывания 12000 Па",
+            "product_desp3": "Система влажной уборки по контуру FlexiArm®",
+            "product_desp4": "Система обхода препятствий Reactive Tech",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-qrevo-c",
+            "alt": "roborock-qrevo-c"
+          }
+        },
+        "three_recommended_Cq9yhg": {
+          "type": "three_recommended",
+          "name": "Qrevo L",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_PE_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_PE_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo L",
+            "product_desp1": "Многофункциональная док-станция",
+            "product_desp2": "Система HyperForce® с мощностью всасывания 10 000 Па",
+            "product_desp3": "Боковая щетка с защитой от наматывания",
+            "product_desp4": "Система Reactive Tech для обхода препятствий",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-qrevo-l",
+            "alt": "roborock-qrevo-l"
+          }
+        },
+        "three_recommended_KmGw9j": {
+          "type": "three_recommended",
+          "name": "Qrevo MaxV",
+          "disabled": true,
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Qrevo_MaxV_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Qrevo_MaxV_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Qrevo MaxV",
+            "product_desp1": "Многофункциональная док-станция 2.0",
+            "product_desp2": "Система HyperForce® с мощностью всасывания 7000 Па",
+            "product_desp3": "Система влажной уборки по контуру FlexiArm Design®",
+            "product_desp4": "",
+            "buy_link": "",
+            "product_link": "https://roborock.com.ru/pages/roborock-q-revo-maxv",
+            "alt": "qrevo-maxv"
+          }
+        }
+      },
+      "block_order": [
+        "three_recommended_hMg4BR",
+        "three_recommended_WzAHw3",
+        "three_recommended_KPgyQr",
+        "three_recommended_pdXyU3",
+        "three_recommended_FiRYmU",
+        "three_recommended_MKxHye",
+        "three_recommended_UCbypy",
+        "three_recommended_G8pCth",
+        "three_recommended_iwwqtQ",
+        "three_recommended_FYjdmK",
+        "three_recommended_Cq9yhg",
+        "three_recommended_KmGw9j"
+      ],
+      "name": "Серия Qrevo",
+      "settings": {
+        "first_recommended_product_title": "Серия Qrevo",
+        "second_recommended_product_title": "Серия Qrevo",
+        "three_recommended_product_title1": "Серия Qrevo"
+      }
+    },
+    "product_carousel_corre_W9DmwW": {
+      "type": "product-carousel-corre",
+      "blocks": {
+        "three_recommended_JiDEMB": {
+          "type": "three_recommended",
+          "name": "Серия Roborock Q8 Max Pro",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Talc_Lite_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Talc_Lite_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Серия Roborock Q8 Max Pro",
+            "product_desp1": "Автовыгрузка мусора",
+            "product_desp2": "Система HyperForce® с мощностью всасывания 10 000 Па",
+            "product_desp3": "Автоматический подъем системы уборки шваброй",
+            "product_desp4": "Технология обхода препятствий ReactiveTech",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-q8-max-pro-series",
+            "alt": "cерия-roborock-q8-max-pro"
+          }
+        },
+        "three_recommended_qbeH8L": {
+          "type": "three_recommended",
+          "name": "Q8 Max+",
+          "settings": {
+            "image_pc": "shopify://shop_images/Q8_Max_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Q8_Max_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Q8 Max+",
+            "product_desp1": "Автовыгрузка мусора",
+            "product_desp2": "Щетка DuоRoller®",
+            "product_desp3": "Обход препятствий",
+            "product_desp4": "",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-q8-max",
+            "alt": "roborock-q8-max-plus"
+          }
+        },
+        "three_recommended_LxNeT9": {
+          "type": "three_recommended",
+          "name": "Серия Roborock Q8",
+          "settings": {
+            "image_pc": "shopify://shop_images/Roborock_Talc_C_Pro_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Roborock_Talc_C_Pro_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Серия Roborock Q8",
+            "product_desp1": "Автовыгрузка мусора",
+            "product_desp2": "Система HyperForce® с мощностью всасывания 10 000 Па",
+            "product_desp3": "Двойная система защиты от наматывания",
+            "product_desp4": "",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-q8-series",
+            "alt": "cерия-roborock-q8"
+          }
+        },
+        "three_recommended_qbL9a3": {
+          "type": "three_recommended",
+          "name": "Q5 Pro+",
+          "settings": {
+            "image_pc": "shopify://shop_images/Q5_Pro_Plus_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Q5_Pro_Plus_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Q5 Pro+",
+            "product_desp1": "Автовыгрузка мусора",
+            "product_desp2": "Щетка DuоRoller®",
+            "product_desp3": "Вместительный встроенный контейнер для сбора пыли объемом 770 мл",
+            "product_desp4": "",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-q5-pro",
+            "alt": "q5-pro-plus"
+          }
+        },
+        "second_recommended_ciAJf4": {
+          "type": "second_recommended",
+          "disabled": true,
+          "settings": {
+            "image_pc": "shopify://shop_images/Q8_Max_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Q8_Max_Plus_White_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Q8 Max+",
+            "product_desp1": "Автовыгрузка мусора",
+            "product_desp2": "Щетка DuоRoller®",
+            "product_desp3": "Обход препятствий",
+            "product_desp4": "",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-q8-max",
+            "alt": "q8-max-plus"
+          }
+        },
+        "second_recommended_WaXLea": {
+          "type": "second_recommended",
+          "disabled": true,
+          "settings": {
+            "image_pc": "shopify://shop_images/Q5_Pro_Plus_Robot_Vacuum_Cleaner.jpg",
+            "image_m": "shopify://shop_images/Q5_Pro_Plus_Robot_Vacuum_Cleaner.jpg",
+            "product_title": "Q5 Pro+",
+            "product_desp1": "Автовыгрузка мусора",
+            "product_desp2": "Щетка DuоRoller®",
+            "product_desp3": "Вместительный встроенный контейнер для сбора пыли объемом 770 мл",
+            "product_desp4": "",
+            "buy_link": "",
+            "product_link": "shopify://pages/roborock-q5-pro",
+            "alt": "q5-pro-plus"
+          }
+        }
+      },
+      "block_order": [
+        "three_recommended_JiDEMB",
+        "three_recommended_qbeH8L",
+        "three_recommended_LxNeT9",
+        "three_recommended_qbL9a3",
+        "second_recommended_ciAJf4",
+        "second_recommended_WaXLea"
+      ],
+      "name": "Серия Q",
+      "settings": {
+        "first_recommended_product_title": "Серия Q",
+        "second_recommended_product_title": "Серия Q",
+        "three_recommended_product_title1": "Серия Q"
+      }
+    },
+    "product_carousel_bottom_prnT8K": {
+      "type": "product-carousel-bottom",
+      "settings": {
+        "total_control_isShowModule": true,
+        "total_control_isShowNew": true,
+        "total_control_title": "Полный контроль под вашим пальцем",
+        "total_control_img": "shopify://shop_images/Roborock_App_Control_PLP.png",
+        "total_control_link": "shopify://pages/roborock-app",
+        "show_accessories_section": false,
+        "accessories_title": "",
+        "accessories_desp": "",
+        "buy_now_link": "",
+        "accessorieslink": "shopify://pages/roborock-auto-empty-dock"
+      }
+    },
+    "new-product-body": {
+      "type": "new-product-body",
+      "blocks": {
+        "e0942f09-822d-49ec-ae8e-b7889d949d54": {
+          "type": "feature_list",
+          "settings": {
+            "subtitle": "Безупречная уборка",
+            "subdesp": "Продукция Roborock гарантирует лучшие в отрасли решения для уборки - от уборки пылесосом до мытья полов. Совершенно новая щетка DuoRoller® и HyperForce® всасывание 6000 Па серии S8 без особых усилий удаляют скрытую грязь и мусор с полов и ковров, а мощная система VibraRise® эффективно моет ваши полы.",
+            "img": "shopify://shop_images/6_803078fc-c143-4ee4-9db8-b0c1a603d155.jpg",
+            "alt": "Безупречная уборка"
+          }
+        },
+        "c6942dc8-580e-4e7c-a3bc-3d8143f9bedc": {
+          "type": "feature_list",
+          "settings": {
+            "subtitle": "Точная навигация",
+            "subdesp": "Хорошая навигация имеет решающее значение для того, чтобы робот-пылесос эффективно убирал ваш пол и не терялся. Высокоточная лидарная  PreciSense® LiDAR навигация Roborock - это мозг робота-пылесоса, который создает подробные карты дома, определяет оптимальные маршруты уборки и использует набор полезных функций приложения.",
+            "img": "shopify://shop_images/2_d5438092-5817-4579-8812-70aebe9fef55.jpg",
+            "alt": "Точная навигация"
+          }
+        },
+        "d9cc2f2b-6647-4660-97c9-66ad56563c9c": {
+          "type": "feature_list",
+          "settings": {
+            "subtitle": "Беспроблемное преодоление препятствий",
+            "subdesp": "Благодаря 3D-структурированному освещению, датчику обзора, усовершенствованному алгоритму Roborock и другим технологиям искусственного интеллекта система реактивного обхода препятствий Roborock обеспечивает беспроблемную уборку, выявляя и избегая потенциальных опасностей на полах.",
+            "img": "shopify://shop_images/3_34b18981-60bf-4e83-a2f5-3e78ad61ec2d.jpg",
+            "alt": "Беспроблемное преодоление препятствий"
+          }
+        },
+        "dc245169-ae7b-43a9-a178-cc113a9d95cf": {
+          "type": "feature_list",
+          "settings": {
+            "subtitle": "Комплексное управление приложением",
+            "subdesp": "С помощью приложения Roborock вы можете управлять роботом-пылесосом со своего телефона одним касанием. Вы можете просматривать маршруты уборки в режиме реального времени, устанавливать режимы уборки, составлять расписание на день, настраивать карты с использованием запретных зон и многое другое.",
+            "img": "shopify://shop_images/4_a9980fd0-cbd4-4f20-8f69-2f7d000b0f01.jpg",
+            "alt": "Комплексное управление приложением"
+          }
+        },
+        "09fcbc25-ef19-422f-98a5-fb7a6ca5d991": {
+          "type": "feature_list",
+          "settings": {
+            "subtitle": "Не требующая технического обслуживания система стыковки",
+            "subdesp": "Roborock предлагает целый ряд интеллектуальных систем стыковки, что позволяет вам выполнять еще меньше работ после каждой уборки. Выбирайте из таких функций, как интеллектуальное удаление пыли, мойка и сушка швабры, наполнение резервуара для воды и многое другое. В зависимости от того, что вам нужно, вы можете выбрать те функции, которые лучше всего подходят именно вам.",
+            "img": "shopify://shop_images/5_d84fffb1-3fde-4bae-86db-9acf2c3dc0bf.jpg",
+            "alt": "Не требующая технического обслуживания система стыковки"
+          }
+        }
+      },
+      "block_order": [
+        "e0942f09-822d-49ec-ae8e-b7889d949d54",
+        "c6942dc8-580e-4e7c-a3bc-3d8143f9bedc",
+        "d9cc2f2b-6647-4660-97c9-66ad56563c9c",
+        "dc245169-ae7b-43a9-a178-cc113a9d95cf",
+        "09fcbc25-ef19-422f-98a5-fb7a6ca5d991"
+      ],
+      "settings": {
+        "title": "Что делает отличный робот-пылесос?",
+        "subtitle": ""
+      }
+    },
+    "product-banner": {
+      "type": "product-banner",
+      "disabled": true,
+      "settings": {}
+    },
+    "product-compare": {
+      "type": "product-compare",
+      "blocks": {
+        "carousel_c4jhRp": {
+          "type": "carousel",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Saros_10_White_360_360.png",
+            "title": "S9 MaxV Ultra",
+            "paragraph1": "",
+            "paragraph2": "64 децибел",
+            "paragraph3": "6400 миллиампер-часов",
+            "paragraph4": "240 квадратных метров",
+            "paragraph5": "65 ватт",
+            "paragraph6": "220 мин",
+            "link": "shopify://pages/roborock-s9-maxv-ultra",
+            "buy_now_link": ""
+          }
+        },
+        "carousel_KapkUf": {
+          "type": "carousel",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Saros_10R_360_360.png",
+            "title": "Saros 10R",
+            "paragraph1": "",
+            "paragraph2": "65 децибел",
+            "paragraph3": "6400 миллиампер-часов",
+            "paragraph4": "200 квадратных метров",
+            "paragraph5": "66 ватт",
+            "paragraph6": "180 мин",
+            "link": "shopify://pages/roborock-saros-10r",
+            "buy_now_link": ""
+          }
+        },
+        "carousel_zU6Twd": {
+          "type": "carousel",
+          "settings": {
+            "desktop_image": "shopify://shop_images/S8_MaxV_Ultra_White_360_360.png",
+            "title": "S8 MaxV Ultra",
+            "paragraph1": "",
+            "paragraph2": "67 децибел",
+            "paragraph3": "5200 миллиампер-часов",
+            "paragraph4": "300 квадратных метров",
+            "paragraph5": "60 ватт",
+            "paragraph6": "180 мин",
+            "link": "shopify://pages/roborock-s8-maxv-ultra",
+            "buy_now_link": ""
+          }
+        },
+        "carousel_RdQQnP": {
+          "type": "carousel",
+          "settings": {
+            "desktop_image": "shopify://shop_images/S8_Max_Ultra_White_360_360.png",
+            "title": "S8 Max Ultra",
+            "paragraph1": "",
+            "paragraph2": "67 децибел",
+            "paragraph3": "5200 миллиампер-часов",
+            "paragraph4": "300 квадратных метров",
+            "paragraph5": "60 ватт",
+            "paragraph6": "180 мин",
+            "link": "shopify://pages/roborock-s8-max-ultra",
+            "buy_now_link": ""
+          }
+        },
+        "carousel_eyQQYe": {
+          "type": "carousel",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Roborock_Qrevo_Curv_360_360.png",
+            "title": "Roborock Qrevo Curv",
+            "paragraph1": "",
+            "paragraph2": "61.5 децибел",
+            "paragraph3": "6400 миллиампер-часов",
+            "paragraph4": "400 квадратных метров",
+            "paragraph5": "66 ватт",
+            "paragraph6": "240 мин",
+            "link": "shopify://pages/roborock-qrevo-curv-series",
+            "buy_now_link": ""
+          }
+        },
+        "carousel_mPwUJc": {
+          "type": "carousel",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Roborock_Qrevo_Pro_White_360_360.png",
+            "title": "Roborock Qrevo Pro",
+            "paragraph1": "",
+            "paragraph2": "63 децибел",
+            "paragraph3": "5200 миллиампер-часов",
+            "paragraph4": "300 квадратных метров",
+            "paragraph5": "60 ватт",
+            "paragraph6": "180 мин",
+            "link": "shopify://pages/roborock-q-revo-pro",
+            "buy_now_link": ""
+          }
+        },
+        "carousel_GNkXMW": {
+          "type": "carousel",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Roborock_Qrevo_S_White_360_360_208fabdb-610f-4ba5-bba4-9638909928ea.png",
+            "title": "Roborock Qrevo S",
+            "paragraph1": "",
+            "paragraph2": "63 децибел",
+            "paragraph3": "5200 миллиампер-часов",
+            "paragraph4": "300 квадратных метров",
+            "paragraph5": "60 ватт",
+            "paragraph6": "180 мин",
+            "link": "shopify://pages/roborock-qrevo-s",
+            "buy_now_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "carousel_c4jhRp",
+        "carousel_KapkUf",
+        "carousel_zU6Twd",
+        "carousel_RdQQnP",
+        "carousel_eyQQYe",
+        "carousel_mPwUJc",
+        "carousel_GNkXMW"
+      ],
+      "settings": {
+        "title": "Сравнение роботов-пылесосов Roborock",
+        "isShowBtnAll": true,
+        "btnAllLink": "shopify://pages/robot-vacuum-cleaner-compare",
+        "isShowBtnHelp": false,
+        "btnFindLink": "shopify://pages/find-your-match"
+      }
+    },
+    "product-accessories": {
+      "type": "product-accessories",
+      "disabled": true,
+      "settings": {
+        "hide_accessories": false,
+        "accessories_link": "https://www.amazon.com/dp/B07BRGYJ9R"
+      }
+    },
+    "home-media": {
+      "type": "home-media",
+      "blocks": {
+        "1590044165020": {
+          "type": "quote",
+          "settings": {
+            "title": "Android Central",
+            "paragraph": "Best Robot Vacuum for Pet Hair"
+          }
+        }
+      },
+      "block_order": [
+        "1590044165020"
+      ],
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "robot-vacuum-cleaner-doc",
+    "new-product-header",
+    "product_carousel_corre_if3hmp",
+    "product_carousel_corre_B6kBph",
+    "product_carousel_corre_wRRhmF",
+    "product_carousel_corre_W9DmwW",
+    "product_carousel_bottom_prnT8K",
+    "new-product-body",
+    "product-banner",
+    "product-compare",
+    "product-accessories",
+    "home-media"
+  ]
+}

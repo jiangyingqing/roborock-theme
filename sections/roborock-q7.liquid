@@ -1,0 +1,941 @@
+{% render 'recommend-product' %}
+
+<script defer src="{{ 'jquery-1.12.4.min.js' | asset_url }}"></script><link rel="stylesheet" href="{{ 'index.css' | asset_url }}"><script defer src="{{ 'index.js' | asset_url }}"></script>
+
+<script defer src="{{ 'tweenMax1.20.3.min.js' | asset_url }}"></script>
+<script defer src="{{ 'pixi4.8.0.min.js' | asset_url }}"></script>
+
+<!-- <script src="{{ 'vconsole.min.js' | asset_url }}"></script>
+<script>
+  var vConsole = new VConsole();
+</script> -->
+<script defer src="{{ 'robo_q7_main.js' | asset_url }}"></script><link href="{{ 'robo_q7_main.css' | asset_url }}" rel="stylesheet">
+  <!-- <div class="robo_q7_header"></div> -->
+  <div id="sideBtn" >
+    {{ 'q7.side-btn' | t }}
+  </div>
+  <section class="robo_q7_serise-container">
+    <div class="robo_q7_content">
+        <div class="robo_q7_img_box robo_q7_pc">
+          <img class="robo_q7_img robo_q7_active" src="{{ 'robo_q7_q7serise_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+          <img class="robo_q7_img" src="{{ 'robo_q7_q7serise.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+        </div>
+        <div class="robo_q7_img_box robo_q7_mob">
+          <img class="robo_q7_img robo_q7_active" src="{{ 'robo_q7_q7serise_1_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+          <img class="robo_q7_img" src="{{ 'robo_q7_q7serise_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+        </div>
+        <div class="robo_q7_popup-img"></div>
+        <div class="robo_q7_textcont">
+            <div class="robo_q7_contbox">
+                <div class="robo_q7_title">{{ 'q7.q7-container.title' | t }}</div>
+                <div id="popup-tab" class="robo_q7_tab">
+                    <div class="robo_q7_tabTitle robo_q7_active" data-pid="0">{{ 'q7.q7-container.tabTitle1' | t }}</div>
+                    <div class="robo_q7_tabTitle" data-pid="1">{{ 'q7.q7-container.tabTitle2' | t }}</div>
+                </div>
+                <div class="robo_q7_tabbody">
+                    <div class="robo_q7_tabCard robo_q7_active" data-pid="1">
+                        {{ 'q7.q7-container.tabCard1_html' | t }}
+                    </div>
+                    <div class="robo_q7_tabCard" data-pid="2">
+                        {{ 'q7.q7-container.tabCard2_html' | t }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+  <div class="robo_q7_q7plus-container">
+    <section data-section="1" class="robo_q7_section robo_q7_section-first">
+      <div class="robo_q7_basemap">
+        <img class="robo_q7_EQ-PC" src="{{ 'robo_q7_section-first-bg.jpg' |  asset_img_url: 'master'  }}" alt="q7plus" />
+        <img class="robo_q7_EQ-MOB" src="{{ 'robo_q7_section-first-mob.jpg' |  asset_img_url: 'master'  }}" alt="q7plus" />
+      </div>
+      <div class="robo_q7_text-area">
+        <div class="robo_q7_moveToTop">
+          <p class="robo_q7_p-title robo_q7_font-bold">{{ 'q7.section-first.title' | t }}</p>
+          <p class="robo_q7_p-subtitle">{{ 'q7.section-first.titledes' | t }}</p>
+          <div class="robo_q7_btnbox">
+            <p class="robo_q7_p-play robo_q7_videoBtn">{{ 'q7.section-first.btn' | t }}<span class="robo_q7_icon-play"></span></p>
+            {% if section.settings.showPurchase %}
+            <button class="robo_q7_purchase-btn" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+              {{ section.settings.purchaseText }} >
+            </button>
+            {% endif %}
+            <p id="product_subscription_b" class="robo_q7_subscribe">
+              {{ 'q7.section-first.subscribe' | t }}
+              <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="22" height="16" rx="3" stroke="#1D1D1D" stroke-width="1.9" stroke-miterlimit="10"/>
+                <path d="M4 7L11.6489 9.86833C11.8753 9.95322 12.1247 9.95322 12.3511 9.86833L20 7" stroke="#1D1D1D" stroke-width="2"/>
+              </svg>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="2" class="robo_q7_section robo_q7_section-second" id="section-second">
+      <div class="robo_q7_stickybox robo_q7_EQ-PC">
+        <div class="robo_q7_container">
+          <ul class="robo_q7_content">
+            <li class="robo_q7_p-title robo_q7_botItem robo_q7_active">
+              <span>{{ 'q7.section-second.title1' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_botItem">
+              <span>{{ 'q7.section-second.title2_html' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_botItem">
+              <span>{{ 'q7.section-second.title3' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_botItem">
+              <span>{{ 'q7.section-second.title4' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_botItem">
+              <span>{{ 'q7.section-second.title5' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_botItem">
+              <span>{{ 'q7.section-second.title6' | t }}</span>
+            </li>
+          </ul>
+        </div>
+        <div class="robo_q7_container robo_q7_abso">
+          <ul class="robo_q7_content">
+            <li class="robo_q7_p-title robo_q7_hoverItem" 
+              data-id="1" 
+              data-work-preview-id="0">
+              <span>{{ 'q7.section-second.title1' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_hoverItem" 
+              data-id="2"
+              data-work-preview-id="1">
+              <span>{{ 'q7.section-second.title2_html' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_hoverItem" 
+              data-id="3"
+              data-work-preview-id="2">
+              <span>{{ 'q7.section-second.title3' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_hoverItem" 
+              data-id="4"
+              data-work-preview-id="3">
+              <span>{{ 'q7.section-second.title4' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_hoverItem" 
+              data-id="5"
+              data-work-preview-id="4">
+              <span>{{ 'q7.section-second.title5' | t }}</span>
+            </li>
+            <li class="robo_q7_p-title robo_q7_hoverItem" 
+              data-id="6"
+              data-work-preview-id="5">
+              <span>{{ 'q7.section-second.title6' | t }}</span>
+            </li>
+          </ul>
+        </div>
+        <div class="robo_q7_canvasBox" id="canvasBox"></div>
+      </div>
+      <div class="robo_q7_section-second-container robo_q7_EQ-MOB">
+        <div class="robo_q7_section-second-item">
+          <picture class="robo_q7_width-100 robo_q7_item-pic">
+            <source media="(max-width:750px)" srcset="{{ 'robo_q7_section-second-bg1-mobile.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+            <img src="{{ 'robo_q7_section-second-bg1-mobile.jpg' |  asset_img_url: 'master'  }}"
+                alt="q7max"
+                loading="lazy"
+                class="robo_q7_width-100"
+            />
+          </picture>
+          <p class="robo_q7_position-center robo_q7_font-bold robo_q7_item-text">{{ 'q7.section-second.title1' | t }}</p>
+        </div>
+        <div class="robo_q7_section-second-item">
+          <picture class="robo_q7_width-100 robo_q7_item-pic">
+            <source media="(max-width:750px)" srcset="{{ 'robo_q7_section-second-bg2-mobile.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+            <img src="{{ 'robo_q7_section-second-bg2.jpg' |  asset_img_url: 'master'  }}"
+                alt="q7max"
+                loading="lazy"
+                class="robo_q7_width-100"
+            />
+          </picture>
+          <p class="robo_q7_position-center robo_q7_font-bold robo_q7_item-text">{{ 'q7.section-second.title2_html' | t }}</p>
+        </div>
+        <div class="robo_q7_section-second-item">
+          <picture class="robo_q7_width-100 robo_q7_item-pic">
+            <source media="(max-width:750px)" srcset="{{ 'robo_q7_section-second-bg3-mobile.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+            <img
+                    src="{{ 'robo_q7_section-second-bg3.jpg' |  asset_img_url: 'master'  }}"
+                    alt="q7max"
+                    loading="lazy"
+                    class="robo_q7_width-100"
+            />
+          </picture>
+          <p class="robo_q7_position-center robo_q7_font-bold robo_q7_item-text">{{ 'q7.section-second.title3' | t }}</p>
+        </div>
+        <div class="robo_q7_section-second-item">
+          <picture class="robo_q7_width-100 robo_q7_item-pic">
+            <source media="(max-width:750px)" srcset="{{ 'robo_q7_section-second-bg4-mobile.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+            <img
+                    src="{{ 'robo_q7_section-second-bg4.jpg' |  asset_img_url: 'master'  }}"
+                    alt="q7max"
+                    loading="lazy"
+                    class="robo_q7_width-100"
+            />
+          </picture>
+          <p class="robo_q7_position-center robo_q7_font-bold robo_q7_item-text">{{ 'q7.section-second.title4' | t }}</p>
+        </div>
+        <div class="robo_q7_section-second-item">
+          <picture class="robo_q7_width-100 robo_q7_item-pic">
+            <source media="(max-width:750px)" srcset="{{ 'robo_q7_section-second-bg5-mobile.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+            <img
+                    src="{{ 'robo_q7_section-second-bg5.jpg' |  asset_img_url: 'master'  }}"
+                    alt="q7max"
+                    loading="lazy"
+                    class="robo_q7_width-100"
+            />
+          </picture>
+          <p class="robo_q7_position-center robo_q7_font-bold robo_q7_item-text">{{ 'q7.section-second.title5' | t }}</p>
+        </div>
+        <div class="robo_q7_section-second-item">
+          <picture class="robo_q7_width-100 robo_q7_item-pic">
+            <source media="(max-width:750px)" srcset="{{ 'robo_q7_section-second-bg6-mobile_us.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+            <img
+                    src="{{ 'robo_q7_section-second-bg6_us.jpg' |  asset_img_url: 'master'  }}"
+                    alt="q7max"
+                    loading="lazy"
+                    class="robo_q7_width-100"
+            />
+          </picture>
+          <p class="robo_q7_position-center robo_q7_font-bold robo_q7_item-text">{{ 'q7.section-second.title6' | t }}</p>
+        </div>
+      </div>
+    </section>
+    <section data-section="3" class="robo_q7_section robo_q7_section-third">
+      <div class="robo_q7_section-third-container">
+        <div class="robo_q7_section-third-content robo_q7_third-animation">
+          <p class="robo_q7_p-content">{{ 'q7.section-third.title1' | t }}</p>
+        </div>
+      </div>
+    </section>
+    <section data-section="4" class="robo_q7_section robo_q7_section-forth">
+      <div class="robo_q7_stickybox">
+        <div class="robo_q7_section-forth-container">
+          <div class="robo_q7_content">
+            <h2 class="robo_q7_title robo_q7_EQ-PC">
+              <span class="robo_q7_serious">{{ 'q7.section-forth.title1' | t }}</span>{{ 'q7.section-forth.title2' | t }}
+            </h2>
+            <h2 class="robo_q7_title robo_q7_EQ-MOB">{{ 'q7.section-forth.title1' | t }}</h2>
+            <h2 class="robo_q7_title robo_q7_EQ-MOB">{{ 'q7.section-forth.title2' | t }}</h2>
+            <p class="robo_q7_text">{{ 'q7.section-forth.text_html' | t }}</p>
+          </div>
+          <!-- <img class="robo_q7_power-img" src="{{ 'robo_q7_section-forth.png' |  asset_img_url: 'master'  }}" alt=""/> -->
+          <div class="robo_q7_power-img">
+            <video muted loop webkit-playsinline="true" playsinline="true" id="forth-video">
+              <source src="{{ 'robo_q7_power.m4v' |  asset_url  }}" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="5" class="robo_q7_section robo_q7_section-fifth">
+      <div class="robo_q7_weeks7">
+        <h2 class="robo_q7_title">{{ 'q7.section-fifth.title' | t }}</h2>
+        <h2 class="robo_q7_subtitle">{{ 'q7.section-fifth.subtitle' | t }}</h2>
+        <div class="robo_q7_content">
+          <p class="robo_q7_text">{{ 'q7.section-fifth.text_html' | t }}</p>
+          <div class="robo_q7_sgs"></div>
+        </div>
+      </div>
+    </section>
+    <section data-section="6" class="robo_q7_section robo_q7_section-sixth">
+      <div class="robo_q7_gradually_show">
+        <canvas id="sixth_canvas"></canvas>
+      </div>
+    </section>
+    <section data-section="7" class="robo_q7_section robo_q7_section-seventh">
+      <div class="robo_q7_section-seventh-container">
+        <div class="robo_q7_section-seventh-content">
+          <h2 class="robo_q7_seventh-title">{{ 'q7.section-seventh.title' | t }}</h2>
+          <p class="robo_q7_seventh-desc">{{ 'q7.section-seventh.desc' | t }}</p>
+        </div>
+        <div class="robo_q7_img-container">
+          <!-- <img
+            src="{{ 'robo_q7_section-seventh.png' |  asset_img_url: 'master'  }}"
+            alt="q7plus"
+            class="robo_q7_seventh-img"
+          /> -->
+          <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'robo_q7_section-seventh.mp4' |  asset_url  }}" />
+          </video>
+        </div>
+      </div>
+    </section>
+    <section data-section="8" class="robo_q7_section robo_q7_section-eighth">
+      <div class="robo_q7_section-eighth-container">
+        <div class="robo_q7_section-eighth-content">
+          <h2 class="robo_q7_eighth-title">{{ 'q7.section-eighth.title' | t }}</h2>
+          <p class="robo_q7_eighth-desc">{{ 'q7.section-eighth.desc' | t }}</p>
+        </div>
+        <div class="robo_q7_img-container">
+          <div class="robo_q7_img-container-left">
+            <img
+              src="{{ 'robo_q7_section-eighth.jpg' |  asset_img_url: 'master'  }}"
+              alt="q7plus"
+              loading="lazy"
+              class="robo_q7_eighth-img"
+            />
+          </div>
+          <div class="robo_q7_img-container-right">
+            <ul class="robo_q7_eighth-ul">
+              <li class="robo_q7_li">
+                <h2 class="robo_q7_li-title">
+                  <span class="robo_q7_num">{{ 'q7.section-eighth.content1.num' | t }}</span>
+                  <span class="robo_q7_unit">{{ 'q7.section-eighth.content1.unit_html' | t }}</span>
+                </h2>
+                <p class="robo_q7_li-desc">{{ 'q7.section-eighth.content1.desc' | t }}</p>
+              </li>
+              <li class="robo_q7_li">
+                <h2 class="robo_q7_li-title">
+                  <span class="robo_q7_num">{{ 'q7.section-eighth.content2.num' | t }}</span>
+                  <span class="robo_q7_unit">{{ 'q7.section-eighth.content2.unit_html' | t }}</span>
+                </h2>
+                <p class="robo_q7_li-desc">{{ 'q7.section-eighth.content2.desc' | t }}</p>
+              </li>
+              <li class="robo_q7_li">
+                <h2 class="robo_q7_li-title">
+                  <span class="robo_q7_num">{{ 'q7.section-eighth.content3.num' | t }}</span>
+                  <span class="robo_q7_unit">{{ 'q7.section-eighth.content3.unit_html' | t }}</span>
+                </h2>
+                <p class="robo_q7_li-desc">{{ 'q7.section-eighth.content3.desc' | t }}</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="9" class="robo_q7_section robo_q7_section-ninth">
+      <div class="robo_q7_section-ninth-container">
+        <div class="robo_q7_ninth-img-container">
+          <img
+            src="{{ 'robo_q7_section-ninth.jpg' |  asset_img_url: 'master'  }}"
+            alt="q7plus"
+            loading="lazy"
+            class="robo_q7_ninth-img robo_q7_EQ-PC"
+          />
+          <img
+            src="{{ 'robo_q7_section-ninth_mob.jpg' |  asset_img_url: 'master'  }}"
+            alt="q7plus"
+            loading="lazy"
+            class="robo_q7_ninth-img robo_q7_EQ-MOB"
+          />
+        </div>
+        <div class="robo_q7_section-ninth-content">
+          <h3 class="robo_q7_title">{{ 'q7.section-ninth.title' | t }}</h3>
+          <p class="robo_q7_ninth-desc">{{ 'q7.section-ninth.desc_html' | t }}</p>
+          <ul class="robo_q7_ninth-ul">
+            <li class="robo_q7_ninth-li">
+              <h4 class="robo_q7_ninth-h4">{{ 'q7.section-ninth.content1.num' | t }}<span class="robo_q7_unit">{{ 'q7.section-ninth.content1.unit_html' | t }}</span></h4>
+              <p class="robo_q7_ninth-p">{{ 'q7.section-ninth.content1.desc' | t }}</p>
+            </li>
+            <li class="robo_q7_ninth-li">
+              <h4 class="robo_q7_ninth-h4">{{ 'q7.section-ninth.content2.num' | t }}<span class="robo_q7_unit">{{ 'q7.section-ninth.content2.unit_html' | t }}</span></h4>
+              <p class="robo_q7_ninth-p">{{ 'q7.section-ninth.content2.desc' | t }}</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section data-section="10" class="robo_q7_section robo_q7_section-tenth">
+      <div class="robo_q7_stickybox">
+        <div class="robo_q7_bg">
+          <img class="robo_q7_EQ-PC" src="{{ 'robo_q7_lidar.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+          <img class="robo_q7_disappear robo_q7_EQ-PC" src="{{ 'robo_q7_lidar_b.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+          <img class="robo_q7_EQ-MOB" src="{{ 'robo_q7_lidar_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+          <img class="robo_q7_disappear robo_q7_EQ-MOB" src="{{ 'robo_q7_lidar_b_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+          <div class="robo_q7_borderBox"></div>
+          <div class="robo_q7_content">
+            <h2 class="robo_q7_title">{{ "q7.section-tenth.title" | t }}</h2>
+            <p class="robo_q7_text">{{ "q7.section-tenth.text" | t }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="11" class="robo_q7_section robo_q7_section-eleventh">
+      <div class="robo_q7_q7swiper">
+        <div class="robo_q7_q7wrapper">
+          <div class="robo_q7_q7slide">
+            <div class="robo_q7_zoombox">
+              <div class="robo_q7_color-block robo_q7__3d">
+                <div class="robo_q7_dislocationbox robo_q7_anim1">
+                  <img class="robo_q7_img" src="{{ 'robo_q7_3d-map.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt=""></div>
+              </div>
+              <div class="robo_q7_content">
+                <div class="robo_q7_icon robo_q7__3d"></div>
+                <h2 class="robo_q7_title">{{ 'q7.section-eleventh.content1.title' | t }}</h2>
+                <p class="robo_q7_text">{{ 'q7.section-eleventh.content1.desc' | t }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="robo_q7_q7slide">
+            <div class="robo_q7_zoombox">
+              <div class="robo_q7_color-block robo_q7_ro">
+                <div class="robo_q7_dislocationbox robo_q7_anim2">
+                  <img class="robo_q7_img robo_q7_EQ-PC" src="{{ 'robo_q7_routines_us.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                  <img class="robo_q7_img robo_q7_EQ-MOB" src="{{ 'robo_q7_routines_us_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                </div>
+              </div>
+              <div class="robo_q7_content">
+                <div class="robo_q7_icon robo_q7_ro"></div>
+                <h2 class="robo_q7_title">{{ 'q7.section-eleventh.content2.title' | t }}</h2>
+                <p class="robo_q7_text">{{ 'q7.section-eleventh.content2.desc' | t }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="robo_q7_q7slide">
+            <div class="robo_q7_zoombox">
+              <div class="robo_q7_color-block robo_q7_qu">
+                <div class="robo_q7_dislocationbox robo_q7_anim3">
+                  <img class="robo_q7_EQ-PC" class="robo_q7_img" src="{{ 'robo_q7_quick.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                  <img class="robo_q7_EQ-MOB" class="robo_q7_img" src="{{ 'robo_q7_quick_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                </div>
+              </div>
+              <div class="robo_q7_content">
+                <div class="robo_q7_icon robo_q7_qu"></div>
+                <h2 class="robo_q7_title">{{ 'q7.section-eleventh.content3.title' | t }}</h2>
+                <p class="robo_q7_text">{{ 'q7.section-eleventh.content3.desc_html' | t }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="robo_q7_q7slide">
+            <div class="robo_q7_zoombox robo_q7_last">
+              <div class="robo_q7_modu4">
+                <div class="robo_q7_modu4-icon robo_q7_sc"></div>
+                <h2 class="robo_q7_modu4-title">{{ 'q7.section-eleventh.content4.title' | t }}</h2>
+                <p class="robo_q7_modu4-text">{{ 'q7.section-eleventh.content4.desc' | t }}</p>
+                <div class="robo_q7_modu4-img robo_q7_modu4-img-1">
+                  <img src="{{ 'robo_q7_sched.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                </div>
+              </div>
+              <div class="robo_q7_modu4">
+                <div class="robo_q7_modu4-icon robo_q7_mu"></div>
+                <h2 class="robo_q7_modu4-title">{{ 'q7.section-eleventh.content5.title' | t }}</h2>
+                <p class="robo_q7_modu4-text">{{ 'q7.section-eleventh.content5.desc' | t }}</p>
+                <div class="robo_q7_modu4-img robo_q7_modu4-img-2 robo_q7_EQ-PC">
+                  <img src="{{ 'robo_q7_multi.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                </div>
+                <div class="robo_q7_modu4-img robo_q7_modu4-img-2 robo_q7_EQ-MOB">
+                  <img src="{{ 'robo_q7_multi_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                </div>
+              </div>
+              <div class="robo_q7_modu4" style="border-right: none;">
+                <div class="robo_q7_modu4-icon robo_q7_no"></div>
+                <h2 class="robo_q7_modu4-title">{{ 'q7.section-eleventh.content6.title' | t }}</h2>
+                <p class="robo_q7_modu4-text">{{ 'q7.section-eleventh.content6.desc' | t }}</p>
+                <div class="robo_q7_modu4-img robo_q7_modu4-img-3 robo_q7_EQ-PC">
+                  <img src="{{ 'robo_q7_no-go.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                </div>
+                <div class="robo_q7_modu4-img robo_q7_modu4-img-3 robo_q7_EQ-MOB">
+                  <img src="{{ 'robo_q7_no-go_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="12" class="robo_q7_section robo_q7_section-twelfth">
+      <div class="robo_q7_toptext">
+        <h2 class="robo_q7_title">{{ 'q7.section-twelfth.title' | t }}</h2>
+        <p class="robo_q7_text">{{ 'q7.section-twelfth.desc' | t }}</p>
+      </div>
+      <img class="robo_q7_bottomimg" src="{{ 'robo_q7_speak.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+    </section>
+    <section data-section="13" class="robo_q7_section robo_q7_section-thirteenth">
+      <div class="robo_q7_stickybox">
+        <div class="robo_q7_contentbox">
+          <div class="robo_q7_toptext">
+            <h2 class="robo_q7_title">{{ 'q7.section-thirteenth.title' | t }}</h2>
+            <p class="robo_q7_text">{{ 'q7.section-thirteenth.desc' | t }}</p>
+          </div>
+          <div class="robo_q7_bottombox robo_q7_EQ-PC">
+            <div class="robo_q7_exhibi robo_q7_mod1">
+              <img src="{{ 'robo_q7_worry.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+              <div class="robo_q7_list-int robo_q7_tip1">
+                <span>{{ 'q7.section-thirteenth.tips1' | t }}</span><svg width="219" height="45" viewBox="0 0 219 45" fill="none" ><path d="M218 44.5L170 1H0.5" stroke="white"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip2">
+                <span>{{ 'q7.section-thirteenth.tips2' | t }}</span><svg width="273" height="26" viewBox="0 0 273 26" fill="none"><path d="M272 0.5L255.5 25H0.5" stroke="white"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip3">
+                <svg width="144" height="51" viewBox="0 0 144 51" fill="none"><path d="M1 50.5L34.5 1H143.5" stroke="white"/></svg><span style="max-width: 182px;">{{ 'q7.section-thirteenth.tips3' | t }}</span>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip4">
+                <svg width="212" height="27" viewBox="0 0 212 27" fill="none"><path d="M1 1L24.2922 26H212" stroke="white"/></svg><span>{{ 'q7.section-thirteenth.tips2' | t }}</span>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip5">
+                <svg width="120" height="28" viewBox="0 0 120 28" fill="none"><path d="M1 1L24.2529 27C24.2529 27 32.4598 27 120 27" stroke="white"/></svg><span>{{ 'q7.section-thirteenth.tips2' | t }}</span>
+              </div>
+            </div>
+            <div class="robo_q7_exhibi robo_q7_mod2">
+              <img src="{{ 'robo_q7_worry1.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+              <div class="robo_q7_list-int robo_q7_tip6">
+                <span>{{ 'q7.section-thirteenth.tips6' | t }}</span><svg width="305" height="36" viewBox="0 0 305 36" fill="none" ><path d="M304 35L272.5 1H0" stroke="white"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip7">
+                <span>{{ 'q7.section-thirteenth.tips7' | t }}</span><svg width="297" height="62" viewBox="0 0 297 62" fill="none" ><path d="M296 61L232.5 1H0" stroke="white"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip8">
+                <span>{{ 'q7.section-thirteenth.tips8' | t }}</span><svg width="278" height="26" viewBox="0 0 278 26" fill="none" ><path d="M277 25.5L248.5 1H0" stroke="white"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip9">
+                <span>{{ 'q7.section-thirteenth.tips9' | t }}</span><svg width="311" height="22" viewBox="0 0 311 22" fill="none" ><path d="M310 21L287 1H0.5" stroke="white"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip10">
+                <span>{{ 'q7.section-thirteenth.tips10_html' | t }}</span><svg width="278" height="22" viewBox="0 0 278 22" fill="none" ><path d="M277 1L254 21H0.5" stroke="white"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip11">
+                <span>{{ 'q7.section-thirteenth.tips11' | t }}</span><svg width="268" height="22" viewBox="0 0 268 22" fill="none" ><path d="M267 1L244 21H0" stroke="white"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip12">
+                <svg width="330" height="51" viewBox="0 0 330 51" fill="none" ><path d="M1 50L39.5 1H330" stroke="white"/></svg><span>{{ 'q7.section-thirteenth.tips12' | t }}</span>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip13">
+                <svg width="194" height="27" viewBox="0 0 194 27" fill="none" ><path d="M1 1L22.3052 26H194" stroke="white"/></svg><span>{{ 'q7.section-thirteenth.tips13' | t }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="robo_q7_bottombox robo_q7_EQ-MOB">
+            <div class="robo_q7_exhibi robo_q7_mod1">
+              <img src="{{ 'robo_q7_worry_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+              <div class="robo_q7_list-int robo_q7_tip1">
+                <span>{{ 'q7.section-thirteenth.tips1' | t }}</span><svg width="17" height="139" viewBox="0 0 17 139" fill="none" ><path d="M1 0V117.568L16 138" stroke="#EEEEEE"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip2">
+                <svg width="13" height="294" viewBox="0 0 13 294" fill="none" ><path d="M12.5 0.5L0.5 32V293.5" stroke="#EEEEEE"/></svg><span>{{ 'q7.section-thirteenth.tips2' | t }}</span>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip3">
+                <span>{{ 'q7.section-thirteenth.tips3' | t }}</span><svg width="16" height="114" viewBox="0 0 16 114" fill="none" ><path d="M1 113L15 84C15 84 15 32.804 15 0" stroke="#EEEEEE"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip4">
+                <svg width="19" height="267" viewBox="0 0 19 267" fill="none" ><path d="M1 1L18 32.7989V267" stroke="#EEEEEE"/></svg><span>{{ 'q7.section-thirteenth.tips2' | t }}</span>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip5">
+                <svg width="16" height="201" viewBox="0 0 16 201" fill="none" ><path d="M1 1L15 30V201" stroke="#EEEEEE"/></svg><span>{{ 'q7.section-thirteenth.tips2' | t }}</span>
+              </div>
+            </div>
+            <div class="robo_q7_exhibi robo_q7_mod2">
+              <img src="{{ 'robo_q7_worry1_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+              <div class="robo_q7_list-int robo_q7_tip6">
+                <span>{{ 'q7.section-thirteenth.tips6' | t }}</span><svg width="55" height="163" viewBox="0 0 55 163" fill="none" ><path d="M1 162L54 120.425C54 120.425 54 47.0288 54 -2.38419e-07" stroke="#EEEEEE"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip7">
+                <span>{{ 'q7.section-thirteenth.tips7' | t }}</span><svg width="2" height="215" viewBox="0 0 2 215" fill="none" ><path d="M1 0V214.068" stroke="#EEEEEE"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip8">
+                <span>{{ 'q7.section-thirteenth.tips8' | t }}</span><svg width="28" height="299" viewBox="0 0 28 299" fill="none" ><path d="M1 0.5V265.068L27.5 298.5" stroke="#EEEEEE"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip9">
+                <svg width="53" height="151" viewBox="0 0 53 151" fill="none" ><path d="M1 1L52 51L52 150.5" stroke="#EEEEEE"/></svg><span>{{ 'q7.section-thirteenth.tips9' | t }}</span>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip10">
+                <svg width="14" height="135" viewBox="0 0 14 135" fill="none" ><path d="M13 1L1 32.5V135" stroke="#EEEEEE"/></svg><span>{{ 'q7.section-thirteenth.tips10_html' | t }}</span>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip11">
+                <svg width="31" height="135" viewBox="0 0 31 135" fill="none" ><path d="M0.999998 1L30 30L30 135" stroke="#EEEEEE"/></svg><span>{{ 'q7.section-thirteenth.tips11' | t }}</span>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip12">
+                <span>{{ 'q7.section-thirteenth.tips12' | t }}</span><svg width="51" height="183" viewBox="0 0 51 183" fill="none" ><path d="M50 0V148.461L1 182" stroke="#EEEEEE"/></svg>
+              </div>
+              <div class="robo_q7_list-int robo_q7_tip13">
+                <svg width="2" height="253" viewBox="0 0 2 253" fill="none" ><path d="M1 0C1 0 1 154.197 1 253" stroke="#EEEEEE"/></svg><span>{{ 'q7.section-thirteenth.tips13' | t }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="14" class="robo_q7_section robo_q7_section-fourteenth">
+      <div class="robo_q7_left">
+        <h2 class="robo_q7_title">{{ 'q7.section-fourteenth.title' | t }}</h2>
+        <p class="robo_q7_text">{{ 'q7.section-fourteenth.desc_html' | t }}</p>
+        <img class="robo_q7_EQ-PC" src="{{ 'robo_q7_easy.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+      </div>
+      <div class="robo_q7_right">
+        <img src="{{ 'robo_q7_e11.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+      </div>
+      <img class="robo_q7_EQ-MOB robo_q7_easy" src="{{ 'robo_q7_easy.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+    </section>
+    <section data-section="15" class="robo_q7_section robo_q7_section-fifteenth">
+      <div class="robo_q7_text-area">
+        <!-- form元素要保留 -->
+        <section class="robo_q7_email robo_q7_container">
+          {% form 'customer' %}
+            {{ form.errors | default_errors }}
+            {% if form.posted_successfully? %}
+                <div class="robo_q7_newsletter--form robo_q7_py-9 robo_q7_space-responsive">
+                    <div class="robo_q7_note robo_q7_form-success">{{ 'general.index.subscription_success' | t }}</div>
+                </div>
+            {% else %}
+            <h2 class="robo_q7_p-title robo_q7_font-bold">{{ 'q7.section-fifteenth.email.h2' | t }}</h2>
+            <p class="robo_q7_p-desc">{{ 'q7.section-fifteenth.email.label' | t }}</p>
+            <div class="robo_q7_p-input">
+                <input type="hidden" name="contact[tags]" value="q7">
+                <div class="robo_q7_input-box" style="border: 1px solid #d6d6d6;">
+                    <input style="outline: none;" type="email" required value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'q7.section-fifteenth.email.Email_address' | t }}" name="contact[email]" id="Email" autocorrect="off" autocapitalize="off">
+                    <span class="robo_q7_bg-primary">
+                        <button id="Subscribe" type="submit"
+                        aria-label="Subscription now">
+                        <span>
+                          <svg 
+                            
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            width="24px" height="25px">
+                            <image  x="0px" y="0px" width="24px" height="25px"  xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                          </svg>
+                        </span>
+                        <span class="robo_q7_newsletter__submit-text--small">
+                            <span class="robo_q7_icon robo_q7_icon-arrow-right" aria-hidden="true"></span>
+                        </span>
+                        </button>
+                    </span>
+                </div>
+            </div>
+            {% endif %}
+          {% endform %}
+        </section>
+      </div>
+    </section>
+
+    <section data-section="17" class="robo_q7_section robo_q7_section-seventeenth robo_q7_EQ-PC">
+      <div class="robo_q7_section-tenth-title">
+        <p class="robo_q7_p-title robo_q7_font-bold robo_q7_text-center">{{ 'q7.compare.title' | t }}</p>
+      </div>
+      <table class="robo_q7_compare-table">
+        <tr>
+          <th>{{ 'q7.compare.item1' | t }}</th>
+          <th>{{ 'q7.compare.item2' | t }}</th>
+        </tr>
+        <tr>
+          <td><img src="{{ 'robo_q7_q7add.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="Q7-Max-Plus"></td>
+          <td><img src="{{ 'robo_q7_q7.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="Q7-Max"></td>
+        </tr>
+        <tr>
+          <td>
+            {% if section.settings.open_purchase1 %}
+              <button class="robo_q7_buy-now purchase-sales-channel-btn" product-name="Q7-Max-Plus" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link1 }}"><button class="robo_q7_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% endif %}
+          </td>
+          <td>
+            {% if section.settings.open_purchase2 %}
+              <button class="robo_q7_buy-now purchase-sales-channel-btn" product-name="Q7-Max" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link2 }}"><button class="robo_q7_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><p>{{ 'q7.compare.item1-1' | t }}</p></td>
+          <td><p>{{ 'q7.compare.item1-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'q7.compare.item2-1' | t }}</p></td>
+          <td><p>{{ 'q7.compare.item2-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'q7.compare.item3-1' | t }}</p></td>
+          <td><p>{{ 'q7.compare.item3-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'q7.compare.item4-1' | t }}</p></td>
+          <td><p>{{ 'q7.compare.item4-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'q7.compare.item5-1' | t }}</p></td>
+          <td><p>{{ 'q7.compare.item5-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'q7.compare.item6-1' | t }}</p></td>
+          <td><p>{{ 'q7.compare.item6-2' | t }}</p></td>
+        </tr>
+      </table>
+      <div class="robo_q7_flex robo_q7_justify-center robo_q7_see-more-div">
+        <a class="robo_q7_font-bold robo_q7_see-more-a robo_q7_justify-center robo_q7_flex robo_q7_align-center" style="text-decoration: none;" href="/pages/robot-vacuum-cleaner-compare">{{ 'q7.compare.see_more_btn' | t }}</a>
+      </div>
+    </section>
+    <section data-section="17-1" class="robo_q7_section-seventeenth robo_q7_EQ-MOB-FL">
+      <div class="robo_q7_section-tenth-title">
+        <p class="robo_q7_p-title robo_q7_font-bold robo_q7_text-center">{{ 'q7.compare.title' | t }}</p>
+        <p class="robo_q7_p-subtitle robo_q7_text-center">{{ 'q7.compare.subtitle' | t }}</p>
+      </div>
+      <div class="robo_q7_compare">
+        <div class="robo_q7_left">
+          <div class="robo_q7_info">
+            <img alt="Q7-Max-Plus" src="{{ 'robo_q7_q7add.jpg' |   asset_img_url: 'master'   }}">
+            <h5>{{ 'q7.compare.item1' | t }}</h5>
+            {% if section.settings.open_purchase1 %}
+              <button class="robo_q7_buy-now purchase-sales-channel-btn" product-name="Q7-Max-Plus" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link1 }}"><button class="robo_q7_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% endif %}
+          </div>
+          <div class="robo_q7_info">
+            <img alt="Q7-Max" src="{{ 'robo_q7_q7.jpg' |   asset_img_url: 'master'   }}">
+            <h5>{{ 'q7.compare.item2' | t }}</h5>
+            {% if section.settings.open_purchase2 %}
+              <button class="robo_q7_buy-now purchase-sales-channel-btn" product-name="Q7-Max" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link2 }}"><button class="robo_q7_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="robo_q7_right">
+          <div class="robo_q7_function">
+            <p>{{ 'q7.compare.item1-1' | t }}</p>
+            <p>{{ 'q7.compare.item2-1' | t }}</p>
+            <p>{{ 'q7.compare.item3-1' | t }}</p>
+            <p>{{ 'q7.compare.item4-1' | t }}</p>
+            <p>{{ 'q7.compare.item5-1' | t }}</p>
+            <p>{{ 'q7.compare.item6-1' | t }}</p>
+          </div>
+          <div class="robo_q7_function">
+            <p>{{ 'q7.compare.item1-2' | t }}</p>
+            <p>{{ 'q7.compare.item2-2' | t }}</p>
+            <p>{{ 'q7.compare.item3-2' | t }}</p>
+            <p>{{ 'q7.compare.item4-2' | t }}</p>
+            <p>{{ 'q7.compare.item5-2' | t }}</p>
+            <p>{{ 'q7.compare.item6-2' | t }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="robo_q7_flex robo_q7_justify-center robo_q7_see-more-div">
+        <a class="robo_q7_font-bold robo_q7_font-size-22 robo_q7_see-more-a robo_q7_justify-center robo_q7_flex robo_q7_align-center" style="text-decoration: none;" href="/pages/robot-vacuum-cleaner-compare">{{ 'q7.compare.see_more_btn' | t }}</a>
+      </div>
+    </section>
+
+    <section data-section="16" class="robo_q7_section robo_q7_section-sixteenth">
+        <p>{{ 'q7.section-sixteenth.text0' | t }}</p>
+        <p>{{ 'q7.section-sixteenth.text1' | t }}</p>
+        <p>{{ 'q7.section-sixteenth.text2' | t }}</p>
+        <p>{{ 'q7.section-sixteenth.text3' | t }}</p>
+        <p>{{ 'q7.section-sixteenth.text4' | t }}</p>
+        <p>{{ 'q7.section-sixteenth.text5' | t }}</p>
+        <p>{{ 'q7.section-sixteenth.text6' | t }}</p>
+        <p>{{ 'q7.section-sixteenth.text7' | t }}</p>
+        <p>{{ 'q7.section-sixteenth.text8' | t }}</p>
+    </section>
+  </div>
+  <div class="robo_q7_full_screen_video">
+    <button type="button" class="robo_q7_video-close robo_q7_modal-close" data-dismiss="modal" aria-label="Close">
+        <img class="robo_q7_ico-close" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="robo_q7_full_video" role="document">
+      <div class="robo_q7_modal-body">
+        <div class="robo_q7_embed-responsive robo_q7_embed-responsive-16by9">
+          {% comment %} src="https://www.youtube-nocookie.com/embed/q5eh1AufmCQ?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"  {% endcomment %}
+          <iframe
+            class="robo_q7_as-youtube-video"
+            id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ 'q7.youtubeVideo' | t }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Purchase now"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase1",
+        "label": "compare btn 1 open purchase",
+        "default": false
+      }, 
+      {
+        "type": "text",
+        "id": "btn_text1",
+        "label": "compare btn text 1",
+        "default": "Coming soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link1",
+        "label": "compare btn link 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase2",
+        "label": "compare btn 2 open purchase",
+        "default": false
+      }, 
+      {
+        "type": "text",
+        "id": "btn_text2",
+        "label": "compare btn text 2",
+        "default": "Coming soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link2",
+        "label": "compare btn link 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+    },
+    {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+    },
+    {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+    }
+    ],
+    "blocks": [
+        {
+            "type": "recommend_product",
+            "name": "Recommend product",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Recommend product"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "image",
+                    "label":     "Product image",
+                    "info":      "180 x 180.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "product_name",
+                    "label":     "Product name"
+                },
+                {
+                    "type":      "text",
+                    "id":        "product_class_name_prefix",
+                    "label":     "Product class name prefix for SEO"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link1",
+                    "label":     "link1"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image1",
+                    "label":     "link image 1",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link2",
+                    "label":     "link2"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image2",
+                    "label":     "link image 2",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link3",
+                    "label":     "link3"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image3",
+                    "label":     "link image 3",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link4",
+                    "label":     "link4"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image4",
+                    "label":     "link image 4",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link5",
+                    "label":     "link5"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image5",
+                    "label":     "link image 5",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link6",
+                    "label":     "link6"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image6",
+                    "label":     "link image 6",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link7",
+                    "label":     "link7"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image7",
+                    "label":     "link image 7",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link8",
+                    "label":     "link8"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image8",
+                    "label":     "link image 8",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link9",
+                    "label":     "link9"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image9",
+                    "label":     "link image 9",
+                    "info":      "70 x 25.jpg recommended"
+                }
+            ]
+        }
+    ]
+  }
+{% endschema %}

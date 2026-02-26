@@ -1,0 +1,149 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-f25-combo": {
+      "type": "roborock-f25-combo",
+      "blocks": {
+        "recommend_product_jQYHLh": {
+          "type": "recommend_product",
+          "name": "Roborock F25 ACE Combo",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_F25_ACE_Combo_ID.png",
+            "product_name": "Roborock F25 ACE Combo",
+            "product_class_name_prefix": "roborock-f25-ace-combo",
+            "link1": "https://ozon.ru/product/vertikalnyy-moyushchiy-pylesos-roborock-f25-ace-combo-russkaya-versiya-2561238416/?hs=1&utm_source=site&utm_medium=cpc&utm_campaign=vendor_org_2259900_roborock.ru&utm_content=f25acecombo",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/332805868/detail.aspx?targetUrl=SN",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "https://market.yandex.ru/cc/7BBHV5",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_dcN4CB": {
+          "type": "recommend_product",
+          "name": "Roborock F25 Combo",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_F25_Combo_ID.png",
+            "product_name": "Roborock F25 Combo",
+            "product_class_name_prefix": "roborock-f25-combo",
+            "link1": "https://ozon.ru/product/vertikalnyy-moyushchiy-pylesos-roborock-f25-ace-combo-russkaya-versiya-2561238416/?hs=1&utm_source=site&utm_medium=cpc&utm_campaign=vendor_org_2259900_roborock.ru&utm_content=f25acecombo",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/459914870/detail.aspx?targetUrl=EX",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4513546899?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_jQYHLh",
+        "recommend_product_dcN4CB"
+      ],
+      "settings": {
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "show_recommend": true,
+        "recommend_product_title": "Серия Roborock F25 Combo",
+        "recommend_product_btn": "Купить",
+        "showMobKvVideo": false,
+        "show_awards": true,
+        "showYoutubeVideo": false,
+        "youtubeVideoId": "",
+        "show_F25_Combo": true,
+        "open_purchase_F25_Combo": true,
+        "btn_text_F25_Combo": "Купить",
+        "btn_link_F25_Combo": "",
+        "show_F25_ACE_Combo": true,
+        "open_purchase_F25_ACE_Combo": true,
+        "btn_text_F25_ACE_Combo": "Купить",
+        "btn_link_F25_ACE_Combo": "",
+        "show_green_light_illumination": true
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_dy6Fyw": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_KxzQNK": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_jEiT4y": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_FPaJ4G": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_dy6Fyw",
+        "channel_KxzQNK",
+        "channel_jEiT4y",
+        "channel_FPaJ4G"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Subscribe now to receive a $15 Roborock  voucher for your next robot purchase.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_eY8xbN": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-f25-combo",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_eY8xbN"
+  ]
+}

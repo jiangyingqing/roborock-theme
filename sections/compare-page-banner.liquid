@@ -1,0 +1,55 @@
+<section class="bg-white relative z-dialog justify-center items-center overflow-hidden" style="background: linear-gradient(90deg,#010415,#000a1e 45%);">
+    <div class="z-raised text-center text-white absolute-center z-10 w-full">
+        <h1 class="display-4">{{ 'pages.compare.title' | t }}</h1>
+        {% if section.settings.show_see_all_models %}
+        <div class="as-change-model text-white d-flex justify-content-center" style="cursor: pointer;">
+            {{ 'pages.compare.subline' | t }} <i class="ico flex pt-xs ico-keyboard_arrow_right"></i>
+        </div>
+        {% endif%}
+        {% if section.settings.show_help_me_choose %}
+            <div class="as-change-model cursor-pointer flex justify-center items-center cursor-pointer">
+                <a class="text-white" style="text-decoration: none;" href="/pages/find-your-match" alt="{{ 'newProducts.compare.quizalt' | t }}" title="{{ 'newProducts.compare.quizalt' | t }}">{{ 'newProducts.compare.quizalt' | t }}</a> <i class="ico flex pt-xs ico-keyboard_arrow_right"></i>
+            </div>
+        {% endif%}
+    </div>
+    <div class="container-figure controller w-full ">
+        <figure class="figure picture-wrap controller">
+            <picture class="picture img-wrap">
+                <source
+                        data-srcset="{{ 'compare-nav-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'compare-nav-m@2x.jpg' | asset_img_url: '2400x' }} 2x"
+                        media="(max-width: 600px)">
+                <source
+                        data-srcset="{{ 'compare-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'compare-nav.jpg' | asset_img_url: '2400x' }} 2x"
+                        media="(min-width: 600px) and (max-width: 1280px)">
+                <source
+                        data-srcset="{{ 'compare-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'compare-nav.jpg' | asset_img_url: '2400x' }} 2x"
+                        media="(min-width: 1280px)">
+                <img class="img m-auto lazyload"
+                     data-srcset="{{ 'compare-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'compare-nav.jpg' | asset_img_url: '2400x' }} 2x"
+                     src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                     alt="{{ 'pages.compare.banner_img_alt' | t }}"
+                     title="{{ 'pages.compare.banner_img_alt' | t }}">
+            </picture>
+        </figure>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "compare-page-banner",
+    "settings": [
+        {
+            "type": "checkbox",
+            "id": "show_see_all_models",
+            "label": "Show see all models link",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "show_help_me_choose",
+            "label": "Show help me choose link",
+            "default": false
+        }
+    ]
+}
+{% endschema %}

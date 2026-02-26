@@ -1,0 +1,75 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-zeo-lite-com": {
+      "type": "roborock-zeo-lite-com",
+      "blocks": {
+        "recommend_product_xhyhpE": {
+          "type": "recommend_product",
+          "settings": {
+            "product_name": "",
+            "product_class_name_prefix": "",
+            "link1": "",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_xhyhpE"
+      ],
+      "settings": {
+        "showYoutubeBtnOrVideo": true,
+        "youtubeVideoId": "_kPp-ouC6YA",
+        "showPurchase": false,
+        "purchaseText": "Купить",
+        "live_link": "",
+        "btn_text1": "Скоро",
+        "open_purchase1": false,
+        "show_link_btn1": false,
+        "btn_link1": "",
+        "btn_text2": "Скоро",
+        "open_purchase2": false,
+        "show_link_btn2": false,
+        "btn_link2": "",
+        "btn_text3": "Скоро",
+        "open_purchase3": false,
+        "show_link_btn3": false,
+        "btn_link3": "",
+        "show_recommend": false,
+        "recommend_product_title": "Roborock S7 MaxV",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-zeo-lite-com",
+    "saleschannel",
+    "subscription-popup"
+  ]
+}

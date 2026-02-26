@@ -1,0 +1,2194 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script><link rel="stylesheet" href="{{ 'index.css' | asset_url }}"><script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<link href="{{ 's8Plus_main.css' | asset_url }}" rel="stylesheet">
+
+
+<div id="sideBtn">
+    {{ 's8Plus.side-btn' | t }}
+  </div>
+  <section class="s8Plus_serise-container">
+    <div class="s8Plus_content">
+      <div class="s8Plus_img_box s8Plus_pc">
+        <img class="s8Plus_img s8Plus_active" src="{{ 's8Plus_s8serise_1.jpg' |  asset_img_url: 'master'  }}"  alt="">
+        <img class="s8Plus_img" src="{{ 's8Plus_s8serise.jpg' |  asset_img_url: 'master'  }}" alt="">
+        <img class="s8Plus_img" src="{{ 's8Plus_s8serise-pro.jpg' |  asset_img_url: 'master'  }}" alt="">
+      </div>
+      <div class="s8Plus_img_box s8Plus_mob">
+        <img class="s8Plus_img s8Plus_active" src="{{ 's8Plus_s8serise_1_mob.jpg' |  asset_img_url: 'master'  }}"  alt="">
+        <img class="s8Plus_img" src="{{ 's8Plus_s8serise_mob.jpg' |  asset_img_url: 'master'  }}" alt="">
+        <img class="s8Plus_img" src="{{ 's8Plus_s8serise-pro_mob.jpg' |  asset_img_url: 'master'  }}" alt="">
+      </div>
+      <div class="s8Plus_popup-img"></div>
+      <div class="s8Plus_textcont">
+        <div class="s8Plus_contbox">
+          <div class="s8Plus_title">{{ 's8Plus.q7-container.title' | t }}</div>
+          <div id="popup-tab" class="s8Plus_tab">
+            <div class="s8Plus_tabTitle s8Plus_active" data-pid="0">{{ 's8Plus.q7-container.tabTitle1' | t }}</div>
+            <div class="s8Plus_tabTitle" data-pid="1">{{ 's8Plus.q7-container.tabTitle2' | t }}</div>
+            <div class="s8Plus_tabTitle" data-pid="2">{{ 's8Plus.q7-container.tabTitle3' | t }}</div>
+          </div>
+          <div class="s8Plus_tabbody">
+            <div class="s8Plus_tabCard s8Plus_active" data-pid="1">
+              {{ 's8Plus.q7-container.tabCard1_html' | t }}
+            </div>
+            <div class="s8Plus_tabCard" data-pid="2">
+              {{ 's8Plus.q7-container.tabCard2_html' | t }}
+            </div>
+            <div class="s8Plus_tabCard" data-pid="3">
+              {{ 's8Plus.q7-container.tabCard3_html' | t }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-section="1" class="s8Plus_section s8Plus_section-first s8Plus_enabled">
+    <div class="s8Plus_new-relative-box">
+      {% case shop.locale %}
+        {% when 'de' or 'fr' %}
+        <div class="s8Plus_basemap">
+          <div class="s8Plus_EQ-PC">
+            <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/S85_2dde5d84-8bbb-4079-bf46-24dd1b5d901e.jpg" alt="s8plus">
+          </div>
+          <img class="s8Plus_EQ-MOB" src="{{ 's8Plus_section-1-bg-mob.jpg' |   asset_img_url: 'master'   }}" alt="s8plus">
+        </div>
+        {% when 'es' or 'en-Global' %}
+        <div class="s8Plus_basemap">
+          <div class="s8Plus_EQ-PC">
+            <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/S85_2dde5d84-8bbb-4079-bf46-24dd1b5d901e.jpg" alt="s8plus">
+          </div>
+          <img class="s8Plus_EQ-MOB" src="{{ 's8Plus_section-1-bg-mob.jpg' |   asset_img_url: 'master'   }}" alt="s8plus">
+        </div>
+        {% else %}
+        <div class="s8Plus_basemap">
+          <div class="s8Plus_EQ-PC">
+            <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/c00e8584652e041f3d40ac0234418ed5.jpg" alt="s8plus">
+          </div>
+          <img class="s8Plus_EQ-MOB" src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/section-1-bg-mob.jpg" alt="s8plus">
+        </div>
+      {% endcase %}
+      <div class="s8Plus_text-area">
+        <div class="s8Plus_moveToTop">
+          <p class="s8Plus_p-title s8Plus_text-left">{{ 's8Plus.section-first.title' | t }}</p>
+          <p class="s8Plus_p-subtitle">{{ 's8Plus.section-first.subtitle' | t }}</p>
+        </div>
+        {% case shop.locale %}
+          {% when 'en-US' %}
+          <div class="s8Plus_award">
+            <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/award1.png" alt="s8plus">
+            <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/award2.png" alt="s8plus">
+            <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/award3.png" alt="s8plus">
+          </div>
+        {% endcase %}
+        <div class="s8Plus_handler s8Plus_flex">
+          {% if section.settings.show_purchase %}
+          <span class="s8Plus_flex s8Plus_align-center">
+            <button class="s8Plus_purchase-btn" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+              {{ section.settings.purchase_btn_text }}
+            </button>
+          </span>
+          {% endif %}
+          <span class="s8Plus_flex s8Plus_align-center" id="playVideo1">
+            {{ 's8Plus.section-first.button1' | t }}
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 18px;height: 18px;margin-left: 5px">
+              <circle cx="10" cy="10" r="10" fill="url(#paint0_linear_707_4)"/>
+              <path d="M13.8846 9.13398C14.5513 9.51888 14.5513 10.4811 13.8846 10.866L8.80769 13.7972C8.14102 14.1821 7.30769 13.701 7.30769 12.9312L7.30769 7.06884C7.30769 6.29904 8.14102 5.81791 8.80769 6.20281L13.8846 9.13398Z" fill="url(#paint1_linear_707_4)"/>
+              <defs>
+              <linearGradient id="paint0_linear_707_4" x1="10" y1="0" x2="10" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF1313"/>
+              <stop offset="1" stop-color="#9B0808"/>
+              </linearGradient>
+              <linearGradient id="paint1_linear_707_4" x1="15.3846" y1="10" x2="4.61538" y2="10" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#EBEBEB"/>
+              <stop offset="1" stop-color="#EFEFEF"/>
+              </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          {% case shop.locale %}
+            {% when 'en-US' %}
+            <span class="s8Plus_flex s8Plus_align-center">
+              <a href="https://www.youtube.com/watch?v=CCZZboWR0Zw" target="_blank" class="s8Plus_flex s8Plus_align-center" style="text-decoration: none;">
+                {{ 's8Plus.section-first.button2' | t }}
+               <svg width="33" height="20" viewBox="0 0 33 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 25px;height: 25px;margin-left: 5px;">
+                  <path d="M16 11.7321C14.6667 10.9623 14.6667 9.03775 16 8.26795L25 3.0718C26.3333 2.302 28 3.26425 28 4.80385L28 15.1962C28 16.7358 26.3333 17.698 25 16.9282L16 11.7321Z" fill="url(#paint0_linear_3110_136)"/>
+                  <g filter="url(#filter0_b_3110_136)">
+                  <rect width="20" height="20" rx="3" fill="url(#paint1_linear_3110_136)"/>
+                  </g>
+                  <path d="M14 7.76795C15.3333 8.53775 15.3333 10.4623 14 11.2321L8.75 14.2631C7.41667 15.0329 5.75 14.0707 5.75 12.5311L5.75 6.46891C5.75 4.92931 7.41667 3.96706 8.75 4.73686L14 7.76795Z" fill="#F7F7F7"/>
+                  <defs>
+                  <filter id="filter0_b_3110_136" x="-4" y="-4" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                  <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                  <feGaussianBlur in="BackgroundImageFix" stdDeviation="2"/>
+                  <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_3110_136"/>
+                  <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_3110_136" result="shape"/>
+                  </filter>
+                  <linearGradient id="paint0_linear_3110_136" x1="13" y1="10" x2="33" y2="10" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#A6A6A6"/>
+                  <stop offset="1" stop-color="#8C8C8C"/>
+                  </linearGradient>
+                  <linearGradient id="paint1_linear_3110_136" x1="10" y1="0" x2="10" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF1313"/>
+                  <stop offset="1" stop-color="#9B0808"/>
+                  </linearGradient>
+                  </defs>
+                </svg>
+              </a>
+            </span>
+          {% endcase %}
+          <span id="product_subscription_b" class="s8Plus_flex s8Plus_align-center">
+            {{ 's8Plus.section-first.button3' | t }}
+            <svg width="27" height="20" viewBox="0 0 27 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 20px;height: 20px;margin-left: 5px">
+              <rect x="1.66663" width="23.3333" height="20" rx="3" fill="url(#paint0_linear_3110_142)"/>
+              <rect x="1.66663" y="5.83334" width="23.3333" height="14.1667" rx="2" fill="url(#paint1_linear_3110_142)"/>
+              <path d="M14.8364 12.7998C14.0762 13.4825 12.9238 13.4825 12.1636 12.7998L5.6924 6.988C4.32791 5.76255 5.19477 3.5 7.02877 3.5L19.9712 3.5C21.8052 3.5 22.6721 5.76255 21.3076 6.98799L14.8364 12.7998Z" fill="url(#paint2_linear_3110_142)"/>
+              <defs>
+              <linearGradient id="paint0_linear_3110_142" x1="13.3333" y1="0" x2="13.3333" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#A6A6A6"/>
+              <stop offset="1" stop-color="#8C8C8C"/>
+              </linearGradient>
+              <linearGradient id="paint1_linear_3110_142" x1="13.3333" y1="5.83334" x2="13.3333" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF1313"/>
+              <stop offset="1" stop-color="#9B0808"/>
+              </linearGradient>
+              <linearGradient id="paint2_linear_3110_142" x1="13.5" y1="14" x2="13.5" y2="1.57017e-06" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#EBEBEB"/>
+              <stop offset="1" stop-color="#EFEFEF"/>
+              </linearGradient>
+              </defs>
+            </svg>
+          </span>
+        </div>
+      </div>
+      {% case shop.locale %}
+        {% when 'en-US' %}
+        <div class="s8Plus_footer-txt">{{ 's8Plus.section-first.footerTxt' | t }}</div>
+      {% endcase %}
+    </div>
+     <section data-section="1-2" class="s8Plus_section-first-2">
+      <div class="s8Plus_new_1-2_box">
+        <p class="s8Plus_new-desc">{{ 's8Plus.section-first.titledesc_html' | t }}</p>
+        {% case shop.locale %}
+          {% when 'en' or 'en-us' %}
+        <div class="s8Plus_award">
+          <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/award1.png" alt="s8plus">
+          <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/award2.png" alt="s8plus">
+          <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/award3.png" alt="s8plus">
+        </div>
+        {% endcase %}
+      </div>
+    </section>
+    <section data-section="2" class="s8Plus_EQ-PC s8Plus_section s8Plus_section-second">
+      <div class="s8Plus_sticky-box">
+        <div class="s8Plus_top-list">
+          <ul class="s8Plus_flex s8Plus_flex-nowrap">
+            <li class="s8Plus_item s8Plus_item1">
+              <a href="#ae-design">
+                <div class="s8Plus_border s8Plus_EQ-PC">
+                  <span class="s8Plus_item s8Plus_left"></span>
+                  <span class="s8Plus_item s8Plus_top"></span>
+                  <span class="s8Plus_item s8Plus_right"></span>
+                  <span class="s8Plus_item s8Plus_bottom"></span>
+                </div>
+                <div class="s8Plus_front-img"></div>
+                <img src="{{ 's8Plus_section-2-item-1-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+                <img src="{{ 's8Plus_section-2-item-bg.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_dark s8Plus_w-100 s8Plus_EQ-PC">
+                <img src="{{ 's8Plus_section-2-item-bg-grey.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_light s8Plus_w-100 s8Plus_EQ-PC">
+                <div class="s8Plus_icon s8Plus_EQ-PC s8Plus_light">
+                  <img src="{{ 's8Plus_section2-icon-item-1-light.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="s8Plus_icon s8Plus_dark s8Plus_EQ-PC">
+                  <img class="s8Plus_dark" src="{{ 's8Plus_section2-icon-item-1-dark.png' |  asset_img_url: 'master'  }}" alt="">
+                  <div>
+                    <p class="s8Plus_title">{{ 's8Plus.section-second.item1.title' | t }}</p>
+                    <p class="s8Plus_desc">{{ 's8Plus.section-second.item1.desc' | t }}</p>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="s8Plus_item s8Plus_item2">
+              <a href="#mop">
+                <div class="s8Plus_border s8Plus_EQ-PC">
+                  <span class="s8Plus_item s8Plus_left"></span>
+                  <span class="s8Plus_item s8Plus_top"></span>
+                  <span class="s8Plus_item s8Plus_right"></span>
+                  <span class="s8Plus_item s8Plus_bottom"></span>
+                </div>
+                <div class="s8Plus_front-img"></div>
+                <img src="{{ 's8Plus_section-2-item-2-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+                <img src="{{ 's8Plus_section-2-item-bg.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_dark s8Plus_w-100 s8Plus_EQ-PC">
+                <img src="{{ 's8Plus_section-2-item-bg-grey.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_light s8Plus_w-100 s8Plus_EQ-PC">
+                <div class="s8Plus_icon s8Plus_EQ-PC s8Plus_light">
+                  <img src="{{ 's8Plus_section2-icon-item-2-light.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="s8Plus_icon s8Plus_dark s8Plus_EQ-PC">
+                  <img class="s8Plus_dark" src="{{ 's8Plus_section2-icon-item-2-dark.png' |  asset_img_url: 'master'  }}" alt="">
+                  <div>
+                    <p class="s8Plus_title">{{ 's8Plus.section-second.item2.title' | t }}</p>
+                    <p class="s8Plus_desc">{{ 's8Plus.section-second.item2.desc' | t }}</p>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="s8Plus_item s8Plus_item3">
+              <a href="#lds">
+                <div class="s8Plus_border s8Plus_EQ-PC">
+                  <span class="s8Plus_item s8Plus_left"></span>
+                  <span class="s8Plus_item s8Plus_top"></span>
+                  <span class="s8Plus_item s8Plus_right"></span>
+                  <span class="s8Plus_item s8Plus_bottom"></span>
+                </div>
+                <div class="s8Plus_front-img"></div>
+                <img src="{{ 's8Plus_section-2-item-3-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+                <img src="{{ 's8Plus_section-2-item-bg.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_dark s8Plus_w-100 s8Plus_EQ-PC">
+                <img src="{{ 's8Plus_section-2-item-bg-grey.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_light s8Plus_w-100 s8Plus_EQ-PC">
+                <div class="s8Plus_icon s8Plus_EQ-PC s8Plus_light">
+                  <img src="{{ 's8Plus_section2-icon-item-3-light.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="s8Plus_icon s8Plus_dark s8Plus_EQ-PC">
+                  <img class="s8Plus_dark" src="{{ 's8Plus_section2-icon-item-3-dark.png' |  asset_img_url: 'master'  }}" alt="">
+                  <div>
+                    <p class="s8Plus_title">{{ 's8Plus.section-second.item3.title' | t }}</p>
+                    <p class="s8Plus_desc">{{ 's8Plus.section-second.item3.desc' | t }}</p>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="s8Plus_item s8Plus_item4">
+              <a href="#app">
+                <div class="s8Plus_border s8Plus_EQ-PC">
+                  <span class="s8Plus_item s8Plus_left"></span>
+                  <span class="s8Plus_item s8Plus_top"></span>
+                  <span class="s8Plus_item s8Plus_right"></span>
+                  <span class="s8Plus_item s8Plus_bottom"></span>
+                </div>
+                <div class="s8Plus_front-img"></div>
+                <img src="{{ 's8Plus_section-2-item-4-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+                <img src="{{ 's8Plus_section-2-item-bg.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_dark s8Plus_w-100 s8Plus_EQ-PC">
+                <img src="{{ 's8Plus_section-2-item-bg-grey.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_light s8Plus_w-100 s8Plus_EQ-PC">
+                <div class="s8Plus_icon s8Plus_EQ-PC s8Plus_light">
+                  <img src="{{ 's8Plus_section2-icon-item-4-light.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="s8Plus_icon s8Plus_EQ-PC s8Plus_dark">
+                  <img class="s8Plus_dark" src="{{ 's8Plus_section2-icon-item-4-dark.png' |  asset_img_url: 'master'  }}" alt="">
+                  <div>
+                    <p class="s8Plus_title">{{ 's8Plus.section-second.item4.title' | t }}</p>
+                    <p class="s8Plus_desc">{{ 's8Plus.section-second.item4.desc' | t }}</p>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="s8Plus_item s8Plus_item5">
+              <a href="#machine">
+                <div class="s8Plus_border s8Plus_EQ-PC">
+                  <span class="s8Plus_item s8Plus_left"></span>
+                  <span class="s8Plus_item s8Plus_top"></span>
+                  <span class="s8Plus_item s8Plus_right"></span>
+                  <span class="s8Plus_item s8Plus_bottom"></span>
+                </div>
+                <div class="s8Plus_front-img"></div>
+                <img src="{{ 's8Plus_section-2-item-5-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+                <img src="{{ 's8Plus_section-2-item-bg.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_dark s8Plus_w-100 s8Plus_EQ-PC">
+                <img src="{{ 's8Plus_section-2-item-bg-grey.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_bg s8Plus_light s8Plus_w-100 s8Plus_EQ-PC">
+                <div class="s8Plus_icon s8Plus_EQ-PC s8Plus_light">
+                  <img src="{{ 's8Plus_section2-icon-item-5-light.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="s8Plus_icon s8Plus_EQ-PC s8Plus_dark s8Plus_flex">
+                  <img class="s8Plus_dark" src="{{ 's8Plus_section2-icon-item-5-dark.png' |  asset_img_url: 'master'  }}" alt="">
+                  <div>
+                    <p class="s8Plus_title">{{ 's8Plus.section-second.item5.title' | t }}</p>
+                    <p class="s8Plus_desc">{{ 's8Plus.section-second.item5.desc' | t }}</p>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </section>
+  <section data-section="2" class="s8Plus_section s8Plus_section-second s8Plus_EQ-MOB">
+    <div class="s8Plus_sticky-box">
+      <div class="s8Plus_top-list">
+        <ul class="s8Plus_flex s8Plus_flex-nowrap">
+          <li class="s8Plus_item s8Plus_item1">
+            <a href="#ae-design">
+              <img src="{{ 's8Plus_section-2-item-1-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+              <div class="s8Plus_icon">
+                <img src="{{ 's8Plus_section2-icon-item-1-light.png' |  asset_img_url: 'master'  }}" alt="">
+                <div>
+                  <p class="s8Plus_title">{{ 's8Plus.section-second.item1.title' | t }}</p>
+                  <p class="s8Plus_desc s8Plus_flex s8Plus_align-center">{{ 's8Plus.section-second.item1.desc' | t }}
+                    <img src="{{ 's8Plus_section-2-mouse-icon.png' |  asset_img_url: 'master'  }}" alt="">
+                  </p>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="s8Plus_item s8Plus_item2">
+            <a href="#mop">
+              <img src="{{ 's8Plus_section-2-item-2-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+              <div class="s8Plus_icon">
+                <img src="{{ 's8Plus_section2-icon-item-2-light.png' |  asset_img_url: 'master'  }}" alt="">
+                <div>
+                  <p class="s8Plus_title">{{ 's8Plus.section-second.item2.title' | t }}</p>
+                  <p class="s8Plus_desc s8Plus_flex s8Plus_align-center">{{ 's8Plus.section-second.item2.desc' | t }}
+                    <img src="{{ 's8Plus_section-2-mouse-icon.png' |  asset_img_url: 'master'  }}" alt="">
+                  </p>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="s8Plus_item s8Plus_item3">
+            <a href="#lds">
+              <img src="{{ 's8Plus_section-2-item-3-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+              <div class="s8Plus_icon">
+                <img src="{{ 's8Plus_section2-icon-item-3-light.png' |  asset_img_url: 'master'  }}" alt="">
+                <div>
+                  <p class="s8Plus_title">{{ 's8Plus.section-second.item3.title' | t }}</p>
+                  <p class="s8Plus_desc s8Plus_flex s8Plus_align-center">{{ 's8Plus.section-second.item3.desc' | t }}
+                    <img src="{{ 's8Plus_section-2-mouse-icon.png' |  asset_img_url: 'master'  }}" alt="">
+                  </p>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="s8Plus_item s8Plus_item4">
+            <a href="#app">
+              <img src="{{ 's8Plus_section-2-item-4-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+              <div class="s8Plus_icon">
+                <img src="{{ 's8Plus_section2-icon-item-4-light.png' |  asset_img_url: 'master'  }}" alt="">
+                <div>
+                  <p class="s8Plus_title">{{ 's8Plus.section-second.item4.title' | t }}</p>
+                  <p class="s8Plus_desc s8Plus_flex s8Plus_align-center">{{ 's8Plus.section-second.item4.desc' | t }}
+                    <img src="{{ 's8Plus_section-2-mouse-icon.png' |  asset_img_url: 'master'  }}" alt="">
+                  </p>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="s8Plus_item s8Plus_item5">
+            <a href="#machine">
+              <img src="{{ 's8Plus_section-2-item-5-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100 s8Plus_EQ-MOB">
+              <div class="s8Plus_icon">
+                <img src="{{ 's8Plus_section2-icon-item-5-light.png' |  asset_img_url: 'master'  }}" alt="">
+                <div>
+                  <p class="s8Plus_title">{{ 's8Plus.section-second.item5.title' | t }}</p>
+                  <p class="s8Plus_desc s8Plus_flex s8Plus_align-center">{{ 's8Plus.section-second.item5.desc' | t }}
+                    <img src="{{ 's8Plus_section-2-mouse-icon.png' |  asset_img_url: 'master'  }}" alt="">
+                  </p>
+                </div>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div id="ae-wrapper" class="s8Plus_s8Plus-container">
+    <div class="s8Plus_ae-nav-container">
+      <div id="ae-nav" class="s8Plus_ae-h6">
+        <a href="#" data-id="1" class="s8Plus_ae-active s8Plus_ae-common">
+          <svg>
+            <circle cx="9" cy="9" r="8" /></svg>
+          <span data-datalayer="{{ 's8Plus.ae-nav.nav1' | t }}">{{ 's8Plus.ae-nav.nav1' | t }}</span>
+        </a>
+        <a href="#" data-id="2" class="s8Plus_ae-common">
+          <svg>
+            <circle cx="9" cy="9" r="8" /></svg>
+          <span data-datalayer="{{ 's8Plus.ae-nav.nav2' | t }}">{{ 's8Plus.ae-nav.nav2' | t }}</span>
+        </a>
+        <a href="#" data-id="3" class="s8Plus_ae-common">
+          <svg>
+            <circle cx="9" cy="9" r="8" /></svg>
+          <span data-datalayer="{{ 's8Plus.ae-nav.nav3' | t }}">{{ 's8Plus.ae-nav.nav3' | t }}</span>
+        </a>
+        <a href="#" data-id="4" class="s8Plus_ae-common">
+          <svg>
+            <circle cx="9" cy="9" r="8" /></svg>
+          <span data-datalayer="{{ 's8Plus.ae-nav.nav4' | t }}">{{ 's8Plus.ae-nav.nav4' | t }}</span>
+        </a>
+        <a href="#" data-id="5" class="s8Plus_ae-common">
+          <svg>
+            <circle cx="9" cy="9" r="8" /></svg>
+          <span data-datalayer="{{ 's8Plus.ae-nav.nav5' | t }}">{{ 's8Plus.ae-nav.nav5' | t }}</span>
+        </a>
+      </div>
+      <div id="ae-design" class="s8Plus_ae-section" data-id="1">
+        <section data-section="3" class="s8Plus_section s8Plus_section-third">
+          <div class="s8Plus_sticky-box">
+            <div class="s8Plus_flex s8Plus_flex-column s8Plus_justify-center s8Plus_align-center s8Plus_text-area">
+              <div class="s8Plus_text-center s8Plus_p-subtitle s8Plus_align-center s8Plus_flex">
+                <img src="{{ 's8Plus_section-4-title-icon.png' |  asset_img_url: 'master'  }}" alt="" style="height: 40px;margin-right: 20px">
+                {{ 's8Plus.section-forth.title_html' | t }}
+              </div>
+              <div class="s8Plus_text-center s8Plus_p-title">
+                {{ 's8Plus.section-forth.subtitle' | t }}
+              </div>
+              <div class="s8Plus_text-center s8Plus_p-desc">
+                {{ 's8Plus.section-forth.text_desc_html' | t }}
+              </div>
+            </div>
+            <div class="s8Plus_assets_container">
+              <div class="s8Plus_brush-sport">
+                <img src="{{ 's8Plus_red-brush.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_brush s8Plus_w-100">
+                <img src="{{ 's8Plus_grey-brush.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_brush s8Plus_grey-brush s8Plus_w-100">
+                <div class="s8Plus_fade-icon">
+                  <img src="{{ 's8Plus_section-3-arrow-icon.png' |  asset_img_url: 'master'  }}" alt="">
+<!--                  <img src="{{ 's8Plus_section-3-arrow-icon-bottom.png' |  asset_img_url: 'master'  }}" alt="">-->
+                </div>
+              </div>
+              <div class="s8Plus_video_area s8Plus_EQ-PC">
+                <video class="s8Plus_video s8Plus_w-100" preload muted webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page">
+                  <source src="{{ 's8Plus_section-3.mp4' |  asset_url  }}" type="video/mp4"/>
+                </video>
+              </div>
+              <div class="s8Plus_video_area s8Plus_EQ-MOB">
+                <video class="s8Plus_video s8Plus_w-100" preload muted webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page">
+                  <source src="{{ 's8Plus_section-3-mob.mp4' |  asset_url  }}" type="video/mp4"/>
+                </video>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="mop" class="s8Plus_ae-section" data-id="2">
+        <section data-section="5" class="s8Plus_section s8Plus_specialSec s8Plus_section-fifth">
+          <div class="s8Plus_sticky-box">
+            <div class="s8Plus_flex s8Plus_flex-column s8Plus_justify-center s8Plus_align-center s8Plus_text-area">
+              <div class="s8Plus_text-center s8Plus_p-title">
+                {{ 's8Plus.section-fifth.title' | t }}
+              </div>
+              <div class="s8Plus_text-center s8Plus_p-desc">
+                {{ 's8Plus.section-fifth.desc_html' | t }}
+              </div>
+            </div>
+            <div class="s8Plus_video_area s8Plus_text-center s8Plus_EQ-PC">
+              <video class="s8Plus_video1 s8Plus_w-80" preload muted webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page">
+                <source src="{{ 's8Plus_section-5-video.mp4' |  asset_url  }}" type="video/mp4"/>
+              </video>
+              <img class="s8Plus_fade-label" src="{{ 's8Plus_section-5-video-icon.png' |  asset_img_url: 'master'  }}" alt="">
+            </div>
+            <div class="s8Plus_video_area">
+              <canvas id="fiveQue"></canvas>
+            </div>
+          </div>
+          <section data-section="7" class="s8Plus_section s8Plus_specialSec s8Plus_section-seventh">
+            <div class="s8Plus_sticky-box">
+              <img src="//cdn.shopifycdn.net/s/files/1/0082/3666/2902/products/Levelupyourcarpetcleaning-1920_600.jpg" alt="" class="s8Plus_EQ-PC s8Plus_w-100">
+              <img src="{{ 's8Plus_section-6-bg_mob.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_EQ-MOB s8Plus_w-100">
+              <div class="s8Plus_flex s8Plus_flex-column s8Plus_pb-100 s8Plus_text-area">
+                <div class="s8Plus_text-left s8Plus_p-title">
+                  {{ 's8Plus.section-seventh.title' | t }}
+                </div>
+                <div class="s8Plus_text-left s8Plus_p-desc">
+                  <p>{{ 's8Plus.section-seventh.desc_html' | t }}
+                    <span class="s8Plus_sign-target"><b>{{ 's8Plus.section-seventh.target_text' | t }}</b></span>
+                  </p>
+                  <p>{{ 's8Plus.section-seventh.desc_html1' | t }}</p>
+                </div>
+                <div class="s8Plus_flex s8Plus_align-end s8Plus_justify-between s8Plus_desc">
+                  <div class="s8Plus_left">
+                    <div class="s8Plus_number s8Plus_flex s8Plus_align-center">
+                      {{ 's8Plus.section-seventh.number' | t }}
+                      <span class="s8Plus_arrow"></span>
+                    </div>
+                    <div class="s8Plus_text">
+                      {{ 's8Plus.section-seventh.number_desc_html' | t }}
+                    </div>
+                  </div>
+                   {% if section.settings.isShowVacuum %}
+                  <div class="s8Plus_vacuum s8Plus_mob-show-vacuum">
+                    <div class="s8Plus_vacuum-icon">
+                      <svg viewBox="0 0 36 24"  fill="none"  xmlns="http://www.w3.org/2000/svg">
+                        <g id="icon" clip-path="url(#clip0_3604_18)">
+                            <path id="Vector"
+                                d="M23.9281 20.0635C23.9281 13.8155 28.9461 8.76223 35.1506 8.76223C35.5708 8.76223 35.9663 8.78712 36.3618 8.83691V2.83777C36.3618 1.26953 35.1011 0 33.5438 0H2.81798C1.26067 0 0 1.26953 0 2.83777V3.33562H1.26067C1.65618 3.33562 1.95281 3.65923 1.95281 4.03262C1.95281 4.40601 1.63146 4.72961 1.26067 4.72961H0V7.39313H1.26067C1.65618 7.39313 1.95281 7.71674 1.95281 8.09013C1.95281 8.46352 1.63146 8.78712 1.26067 8.78712H0V11.4506H1.26067C1.65618 11.4506 1.95281 11.7742 1.95281 12.1476C1.95281 12.521 1.63146 12.8446 1.26067 12.8446H0V15.5082H1.26067C1.65618 15.5082 1.95281 15.8318 1.95281 16.2052C1.95281 16.5785 1.63146 16.9021 1.26067 16.9021H0V19.5657H1.26067C1.65618 19.5657 1.95281 19.8893 1.95281 20.2627C1.95281 20.6361 1.63146 20.9597 1.26067 20.9597H0V21.4575C0 23.0258 1.26067 24.2953 2.81798 24.2953H24.7685C24.2247 23.0258 23.9281 21.582 23.9281 20.0635Z"
+                                fill="url(#paint0_linear_3604_18)" />
+                            <path id="Vector 118" d="M7 4H30" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                            <path id="Vector 119" d="M7 8H22" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                            <path id="Vector 120" d="M7 12H21" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                            <path id="Vector 121" d="M7 16H20" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                            <path id="Vector 122" d="M7 20H19" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                            <path id="Vector_2"
+                                d="M35.1506 28.9755C40.038 28.9755 44 24.9857 44 20.0639C44 15.1422 40.038 11.1523 35.1506 11.1523C30.2631 11.1523 26.3011 15.1422 26.3011 20.0639C26.3011 24.9857 30.2631 28.9755 35.1506 28.9755Z"
+                                fill="url(#paint1_linear_3604_18)" />
+                            <g id="Group">
+                                <path id="Vector_3"
+                                    d="M36.1006 21.2815L37.6826 21.8541C37.7567 21.879 37.7567 22.0283 37.6826 22.0532L36.1006 22.6258C35.0624 22.9991 34.2713 23.8953 33.95 25.0403L33.4556 26.8326C33.4309 26.9322 33.3073 26.9322 33.2826 26.8326L32.7882 25.0403C32.4669 23.8953 31.6511 22.9742 30.6376 22.6258L29.0556 22.0532C28.9815 22.0283 28.9815 21.879 29.0556 21.8541L30.6376 21.2815C31.6758 20.9082 32.4669 20.012 32.7882 18.867L33.2826 17.0747C33.3073 16.9751 33.4309 16.9751 33.4556 17.0747L33.95 18.867C34.2713 20.012 35.0871 20.933 36.1006 21.2815Z"
+                                    fill="white" />
+                            </g>
+                            <g id="Group_2">
+                                <path id="Vector_4"
+                                    d="M40.2785 16.5942L41.2339 16.9378C41.268 16.9722 41.268 17.0409 41.2339 17.0409L40.2785 17.3845C39.6643 17.5906 39.1525 18.1404 38.9819 18.862L38.6748 19.9271C38.6748 19.9959 38.5725 19.9959 38.5725 19.9271L38.2654 18.862C38.0606 18.1748 37.583 17.625 36.9688 17.3845L36.0134 17.0409C35.9793 17.0065 35.9793 16.9378 36.0134 16.9378L36.9688 16.5942C37.583 16.388 38.0948 15.8383 38.2654 15.1167L38.5725 14.0515C38.5725 13.9828 38.6748 13.9828 38.6748 14.0515L38.9819 15.1167C39.1525 15.8383 39.6643 16.388 40.2785 16.5942Z"
+                                    fill="white" />
+                            </g>
+                        </g>
+                        <defs>
+                            <linearGradient id="paint0_linear_3604_18" x1="18.1809" y1="0" x2="18.1809" y2="24.2953"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#A6A6A6" />
+                                <stop offset="1" stop-color="#8C8C8C" />
+                            </linearGradient>
+                            <linearGradient id="paint1_linear_3604_18" x1="35.1506" y1="11.1523" x2="35.1506" y2="28.9755"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FF1313" />
+                                <stop offset="1" stop-color="#9B0808" />
+                            </linearGradient>
+                            <clipPath id="clip0_3604_18">
+                                <rect width="36" height="24" fill="white" />
+                            </clipPath>
+                        </defs>
+                      </svg>
+                    </div>
+                    <div class="s8Plus_vacuum_text">{{ 's8Plus.section-seventh.vacuum_text' | t }}</div>
+                  </div>
+                {% endif %}
+                  <div class="s8Plus_right">
+                    <span class="s8Plus_text s8Plus_EQ-PC">{{ 's8Plus.section-seventh.button_text_PC' | t }}</span>
+                    <span class="s8Plus_text s8Plus_EQ-MOB">{{ 's8Plus.section-seventh.button_text_MOB_html' | t }}</span>
+                    <div class="s8Plus_check-btn s8Plus_handle-btn" data-handle="layer">
+                      <img src="{{ 's8Plus_section-7-check-btn-icon.png' |  asset_img_url: 'master'  }}" alt="">
+                    </div>
+                  </div>
+                </div>
+                   {% if section.settings.isShowVacuum %}
+                <div class="s8Plus_vacuum s8Plus_pc-show-vacuum">
+                  <div class="s8Plus_vacuum-icon">
+                    <svg viewBox="0 0 44 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g id="icon" clip-path="url(#clip0_3604_18)">
+                          <path id="Vector"
+                              d="M23.9281 20.0635C23.9281 13.8155 28.9461 8.76223 35.1506 8.76223C35.5708 8.76223 35.9663 8.78712 36.3618 8.83691V2.83777C36.3618 1.26953 35.1011 0 33.5438 0H2.81798C1.26067 0 0 1.26953 0 2.83777V3.33562H1.26067C1.65618 3.33562 1.95281 3.65923 1.95281 4.03262C1.95281 4.40601 1.63146 4.72961 1.26067 4.72961H0V7.39313H1.26067C1.65618 7.39313 1.95281 7.71674 1.95281 8.09013C1.95281 8.46352 1.63146 8.78712 1.26067 8.78712H0V11.4506H1.26067C1.65618 11.4506 1.95281 11.7742 1.95281 12.1476C1.95281 12.521 1.63146 12.8446 1.26067 12.8446H0V15.5082H1.26067C1.65618 15.5082 1.95281 15.8318 1.95281 16.2052C1.95281 16.5785 1.63146 16.9021 1.26067 16.9021H0V19.5657H1.26067C1.65618 19.5657 1.95281 19.8893 1.95281 20.2627C1.95281 20.6361 1.63146 20.9597 1.26067 20.9597H0V21.4575C0 23.0258 1.26067 24.2953 2.81798 24.2953H24.7685C24.2247 23.0258 23.9281 21.582 23.9281 20.0635Z"
+                              fill="url(#paint0_linear_3604_18)" />
+                          <path id="Vector 118" d="M7 4H30" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                          <path id="Vector 119" d="M7 8H22" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                          <path id="Vector 120" d="M7 12H21" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                          <path id="Vector 121" d="M7 16H20" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                          <path id="Vector 122" d="M7 20H19" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                          <path id="Vector_2"
+                              d="M35.1506 28.9755C40.038 28.9755 44 24.9857 44 20.0639C44 15.1422 40.038 11.1523 35.1506 11.1523C30.2631 11.1523 26.3011 15.1422 26.3011 20.0639C26.3011 24.9857 30.2631 28.9755 35.1506 28.9755Z"
+                              fill="url(#paint1_linear_3604_18)" />
+                          <g id="Group">
+                              <path id="Vector_3"
+                                  d="M36.1006 21.2815L37.6826 21.8541C37.7567 21.879 37.7567 22.0283 37.6826 22.0532L36.1006 22.6258C35.0624 22.9991 34.2713 23.8953 33.95 25.0403L33.4556 26.8326C33.4309 26.9322 33.3073 26.9322 33.2826 26.8326L32.7882 25.0403C32.4669 23.8953 31.6511 22.9742 30.6376 22.6258L29.0556 22.0532C28.9815 22.0283 28.9815 21.879 29.0556 21.8541L30.6376 21.2815C31.6758 20.9082 32.4669 20.012 32.7882 18.867L33.2826 17.0747C33.3073 16.9751 33.4309 16.9751 33.4556 17.0747L33.95 18.867C34.2713 20.012 35.0871 20.933 36.1006 21.2815Z"
+                                  fill="white" />
+                          </g>
+                          <g id="Group_2">
+                              <path id="Vector_4"
+                                  d="M40.2785 16.5942L41.2339 16.9378C41.268 16.9722 41.268 17.0409 41.2339 17.0409L40.2785 17.3845C39.6643 17.5906 39.1525 18.1404 38.9819 18.862L38.6748 19.9271C38.6748 19.9959 38.5725 19.9959 38.5725 19.9271L38.2654 18.862C38.0606 18.1748 37.583 17.625 36.9688 17.3845L36.0134 17.0409C35.9793 17.0065 35.9793 16.9378 36.0134 16.9378L36.9688 16.5942C37.583 16.388 38.0948 15.8383 38.2654 15.1167L38.5725 14.0515C38.5725 13.9828 38.6748 13.9828 38.6748 14.0515L38.9819 15.1167C39.1525 15.8383 39.6643 16.388 40.2785 16.5942Z"
+                                  fill="white" />
+                          </g>
+                      </g>
+                      <defs>
+                          <linearGradient id="paint0_linear_3604_18" x1="18.1809" y1="0" x2="18.1809" y2="24.2953"
+                              gradientUnits="userSpaceOnUse">
+                              <stop stop-color="#A6A6A6" />
+                              <stop offset="1" stop-color="#8C8C8C" />
+                          </linearGradient>
+                          <linearGradient id="paint1_linear_3604_18" x1="35.1506" y1="11.1523" x2="35.1506" y2="28.9755"
+                              gradientUnits="userSpaceOnUse">
+                              <stop stop-color="#FF1313" />
+                              <stop offset="1" stop-color="#9B0808" />
+                          </linearGradient>
+                          <clipPath id="clip0_3604_18">
+                              <rect width="44" height="29" fill="white" />
+                          </clipPath>
+                      </defs>
+                    </svg>
+                  </div>
+                  <div class="s8Plus_vacuum_text">{{ 's8Plus.section-seventh.vacuum_text' | t }}</div>
+                </div>
+              {% endif %}
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="s8Plus_overflowLayer">
+          <div class="s8Plus_video_area">
+            <div class="s8Plus_title">
+              {{ 's8Plus.section-seventh.sub_title' | t }}
+            </div>
+            <div class="swiper s8Plus_img-list s8Plus_EQ-PC" id="swiper">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide s8Plus_item s8Plus_flex s8Plus_align-center">
+                  <div class="s8Plus_img-desc">
+                    <p class="s8Plus_title">
+                      {{ 's8Plus.section-seventh.card1.title' | t }}
+                    </p>
+                    <p class="s8Plus_content">
+                      {{ 's8Plus.section-seventh.card1.desc' | t }}
+                    </p>
+                  </div>
+                  <img src="{{ 's8Plus_swiper-img-1.jpg' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="swiper-slide s8Plus_item s8Plus_flex s8Plus_align-center">
+                  <div class="s8Plus_img-desc">
+                    <p class="s8Plus_title">
+                      {{ 's8Plus.section-seventh.card2.title' | t }}
+                    </p>
+                    <p class="s8Plus_content">
+                      {{ 's8Plus.section-seventh.card2.desc_html' | t }}
+                    </p>
+                  </div>
+                  <img src="{{ 's8Plus_swiper-img-2.jpg' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="swiper-slide s8Plus_item s8Plus_flex s8Plus_align-center">
+                  <div class="s8Plus_img-desc">
+                    <p class="s8Plus_title">
+                      {{ 's8Plus.section-seventh.card3.title' | t }}
+                    </p>
+                    <p class="s8Plus_content">
+                      {{ 's8Plus.section-seventh.card3.desc_html' | t }}
+                    </p>
+                  </div>
+                  <img src="{{ 's8Plus_swiper-img-3.jpg' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+              </div>
+              <div class="s8Plus_page s8Plus_flex s8Plus_align-center">
+                <div class="s8Plus_close-btn s8Plus_handle-btn" data-handle="closeLayer"></div>
+                <div class="s8Plus_progress">
+                  <div class="s8Plus_status"></div>
+                </div>
+              </div>
+            </div>
+            <div class="s8Plus_img-list s8Plus_EQ-MOB">
+              <ul>
+                <li>
+                  <div class="s8Plus_img-desc">
+                    <p class="s8Plus_title">
+                      {{ 's8Plus.section-seventh.card1.title' | t }}
+                    </p>
+                    <p class="s8Plus_content">
+                      {{ 's8Plus.section-seventh.card1.desc' | t }}
+                    </p>
+                  </div>
+                  <img src="{{ 's8Plus_swiper-img-1-mob.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+                </li>
+                <li>
+                  <div class="s8Plus_img-desc">
+                    <p class="s8Plus_title">
+                      {{ 's8Plus.section-seventh.card2.title' | t }}
+                    </p>
+                    <p class="s8Plus_content">
+                      {{ 's8Plus.section-seventh.card2.desc_html' | t }}
+                    </p>
+                  </div>
+                  <img src="{{ 's8Plus_swiper-img-2-mob.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+                </li>
+                <li>
+                  <div class="s8Plus_img-desc">
+                    <p class="s8Plus_title">
+                      {{ 's8Plus.section-seventh.card3.title' | t }}
+                    </p>
+                    <p class="s8Plus_content">
+                      {{ 's8Plus.section-seventh.card3.desc_html' | t }}
+                    </p>
+                  </div>
+                  <img src="{{ 's8Plus_swiper-img-3-mob.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+                </li>
+              </ul>
+              <div class="s8Plus_page s8Plus_flex s8Plus_align-center">
+                <div class="s8Plus_close-btn s8Plus_handle-btn" data-handle="closeLayer"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-section="8" class="s8Plus_section s8Plus_specialSec s8Plus_section-eighth">
+          <div class="s8Plus_sticky-box s8Plus_EQ-PC">
+            <div class="s8Plus_flex s8Plus_flex-column s8Plus_justify-center s8Plus_align-center s8Plus_pt-40 s8Plus_text-area">
+            <div class="s8Plus_text-center s8Plus_p-subtitle s8Plus_align-center s8Plus_flex">
+              <svg width="108" height="92" viewBox="0 0 108 92" style="height:70px" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path opacity="0.5" fill-rule="evenodd" clip-rule="evenodd" d="M30.6072 59.3822C30.6075 59.3824 30.6077 59.3827 30.608 59.383C40.1054 68.8804 59.4643 67.8817 70.7239 56.6221C81.9836 45.3624 80.8801 28.1057 71.3827 18.6083C71.3824 18.608 71.3822 18.6077 71.3819 18.6075L30.6072 59.3822Z" fill="url(#paint0_linear_1919_729)"/>
+                <g filter="url(#filter0_b_1919_729)">
+                  <rect x="35.8068" y="44.1523" width="28.8321" height="14.8114" rx="4" transform="rotate(-45 35.8068 44.1523)" fill="url(#paint1_linear_1919_729)" fill-opacity="0.7"/>
+                </g>
+                <path d="M28.5831 66.7998C25.3047 66.7998 22.6471 64.1422 22.6471 60.8638" stroke="url(#paint2_linear_1919_729)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M28.5833 73.584C21.5583 73.584 15.8633 67.889 15.8633 60.864" stroke="url(#paint3_linear_1919_729)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M78.7994 18.5815C78.7994 15.3031 76.1417 12.6455 72.8634 12.6455" stroke="url(#paint4_linear_1919_729)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M85.5836 18.5823C85.5836 11.5573 79.8886 5.8623 72.8636 5.8623" stroke="url(#paint5_linear_1919_729)" stroke-width="3" stroke-linecap="round"/>
+                <defs>
+                  <filter id="filter0_b_1919_729" x="33.4636" y="21.4219" width="35.5468" height="35.5469" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                    <feGaussianBlur in="BackgroundImageFix" stdDeviation="2"/>
+                    <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1919_729"/>
+                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1919_729" result="shape"/>
+                  </filter>
+                  <linearGradient id="paint0_linear_1919_729" x1="30.6072" y1="18.6075" x2="90.0602" y2="78.0605" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A6A6A6"/>
+                    <stop offset="1" stop-color="#8C8C8C"/>
+                  </linearGradient>
+                  <linearGradient id="paint1_linear_1919_729" x1="50.2228" y1="44.1523" x2="50.2228" y2="58.9637" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF1313"/>
+                    <stop offset="1" stop-color="#9B0808" stop-opacity="0.2"/>
+                  </linearGradient>
+                  <linearGradient id="paint2_linear_1919_729" x1="22.6471" y1="63.8318" x2="28.5831" y2="63.8318" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A6A6A6"/>
+                    <stop offset="1" stop-color="#8C8C8C"/>
+                  </linearGradient>
+                  <linearGradient id="paint3_linear_1919_729" x1="15.8633" y1="67.224" x2="28.5833" y2="67.224" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A6A6A6"/>
+                    <stop offset="1" stop-color="#8C8C8C"/>
+                  </linearGradient>
+                  <linearGradient id="paint4_linear_1919_729" x1="75.8314" y1="12.6455" x2="75.8314" y2="18.5815" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A6A6A6"/>
+                    <stop offset="1" stop-color="#8C8C8C"/>
+                  </linearGradient>
+                  <linearGradient id="paint5_linear_1919_729" x1="79.2236" y1="5.8623" x2="79.2236" y2="18.5823" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A6A6A6"/>
+                    <stop offset="1" stop-color="#8C8C8C"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              {{ 's8Plus.section-eighth.titledesc' | t }}
+            </div>
+            <div class="s8Plus_p-title">
+              {{ 's8Plus.section-eighth.title_html' | t }}
+            </div>
+            <div class="s8Plus_p-titledesc s8Plus_flex s8Plus_align-center s8Plus_justify-between">
+              <p>{{ 's8Plus.section-eighth.desc' | t }}</p>
+              <div class="s8Plus_btn">
+                <span class="s8Plus_text s8Plus_EQ-PC">{{ 's8Plus.section-eighth.btn' | t }}</span>
+                <span class="s8Plus_text s8Plus_EQ-MOB">{{ 's8Plus.section-eighth.btn' | t }}</span>
+                <div class="s8Plus_check-btn s8Plus_handle-btn s8Plus_learnMore">
+                  <img src="{{ 's8Plus_section-7-check-btn-icon.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+            <div class="s8Plus_img-list">
+              <div class="s8Plus_flex">
+                <div class="s8Plus_left">
+                  <div class="s8Plus_img-body">
+                    <video class="s8Plus_video1 s8Plus_w-100" preload muted webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page">
+                      <source src="{{ 's8Plus_section-7-item-1.mp4' |  asset_url  }}" type="video/mp4"/>
+                    </video>
+                    <span class="s8Plus_flex s8Plus_align-start">
+                      {{ 's8Plus.section-eighth.img1desc_html' | t  }}
+                    </span>
+                  </div>
+                </div>
+                <div class="s8Plus_right">
+                  <div class="s8Plus_img-body s8Plus_label1">
+                    <video class="s8Plus_video2 s8Plus_w-100" preload muted webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page">
+                      <source src="{{ 's8Plus_section-7-item-2.mp4' |  asset_url  }}" type="video/mp4"/>
+                    </video>
+                    <span class="s8Plus_flex">
+                      {{ 's8Plus.section-eighth.img2desc_html' | t  }}
+                    </span>
+                  </div>
+                  <div class="s8Plus_img-body s8Plus_label2">
+                    <video class="s8Plus_video3 s8Plus_w-100" preload muted webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page">
+                      <source src="{{ 's8Plus_section-7-item-3.mp4' |  asset_url  }}" type="video/mp4"/>
+                    </video>
+                    <span class="s8Plus_flex s8Plus_align-baseline">
+                      {{ 's8Plus.section-eighth.img3desc_html' | t  }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s8Plus_text-body">
+                <div class="s8Plus_target-label">
+                  <div class="s8Plus_item s8Plus_item1">{{ 's8Plus.section-eighth.item1_html' | t }}</div>
+                  <div class="s8Plus_item s8Plus_item2">{{ 's8Plus.section-eighth.item2_html' | t }}</div>
+                  <div class="s8Plus_item s8Plus_item3">{{ 's8Plus.section-eighth.item3_html' | t }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="s8Plus_EQ-MOB s8Plus_flex s8Plus_flex-column s8Plus_justify-center s8Plus_align-center s8Plus_pt-40 s8Plus_text-area">
+            <div class="s8Plus_text-center s8Plus_p-subtitle s8Plus_align-center s8Plus_flex">
+              {{ 's8Plus.section-eighth.titledesc' | t }}
+            </div>
+            <div class="s8Plus_p-title">
+              {{ 's8Plus.section-eighth.title_html' | t }}
+            </div>
+            <div class="s8Plus_p-titledesc s8Plus_flex s8Plus_align-center s8Plus_justify-between">
+              <p>{{ 's8Plus.section-eighth.desc' | t }}</p>
+              <div class="s8Plus_btn">
+                <span class="s8Plus_text s8Plus_EQ-PC">{{ 's8Plus.section-eighth.btn' | t }}</span>
+                <span class="s8Plus_text s8Plus_EQ-MOB">{{ 's8Plus.section-eighth.btn' | t }}</span>
+                <div class="s8Plus_check-btn s8Plus_handle-btn s8Plus_learnMore">
+                  <img src="{{ 's8Plus_section-7-check-btn-icon.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="s8Plus_EQ-MOB">
+            <div class="s8Plus_img-list">
+              <div class="s8Plus_flex">
+                <div class="s8Plus_img-body">
+                  <video class="s8Plus_video2 s8Plus_w-100" preload muted webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page">
+                    <source src="{{ 's8Plus_section-7-item-1.mp4' |  asset_url  }}" type="video/mp4"/>
+                  </video>
+                  <div class="s8Plus_item s8Plus_text-center">{{ 's8Plus.section-eighth.item1_html' | t }}</div>
+                </div>
+                <div class="s8Plus_img-body">
+                  <video class="s8Plus_video3 s8Plus_w-100" preload muted webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page">
+                    <source src="{{ 's8Plus_section-7-item-2.mp4' |  asset_url  }}" type="video/mp4"/>
+                  </video>
+                  <div class="s8Plus_item s8Plus_text-center">{{ 's8Plus.section-eighth.item2_html' | t }}</div>
+                </div>
+                <div class="s8Plus_img-body">
+                  <video class="s8Plus_video1 s8Plus_w-100" preload muted webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page">
+                    <source src="{{ 's8Plus_section-7-item-3.mp4' |  asset_url  }}" type="video/mp4"/>
+                  </video>
+                  <div class="s8Plus_item s8Plus_text-center">{{ 's8Plus.section-eighth.item3_html' | t }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="lds" class="s8Plus_ae-section" data-id="3">
+        <section data-section="9" class="s8Plus_section s8Plus_specialSec s8Plus_section-ninth">
+          <div class="s8Plus_sticky-box">
+            <div class="s8Plus_flex s8Plus_flex-column s8Plus_justify-center s8Plus_align-center s8Plus_text-area s8Plus_pb-40">
+              <div class="s8Plus_text-center s8Plus_p-subtitle s8Plus_align-center s8Plus_flex s8Plus_w-100 s8Plus_justify-center">
+                <img class="s8Plus_EQ-PC" src="{{ 's8Plus_section-9-title-icon.png' |  asset_img_url: 'master'  }}" alt="" style="height: 40px;margin-right: 20px">
+                {{ 's8Plus.section-ninth.titledesc' | t }}
+              </div>
+              <div class="s8Plus_p-title">
+                {{ 's8Plus.section-ninth.title' | t }}
+              </div>
+              <div class="s8Plus_p-titledesc s8Plus_text-center">
+                {{ 's8Plus.section-ninth.desc' | t }}
+              </div>
+            </div>
+            <div class="s8Plus_img-area">
+              <div class="s8Plus_change-btn s8Plus_flex s8Plus_align-center s8Plus_justify-center s8Plus_EQ-PC">
+                <span class="s8Plus_day s8Plus_status s8Plus_active">{{ 's8Plus.section-ninth.text1' | t }}</span>
+                <div class="s8Plus_button">
+                  <span class="s8Plus_circle">
+                    <img src="{{ 's8Plus_section-9-night-icon.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+                  </span>
+                </div>
+                <span class="s8Plus_night s8Plus_status">{{ 's8Plus.section-ninth.text2' | t }}</span>
+              </div>
+              <div class="s8Plus_change-btn s8Plus_flex s8Plus_align-center s8Plus_justify-center s8Plus_EQ-MOB">
+                <div class="s8Plus_button s8Plus_mobile">
+                  <span class="s8Plus_circle">
+                    <img src="{{ 's8Plus_section-9-night-icon.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+                  </span>
+                </div>
+              </div>
+              <div class="s8Plus_imgs s8Plus_flex s8Plus_align-start">
+                <div class="s8Plus_status-img s8Plus_day">
+                  <img src="{{ 's8Plus_section-9-status-bg-1.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_EQ-PC s8Plus_w-100">
+                  <img src="{{ 's8Plus_section-9-status-bg-1-mob.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_EQ-MOB s8Plus_w-100">
+                </div>
+                <div class="s8Plus_status-img s8Plus_night s8Plus_dim">
+                  <img src="{{ 's8Plus_section-9-status-bg-2.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_EQ-PC s8Plus_w-100">
+                  <img src="{{ 's8Plus_section-9-status-bg-2-mob.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_EQ-MOB s8Plus_w-100">
+                </div>
+              </div>
+              <div class="s8Plus_tips">{{ 's8Plus.section-ninth.tips' | t }}</div>
+            </div>
+          </div>
+        </section>
+        <section data-section="12" class="s8Plus_section s8Plus_specialSec s8Plus_section-twelve">
+          <div class="s8Plus_sticky-box">
+            <div class="s8Plus_auth-logo s8Plus_flex s8Plus_align-center">
+              <img src="{{ 's8Plus_section-12-auth-logo.png' |  asset_img_url: 'master' }}" alt="">
+              <img src="{{ 's8Plus_section-12-auth-logo-1.png' |  asset_img_url: 'master' }}" alt="">
+            </div>
+            <canvas id="twelveQue"></canvas>
+          </div>
+        </section>
+        <section data-section="10" class="s8Plus_section s8Plus_section-tenth">
+          <div class="s8Plus_sticky-box">
+            <div class="s8Plus_title s8Plus_flex s8Plus_align-center s8Plus_EQ-PC">{{ 's8Plus.section-tenth.subtitle_html' | t}}</div>
+            <div class="s8Plus_top-intro s8Plus_EQ-MOB s8Plus_text-center">
+              <img src="{{ 's8Plus_section-10-title-img.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-80">
+            </div>
+            <div class="s8Plus_canvas-content">
+              <div class="s8Plus_items-label s8Plus_EQ-PC-FL">
+                <span class="s8Plus_one">{{ 's8Plus.section-tenth.item1' | t}}</span>
+                <span class="s8Plus_two">{{ 's8Plus.section-tenth.item2' | t}}</span>
+              </div>
+              <canvas id="tenthQue"></canvas>
+            </div>
+          </div>
+          <section data-section="11" class="s8Plus_section s8Plus_section-eleven">
+            <div class="s8Plus_sticky-box">
+              <div class="s8Plus_bg s8Plus_w-100">
+                <img src="{{ 's8Plus_section-11-bg.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_EQ-PC">
+                <img src="{{ 's8Plus_section-11-bg-top.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_fadeImg s8Plus_EQ-PC">
+                <img src="{{ 's8Plus_section-11-bg-mob.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_EQ-MOB">
+                <img src="{{ 's8Plus_section-11-bg-mob-top.jpg' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_fadeImg s8Plus_EQ-MOB">
+              </div>
+              <div class="s8Plus_slide-label s8Plus_flex s8Plus_flex-column s8Plus_justify-center s8Plus_EQ-PC-FL">
+                <div class="s8Plus_p-subtitle s8Plus_text-right s8Plus_flex s8Plus_align-center">
+                  <svg width="70" height="63" viewBox="0 0 70 63" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle opacity="0.3" cx="31.0541" cy="31.0541" r="31.0541" fill="url(#paint0_linear_1919_758)"/>
+                    <circle opacity="0.3" cx="31.054" cy="31.0545" r="22.3201" fill="url(#paint1_linear_1919_758)"/>
+                    <circle cx="31.054" cy="31.0543" r="8.73395" fill="url(#paint2_linear_1919_758)"/>
+                    <g filter="url(#filter0_b_1919_758)">
+                      <path d="M58.7115 3.88281L31.054 31.5403L58.7115 58.7126C62.4315 55.3161 69.8716 45.1265 69.8716 31.5403C69.8716 17.9542 62.4315 7.44109 58.7115 3.88281Z" fill="url(#paint3_linear_1919_758)" fill-opacity="0.7"/>
+                    </g>
+                    <defs>
+                      <filter id="filter0_b_1919_758" x="27.054" y="-0.117188" width="46.8176" height="62.8301" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                        <feGaussianBlur in="BackgroundImageFix" stdDeviation="2"/>
+                        <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1919_758"/>
+                        <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1919_758" result="shape"/>
+                      </filter>
+                      <linearGradient id="paint0_linear_1919_758" x1="31.0541" y1="0" x2="31.0541" y2="62.1081" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#A6A6A6"/>
+                        <stop offset="1" stop-color="#8C8C8C"/>
+                      </linearGradient>
+                      <linearGradient id="paint1_linear_1919_758" x1="31.054" y1="8.73437" x2="31.054" y2="53.3746" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#A6A6A6"/>
+                        <stop offset="1" stop-color="#8C8C8C"/>
+                      </linearGradient>
+                      <linearGradient id="paint2_linear_1919_758" x1="31.054" y1="22.3203" x2="31.054" y2="39.7882" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FF1313"/>
+                        <stop offset="1" stop-color="#9B0808" stop-opacity="0.2"/>
+                      </linearGradient>
+                      <linearGradient id="paint3_linear_1919_758" x1="69.4227" y1="31.1226" x2="31.1205" y2="31.1226" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FF1313" stop-opacity="0.24"/>
+                        <stop offset="1" stop-color="#E90000"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  {{ 's8Plus.section-eleven.subtitle'  | t}}
+                </div>
+                <div class="s8Plus_p-subtitle s8Plus_text-right" >{{ 's8Plus.section-eleven.title1' | t }}</div>
+                <div class="s8Plus_p-title s8Plus_text-right">
+                  {{ 's8Plus.section-eleven.title2_html'  | t}}
+                </div>
+                <div class="s8Plus_p-desc s8Plus_text-right">
+                  {{ 's8Plus.section-eleven.desc_html'  | t}}
+                </div>
+              </div>
+              <div class="s8Plus_slide-label s8Plus_flex s8Plus_flex-column s8Plus_justify-center s8Plus_EQ-MOB-FL">
+                <div class="s8Plus_p-subtitle s8Plus_text-right s8Plus_flex s8Plus_align-center">
+                  <svg width="70" height="63" viewBox="0 0 70 63" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle opacity="0.3" cx="31.0541" cy="31.0541" r="31.0541" fill="url(#paint0_linear_1919_7581)"/>
+                    <circle opacity="0.3" cx="31.054" cy="31.0545" r="22.3201" fill="url(#paint1_linear_1919_7582)"/>
+                    <circle cx="31.054" cy="31.0543" r="8.73395" fill="url(#paint2_linear_1919_7583)"/>
+                    <g filter="url(#filter0_b_1919_7584)">
+                      <path d="M58.7115 3.88281L31.054 31.5403L58.7115 58.7126C62.4315 55.3161 69.8716 45.1265 69.8716 31.5403C69.8716 17.9542 62.4315 7.44109 58.7115 3.88281Z" fill="url(#paint3_linear_1919_7585)" fill-opacity="0.7"/>
+                    </g>
+                    <defs>
+                      <filter id="filter0_b_1919_7584" x="27.054" y="-0.117188" width="46.8176" height="62.8301" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                        <feGaussianBlur in="BackgroundImageFix" stdDeviation="2"/>
+                        <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1919_758"/>
+                        <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1919_758" result="shape"/>
+                      </filter>
+                      <linearGradient id="paint0_linear_1919_7581" x1="31.0541" y1="0" x2="31.0541" y2="62.1081" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#A6A6A6"/>
+                        <stop offset="1" stop-color="#8C8C8C"/>
+                      </linearGradient>
+                      <linearGradient id="paint1_linear_1919_7582" x1="31.054" y1="8.73437" x2="31.054" y2="53.3746" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#A6A6A6"/>
+                        <stop offset="1" stop-color="#8C8C8C"/>
+                      </linearGradient>
+                      <linearGradient id="paint2_linear_1919_7583" x1="31.054" y1="22.3203" x2="31.054" y2="39.7882" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FF1313"/>
+                        <stop offset="1" stop-color="#9B0808" stop-opacity="0.2"/>
+                      </linearGradient>
+                      <linearGradient id="paint3_linear_1919_7585" x1="69.4227" y1="31.1226" x2="31.1205" y2="31.1226" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FF1313" stop-opacity="0.24"/>
+                        <stop offset="1" stop-color="#E90000"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  {{ 's8Plus.section-eleven.subtitle'| t }}
+                </div>
+                <div class="s8Plus_p-subtitle s8Plus_text-right" >{{ 's8Plus.section-eleven.title1' | t}}</div>
+                <div class="s8Plus_p-title s8Plus_text-right">
+                  {{ 's8Plus.section-eleven.title2_html' | t}}
+                </div>
+                <div class="s8Plus_p-desc s8Plus_text-right">
+                  {{ 's8Plus.section-eleven.desc_html' | t}}
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+      <div id="app" class="s8Plus_ae-section" data-id="4">
+        <section data-section="13" class="s8Plus_section s8Plus_specialSec s8Plus_section-thirteen">
+          <div class="s8Plus_sticky-box s8Plus_pb-100">
+            <div class="s8Plus_text-area">
+              <div class="s8Plus_p-subtitle s8Plus_align-center s8Plus_flex">
+                <img src="{{ 's8Plus_section-13-title-icon.png' |  asset_img_url: 'master'  }}" alt="" style="height: 40px;margin-right: 20px">
+                <span>{{ 's8Plus.section-thirteen.titledesc' | t }}</span>
+              </div>
+              <div class="s8Plus_p-title s8Plus_text-left s8Plus_EQ-PC">
+                {{ 's8Plus.section-thirteen.title' | t }}
+              </div>
+              <div class="s8Plus_p-title s8Plus_text-center s8Plus_EQ-MOB">
+                {{ 's8Plus.section-thirteen.title' | t }}
+              </div>
+            </div>
+            <div class="s8Plus_img-area s8Plus_flex s8Plus_align-end s8Plus_EQ-PC">
+              <div class="s8Plus_show-stage">
+                <div class="s8Plus_data1 s8Plus_show s8Plus_show-text">
+                  <div class="s8Plus_title">
+                    {{ 's8Plus.section-thirteen.card2.title' | t }}
+                  </div>
+                  <div class="s8Plus_desc">
+                    {{ 's8Plus.section-thirteen.card2.desc_html' | t }}
+                  </div>
+                  <img src="{{ 's8Plus_section-13-show-img-1.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_img1">
+                  <img src="{{ 's8Plus_section-13-show-img-1-fast.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_img2 s8Plus_fast-clean">
+                </div>
+                <div class="s8Plus_data2 s8Plus_show-text">
+                  <div class="s8Plus_title">
+                    {{ 's8Plus.section-thirteen.card1.title' | t }}
+                  </div>
+                  <div class="s8Plus_desc">
+                    {{ 's8Plus.section-thirteen.card1.desc' | t }}
+                  </div>
+                  <img src="{{ 's8Plus_section-13-show-img-2.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="s8Plus_data3 s8Plus_show-text">
+                  <div class="s8Plus_title">
+                    {{ 's8Plus.section-thirteen.card3.title' | t }}
+                  </div>
+                  <div class="s8Plus_desc">
+                    {{ 's8Plus.section-thirteen.card3.desc' | t }}
+                  </div>
+                  <img src="{{ 's8Plus_section-13-show-img-3.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="s8Plus_data4 s8Plus_show-text">
+                  <div class="s8Plus_title">
+                    {{ 's8Plus.section-thirteen.card4.title' | t }}
+                  </div>
+                  <div class="s8Plus_desc">
+                    {{ 's8Plus.section-thirteen.card4.desc' | t }}
+                  </div>
+                  <img src="{{ 's8Plus_section-13-show-img-4.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="s8Plus_data5 s8Plus_show-text">
+                  <div class="s8Plus_title">
+                    {{ 's8Plus.section-thirteen.card5.title' | t }}
+                  </div>
+                  <div class="s8Plus_desc">
+                    {{ 's8Plus.section-thirteen.card5.desc' | t }}
+                  </div>
+                  <img src="{{ 's8Plus_section-13-show-img-5.png' |  asset_img_url: 'master'  }}" alt="">
+                </div>
+                <div class="s8Plus_tip">
+                  {{ 's8Plus.section-thirteen.tips' | t }}
+                </div>
+              </div>
+              <div class="s8Plus_img-list" id="thirteenSwiper">
+                <ul class="s8Plus_flex s8Plus_align-center s8Plus_list">
+                  <li class="s8Plus_item s8Plus_data1">
+                    <span class="s8Plus_dot">
+                      <b class="s8Plus_first s8Plus_current"></b>
+                      <b class="s8Plus_second"></b>
+                    </span>
+                    <img src="{{ 's8Plus_section-13-imglist-1.png' |  asset_img_url: 'master'  }}" alt="">
+                    <img src="{{ 's8Plus_section-13-imglist-1-backup.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_second-img">
+                  </li>
+                  <li class="s8Plus_item s8Plus_data2"><img src="{{ 's8Plus_section-13-imglist-2.png' |  asset_img_url: 'master'  }}" alt=""></li>
+                  <li class="s8Plus_item s8Plus_data3"><img src="{{ 's8Plus_section-13-imglist-3.png' |  asset_img_url: 'master'  }}" alt=""></li>
+                  <li class="s8Plus_item s8Plus_data4"><img src="{{ 's8Plus_section-13-imglist-4.png' |  asset_img_url: 'master'  }}" alt=""></li>
+                  <li class="s8Plus_item s8Plus_data5"><img src="{{ 's8Plus_section-13-imglist-5.png' |  asset_img_url: 'master'  }}" alt=""></li>
+                </ul>
+              </div>
+            </div>
+            <div class="s8Plus_img-area s8Plus_EQ-MOB">
+              <div class="s8Plus_item">
+                <div class="s8Plus_title">
+                  {{ 's8Plus.section-thirteen.card2.title' | t }}
+                </div>
+                <div class="s8Plus_desc">
+                  {{ 's8Plus.section-thirteen.card2.desc_html' | t }}
+                </div>
+                <img class="s8Plus_img" src="{{ 's8Plus_section-9-mob-img-1.png' |  asset_img_url: 'master'  }}" alt="">
+              </div>
+              <div class="s8Plus_item">
+                <div class="s8Plus_title">
+                  {{ 's8Plus.section-thirteen.card1.title' | t }}
+                </div>
+                <div class="s8Plus_desc">
+                  {{ 's8Plus.section-thirteen.card1.desc' | t }}
+                </div>
+                <img class="s8Plus_img" src="{{ 's8Plus_section-9-mob-img-2.png' |  asset_img_url: 'master'  }}" alt="">
+              </div>
+              <div class="s8Plus_item">
+                <div class="s8Plus_title">
+                  {{ 's8Plus.section-thirteen.card3.title' | t }}
+                </div>
+                <div class="s8Plus_desc">
+                  {{ 's8Plus.section-thirteen.card3.desc' | t }}
+                </div>
+                <img class="s8Plus_img" src="{{ 's8Plus_section-9-mob-img-3.png' |  asset_img_url: 'master'  }}" alt="">
+              </div>
+              <div class="s8Plus_item">
+                <div class="s8Plus_title">
+                  {{ 's8Plus.section-thirteen.card4.title' | t }}
+                </div>
+                <div class="s8Plus_desc">
+                  {{ 's8Plus.section-thirteen.card4.desc' | t }}
+                </div>
+                <img class="s8Plus_img" src="{{ 's8Plus_section-9-mob-img-4.png' |  asset_img_url: 'master'  }}" alt="">
+              </div>
+              <div class="s8Plus_item">
+                <div class="s8Plus_title">
+                  {{ 's8Plus.section-thirteen.card5.title' | t }}
+                </div>
+                <div class="s8Plus_desc">
+                  {{ 's8Plus.section-thirteen.card5.desc_html' | t }}
+                </div>
+                <img class="s8Plus_img" src="{{ 's8Plus_section-9-mob-img-5.png' |  asset_img_url: 'master'  }}" alt="">
+              </div>
+            </div>
+            <div class="s8Plus_handler s8Plus_flex s8Plus_align-center s8Plus_EQ-PC">
+              <div class="s8Plus_prev s8Plus_btn s8Plus_disabled"></div>
+              <div class="s8Plus_next s8Plus_btn"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+      <div id="machine" class="s8Plus_ae-section" data-id="5">
+        <section data-section="14" class="s8Plus_section s8Plus_specialSec s8Plus_section-fourteen">
+          <div class="s8Plus_sticky-box s8Plus_container">
+            <div class="s8Plus_grey s8Plus_w-100 s8Plus_flex">
+              <div class="s8Plus_margin-auto s8Plus_flex s8Plus_align-center s8Plus_content">
+                <div class="s8Plus_text-area">
+                  <div class="s8Plus_text-left s8Plus_p-title s8Plus_align-center s8Plus_flex">
+                    <img src="{{ 's8Plus_section-14-title-icon.png' |  asset_img_url: 'master'  }}" alt="">
+                    {{ 's8Plus.section-fourteen.titledesc' | t }}
+                  </div>
+                  <div class="s8Plus_p-desc s8Plus_text-left">
+                    {{ 's8Plus.section-fourteen.desc_html' | t }}
+                  </div>
+                </div>
+                <div class="s8Plus_img-area s8Plus_text-center">
+                  <div class="s8Plus_charging">
+                    <div class="s8Plus_animation-label">
+                      <svg width="145" height="269" viewBox="0 0 145 269" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g filter="url(#filter0_b_1109_23)">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M0.142212 159.14L108.498 0L76.367 111.021L145 111.021L31.8514 268.397L63.158 159.14H0.142212Z" fill="white"/>
+                        </g>
+                        <defs>
+                          <filter id="filter0_b_1109_23" x="-9.85779" y="-10" width="164.858" height="288.396" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                            <feGaussianBlur in="BackgroundImageFix" stdDeviation="5"/>
+                            <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1109_23"/>
+                            <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1109_23" result="shape"/>
+                          </filter>
+                        </defs>
+                      </svg>
+                      <picture class="s8Plus_base-power">
+                        <svg width="145" height="269" viewBox="0 0 145 269" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M-2.66004e-05 159.14L108.356 0L76.2248 111.021L144.858 111.021L31.7092 268.397L63.0158 159.14H-2.66004e-05Z" fill="#06D800"/>
+                        </svg>
+                      </picture>
+                    </div>
+                  </div>
+                  <div class="s8Plus_machine">
+                    <img src="{{ 's8Plus_section-14-machine-img.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-section="15" id="section-fifteen" class="s8Plus_section s8Plus_specialSec s8Plus_pt-100 s8Plus_pb-40 s8Plus_section-fifteen s8Plus_margin-auto">
+          <div class="s8Plus_item s8Plus_grey s8Plus_item-first s8Plus_flex s8Plus_align-center s8Plus_EQ-PC-FL">
+            <div class="s8Plus_left s8Plus_text-center">
+              <img src="{{ 's8Plus_section-15-bg-1.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+              <div class="s8Plus_icon s8Plus_fade-label">
+                <div class="s8Plus_title-item">{{ 's8Plus.section-fifteen.card1.title' | t }}</div>
+              </div>
+            </div>
+            <div class="s8Plus_right">
+              <div class="s8Plus_title">
+                {{ 's8Plus.section-fifteen.card1.subtitle_html' | t }}
+              </div>
+              <div class="s8Plus_desc">
+                {{ 's8Plus.section-fifteen.card1.desc_html' | t }}
+              </div>
+              <img src="{{ 's8Plus_section-15-qrcode.png' |  asset_img_url: 'master'  }}" alt="" style="height: 121px">
+              <p class="s8Plus_tips">
+                {{ 's8Plus.section-fifteen.card1.tip' | t }}
+              </p>
+            </div>
+          </div>
+          <div class="s8Plus_item s8Plus_grey s8Plus_item-first s8Plus_EQ-MOB-FL">
+            <div class="s8Plus_text">
+              <div class="s8Plus_title">
+                {{ 's8Plus.section-fifteen.card1.subtitle_html' | t }}
+              </div>
+              <div class="s8Plus_desc">
+                {{ 's8Plus.section-fifteen.card1.desc_html' | t }}
+              </div>
+            </div>
+            <div class="s8Plus_left s8Plus_text-center">
+              <img src="{{ 's8Plus_section-15-bg-1.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+              <div class="s8Plus_icon s8Plus_fade-label">
+                <div class="s8Plus_title-item">{{ 's8Plus.section-fifteen.card1.title' | t }}</div>
+              </div>
+            </div>
+            <div class="s8Plus_bottom">
+              <img src="{{ 's8Plus_section-15-qrcode.png' |  asset_img_url: 'master'  }}" alt="">
+              <p class="s8Plus_tips">
+                {{ 's8Plus.section-fifteen.card1.tip' | t }}
+              </p>
+            </div>
+          </div>
+          <div class="s8Plus_item s8Plus_item-second s8Plus_align-center s8Plus_EQ-PC-FL">
+            <div class="s8Plus_grey s8Plus_left">
+              <div class="s8Plus_title s8Plus_text-center s8Plus_fade-label">
+                <div class="s8Plus_title-item"> {{ 's8Plus.section-fifteen.card2.title_html' | t }}</div>
+              </div>
+              <img src="{{ 's8Plus_section-15-bg-2.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+            </div>
+            <div class="s8Plus_grey s8Plus_right">
+              <div class="s8Plus_title s8Plus_text-left s8Plus_fade-label">
+                <div class="s8Plus_title-item">{{ 's8Plus.section-fifteen.card3.title_html' | t }}</div>
+              </div>
+              <img src="{{ 's8Plus_section-15-bg-3.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+            </div>
+          </div>
+          <div class="s8Plus_item s8Plus_item-second s8Plus_align-center s8Plus_EQ-MOB-FL">
+            <div class="s8Plus_grey s8Plus_left">
+              <div class="s8Plus_title s8Plus_text-center s8Plus_fade-label">
+                <div class="s8Plus_title-item"> {{ 's8Plus.section-fifteen.card2.title_html' | t }}</div>
+              </div>
+              <img src="{{ 's8Plus_section-15-bg-2-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+            </div>
+            <div class="s8Plus_grey s8Plus_right">
+              <div class="s8Plus_title s8Plus_text-left s8Plus_fade-label">
+                <div class="s8Plus_title-item">{{ 's8Plus.section-fifteen.card3.title_html' | t }}</div>
+              </div>
+              <img src="{{ 's8Plus_section-15-bg-3-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+            </div>
+          </div>
+          <div class="s8Plus_item s8Plus_item-third s8Plus_grey s8Plus_align-center">
+            <img src="{{ 's8Plus_section-15-bg-4.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_EQ-PC s8Plus_w-100">
+            <img src="{{ 's8Plus_section-15-bg-4-mob.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_EQ-MOB s8Plus_w-100">
+            <div class="s8Plus_title s8Plus_fade-label">
+              <div class="s8Plus_title-item s8Plus_flex s8Plus_align-center s8Plus_cursor-pointer">
+                <div class="s8Plus_flex s8Plus_align-baseline">
+                  {{ 's8Plus.section-fifteen.card4.title1_html' | t }}
+                </div>
+              </div>
+              <div class="s8Plus_title-item s8Plus_flex s8Plus_align-center s8Plus_cursor-pointer">
+                <div class="s8Plus_flex s8Plus_align-baseline">
+                  {{ 's8Plus.section-fifteen.card4.title2_html' | t }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-section="19" class="s8Plus_section s8Plus_specialSec s8Plus_section-nineteen">
+          <div class="s8Plus_title s8Plus_EQ-MOB">{{ 's8Plus.section-nineteen.title' | t}}</div>
+          <div class="s8Plus_EQ-MOB-FL s8Plus_handler">
+            <div class="s8Plus_prev"><img src="{{ 's8Plus_prev.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100"></div>
+            <div class="s8Plus_next"><img src="{{ 's8Plus_next.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100"></div>
+          </div>
+          <div class="s8Plus_stickybox s8Plus_EQ-PC-FL">
+            <div class="s8Plus_prev s8Plus_EQ-PC">
+              <img src="{{ 's8Plus_prev.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+            </div>
+            <div class="s8Plus_next s8Plus_EQ-PC">
+              <img src="{{ 's8Plus_next.png' |  asset_img_url: 'master'  }}" alt="" class="s8Plus_w-100">
+            </div>
+            <div class="s8Plus_movebox">
+              <div class="s8Plus_rolling-box s8Plus_roll1">
+                <div class="s8Plus_rolling-box-wrapper swiper" id="swiper1">
+                  <ul class="s8Plus_cont swiper-wrapper">
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="s8Plus_rolling-box s8Plus_roll2">
+                <div class="s8Plus_rolling-box-wrapper swiper" id="swiper2">
+                  <ul class="s8Plus_cont s8Plus_ swiper-wrapper">
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic2_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic2_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic2_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic2_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic2_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic2_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic2_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic2_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="s8Plus_rolling-box s8Plus_roll3">
+                <div class="s8Plus_rolling-box-wrapper swiper" id="swiper3">
+                  <ul class="s8Plus_cont swiper-wrapper">
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic3_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic3_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic3_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic3_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic3_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic3_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic3_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic3_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="s8Plus_rolling-box s8Plus_roll4">
+                <div class="s8Plus_rolling-box-wrapper swiper" id="swiper4">
+                  <ul class="s8Plus_cont swiper-wrapper">
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic4_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic4_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic4_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic4_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic4_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic4_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic4_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                    <li class="s8Plus_item-box swiper-slide">
+                      <picture>
+                        <img src="{{ 's8Plus_pic4_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="s8Plus_stickybox s8Plus_EQ-MOB-FL">
+            <div class="swiper s8Plus_movebox" >
+              <div class="s8Plus_rolling-box-wrapper swiper" id="qswiper12_mob">
+                <ul class="s8Plus_cont swiper-wrapper">
+                  <li class="s8Plus_item-box swiper-slide">
+                    <picture>
+                      <img src="{{ 's8Plus_pic_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                  </li>
+                  <li class="s8Plus_item-box swiper-slide">
+                    <picture>
+                      <img src="{{ 's8Plus_pic_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                  </li>
+                  <li class="s8Plus_item-box swiper-slide">
+                    <picture>
+                      <img src="{{ 's8Plus_pic2_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                  </li>
+                  <li class="s8Plus_item-box swiper-slide">
+                    <picture>
+                      <img src="{{ 's8Plus_pic2_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                  </li>
+                  <li class="s8Plus_item-box swiper-slide">
+                    <picture>
+                      <img src="{{ 's8Plus_pic3_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                  </li>
+                  <li class="s8Plus_item-box swiper-slide">
+                    <picture>
+                      <img src="{{ 's8Plus_pic3_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                  </li>
+                  <li class="s8Plus_item-box swiper-slide">
+                    <picture>
+                      <img src="{{ 's8Plus_pic4_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                  </li>
+                  <li class="s8Plus_item-box swiper-slide">
+                    <picture>
+                      <img src="{{ 's8Plus_pic4_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-section="20" id="section-twenty" class="s8Plus_section s8Plus_specialSec s8Plus_section-twenty s8Plus_pt-100">
+          <div class="s8Plus_container">
+            <ul>
+              <li class="s8Plus_flex s8Plus_align-center s8Plus_justify-between">
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-1.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item1' | t }}</span>
+                </div>
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-2.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item2' | t }}</span>
+                </div>
+              </li>
+              <li class="s8Plus_flex s8Plus_align-center s8Plus_justify-between">
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-3.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item3' | t }}</span>
+                </div>
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-4.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item4' | t }}</span>
+                </div>
+              </li>
+              <li class="s8Plus_flex s8Plus_align-center s8Plus_justify-between">
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-5.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item5' | t }}</span>
+                </div>
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-6.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item6' | t }}</span>
+                </div>
+              </li>
+              <li class="s8Plus_flex s8Plus_align-center s8Plus_justify-between">
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-7.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item7' | t }}</span>
+                </div>
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-8.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item8' | t }}</span>
+                </div>
+              </li>
+              <li class="s8Plus_flex s8Plus_align-center s8Plus_justify-between">
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-9.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item9' | t }}</span>
+                </div>
+                <div class="s8Plus_flex s8Plus_align-center">
+                  <img src="{{ 's8Plus_section-20-icon-10.png' |  asset_img_url: 'master'  }}" alt="">
+                  <span>{{ 's8Plus.section-twenty.item10' | t }}</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section data-section="16" class="s8Plus_section s8Plus_email-container">
+          <div class="s8Plus_text-area">
+            <!-- form元素要保留 -->
+            <section class="s8Plus_email s8Plus_container">
+              {% form 'customer' %}
+              {{ form.errors | default_errors }}
+              {% if form.posted_successfully? %}
+              <div class="s8Plus_newsletter--form s8Plus_py-9 s8Plus_space-responsive">
+                <div class="s8Plus_note s8Plus_form-success">{{ 'general.index.subscription_success' | t }}</div>
+              </div>
+              {% else %}
+              <h2 class="s8Plus_p-title">{{ 's8Plus.email-container.email.h2' | t }}</h2>
+              <p class="s8Plus_p-desc">{{ 's8Plus.email-container.email.label' | t }}</p>
+              <div class="s8Plus_p-input">
+                <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-s8-plus">
+                <div class="s8Plus_input-box" style="border: 1px solid #d6d6d6;">
+                  <input style="outline: none;" type="email" required value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="Email" autocorrect="off" autocapitalize="off">
+                  <span class="s8Plus_bg-primary">
+                        <button id="Subscribe" type="submit"
+                                aria-label="Subscription now">
+                        <span>
+                          <svg class="s8Plus_subscription"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                                  width="24px" height="25px">
+                            <image class="s8Plus_subscription" x="0px" y="0px" width="24px" height="25px"  xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                          </svg>
+                        </span>
+                        <span class="s8Plus_newsletter__submit-text--small">
+                            <span class="s8Plus_icon s8Plus_icon-arrow-right" aria-hidden="true"></span>
+                        </span>
+                        </button>
+                    </span>
+                </div>
+              </div>
+              {% endif %}
+              {% endform %}
+            </section>
+          </div>
+        </section>
+        <section data-section="17" class="s8Plus_section s8Plus_contrast-container s8Plus_EQ-PC">
+          <div class="s8Plus_section-tenth-title">
+            <p class="s8Plus_p-title">{{ 's8Plus.compare.title' | t }}</p>
+          </div>
+          <table class="s8Plus_compare-table">
+            <tr>
+              <th>{{ 's8Plus.compare.item1' | t }}</th>
+              <th>{{ 's8Plus.compare.item2' | t }}</th>
+              <th>{{ 's8Plus.compare.item3' | t }}</th>
+            </tr>
+            <tr>
+              <td><img src="{{ 's8Plus_compare-s8.png' |  asset_img_url: 'master'  }}" alt="Q7-Max-Plus"></td>
+              <td><img src="{{ 's8Plus_compare-s8-plus.png' |  asset_img_url: 'master'  }}" alt="Q7-Max"></td>
+              <td><img src="{{ 's8Plus_compare-s8-pro.png' |  asset_img_url: 'master'  }}" alt="Q7-Max"></td>
+            </tr>
+            <tr>
+              <td>
+                {% if section.settings.open_purchase1 %}
+                  <button class="s8Plus_buy-now purchase-sales-channel-btn" product-name="S8" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+                {% else %}
+                <a role="button" href="{{ section.settings.btn_link1 }}"><button class="s8Plus_buy-now">{{ section.settings.btn_text1 }}</button></a>
+                {% endif %}
+              </td>
+              <td>
+                {% if section.settings.open_purchase2 %}
+                  <button class="s8Plus_buy-now purchase-sales-channel-btn" product-name="S8-Plus" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+                {% else %}
+                <a role="button" href="{{ section.settings.btn_link2 }}"><button class="s8Plus_buy-now">{{ section.settings.btn_text2 }}</button></a>
+                {% endif %}
+              </td>
+              <td>
+                {% if section.settings.open_purchase3 %}
+                  <button class="s8Plus_buy-now purchase-sales-channel-btn" product-name="S8-Pro-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text3 }}</button>
+                {% else %}
+                <a role="button" href="{{ section.settings.btn_link3 }}"><button class="s8Plus_buy-now">{{ section.settings.btn_text3 }}</button></a>
+                {% endif %}
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p>{{ 's8Plus.compare.item1-1' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item1-2' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item1-3' | t }}</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p>{{ 's8Plus.compare.item2-1' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item2-2' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item2-3' | t }}</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p>{{ 's8Plus.compare.item3-1' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item3-2' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item3-3' | t }}</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p>{{ 's8Plus.compare.item4-1' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item4-2' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item4-3' | t }}</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p>{{ 's8Plus.compare.item5-1' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item5-2' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item5-3' | t }}</p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p>{{ 's8Plus.compare.item6-1' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item6-2' | t }}</p>
+              </td>
+              <td>
+                <p>{{ 's8Plus.compare.item6-3' | t }}</p>
+              </td>
+            </tr>
+          </table>
+          <div class="s8Plus_see-more-div">
+            <a class="s8Plus_see-more-a" href="/pages/robot-vacuum-cleaner-compare">{{ 's8Plus.compare.see_more_btn' | t }}</a>
+          </div>
+        </section>
+        <section data-section="17-1" class="s8Plus_section s8Plus_contrast-container s8Plus_EQ-MOB-FL">
+          <div class="s8Plus_section-tenth-title">
+            <p class="s8Plus_p-title">{{ 's8Plus.compare.title' | t }}</p>
+            <p class="s8Plus_p-subtitle">{{ 's8Plus.compare.subtitle' | t }}</p>
+          </div>
+          <div class="s8Plus_compare">
+            <div class="s8Plus_left">
+              <div class="s8Plus_info">
+                <img alt="This is a image" src="{{ 's8Plus_compare-s8.png' |  asset_img_url: 'master'  }}">
+                <h5>{{ 's8Plus.compare.item1' | t }}</h5>
+                {% if section.settings.open_purchase1 %}
+                  <button class="s8Plus_buy-now purchase-sales-channel-btn" product-name="S8" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+                {% else %}
+                {% if section.settings.btn_text1.size > 0 %}
+                  <a role="button" href="{{ section.settings.btn_link1 }}"><button class="s8Plus_buy-now">{{ section.settings.btn_text1 }}</button></a>
+                {% endif %}
+                {% endif %}
+              </div>
+              <div class="s8Plus_info">
+                <img alt="This is a image" src="{{ 's8Plus_compare-s8-plus.png' |  asset_img_url: 'master'  }}" />
+                <h5>{{ 's8Plus.compare.item2' | t }}</h5>
+                {% if section.settings.open_purchase2 %}
+                  <button class="s8Plus_buy-now purchase-sales-channel-btn" product-name="S8-Plus" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+                {% else %}
+                  {% if section.settings.btn_text2.size > 0 %}
+                    <a role="button" href="{{ section.settings.btn_link2 }}"><button class="s8Plus_buy-now">{{ section.settings.btn_text2 }}</button></a>
+                  {% endif %}
+                {% endif %}
+              </div>
+              <div class="s8Plus_info">
+                <img alt="This is a image" src="{{ 's8Plus_compare-s8-pro.png' |  asset_img_url: 'master'  }}"  />
+                <h5>{{ 's8Plus.compare.item3' | t }}</h5>
+                {% if section.settings.open_purchase3 %}
+                  <button class="s8Plus_buy-now purchase-sales-channel-btn" product-name="S8-Pro-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text3 }}</button>
+                {% else %}
+                  {% if section.settings.btn_text3.size > 0 %}
+                    <a role="button" href="{{ section.settings.btn_link3 }}"><button class="s8Plus_buy-now">{{ section.settings.btn_text3 }}</button></a>
+                  {% endif %}
+                {% endif %}
+              </div>
+            </div>
+            <div class="s8Plus_right">
+              <div class="s8Plus_function">
+                <p>{{ 's8Plus.compare.item1-1' | t }}</p>
+                <p>{{ 's8Plus.compare.item2-1' | t }}</p>
+                <p>{{ 's8Plus.compare.item3-1' | t }}</p>
+                <p>{{ 's8Plus.compare.item4-1' | t }}</p>
+                <p>{{ 's8Plus.compare.item5-1' | t }}</p>
+                <p>{{ 's8Plus.compare.item6-1' | t }}</p>
+              </div>
+              <div class="s8Plus_function">
+                <p>{{ 's8Plus.compare.item1-2' | t }}</p>
+                <p>{{ 's8Plus.compare.item2-2' | t }}</p>
+                <p>{{ 's8Plus.compare.item3-2' | t }}</p>
+                <p>{{ 's8Plus.compare.item4-2' | t }}</p>
+                <p>{{ 's8Plus.compare.item5-2' | t }}</p>
+                <p>{{ 's8Plus.compare.item6-2' | t }}</p>
+              </div>
+              <div class="s8Plus_function">
+                <p>{{ 's8Plus.compare.item1-3' | t }}</p>
+                <p>{{ 's8Plus.compare.item2-3' | t }}</p>
+                <p>{{ 's8Plus.compare.item3-3' | t }}</p>
+                <p>{{ 's8Plus.compare.item4-3' | t }}</p>
+                <p>{{ 's8Plus.compare.item5-3' | t }}</p>
+                <p>{{ 's8Plus.compare.item6-3' | t }}</p>
+                <p>{{ 's8Plus.compare.item7-3' | t }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="s8Plus_see-more-div">
+            <a class="s8Plus_see-more-a" href="/pages/robot-vacuum-cleaner-compare">{{ 's8Plus.compare.see_more_btn' | t }}</a>
+          </div>
+        </section>
+        <section data-section="18" class="s8Plus_section s8Plus_specialSec s8Plus_notes-container">
+          <p>{{ 's8Plus.notes-container.comment.comment_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment1_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment2_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment3_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment4_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment5_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment6_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment7_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment8_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment9_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment10_html' | t }}</p>
+          <p>{{ 's8Plus.notes-container.comment.comment11_html' | t }}</p>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="s8Plus_full_screen_video">
+    <button type="button" class="s8Plus_video-close s8Plus_modal-close" data-dismiss="modal" aria-label="Close">
+        <img class="s8Plus_ico-close" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="s8Plus_full_video" role="document">
+      <div class="s8Plus_modal-body">
+        <div class="s8Plus_embed-responsive s8Plus_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe
+            class="s8Plus_as-youtube-video"
+            id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ 's8Plus.section-first.videoSrc' | t }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="s8Plus_full_screen_more">
+      <div class="s8Plus_separation_layer">
+          <div class="s8Plus_power_more">
+              <button type="button" class="s8Plus_more-close">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+              </button>
+              <div class="s8Plus_power_more_content">
+                <h2 class="s8Plus_header">{{ 's8Plus.s8Plus-learnmore.title_html' | t }}</h2>
+                <section class="s8Plus_part s8Plus_part-1 s8Plus_flex s8Plus_align-center">
+                  <div class="s8Plus_w-50">
+                    <video autoplay="" muted="" loop="" webkit-playsinline="true" playsinline="true" class="s8Plus_w-100">
+                      <source src="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_mop.mp4?v=56485803287842598731656063625" type="video/mp4">
+                    </video>
+                  </div>
+                  <div class="s8Plus_w-50 s8Plus_right">
+                    <div class="s8Plus_title">{{ 's8Plus.s8Plus-learnmore.subtitle1_html' | t }}</div>
+                    <div class="s8Plus_subtitle">
+                      <span>{{ 's8Plus.s8Plus-learnmore.keywords1' | t }} <b>{{ 's8Plus.s8Plus-learnmore.keywords2' | t }}</b></span>
+                      <span>{{ 's8Plus.s8Plus-learnmore.keywords3' | t }} <b>{{ 's8Plus.s8Plus-learnmore.keywords4' | t }}</b></span>
+                    </div>
+                    <div class="s8Plus_desc">
+                      {{ 's8Plus.s8Plus-learnmore.desc1_html' | t}}
+                    </div>
+                  </div>
+                </section>
+                <section class="s8Plus_part s8Plus_part-2 s8Plus_flex s8Plus_align-center">
+                  <div class="s8Plus_w-50 s8Plus_right">
+                    <div class="s8Plus_title">{{ 's8Plus.s8Plus-learnmore.subtitle2_html' | t }}</div>
+                    <div class="s8Plus_desc">
+                      {{ 's8Plus.s8Plus-learnmore.desc2_html' | t}}
+                    </div>
+                  </div>
+                  <div class="s8Plus_w-50">
+                    <video autoplay="" muted="" loop="" webkit-playsinline="true" playsinline="true" class="s8Plus_w-100">
+                      <source src="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_ready.mp4?v=162421111476806517141656036250" type="video/mp4">
+                    </video>
+                  </div>
+                </section>
+                <section class="s8Plus_part s8Plus_part-3">
+                  <div class="s8Plus_imgbox">
+                    <picture>
+                      <source srcset="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s9-m.png?v=159337910153987915121656036658" media="(max-width: 751.98px)">
+                      <source srcset="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s9-1x.png?v=24954976740315143901656036656, //cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s9-2x.png?v=108444563985209394691656036656 2x" media="(max-width:1200px)">
+                      <source srcset="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s9-1.5x.png?v=174712068551819889511656036655, //cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s9-3x.png?v=36590201159425949181656036657 2x" media="(min-width:0px)">
+                      <img alt="" loading="lazy" src="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s9-1x.png?v=24954976740315143901656036656">
+                    </picture>
+                  </div>
+                  <div class="s8Plus_text">
+                    <div class="s8Plus_title">{{ 's8Plus.s8Plus-learnmore.subtitle3_html' | t }}</div>
+                    <div class="s8Plus_desc">{{ 's8Plus.s8Plus-learnmore.desc3_html' | t }}</div>
+                    <div class="s8Plus_icon-box s8Plus_p-desc">
+                      <div class="s8Plus_icon">
+                        <svg width="50" height="44" viewBox="0 0 50 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M38.7936 1.77734C31.5046 1.77734 32.8138 14.427 23.1541 14.427" stroke="#D3171A" stroke-width="3" stroke-miterlimit="10"></path>
+                          <path d="M43.8626 12.9887V3.29883L6.10858 3.29883V12.9887L43.8626 12.9887Z" stroke="#D3171A" stroke-width="3" stroke-miterlimit="10"></path>
+                          <path d="M24.4633 1.77734C17.139 1.77734 18.4482 14.427 8.78851 14.427" stroke="#D3171A" stroke-width="3" stroke-miterlimit="10"></path>
+                          <path d="M48.1348 18.9375C48.1348 31.6928 37.7675 42.0169 24.9587 42.0169C12.15 42.0169 1.81805 31.6928 1.81805 18.9375H48.1348Z" stroke="white" stroke-width="3" stroke-miterlimit="10"></path>
+                          <path d="M2 24L47 24" stroke="white" stroke-width="3" stroke-miterlimit="10"></path>
+                        </svg>
+                        <span>{{ 's8Plus.s8Plus-learnmore.icons1' | t }}</span>
+                      </div>
+                      <div class="s8Plus_icon">
+                        <svg width="57" height="31" viewBox="0 0 57 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4 8H53" stroke="#C61D1E" stroke-width="3" stroke-miterlimit="10"></path>
+                          <path d="M55 2C55 16.9221 43.1367 29 28.4798 29C13.8228 29 2 16.8809 2 2H55Z" stroke="white" stroke-width="3" stroke-miterlimit="10"></path>
+                        </svg><span>{{ 's8Plus.s8Plus-learnmore.icons2' | t }}</span>
+                      </div>
+                      <div class="s8Plus_icon">
+                        <svg width="52" height="18" viewBox="0 0 52 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g clip-path="url(#clip0_3_171)">
+                            <path d="M3.10404 18L3.0733 0.0918367L48.9575 0L48.9882 17.9082L3.10404 18ZM6.57685 3.55102L6.60758 14.5102L45.4847 14.449V3.4898L6.57685 3.55102Z" fill="#C61D1E"></path>
+                            <path d="M26.0308 17.9387C20.6832 17.9387 17.7943 13.0408 15.4894 9.12241C13.7991 6.24486 12.201 3.55098 10.357 3.55098V0.0917969C14.1986 0.0917969 16.3806 3.79588 18.5012 7.37751C20.6525 11.0204 22.7116 14.4796 26.0615 14.4796L26.0308 17.9387Z" fill="#C61D1E"></path>
+                            <path d="M43.1797 17.9085C37.8322 17.9085 34.9433 13.0105 32.6383 9.09214C30.948 6.21458 29.3499 3.52071 27.5059 3.52071V0.0615234C31.3475 0.0615234 33.5296 3.7656 35.6501 7.34724C37.8014 10.9901 39.8605 14.4493 43.2104 14.4493L43.1797 17.9085C43.1797 17.9085 43.2104 17.9085 43.1797 17.9085Z" fill="#C61D1E"></path>
+                            <path d="M4.79103 7.31224L-0.0032959 7.32129L0.0032845 10.7805L4.79761 10.7714L4.79103 7.31224Z" fill="white"></path>
+                            <path d="M52.0275 7.22044L47.2332 7.22949L47.2398 10.6887L52.0341 10.6796L52.0275 7.22044Z" fill="white"></path>
+                            <path d="M51.3478 5.35374L47.875 5.36035L47.8888 12.5542L51.3616 12.5476L51.3478 5.35374Z" fill="white"></path>
+                            <path d="M4.17276 5.44553L0.699951 5.45215L0.713763 12.646L4.18658 12.6394L4.17276 5.44553Z" fill="white"></path>
+                          </g>
+                          <defs>
+                            <clipPath id="clip0_3_171">
+                              <rect width="52" height="18" fill="white"></rect>
+                            </clipPath>
+                          </defs>
+                        </svg><span>{{ 's8Plus.s8Plus-learnmore.icons3' | t }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section class="s8Plus_part s8Plus_part-4">
+                  <div class="s8Plus_img-box">
+                    <picture>
+                      <source srcset="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask1_l.jpg?v=60337750687833480121656037467" media="(max-width: 751.98px)" loading="lazy">
+                      <source srcset="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask1_s.jpg?v=7073213504031420851656037468, //cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask1_s_2x.jpg?v=148620722487140891141656037468 2x" media="(max-width:1200px)" loading="lazy">
+                      <source srcset="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask1_l.jpg?v=60337750687833480121656037467, //cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask1_l_2x.jpg?v=142126693008211802961656037467 2x" media="(min-width:0px)" loading="lazy">
+                      <img alt="" class="s8Plus_s7pro_bg" loading="lazy" src="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask1_l.jpg?v=60337750687833480121656037467">
+                    </picture>
+                  </div>
+                  <div class="s8Plus_text">
+                    <div class="s8Plus_title">{{ 's8Plus.s8Plus-leanmore-2.title' | t }}</div>
+                    <div class="s8Plus_desc">{{ 's8Plus.s8Plus-leanmore-2.desc_html' | t }}</div>
+                  </div>
+                </section>
+                <section class="s8Plus_part s8Plus_part-5">
+                  <div class="s8Plus_img-box">
+                    <picture>
+                      <source srcset="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask2_l.jpg?v=124756663441760725431656037469" media="(max-width: 751.98px)" loading="lazy">
+                      <source srcset="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask2_s.jpg?v=10640619211004444441656037470, //cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask2_s_2x.jpg?v=57209242330250894081656037470 2x" media="(max-width:1200px)" loading="lazy">
+                      <source srcset="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask2_l.jpg?v=124756663441760725431656037469, //cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask2_l_2x.jpg?v=133979863473483583281656037469 2x" media="(min-width:0px)" loading="lazy">
+                      <img alt="" class="s8Plus_s7pro_bg" loading="lazy" src="//cdn.shopifycdn.net/s/files/1/0261/9844/2046/t/26/assets/s7pro_s10mask2_l.jpg?v=124756663441760725431656037469">
+                    </picture>
+                  </div>
+                </section>
+                <section class="s8Plus_footnote">
+                    <p><span class="s8Plus_s1">1.</span><span>{{ 's8Plus.s8Plus-leanmore-2.footnote1_html' | t }}</span></p>
+                    <p><span class="s8Plus_s1">2.</span><span>{{ 's8Plus.s8Plus-leanmore-2.footnote2' | t }}</span></p>
+                </section>
+              </div>
+          </div>
+      </div>
+
+  </div>
+
+<script defer src="{{ 's8Plus_main.js' | asset_url }}"></script>
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+          "type": "checkbox",
+          "id": "isShowVacuum",
+          "label": "isShowVacuum",
+          "default": false
+          },
+      {
+        "type": "checkbox",
+        "id": "show_purchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchase_btn_text",
+        "label": "purchase btn text",
+        "default": "Purchase now"
+      },
+      {
+        "type": "text",
+        "id": "btn_text1",
+        "label": "compare btn text 1",
+        "default": "Coming soon"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase1",
+        "label": "compare btn 1 open purchase",
+        "default": false
+      },
+      {
+        "type": "url",
+        "id": "btn_link1",
+        "label": "btn link1"
+      }, 
+      {
+        "type": "text",
+        "id": "btn_text2",
+        "label": "compare btn text 2",
+        "default": "Coming soon"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase2",
+        "label": "compare btn 2 open purchase",
+        "default": false
+      },
+      {
+        "type": "url",
+        "id": "btn_link2",
+        "label": "btn link2"
+      }, 
+      {
+        "type": "text",
+        "id": "btn_text3",
+        "label": "compare btn text 3",
+        "default": "Coming soon"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase3",
+        "label": "compare btn 3 open purchase",
+        "default": false
+      },
+      {
+        "type": "url",
+        "id": "btn_link3",
+        "label": "btn link3"
+      }, 
+      {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+      },
+      {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "image",
+            "label":     "Product image",
+            "info":      "180 x 180.jpg recommended"
+          },
+          {
+            "type":      "text",
+            "id":        "product_name",
+            "label":     "Product name"
+          },
+          {
+            "type":      "text",
+            "id":        "product_class_name_prefix",
+            "label":     "Product class name prefix for SEO"
+          },
+          {
+            "type":      "text",
+            "id":        "link1",
+            "label":     "link1"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "link_image1",
+            "label":     "link image 1",
+            "info":      "70 x 25.jpg recommended"
+          },
+          {
+            "type":      "text",
+            "id":        "link2",
+            "label":     "link2"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "link_image2",
+            "label":     "link image 2",
+            "info":      "70 x 25.jpg recommended"
+          },
+          {
+            "type":      "text",
+            "id":        "link3",
+            "label":     "link3"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "link_image3",
+            "label":     "link image 3",
+            "info":      "70 x 25.jpg recommended"
+          },
+          {
+            "type":      "text",
+            "id":        "link4",
+            "label":     "link4"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "link_image4",
+            "label":     "link image 4",
+            "info":      "70 x 25.jpg recommended"
+          },
+          {
+            "type":      "text",
+            "id":        "link5",
+            "label":     "link5"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "link_image5",
+            "label":     "link image 5",
+            "info":      "70 x 25.jpg recommended"
+          },
+          {
+            "type":      "text",
+            "id":        "link6",
+            "label":     "link6"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "link_image6",
+            "label":     "link image 6",
+            "info":      "70 x 25.jpg recommended"
+          },
+          {
+            "type":      "text",
+            "id":        "link7",
+            "label":     "link7"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "link_image7",
+            "label":     "link image 7",
+            "info":      "70 x 25.jpg recommended"
+          },
+          {
+            "type":      "text",
+            "id":        "link8",
+            "label":     "link8"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "link_image8",
+            "label":     "link image 8",
+            "info":      "70 x 25.jpg recommended"
+          },
+          {
+            "type":      "text",
+            "id":        "link9",
+            "label":     "link9"
+          },
+          {
+            "type":      "image_picker",
+            "id":        "link_image9",
+            "label":     "link image 9",
+            "info":      "70 x 25.jpg recommended"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
+

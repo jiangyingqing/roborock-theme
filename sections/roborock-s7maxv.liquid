@@ -1,0 +1,1191 @@
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<script defer src="{{ 'gl-renderer.js' | asset_url }}"></script>
+<script defer src="{{ 'checkIsView.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper-bundle.min.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'leftNav.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 's7maxv.css' | asset_url }}">
+
+{% render 'recommend-product' %}
+
+<div class="pagenav"></div>
+<div id="sideBtn" >
+    {{ 's7maxv.side-btn' | t }}
+</div>
+<section class="s7-maxv-serise-container">
+    <div class="content s7maxv-flex s7maxv-justify-center s7maxv-align-center">
+        <div class="popup-img">
+            <img alt="Roborock S7 MaxV Ultra perspective" class="active" src="{{ 'popup-S7MaxVUltra.jpg' | asset_img_url: 'master' }}">
+            <img alt=" Roborock S7 MaxV Plus perspective" src="{{ 'popup-S7MaxV.jpg' | asset_img_url: 'master' }}">
+            <img alt="Roborock S7 MaxV  front view" src="{{ 'popup-S7MaxVPlus_us.jpg' | asset_img_url: 'master' }}">
+        </div>
+        <div class="textcont">
+            <div class="contbox">
+                <div class="title">{{ 's7maxv.s7-container.title' | t }}</div>
+                <div id="popup-tab" class="tab s7maxv-flex">
+                    <div class="tabTitle active" data-pid="0">{{ 's7maxv.s7-container.tabTitle1' | t }}</div>
+                    <div class="tabTitle" data-pid="1">{{ 's7maxv.s7-container.tabTitle2' | t }}</div>
+                    <div class="tabTitle" data-pid="2">{{ 's7maxv.s7-container.tabTitle3' | t }}</div>
+                </div>
+                <div class="tabbody">
+                    <div class="tabCard active" data-pid="1">
+                        {{ 's7maxv.s7-container.tabCard1_html' | t }}
+                    </div>
+                    <div class="tabCard" data-pid="2">
+                        {{ 's7maxv.s7-container.tabCard2_html' | t }}
+                    </div>
+                    <div class="tabCard" data-pid="3">
+                        {{ 's7maxv.s7-container.tabCard3_html' | t }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div id="ae-wrapper">
+    <section class="section section-first position-relative loaded">
+        <div id="section-first-wrapper" class="section-first-wrapper position-relative h-100">
+            <canvas id="section-first-canvas"></canvas>
+            <div class="section-text font-bold loaded-change s7maxv-position-absolute top">
+                <h1>{{ 's7maxv.section-first.title' | t }}</h1>
+                <p class="section-first-p">{{ 's7maxv.section-first.title-p' | t }}</p>
+                <div class="s7maxv-flex" style="align-items: center;">
+                    <p class="videoBtn s7maxv-flex" data-toggle="modal" data-target="#videoModal">{{ 's7maxv.section-first.btn' | t }}&nbsp;&nbsp;
+                        <svg height=28 viewBox="0 0 32 32" width=28 xmlns=http://www.w3.org/2000/svg>
+                            <path d="m16 0c-8.837 0-16 7.163-16 16s7.163 16 16 16 16-7.163 16-16-7.163-16-16-16zm0 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zm-4-20 12 7-12 7z"/>
+                        </svg>
+                    </p>
+                    {% if section.settings.show_purchase %}
+                        <button class="btn p-0 mt-1 ml-5 mt-sm-0 color-white" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+                            {{ section.settings.purchase_btn_text }} >
+                        </button>
+                    {% endif %}
+                    <div class="ml-5">
+                        {% render 'roborock-subscribe-white' %}
+                    </div>
+                </div>
+            </div>
+            <div class="award">
+                <picture class="red-dot">
+                    <source media="(max-width:750px)" srcset="{{ 'S7TI2022_web.png' | asset_img_url: 'master' }}">
+                    <img class="s7ti" src="{{ 'S7TI2022_web.png' | asset_img_url: 'master' }}" alt="red dot">
+                </picture>
+                <picture class="red-dot">
+                    <source media="(max-width:750px)" srcset="{{ 'S7BE2022_web.png' | asset_img_url: 'master' }}">
+                    <img alt="red dot" class="s7be" src="{{ 'S7BE2022_web.png' | asset_img_url: 'master' }}">
+                </picture>
+                <picture class="red-dot">
+                    <source media="(max-width:750px)" srcset="{{ 'S7T32022_web.png' | asset_img_url: 'master' }}">
+                    <img alt="red dot" class="s7t3" src="{{ 'S7T32022_web.png' | asset_img_url: 'master' }}">
+                </picture>
+                <picture class="red-dot">
+                    <source media="(max-width:750px)" srcset="{{ 'S7BS2022_web.png' | asset_img_url: 'master' }}">
+                    <img alt="red dot" class="s7bs" src="{{ 'S7BS2022_web.png' | asset_img_url: 'master' }}">
+                </picture>
+                <picture class="red-dot">
+                    <source media="(max-width:750px)" srcset="{{ 'S7PD2022_web.png' | asset_img_url: 'master' }}">
+                    <img alt="red dot" class="s7pd" src="{{ 'S7PD2022_web.png' | asset_img_url: 'master' }}">
+                </picture> 
+            </div>
+            <div class="product_explanation">
+                <p>From Digital Trends. © 2022 Digital Trends Media Group. All rights reserved. Used under license.</p>
+                <p>From TIME. © 2022 TIME USA LLC.. All rights reserved. Used under license.</p>
+            </div>
+            {% comment %}<picture class="red-dot mobile-show">{% endcomment %}
+                {% comment %}<source media="(max-width:750px)" srcset="{{ 'reactff_PD2022_mob.png' | asset_img_url: 'master' }}">{% endcomment %}
+                {% comment %}<img alt="red dot" src="{{ 'reactff_PD2022_web.png' | asset_img_url: 'master' }}">{% endcomment %}
+            {% comment %}</picture>{% endcomment %}
+        </div>
+    </section>
+    <section class="section section-second background-attachment h-600" data-section="2" id="section-second">
+        <div class="section-text section-first-wrapper">
+            <div class="content-1 content h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated">
+                <!-- <div class="stickybox h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated fadeOutUp"> -->
+                <p class="trumpet bl_de">{{ 's7maxv.section-second.content-1' | t }}</p>
+                <!-- </div> -->
+            </div>
+            <div class="content-2 content h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated">
+                <!-- <div class="stickybox h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated fadeOutUp"> -->
+                <h2 class="bl_de">{{ 's7maxv.section-second.content-2_html' | t }}</h2>
+                <!-- </div> -->
+            </div>
+            <div class="content-3 content h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated">
+                <!-- <div class="stickybox h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated fadeOutUp"> -->
+                <h2 class="bl_de">{{ 's7maxv.section-second.content-3_html' | t }}</h2>
+                <!-- </div> -->
+            </div>
+            <div class="content-4 content h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated">
+                <!-- <div class="stickybox h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated fadeOutUp"> -->
+                <h2 class="bl_de">{{ 's7maxv.section-second.content-4_html' | t }}</h2>
+                <!-- </div> -->
+            </div>
+            <div class="content-5 content h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated">
+                <!-- <div class="stickybox h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated fadeOutUp"> -->
+                <h2 class="bl_de">{{ 's7maxv.section-second.content-5_html' | t }}</h2>
+                <!-- </div> -->
+            </div>
+            <div class="content-6 content h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated">
+                <!-- <div class="stickybox h-100 s7maxv-flex s7maxv-align-center s7maxv-justify-center animated fadeOutUp"> -->
+                <h2 class="bl_de">{{ 's7maxv.section-second.content-6_html' | t }}</h2>
+                <!-- </div> -->
+            </div>
+        </div>
+        <video class="video outer-video" autoplay preload muted loop webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" poster="{{ 'section-second-post.jpg' | asset_url }}">
+            <source src="{{ 'section-second-bg.mp4' | asset_url }}" type="video/mp4"/>
+        </video>
+        <video id="second_videobg" class="video-phone" preload muted loop webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" poster="{{ 'section-second-phone-post.jpg' | asset_url }}">
+            <source src="{{ 'section-second-phone-bg1.mp4' | asset_url }}" type="video/mp4"/>
+        </video>
+    </section>
+    <div class="ae-nav-container">
+        <div id="ae-nav" class="h6">
+            <a href="#" data-id="1" class="ae-active a-common" act="Click on Design" lab="<product name> - <page title>"
+               cat="Content Interactions">
+                <svg>
+                    <circle cx="9" cy="9" r="8" />
+                </svg>
+                <span data-datalayer="{{ 's7maxv.ae-nav.nav1' | t }}">{{ 's7maxv.ae-nav.nav1' | t }}</span>
+            </a>
+            <a href="#" data-id="2" class="a-common" act="Click on Photo" lab="<product name> - <page title>"
+               cat="Content Interactions">
+                <svg>
+                    <circle cx="9" cy="9" r="8" />
+                </svg>
+                <span data-datalayer="{{ 's7maxv.ae-nav.nav2' | t }}">{{ 's7maxv.ae-nav.nav2' | t }}</span>
+            </a>
+            <a href="#" data-id="3" class="a-common" act="Click on Photos" lab="<product name> - <page title>"
+               cat="Content Interactions">
+                <svg>
+                    <circle cx="9" cy="9" r="8" />
+                </svg>
+                <span data-datalayer="{{ 's7maxv.ae-nav.nav3' | t }}">{{ 's7maxv.ae-nav.nav3' | t }}</span>
+            </a>
+            <a href="#" data-id="4" class="a-common" act="Click on Performance" lab="<product name> - <page title>"
+               cat="Content Interactions">
+                <svg>
+                    <circle cx="9" cy="9" r="8" />
+                </svg>
+                <span data-datalayer="{{ 's7maxv.ae-nav.nav4' | t }}">{{ 's7maxv.ae-nav.nav4' | t }}</span>
+            </a>
+            <!-- <a href="#" data-id="5" class="a-common" act="Click on Power" lab="<product name> - <page title>"
+                cat="Content Interactions">
+                <svg>
+                <circle cx="9" cy="9" r="8" />
+                </svg>
+                <span data-datalayer="续航">续航</span>
+            </a> -->
+            <!-- <a href="#" data-id="6" class="a-common" act="Click on Security" lab="<product name> - <page title>"
+                cat="Content Interactions">
+                <svg>
+                <circle cx="9" cy="9" r="8" />
+                </svg>
+                <span data-datalayer="安全">安全</span>
+            </a> -->
+        </div>
+        <div id="ae-design" class="ae-section" data-id="1">
+            <section class="section section-third s7maxv-flex s7maxv-flex-column s7maxv-align-center" id="emptyWashFillDock"  data-section="3">
+                <div class="section-third-container s7maxv-flex s7maxv-flex-column s7maxv-justify-center s7maxv-align-center">
+                    <div class="section-third-title section-text loaded-change">
+                        <h2 class="p-title font-bold text-center">{{ 's7maxv.section-third.title' | t }}</h2>
+                        <p class="p-desc text-center">{{ 's7maxv.section-third.desc_html' | t }}</p>
+                    </div>
+                    <div class="section-third-wrapper s7maxv-flex s7maxv-flex-column s7maxv-align-center s7maxv-justify-center">
+                        <div class="section-third-content s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                            <div class="content-item visibility-hidden">
+                                <div class="content-item-title">
+                                    <h3 class="p-subTitle font-bold">{{ 's7maxv.section-third.item1.subtitle' | t }}</h3>
+                                    <p class="p-desc">{{ 's7maxv.section-third.item1.desc' | t }}</p>
+                                </div>
+                                <div class="content-item-image space-between s7maxv-flex">
+                                    <img alt="{{ 's7maxv.section-third.item1.subtitle' | t }}" src="{{ 'selfWashing.png' | asset_img_url: 'master' }}">
+                                    <img alt="{{ 's7maxv.section-third.item1.subtitle' | t }}" class="animationImage1 machineImg" src="{{ 's7maxv-animation1-1.png' | asset_img_url: 'master' }}">
+                                </div>
+                            </div>
+                            <div class="s7maxv-position-absolute content-item content-item1 s7maxv-flex s7maxv-flex-column">
+                                <div class="s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                                    <div class="content-item-title">
+                                        <h3 class="p-subTitle font-bold">{{ 's7maxv.section-third.item1.subtitle' | t }}</h3>
+                                        <p class="p-desc">{{ 's7maxv.section-third.item1.desc' | t }}</p>
+                                    </div>
+                                </div>
+                                <div class="content-item-image s7maxv-flex s7maxv-justify-center position-relative">
+                                    <div class="order-area pc-show s7maxv-flex s7maxv-flex-column">
+                                        <div class="order-area-div">
+                                            <p style="color: #ffffff">01</p>
+                                            <p>02</p>
+                                            <p>03</p>
+                                            <p>04</p>
+                                        </div>
+                                    </div>
+                                    <video preload muted loop webkit-playsinline="true" playsinline="true" x5-playsinline="true"
+                                           x5-video-player-type="h5-page" poster="{{ 'selfWashing.png' | asset_url }}" class="outer-video">
+                                        <source src="{{ 'Self-Washing.mp4' | asset_url }}" type="video/mp4"/>
+                                    </video>
+                                    <div class="width-space"></div>
+                                    <img alt="{{ 's7maxv.section-third.item1.subtitle' | t }}" class="visibility-hidden machineImg" src="{{ 's7maxv-animation1-1.png' | asset_img_url: 'master' }}">
+                                    <div class="line-dot line-dot-1 s7maxv-position-absolute s7maxv-align-center s7maxv-flex">
+                                        <div class="transverse-line"></div>
+                                        <div class="circle-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="s7maxv-position-absolute content-item content-item2">
+                                <div class="s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                                    <div class="content-item-title">
+                                        <h3 class="p-subTitle font-bold">{{ 's7maxv.section-third.item2.subtitle' | t }}</h3>
+                                        <p class="p-desc">{{ 's7maxv.section-third.item2.desc_html' | t }}</p>
+                                    </div>
+                                </div>
+                                <div class="content-item-image s7maxv-flex s7maxv-justify-center position-relative">
+                                    <div class="order-area pc-show s7maxv-flex s7maxv-flex-column">
+                                        <div class="order-area-div">
+                                            <p>01</p>
+                                            <p style="color: #ffffff">02</p>
+                                            <p>03</p>
+                                            <p>04</p>
+                                        </div>
+                                    </div>
+                                    <video preload muted loop webkit-playsinline="true" playsinline="true" x5-playsinline="true"
+                                           x5-video-player-type="h5-page" poster="{{ 'selfRefilling.png' | asset_url }}" class="outer-video">
+                                        <source src="{{ 'Self-Refilling.mp4' | asset_url }}" type="video/mp4"/>
+                                    </video>
+                                    <div class="width-space"></div>
+                                    <img alt="{{ 's7maxv.section-third.item2.subtitle' | t }}" class="visibility-hidden machineImg" src="{{ 's7maxv-animation1-17.png' | asset_img_url: 'master' }}">
+                                    <div class="line-dot line-dot-2 s7maxv-position-absolute s7maxv-align-center s7maxv-flex">
+                                        <div class="transverse-line"></div>
+                                        <div class="circle-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="s7maxv-position-absolute content-item content-item3">
+                                <div class="s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                                    <div class="content-item-title">
+                                        <h3 class="p-subTitle font-bold">{{ 's7maxv.section-third.item3.subtitle' | t }}</h3>
+                                        <p class="p-desc">{{ 's7maxv.section-third.item3.desc' | t }}</p>
+                                    </div>
+                                </div>
+                                <div class="content-item-image s7maxv-flex s7maxv-justify-center position-relative">
+                                    <div class="order-area pc-show s7maxv-flex s7maxv-flex-column">
+                                        <div class="order-area-div">
+                                            <p>01</p>
+                                            <p>02</p>
+                                            <p style="color: #ffffff">03</p>
+                                            <p>04</p>
+                                        </div>
+                                    </div>
+                                    <video preload muted loop webkit-playsinline="true" playsinline="true" x5-playsinline="true"
+                                           x5-video-player-type="h5-page" poster="{{ 'selfCleaning.png' | asset_url }}" class="outer-video">
+                                        <source src="{{ 'Self-Cleaning.mp4' | asset_url }}" type="video/mp4"/>
+                                    </video>
+                                    <div class="width-space"></div>
+                                    <img alt="{{ 's7maxv.section-third.item3.subtitle' | t }}" class="visibility-hidden machineImg" src="{{ 's7maxv-animation1-33.png' | asset_img_url: 'master' }}">
+                                    <div class="line-dot line-dot-3 s7maxv-position-absolute s7maxv-align-center s7maxv-flex">
+                                        <div class="transverse-line"></div>
+                                        <div class="circle-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="s7maxv-position-absolute content-item content-item4">
+                                <div class="s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                                    <div class="content-item-title">
+                                        <h3 class="p-subTitle font-bold">{{ 's7maxv.section-third.item4.subtitle' | t }}</h3>
+                                        <p class="p-desc">{{ 's7maxv.section-third.item4.desc_html' | t }}</p>
+                                    </div>
+                                </div>
+                                <div class="content-item-image s7maxv-flex s7maxv-justify-center position-relative">
+                                    <div class="order-area pc-show s7maxv-flex s7maxv-flex-column">
+                                        <div class="order-area-div">
+                                            <p>01</p>
+                                            <p>02</p>
+                                            <p>03</p>
+                                            <p style="color: #ffffff">04</p>
+                                        </div>
+                                    </div>
+                                    <video preload muted loop webkit-playsinline="true" playsinline="true" x5-playsinline="true"
+                                           x5-video-player-type="h5-page" poster="{{ 'selfEmptying.png' | asset_url }}" class="outer-video">
+                                        <source src="{{ 'Self-Emptying.mp4' | asset_url }}" type="video/mp4"/>
+                                    </video>
+                                    <div class="width-space"></div>
+                                    <img alt="Self-Emptying" class="visibility-hidden machineImg" src="{{ 's7maxv-animation1-49.png' | asset_img_url: 'master' }}">
+                                    <div class="line-dot line-dot-4 s7maxv-position-absolute s7maxv-align-center s7maxv-flex">
+                                        <div class="transverse-line"></div>
+                                        <div class="circle-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="s7maxv-position-absolute animationImagePosition s7maxv-flex s7maxv-align-center pc-show">
+                                <img alt="animation" class="machineImageAnimation" src="{{ 's7maxv-animation1-1.png' | asset_img_url: 'master' }}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+        <div class="ae-section" data-id="2">
+            <section class="section section-forth s7maxv-flex s7maxv-flex-column s7maxv-align-center" id="section-forth" data-section="4">
+                <div class="section-wrapper position-sticky s7maxv-flex s7maxv-flex-column s7maxv-align-center w-100">
+                    <div class="section-forth-title s7maxv-flex s7maxv-flex-column s7maxv-align-center s7maxv-justify-center section-text loaded-change pc-show">
+                        <h3 class="p-title font-bold text-center">{{ 's7maxv.section-forth.title' | t }}</h3>
+                        <p class="p-desc text-center">{{ 's7maxv.section-forth.desc_html' | t }}</p>
+                        <p class="p-desc p-charge-svg">
+                            <svg width="39" height="31" viewBox="0 0 39 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_38_8)">
+                                    <path d="M22.4193 21.604V13.7233V11.0058H24.4574C24.4574 8.96771 25.8161 7.33722 27.7184 6.9296C25.2726 2.98924 20.9247 0.271749 16.0332 0C18.6148 2.17399 20.2453 5.43498 20.2453 8.96771C20.2453 15.4897 14.9462 20.7888 8.42422 20.7888C5.16323 20.7888 2.17399 19.43 0 17.2561C1.087 24.5933 7.33722 30.1641 14.9462 30.1641C18.4789 30.1641 21.7399 28.9413 24.3215 26.9031C23.0987 25.5444 22.4193 23.6422 22.4193 21.604Z" fill="#3BE96F"/>
+                                    <path d="M36.5502 13.1799V10.4624C36.5502 9.64715 35.8708 8.96777 35.0556 8.96777C34.2403 8.96777 33.561 9.64715 33.561 10.4624V13.1799H29.8923V10.4624C29.8923 9.64715 29.213 8.96777 28.3977 8.96777C27.5825 8.96777 26.9031 9.64715 26.9031 10.4624V13.1799H24.865V21.0606C24.865 24.0498 27.3107 26.3597 30.1641 26.3597H33.1533C36.1426 26.3597 38.4524 23.914 38.4524 21.0606V13.1799H36.5502ZM29.3488 23.914L31.5228 20.1095L29.213 18.0714L33.8327 14.5386L32.3381 17.9355L34.5121 19.8377L29.3488 23.914Z" fill="#3BE96F"/>
+                                    <path d="M32.0663 23.7781V28.9413" stroke="#3BE96F" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_38_8">
+                                        <rect width="38.7242" height="30.3" fill="white"/>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                            <span>{{ 's7maxv.section-forth.charge_text_html' | t }}</span>
+                        </p>
+                    </div>
+                    <div class="faster-text-area s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                        <p class="text-center font-bold">{{ 's7maxv.section-forth.faster_text1' | t }}</p>
+                        <p class="text-center font-bold">{{ 's7maxv.section-forth.faster_text2' | t }}</p>
+                    </div>
+                    <div class="faster-img-area frame-img s7maxv-flex s7maxv-flex-column s7maxv-align-center img-area1">
+                        <img alt="Fast Charging Roborock S7 MaxV" class="animation-image2" src="{{ 's7maxv-animation2-0.png' | asset_img_url: 'master' }}">
+                        <img alt="Fast Charging Roborock S7 MaxV" class="visibility-hidden" src="{{ 's7maxv-animation2-0.png' | asset_img_url: 'master' }}">
+                        <div class="text-one border-top-4 font-size-36 padding-top-12 line-height-13 nowrap font-bold">{{ 's7maxv.section-forth.img_text1_html' | t }}</div>
+                        <div class="text-two border-top-4 font-size-36 padding-top-12 line-height-13 nowrap font-bold">{{ 's7maxv.section-forth.img_text2' | t }}</div>
+                        <div class="text-three border-top-4 font-size-36 padding-top-12 line-height-13 nowrap font-bold">{{ 's7maxv.section-forth.img_text3_html' | t }}</div>
+                        <div class="lightning circleProgress_wrapper s7maxv-flex s7maxv-align-center s7maxv-justify-center">
+                            <canvas id="section-forth-canvas" width="120" height="120"></canvas>
+                            <img alt="lightning" src="{{ 'lightning.png' | asset_img_url: 'master' }}">
+                        </div>
+                    </div>
+                    <div class="section-forth-title s7maxv-flex s7maxv-flex-column s7maxv-align-center s7maxv-justify-center section-text loaded-change mobile-show">
+                        <h3 class="p-title font-bold text-center">{{ 's7maxv.section-forth.title' | t }}</h3>
+                        <p class="p-desc text-center">{{ 's7maxv.section-forth.desc_html' | t }}</p>
+                        <p class="p-desc p-charge-svg">
+                            <svg width="39" height="31" viewBox="0 0 39 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_38_8)">
+                                    <path d="M22.4193 21.604V13.7233V11.0058H24.4574C24.4574 8.96771 25.8161 7.33722 27.7184 6.9296C25.2726 2.98924 20.9247 0.271749 16.0332 0C18.6148 2.17399 20.2453 5.43498 20.2453 8.96771C20.2453 15.4897 14.9462 20.7888 8.42422 20.7888C5.16323 20.7888 2.17399 19.43 0 17.2561C1.087 24.5933 7.33722 30.1641 14.9462 30.1641C18.4789 30.1641 21.7399 28.9413 24.3215 26.9031C23.0987 25.5444 22.4193 23.6422 22.4193 21.604Z" fill="#3BE96F"/>
+                                    <path d="M36.5502 13.1799V10.4624C36.5502 9.64715 35.8708 8.96777 35.0556 8.96777C34.2403 8.96777 33.561 9.64715 33.561 10.4624V13.1799H29.8923V10.4624C29.8923 9.64715 29.213 8.96777 28.3977 8.96777C27.5825 8.96777 26.9031 9.64715 26.9031 10.4624V13.1799H24.865V21.0606C24.865 24.0498 27.3107 26.3597 30.1641 26.3597H33.1533C36.1426 26.3597 38.4524 23.914 38.4524 21.0606V13.1799H36.5502ZM29.3488 23.914L31.5228 20.1095L29.213 18.0714L33.8327 14.5386L32.3381 17.9355L34.5121 19.8377L29.3488 23.914Z" fill="#3BE96F"/>
+                                    <path d="M32.0663 23.7781V28.9413" stroke="#3BE96F" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_38_8">
+                                        <rect width="38.7242" height="30.3" fill="white"/>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                            <span>{{ 's7maxv.section-forth.charge_text_html' | t }}</span>
+                        </p>
+                    </div>
+                    <div class="intelligence-area s7maxv-flex s7maxv-flex-column s7maxv-align-center section-text loaded-change">
+                        <h2 class="p-title font-bold text-center">{{ 's7maxv.section-forth.intelligence.title' | t }}</h2>
+                        <p class="p-desc text-center">{{ 's7maxv.section-forth.intelligence.desc' | t }}</p>
+                        <div class="intelligence-area-img s7maxv-flex s7maxv-justify-center">
+                            <div class="statistics-area">
+                                <div class="statistics-div">
+                                    <p class="font-size-129 text-center font-bold">{{ 's7maxv.section-forth.intelligence.text1' | t }}</p>
+                                    <p class="font-size-36 text-center">{{ 's7maxv.section-forth.intelligence.text2_html' | t }}</p>
+                                </div>
+                                <div class="statistics-div">
+                                    <p class="font-size-129 text-center font-bold">{{ 's7maxv.section-forth.intelligence.text3' | t }}</p>
+                                    <p class="font-size-36 text-center">{{ 's7maxv.section-forth.intelligence.text4_html' | t }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="faster-img-area s7maxv-flex s7maxv-flex-column alig$(ele).find('.faster-img-area.frame-img').children('img:first-child')n-center mobile-show img-area2">
+                        <img alt="Roborock S7 MaxV has all-knowing intelligence " src="{{ 's7maxv-animation2-70.png' | asset_img_url: 'master' }}">
+                        <div class="text-one border-top-4 font-size-36 padding-top-12 line-height-13 nowrap font-bold">{{ 's7maxv.section-forth.img_text1_html' | t }}</div>
+                        <div class="text-two border-top-4 font-size-36 padding-top-12 line-height-13 nowrap font-bold">{{ 's7maxv.section-forth.img_text2' | t }}</div>
+                        <div class="text-three border-top-4 font-size-36 padding-top-12 line-height-13 nowrap font-bold">{{ 's7maxv.section-forth.img_text3_html' | t }}</div>
+                    </div>
+                    <div class="video-wrapper s7maxv-position-absolute s7maxv-flex s7maxv-justify-center s7maxv-align-center">
+                        <video muted preload webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" class="behind-video pc-show outer-video">
+                            <source src="{{ 'See-it-Dodge-it.mp4' | asset_url }}" type="video/mp4"/>
+                        </video>
+                        <video loop muted preload webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" class="behind-video mobile-show outer-video">
+                            <source src="{{ 'See-it-Dodge-it.mp4' | asset_url }}" type="video/mp4"/>
+                        </video>
+                    </div>
+                    <div class="s7maxv-flex s7maxv-flex-column s7maxv-align-center w-100 video-img-area s7maxv-position-absolute">
+                        <div class="section-sixth-title s7maxv-flex s7maxv-flex-column s7maxv-align-center s7maxv-justify-center section-text loaded-change s7maxv-position-absolute">
+                            <h2 class="p-title font-bold text-center">{{ 's7maxv.section-sixth.title' | t }}</h2>
+                            <p class="p-desc text-center">{{ 's7maxv.section-sixth.desc' | t }}</p>
+                            <p class="p-annotation">{{ 's7maxv.section-sixth.annotation' | t }}</p>
+                        </div>
+                        <div class="w-100 s7maxv-flex position-relative h-100 s7maxv-align-center img-div">
+                            <div class="w-100 position-relative">
+                                <img alt="Roborock S7 MaxV see and dodge obstacles" class="section-sixth-bg w-100" src="{{ 'section-sixth-bg.jpg' | asset_img_url: 'master' }}">
+                                <div class="svg-area s7maxv-position-absolute s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                                    <img alt="sun" class="sun-svg" src="/cdn/shop/t/26/assets/sun-svg.svg">
+                                    <div class="dashed-divider"><span></span></div>
+                                    <img alt="moon" class="moon-svg" src="/cdn/shop/t/26/assets/moon-svg.svg">
+                                </div>
+                            </div>
+                        </div>
+                        <!--                            <div class="section-sixth-bottom w-100 s7maxv-position-absolute">-->
+                        <!--                            </div>-->
+                    </div>
+                    <div class="section-forth-modal"></div>
+                </div>
+            </section>
+
+
+            <section class="section section-seventh s7maxv-flex s7maxv-flex-column s7maxv-align-center h-300" data-section="7">
+                <div class="section-content s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                    <div class="section-seventh-title s7maxv-flex s7maxv-flex-column section-text s7maxv-align-center loaded-change">
+                        <h2 class="p-title font-bold text-center">{{ 's7maxv.section-seventh.title' | t }}</h2>
+                        <p class="p-desc text-center">{{ 's7maxv.section-seventh.desc' | t }}</p>
+                    </div>
+                    <div class="section-seventh-content position-sticky ">
+                        <img alt="Roborock S7 MaxV recognizes and reacts different hazards" class="pc-show" id="animation-image3" src="{{ 'qipan1.png' | asset_img_url: 'master' }}">
+                        <img alt="Roborock S7 MaxV recognizes and reacts different hazards" class="mobile-show" id="animation-image3" src="{{ 'qipan-m1.png' | asset_img_url: 'master' }}">
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section-eighth h-300" data-section="8">
+                <div class="position-sticky section-content h-100">
+                    <div class="s7maxv-position-absolute subContent s7maxv-flex w-100">
+                        <div class="section-eighth-title s7maxv-w-50 s7maxv-flex s7maxv-flex-column s7maxv-align-center s7maxv-justify-center section-text loaded-change">
+                            <h2 class="p-title font-bold text-left">{{ 's7maxv.section-eighth.title' | t }}</h2>
+                            <div class="pc-show">
+                                <p class="p-desc text-left">{{ 's7maxv.section-eighth.desc_prew' | t }}
+                                    <br><br>
+                                    {{ 's7maxv.section-eighth.desc_next_html' | t }}
+                                </p>
+                                <p class="p-annotation">{{ 's7maxv.section-eighth.annotation' | t }}</p>
+                            </div>
+                        </div>
+                        <div class="s7maxv-w-50 s7maxv-flex position-relative bed_box">
+                            <img alt="Navigate Roborock S7 MaxV with 3D map or Matrix map to clean" class="w-100 bed" src="{{ 'bed1.png' | asset_img_url: 'master' }}">
+                            <img alt="Navigate Roborock S7 MaxV with 3D map or Matrix map to clean" class="w-100 bed" src="{{ 'bed2.png' | asset_img_url: 'master' }}">
+                        </div>
+                        <div class="bed_map_box">
+                            <img alt="Navigate Roborock S7 MaxV with 3D map or Matrix map to clean" class="w-100 bed_map" src="{{ 'bed-mobile.jpg' | asset_img_url: 'master' }}">
+                        </div>
+                        <div class="mobile-show mobile-text">
+                            <p class="p-mobile">{{ 's7maxv.section-eighth.desc_prew' | t }}
+                            </p>
+                        </div>
+                        <div class="picture_group">
+                            <img alt="Navigate Roborock S7 MaxV with 3D map or Matrix map to clean" class="phone" src="{{ 'phone1.png' | asset_img_url: 'master' }}">
+                            <img alt="Navigate Roborock S7 MaxV with 3D map or Matrix map to clean" class="phone" src="{{ 'phone2.png' | asset_img_url: 'master' }}">
+                            <img alt="Navigate Roborock S7 MaxV with 3D map or Matrix map to clean" class="phone" src="{{ 'phone3.png' | asset_img_url: 'master' }}">
+                            <img alt="Navigate Roborock S7 MaxV with 3D map or Matrix map to clean" class="phone" src="{{ 'phone4.png' | asset_img_url: 'master' }}">
+                            <img alt="Navigate Roborock S7 MaxV with 3D map or Matrix map to clean" class="phone_bg" src="{{ 'phonebg.png' | asset_img_url: 'master' }}" style="opacity: 0;">
+                        </div>
+                        <div class="phone_map">
+                            <img alt="Navigate Roborock S7 MaxV with 3D map or Matrix map to clean" src="{{ 'phone-map.png' | asset_img_url: 'master' }}">
+                            <p>{{ 's7maxv.section-eighth.desc_next_html' | t }}</p>
+                            <p class="p-annotation">{{ 's7maxv.section-eighth.annotation' | t }}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-ninth s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                <h2 class="p-title font-bold text-center">{{ 's7maxv.section-ninth.title' | t }}</h2>
+                <div class="map-area s7maxv-flex">
+                    <img alt="map" class="img-map mobile-show" src="{{ 'map.png' | asset_img_url: 'master' }}">
+                    <video muted preload loop webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" class="pc-show outer-video">
+                        <source src="{{ 'order.mp4' | asset_url }}" type="video/mp4"/>
+                    </video>
+                    <video muted preload loop webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" class="mobile-show outer-video">
+                        <source src="{{ 'order-mobile.mp4' | asset_url }}" type="video/mp4"/>
+                    </video>
+                </div>
+                <p class="p-desc text-left">{{ 's7maxv.section-ninth.desc' | t }}
+                </p>
+            </section>
+
+            <section class="section-tenth h-300 section" data-section="10">
+                <div class="position-sticky section-tenth-content s7maxv-flex h-100">
+                    <div class="mobile-top">
+                        <div class="s7maxv-w-50 img-area s7maxv-flex s7maxv-align-center">
+                            <img alt="lock" class="lock-img mobile-show" src="{{ 'lock-close.png' | asset_img_url: 'master' }}">
+                            <img alt="lock" class="lock-img pc-show" src="{{ 'lock.png' | asset_img_url: 'master' }}">
+                        </div>
+                        <div class="s7maxv-w-50 text-area s7maxv-flex s7maxv-align-center">
+                            <p class="privacy font-bold"><span class="text">{{ 's7maxv.section-tenth.privacy_html' | t }}</span><span class="mask mask1"></span><span class="mask mask2"></span></p>
+                            <a href="https://www.certipedia.com/quality_marks/1111249103?locale=en" target="_blank" rel="nofollow">
+                                <img alt="Roborock S7 MaxV with absolute privacy" class="mobile-privacy-img" src="{{ 'privacy1.png' | asset_img_url: 'master' }}" style="display: none;">
+                            </a>
+                            <a href="https://www.certipedia.com/quality_marks/1111252031?locale=en" target="_blank" rel="nofollow">
+                                <img alt="Roborock S7 MaxV with absolute privacy" class="mobile-privacy-img" src="{{ 'privacy2.png' | asset_img_url: 'master' }}" style="display: none;">
+                            </a>
+                            {% comment %}<div class="privacy-link mobile-show">{% endcomment %}
+                                {% comment %}<a href="https://www.certipedia.com/quality_marks/1111249103?locale=en" target="_blank" rel="nofollow" class="text-white" style="font-size: 9px;text-align:center;-webkit-text-size-adjust:none;">{{ 's7maxv.section-tenth.mlink_label' | t }}</a>{% endcomment %}
+                            {% comment %}</div>{% endcomment %}
+                            <div class="text-content">
+                                <p class="p-desc">{{ 's7maxv.section-tenth.desc_html' | t }}</p>
+                                <div class="s7maxv-flex">
+                                    <a href="https://www.certipedia.com/quality_marks/1111249103?locale=en" target="_blank" rel="nofollow">
+                                        <img alt="Roborock S7 MaxV with absolute privacy" class="privacy-img" src="{{ 'privacy1.png' | asset_img_url: 'master' }}">
+                                    </a>
+                                    <a href="https://www.certipedia.com/quality_marks/1111252031?locale=en" target="_blank" rel="nofollow">
+                                        <img alt="Roborock S7 MaxV with absolute privacy" class="privacy-img" src="{{ 'privacy2.png' | asset_img_url: 'master' }}">
+                                    </a>
+                                    {% comment %}<div class="privacy-link pc-show">{% endcomment %}
+                                        {% comment %}<a href="https://www.certipedia.com/quality_marks/1111249103?locale=en" target="_blank" rel="nofollow" class="text-white" style="font-size: 12px;">{{ 's7maxv.section-tenth.link_label' | t }}</a>{% endcomment %}
+                                    {% comment %}</div>{% endcomment %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="p-desc mobile-show mobile-desc">{{ 's7maxv.section-tenth.desc_html' | t }}</p>
+                </div>
+            </section>
+        </div>
+        <div class="ae-section" data-id="3">
+            <section class="section-eleventh s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                <picture class="mobile-show">
+                    <source media="(max-width:750px)" srcset="{{ 'Pascal-mobile.png' | asset_img_url: 'master' }}">
+                    <img alt="Pascal" class="w-100" src="{{ 'Pascal.png' | asset_img_url: 'master' }}">
+                </picture>
+                <video width="100%" preload muted loop webkit-playsinline="true" playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page"
+                       class="pc-show outer-video" poster="{{ 'Pascal.png' | asset_url }}">
+                    <source src="{{ '5100-Pa.mp4' | asset_url }}" type="video/mp4"/>
+                </video>
+                <div class="text-area">
+                    <p class="section-eleventh-title font-bold">{{ 's7maxv.section-eleventh.title' | t }}</p>
+                    <h2 class="section-eleventh-subtitle font-bold">{{ 's7maxv.section-eleventh.subtitle' | t }}</h2>
+                    <p class="p-desc">{{ 's7maxv.section-eleventh.desc_html' | t }}</p>
+                </div>
+            </section>
+        </div>
+        <div class="ae-section" data-id="4">
+
+            <section class='section-twelfth s7maxv-flex s7maxv-flex-column s7maxv-align-center'>
+                <div class="section-twelfth-item s7maxv-flex">
+                    <div class="text-area s7maxv-flex s7maxv-flex-column s7maxv-justify-center s7maxv-align-center">
+                        <div class="text-content">
+                            <h2 class="p-title font-bold">{{ 's7maxv.section-twelfth.title1' | t }}</h2>
+                            <p class="p-desc">{{ 's7maxv.section-twelfth.desc1_html' | t }}</p>
+                        </div>
+                    </div>
+                    <img alt="Roborock S7 MaxV suction power has a maximum of 5100 Pa" class="section-twelfth-img" src="{{ 'ready-to-raise-up.png' | asset_img_url: 'master' }}">
+                </div>
+                <div class="section-twelfth-item s7maxv-flex">
+                    <img alt="Roborock S7 MaxV suction power has a maximum of 5100 Pa" class="section-twelfth-img" src="{{ 'mop-with.png' | asset_img_url: 'master' }}">
+                    <div class="text-area s7maxv-flex s7maxv-flex-column s7maxv-justify-center s7maxv-align-center">
+                        <div class="text-content">
+                            <h2 class="p-title font-bold">{{ 's7maxv.section-twelfth.title2_html' | t }}</h2>
+                            <p class="p-desc">{{ 's7maxv.section-twelfth.desc2_html' | t }}</p>
+                            <div class="btn">{{ 's7maxv.section-twelfth.btn' | t }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-twelfth-item s7maxv-flex">
+                    <div class="text-area s7maxv-flex s7maxv-flex-column s7maxv-justify-center s7maxv-align-center">
+                        <div class="text-content">
+                            <h2 class="p-title font-bold">{{ 's7maxv.section-twelfth.title3' | t }}</h2>
+                            <p class="p-desc">{{ 's7maxv.section-twelfth.desc3' | t }}</p>
+                        </div>
+                    </div>
+                    <picture>
+                        <source media="(max-width:750px)" srcset="{{ 'floating-brush-mobile.png' | asset_img_url: 'master' }}">
+                        <img alt="Roborock S7 MaxV with upgraded floating all-rubber brush" class="section-twelfth-img" src="{{ 'floating-brush.png' | asset_img_url: 'master' }}">
+                    </picture>
+                </div>
+            </section>
+            <section class="section-thirteenth s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+                <div class="mobile-show  s7maxv-flex s7maxv-flex-column">
+                    <div class="section-thirteenth-title s7maxv-flex s7maxv-flex-column">
+                        <h2 class="p-title font-bold">{{ 's7maxv.section-thirteenth.title' | t }}</h2>
+                        <p class="p-desc">{{ 's7maxv.section-thirteenth.desc' | t }}</p>
+                    </div>
+                    <div class="section-thirteenth-img">
+                        <img alt="Roborock S7 MaxV upgrades remote viewing and enables a chat with onboard mic" class="dog-person mobile-show" src="{{ 'dog-person.png' | asset_img_url: 'master' }}">
+                    </div>
+                </div>
+
+                <div class="pc-show s7maxv-flex s7maxv-flex-column" style="max-width: 96%">
+                    <div class="section-thirteenth-title s7maxv-flex s7maxv-flex-column">
+                        <h2 class="p-title font-bold">{{ 's7maxv.section-thirteenth.title' | t }}</h2>
+                        <p class="p-desc">{{ 's7maxv.section-thirteenth.desc' | t }}</p>
+                    </div>
+                    <div class="section-thirteenth-img">
+                        <img alt="Roborock S7 MaxV upgrades remote viewing and enables a chat with onboard mic" class="dog pc-show" src="{{ 'dog.png' | asset_img_url: 'master' }}">
+                        <img alt="Roborock S7 MaxV upgrades remote viewing and enables a chat with onboard mic" class="person pc-show" src="{{ 'person.png' | asset_img_url: 'master' }}">
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-fourteenth s7maxv-flex">
+                <div class="section-fourteenth-title s7maxv-flex s7maxv-align-center">
+                    <div class="title-content s7maxv-flex s7maxv-flex-column">
+                        <h2 class="p-title font-bold">{{ 's7maxv.section-fourteenth.title_html' | t }}</h2>
+                        <p class="p-img s7maxv-flex">
+                            <button class="s7maxv-btn goPrev" id="goPrev">
+                                <img alt="arrow-right-reverse" class="imgreverse imgblock" src="{{ 'arrow-right.png' | asset_img_url: 'master' }}">
+                                <img alt="arrow-left" class="img imgdisabled" src="{{ 'arrow-left.png' | asset_img_url: 'master' }}">
+                            </button>
+                            <button class="s7maxv-btn goNext" id="goNext">
+                                <img alt="arrow-right" class="img imgblock" src="{{ 'arrow-right.png' | asset_img_url: 'master' }}">
+                                <img alt="arrow-left-reverse" class="imgreverse imgdisabled" src="{{ 'arrow-left.png' | asset_img_url: 'master' }}">
+                            </button>
+                        </p>
+                    </div>
+                </div>
+                <div id="mySwiper" class="swiper imgList">
+                    <div class="swiper-wrapper imgList-content s7maxv-flex">
+                        <div class="swiper-slide"><img alt="Roborock S7 MaxV design" src="{{ 'swiper1.png' | asset_img_url: 'master' }}"></div>
+                        <div class="swiper-slide"><img alt="Roborock S7 MaxV view" src="{{ 'swiper2.png' | asset_img_url: 'master' }}"></div>
+                        <div class="swiper-slide"><img alt="Roborock S7 MaxV image" src="{{ 'swiper3.png' | asset_img_url: 'master' }}"></div>
+                        <div class="swiper-slide"><img alt="Roborock S7 MaxV image" src="{{ 'swiper4.png' | asset_img_url: 'master' }}"></div>
+                        <div class="swiper-slide"><img alt="Roborock S7 MaxV image" src="{{ 'swiper5.png' | asset_img_url: 'master' }}"></div>
+                        <div class="swiper-slide"><img alt="Roborock S7 MaxV image" src="{{ 'swiper6.png' | asset_img_url: 'master' }}"></div>
+                        <div class="swiper-slide"><img alt="Roborock S7 MaxV image" src="{{ 'swiper7.png' | asset_img_url: 'master' }}"></div>
+                        <div class="swiper-slide"><img alt="Roborock S7 MaxV image" src="{{ 'swiper8.png' | asset_img_url: 'master' }}"></div>
+                        <div class="swiper-slide last"><img alt="Roborock S7 MaxV image" src="{{ 'swiper9.png' | asset_img_url: 'master' }}"></div>
+                        {% comment %}<div class="swiper-slide"><img alt="Roborock S7 MaxV image" src="{{ 'swiper10.png' | asset_img_url: 'master' }}"></div>{% endcomment %}
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+    <section class="section-fifteenth s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+        <div class="section-fifteenth-marks s7maxv-flex">
+            <div class="marks-item s7maxv-flex s7maxv-flex-column s7maxv-justify-center">
+                <div class="item-content">
+                    <img alt="Roborock S7 MaxV technologies" class="width-67" src="/cdn/shop/t/26/assets/PreciSense.svg">
+                    <p>{{ 's7maxv.section-fifteenth.svg.desc1' | t }}</p>
+                </div>
+            </div>
+            <div class="marks-item s7maxv-flex s7maxv-flex-column s7maxv-justify-center">
+                <div class="item-content">
+                    <img alt="Roborock S7 MaxV technologies" class="width-61" src="/cdn/shop/t/26/assets/ReactiveAI.svg">
+                    <p>{{ 's7maxv.section-fifteenth.svg.desc2' | t }}</p>
+                </div>
+            </div>
+            <div class="marks-item s7maxv-flex s7maxv-flex-column s7maxv-justify-center">
+                <div class="item-content">
+                    <img alt="Roborock S7 MaxV technologies" class="width-67" src="/cdn/shop/t/26/assets/Adaptive.svg">
+                    <p>{{ 's7maxv.section-fifteenth.svg.desc3' | t }}</p>
+                </div>
+            </div>
+            <div class="marks-item s7maxv-flex s7maxv-flex-column s7maxv-justify-center">
+                <div class="item-content">
+                    <img alt="Roborock S7 MaxV technologies" class="width-74" src="/cdn/shop/t/26/assets/Mapping.svg">
+                    <p>{{ 's7maxv.section-fifteenth.svg.desc4' | t }}</p>
+                </div>
+            </div>
+            <div class="marks-item s7maxv-flex s7maxv-flex-column s7maxv-justify-center">
+                <div class="item-content">
+                    <img alt="Roborock S7 MaxV technologies" class="width-72" src="/cdn/shop/t/26/assets/Washable.svg">
+                    <p>{{ 's7maxv.section-fifteenth.svg.desc5_html' | t }}</p>
+                </div>
+            </div>
+            <div class="marks-item s7maxv-flex s7maxv-flex-column s7maxv-justify-center">
+                <div class="item-content">
+                    <img alt="Roborock S7 MaxV technologies" class="width-67" src="/cdn/shop/t/26/assets/Automatic.svg">
+                    <p>{{ 's7maxv.section-fifteenth.svg.desc6' | t }}</p>
+                </div>
+            </div>
+            <div class="marks-item s7maxv-flex s7maxv-flex-column s7maxv-justify-center">
+                <div class="item-content">
+                    <img alt="Roborock S7 MaxV technologies" class="width-68" src="/cdn/shop/t/26/assets/ScratchSafe.svg">
+                    <p>{{ 's7maxv.section-fifteenth.svg.desc7' | t }}</p>
+                </div>
+            </div>
+            <div class="marks-item s7maxv-flex s7maxv-flex-column s7maxv-justify-center">
+                <div class="item-content">
+                    <img alt="Roborock S7 MaxV technologies" class="width-74" src="/cdn/shop/t/26/assets/Sensient.svg">
+                    <p>{{ 's7maxv.section-fifteenth.svg.desc8' | t }}</p>
+                </div>
+            </div>
+            <div class="marks-item s7maxv-flex s7maxv-flex-column s7maxv-justify-center">
+                <div class="item-content">
+                    <img alt="Roborock S7 MaxV technologies" class="width-65" src="/cdn/shop/t/26/assets/Child-Lock.svg">
+                    <p>{{ 's7maxv.section-fifteenth.svg.desc9' | t }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-area s7maxv-flex s7maxv-flex-column s7maxv-align-center">
+            {% comment %} <p class="p-title font-bold text-center">Availability Alert</p>
+            <p class="p-desc text-center">Sign up now and get alerted when the S7 MaxV series becomes available in your region.</p>
+            <p class="p-input">
+                <input type="text" placeholder="Email Address" class="email-input">
+                <span class="input-button s7maxv-flex s7maxv-align-center s7maxv-justify-center">
+                        <span class="triangle-right"></span>
+                        <span class="triangle-right-inner"></span>
+                    </span>
+            </p> {% endcomment %}
+
+            <section class="email container">
+                {% form 'customer' %}
+                {{ form.errors | default_errors }}
+                {% if form.posted_successfully? %}
+                    <div class="newsletter--form py-9 space-responsive">
+                        <div class="note form-success">{{ 'general.index.subscription_success' | t }}</div>
+                    </div>
+                {% else %}
+                <h2 class="p-title font-bold text-center">{{ 's7maxv.section-fifteenth.email.h3' | t }}</h2>
+                <p class="p-desc text-center">{{ 's7maxv.section-fifteenth.email.label' | t }}</p>
+                <div class="p-input">
+                    <input type="hidden" name="contact[tags]" value="s7-maxv">
+                    <div class="input-box" style="border: 1px solid #d6d6d6;">
+                        <input style="outline: none;" type="email" required value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="Email" autocorrect="off" autocapitalize="off">
+                        <span class="bg-primary">
+                            <button id="Subscribe" type="submit"
+                            aria-label="Subscription now">
+                            <span>
+                                <svg 
+                                xmlns="http://www.w3.org/2000/svg"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                width="24px" height="25px">
+                                <image  x="0px" y="0px" width="24px" height="25px"  xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                                </svg>
+                            </span>
+                            <span class="newsletter__submit-text--small">
+                                <span class="icon icon-arrow-right" aria-hidden="true"></span>
+                            </span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+                {% endif %}
+                {% endform %}
+            </section>
+
+        </div>
+    </section>
+    <section class="section-sixteenth s7maxv-flex s7maxv-flex-column s7maxv-align-center pc-show">
+        <div class="section-sixteenth-title">
+            <h2 class="p-title font-bold text-center">{{ 's7maxv.section-sixteenth.title' | t }}</h2>
+        </div>
+        <table class="compare-table">
+            <tr>
+                <th>{{ 's7maxv.section-sixteenth.s7maxvultra.name' | t }}</th>
+                <th>{{ 's7maxv.section-sixteenth.s7maxvplus.name' | t }}</th>
+                <th>{{ 's7maxv.section-sixteenth.s7maxv.name' | t }}</th>
+            </tr>
+            <tr>
+                <td><img alt="Roborock S7 MaxV Ultra" src="{{ 'S7-MaxV-Ultra.png' | asset_img_url: 'master' }}"></td>
+                <td><img alt="Roborock S7 MaxV Plus" src="{{ 'S7-MaxV-Plus.png' | asset_img_url: 'master' }}"></td>
+                <td><img alt="Roborock S7 MaxV" src="{{ 'S7-MaxV.png' | asset_img_url: 'master' }}"></td>
+            </tr>
+            <tr>
+                <td>
+                    {% if section.settings.open_purchase1 %}
+                        <button class="buy-now purchase-sales-channel-btn" product-name="S7-MaxV-Ultra"
+                                data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+                    {% else %}
+                        <a href="{{ section.settings.btn_link1 }}"><button class="buy-now">{{ section.settings.btn_text1 }}</button></a>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if section.settings.open_purchase2 %}
+                        <button class="buy-now purchase-sales-channel-btn" product-name="S7-MaxV-Plus"
+                                data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+                    {% else %}
+                        <a href="{{ section.settings.btn_link2 }}"><button class="buy-now">{{ section.settings.btn_text2 }}</button></a>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if section.settings.open_purchase3 %}
+                        <button class="buy-now purchase-sales-channel-btn" product-name="S7-MaxV"
+                                data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text3 }}</button>
+                    {% else %}
+                        <a href="{{ section.settings.btn_link3 }}"><button class="buy-now">{{ section.settings.btn_text3 }}</button></a>
+                    {% endif %}
+                </td>
+            <tr>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvultra.f1' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvplus.f1' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxv.f1' | t }}</p></td>
+            </tr>
+            <tr>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvultra.f2' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvplus.f2' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxv.f2' | t }}</p></td>
+            </tr>
+            <tr>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvultra.f3' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvplus.f3' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxv.f3' | t }}</p></td>
+            </tr>
+            <tr>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvultra.f4_html' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvplus.f4_html' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxv.f4_html' | t }}</p></td>
+            </tr>
+            <tr>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvultra.f5_html' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvplus.f5_html' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxv.f5_html' | t }}</p></td>
+            </tr>
+            <tr>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvultra.f6_html' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxvplus.f6_html' | t }}</p></td>
+                <td><p>{{ 's7maxv.section-sixteenth.s7maxv.f6_html' | t }}</p></td>
+            </tr>
+        </table>
+        <div class="s7maxv-flex s7maxv-justify-center see-more-div">
+            <a class="font-bold font-size-22 see-more-a s7maxv-justify-center s7maxv-flex s7maxv-align-center" href="/pages/robot-vacuum-cleaner-compare">{{ 's7maxv.section-sixteenth.btn' | t }}</a>
+        </div>
+    </section>
+    <section class="section-sixteenth s7maxv-flex s7maxv-flex-column s7maxv-align-center mobile-show">
+        <div class="section-sixteenth-title">
+            <h2 class="p-title font-bold text-center">{{ 's7maxv.section-sixteenth.title' | t }}</h2>
+            <p class="p-subtitle text-center">{{ 's7maxv.section-sixteenth.subtitle' | t }}</p>
+        </div>
+        <div class="compare">
+            <div class="left">
+                <div class="info">
+                    <img alt="Roborock S7 MaxV Ultra" src="{{ 'S7-MaxV-Ultra.png' | asset_img_url: 'master' }}">
+                    <h5>{{ 's7maxv.section-sixteenth.s7maxvultra.name' | t }}</h5>
+                    {% if section.settings.open_purchase1 %}
+                        <button class="buy-now purchase-sales-channel-btn" product-name="S7-MaxV-Ultra"
+                                data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+                    {% else %}
+                        <a href="{{ section.settings.btn_link1 }}"><button class="buy-now">{{ section.settings.btn_text1 }}</button></a>
+                    {% endif %}
+                </div>
+                <div class="info">
+                    <img alt="Roborock S7 MaxV Plus" src="{{ 'S7-MaxV-Plus.png' | asset_img_url: 'master' }}">
+                    <h5>{{ 's7maxv.section-sixteenth.s7maxvplus.name' | t }}</h5>
+                    {% if section.settings.open_purchase2 %}
+                        <button class="buy-now purchase-sales-channel-btn" product-name="S7-MaxV-Plus"
+                                data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+                    {% else %}
+                        <a href="{{ section.settings.btn_link2 }}"><button class="buy-now">{{ section.settings.btn_text2 }}</button></a>
+                    {% endif %}
+                </div>
+                <div class="info">
+                    <img alt="Roborock S7 MaxV" src="{{ 'S7-MaxV.png' | asset_img_url: 'master' }}">
+                    <h5>{{ 's7maxv.section-sixteenth.s7maxv.name' | t }}</h5>
+                    {% if section.settings.open_purchase3 %}
+                        <button class="buy-now purchase-sales-channel-btn" product-name="S7-MaxV"
+                                data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text3 }}</button>
+                    {% else %}
+                        <a href="{{ section.settings.btn_link3 }}"><button class="buy-now">{{ section.settings.btn_text3 }}</button></a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="right">
+                <div class="function">
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvultra.f1' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvultra.f2' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvultra.f3' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvultra.f4_html' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvultra.f5_html' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvultra.f6_html' | t }}</p>
+                </div>
+                <div class="function">
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvplus.f1' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvplus.f2' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvplus.f3' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvplus.f4_html' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvplus.f5_html' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxvplus.f6_html' | t }}</p>
+                </div>
+                <div class="function">
+                    <p>{{ 's7maxv.section-sixteenth.s7maxv.f1' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxv.f2' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxv.f3' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxv.f4_html' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxv.f5_html' | t }}</p>
+                    <p>{{ 's7maxv.section-sixteenth.s7maxv.f6_html' | t }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="s7maxv-flex s7maxv-justify-center see-more-div">
+            <a class="font-bold font-size-22 see-more-a s7maxv-justify-center s7maxv-flex s7maxv-align-center" href="/pages/robot-vacuum-cleaner-compare">{{ 's7maxv.section-sixteenth.btn' | t }}</a>
+        </div>
+    </section>
+    <section class="section-seventeenth">
+        <div class="section-sixteenth-container">
+            <div class="s7maxv-flex">
+                <p class="span">* </p>
+                <p>{{ 's7maxv.section-seventeenth.desc0' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">1.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc1' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">2.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc2' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">3.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc3' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">4.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc4' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">5.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc5' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">6.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc6' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">7.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc7' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">8.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc8' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">9.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc9' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">10.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc10' | t }}</p>
+            </div>
+            <div class="s7maxv-flex">
+                <p class="span">11.</p>
+                <p>{{ 's7maxv.section-seventeenth.desc11' | t }}</p>
+            </div>
+        </div>
+    </section>
+</div>
+<div class="full_screen_video">
+    <button type="button" class="video-close modal-close" data-dismiss="modal" aria-label="Close">
+        <img class="ico-close" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="full_video" role="document">
+        <div class="modal-content border-0">
+          <div class="modal-body p-0">
+            <div class="embed-responsive embed-responsive-16by9">
+            {% comment %} src="https://www.youtube-nocookie.com/embed/q5eh1AufmCQ?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"  {% endcomment %}
+            <iframe allowfullscreen="" src="https://www.youtube-nocookie.com/embed/1L1fqZ8a7no?enablejsapi=1&amp;modestbranding=1&amp;showinfo=0&amp;rel=0&amp;theme=light&amp;color=white&amp;controls=1&amp;disablekb=1">
+</iframe>
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+{% render "component-out-s7-pro-ultra" %}
+
+<script defer src="{{ 'swiper-bundle.min.js' | asset_url }}"></script>
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<script defer src="{{ 'leftNav.js' | asset_url }}"></script>
+<script defer src="{{ 's7maxv.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "page",
+  "settings": [
+    {
+        "type": "checkbox",
+        "id": "show_purchase",
+        "label": "Show purchase btn",
+        "default": false
+    },
+    {
+        "type": "text",
+        "id": "purchase_btn_text",
+        "label": "purchase btn text",
+        "default": "Purchase now"
+    },
+    {
+      "type": "text",
+      "id": "btn_text1",
+      "label": "compare btn text 1",
+      "default": "Coming soon"
+    },
+    {
+        "type": "url",
+        "id": "btn_link1",
+        "label": "compare btn 1 link"
+    }, 
+    {
+      "type": "checkbox",
+      "id": "open_purchase1",
+      "label": "compare btn 1 open purchase",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "btn_text2",
+      "label": "compare btn text 2",
+      "default": "Coming soon"
+    },
+    {
+        "type": "url",
+        "id": "btn_link2",
+        "label": "compare btn 2 link"
+    }, 
+    {
+      "type": "checkbox",
+      "id": "open_purchase2",
+      "label": "compare btn 2 open purchase",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "btn_text3",
+      "label": "compare btn text 3",
+      "default": "Coming soon"
+    },
+    {
+        "type": "url",
+        "id": "btn_link3",
+        "label": "compare btn 3 link"
+    }, 
+    {
+      "type": "checkbox",
+      "id": "open_purchase3",
+      "label": "compare btn 3 open purchase",
+      "default": false
+    },
+    {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+    },
+    {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+    },
+    {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+    }
+  ],
+  "blocks": [
+        {
+            "type": "recommend_product",
+            "name": "Recommend product",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Recommend product"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "image",
+                    "label":     "Product image",
+                    "info":      "180 x 180.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "product_name",
+                    "label":     "Product name"
+                },
+                {
+                    "type":      "text",
+                    "id":        "product_class_name_prefix",
+                    "label":     "Product class name prefix for SEO"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link1",
+                    "label":     "link1"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image1",
+                    "label":     "link image 1",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link2",
+                    "label":     "link2"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image2",
+                    "label":     "link image 2",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link3",
+                    "label":     "link3"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image3",
+                    "label":     "link image 3",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link4",
+                    "label":     "link4"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image4",
+                    "label":     "link image 4",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link5",
+                    "label":     "link5"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image5",
+                    "label":     "link image 5",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link6",
+                    "label":     "link6"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image6",
+                    "label":     "link image 6",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link7",
+                    "label":     "link7"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image7",
+                    "label":     "link image 7",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link8",
+                    "label":     "link8"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image8",
+                    "label":     "link image 8",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link9",
+                    "label":     "link9"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image9",
+                    "label":     "link image 9",
+                    "info":      "70 x 25.jpg recommended"
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

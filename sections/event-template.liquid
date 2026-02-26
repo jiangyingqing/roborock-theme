@@ -1,0 +1,168 @@
+<!-- /templates/article.liquid -->
+{% comment %}
+  Comments will not appear right after they are submitted, either to be checked for spam
+  or to await moderation. When a comment is submitted, the browser is redirected to a page
+  that includes the new comment id in its URL.
+    Example: http://shopname.myshopify.com/blogs/news/2022072-my-post?comment=3721372
+{% endcomment %}
+<!--event breadcrumb-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Roborock",
+    "item": "{{ shop.url }}"
+  },{
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Event",
+    "item": "{{ shop.url }}/blogs/event"
+  },{
+    "@type": "ListItem",
+    "position": 3,
+    "name": "{{ article.title }}",
+    "item": "{{ shop.url }}{{ article.url }}"
+  }]
+}
+</script>
+
+<main>
+  <section class="bg-white relative z-surface flex justify-center items-center">
+    <div class="z-raised text-center text-white absolute z-10 pb-lg">
+      <h2 class="display-4">Event</h2>
+    </div>
+    <div class="container-figure controller w-full">
+      <figure class="figure picture-wrap controller w-full">
+        <picture class="picture img-wrap">
+          <source
+            data-srcset="{{ 'event-nav-m.jpg' | asset_img_url: '600x' }} 1x, {{ 'event-nav-m@2x.jpg' | asset_img_url: '1200x' }} 2x"
+            media="(max-width: 600px)">
+          <source
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1920x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '3840x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload"
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="">
+        </picture>
+      </figure>
+    </div>
+  </section>
+  <div class="bg-white">
+    <div class="container py-5 space-responsive">
+      <section class="relative z-surface flex justify-center items-center px-md pt-0 sm:pt-lg-double">
+        <div class="container-article controller w-full article-border py-3">
+          <p class="text-accents small font-header leading-normal">
+            {% for tag in article.tags %}
+              {% if tag == 'Press release' %}
+                <span style="color: #44B2DC;">{{ tag | strip }}</span>
+              {% elsif tag == 'Media coverage' %}
+                <span style="color: #C89F6C;">{{ tag | strip }}</span>
+              {% endif %}
+            {% endfor %}
+          </p>
+          <p class="text-accents-light small font-medium leading-normaler mt-xs">{{ article.published_at | date: format: 'month_day_year' }}</p>
+          <h1 class="text-black h4 leading-noneer mt-4 space-responsive font-normal">{{ article.title }}</h1>
+          <nav class="mt-4 space-responsive">
+            <ul class="list-reset flex items-center">
+              <li class="flex items-center justify-center">
+                <a href='https://facebook.com/sharer/sharer.php?u={{shop.secure_url}}/{{article.url}}' target="_blank" class="text-accents-light link icon-only icon-facebook">
+                  <span class="mx-3">
+                    <i class="ico ico-facebook"></i>
+                  </span>
+                </a>
+              </li>
+              <li class="flex items-center justify-center">
+                <a href='https://twitter.com/intent/tweet/?text=&amp;url={{shop.secure_url}}/{{article.url}}' target="_blank" class="text-accents-light link icon-only icon-twitter">
+                  <span class="mx-3">
+                    <i class="ico ico-twitter"></i>
+                  </span>
+                </a>
+              </li>
+              <li class="flex items-center justify-center">
+                <a href='https://www.linkedin.com/shareArticle?mini=true&amp;url={{shop.secure_url}}/{{article.url}}' target="_blank" class="text-accents-light link icon-only icon-linkedin">
+                  <span class="mx-3">
+                    <i class="ico ico-social-linkedin"></i>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+      </section>
+      <section class="relative z-surface flex justify-center items-center pb-70 px-md pt-0 sm:pt-lg-double">
+        <article class="article container-article pt-5 space-responsive" itemscope itemtype="http://schema.org/Article">
+          <div class="markdown-graph">
+            {{ article.content }}
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+<!-- {%- assign pageLink = '/blogs/event' -%}
+{%- assign last = article.title -%}
+{% include 'footer-snippet' %} -->
+</main>
+
+{% comment %} {%- assign new_comment = false -%}
+{% if comment and comment.created_at %}
+  {%- assign new_comment = true -%}
+  {%- assign new_comment_id = comment.id -%}
+{% endif %}
+
+{% if new_comment %}
+  {%- assign duplicate_comment = false %}
+  {% for comment in article.comments %}
+    {% if comment.id == new_comment_id %}
+      {%- assign duplicate_comment = true %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+
+  {% if duplicate_comment %}
+    {%- assign number_of_comments = article.comments_count -%}
+  {% else %}
+    {%- assign number_of_comments = article.comments_count | plus: 1 -%}
+  {% endif %}
+{% else %}
+  {%- assign number_of_comments = article.comments_count -%}
+{% endif %} {% endcomment %}
+
+
+{% schema %}
+{
+  "name": {
+    "de": "Artikelseiten",
+    "en": "Article pages",
+    "es": "Páginas del artículo",
+    "fr": "Pages d'articles",
+    "it": "Pagine articoli",
+    "ja": "記事ページ",
+    "pt-BR": "Páginas do artigo"
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "social_sharing_blog",
+      "label": {
+        "de": "Teilen von Blog-Beiträgen aktivieren",
+        "en": "Enable sharing for blog articles",
+        "es": "Habilitar el uso compartido de artículos de blog",
+        "fr": "Activer le partage pour les articles de blog",
+        "it": "Abilita condivisione per gli articoli del blog",
+        "ja": "ブログ記事の共有を有効にする",
+        "pt-BR": "Ativar compartilhamento para artigos de blog"
+      },
+      "default": true
+    }
+  ]
+}
+{% endschema %}

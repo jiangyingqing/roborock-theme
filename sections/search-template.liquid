@@ -1,0 +1,433 @@
+<style>
+  .font-bold {
+    font-family: ProximaNova-Bold;
+  }
+  .font-semibold {
+    font-weight: 300;
+    font-family: ProximaNova-Semibold;
+  }
+  .search-background-blur {
+    display: none;
+    height: 100vh;
+    background-color: rgba(0,0,0,.2);
+  }
+  .search-card:hover{
+    box-shadow: 1px 2px 5px 3px rgba(0, 0, 0, 0.08);
+    transition: all .2s ease-in-out;
+  }
+  .ico-arrow-left:hover,
+  .ico-arrow-right:hover{
+    color: #eb0029;
+  }
+  .searchresults{
+    z-index: 1;
+    padding: 0 20px;
+  }
+  .searchview-wrapper .dropdown-item.active,.searchview-wrapper .dropdown-item:active{
+    color: inherit;
+    background-color: inherit;
+  }
+  .review-spacing{
+    padding: 0px 44px;
+  }
+  .display-5{
+    font-size: 36px;
+  }
+  .display-7{
+    font-size: 20px;
+  }
+  .tag{
+    border-radius: 10px 0px 6px 0px;
+    font-size: 14px;
+    line-height: 14px;
+    padding: 6px 11px;
+  }
+  @media (max-width: 752px){
+    .container{
+      max-width: 360px;
+    }
+    .h5{
+      font-size: 16px;
+    }
+    .display-5{
+      font-size: 26px;
+    }
+    .display-7{
+      font-size: 16px;
+    }
+    .searchview-wrapper{
+      max-width: 100%;
+      background-color: white;
+    }
+    .searchview-wrapper .searchview-bar-wrapper .bg-white{
+      background-color: #f4f4f4!important;
+      color: #232f3e;
+    }
+    .searchview-wrapper .shadow{
+      box-shadow: none!important;
+    }
+    .searchresults{
+      padding: 0px;
+    }
+    .review-spacing{
+      padding: 0px 16px;
+    }
+    .modal-backdrop{
+      z-index: 199;
+    }
+    .tag{
+      font-size: 11px;
+      height: 19px;
+      padding: 4px 8px;
+      border-radius: 6px 0px;
+    }
+  }
+</style>
+{% paginate search.results by 1000 %}
+<div class="position-sticky w-100" style="top:0;z-index: 198;">
+  <div class="position-absolute w-100 search-background-blur as-search-background-blur1"></div>
+</div>
+<div class="pt-sm-7"></div>
+<div class="container searchview-wrapper position-relative px-0" style="z-index: 199;">
+  <div class="row no-gutters justify-content-center">
+    <div class="position-absolute w-100 h-100 as-search-background-blur2"></div>
+    <div class="searchview-bar-wrapper col-11 col-sm-5 py-3 py-sm-0">
+      <div class="d-flex justify-content-center align-items-center bg-white rounded-pill overflow-hidden py-1 px-2 py-sm-2">
+        <form class="searchform navbar-search-form overflow-hidden w-100" action="/search" method="get">
+          <input type="hidden" name="type" value="product">
+          <div class="as-ant-last-form-item mb-0 position-relative w-100 d-flex align-items-center">
+            <button class="searchview-submit d-flex position-absolute border-0 px-1 bg-white" style="outline: 0;" type="submit" aria-label="Submit Search">
+              {% render 'icon-search' %}
+            </button>
+            <input type="text" name="q" style="outline:none;"
+              class="as-search-input1 searchform-input bg-white border-0 w-100 pl-5" 
+              autofocus
+              placeholder="{{ 'general.search.placeholder' | t }}" 
+              value="" 
+              autocapitalize="off" 
+              autocomplete="off" 
+              required="required"
+            >
+          </div>
+        </form>
+        <button class="as-search-close1 searchview-close rounded-pill border-0 p-0 d-flex align-items-center justify-content-center" style="width:24px;min-width:24px;height:24px;outline: 0;background-color: white;" data-dismiss="modal" aria-label="Cancel Search">
+          {% render 'icon-search-close' %}
+        </button>
+      </div>
+    </div>
+    <div class="w-100"></div>
+    <div class="col-12 col-sm-5">
+      <aside class="searchresults row no-gutters justify-content-center w-100 position-absolute">
+        <section class="col-12 bg-white shadow overflow-hidden" style="border-bottom-left-radius:10px;border-bottom-right-radius:10px;">
+          <div class="as-search-result1 as-search-result-list1 px-3 px-sm-0">
+          </div>
+        </section>
+      </aside>{% comment %} 搜索结果 {% endcomment %}
+    </div>
+  </div>
+</div>
+
+{% comment %} 默认搜索结果 {% endcomment %}
+<script type="text/hogan" id="tpl-search-result1">
+</script>
+{% comment %} 搜索结果 {% endcomment %}
+  
+<script type="text/hogan" id="tpl-search-result-list1">
+  {% raw %}<div class="d-none@{#data}@@{#title_html}@ d-block@{/title_html}@@{/data}@">{% endraw %}
+    <p class="small text-uppercase text-black-50 px-4 pt-3 space-responsive">{{ 'general.search.quick_link' | t }}{% raw %}</p>
+    <ul class="list-unstyled pt-2 pb-4" role="listbox">
+    @{#data}@
+    @{#title_html}@
+    <li class="mb-0 base-family">
+      <a class="py-1 px-4 space-responsive dropdown-item d-flex" href="{% endraw %}{{ routes.all_products_collection_url }}{% raw %}@{url}@">
+        <p class="mb-0 result-list text-black-50">@{{title_html}}@</p>
+      </a>
+    </li>
+    @{/title_html}@
+    @{/data}@
+    </ul>
+  </div>{% endraw %}
+</script>
+<section class="container">
+  <div class="row no-gutters justify-content-center">
+    <div class="col-12 col-sm-11">
+      <div class="pt-4 pt-sm-7 pb-5 pb-sm-9">
+        {% if search.performed == false or search.results_count == 0 %}
+          {% capture terms %}
+            <span class="search-terms">{{ search.terms }}</span>
+          {% endcapture %}
+          <h2 class="lead font-semibold">{{ 'general.search.results_with_count_html' | t: count: 0, terms: terms }}</h2>
+          <div class="mt-6 space-responsive">
+            <div class="py-8 space-responsive bg-white" style="border-radius: 10px;">
+              <div class="row justify-content-center">
+                <p class="no-results display-7 col-10 col-sm-4 font-semibold text-center">{{ 'general.search.no_results' | t }}</p>
+              </div>
+            </div>
+          </div>
+          {%- assign rcmds_collection = collections[section.settings.id] -%}
+          {%- if rcmds_collection != blank -%}
+            {%- assign products = rcmds_collection.products -%}
+            {%- if products.size > 0 -%}
+            <section class="store-recommendations">
+              <h2 class="heading display-5 font-bold text-sm-center pt-8 pb-6 space-responsive">{{ 'products.general.related_products_title' | t }}</h2>
+              {% render 'search-recommendations', products: products %}
+            </section>
+            {%- endif -%}
+          {%- endif -%}
+        {% else %}
+          {% capture terms %}
+            <span class="search-terms">{{ search.terms }}</span>
+          {% endcapture %}
+          {% capture results_count %}
+            <span class="as-search-results-count">{{ search.results_count }}</span>
+          {% endcapture %}
+          <div class="d-flex justify-content-between px-3 px-sm-0">
+            <h2 class="lead font-semibold">{{ 'general.search.results_with_count_html' | t: count: results_count, terms: terms }}</h2>
+            <a class="text-primary d-none text-decoration-none search-filter" data-toggle="modal" href="#as-search-filter">{{ 'general.search.filter' | t }}</a>
+          </div>
+          
+          <div class="row pt-6 space-responsive">
+            <div class="col-3 d-none">
+              <div class="bg-lighter h-100 p-4">
+                <p class="mb-1 font-weight-bold">{{ 'general.search.compatibility' | t }}</p>
+                <hr class="divider mt-2 mb-4" />
+                <ul class="list-unstyled row mb-0">
+                  {% for block in section.blocks %}
+                    {% if block.type == 'filter' %}
+                      {% assign collection = collections[block.settings.id] %}
+                      <li class="d-flex align-items-center pt-1 pb-3">
+                        <div class="checkbox__input d-flex">
+                          <input class="input-checkbox as-filter-condition position-relative" 
+                            type="checkbox" checked="checked" name="{{ collection.handle }}" id="{{ section.id }}-{{ collection.handle }}" />
+                        </div>
+                        <label class="checkbox__label ml-3 text-uppercase headline-family spacing-4" for="{{ section.id }}-{{ collection.handle }}">{{ collection.title }}</label>
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                  <li class="d-flex align-items-center pt-1 pb-3">
+                    <div class="checkbox__input d-flex">
+                      <input class="input-checkbox as-filter-condition position-relative" 
+                        type="checkbox" name="all" id="all" />
+                    </div>
+                    <label class="checkbox__label ml-3 text-uppercase headline-family spacing-4" for="all">all</label>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="d-flex flex-column">
+                <div class="as-page-search-tempalte as-filter-search-results-none">
+                  
+                </div>
+                <div class="row align-items-center justify-content-center pagination as-search-pagination py-4 space-responsive">
+                  <div>
+                    <button class="btn as-pagination-prev">
+                      <div class="ico-arrow-left px-3 py-1 bg-white rounded-lg"><</div>
+                      <span class="sr-only">{{ 'general.pagination.previous' | t }}</span>
+                    </button>
+                  </div>
+                  <div class="px-3 space-responsive">
+                    <span class="as-current-searchpage text-primary"></span>&nbsp;/&nbsp;<span class="as-total-pages"></span>
+                  </div>
+                  <div>
+                    <button class="btn as-pagination-next">
+                      <div class="ico-arrow-right px-3 py-1 bg-white rounded-lg">></div>
+                      <span class="sr-only">{{ 'general.pagination.next' | t }}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+  <script type="text/hogan" id="tpl-filter-search-results-none">
+    <div>
+      <div class="row bg-lighter">
+        <div class="col-10 col-sm-8 offset-1 offset-sm-2 py-5 py-sm-8">
+          <p class="mb-0 no-results opacity-65 font-weight-bold">{{ 'general.search.filter_no_results' | t }}</p>
+        </div>
+      </div>
+    </div>
+  </script>
+  <script type="text/template" id="tpl-page-search-tempalte">
+      <div class="row">
+      @{#data}@
+      <div class="col-6 col-md-3 space-responsive mb-sm-3 px-sm-2" style="margin-bottom: 8px;padding: 0 4px;">
+        <div class="search-card card h-100 text-center bg-white border-0 pb-4 space-responsive overflow-hidden" style="border-radius: 10px;">
+          @{#tag_available}@
+          @{#tag}@
+          
+          <div class="position-absolute" style="z-index: 1;">
+            <span class="bg-danger text-white tag d-flex align-items-center justify-content-center">@{ tag }@</span>
+          </div>
+          @{/tag}@
+          @{/tag_available}@
+          <div class="card-body d-flex flex-column justify-content-between p-0">
+            <div>
+              <figure class="mb-0 embed-responsive embed-responsive-1by1">
+                <picture class="embed-responsive-item d-flex align-items-center justify-content-center">
+                  <img class="img-fluid lazyload" src="@{ image }@" alt="@{ image_alt }@">
+                </picture>
+              </figure>
+              <p class="h5 font-semibold pt-4 pb-5 review-spacing space-responsive">@{ title }@</p>
+            </div>
+            {%- liquid
+              assign product_title = '@{ title }@'
+              if product_title
+                assign compare_at_price = '@{ compare_at_price }@'
+                assign price = '@{ price }@'
+                assign money_price1 = '@{ money_price1 }@'
+                assign money_price2 = '@{ money_price2 }@'
+              else
+                assign compare_at_price = 999999 | money
+                assign price = 999999 | money
+                assign money_price1 = price | split:'.' | first
+                assign money_price2 = price | split:'.' | last
+              endif
+            -%}
+            <div class="mb-2" style="line-height: 1;">
+              <p class="price text-capitalize">
+                @{#price_varies}@
+                  {{ 'products.product.from_lowest_price_fix_html' | t: lowest_price: money_price1, lowest_price_fix: money_price2 }}
+                @{/price_varies}@
+                @{^price_varies}@
+                  <span style="font-size: 18px;">{{ money_price1 }}</span><span style="font-size: 14px;">.{{ money_price2 }}</span>
+                @{/price_varies}@
+              </p>
+              @{#show_compare_at_price}@
+                @{#compare_at_price_varies}@
+                <span style="font-size: 14px;">&nbsp;</span>
+                @{/compare_at_price_varies}@
+                @{^compare_at_price_varies}@
+                <del class="text-muted text-capitalize" style="font-size: 14px;color: #999;">{{ compare_at_price }}</del>
+                @{/compare_at_price_varies}@
+              @{/show_compare_at_price}@
+              @{^show_compare_at_price}@
+              <span style="font-size: 14px;">&nbsp;</span>
+              @{/show_compare_at_price}@
+            </div>
+          </div>
+          @{#url}@
+          <a href="@{ url }@" class="stretched-link"></a>
+          @{/url}@
+        </div>
+      </div>
+      @{/data}@
+      </div>
+  </script>
+
+  <script type="text/hogan" id="tpl-page-search-results">
+    {% assign search_results = search.results | sort:'title' %}
+    {
+      "len": {{ search.results_count }},
+      "per": 15,
+      "products": [
+        {% for item in search_results %}
+          {% if item.object_type == 'product' %}
+          {
+            "collection": [
+              {%- for collection in item.collections -%}
+                "{{ collection.handle }}"{%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            ],
+            "title": "{{ item.title | replace: '"', '\"' }}",
+            "image": "{{ item.featured_image | img_url: '330x330' }} 1x, {{ item.featured_image | img_url: '330x330', scale: 2 }} 2x",
+            "image_alt": "{{ item.featured_image.alt }}",
+            "compare_at_price": "{{ item.compare_at_price | money }}",
+            "price": "{{ item.price | money }}",
+            "money_price1": "{{ item.price | money | split:'.' | first }}",
+            "money_price2": "{{ item.price | money | split:'.' | last }}",
+            "show_compare_at_price": {% if item.compare_at_price > item.price %}true{% else %}false{% endif %},
+            "available": "{{ item.available }}",
+            "price_varies": {{ item.price_varies }},
+            "compare_at_price_varies": {{ item.compare_at_price_varies }},
+            "published_at": "{{ item.published_at }}",
+            "url": "{{ item.url }}",
+            "tag": "{% for tag in item.tags reversed %}{{ tag }}{% break %}{% endfor %}",
+            "tag_available":{% if item.available %}true{% else %}false{% endif %}
+          }{% unless forloop.last %},{% endunless %}
+          {% endif %}
+        {% endfor %}
+      ]
+    }
+  </script>
+{% endpaginate %}
+
+<div id="as-search-filter" class="fade modal bg-white" 
+  tabindex="-1" 
+  role="dialog" data-keyboard="false" 
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable min-vh-100 m-0" role="document">
+    <div class="modal-content h-100 border-0 rounded-0 p-sm-9 min-vh-100">
+      <div class="modal-header border-0 bg-black p-0 flex-center">
+        <h5 class="search-modal-title text-white mb-0 text-uppercase">{{ 'general.search.filter' | t }}</h5>
+        <button type="button" class="btn modal-close p-0 ml-3 position-absolute text-white border-0 bg-transparent" data-dismiss="modal"
+          aria-label="Close">
+          <span class="flex-center mb-0 h6 ico-close"></span>
+        </button>
+      </div>
+      <div class="modal-body bg-white py-zero">
+        <div>
+          <p class="mb-1 font-weight-bold">{{ 'general.search.compatibility' | t }}</p>
+          <hr class="divider mt-2 mb-3" />
+          <ul class="list-unstyled row mb-0">
+            {% for block in section.blocks %}
+              {% if block.type == 'filter' %}
+                {% assign collection = collections[block.settings.id] %}
+                <li class="d-flex align-items-center pt-1 pb-3">
+                  <div class="checkbox__input d-flex">
+                    <input class="input-checkbox as-filter-condition-mob position-relative" 
+                      type="checkbox" checked="checked" name="{{ collection.handle }}" id="{{ section.id }}-mob-{{ collection.handle }}" />
+                  </div>
+                  <label class="checkbox__label ml-3 text-uppercase headline-family spacing-4" for="{{ section.id }}-mob-{{ collection.handle }}">{{ collection.title }}</label>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="mt-1">
+          <ul class="list-unstyled row">
+            <li class="col-6">
+              <button class="btn btn-outline-black text-uppercase w-100 spacing-4 as-search-filter-reset">{{ 'general.search.reset' | t }}</button>
+            </li>
+            <li class="col-6">
+              <button class="btn btn-black text-uppercase w-100 spacing-4 as-search-filter-close as-search-filter-apply">{{ 'general.search.apply' | t }}</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "id",
+      "label": "Recommendations Collection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "filter",
+      "name": "Search Results Filter",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "id",
+          "label": "Collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

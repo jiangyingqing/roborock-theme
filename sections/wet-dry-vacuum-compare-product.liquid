@@ -1,0 +1,1048 @@
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'compare-index.css' | asset_url }}">
+
+<script defer src="{{ 'compare-index.js' | asset_url }}"></script>
+{% if page.handle == 'new-store-test' or page.handle == 'roborock-store' %}
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'store-collection-index.css' | asset_url }}">
+{% endif %}
+{% if page.handle == 'new-deals-test'  or page.handle == 'new-amazon-deals' or page.handle == 'new-amazon-deals-test' or page.handle == 'deals' or page.handle == 'roborock-deals' or page.handle == 'app-deals' %}
+  <link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'store-collection-index.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'store-collectionPage-index.css' | asset_url }}">
+{% endif %}
+{% if page.handle != 'wet-dry-vacuum-compare' %}
+
+<style>
+    .as-compare-model .container{
+      padding: 0;
+      position:relative;
+    }
+    .as-compare-model .title-container{
+      padding-top: 250px;
+    }
+    .as-compare-model .container .compare-section-title{
+      height: auto;
+      font-weight: 400 !important;
+    }
+    .as-compare-model .is-sticky.sticky-nav{
+      box-shadow: none;
+    }
+    .as-compare-model .is-sticky.sticky-nav .container{
+
+    }
+    .as-compare-model .z-surface.relative .container{
+      border-radius:0;
+    }
+    .as-compare-model .input-box{
+      padding-top: 30px !important;
+    }
+    .product-list .product-select-wrap .product-selected span{
+      line-height: 1.2;
+    }
+    .as-compare-model .core-box .container{
+      padding-bottom: 40px !important;
+      border-radius: 0 0 12px 12px !important;
+    }
+  .as-compare-model .flex-box-padding{
+    padding:0 6rem;
+  }
+    .as-compare-model .container .compare-title-wrap .compare-sort,
+    .as-compare-model .container .compare-title-wrap .compare-title{
+      color:#343434;
+      padding-left:0 !important;
+    }
+  .as-compare-model .container .product-list .product-price,
+  .as-compare-model .container .product-list .product-title{
+    /**height:48px;**/
+  }
+    .navbar-content-item>a{
+      padding: 21.5px 30px;
+    }
+    ._feature-products-section .carousel-control-prev,
+    ._feature-products-section .carousel-control-next{
+      opacity: 0;
+    }
+    ._feature-products-section .carousel-control-prev :hover,
+    ._feature-products-section .carousel-control-next :hover{
+      opacity: 1;
+    }
+    @media (min-width:752px){
+      .as-compare-model .container{max-width:650px}
+    }
+    @media (min-width:1128px){
+      .as-compare-model .container{max-width:980px}
+    }
+
+    @media (min-width: 1488px){
+        .as-compare-model .container{
+            max-width: 1302px;
+            border-radius: 12px;
+        }
+    }
+    @media (max-width:1128px){
+      .as-compare-model .flex-box-padding{
+        padding:0 2rem;
+      }
+    }
+    @media (max-width:752px){
+      .as-compare-model .title-container{
+        padding-top: 180px;
+      }
+      .as-compare-model .container .compare-section-title{
+         padding-right:60px;
+       }
+       .as-compare-model .container .compare-title-wrap .compare-title{
+         text-align:center;
+         font-weight:400;
+       }
+       .as-compare-model .flex-box-padding{
+        padding:0 1rem;
+      }
+    }
+</style>
+{% endif %}
+
+{% comment %} {% if page.handle == 'wet-dry-vacuum-compare' %} {% endcomment %}
+<style>
+  .compare-title-wrap {
+    width: 25% !important;
+  }
+  .compare-product-wrap {
+    width: 75% !important;
+  }
+  .compare-answer, .compare-title {
+    height: 80px !important;
+  }
+
+  @media screen and (max-width: 600px) {
+    .compare-title-wrap {
+      width: 100% !important;
+      position: absolute;
+    }
+    .compare-product-wrap {
+      width: 100% !important;
+    }
+    .compare-answer, .compare-title {
+      height: 105px !important;
+    }
+  }
+</style>
+{% comment %} {% endif %} {% endcomment %}
+<style>
+html,body{
+  font-size: 16px;
+}
+.buy-now-btn{
+  color: #000 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #000;
+  width: 130px;
+  margin-top: 15px !important;
+}
+.buy-now-btn:hover{
+  color: #4d4d4d !important;
+  background-color: #f0f0f0 !important;
+  border-color: #4d4d4d;
+}
+.product-button{
+  margin-left: 0;
+  margin-right: 0;
+}
+.product-select-list{
+  min-height: 43px;
+  line-height: 125% !important;
+  height: auto !important;
+  padding: 12px 0;
+}
+
+/* 洗地机对比页针对F25 LT和F25 ALT新增备注 */
+.f25_tips {
+  position: relative;
+}
+
+.f25_tips > p {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400%;
+  height: 100%;
+  font-size: 12px;
+  color: #6a6a6a;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width:750px) {
+  .f25_tips > p {
+    width: 100%;
+  }
+}
+</style>
+
+{%- for block in section.blocks -%}
+  {%- if block.type == 'product-choose' -%}
+    <div class="as-get-all-products hidden"
+      data-mark="{{ block.settings.product_id | replace: ' ' , '-' | downcase  }}"
+      data-title='{{ block.settings.product_id }}'></div>
+  {%- endif -%}
+{%- endfor -%}
+<section class="as-compare-model as-compare-model-wet-dry" id="{{section.settings.section_title | replace: ' ' , '-'}}">
+  {% if section.settings.section_title.size > 0 %}
+    <div class="container title-container">
+      <div class="mb-sm-n3 mt-sm-n4">
+          <h2 class="compare-section-title compare-title heading display-5 font-bold text-capitalize pt-8 pb-6 space-responsive  text-{{section.settings.text_align}}">{{ section.settings.section_title }}</h2>
+      </div>
+    </div>
+  {% endif %}
+  <section class="relative mt-spacing pin-t z-dialog sticky-nav as-sticky sticky">
+    <div class="{% if page.handle != 'wet-dry-vacuum-compare' %}container {% else %} container-main {% endif %} bg-white input-box" style="border-radius:12px 12px 0 0;">
+      <div class="flex flex-box-padding">
+        <div class="compare-title-wrap"></div>
+        <div class="compare-product-wrap w-4/5 relative flex text-grey-dark">
+          <div class="product-list">
+            <div class="product-select-wrap as-dropdown-wrap w-full relative">
+              <div class="flex justify-between items-center product-selected as-dropdown" data-currentindex='0'>
+                <span class="as-product-selected-title"></span>
+                <i class="ico flex ico-keyboard_arrow_right footer-transform-90"></i>
+              </div>
+              <div class="product-select-drop w-full bg-white as-dropdown-target">
+                {%- assign sort = '' -%}
+                {%- assign index = 0 -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'product-choose' -%}
+                    {%- unless sort == block.settings.product_sort -%}
+                      <div class="product-select-little-title">{{ block.settings.product_sort }}</div>
+                    {% endunless %}
+                    {%- assign sort = block.settings.product_sort -%}
+                    <div class="product-select-list as-product-select-list text-accents {% if index == 0 %}product-selected-list{% endif %}"
+                      data-index='{{ index }}'
+                      data-title='{{ block.settings.product_id }}'>{{ block.settings.product_id }}</div>
+                    {%- assign index = index | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+          <div class="product-list">
+            <div class="product-select-wrap as-dropdown-wrap w-full relative">
+              <div class="flex justify-between items-center product-selected as-dropdown" data-currentindex='1'>
+                <span class="as-product-selected-title"></span>
+                <i class="ico flex ico-keyboard_arrow_right footer-transform-90"></i>
+              </div>
+              <div class="product-select-drop w-full bg-white as-dropdown-target">
+                {%- assign sort = '' -%}
+                {%- assign index = 0 -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'product-choose' -%}
+                    {%- unless sort == block.settings.product_sort -%}
+                      <div class="product-select-little-title">{{ block.settings.product_sort }}</div>
+                    {% endunless %}
+                    {%- assign sort = block.settings.product_sort -%}
+                    <div class="product-select-list as-product-select-list text-accents {% if index == 1 %}product-selected-list{% endif %}"
+                      data-index='{{ index }}'
+                      data-title='{{ block.settings.product_id }}'>{{ block.settings.product_id }}</div>
+                    {%- assign index = index | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+          <div class="product-list product-list-last">
+            <div class="product-select-wrap as-dropdown-wrap w-full relative">
+              <div class="flex justify-between items-center product-selected as-dropdown" data-currentindex='2'>
+                <span class="as-product-selected-title"></span>
+                <i class="ico flex ico-keyboard_arrow_right footer-transform-90"></i>
+              </div>
+              <div class="product-select-drop w-full bg-white as-dropdown-target">
+                {%- assign sort = '' -%}
+                {%- assign index = 0 -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'product-choose' -%}
+                    {%- unless sort == block.settings.product_sort -%}
+                      <div class="product-select-little-title">{{ block.settings.product_sort }}</div>
+                    {% endunless %}
+                    {%- assign sort = block.settings.product_sort -%}
+                    <div class="product-select-list as-product-select-list text-accents {% if index == 2 %}product-selected-list{% endif %}"
+                      data-index='{{ index }}'
+                      data-title='{{ block.settings.product_id }}'>{{ block.settings.product_id }}</div>
+                    {%- assign index = index | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative z-surface">
+    <div class="{% if page.handle != 'wet-dry-vacuum-compare' %}container {% else %} container-main {% endif %} bg-white">
+      <div class="flex flex-box-padding">
+        <div class="compare-title-wrap">
+
+        </div>
+        <div class="compare-product-wrap w-4/5 relative flex text-grey-dark">
+          <div class="product-list as-product">
+
+          </div>
+          <div class="product-list as-product">
+
+          </div>
+          <div class="product-list as-product product-list-last">
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  {% for block in section.blocks %}
+    {% if block.type == 'product-choose' %}
+    <script type="text/mustache" id="product-{{ block.settings.product_id | replace: ' ' , '-' | downcase  }}">
+      <div class="product-img-wrap" style="margin:0;">
+        <img class="lazyload w-full "
+        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+        data-srcset="{{ block.settings.product_img | img_url: '150x' }} 1x, {{ block.settings.product_img | img_url: '300x' }} 2x"
+        alt="This is a image" />
+      </div>
+      <h2 class="product-title text-center font-normal">{{ block.settings.product_id }}</h2>
+      {% if block.settings.product_price and block.settings.product_price != '' %}
+        <div class="product-price font-bold text-center">{{ block.settings.product_price }}</div>
+      {% else %}
+        <div class="product-price font-bold text-center">&nbsp;</div>
+      {% endif %}
+      {% if block.settings.buy_now_link and block.settings.buy_now_link != '' %}
+        <a class="button product-button z-dialog" style="font-size:14px;width:130px;" href='{{ block.settings.buy_now_link }}' role="link">İndi alın</a>
+      {% else %}
+        <a class="button product-button z-dialog" style="font-size:14px;width:130px;display: none;" href='{{ block.settings.buy_now_link }}' role="link">İndi alın</a>
+      {% endif %}
+      {% if block.settings.show_product_link %}
+        <a class="button product-button z-dialog buy-now-btn" style="font-size:14px;" href='{{ block.settings.product_link }}' role="link">Ətraflı</a>
+      {% else %}
+        <a class="button product-button z-dialog buy-now-btn" style="font-size:14px;display: none;" href='{{ block.settings.product_link }}' role="link">Ətraflı</a>
+      {% endif %}
+    </script>
+    {% endif %}
+  {% endfor %}
+
+  <section class="relative z-surface core-box" style="border-radius:0 0 12px 12px !important;">
+    <div class="{% if page.handle != 'wet-dry-vacuum-compare' %}container {% else %} container-main {% endif %} bg-white">
+      <div class="flex flex-box-padding">
+        <div class="compare-title-wrap">
+          {% comment %} 第一类 Cleaning Performance {% endcomment %}
+          {% if section.settings.show_cleaning_performance %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title" style="white-space: nowrap;">Təmizləmə effektivliyi</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Rolik sistemi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Rolik sistemi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Kənar təmizləmə
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Kənar təmizləmə
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Sorma gücü
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Sorma gücü
+            </div>
+          </div>
+          {% endif %}
+          {% comment %} 第二类 Manoeuvrability {% endcomment %}
+          {% if section.settings.show_manoeuvrability %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title" style="white-space: nowrap;">Manevrlilik</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Hərəkət diapazonu
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Hərəkət diapazonu
+            </div>
+          </div>
+          {% endif %}
+          {% comment %} 第三类 Maintenance {% endcomment %}
+          {% if section.settings.show_maintenance %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title">Baxım</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Rolikin özünü təmizləmə rejimi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Rolikin özünü təmizləmə rejimi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Özünü təmizləmə temperaturu
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Özünü təmizləmə temperaturu
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Özünü qurutma temperaturu
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Özünü qurutma temperaturu
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Özünü qurutma vaxtı
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Özünü qurutma vaxtı
+            </div>
+          </div>
+          {% endif %}
+          {% comment %} 第四类 Intelligence {% endcomment %}
+          {% if section.settings.show_intelligence %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title">Ağıllı funksiyalar</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Çirklənmənin aşkarlanması
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Çirklənmənin aşkarlanması
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Səsli bildiriş
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Səsli bildiriş
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Avtomatik dozator
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Avtomatik dozator
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Avtomatik dozatorun iş müddəti
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Avtomatik dozatorun iş müddəti
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Tətbiq vasitəsilə idarəetmə
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Tətbiq vasitəsilə idarəetmə
+            </div>
+          </div>
+          {% endif %}
+          {% comment %} 第五类 Durability {% endcomment %}
+          {% if section.settings.show_durability %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title">Resurs</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Təmiz su çəni həcmi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Təmiz su çəni həcmi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Təmizləyici məhlul dispenserinin həcmi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Təmizləyici məhlul dispenserinin həcmi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Çirkli su çəni həcmi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Çirkli su çəni həcmi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              İşləmə müddəti (eko rejimdə yaş təmizlik funksiyalı tozsoran)
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              İşləmə müddəti (eko rejimdə yaş təmizlik funksiyalı tozsoran)
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Doldurma müddəti
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Doldurma müddəti
+            </div>
+          </div>
+          {% endif %}
+          {% comment %} 第六类 Others {% endcomment %}
+          {% if section.settings.show_others %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title">Digər</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Yaş təmizlik rejimləri
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Yaş təmizlik rejimləri
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Ekran
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Ekran
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Adaptiv təkərlər
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Adaptiv təkərlər
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Çəki
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Çəki
+            </div>
+          </div>
+          {% comment %} 洗地机对比页针对F25 LT和F25 ALT新增备注 {% endcomment %}
+          {% if section.settings.f25_lt_and_alt_text != blank %}
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4 f25_tips" style="font-size:14px;">
+            <p class="p-3 p-sm-0 pl-sm-4">{{ section.settings.f25_lt_and_alt_text }}</p>
+          </div>
+          {% endif %}
+          {% endif %}
+          {% comment %} 第七类 Vacuum {% endcomment %}
+          {% if section.settings.show_vacuum %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title">Tozsoran</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Toz qabı
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Toz qabı
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Tozsoran rejimləri
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Tozsoran rejimləri
+            </div>
+          </div>
+          <div class="compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              İşləmə müddəti: tozsoranın avtomatik rejimdə istifadəsi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              İşləmə müddəti: tozsoranın avtomatik rejimdə istifadəsi
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="compare-product-wrap w-4/5 relative flex text-grey-dark">
+          <div class="compare-product-list as-compare">
+
+          </div>
+          <div class="compare-product-list as-compare">
+
+          </div>
+          <div class="compare-product-list as-compare compare-product-last">
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="h-24 sm:h-48"></div>
+    </div>
+  </section>
+</section>
+<div class="h-24 sm:h-48"></div>
+
+<div class="as-surface z-50 full-surface fixed pin-t pin-l w-full h-full hidden"></div>
+
+<section class="relative mt-spacing pin-t z-100 as-all-models hidden">
+  <div class="{% if page.handle != 'wet-dry-vacuum-compare' %}container {% else %} container-main {% endif %} bg-white">
+    <div class="product-model-wrap relative">
+      <h3 class="text-black h4 text-center">Bütün modellərə baxın</h3>
+      <div class="product-modal-close as-close"></div>
+      <div>
+        <div class="row">
+          {% for block in section.blocks %}
+          {% if block.type == 'product-choose' %}
+          <div class="column w-full sm:w-1/2 md:w-1/3 product-model mt-lg">
+            <div class="p-md product-model-bg">
+              <div class="product-model-img-wrap">
+                <img class="lazyload w-full"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-srcset="{{ block.settings.product_img | img_url: '160x' }} 1x, {{ block.settings.product_img | img_url: '320x' }} 2x"
+                alt="This is a image" />
+              </div>
+              <div class="product-title text-center text-black font-bold h4-middle my-lg">{{ block.settings.product_id }}</div>
+              <ul class="product-model-ul">
+                <li class="product-model-li {% if block.settings.advantage_1 == '' %}invisible{% endif %}">{{block.settings.advantage_1 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_2 == '' %}invisible{% endif %}">{{block.settings.advantage_2 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_3 == '' %}invisible{% endif %}">{{block.settings.advantage_3 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_4 == '' %}invisible{% endif %}">{{block.settings.advantage_4 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_5 == '' %}invisible{% endif %}">{{block.settings.advantage_5 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_6 == '' %}invisible{% endif %}">{{block.settings.advantage_6 }}</li>
+              </ul>
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .compare-product-wrap .compare-answer{
+    justify-content: center;
+    text-align: center;
+  }
+  .compare-product-wrap .compare-answer.compare-answer-color .compare-answer-color-list{
+    margin-right: 0;
+  }
+  .compare-product-wrap .compare-answer.compare-answer-color .compare-answer-color-list+.compare-answer-color-list{
+    margin-left: 24px;
+  }
+  .compare-answer .ico-no{
+    width: 24px;
+    height: 24px;
+    background-image: url('https://cdn.shopify.com/s/files/1/0874/9190/3789/files/svgs-compare-no.svg?v=1721203420');
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+</style>
+
+{% for block in section.blocks %}
+  {% if block.type == 'product-choose' %}
+  <script type="text/mustache" id="compare-{{ block.settings.product_id | replace: ' ' , '-' | downcase  }}">
+    {% if section.settings.show_cleaning_performance %}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.roller_system }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.edge_cleaning }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.suction_power }}</div>
+    {% endif %}
+
+    {% if section.settings.show_manoeuvrability %}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.range_of_movement }}</div>
+    {% endif %}
+
+    {% if section.settings.show_maintenance %}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.mode_of_roller_self_cleaning }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.self_cleaning_temp }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.self_drying_temp }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.self_drying_time }}</div>
+    {% endif %}
+
+    {% if section.settings.show_intelligence%}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.dirt_detection %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        <i class="ico inline-block ico-no"></i>
+      {% endif %}
+    </div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.voice_alert %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        <i class="ico inline-block ico-no"></i>
+      {% endif %}
+    </div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.auto_dispenser %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        <i class="ico inline-block ico-no"></i>
+      {% endif %}
+    </div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.auto_dispenser_duration }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.app_control %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        <i class="ico inline-block ico-no"></i>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if section.settings.show_durability%}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.clean_water_tank }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.cleaning_solution_dispenser_volume }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.dirty_water_tank }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.run_time }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.charge_time }}</div>
+    {% endif %}
+
+    {% if section.settings.show_others%}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.modes_wet_dry }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.screen_display }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.easy_push_and_pull_operation %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        <i class="ico inline-block ico-no"></i>
+      {% endif %}
+    </div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.weight }}</div>
+    {% comment %} 洗地机对比页针对F25 LT和F25 ALT新增备注 {% endcomment %}
+    {% if section.settings.f25_lt_and_alt_text != blank %}
+    <div class="compare-answer boundary px-3 px-sm-4"></div>
+    {% endif %}
+    {% endif %}
+
+    {% if section.settings.show_vacuum%}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.dustbin }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.modes_vacuum }}</div>
+    <div class="compare-answer px-3 px-sm-4">{{ block.settings.run_time_vacuum }}</div>
+    {% endif %}
+  </script>
+  {% endif %}
+{% endfor %}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Roborock",
+      "item": "{{ shop.url }}"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Compare",
+      "item": "{{ shop.url }}/pages/wet-dry-vacuum-compare"
+    }]
+  }
+</script>
+
+
+
+{% schema %}
+{
+  "name": "compare",
+  "settings": [
+  {
+    "type": "text",
+    "id": "section_title",
+    "label": "Section title"
+
+  },
+  {
+    "type": "radio",
+    "id": "text_align",
+    "label": "Title alignment",
+    "options": [
+      {
+        "value": "left",
+        "label": "left"
+      },
+      {
+        "value": "center",
+        "label": "center"
+      },
+      {
+        "value": "right",
+        "label": "right"
+      }
+    ],
+    "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "Buy now"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cleaning_performance",
+      "label": "Show Cleaning Performance",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_manoeuvrability",
+      "label": "Show Manoeuvrability",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_maintenance",
+      "label": "Show Maintenance",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_intelligence",
+      "label": "Show Intelligence",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_durability",
+      "label": "Show Durability",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_others",
+      "label": "Show Others",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vacuum",
+      "label": "Show Vacuum",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "f25_lt_and_alt_text",
+      "label": "F25 LT and F25 ALT text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product-choose",
+      "name": "Choose Product",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product title"
+        },
+        {
+          "type": "text",
+          "id": "product_id",
+          "label": "Product name"
+        },
+        {
+          "type": "text",
+          "id": "product_sort",
+          "label": "Product sort"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_img",
+          "label": "Product img"
+        },
+        {
+          "type": "text",
+          "id": "product_price",
+          "label": "Product price"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_product_link",
+          "label": "Show purchase link"
+        },
+        {
+          "type": "text",
+          "id": "product_link",
+          "label": "Purchase link"
+        },
+        {
+          "type": "text",
+          "id": "buy_now_link",
+          "label": "Buy now link"
+        },
+        {
+          "type": "header",
+          "content": "Cleaning Performance"
+        },
+        {
+          "type": "text",
+          "id": "roller_system",
+          "label": "Roller System"
+        },
+        {
+          "type": "text",
+          "id": "edge_cleaning",
+          "label": "Edge Cleaning"
+        },
+        {
+          "type": "text",
+          "id": "suction_power",
+          "label": "Suction Power"
+        },
+        {
+          "type": "header",
+          "content": "Manoeuvrability"
+        },
+        {
+          "type": "text",
+          "id": "range_of_movement",
+          "label": "Range of Movement"
+        },
+        {
+          "type": "header",
+          "content": "Maintenance"
+        },
+        {
+          "type": "text",
+          "id": "mode_of_roller_self_cleaning",
+          "label": "Mode of Roller Self-cleaning"
+        },
+        {
+          "type": "text",
+          "id": "self_cleaning_temp",
+          "label": "Self-Cleaning Temp"
+        },
+        {
+          "type": "text",
+          "id": "self_drying_temp",
+          "label": "Self-Drying Temp"
+        },
+        {
+          "type": "text",
+          "id": "self_drying_time",
+          "label": "Self-Drying Time"
+        },
+        {
+          "type": "header",
+          "content": "Intelligence"
+        },
+        {
+          "type": "checkbox",
+          "id": "dirt_detection",
+          "label": "Dirt Detection"
+        },
+        {
+          "type": "checkbox",
+          "id": "voice_alert",
+          "label": "Voice Alert"
+        },
+        {
+          "type": "checkbox",
+          "id": "auto_dispenser",
+          "label": "Auto Dispenser"
+        },
+        {
+          "type": "text",
+          "id": "auto_dispenser_duration",
+          "label": "Auto Dispenser Duration"
+        },
+        {
+          "type": "checkbox",
+          "id": "app_control",
+          "label": "App control"
+        },
+        {
+          "type": "header",
+          "content": "Durability"
+        },
+        {
+          "type": "text",
+          "id": "clean_water_tank",
+          "label": "Clean Water Tank"
+        },
+        {
+          "type": "text",
+          "id": "cleaning_solution_dispenser_volume",
+          "label": "Cleaning Solution Dispenser Volume"
+        },
+        {
+          "type": "text",
+          "id": "dirty_water_tank",
+          "label": "Dirty Water Tank"
+        },
+        {
+          "type": "text",
+          "id": "run_time",
+          "label": "Run Time (Wet Dry Vacuum Operation in ECO Mode)"
+        },
+        {
+          "type": "text",
+          "id": "charge_time",
+          "label": "Charge Time"
+        },
+        {
+          "type": "header",
+          "content": "Others"
+        },
+        {
+          "type": "text",
+          "id": "modes_wet_dry",
+          "label": "Modes-Wet Dry"
+        },
+        {
+          "type": "text",
+          "id": "screen_display",
+          "label": "Screen Display"
+        },
+        {
+          "type": "checkbox",
+          "id": "easy_push_and_pull_operation",
+          "label": "Easy Push-and-Pull Operation"
+        },
+        {
+          "type": "text",
+          "id": "weight",
+          "label": "Weight"
+        },
+        {
+          "type": "header",
+          "content": "Vacuum"
+        },
+        {
+          "type": "text",
+          "id": "dustbin",
+          "label": "Dustbin"
+        },
+        {
+          "type": "text",
+          "id": "modes_vacuum",
+          "label": "Modes-Vacuum"
+        },
+        {
+          "type": "text",
+          "id": "run_time_vacuum",
+          "label": "Run Time-Vacuum Operation in Auto Mode"
+        },
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,51 @@
+
+<section class="bg-white relative z-surface overflow-hidden">
+  <div class="z-raised text-center text-white absolute-center z-10 w-full">
+    <h1 class="text-h2-middle sm:text-h1 tracking-tighter">{{ section.settings.title }}</h1>
+  </div>
+  <div class="container-figure controller w-full as-bg-surface">
+    <figure class="figure picture-wrap controller w-full relative">
+      <picture class="picture img-wrap">
+        <source 
+          data-srcset="{{ section.settings.img_h5 | img_url: '750x' }} 1x, {{ section.settings.img_h5 | img_url: '1500x' }} 2x"
+          media="(max-width: 600px)">
+        <source 
+          data-srcset="{{ section.settings.img_pc | img_url: '1920x' }} 1x, {{ section.settings.img_pc | img_url: '3840x' }} 2x"
+          media="(min-width: 600px) and (max-width: 1280px)">
+        <source 
+          data-srcset="{{ section.settings.img_pc | img_url: '1920x' }} 1x, {{ section.settings.img_pc | img_url: '3840x' }} 2x"
+          media="(min-width: 1280px)">
+        <img class="img m-auto lazyload"
+          data-srcset="{{ section.settings.img_pc | img_url: '1920x' }} 1x, {{ section.settings.img_pc | img_url: '3840x' }} 2x"
+          src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+          alt="">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "top-img",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "page's title"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_pc",
+      "label": "img for pc",
+      "info": "Image size should be of size 1920x280, or with larger resolution of same aspect ratio"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_h5",
+      "label": "img for h5",
+      "info": "Image size should be of size 750x400, or with larger resolution of same aspect ratio"
+    }
+  ]
+}
+{% endschema %}

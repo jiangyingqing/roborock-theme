@@ -1,0 +1,78 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-f25-ultra": {
+      "type": "roborock-f25-ultra",
+      "settings": {
+        "showYoutubeBtnOrVideo": false,
+        "youtubeVideoId": "",
+        "showSubscribe": true,
+        "showPurchase": false,
+        "purchaseText": "Купить",
+        "show_recommend": false,
+        "recommend_product_title": "Roborock F25 Ultra",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "f0c3b85b-8bfb-4fe6-bad4-7b45cee900f2": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "1598511255998": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "8352d100-ff56-4df1-ba73-902828edfebe": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_qKqcji": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "f0c3b85b-8bfb-4fe6-bad4-7b45cee900f2",
+        "1598511255998",
+        "8352d100-ff56-4df1-ba73-902828edfebe",
+        "channel_qKqcji"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "back_to_top_con_eY8xbN": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-f25-ultra",
+    "saleschannel",
+    "back_to_top_con_eY8xbN"
+  ]
+}

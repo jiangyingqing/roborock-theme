@@ -1,0 +1,265 @@
+{% layout 'bootstrap' %}
+<!-- /templates/page.contact.liquid -->
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'event-index.css' | asset_url }}">
+<style>
+  html,body{
+    font-size: 16px;
+  }
+</style>
+<!--Event聚合页breadcrumb结构化数据-->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Roborock",   
+      "item": "{{ shop.url }}"   
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Event",  
+      "item": "{{ shop.url }}/blogs/event"  
+    }]
+  }
+  </script>
+
+{% comment %}
+  The contents of the product.liquid template can be found in /sections/product-template.liquid
+{% endcomment %}
+<style>
+  .choice-color{
+    color: #EB0029;
+  }
+</style>
+{% paginate blog.articles by 6 %}
+<main>
+  <section class="bg-white relative z-surface flex justify-center items-center">
+    <div class="z-raised text-center text-white absolute z-10 pb-lg">
+      <h1 class="display-4">{{ blog.title }}</h1>
+    </div>
+    <div class="container-figure controller w-full">
+      <figure class="figure picture-wrap controller w-full">
+        <picture class="picture img-wrap">
+          <source 
+            data-srcset="{{ 'event-nav-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav-m@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(max-width: 600px)">
+          <source 
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source 
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload"
+            data-srcset="{{ 'event-nav.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-nav@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="">
+        </picture>
+      </figure>
+    </div>
+  </section>
+  <section class="w-full bg-white relative z-surface event-select overflow-hidden">
+    <div class="container-footer px-sm z-raised flex ">
+      <ul class="as-ul list-reset text-accents-light small w-1/2 flex justify-start flex-col cursor-pointer">
+        <li class="w-full flex justify-start as-li py-2">
+          <a class="text-accents small pt-md-1/2 pb-sm-1/2">{{ 'blogs.general.All_status' | t }}</a>
+          <i class="ico inline-block ico-keyboard_arrow_right footer-transform-90 flex items-center justify-center text-accents ml-sm"></i>
+        </li>
+        <li class="absolute border-border" style="margin-top:39px;width: 200%; left: -50%;"></li>
+        <div class="flex flex-col sm:flex-row event-status">
+          <li class="as-li-show hidden py-sm pr-28 mr-0 sm:mr-md border-border sm:border-transparent border-b-1">
+            <a href='/blogs/event' class="as-a link-hover link-reset text-accents-light small">{{ 'blogs.general.All' | t }}</a>
+          </li>
+           <li class="as-li-show hidden py-sm pr-28 mr-0 sm:mr-md border-border sm:border-transparent border-b-1">
+            <a href='/blogs/event/tagged/ongoing' class="as-a link-hover link-reset text-accents-light small">{{ 'blogs.general.Ongoing' | t }}</a>
+          </li>
+           <li class="as-li-show hidden py-sm pr-28 mr-0 sm:mr-md border-border sm:border-transparent border-b-1">
+            <a href='/blogs/event/tagged/history' class="as-a link-hover link-reset text-accents-light small">{{ 'blogs.general.History' | t }}</a>
+          </li>
+        </div>
+      </ul>
+      <ul class="as-ul list-reset cancel-focus-bg text-accents-light small w-1/2 flex justify-start flex-col cursor-pointer">
+        <li class="w-full flex justify-start as-li py-2 border-border border-l-1 px-2">
+          <a class="text-accents small pt-md-1/2 pb-sm-1/2">{{ 'blogs.general.All_types' | t }}</a>
+          <i class="ico inline-block ico-keyboard_arrow_right footer-transform-90 flex items-center justify-center text-accents ml-sm"></i>
+        </li>
+        <div class="flex px-zero relative sm:px-sm flex-col sm:flex-row event-types">
+           <li class="as-li-show hidden py-sm pr-28 mr-0 sm:mr-md border-border sm:border-transparent border-b-1">
+            <a href='/blogs/event' class="as-a link-hover link-reset text-accents-light small">{{ 'blogs.general.All' | t }}</a>
+          </li>
+           <li class="as-li-show hidden py-sm pr-28 mr-0 sm:mr-md border-border sm:border-transparent border-b-1">
+            <a href='/blogs/event/tagged/campaign' class="as-a link-hover link-reset text-accents-light small">{{ 'blogs.general.Campaign' | t }}</a>
+          </li>
+           <li class="as-li-show hidden py-sm pr-28 mr-0 sm:mr-md border-border sm:border-transparent border-b-1">
+            <a href='/blogs/event/tagged/promotion' class="as-a link-hover link-reset text-accents-light small">{{ 'blogs.general.Promotion' | t }}</a>
+          </li>
+        </div>
+      </ul>
+    </div>
+  </section>
+  
+  <div class="container py-6 space-responsive">
+  <section style="padding-bottom: 58px" class="container-footer text-accents font-header">
+    <div class="flex flex-wrap justify-center event-md:justify-between">
+      {% for article in blog.articles %}
+        <div class="bg-white mb-3 as-event-icon" style="width: 480px;">
+          {% if article.image %}
+            {%- assign img_url = article.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+            {%- capture wrapper_id -%}ArticleImageWrapper--{{ article.image.id }}{%- endcapture -%}
+            {%- capture img_id -%}ArticleImage--{{ article.image.id }}{%- endcapture -%}
+            {% include 'image-style' with image: article.image, width: 970, height: 1024, small_style: false, wrapper_id: wrapper_id, img_id: img_id %}
+            
+            <a class="article-link" href="{{article.url}}">
+              <img id="{{ img_id }}"
+                class="img w-full m-auto lazyload"
+                src="{{ article.image | img_url: '300x300' }}"
+                data-src="{{ img_url }}"
+                data-srcset="{{ article.image | img_url: '480x' }} 1x, {{ article.image | img_url: '960x' }} 2x"
+                data-aspectratio="{{ article.image.aspect_ratio }}"
+                data-sizes="auto"
+                alt="{{ article.title | escape }}"
+                itemprop="image">
+            </a>        
+          {% endif %}
+          <div class="p-4 flex flex-col justify-between">
+            <p class="font-medium">
+              {% for tag in article.tags %}
+                {% assign _tag = tag | strip | downcase %}
+                {% if  _tag == 'campaign' or _tag == 'promotion' %}
+                  <span style="color: #e86666;">{{ tag | strip }}</span>
+                {% endif %}              
+              {% endfor %}
+            </p>
+            <div class="mt-sm flex flex-col justify-between" style="min-height:123px;">
+              <a class="text-accents font-header leading-tighter" href="{{article.url}}" target="_blank" style="text-decoration: none;">
+                <p>{{ article.title }}</p>
+              </a>
+              <div class="flex justify-between" style='margin-top: 29px;'>
+                <p class="small text-accents-light font-medium">{{ article.published_at | date: format: 'month_day_year' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+      
+    </div>
+    <div class="w-full relative">
+      <div class="container-footer justify-between w-full mt-5 flex" style="max-width: 500px;">
+        <a href="{{ paginate.previous.url }}" class="link-reset font-caption text-accents">
+          <div class="bg-white d-flex justify-content-center aligns-items-center rounded-full" style="width:40px;height:40px;">
+            <i class="ico inline-block ico-keyboard_arrow_left1" style="margin-top: 3px; font-size: 26px;"></i>
+          </div>
+        </a>
+        <div class='items-center font-caption text-accents flex'>
+          <span>{{paginate.current_page}}</span>/<span></span>{{ paginate.pages }}</span>
+        </div>
+        <a href="{{ paginate.next.url }}" class="link-reset font-caption text-accents">
+          <div class="bg-white d-flex justify-content-center aligns-items-center rounded-full" style="width:40px;height:40px;">
+            <i class="ico inline-block ico-keyboard_arrow_right1" style="margin-top: 3px; font-size: 26px;"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+
+  <!-- {% assign last = 'News' %}
+  {% include 'footer-snippet' %} -->
+  
+</main>
+{% endpaginate %}
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<!-- <script defer src="{{ 'event-index.js' | asset_url }}"></script> -->
+<script>
+  function Eventfilter(){
+    var that = this;
+    this.$li = document.querySelectorAll('.as-li');
+    this.$allShowLi = document.querySelectorAll('.as-li-show'); 
+    this.$allA = document.querySelectorAll('.as-a'); 
+    this.$siblingShowLi = null;
+    this.index = null;
+    this.showStatus = false;
+    for(var i = 0; i < this.$li.length; i ++){
+      (function(i){
+        that.$li[i] && that.$li[i].addEventListener('click', function(e){
+          e.preventDefault()
+          that.$siblingShowLi = that.$li[i].parentNode.querySelectorAll('.as-li-show');
+          that.hidLiAndArrow()
+          if(that.index != i || (that.index == i && !that.showStatus)){
+              that.showSiblingAndArrow(that.$li[i])
+          }
+          that.showStatus = that.index != i ? true : !that.showStatus
+          that.index = i;
+        })
+      })(i)
+    }
+    //通过href来判断链接
+    this.string = window.location.href.split('/').reverse()[0]
+    if(this.string != 'event'){
+      if(this.string.includes('Campaign')){
+        this.$allA[1].setAttribute('href', this.addLink(this.$allA[1].getAttribute('href'),'Campaign'))
+        this.$allA[2].setAttribute('href', this.addLink(this.$allA[2].getAttribute('href'),'Campaign'))
+        this.$allA[4].classList.add('text-hover')
+        this.$allA[4].classList.remove('text-accents-light')
+        this.$li[1].querySelector('a').innerHTML = 'Campaign'
+      }
+      if(this.string.includes('Promotion')){
+        this.$allA[1].setAttribute('href', this.addLink(this.$allA[1].getAttribute('href'),'Promotion'))
+        this.$allA[2].setAttribute('href', this.addLink(this.$allA[2].getAttribute('href'),'Promotion'))
+        this.$allA[5].classList.add('text-hover')
+        this.$allA[5].classList.remove('text-accents-light')
+        this.$li[1].querySelector('a').innerHTML = 'Promotion'
+      }
+      if(this.string.includes('Ongoing')){
+        this.$allA[4].setAttribute('href', this.addLink(this.$allA[4].getAttribute('href'),'Ongoing'))
+        this.$allA[5].setAttribute('href', this.addLink(this.$allA[5].getAttribute('href'),'Ongoing'))
+        this.$allA[1].classList.add('text-hover')
+        this.$allA[1].classList.remove('text-accents-light')
+        this.$li[0].querySelector('a').innerHTML = 'Ongoing'
+      }
+      if(this.string.includes('History')){
+        this.$allA[4].setAttribute('href', this.addLink(this.$allA[4].getAttribute('href'),'History'))
+        this.$allA[5].setAttribute('href', this.addLink(this.$allA[5].getAttribute('href'),'History'))
+        this.$allA[2].classList.add('text-hover')
+        this.$allA[2].classList.remove('text-accents-light')
+        this.$li[0].querySelector('a').innerHTML = 'History'
+      }
+    }else{
+      this.$li[0].querySelector('a').innerHTML = 'All status'
+      this.$li[1].querySelector('a').innerHTML = 'All types'
+    }
+  }  
+  Eventfilter.prototype = {
+      constructor: Eventfilter,
+      hidLiAndArrow: function(){
+        //隐藏所有showli标签
+        for(var i = 0; i < this.$allShowLi.length; i ++){
+            this.$allShowLi[i].classList.add('hidden')
+        }
+        //改变所有箭头
+        for(var i = 0; i < this.$li.length; i ++){
+            this.$li[i].querySelector('i').classList.add('footer-transform-90');
+            this.$li[i].querySelector('i').classList.remove('footer-transform-270');
+        }
+      },
+      //显示当前点击ul的showli标签和改变箭头
+      showSiblingAndArrow: function($target){
+        for(var i = 0; i < this.$siblingShowLi.length; i ++){
+            this.$siblingShowLi[i].classList.remove('hidden')
+        }
+        $target.querySelector('i').classList.remove('footer-transform-90');
+        $target.querySelector('i').classList.add('footer-transform-270');
+      },
+      addLink: function(target, link){
+        if(!target.includes(link)){
+          targte = target + ',' + link
+        }
+        return targte
+      }
+    }
+  new Eventfilter()
+</script>
+

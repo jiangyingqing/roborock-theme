@@ -1,0 +1,1679 @@
+{% render 'recommend-product' %}
+
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<link href="{{ 'Qrevo_Series_main.css' | asset_url }}" rel="stylesheet">
+<script defer="defer" src="{{ 'Qrevo_Series_main.js' | asset_url }}"></script>
+
+<!-- 可能会碰到不同国家使用不同资源的情况，注入一下language变量，与全局变量LANGUAGE一致 -->
+{% assign language = shop.locale | default:'en' %}
+<div class="Qrevo_Series_main-page">
+  <div class="Qrevo_Series_product-container">
+    <section data-section="1" class="Qrevo_Series_section Qrevo_Series_section-first">
+      <div class="Qrevo_Series_kv-box">
+        <img alt="This is a image" src="{{ 'Qrevo_Series_Section1_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_bigimg Qrevo_Series_EQ-PC" />
+        <img alt="This is a image" src="{{ 'Qrevo_Series_Section1_mob_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_bigimg Qrevo_Series_EQ-MOB" />
+      </div>
+
+      <!-- 文案 -->
+      <div class="Qrevo_Series_text-area">
+        <h1 class="Qrevo_Series_section1-title Qrevo_Series_font-anton">Roborock Qrevo C</h1>
+        <h2 class="Qrevo_Series_section1-keyword Qrevo_Series_font-light">Əmin Güc, İnanılmaz Əasətlik</h2>
+
+        <!-- 按钮 -->
+        <div class="Qrevo_Series_section1-btnbox">
+          <p id="product_subscription_b" class="Qrevo_Series_subscribe Qrevo_Series_font-bold">
+            <svg width="22" height="17" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 0.950195H3C1.34315 0.950195 0 2.29334 0 3.9502V13.9502C0 15.607 1.34315 16.9502 3 16.9502H19C20.6569 16.9502 22 15.607 22 13.9502V3.9502C22 2.29334 20.6569 0.950195 19 0.950195Z" fill="#DA162B"/>
+              <path d="M3 6.9502L10.65 9.8202C10.88 9.9002 11.13 9.9002 11.35 9.8202L19 6.9502" stroke="white" stroke-width="2"/>
+            </svg>  
+            {{ 'general.index.subscribe' | t }}
+          </p>
+          {% if section.settings.showPurchase %}
+          <button class="Qrevo_Series_purchase-btn Qrevo_Series_font-bold" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+            {{ 'general.index.buy_now' | t }}
+          </button>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section data-section="2" class="Qrevo_Series_section Qrevo_Series_section-second">
+      <div class="Qrevo_Series_section-wrap">
+        <div class="Qrevo_Series_txt-intro Qrevo_Series_gsap-word-by-word Qrevo_Series_font-bold">Ev təmizliyindəki yeni əvəzolunmaz köməkçinizlə tanış olun – Roborock Qrevo C. Gündəlik həyatınıza təbii şəkildə uyğunlaşmaq üçün hazırlanmış olan bu robot, ikiqat sarılma qorunma sistemi və heyrətamiz 12000 Па<sup>1</sup> əhəmiyyətli səməndirici gücü ilə təltif olunur, bu səbəbdən saçların sarılması artıq keçmişdə qalacaq. Çox funksionlu stansiya, maneələrin aşılması sistemi və proqram vasitəsilə rahat idarəetmə sayəsində evdə nizamı saxlamaq daha da asanlaşacaq.</div>
+        {% if section.settings.showYoutubeVideo %}
+        <div class="Qrevo_Series_video-box">
+          <video aria-label="This is a video" class="Qrevo_Series_full-width Qrevo_Series_full-height" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'Qrevo_Series_Section3_video.mp4' | file_url   }}"/>
+          </video>
+
+          <svg class="Qrevo_Series_btn-play" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M61.5498 31.6201C61.5498 47.9247 48.2906 61.1524 31.9219 61.1524C15.5531 61.1524 2.29395 47.9247 2.29395 31.6201C2.29395 15.3156 15.5531 2.08789 31.9219 2.08789C48.2906 2.08789 61.5498 15.3156 61.5498 31.6201Z" stroke="white" stroke-width="4"/>
+            <path d="M42.462 31.6232L26.648 43.3265L26.648 19.9199L42.462 31.6232Z" fill="white"/>
+          </svg>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section data-section="3" class="Qrevo_Series_section Qrevo_Series_section-third">
+      <div class="Qrevo_Series_section-wrap">
+        <!-- 卡片 -->
+        <div class="Qrevo_Series_cards-holder">
+          <!-- 1 -->
+          <a role="button" href="#section-sixth" class="Qrevo_Series_fadein-up">
+            <div class="Qrevo_Series_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_mob_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_content">
+              <p class="Qrevo_Series_font-bold">12000 Па səməndirici gücü ilə HyperForce® Sistemi</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 2 -->
+          <a role="button" href="#section-ninth" class="Qrevo_Series_fadein-up">
+            <div class="Qrevo_Series_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_web_image2.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_mob_image2.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_content">
+              <p class="Qrevo_Series_font-bold">Mənəələrin <br>aşılması <br>sistemi Reactive Tech</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 3 -->
+          <a role="button" href="#section-tenth" class="Qrevo_Series_fadein-up">
+            <div class="Qrevo_Series_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_web_image3.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_mob_image3.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_content">
+              <p class="Qrevo_Series_font-bold">Çox funksionlu <br>dok-stansiya</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 4 -->
+          <a role="button" href="#section-seventh" class="Qrevo_Series_fadein-up">
+            <div class="Qrevo_Series_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_web_image4.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_mob_image4.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_content">
+              <p class="Qrevo_Series_font-bold">FlexiArm® <br>kontur nəm <br>təmizləmə sistemi</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 5 -->
+          <a role="button" href="#section-forth" class="Qrevo_Series_fadein-up">
+            <div class="Qrevo_Series_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_web_image5.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_mob_image5.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_content">
+              <p class="Qrevo_Series_font-bold">İkiqat <br>sarılma qorunma <br>sistemi</p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+
+          <!-- 6 -->
+          <a role="button" href="#section-fourteenth" class="Qrevo_Series_fadein-up">
+            <div class="Qrevo_Series_image-holder">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_web_image6.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section2_mob_image6.png' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-MOB" />
+            </div>
+            <div class="Qrevo_Series_content">
+              <p class="Qrevo_Series_font-bold">Asan <br>proqram vasitəsilə <br>idarəetmə<sup>2</sup></p>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z" stroke="black"/>
+                <path d="M8.5 9.5H14.5V15.5" stroke="black"/>
+                <path d="M8.5 15.5L14.5 9.5" stroke="black"/>
+              </svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- 全家福大图 -->
+        {% if section.settings.showFamilyImage %}
+        <div class="Qrevo_Series_family-wrap Qrevo_Series_fadein-up Qrevo_Series_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section3_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_img" />
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section data-section="4" class="Qrevo_Series_section Qrevo_Series_section-forth" id="section-forth">
+      <div class="Qrevo_Series_section-wrap">
+<p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">İkiqat qorunma. Saçların sarılmamasından asanlıqla.</p>
+        <p class="Qrevo_Series_mb-20 Qrevo_Series_fadein-up"><span class="Qrevo_Series_section-subtitle">Əsas fırça DuoDivide®</span></p>
+        <p class="Qrevo_Series_section-desc Qrevo_Series_fadein-up">Saçlar sarılıb mı? Narahat olmayın. Qısa tüklü iki paralel rullo və spiral bıçaqlarla təchiz edilmiş DuoDivide® fırça uyğun işləyir, saçları zərif şəkildə toz toplama qabının mərkəzi dəşikinə yönləndirir. O, saçların dolaşmasını və tıxanmasını qarşısını alır və saçsız, qüsursuz təmiz döşəmələr təmin edir.</p>
+        <div class="Qrevo_Series_sign-box Qrevo_Series_fadein-up">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section4_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_sign1" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section4_sign2.png' | file_img_url: 'master' }}" class="Qrevo_Series_sign2" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section4_sign3.png' | file_img_url: 'master' }}" class="Qrevo_Series_sign3" />
+        </div>
+
+        <div class="Qrevo_Series_image-box Qrevo_Series_fadein-up Qrevo_Series_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section4_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_img" />
+        </div>
+        <div class="Qrevo_Series_data-box Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_item Qrevo_Series_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section4_web_image2.png' | file_img_url: 'master' }}" class="Qrevo_Series_full-width Qrevo_Series_full-height" />
+          </div>
+          <div class="Qrevo_Series_item">
+            <p class="Qrevo_Series_font-bold">0%</p>
+            <span class="Qrevo_Series_font-regular">Saç və xüyün sarılması<sup>3</sup></span>
+          </div>
+          <div class="Qrevo_Series_item">
+            <p class="Qrevo_Series_font-bold">100%</p>
+            <span class="Qrevo_Series_font-regular">Saç və xüyün təmizlənməsi<sup>4</sup></span>
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section4_web_image4.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="5" class="Qrevo_Series_section Qrevo_Series_section-fifth">
+      <div class="Qrevo_Series_section-wrap">
+        <p class="Qrevo_Series_mb-20 Qrevo_Series_fadein-up"><span class="Qrevo_Series_section-subtitle">Sarılmadan qorunan yan fırça</span></p>
+        <p class="Qrevo_Series_section-desc Qrevo_Series_fadein-up">İnnovasiya əyri simmetrik konstruksiyası sayəsində sarılmadan qorunan yan fırça mərkəzdən kənara qüvvəsindən istifadə edir. Bu unikal xüsusiyyət saçları fırça tüklərinin uclarına yüngül şəkildə yönləndirməyə imkan verir və təmizləməni asanlaşdırır.</p>
+        <div class="Qrevo_Series_image-box Qrevo_Series_fadein-up Qrevo_Series_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section5_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_img" />
+        </div>
+        <div class="Qrevo_Series_data-box Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_item Qrevo_Series_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section5_web_image2.png' | file_img_url: 'master' }}" class="Qrevo_Series_full-width Qrevo_Series_full-height" />
+          </div>
+          <div class="Qrevo_Series_item">
+            <p class="Qrevo_Series_font-bold">0%</p>
+            <span class="Qrevo_Series_font-regular">Saç və xüyün sarılması<sup>5</sup></span>
+          </div>
+          <div class="Qrevo_Series_item">
+            <div>
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section5_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_img-sign1" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section5_sign2.png' | file_img_url: 'master' }}" class="Qrevo_Series_img-sign2" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="6" class="Qrevo_Series_section Qrevo_Series_section-sixth" id="section-sixth">
+      <div class="Qrevo_Series_section-wrap">
+        <p class="Qrevo_Series_mb-20 Qrevo_Series_fadein-up"><span class="Qrevo_Series_section-subtitle">12000 Па<sup>1</sup> səməndirici gücü ilə HyperForce® Sistemi</span></p>
+        <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">Əlzəcədən diqqətli təmizlənmə</p>
+        <div class="Qrevo_Series_image-box Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_left Qrevo_Series_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section6_web_image1.png' | file_img_url: 'master' }}" />
+          </div>
+          <div class="Qrevo_Series_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section6_web_image2.png' | file_img_url: 'master' }}" />
+
+            <div class="Qrevo_Series_data-box">
+              <p class="Qrevo_Series_font-anton"><span class="Qrevo_Series_number">0</span><span class="Qrevo_Series_unit"> Па</span></p>
+              <span class="Qrevo_Series_desc Qrevo_Series_font-regular">HyperForce® Sistemi</span>
+            </div>
+          </div>
+        </div>
+        <p class="Qrevo_Series_section-desc Qrevo_Series_fadein-up">12000 Па səməndirici gücü ilə HyperForce® sistemi ilə təchiz edilmiş bu həqiqi süpürgüyü sınayın. Ol möhkəm döşəmələr olsun, xalçalar olsun, o, dərin yerləşən kir və tozu effektiv şəkildə çıxarır və hər istifadə zamanı qüsursuz təmizlik təmin edir.</p>
+      </div>
+    </section>
+
+    <section data-section="7" class="Qrevo_Series_section Qrevo_Series_section-seventh" id="section-seventh">
+      <div class="Qrevo_Series_section-wrap">
+        <p class="Qrevo_Series_mb-20 Qrevo_Series_fadein-up"><span class="Qrevo_Series_section-subtitle">FlexiArm® kontur nəm təmizləmə sistemi</span></p>
+        <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">Çıxarıla bilən konstruksiya, çəmənəli və uğurlu nəticələr</p>
+        <div class="Qrevo_Series_image-box Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_left">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section7_web_image2.png' | file_img_url: 'master' }}" />
+
+            <div class="Qrevo_Series_data-box">
+              <div class="Qrevo_Series_item">
+                <p class="Qrevo_Series_font-anton">
+                  <span class="Qrevo_Series_number">1,85</span><span class="Qrevo_Series_unit">мм</span>
+                </p>
+                <span class="Qrevo_Series_desc Qrevo_Series_font-regular">Kontur boşluğu<sup>6</sup></span>
+              </div>
+              <div class="Qrevo_Series_item">
+                <p class="Qrevo_Series_font-anton">
+                  {% if language == 'tr' %}
+                  <span class="Qrevo_Series_unit">%</span><span class="Qrevo_Series_number">98,80</span>
+                  {% else %}
+                  <span class="Qrevo_Series_number">98,80</span><span class="Qrevo_Series_unit">%</span>
+                  {% endif %}
+                </p>
+                <span class="Qrevo_Series_desc Qrevo_Series_font-regular">Kənarların təmizlənməsi<sup>6</sup></span>
+              </div>
+            </div>
+          </div>
+          <div class="Qrevo_Series_right Qrevo_Series_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section7_web_image1.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+        <div class="Qrevo_Series_desc-box Qrevo_Series_fadein-up">
+          <p class="Qrevo_Series_section-desc">FlexiArm® çəmənəli həqiqətən məəqli çıxarıla bilən konstruksiyaya malikdir. Süpürgü robotu girintili küncləri və ya mebel ayaqlarını aşkar edərkən, avtomatik olaraq çəmənəli çıxarır ki, bu da ən çətin çatmaq olan sahələri mükəmməl şəkildə təmizləməyi təmin edir.</p>
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section7_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_sign1" />
+        </div>
+      </div>
+    </section>
+
+    <section data-section="8" class="Qrevo_Series_section Qrevo_Series_section-eighth">
+      <div class="Qrevo_Series_section-wrap">
+        <p class="Qrevo_Series_mb-20 Qrevo_Series_fadein-up"><span class="Qrevo_Series_section-subtitle">İkiqat fırlanan çəmənəli</span></p>
+        <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">Peşəkar çəmənəli təmizlənmə</p>
+        <div class="Qrevo_Series_image-box">
+          <!-- 1 -->
+          <div class="Qrevo_Series_item Qrevo_Series_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section8_web_image1.png' | file_img_url: 'master' }}" />
+          </div>
+
+          <!-- 2 -->
+          <div class="Qrevo_Series_item">
+            <div class="Qrevo_Series_fadein-up">
+              <p class="Qrevo_Series_font-bold">200 dövr/min</p>
+              <span class="Qrevo_Series_font-regular">Maksimum fırlanma sürəti<sup>7</sup></span>
+            </div>
+
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section8_web_image4.png' | file_img_url: 'master' }}" />
+          </div>
+
+          <!-- 3 -->
+          <div class="Qrevo_Series_item Qrevo_Series_fadein-up">
+            <p class="Qrevo_Series_font-bold">10 мм</p>
+            <span class="Qrevo_Series_font-regular">Çəmənəli qaldırılması<sup>8</sup></span>
+          </div>
+
+          <!-- 4 -->
+          <div class="Qrevo_Series_item Qrevo_Series_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section8_web_image2.png' | file_img_url: 'master' }}" />
+          </div>
+
+          <!-- 5 -->
+          <div class="Qrevo_Series_item Qrevo_Series_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section8_web_image3.png' | file_img_url: 'master' }}" />
+          </div>
+
+          <!-- 6 -->
+          <div class="Qrevo_Series_item Qrevo_Series_fadein-up">
+            <p class="Qrevo_Series_font-bold">30 səviyyə</p>
+              <span class="Qrevo_Series_font-regular">su verilməsinin tənzimlənməsi</span>
+          </div>
+
+        </div>
+        <p class="Qrevo_Series_section-desc Qrevo_Series_fadein-up">İki qaldırıcı fırlanan çəmənəli sayəsində süpürgü robotu möhkəm döşəmələrdəki çətin çirklənmələrlə başa düşür. Bundan əlavə, xalçaları aşkar edərkən çəmənəli avtomatik olaraq qaldırılır ki, onları ıslatmasın və mükəmməl təmizlənmə təmin etsin.</p>
+      </div>
+    </section>
+
+    <section data-section="9" class="Qrevo_Series_section Qrevo_Series_section-ninth" id="section-ninth">
+      <div class="Qrevo_Series_content">
+        <div class="Qrevo_Series_section-wrap">
+          <p class="Qrevo_Series_subtitle Qrevo_Series_mb-20 Qrevo_Series_fadein-up"><span class="Qrevo_Series_section-subtitle">Reactive Tech maneələrin aşılması sistemi</span></p>
+          <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">Görür, aşkar edir və keçid edir</p>
+          
+          <div class="Qrevo_Series_desc-box Qrevo_Series_fadein-up">
+            <p class="Qrevo_Series_section-desc">Strukturlu işıqdan istifadə etməklə süpürgü robotu maneələrin aşkar edilməsində çox effektivdir. Döşəmədə çoxlu sayda əşyalar olsa belə, maneələri asanlıqla aşkar edə bilir və onlardan keçid edə bilir.</p>
+            <div>
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section9_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_sign" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section9_sign2.png' | file_img_url: 'master' }}" class="Qrevo_Series_sign" />
+            </div>
+          </div>
+        </div>
+        
+        <div class="Qrevo_Series_gradient-box"></div>
+      </div>
+
+
+      <div class="Qrevo_Series_image-box">
+        <img alt="This is a image" src="{{ 'Qrevo_Series_Section9_web_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_bg Qrevo_Series_EQ-PC" />
+        <img alt="This is a image" src="{{ 'Qrevo_Series_Section9_mob_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_bg Qrevo_Series_EQ-MOB" />
+
+        <div class="Qrevo_Series_icon-box">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon Qrevo_Series_icon1" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon Qrevo_Series_icon2" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon Qrevo_Series_icon3" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon Qrevo_Series_icon4" />
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section9_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon Qrevo_Series_icon5" />
+        </div>
+      </div>
+    </section>
+
+    <section data-section="10" class="Qrevo_Series_section Qrevo_Series_section-tenth" id="section-tenth">
+      <div class="Qrevo_Series_section-wrap">
+        <p class="Qrevo_Series_mb-20 Qrevo_Series_fadein-up"><span class="Qrevo_Series_section-subtitle">Çox funksionlu dok-stansiya</span></p>
+        <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">Avtomatlaşdırma - asan təmizlənmə</p>
+        <p class="Qrevo_Series_section-desc Qrevo_Series_fadein-up">Çox funksionlu dok-stansiya - mükəmməl tam avtomatlaşdırılmış həll yolu. O, sadəcə zibilləri çıxarmaq və robotu yumaqdan çox daha çox şey edir, sizi həyatda həqiqətən vacib olan şeylərə konsentrasiya etməyə imkan verir.</p>
+
+        <div class="Qrevo_Series_icon-list Qrevo_Series_fadein-up">
+          <!-- 1 -->
+          <div class="Qrevo_Series_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section10_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon" />
+            <p class="Qrevo_Series_font-bold">Çəmənələrin avtomatik yuyulması</p>
+          </div>
+
+          <!-- 2 -->
+          <div class="Qrevo_Series_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section10_icon2.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon" />
+            <p class="Qrevo_Series_font-bold">İsti hava ilə qurudulması</p>
+          </div>
+
+          <!-- 3 -->
+          <div class="Qrevo_Series_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section10_icon3.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon" />
+            <p class="Qrevo_Series_font-bold">Zibillərin avtomatik boşaldılması</p>
+          </div>
+
+          <!-- 4 -->
+          <div class="Qrevo_Series_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section10_icon4.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon" />
+            <p class="Qrevo_Series_font-bold">Dəriyin avtomatik doldurulması</p>
+          </div>
+
+          <!-- 5 -->
+          <div class="Qrevo_Series_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section10_icon5.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon" />
+            <p class="Qrevo_Series_font-bold">Dok-stansiyanın çıxarıla bilən əsasını</p>
+          </div>
+
+          <!-- 6 -->
+          <div class="Qrevo_Series_icon-item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section10_icon6.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon" />
+            <p class="Qrevo_Series_font-bold">30% daha sürətli doldurulması<sup>9</sup> və pik yükləmə dövrlərindən kənarda doldurulması</p>
+          </div>
+        </div>
+      </div>
+      <div class="Qrevo_Series_image-box Qrevo_Series_offset-view">
+        <img alt="This is a image" src="{{ 'Qrevo_Series_Section10_web_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-PC" />
+        <img alt="This is a image" src="{{ 'Qrevo_Series_Section10_mob_image1.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_EQ-MOB" />
+
+        <div class="Qrevo_Series_mask"></div>
+      </div>
+    </section>
+
+    <section data-section="11" class="Qrevo_Series_section Qrevo_Series_section-eleventh">
+      <div class="Qrevo_Series_section-wrap">
+        <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">Çəmənələrin avtomatik yuyulması</p>
+        <div class="Qrevo_Series_image-box Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_left Qrevo_Series_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section11_web_image1.png' | file_img_url: 'master' }}" />
+          </div>
+          <div class="Qrevo_Series_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section11_web_image2.png' | file_img_url: 'master' }}" />
+
+            <div class="Qrevo_Series_data-box">
+              <p class="Qrevo_Series_font-anton">3 mərhələ</p>
+              <span class="Qrevo_Series_desc Qrevo_Series_font-regular">dinamik təmizlənmə</span>
+            </div>
+          </div>
+        </div>
+        <p class="Qrevo_Series_section-desc Qrevo_Series_fadein-up">Çamaşır maşınında təmizlənmə prosesindən ilham alan çox funksionlu dok-stansiya, çəmənələrin yuyulması üçün kompleks imkanlar təklif edir. Proqramı yavaş əvvəlcədən yumaq, orta intensivlikdə yumaq və yüksək sürətlə fırlanaraq qurudulmağı əhatə edir. Bundan əlavə, dok-stansiya maksimum effektivlik və asanlıq təmin etmək üçün sürəti və su verilməsini dinamik olaraq tənzimləyir.</p>
+      </div>
+    </section>
+
+   <section data-section="12" class="Qrevo_Series_section Qrevo_Series_section-twelfth">
+      <div class="Qrevo_Series_section-wrap">
+        <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">İsti hava ilə qurudulma</p>
+        <p class="Qrevo_Series_section-desc Qrevo_Series_fadein-up">İsti hava ilə qurudulma çəmənəli və dok-stansiyanı təzə saxlayır, qoxuların görünməsinə mane olur və hijyenik mühit saxlamaqda kömək edir, bu səbəbdən eviniz nə qədər gözəl görünürsə, o qədər təmiz qalır.</p>
+        <div class="Qrevo_Series_image-box Qrevo_Series_fadein-up Qrevo_Series_offset-view">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section12_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_img" />
+        </div>
+        <div class="Qrevo_Series_data-box Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section12_web_image2.png' | file_img_url: 'master' }}" />
+          </div>
+          <div class="Qrevo_Series_item">
+            <p class="Qrevo_Series_font-bold">45 °C</p>
+            <span class="Qrevo_Series_font-regular">İsti hava ilə qurudulma<sup>10</sup></span>
+          </div>
+          <div class="Qrevo_Series_item">
+            <p class="Qrevo_Series_font-bold">45 дБ</p>
+            <span class="Qrevo_Series_font-regular">Qurudulma zamanı aşağı səs səviyyəsi<sup>11</sup></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="13" class="Qrevo_Series_section Qrevo_Series_section-thirteenth">
+      <div class="Qrevo_Series_section-wrap">
+        <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">Zibillərin avtomatik boşaldılması</p>
+        <p class="Qrevo_Series_section-desc Qrevo_Series_fadein-up">E12 standartına uyğun 2,7 litrlik dok-stansiya toz qabı, robotdan zibilləri avtomatik olaraq çıxarır və sizin üçün uzunmüddətli asanlıq təmin edir, zibilləri əl ilə boşaltmadan 7 həftəyə qədər istifadə etməyə imkan verir.</p>
+        <div class="Qrevo_Series_image-box Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_image-item Qrevo_Series_offset-view">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section13_web_image1.png' | file_img_url: 'master' }}" class="Qrevo_Series_img" />
+          </div>
+          <div class="Qrevo_Series_sign-box">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section13_sign1.png' | file_img_url: 'master' }}" class="Qrevo_Series_sign1" />
+          </div>
+        </div>
+        <div class="Qrevo_Series_data-box Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_item">
+            <p class="Qrevo_Series_font-bold">7 həftə</p>
+            <span class="Qrevo_Series_font-regular">zibilləri əl ilə boşaltmadan<sup>12</sup></span>
+          </div>
+          <div class="Qrevo_Series_item">
+            <p class="Qrevo_Series_font-bold">99,90%</p>
+            <span class="Qrevo_Series_font-regular">Toz partiküllərinin filtrasiya effektivliyi<sup>13</sup></span>
+          </div>
+          <div class="Qrevo_Series_item">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section13_web_image2.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="14" class="Qrevo_Series_section Qrevo_Series_section-fourteenth" id="section-fourteenth">
+      <div class="Qrevo_Series_section-wrap">
+        <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">Nə qədər az basışda təmizlənmə<sup>2</sup></p>
+        <div class="Qrevo_Series_img-hand Qrevo_Series_fadein-up">
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section14_web_image1.png' | file_img_url: 'master' }}" />
+        </div>
+
+          <!-- 1 -->
+        <div class="Qrevo_Series_item Qrevo_Series_item1 Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_left">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section14_icon1.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon1" />
+            <p class="Qrevo_Series_font-bold">Roborock SmartPlan®</p>
+            <span class="Qrevo_Series_font-regular">Robotların idarə edilməsini oyunun qaydasını dəyişdirən, süni intellekt əsasında işləyən Roborock SmartPlan®. Proqramda sadəcə bir düyməyə basaraq rahatlana bilərsiniz və robotun idarə edilməsini etibar edə bilərsiniz. Ətraf mühitin təhlili əsasında o, avtomatik olaraq optimal təmizlənmə ardıcıllığını və metodunu müəyyən edəcəkdir.</span>
+          </div>
+          <div class="Qrevo_Series_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section14_web_image2.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="Qrevo_Series_item Qrevo_Series_item2 Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_left">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section14_icon2.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon2" />
+            <p class="Qrevo_Series_font-bold">Əlavə təmizlənmə</p>
+            <span class="Qrevo_Series_font-regular">«Əlavə təmizlənmə» funksiyası gözlənilməz çirklənmələr halında həqiqətən xilas edici olacaq. O, cari təmizlənmə cədvəlini pozmadan qarışıqlıqlarla tez bir zamanda başa düşəcəkdir. Bundan əlavə, «Müvəqqəti keçid» funksiyası sizə hazırda təmizləmək istəmədiyiniz müəyyən sahələri müvəqqəti olaraq keçid etməyə imkan verir.</span>
+          </div>
+          <div class="Qrevo_Series_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section14_web_image3.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="Qrevo_Series_item Qrevo_Series_item3 Qrevo_Series_fadein-up">
+          <div class="Qrevo_Series_left">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section14_icon3.png' | file_img_url: 'master' }}" class="Qrevo_Series_icon3" />
+            <p class="Qrevo_Series_font-bold">Tənzimlənə bilən proseslər</p>
+            <span class="Qrevo_Series_font-regular">Təmiyyət prosedurunu üstünlüklərə görə tənzimləyin. Sadəcə proqramda vaxtı, təmizlənmə rejimini və təmizlənməsinə ehtiyacı olan otaqları təyin edin və robot avtomatik olaraq təmizlənmə prosesinə başlayacaq.</span>
+          </div>
+          <div class="Qrevo_Series_right">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section14_web_image4.png' | file_img_url: 'master' }}" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="15" class="Qrevo_Series_section Qrevo_Series_section-fifteenth">
+      <p class="Qrevo_Series_section-title Qrevo_Series_fadein-up">Geniş uyğunluq</p>
+
+      <div class="Qrevo_Series_section-wrap Qrevo_Series_fadein-up">
+        <!-- 1、voice -->
+        <div class="Qrevo_Series_item Qrevo_Series_item-voice">
+          <div class="Qrevo_Series_image-box">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section15_petsnaps.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_img" />
+          </div>
+          <p class="Qrevo_Series_text Qrevo_Series_font-bold">Xarici səsli idarəetmə funksiyaları <br>dəstəklənir</p>
+        </div>
+
+        <!-- 2、phone -->
+        <div class="Qrevo_Series_item Qrevo_Series_item-phone">
+          <div class="Qrevo_Series_image-box Qrevo_Series_custom">
+            <div class="Qrevo_Series_phone-box">
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section15_phone.png' | file_img_url: 'master' }}" class="Qrevo_Series_img-phone Qrevo_Series_EQ-PC" />
+              <img alt="This is a image" src="{{ 'Qrevo_Series_Section15_mob_phone.png' | file_img_url: 'master' }}" class="Qrevo_Series_img-phone Qrevo_Series_EQ-MOB" />
+
+              <div class="Qrevo_Series_data-box">
+                <div class="Qrevo_Series_top">
+                  <div class="Qrevo_Series_left">
+                    <div class="Qrevo_Series_title">
+                      <p class="Qrevo_Series_font-semibold">Roborock</p>
+                      <svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="7.02739" cy="6.45109" r="6.32219" fill="#747480" fill-opacity="0.08"/>
+                        <path d="M6.10538 3.81641L8.89585 6.35319C8.95333 6.40545 8.95333 6.49585 8.89585 6.54811L6.10538 9.0849" stroke="#3C3C43" stroke-opacity="0.3" stroke-width="0.790274" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="Qrevo_Series_text">
+                      <p class="Qrevo_Series_font-semibold">Tamamilə dolduruldu</p>
+                      <svg width="17" height="8" viewBox="0 0 17 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_34_2433)">
+                        <mask id="mask0_34_2433" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="-5" width="17" height="17">
+                        <rect x="16.772" y="-4.26172" width="15.8055" height="15.8055" transform="rotate(90 16.772 -4.26172)" fill="#D9D9D9"/>
+                        </mask>
+                        <g mask="url(#mask0_34_2433)">
+                        <path d="M13.1499 0.0195325L3.93009 0.0195312C2.83895 0.0195311 1.95441 0.904075 1.95441 1.99521L1.95441 5.28802C1.95441 6.37916 2.83895 7.2637 3.93009 7.2637L13.1499 7.2637C14.2411 7.2637 15.1256 6.37916 15.1256 5.28802V1.99522C15.1256 0.904077 14.2411 0.0195326 13.1499 0.0195325Z" fill="#3C3C43" fill-opacity="0.18"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.4549 4.72957C15.4549 4.81897 15.5428 4.88221 15.6199 4.83688C15.9755 4.62764 16.1135 4.17113 16.1135 3.64163C16.1135 3.11214 15.9755 2.65562 15.6199 2.44638C15.5428 2.40105 15.4549 2.46429 15.4549 2.55369V4.72957Z" fill="#3C3C43" fill-opacity="0.18"/>
+                        <mask id="mask1_34_2433" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="0" width="16" height="8">
+                        <path d="M13.1499 0.0175793L3.93009 0.0175781C2.83895 0.017578 1.95441 0.902122 1.95441 1.99326L1.95441 5.28607C1.95441 6.37721 2.83895 7.26175 3.93009 7.26175L13.1499 7.26175C14.2411 7.26175 15.1256 6.37721 15.1256 5.28607V1.99326C15.1256 0.902124 14.2411 0.0175795 13.1499 0.0175793Z" fill="white"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.4549 4.72762C15.4549 4.81702 15.5428 4.88026 15.6199 4.83493C15.9755 4.62569 16.1135 4.16917 16.1135 3.63968C16.1135 3.11019 15.9755 2.65367 15.6199 2.44443C15.5428 2.3991 15.4549 2.46234 15.4549 2.55174V4.72762Z" fill="white"/>
+                        </mask>
+                        <g mask="url(#mask1_34_2433)">
+                        <path d="M13.1499 0.0175486L3.93009 0.0175474C2.83895 0.0175472 1.95441 0.902091 1.95441 1.99323L1.95441 5.28603C1.95441 6.37717 2.83895 7.26172 3.93009 7.26172L13.1499 7.26172L13.1499 0.0175486Z" fill="#30D158"/>
+                        </g>
+                        </g>
+                        </g>
+                        <path d="M6.97762 1.2105C7.42807 1.2105 7.7837 1.32904 8.05041 1.56612C8.2875 1.77949 8.40604 2.04621 8.40604 2.36034C8.40604 2.57965 8.35862 2.76338 8.26379 2.91156C8.1571 3.07159 7.99707 3.19013 7.7837 3.27311V3.29089C7.98522 3.33831 8.16303 3.45685 8.30528 3.64652C8.47123 3.84803 8.55421 4.07919 8.55421 4.34591C8.55421 4.71931 8.41789 5.02159 8.14525 5.25867C7.86668 5.48983 7.47549 5.60837 6.97762 5.60837C6.47382 5.60837 6.08263 5.48983 5.80999 5.25867C5.53734 5.02159 5.40102 4.71931 5.40102 4.34591C5.40102 4.07919 5.484 3.84803 5.64996 3.64652C5.79221 3.45685 5.96409 3.33831 6.17154 3.29089V3.27311C5.95816 3.19013 5.79813 3.07159 5.69145 2.91156C5.59661 2.76338 5.5492 2.57965 5.5492 2.36034C5.5492 2.04621 5.66774 1.77949 5.90482 1.56612C6.16561 1.32904 6.52716 1.2105 6.97762 1.2105ZM6.97762 1.72615C6.71683 1.72615 6.50938 1.79135 6.35528 1.9336C6.21895 2.05214 6.15376 2.20624 6.15376 2.38405C6.15376 2.58557 6.2071 2.7456 6.31971 2.86414C6.45604 3.00639 6.67534 3.07752 6.97762 3.07752C7.27397 3.07752 7.49327 3.00639 7.63552 2.86414C7.74221 2.7456 7.80148 2.58557 7.80148 2.38405C7.80148 2.20624 7.73035 2.05214 7.59996 1.9336C7.44585 1.79135 7.23841 1.72615 6.97762 1.72615ZM6.97762 3.55761C6.66941 3.55761 6.43233 3.62873 6.27823 3.78284C6.1182 3.92509 6.04114 4.10883 6.04114 4.34591C6.04114 4.56521 6.1182 4.74302 6.28415 4.87934C6.44418 5.01566 6.67534 5.08679 6.97762 5.08679C7.27397 5.08679 7.51105 5.01566 7.68294 4.87934C7.83704 4.74302 7.91409 4.56521 7.91409 4.34591C7.91409 4.10883 7.83704 3.92509 7.68294 3.78876C7.51698 3.63466 7.28582 3.55761 6.97762 3.55761ZM9.31649 1.29348H11.8651V1.86247H9.83807L9.7136 3.08345H9.73138C9.86178 2.94712 10.01 2.85229 10.1818 2.79302C10.3359 2.72782 10.5138 2.69819 10.7034 2.69819C11.1005 2.69819 11.4265 2.82858 11.6755 3.08937C11.9244 3.35016 12.0548 3.70579 12.0548 4.16217C12.0548 4.60077 11.8888 4.95639 11.5688 5.23497C11.2665 5.4839 10.9049 5.60837 10.4841 5.60837C10.1048 5.60837 9.7788 5.50168 9.50615 5.29424C9.20387 5.06901 9.03792 4.75487 9.00828 4.36369H9.64248C9.66618 4.60077 9.76102 4.78451 9.92105 4.90305C10.0633 5.00974 10.253 5.06308 10.49 5.06308C10.7508 5.06308 10.9701 4.9801 11.1479 4.82007C11.3258 4.65411 11.4147 4.44074 11.4147 4.1681C11.4147 3.87174 11.3376 3.64059 11.1835 3.47463C11.0294 3.30867 10.816 3.22569 10.5315 3.22569C10.3419 3.22569 10.1818 3.25533 10.0396 3.32645C9.88548 3.39758 9.77287 3.51019 9.68989 3.6643H9.08533L9.31649 1.29348Z" fill="white"/>
+                        <defs>
+                        <clipPath id="clip0_34_2433">
+                        <rect width="15.8055" height="7.24417" fill="white" transform="translate(0.966553 0.0195312)"/>
+                        </clipPath>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="Qrevo_Series_right">
+                    <img alt="This is a image" src="{{ 'Qrevo_Series_Section15_phone_product.png' | file_img_url: 'master' }}" class="Qrevo_Series_img-product" />
+                  </div>
+                </div>
+                <div class="Qrevo_Series_bottom">
+                  <div class="Qrevo_Series_after-meals">
+                    <svg width="11" height="12" viewBox="0 0 11 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10.3677 5.24011C10.995 5.60605 10.995 6.51247 10.3677 6.8784L3.7148 10.7592C3.0826 11.128 2.28864 10.672 2.28864 9.9401L2.28864 2.17842C2.28864 1.4465 3.08259 0.990483 3.7148 1.35927L10.3677 5.24011Z" fill="#3C3C43" fill-opacity="0.8"/>
+                    </svg>
+                    <p class="Qrevo_Series_font-regular">Əs yeməkdən sonra</p>
+                  </div>
+                  <div class="Qrevo_Series_edit">
+                    <svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M34.8328 17.4622C34.8328 27.0651 27.0478 34.8482 17.4468 34.8482C7.84393 34.8482 0.060791 27.0651 0.060791 17.4622C0.060791 7.85931 7.84393 0.0761719 17.4468 0.0761719C27.0478 0.0761719 34.8328 7.85931 34.8328 17.4622Z" fill="white"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M13.8718 21.67V20.0975L18.3729 15.5964L19.9454 17.1689L15.4451 21.67H13.8718ZM21.484 17.7275C21.7926 17.4189 21.7926 16.9185 21.484 16.6099L18.9317 14.0576C18.623 13.749 18.1226 13.749 17.814 14.0577L12.6204 19.2519C12.4722 19.4001 12.389 19.6011 12.389 19.8107V22.3623C12.389 22.7988 12.7428 23.1526 13.1793 23.1526H15.7316C15.9412 23.1526 16.1422 23.0693 16.2904 22.9211L21.484 17.7275Z" fill="#3C3C43" fill-opacity="0.8"/>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M20.5901 12.4363C20.2892 12.1353 19.8037 12.1273 19.493 12.4181C19.1673 12.7229 19.1589 13.2368 19.4743 13.5521L22.0279 16.1053C22.3287 16.406 22.8138 16.414 23.1244 16.1234C23.4499 15.8188 23.4584 15.3052 23.1432 14.99L20.5901 12.4363Z" fill="#3C3C43" fill-opacity="0.8"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="Qrevo_Series_text Qrevo_Series_font-bold">İşə salınması üçün vidjetlər</p>
+        </div>
+
+        <!-- 3、watch -->
+        <div class="Qrevo_Series_item Qrevo_Series_item-watch">
+          <div class="Qrevo_Series_image-box">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section15_watch.jpg' | file_img_url: 'master' }}" class="Qrevo_Series_img" />
+          </div>
+          <p class="Qrevo_Series_text Qrevo_Series_font-bold">Apple Watch proqramı</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="16" class="Qrevo_Series_section Qrevo_Series_dimensions-container">
+      <div class="Qrevo_Series_substance">
+        <div class="Qrevo_Series_text-area">
+          <h3>Roborock Qrevo C</h3>
+          <div class="Qrevo_Series_line"></div>
+          <div class="Qrevo_Series_textmodule">
+            <h4>Robot</h4>
+            <p>350*353*96,5 мм</p>
+          </div>
+          <div class="Qrevo_Series_textmodule">
+            <h4>Dok-stansiya</h4>
+            <p>340*487*519 мм</p>
+          </div>
+        </div>
+        <div class="Qrevo_Series_pic_size">
+          {% if language == 'ru' %}
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section16_web_image1_ru.png' | file_img_url: 'master' }}" />
+          {% else %}
+          <img alt="This is a image" src="{{ 'Qrevo_Series_Section16_web_image1.png' | file_img_url: 'master' }}" />
+          {% endif %}
+        </div>
+      </div>
+      <!-- 隐藏上下水 -->
+      <!-- {% if shop.locale == 'en-Global'  %}
+      <div class="Qrevo_Series_substance">
+        <div class="Qrevo_Series_text-area">
+          <h3>error</h3>
+          <div class="Qrevo_Series_line"></div>
+          <div class="Qrevo_Series_textmodule">
+            <h4>error</h4>
+            <p>error</p>
+          </div>
+          <div class="Qrevo_Series_textmodule">
+            <h4>error</h4>
+            <p>error</p>
+          </div>
+        </div>
+        <div class="Qrevo_Series_pic_size">
+          <picture>
+            <source srcset="{{ 'Qrevo_Series_section-34/s34pic2.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+            <img src="{{ 'Qrevo_Series_section-34/s34pic2.jpg' | file_img_url: 'master' }}" loading="lazy">
+          </picture>
+        </div>
+      </div>
+      {% endif %} -->
+    </section>
+
+    {% if section.settings.show_compare %}
+    <section data-section="17" class="Qrevo_Series_section Qrevo_Series_section-compare">
+      <div class="Qrevo_Series_section-wrap Qrevo_Series_flex">
+        <div class="Qrevo_Series_left">
+          <div class="Qrevo_Series_th"></div>
+          <!-- Roborock Qrevo Series -->
+          {% if section.settings.show_Qrevo_Series %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_series.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">Roborock Qrevo C</p>
+
+            {% if section.settings.open_purchase_Qrevo_Series %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo-C" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Series }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Series }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo_Series }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Slim -->
+          {% if section.settings.show_Qrevo_Slim %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_slim.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">Roborock Qrevo Slim</p>
+
+            {% if section.settings.open_purchase_Qrevo_Slim %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo-Slim" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Slim }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Slim }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo_Slim }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Master -->
+          {% if section.settings.show_Qrevo_Master %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_master.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">Roborock Qrevo Master</p>
+
+            {% if section.settings.open_purchase_Qrevo_Master %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo-Master" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Master }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Master }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo_Master }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo MaxV -->
+          {% if section.settings.show_Qrevo_MaxV %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_maxV.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">Roborock Qrevo MaxV</p>
+
+            {% if section.settings.open_purchase_Qrevo_MaxV %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo-MaxV" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_MaxV }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_MaxV }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo_MaxV }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Pro -->
+          {% if section.settings.show_Qrevo_Pro %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_pro.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">Roborock Qrevo Pro</p>
+
+            {% if section.settings.open_purchase_Qrevo_Pro %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo-Pro" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Pro }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Pro }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo_Pro }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Plus -->
+          {% if section.settings.show_Qrevo_Plus %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_plus.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">Roborock Qrevo Plus</p>
+
+            {% if section.settings.open_purchase_Qrevo_Plus %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo-Plus" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_Plus }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_Plus }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo_Plus }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo L -->
+          {% if section.settings.show_Qrevo_L %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_l.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">Roborock Qrevo L</p>
+
+            {% if section.settings.open_purchase_Qrevo_L %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo-L" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_L }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_L }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo_L }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo S -->
+          {% if section.settings.show_Qrevo_S %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_s.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">Roborock Qrevo S</p>
+
+            {% if section.settings.open_purchase_Qrevo_S %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo-S" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_S }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_S }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo_S }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo -->
+          {% if section.settings.show_Qrevo %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_qrevo.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">Roborock Qrevo</p>
+
+            {% if section.settings.open_purchase_Qrevo %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo EdgeC -->
+          {% if section.settings.show_Qrevo_EdgeC %}
+          <div class="Qrevo_Series_td">
+            <img alt="This is a image" src="{{ 'Qrevo_Series_Section_compare_EdgeC.png' | file_img_url: 'master' }}" />
+            <p class="Qrevo_Series_font-semibold">error</p>
+
+            {% if section.settings.open_purchase_Qrevo_EdgeC %}
+              <button class="Qrevo_Series_buy-now purchase-sales-channel-btn" product-name="Qrevo-EdgeC" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_Qrevo_EdgeC }}</button>
+            {% else %}
+              <a role="button" href="{{ section.settings.btn_link_Qrevo_EdgeC }}" class="Qrevo_Series_buy-now">{{ section.settings.btn_text_Qrevo_EdgeC }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+        </div>
+        
+        {% if section.settings.show_merge_columns %}
+        <!-- 亚太区域 -->
+        <div class="Qrevo_Series_right">
+          <div class="Qrevo_Series_th Qrevo_Series_font-semibold">
+            <div class="Qrevo_Series_th-item Qrevo_Series_item-merge">Təmizlənmə effektivliyi</div>
+            <div class="Qrevo_Series_th-item">Dok-stansiya</div>
+          </div>
+          <!-- Roborock Qrevo Series -->
+          {% if section.settings.show_Qrevo_Series %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>12000 Па</p>
+              <p>İkiqat sarılmadan qoruma sistemi</p>
+              <p>FlexiArm® silmə çəmənəli</p>
+              <p>Reactive Tech maneələrin aşılması sistemi</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>Çox funksionlu dok-stansiya</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Slim -->
+          {% if section.settings.show_Qrevo_Slim %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>11000 Па</p>
+              <p>DuoRoller Riser® fırça</p>
+              <p>Yan fırça və FlexiArm® çəmənəli</p>
+              <p>StarSight® müstəqil sistem</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>Çox funksionlu dok-stansiya 3.0</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Master -->
+          {% if section.settings.show_Qrevo_Master %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>10000 Па</p>
+              <p>DuoRoller Riser® fırça</p>
+              <p>Yan fırça və FlexiArm® çəmənəli</p>
+              <p>Reactive Süni intellekt maneələrin aşılması sistemi</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>Çox funksionlu dok-stansiya 3.0</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo MaxV -->
+          {% if section.settings.show_Qrevo_MaxV %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>7000 Па</p>
+              <p>Bütöv rezin əsas fırça</p>
+              <p>FlexiArm® silmə çəmənəli</p>
+              <p>Reactive Süni intellekt maneələrin aşılması sistemi</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>Çox funksionlu dok-stansiya 2.0</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Pro -->
+          {% if section.settings.show_Qrevo_Pro %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>7000 Па</p>
+              <p>Bütöv rezin əsas fırça</p>
+              <p>FlexiArm® silmə çəmənəli</p>
+              <p>Reactive Tech maneələrin aşılması sistemi</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>Çox funksionlu dok-stansiya 2.0</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Plus -->
+          {% if section.settings.show_Qrevo_Plus %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>7000 Па</p>
+              <p>Bütöv rezin əsas fırça</p>
+              <p>FlexiArm® silmə çəmənəli</p>
+              <p>Reactive Tech maneələrin aşılması sistemi</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>Çox funksionlu dok-stansiya</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo L -->
+          {% if section.settings.show_Qrevo_L %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>-</p>
+              <p>Sarılmadan qoruma ilə yan fırça</p>
+              <p>-</p>
+              <p>Reactive Tech maneələrin aşılması sistemi</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>Çox funksionlu dok-stansiya</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo S -->
+          {% if section.settings.show_Qrevo_S %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>7000 Па</p>
+              <p>Bütöv rezin əsas fırça</p>
+              <p>-</p>
+              <p>Reactive Tech maneələrin aşılması sistemi</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>Çох funksionlu dok-stansiya</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo -->
+          {% if section.settings.show_Qrevo %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>5500 Па</p>
+              <p>Bütöv rezin əsas fırça</p>
+              <p>-</p>
+              <p>Reactive Tech maneələrin aşılması sistemi</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>Çox funksionlu dok-stansiya</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo -->
+          {% if section.settings.show_Qrevo_EdgeC %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item Qrevo_Series_item-merge">
+              <p>error</p>
+              <p>error</p>
+              <p>error</p>
+              <p>error</p>
+            </div>
+            <div class="Qrevo_Series_td-item">
+              <p>error</p>
+            </div>
+          </div>
+          {% endif %}
+
+        </div>
+        {% else %}
+        <!-- 其他区域 -->
+        <div class="Qrevo_Series_right">
+          <div class="Qrevo_Series_th Qrevo_Series_font-semibold">
+            <div class="Qrevo_Series_th-item">Sarılmadan qoruma</div>
+            <div class="Qrevo_Series_th-item">FlexiArm® sistemi</div>
+            <div class="Qrevo_Series_th-item">Maneələrin aşılması</div>
+            <div class="Qrevo_Series_th-item">Dok-stansiya</div>
+          </div>
+          <!-- Roborock Qrevo Series -->
+          {% if section.settings.show_Qrevo_Series %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">İkiqat sarılmadan qoruma sistemi</div>
+            <div class="Qrevo_Series_td-item">FlexiArm® silmə çəmənəli</div>
+            <div class="Qrevo_Series_td-item">Reactive Tech maneələrin aşılması sistemi</div>
+            <div class="Qrevo_Series_td-item">Çox funksionlu dok-stansiya</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Slim -->
+          {% if section.settings.show_Qrevo_Slim %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">DuoRoller Riser® fırça</div>
+            <div class="Qrevo_Series_td-item">Yan fırça və FlexiArm® çəmənəli</div>
+            <div class="Qrevo_Series_td-item">StarSight® müstəqil sistem</div>
+            <div class="Qrevo_Series_td-item">Çox funksionlu dok-stansiya 3.0</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Master -->
+          {% if section.settings.show_Qrevo_Master %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">DuoRoller Riser® fırça</div>
+            <div class="Qrevo_Series_td-item">Yan fırça və FlexiArm® çəmənəli</div>
+            <div class="Qrevo_Series_td-item">Reactive Süni intellekt maneələrin aşılması sistemi</div>
+            <div class="Qrevo_Series_td-item">Çox funksionlu dok-stansiya 3.0</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo MaxV -->
+          {% if section.settings.show_Qrevo_MaxV %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">Bütöv rezin əsas fırça</div>
+            <div class="Qrevo_Series_td-item">FlexiArm® silmə çəmənəli</div>
+            <div class="Qrevo_Series_td-item">Reactive Süni intellekt maneələrin aşılması sistemi</div>
+            <div class="Qrevo_Series_td-item">Çox funksionlu dok-stansiya 2.0</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Pro -->
+          {% if section.settings.show_Qrevo_Pro %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">Bütöv rezin əsas fırça</div>
+            <div class="Qrevo_Series_td-item">FlexiArm® silmə çəmənəli</div>
+            <div class="Qrevo_Series_td-item">Reactive Tech maneələrin aşılması sistemi</div>
+            <div class="Qrevo_Series_td-item">Çox funksionlu dok-stansiya 2.0</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo Plus -->
+          {% if section.settings.show_Qrevo_Plus %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">Bütöv rezin əsas fırça</div>
+            <div class="Qrevo_Series_td-item">FlexiArm® silmə çəmənəli</div>
+            <div class="Qrevo_Series_td-item">Reactive Tech maneələrin aşılması sistemi</div>
+            <div class="Qrevo_Series_td-item">Çox funksionlu dok-stansiya</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo L -->
+          {% if section.settings.show_Qrevo_L %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">Sarılmadan qoruma ilə yan fırça</div>
+            <div class="Qrevo_Series_td-item">-</div>
+            <div class="Qrevo_Series_td-item">Reactive Tech maneələrin aşılması sistemi</div>
+            <div class="Qrevo_Series_td-item">Çox funksionlu dok-stansiya</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo S -->
+          {% if section.settings.show_Qrevo_S %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">Bütöv rezin əsas fırça</div>
+            <div class="Qrevo_Series_td-item">-</div>
+            <div class="Qrevo_Series_td-item">Reactive Tech maneələrin aşılması sistemi</div>
+            <div class="Qrevo_Series_td-item">Çox funksionlu dok-stansiya</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo -->
+          {% if section.settings.show_Qrevo %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">Bütöv rezin əsas fırça</div>
+            <div class="Qrevo_Series_td-item">-</div>
+            <div class="Qrevo_Series_td-item">Reactive Tech maneələrin aşılması sistemi</div>
+            <div class="Qrevo_Series_td-item">Çox funksionlu dok-stansiya</div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock Qrevo -->
+          {% if section.settings.show_Qrevo_EdgeC %}
+          <div class="Qrevo_Series_td Qrevo_Series_font-regular">
+            <div class="Qrevo_Series_td-item">error</div>
+            <div class="Qrevo_Series_td-item">error</div>
+            <div class="Qrevo_Series_td-item">error</div>
+            <div class="Qrevo_Series_td-item">error</div>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section data-section="18" class="Qrevo_Series_section Qrevo_Series_album-cart">
+      <div class="Qrevo_Series_album">
+        <h3 class="Qrevo_Series_album-title">{{ 'general.index.photo_album' | t }}</h3>
+        <div class="Qrevo_Series_album-swiper">
+          <div class="swiper Qrevo_Series_albumSwiper" id="albumSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image1.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image1.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image2.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image2.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image3.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image3.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image4.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image4.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image5.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image5.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image6.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image6.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image7.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image7.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image8.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image8.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image9.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image9.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image10.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image10.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image11.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image11.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'Qrevo_Series_Section21_web_image12.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'Qrevo_Series_Section21_web_image12.jpg' | file_img_url: 'master' }}" loading="lazy" alt="">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="19" class="Qrevo_Series_section Qrevo_Series_email-container">
+      <div class="Qrevo_Series_text-area">
+        <!-- form元素要保留 -->
+        <section class="Qrevo_Series_email Qrevo_Series_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="Qrevo_Series_newsletter--form Qrevo_Series_py-9 Qrevo_Series_space-responsive">
+            <div class="Qrevo_Series_note Qrevo_Series_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <h2 class="Qrevo_Series_p-title">Xəbərlərimizdən xəbərdar olun!</h2>
+          <p class="Qrevo_Series_p-desc">Məhsul mövcudluğuna dair bildirişlər, eksklüziv təkliflər, kampaniyalar və daha çox şey üçün abunə olun.</p>
+          <div class="Qrevo_Series_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-{{ page.handle }}">
+            <div class="Qrevo_Series_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP" autocorrect="off"
+                autocapitalize="off">
+              <span class="Qrevo_Series_bg-primary">
+                <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg class="Qrevo_Series_Subscription" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                      <image class="Qrevo_Series_Subscription" x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="Qrevo_Series_newsletter__submit-text--small">
+                    <span class="Qrevo_Series_icon Qrevo_Series_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+          <div class="Qrevo_Series_agreement">
+            <div>
+              <a href="/pages/privacy-policy">Məxfilik siyasəti</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>
+            </div>
+            <div>
+              <a href="/pages/user-agreement">İstifadəçi müqaviləsi</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section data-section="20" class="Qrevo_Series_section Qrevo_Series_notes-container">
+      <p><span style='font-size:1.3em'>*</span> Şəkillər yalnız təsvir məqsədi ilə verilmişdir; faktiki məhsul bir qədər fərqli ola bilər.</p>
+      <p><span>1.</span> İstehsalçı tərəfindən IEC 62885-2:2021 / 5.11 standartının tələblərinə uyğun olaraq həyata keçirilmiş daxili sınaq nəticələrinə əsasən, tam şarj olunan akkumulyatorla Max+ rejimində maksimum süpürmə gücü 12 000 Pa-ya qədər ola bilər. Faktiki nəticələr xarici amillərdən asılıdır. Süpürmə gücü ölkəyə və ya bölgəyə görə dəyişə bilər.</p>
+      <p><span>2.</span> Faktiki nəticələr xarici amillərdən və proqram təminatı versiyasından asılıdır.</p>
+      <p><span>3.</span> PT/24/GEN/0453/1 nömrəli sertifikat SGS tərəfindən verilmişdir (məhsulun kodlu adı: RRW0PEP). Faktiki nəticələr şəraitdən asılı olaraq fərqli ola bilər.</p>
+      <p><span>4.</span> PT/24/GEN/0454/2 nömrəli sertifikat SGS tərəfindən verilmişdir (məhsulun kodlu adı: RRW0PEP). Faktiki nəticələr şəraitdən asılı olaraq fərqli ola bilər.</p>
+      <p><span>5.</span> PT/24/GEN/0454/1 nömrəli sertifikat SGS tərəfindən verilmişdir (məhsulun kodlu adı: RRW0PEP). Faktiki nəticələr şəraitdən asılı olaraq fərqli ola bilər.</p>
+      <p><span>6.</span> İstehsalçı tərəfindən həyata keçirilmiş daxili sınaq nəticələrinə əsasən. Faktiki nəticələr xarici şəraitdən asılı olaraq fərqli ola bilər.</p>
+      <p><span>7.</span> İstehsalçı tərəfindən həyata keçirilmiş daxili sınaq nəticələrinə əsasən; istifadəçi rejimində həddindən artıq yüksək su sızması zamanı siləklər maksimum 200 rpm sürətində fırlana bilər.</p>
+      <p><span>8.</span> İstehsalçı tərəfindən həyata keçirilmiş daxili sınaq nəticələrinə əsasən, silmə modulları 10 mm hündürlüyünə qədər qaldırıla bilər. Faktiki nəticələr xarici şəraitdən asılı olaraq fərqli ola bilər.</p>
+      <p><span>9.</span> Roborock Q7 Max ilə müqayisədə. İstehsalçı tərəfindən həyata keçirilmiş daxili sınaq nəticələrinə əsasən. Faktiki nəticələr şəraitdən asılı olaraq fərqli ola bilər.</p>
+      <p><span>10.</span> İstehsalçı tərəfindən həyata keçirilmiş daxili sınaq nəticələrinə əsasən, otaq temperaturu 25°C olduqda, qurudulma zamanı silək ətrafındakı hava temperaturu 45°C-ə çatə bilər. Faktiki nəticələr evdəki şəraitdən asılı olaraq fərqli ola bilər.</p>
+      <p><span>11.</span> İstehsalçı tərəfindən həyata keçirilmiş daxili sınaq nəticələrinə əsasən, yarı-eksizofonlu kamerada qurudulma zamanı səs səviyyəsi 45 dB təşkil edir. Faktiki səs səviyyəsi xarici şəraitdən asılı olaraq fərqli ola bilər.</p>
+      <p><span>12.</span> İstehsalçı tərəfindən həyata keçirilmiş daxili sınaq nəticələrinə əsasən. Faktiki dəyişiklik müddəti istifadə xarakterindən və ətraf mühit amillərindən asılı olacaqdır.</p>
+      <p><span>13.</span> PT/23/GEN/0046 nömrəli sertifikat (SGS tərəfindən verilmişdir). Faktiki nəticələr istifadə şəraitindən asılı olaraq fərqli ola bilər.</p>
+    </section>
+
+  </div>
+  <div class="Qrevo_Series_full_screen_video">
+    <button type="button" class="Qrevo_Series_video-close Qrevo_Series_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="Qrevo_Series_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC" alt="">
+    </button>
+    <div class="Qrevo_Series_full_video" role="document">
+      <div class="Qrevo_Series_modal-body">
+        <div class="Qrevo_Series_embed-responsive Qrevo_Series_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe title="youtube-video" class="Qrevo_Series_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Buy Now"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock F25 Combo"
+      },
+      {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      },
+      {
+        "type": "checkbox",
+        "id": "showYoutubeVideo",
+        "label": "Show Youtube Video",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "youtubeVideoId",
+        "label": "youtubeVideoId",
+        "default": "youtubeVideo Id"
+      },
+      {
+        "type": "checkbox",
+        "id": "showFamilyImage",
+        "label": "Show Family Image",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_compare",
+        "label": "show compare",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_merge_columns",
+        "label": "show merge columns",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Series",
+        "label": "show Qrevo Series",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Series",
+        "label": "compare btn open purchase Qrevo Series",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Series",
+        "label": "compare btn text Qrevo Series",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Series",
+        "label": "compare btn link Qrevo Series"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Slim",
+        "label": "show Qrevo Slim",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Slim",
+        "label": "compare btn open purchase Qrevo Slim",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Slim",
+        "label": "compare btn text Qrevo Slim",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Slim",
+        "label": "compare btn link Qrevo Slim"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Master",
+        "label": "show Qrevo Master",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Master",
+        "label": "compare btn open purchase Qrevo Master",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Master",
+        "label": "compare btn text Qrevo Master",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Master",
+        "label": "compare btn link Qrevo Master"
+      },
+
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_MaxV",
+        "label": "show Qrevo MaxV",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_MaxV",
+        "label": "compare btn open purchase Qrevo MaxV",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_MaxV",
+        "label": "compare btn text Qrevo MaxV",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_MaxV",
+        "label": "compare btn link Qrevo MaxV"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Pro",
+        "label": "show Qrevo Pro",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Pro",
+        "label": "compare btn open purchase Qrevo Pro",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Pro",
+        "label": "compare btn text Qrevo Pro",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Pro",
+        "label": "compare btn link Qrevo Pro"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_Plus",
+        "label": "show Qrevo Plus",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_Plus",
+        "label": "compare btn open purchase Qrevo Plus",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_Plus",
+        "label": "compare btn text Qrevo Plus",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_Plus",
+        "label": "compare btn link Qrevo Plus"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_L",
+        "label": "show Qrevo L",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_L",
+        "label": "compare btn open purchase Qrevo L",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_L",
+        "label": "compare btn text Qrevo L",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_L",
+        "label": "compare btn link Qrevo L"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_S",
+        "label": "show Qrevo S",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_S",
+        "label": "compare btn open purchase Qrevo S",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_S",
+        "label": "compare btn text Qrevo S",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_S",
+        "label": "compare btn link Qrevo S"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo",
+        "label": "show Qrevo",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo",
+        "label": "compare btn open purchase Qrevo",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo",
+        "label": "compare btn text Qrevo",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo",
+        "label": "compare btn link Qrevo"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_Qrevo_EdgeC",
+        "label": "show Qrevo EdgeC",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase_Qrevo_EdgeC",
+        "label": "compare btn open purchase Qrevo EdgeC",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "btn_text_Qrevo_EdgeC",
+        "label": "compare btn text Qrevo EdgeC",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "url",
+        "id": "btn_link_Qrevo_EdgeC",
+        "label": "compare btn link Qrevo EdgeC"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          }, {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          }, {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          }, {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          }, {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          }, {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          }, {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          }, {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          }, {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          }, {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          }, {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

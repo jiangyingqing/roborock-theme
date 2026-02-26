@@ -1,0 +1,77 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-3d-tof": {
+      "type": "roborock-3d-tof-new",
+      "blocks": {
+        "custom_LyF8RK": {
+          "type": "Custom",
+          "settings": {
+            "system_title": "Откройте для себя автономную систему StarSight® 2.0:"
+          }
+        },
+        "product_4t7Cgk": {
+          "type": "Product",
+          "disabled": true,
+          "settings": {
+            "product_name": "Saros Z70 с многофункциональной док-станцией 4.0",
+            "product_system_title": "Откройте для себя автономную систему StarSight® 2.0:",
+            "learn_more_url": "shopify://pages/roborock-saros-z70",
+            "product_image": "shopify://shop_images/tof_section6_pic2_Saros_z70.jpg",
+            "image_alt": "Saros Z70 с многофункциональной док-станцией 4.0"
+          }
+        },
+        "product_gVFrFB": {
+          "type": "Product",
+          "settings": {
+            "product_name": "Saros 10R с многофункциональной док-станцией 4.0",
+            "product_system_title": "Откройте для себя автономную систему StarSight® 2.0:",
+            "learn_more_url": "shopify://pages/roborock-saros-10r",
+            "product_image": "shopify://shop_images/tof_section6_pic3_Saros_10r.jpg",
+            "image_alt": "Saros 10R с многофункциональной док-станцией 4.0"
+          }
+        },
+        "custom_mMAmmM": {
+          "type": "Custom",
+          "disabled": true,
+          "settings": {
+            "system_title": "Откройте для себя автономную систему StarSight®:"
+          }
+        },
+        "product_HgGzmz": {
+          "type": "Product",
+          "disabled": true,
+          "settings": {
+            "product_name": "Roborock Qrevo Slim с многофункциональной док-станцией 3.0",
+            "product_system_title": "Откройте для себя автономную систему StarSight®:",
+            "learn_more_url": "shopify://pages/roborock-qrevo-slim",
+            "image_alt": "Roborock Qrevo Slim с многофункциональной док-станцией 3.0"
+          }
+        }
+      },
+      "block_order": [
+        "custom_LyF8RK",
+        "product_4t7Cgk",
+        "product_gVFrFB",
+        "custom_mMAmmM",
+        "product_HgGzmz"
+      ],
+      "settings": {
+        "indexVideo": true,
+        "section3Video": true
+      }
+    }
+  },
+  "order": [
+    "roborock-3d-tof"
+  ]
+}

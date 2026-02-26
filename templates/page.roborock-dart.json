@@ -1,0 +1,124 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-h5": {
+      "type": "roborock-h5",
+      "blocks": {
+        "recommend_product_8JHdDh": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_H5_360_360.png",
+            "product_name": "H5",
+            "product_class_name_prefix": "roborock-h5",
+            "link1": "",
+            "link2": "https://www.wildberries.ru/catalog/463507004/detail.aspx?targetUrl=MI",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "https://market.yandex.ru/card/ruchnoy-pylesos-h5-5-stupenchataya-sistema-filtratsii-chernyy-russkaya-versiya/4471885212?do-waremd5=HrbRoiTWHgCGztgS-H-g3w&businessId=164824008",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_8JHdDh"
+      ],
+      "settings": {
+        "showVideo": false,
+        "youtobe_text": "",
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "live_link": "",
+        "btn_text1": "",
+        "open_purchase1": false,
+        "btn_link1": "",
+        "btn_text2": "",
+        "open_purchase2": false,
+        "btn_link2": "",
+        "btn_text3": "",
+        "open_purchase3": false,
+        "btn_link3": "",
+        "show_recommend": true,
+        "recommend_product_title": "H5",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_erjNYn": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_DjW73d": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_BVdNdF": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_Mm3Vwx": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_erjNYn",
+        "channel_DjW73d",
+        "channel_BVdNdF",
+        "channel_Mm3Vwx"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page!",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_nJBtzH": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-h5",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_nJBtzH"
+  ]
+}

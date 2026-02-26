@@ -1,0 +1,82 @@
+<script>
+ function TodetialPage (url){
+    if (!url || url.trim().length == 0)
+    {
+        return;
+    }
+
+    var tipBox = document.createElement('div');
+    var shade = document.createElement('div');
+    tipBox.id = 'TipBox';
+    shade.id = 'redirectShade';
+    tipBox.innerHTML = '    <h3>You\'ll be automatically redirected to Roborock\n' +
+        '     Amazon Store in <b>5</b>s...</h3>\n' +
+        '    <img alt="amason" src="https://d1fb82fn3hudwn.cloudfront.net/images/icon/amazon.jpg" style="height:80px;">'+
+        '    <div class="btn_area">\n' +
+        '        <button class="proceed" id="proceed">Accept</button>\n' +
+        '        <button class="cancel" id="cancel" >Cancel</button>\n' +
+        '    </div>\n'
+    var body = document.getElementsByTagName("body")[0];
+    body.appendChild(tipBox);
+    body.appendChild(shade);
+    shade.onclick = function(){
+        body.removeChild(tipBox)
+        body.removeChild(shade)
+    }
+    tipBox.style.display = 'block';
+    var s = tipBox.children[0].children[0].innerHTML
+    if(s<=0){
+        s = 5
+    }
+    var trueBtn= document.getElementById('proceed');
+    var falseBtn= document.getElementById('cancel');
+    trueBtn.onclick = function(){
+        clearInterval(timer);
+        body.removeChild(tipBox)
+        body.removeChild(shade)
+        location.href = url;
+    }
+    falseBtn.onclick = function(){
+        clearInterval(timer);
+        body.removeChild(tipBox)
+        body.removeChild(shade)
+    }
+    var timer = setInterval(function(){
+        s--;
+        tipBox.children[0].children[0].innerHTML = s;
+        if(s<=0){
+            clearInterval(timer);
+            body.removeChild(tipBox)
+            body.removeChild(shade)
+            location.href = url;
+        }
+
+    },1000);
+    cancelBubble();
+}
+function getEvent(){
+    if(window.event)    {return window.event;}
+    func=getEvent.caller;
+    while(func!=null){
+        var arg0=func.arguments[0];
+        if(arg0){
+            if((arg0.constructor==Event || arg0.constructor ==MouseEvent
+                    || arg0.constructor==KeyboardEvent)
+                ||(typeof(arg0)=="object" && arg0.preventDefault
+                    && arg0.stopPropagation)){
+                return arg0;
+            }
+        }
+        func=func.caller;
+    }
+    return null;
+}  
+function cancelBubble (){
+    var evt = getEvent();
+    if (evt && evt.stopPropagation) {
+        evt.stopPropagation();
+    } else{
+        evt.cancelBubble = true;
+    }
+}	
+</script>

@@ -1,0 +1,299 @@
+<style>
+    .product-card {
+        overflow: hidden;
+    }
+
+    .product-card .img-fluid {
+        transition: all 0.3s;
+    }
+
+    .p-bot {
+        text-align: left;
+        padding: 36px 35px 0;
+        position: relative;
+    }
+
+    .p-bot .product-font {
+
+        font-size: 24px;
+        color: #000;
+        height: 72px;
+        line-height: 24px;
+        padding: 0 !important;
+        margin: 0 0 35px !important;
+        font-family: ProximaNova-Bold !important;
+    }
+
+    .p-bot .key-feature {
+        font-size: 18px;
+        line-height: 24px;
+        color: rgba(0, 0, 0, 0.60);
+        font-family: Proxima-Nova;
+        display: flex;
+
+    }
+
+    .p-bot .key-feature span {
+        font-size: 18px;
+        line-height: 24px;
+        display: inline-block;
+        height: 100%;
+        margin-right: 4px
+    }
+
+    .p-bot .key-feature .key {
+        font-size: 18px;
+        line-height: 24px;
+        color: rgba(0, 0, 0, 0.60);
+        font-family: Proxima-Nova;
+    }
+
+    .review-box {
+        text-align: left;
+        padding-left: 35px;
+        margin-top: 36px;
+        margin-bottom: 36px;
+    }
+
+    .star-padding {
+        padding-bottom: 5px;
+    }
+
+    .price-box p {
+        display: inline-block;
+        color: #000;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .price .text-muted {
+        color: #938686 !important;
+        font-size: 14px;
+        margin-left: 5px;
+    }
+
+    .buy-btn {
+        display: inline-block;
+        padding: 0 27px;
+        height: 36px;
+        border: 1px solid #000000;
+        border-radius: 36px;
+        line-height: 36px;
+        font-family: ProximaNova-Semibold;
+        font-size: 18px;
+        color: #000000;
+        text-align: center;
+        position: relative;
+        z-index: 9;
+        cursor: pointer;
+
+
+    }
+
+    .buy-btn:hover {
+        color: #fff;
+        background: #eb0029;
+        border: 1px solid #eb0029;
+
+
+    }
+
+    .new-icon {
+        width: 48px;
+        height: auto;
+        position: absolute;
+        top: 0;
+        left: 36px
+    }
+
+    .tag_text {
+        position: absolute;
+        top: 10px;
+        left: 0;
+        width: 48px;
+        height: 28px;
+        line-height: 28px;
+        color: #FFF;
+        text-align: center;
+        font-family: ProximaNova-Semibold;
+        font-size: 18px;
+    }
+
+    @media (min-width: 750px) {
+        .product-card:hover {
+            box-shadow: 4px 17px 12px -10px rgba(0, 0, 0, .1);
+        }
+
+        .product-card:hover .img-fluid {
+            transform: scale(1.06);
+        }
+    }
+
+    @media (max-width: 750px) {
+
+        .product-card {
+            pointer-events: none !important;
+        }
+
+        .product-card:hover .img-fluid {
+            pointer-events: none !important;
+        }
+
+        .p-bot .product-font {
+            letter-spacing: -1px;
+        }
+
+        .p-bot {
+            padding: 14px 18px 0;
+        }
+
+        .p-bot .product-font {
+
+            font-size: 16px;
+            color: #000;
+            line-height: 1.2;
+            height: 58px;
+            padding: 0 !important;
+            margin: 0 0 27px !important;
+            font-family: ProximaNova-Semibold !important;
+        }
+
+        .p-bot .key-feature {
+            font-size: 12px;
+            line-height: 112.5%;
+            color: #616161;
+            font-family: Proxima-Nova;
+            display: flex;
+
+        }
+
+        .p-bot .key-feature span {
+            font-size: 12px;
+            line-height: 112.5%;
+            display: inline-block;
+            height: 100%;
+            margin-right: 4px
+        }
+
+        .p-bot .key-feature .key {
+            font-size: 12px;
+            line-height: 112.5%;
+            color: #616161;
+            font-family: Proxima-Nova;
+        }
+
+        .review-box {
+            margin-top: 22px;
+            padding-left: 18px;
+            margin-bottom: 24px;
+        }
+
+        .price-box p {
+            letter-spacing: -1px;
+        }
+
+        .hc-product-rating .hc-product-rating__review-count,
+        .hc-product-rating__text {
+            font-size: 12px !important;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            padding: 0 12px 0 14px;
+            height: 35px;
+            border: 1px solid #000000;
+            border-radius: 35px;
+            line-height: 35px;
+            font-family: ProximaNova-Semibold;
+            font-size: 14px;
+            color: #000000;
+            text-align: center;
+            position: relative;
+            z-index: 9;
+            cursor: pointer;
+        }
+
+        .new-icon {
+            width: 48px;
+            height: auto;
+            position: absolute;
+            top: 0;
+            left: 11px;
+            zoom: 0.7;
+        }
+    }
+</style>
+{% if request.path == '/pages/app-deals' %}
+{% assign insideClient = '/insideClient' %}
+{% endif %}
+
+{% if index < 4 %} <div class="col-6 col-md-3 space-responsive banners-card-spacing mb-md-3 mb-0">
+    {% else %}
+    <div class="col-6 col-md-3 space-responsive select-hide-show-sb banners-card-spacing mb-md-3 mb-0">
+        {% endif %}
+        <div class="product-card card h-100 text-center bg-white border-0 space-responsive star-reviews"
+            style="border-radius: 10px;">
+
+            <a class="stretched-link" href="{{ block.settings.purchase }}{{insideClient}}"></a>
+
+            <div class="card-body d-flex flex-column justify-content-between p-0" style="background: #F8F8F8;">
+                <div class="title-link-hover">
+                    <div class="space-responsive youm-prime " style="position: relative; background: rgb(239,239,239);">
+                        <figure class="mb-0 embed-responsive embed-responsive-1by1">
+                            <picture class="embed-responsive-item">
+                                <img alt="1" class="img-fluid lazyload"
+                                    src="{{ block.settings.product_image | img_url: 'master' }}"
+                                    style="border-radius:10px 10px 0px 0px;">
+
+                            </picture>
+                        </figure>
+                        {% if block.settings.is_show_new_icon %}
+                        <div class="new-icon">
+
+                            <svg width="48" height="60" viewBox="0 0 48 60" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M48 60L25.2212 42.4369C24.5016 41.8821 23.4984 41.8821 22.7788 42.4369L0 60L0 0H48V60Z"
+                                    fill="#F67644" />
+                            </svg>
+                            <div class="tag_text">{{ block.settings.new_icon_text }}</div>
+
+                        </div>
+                        {% endif %}
+
+                    </div>
+                    <div class="p-bot">
+                        <div class="h5 py-4 space-responsive product-font review-spacing">
+
+                            <span>{{ block.settings.product_name_one }}</span>
+                            <br />
+                            <span>{{ block.settings.product_name_two }}</span>
+
+                        </div>
+                        <div class="key-teatures">
+                            {% if block.settings.key_feature1.size > 0 %}
+                            <div class="key-feature"><span>·</span>
+                                <p class="key">{{ block.settings.key_feature1}}</p>
+                            </div>
+                            {% endif %}
+                            {% if block.settings.key_feature2.size > 0 %}
+                            <div class="key-feature"><span>·</span>
+                                <p class="key">{{ block.settings.key_feature2}}</p>
+                            </div>
+                            {% endif %}
+                            {% if block.settings.key_feature3.size > 0 %}
+                            <div class="key-feature"><span>·</span>
+                                <p class="key">{{ block.settings.key_feature3}}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="review-spacing review-box">
+                    <a class="buy-btn" href="{{ block.settings.purchase }}{{insideClient}}">{{ block.settings.btn_text
+                        }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {%- assign index = index | plus: 1 -%}

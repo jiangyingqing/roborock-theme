@@ -1,0 +1,16 @@
+<label for="form-field-{{ id }}" class="form-label">{{ settings.title }}</label>
+<textarea class="form-control as-form-field" rows="3"
+  name="{{ settings.name }}"
+  {% if settings.placeholder != blank %}placeholder="{{ settings.placeholder }}"{% endif %}
+  {% if settings.required %}required="required"{% endif %}
+  {% if settings.regx != blank %}pattern="{{ settings.regx }}"{% endif %}
+  id="form-field-{{ id }}" aria-describedby="form-field-help-{{ id }}"></textarea>
+{% if settings.valid_feedback != blank %}
+<div class="valid-feedback as-valid-feedback">{{ settings.valid_feedback }}</div>
+{% endif %}
+{% if settings.invalid_feedback != blank %}
+<div class="invalid-feedback as-invalid-feedback">{{ settings.invalid_feedback }}</div>
+{% endif %}
+{% if settings.help != blank %}
+<div id="form-field-help-{{ id }}" class="form-text">{{ settings.help }}</div>
+{% endif %}

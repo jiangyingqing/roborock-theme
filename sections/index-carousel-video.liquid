@@ -1,0 +1,496 @@
+<style>
+  #index-carousel-video {
+    padding-top: 0 !important;
+  }
+
+  #index-carousel-video .container {
+    /* padding-top: 0 !important; */
+  }
+
+  #index-carousel-video .carousel-control-next,
+  #index-carousel-video .carousel-control-prev {
+    top: 50%;
+    transform: translate(100%, -50%);
+    width: 46px;
+    height: 46px;
+  }
+
+  #index-carousel-video .reviews-wrap {
+    height: 510px;
+    position: relative;
+  }
+
+  #index-carousel-video .as-responsive-carousel-video {
+    padding-top: 0 !important;
+  }
+
+  #index-carousel-video .reviews-wrap .video-poster {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #index-carousel-video .btn-play-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: none;
+    background: none;
+    z-index: 6;
+    transition: all .3s;
+  }
+
+  #index-carousel-video .mask {
+    z-index: 99;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    top: 0;
+    left: 0;
+  }
+
+  #index-carousel-video .mask a {
+    z-index: 99;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+  }
+
+  /* #index-carousel-video .btn-play-video:hover{
+        display: none;
+    }
+    #index-carousel-video .btn-play-video .dark{
+        display: none;
+    }
+    #index-carousel-video .btn-play-video:hover .light{
+        display: none;
+    }
+    #index-carousel-video .btn-play-video:hover .dark{
+        display: block;
+    } */
+  #index-carousel-video .video-modal-box {
+    transition: all .5s;
+    background: rgba(0, 0, 0, 0);
+    display: none;
+    z-index: 99999;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #index-carousel-video .video-modal-box .video {
+    height: 72%;
+    display: inline-block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  #index-carousel-video .video-modal-box .video video {
+    height: 100%;
+  }
+
+  #index-carousel-video .video-modal-box .video .close-video {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    cursor: pointer;
+  }
+
+  #index-carousel-video .video-modal-box .video .controls {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 999999;
+
+  }
+
+  #index-carousel-video .video-modal-box .video .controls .pause-video,
+  #index-carousel-video .video-modal-box .video .controls .play-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    opacity: 0;
+    cursor: pointer;
+    transition: all .3s;
+  }
+
+  #index-carousel-video .video-modal-box .video .controls .play-video {
+    z-index: 2;
+  }
+
+  #index-carousel-video .progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(0, 0, 0, 0);
+    z-index: 9;
+    transition: all .2s;
+  }
+
+  #index-carousel-video .progress span {
+    position: absolute;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background: #ea2424;
+    transition: all .2s;
+  }
+
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  @media (max-width: 1488px) {
+    #index-carousel-video .reviews-wrap {
+      height: 370px;
+    }
+  }
+
+  @media (max-width: 750px) {
+    #index-carousel-video .as-responsive-carousel-video {
+      padding-bottom: 2.5rem !important;
+    }
+
+    #index-carousel-video .reviews-wrap {
+      height: 350px;
+    }
+
+    #index-carousel-video .video-modal-box {
+      display: none;
+    }
+
+    #index-carousel-video .video-modal-box .video {
+      width: 100%;
+      height: 100%;
+    }
+
+    #index-carousel-video .video-modal-box .video .close-video {
+      top: 10px;
+      right: 10px;
+      left: auto;
+      z-index: 1999999;
+    }
+
+    #index-carousel-video .video-modal-box .video .controls .pause-video:hover {
+      pointer-events: none;
+    }
+
+    /* #index-carousel-video .mask{
+            display: none;
+        } */
+  }
+
+  @media (min-width: 1488px) {
+    #index-carousel-video {
+      padding: 0 0 7.25rem !important;
+    }
+  }
+
+  @media (min-width: 1128px) {
+    #index-carousel-video {
+      padding: 0 0 5.6375rem !important;
+    }
+  }
+</style>
+<style>
+  .container-header-no {
+    height: 50px;
+  }
+
+  .new .carousel-indicator.active {
+    background-color: #EB0029 !important;
+  }
+
+  .new .container-header {
+    padding-top: 200px;
+    padding-bottom: 90px;
+  }
+
+  @media (max-width: 752px) {
+    .new .container-header {
+      padding-top: 90px;
+      padding-bottom: 40px;
+    }
+  }
+</style>
+
+<section class="new reviews intro-section bg-white py-7 space-responsive _feature-products-section"
+  id="index-carousel-video">
+  <div class="container">
+    {%if section.settings.title.size > 0 %}
+
+    <h2 class="container-header text-center">{{ section.settings.title}}</h2>
+    {% else %}
+    <div class="container-header-no"></div>
+    {% endif %}
+    <div class="as-responsive-carousel-video carousel slide pb-6  space-responsive">
+      <ol class="carousel-indicators as-carousel-indicators">
+        {% for block in section.blocks %}
+        <li class="carousel-indicator as-carousel-indicator mx-0{% if forloop.first %} active{% endif %}"
+          data-target="#feature-products" data-slide-to="{{ forloop.index0 }}"></li>
+        {% endfor %}
+      </ol>
+      <div class="carousel-inner as-carousel-slides">
+        {% for block in section.blocks %}
+        <div class="carousel-item px-3 as-carousel-slide{% if forloop.first %} active{% endif %}">
+          <div class="reviews-wrap">
+            <p class="progress">
+              <span class="progress-child"></span>
+            </p>
+            <button class="btn-play-video" data-target="#videoModal{{forloop.index0}}">
+
+              <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="30" fill="black" fill-opacity="0.5" />
+                <path d="M40 30L25 38.6603L25 21.3397L40 30Z" fill="white" />
+              </svg>
+              <!-- <svg width="63" height="63" viewBox="0 0 63 63" fill="none" class="dark" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="31.5" cy="31.5" r="31.5" fill="#A61717"/>
+                                <path d="M43.9395 29.7611C45.2888 30.5277 45.2888 32.4723 43.9395 33.2389L27.988 42.3023C26.6547 43.0598 25 42.0968 25 40.5633L25 22.4367C25 20.9032 26.6547 19.9402 27.988 20.6977L43.9395 29.7611Z" fill="white"/>
+                            </svg> -->
+            </button>
+            <video class="w-100 video-poster" muted id="page-video{{forloop.index0}}" style="opacity:0.99;">
+              <source src="{{block.settings.video_source}}#t=0.1" type="video/mp4">
+            </video>
+            <div class="mask">
+              {% if block.settings.link.size > 0 %}
+              <a target="_blank" href="{{block.settings.link}}"></a>
+              {% endif %}
+            </div>
+
+          </div>
+
+        </div>
+        {% endfor %}
+      </div>
+      <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+        <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+          <svg class="svg-primary" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="svg-hover" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+        <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+          <svg class="svg-primary" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="svg-hover" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="sr-only">Next</span>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- {% for block in section.blocks %}
+<div class="video-modal-box" id="videoModal{{forloop.index0}}">
+    <div class="video">
+        <video class="d-sm-block video-source" muted autoplay id="video{{forloop.index0}}">
+            <source src="{{block.settings.video_source}}" type="video/mp4">
+        </video>
+        <div class="controls" id="controls">
+            <svg width="34" height="42" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg" class="pause-video">
+                <rect width="13" height="42" rx="2" fill="white"/>
+                <rect x="21" width="13" height="42" rx="2" fill="white"/>
+            </svg>
+            <svg width="36" height="41" viewBox="0 0 36 41" fill="none" xmlns="http://www.w3.org/2000/svg" class="play-video">
+                <path d="M34.9234 18.7593C36.2769 19.5251 36.2769 21.4749 34.9234 22.2407L2.98487 40.3112C1.65161 41.0655 -1.79664e-06 40.1024 -1.72968e-06 38.5705L-1.49909e-07 2.42951C-8.29487e-08 0.897643 1.65161 -0.065537 2.98487 0.688806L34.9234 18.7593Z" fill="white"/>
+            </svg>
+            <p class="progress">
+                <span class="progress-child"></span>
+            </p>
+        </div>
+
+        <svg width="57" height="57" viewBox="0 0 57 57" fill="none" xmlns="http://www.w3.org/2000/svg" class="close-video">
+            <path d="M42.75 14.25L14.25 42.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.25 14.25L42.75 42.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+</div>
+{% endfor %} -->
+<script defer src="{{'index-carousel-video.js' | asset_url}}"></script>
+<script src="{{ 'jquery-1.12.4.min.js' | asset_url }}"></script>
+<script>
+  let ww = window.innerWidth;
+  let videoBox, controls, video, btn1, btn2, prepress, target, curVideo, time, arrVideo = [0, 0, 0, 0], progressFlag;
+  $('.btn-play-video').on('click', function (e) {
+    target = e.currentTarget.dataset.target;
+    // if(ww > 750){
+    //     $(target).css({
+    //         'display':'block',
+    //         'background':'rgba(0,0,0,0.7)'
+    //     })
+    // }
+    time = parseInt(arrVideo[target.substr(-1)]);
+    // videoBox = document.getElementById(target.slice(1));
+    // controls = videoBox.getElementsByClassName('controls')[0];
+    // video = videoBox.getElementsByClassName('video-source')[0];
+    // btn1 = controls.getElementsByClassName('play-video')[0];
+    // btn2 = controls.getElementsByClassName('pause-video')[0];
+    // progress = controls.getElementsByClassName('progress-child')[0];
+    // btn1.style.display="none";
+    video = $(this).siblings('.video-poster')[0];
+    video.currentTime = time;
+    video.play();
+    video.addEventListener('pause', function () {
+      var i = video.getAttribute('id').substr(-1);
+      arrVideo[i] = video.currentTime;
+    })
+    // progressFlag = setInterval(getProgress, 60);
+
+    // controls.onmouseover = function(){
+    //     if(video.paused){
+
+    //         btn1.style.display="block";
+    //         btn2.style.opacity = 0;
+    //         clearInterval(progressFlag);
+    //         setTimeout(() => {
+    //             btn1.style.opacity = 1;
+    //         }, 100);
+    //     }else{
+    //         btn1.style.opacity = 0;
+    //         btn2.style.display="block";
+    //         btn1.style.display="none";
+    //         btn2.style.opacity = 1;
+    //     }
+    // }
+    // controls.onmouseout = function(){
+    //     if(video.paused){
+    //         btn1.style.display="block";
+    //         btn2.style.opacity = 0;
+    //         clearInterval(progressFlag);
+    //         setTimeout(() => {
+    //             btn1.style.opacity = 1;
+    //         }, 100);
+    //     }else{
+    //         btn1.style.opacity = 0;
+    //         btn2.style.opacity = 0;
+    //         btn1.style.display="none";
+    //     }
+    // }
+    // btn2.onmouseover = function(){
+    //     controls.onmouseover();
+    // }
+    // btn2.onmouseout = function(){
+    //     controls.onmouseout();
+    // }
+    // btn1.onclick = function(){
+    //     video.play();
+    //     progressFlag = setInterval(getProgress, 60);
+    //     btn1.style.opacity = 0;
+    //     btn1.style.display="none";
+    // }
+    // btn2.onclick = function(){
+    //     video.pause();
+    //     clearInterval(progressFlag);
+    //     btn2.style.opacity = 0;
+    //     btn2.style.display = 'none';
+    // }
+  })
+  if (ww > 750) {
+    $('.mask').on('mouseover', function () {
+      $(this).siblings('.btn-play-video').css({
+        'opacity': 0
+      });
+      curVideo = $(this).siblings('.video-poster')[0];
+      curVideo.play();
+      progress = $(this).siblings('.progress').find('.progress-child')[0];
+      progress.style.opacity = 1;
+      progressFlag = setInterval(getProgress, 60);
+    })
+    $('.mask').on('mouseout', function () {
+      $(this).siblings('.btn-play-video').css({
+        'opacity': 1
+      });
+      var i = $(this).siblings('.video-poster').attr('id').substr(-1);
+      arrVideo[i] = curVideo.currentTime;
+      curVideo.pause();
+      progress.style.opacity = 0;
+      clearInterval(progressFlag);
+    })
+  } else {
+
+  }
+  // $(".close-video").on('click',function(e){
+  //     var i = video.getAttribute('id').substr(-1);
+  //     arrVideo[i] = video.currentTime;
+  //     curVideo.currentTime = video.currentTime
+  //     $(".video-modal-box").css({
+  //         'display':'none',
+  //         "background":"rgba(0,0,0,0)"
+  //     });
+
+  // })
+  function getProgress() {
+    var percent;
+    if (ww > 750) {
+      percent = curVideo.currentTime / curVideo.duration;
+    } else {
+      percent = video.currentTime / video.duration;
+    }
+    progress.style.width = (percent * 100).toFixed(1) + "%";
+  }
+</script>
+{% schema %}
+{
+"name": "Carousel-video",
+"settings": [
+{
+"type": "text",
+"id": "title",
+"label": "Heading"
+}
+],
+"blocks": [
+{
+"type": "carousel",
+"name": "Carousel item",
+"settings": [
+{
+"type": "header",
+"content": "Carousel item"
+},
+{
+"type": "text",
+"id": "video_source",
+"label": "video url",
+"info": ".mp4"
+},
+{
+"type": "url",
+"id": "link",
+"label": "Video source Url"
+}
+]
+}
+],
+"presets": [
+{
+"name": "Video Carousel - customize",
+"category": "Carousel"
+}
+]
+}
+{% endschema %}

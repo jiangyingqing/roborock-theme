@@ -1,0 +1,640 @@
+  <style>
+  /* 内容样式改版 Start */
+  .shopify-section {
+    background: #fff;
+  }
+
+  .dropdown-section-{{ section.id }} {
+    display: none;
+  }
+
+  .section-{{ section.id }} {
+    width: var(--inner-content-width);
+    padding: 40px 0 120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .section-{{ section.id }} .nav-tab-list {
+    position: sticky;
+    top: 100px;
+    width: 192px;
+    margin-right: 96px;
+  }
+
+  .section-{{ section.id }} .nav-tab-list li {
+    position: relative;
+    cursor: pointer;
+    width: 100%;
+    min-height: 28px;
+    margin-bottom: 12px;
+    list-style: none;
+  }
+
+  /* 当前页面Tab */
+  .section-{{ section.id }} .nav-tab-list li.active {
+    border-left: 2px solid var(--main-color);
+  }
+
+  .section-{{ section.id }} .nav-tab-list li a {
+    display: block;
+    font-size: 14px;
+    color: var(--second-color);
+    line-height: 20px;
+    font-weight: 400;
+    padding: 4px 16px;
+    transition-duration: 0s;
+  }
+
+  .section-{{ section.id }} .nav-tab-list li.active a,
+  .section-{{ section.id }} .nav-tab-list li a:hover {
+    color: var(--main-color);
+    font-weight: 600;
+  }
+
+  .section-{{ section.id }} .article-content {
+    flex: 1;
+  }
+  
+  .markdown-graph {
+    text-align: left !important;
+  }
+
+  /* 富文本内容样式覆盖 S */
+  .section-{{ section.id }} .article-content h1 {
+    font-family: proxima-nova !important;
+    font-size: 32px !important;
+    text-align: left !important;
+    line-height: 36px !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    color: var(--main-color) !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .section-{{ section.id }} .article-content h3 {
+    font-family: proxima-nova !important;
+    font-size: 14px !important;
+    text-align: left !important;
+    line-height: 20px !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    color: var(--main-color) !important;
+    padding-bottom: 0 !important;
+    margin-top: 24px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .section-{{ section.id }} .article-content h2,
+  .section-{{ section.id }} .article-content h4,
+  .section-{{ section.id }} .article-content h5,
+  .section-{{ section.id }} .article-content h6 {
+    font-family: proxima-nova !important;
+    font-size: 18px !important;
+    text-align: left !important;
+    line-height: 22px !important;
+    font-weight: 500 !important;
+    font-style: normal !important;
+    color: var(--main-color) !important;
+    padding-bottom: 0 !important;
+    margin-top: 24px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .section-{{ section.id }} .article-content h1 strong,
+  .section-{{ section.id }} .article-content h2 strong,
+  .section-{{ section.id }} .article-content h3 strong,
+  .section-{{ section.id }} .article-content h4 strong,
+  .section-{{ section.id }} .article-content h5 strong,
+  .section-{{ section.id }} .article-content h6 strong,
+  .section-{{ section.id }} .article-content h1 b,
+  .section-{{ section.id }} .article-content h2 b,
+  .section-{{ section.id }} .article-content h3 b,
+  .section-{{ section.id }} .article-content h4 b,
+  .section-{{ section.id }} .article-content h5 b,
+  .section-{{ section.id }} .article-content h6 b {
+    font-weight: inherit !important;
+  }
+
+  .section-{{ section.id }} .article-content div,
+  .section-{{ section.id }} .article-content li,
+  .section-{{ section.id }} .article-content p,
+  .section-{{ section.id }} .article-content span {
+    font-family: proxima-nova !important;
+    font-size: 14px !important;
+    font-style: normal !important;
+    text-align: left !important;
+    font-weight: 400 !important;
+    line-height: 20px !important;
+    color: var(--second-color) !important;
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .section-{{ section.id }} .article-content h1 span,
+  .section-{{ section.id }} .article-content h2 span,
+  .section-{{ section.id }} .article-content h3 span,
+  .section-{{ section.id }} .article-content h4 span,
+  .section-{{ section.id }} .article-content h5 span,
+  .section-{{ section.id }} .article-content h6 span {
+    font-size: inherit !important;
+    font-style: inherit !important;
+    text-align: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    color: var(--main-color) !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .section-{{ section.id }} .article-content span,
+  .section-{{ section.id }} .article-content em,
+  .section-{{ section.id }} .article-content i,
+  .section-{{ section.id }} .article-content b,
+  .section-{{ section.id }} .article-content u,
+  .section-{{ section.id }} .article-content strong {
+    font-family: proxima-nova !important;
+  }
+
+  .section-{{ section.id }} .article-content strong,
+  .section-{{ section.id }} .article-content b {
+    color: var(--main-color) !important;
+    font-weight: 500 !important;
+  }
+
+  .section-{{ section.id }} .article-content a {
+    font-family: proxima-nova !important;
+    color: var(--main-color) !important;
+    text-decoration: underline !important;
+  }
+
+  .section-{{ section.id }} .article-content a:hover {
+    color: var(--brand-color) !important;
+  }
+
+  .section-{{ section.id }} .article-content a span,
+  .section-{{ section.id }} .article-content a em,
+  .section-{{ section.id }} .article-content a i,
+  .section-{{ section.id }} .article-content a b,
+  .section-{{ section.id }} .article-content a u,
+  .section-{{ section.id }} .article-content a strong {
+    color: var(--main-color) !important;
+  }
+
+  .section-{{ section.id }} .article-content a:hover span,
+  .section-{{ section.id }} .article-content a:hover em,
+  .section-{{ section.id }} .article-content a:hover i,
+  .section-{{ section.id }} .article-content a:hover b,
+  .section-{{ section.id }} .article-content a:hover u,
+  .section-{{ section.id }} .article-content a:hover strong {
+    color: var(--brand-color) !important;
+  }
+
+  .section-{{ section.id }} .article-content ul,
+  .section-{{ section.id }} .article-content ol {
+    padding: 0 !important;
+    margin-left: 30px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .section-{{ section.id }} .article-content ul li,
+  .section-{{ section.id }} .article-content ol li {
+    margin-top: 0 !important;
+    list-style-type: disc !important;
+  }
+
+  .section-{{ section.id }} .article-content table {
+    width: auto !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    display: block !important;
+    overflow-x: auto !important;
+    margin: 20px 0 !important;
+  }
+
+  .section-{{ section.id }} .article-content table tr {
+    background: transparent !important;
+  }
+
+  .section-{{ section.id }} .article-content th,
+  .section-{{ section.id }} .article-content td {
+    font-family: proxima-nova !important;
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-style: normal !important;
+    border: 1px solid #E6E6E6 !important;
+    padding: 10px 16px !important;
+  }
+
+  .section-{{ section.id }} .article-content th {
+    color: var(--main-color) !important;
+  }
+  
+  .section-{{ section.id }} .article-content td {
+    color: var(--second-color) !important;
+    font-weight: 400 !important;
+  }
+  /* 富文本内容样式覆盖 E */
+
+  /* pad及以下 */
+  @media (max-width: 1183px) {
+    .section-{{ section.id }} {
+      padding: 0 0 120px;
+    }
+
+    .section-{{ section.id }} .nav-tab-list {
+      display: none !important;
+    }
+
+    .section-{{ section.id }} .article-content {
+      flex: auto;
+      width: 100%;
+    }
+
+    .section-{{ section.id }} .article-content h2 {
+      font-size: 20px;
+      line-height: 24px;
+    }
+
+    .dropdown-section-{{ section.id }} {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      height: 100px;
+      background: #fff;
+      display: flex !important;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dropdown-section-{{ section.id }} .dropdown-toggle-btn {
+      width: var(--inner-content-width);
+      height: 52px;
+      padding: 0 16px;
+      margin: 0 auto;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dropdown-section-{{ section.id }} .dropdown-toggle-btn p {
+      font-size: 14px;
+      color: var(--main-color);
+      text-align: left;
+      line-height: 20px;
+      font-weight: 600;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .dropdown-section-{{ section.id }}.show .dropdown-toggle-btn .arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-section-{{ section.id }} .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 84px !important;
+      left: var(--inner-margin-x) !important;
+      z-index: 9999;
+      width: var(--inner-content-width);
+      background: #fff;
+      box-shadow: 0px 4px 10px 0px rgba(22, 22, 22, 0.15);
+      padding: 8px 0;
+      transform: none !important;
+      max-height: 600px;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .dropdown-section-{{ section.id }}  .dropdown-menu.show {
+      display: block !important;
+    }
+
+    .dropdown-section-{{ section.id }} .dropdown-menu a {
+      display: block;
+      width: 100%;
+      font-size: 14px;
+      color: var(--main-color);
+      line-height: 20px;
+      font-weight: 400;
+      padding: 10px 16px;
+    }
+
+    .dropdown-section-{{ section.id }} .dropdown-menu a.active {
+      font-weight: 600;
+      color: var(--brand-color);
+    }
+  }
+
+  /* mobile及以下 */
+  @media (max-width: 767px) {
+    .dropdown-section-{{ section.id }} {
+      height: 84px;
+    }
+
+    .dropdown-section-{{ section.id }} .dropdown-menu {
+      top: 76px !important;
+    }
+
+    .dropdown-section-{{ section.id }} .dropdown-menu {
+      max-height: 400px;
+    }
+  }
+  /* 内容样式改版 End */
+
+  ul {
+    list-style-type: disc;
+  }
+  .compliance-accordion a{
+    color: #4183c4;
+  }
+  .compliance-accordion svg{
+    transform: rotate(180deg);
+  }
+  .compliance-accordion,
+  .compliance-accordion button{
+    line-height: 2;
+  }
+  .compliance-accordion svg.rotateSvg {
+    transform: rotate(0);
+  }
+  </style>
+
+  <div class="dropdown bg-white dropdown-section-{{ section.id }}">
+    <button class="btn dropdown-toggle-btn" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <p>
+        {% for block in section.blocks %}
+          {% if page.url == block.settings.subnavUrl %}{{ block.settings.title }}{% endif %}
+        {% endfor %}
+      </p>
+
+      <span class="arrow">
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1.4001 1.79999L5.0001 5.39999L8.6001 1.79999" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </button>
+    <div class="dropdown-menu bg-white" aria-labelledby="dropdownMenuButton">
+      {% for block in section.blocks %}
+        <a href='{{ block.settings.subnavUrl }}' class="as-dropdown-target link-reset {% if page.url == block.settings.subnavUrl %}active {% endif %}">{{ block.settings.title }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="as-surface z-surface fixed w-full h-full pin-t pin-l hidden"  style="background: rgba(0, 0, 0, .8)"></div>
+
+  <section class="font-header section-{{ section.id }}">
+    <ul class="nav-tab-list">
+      {% for block in section.blocks %}
+        {% if block.type == 'subnav' %}
+        <li class="{% if page.url == block.settings.subnavUrl %}active {% endif %}">
+          <a href='{{ block.settings.subnavUrl }}' class='link-reset'>{{ block.settings.title }}</a>
+        </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    {% assign flag = false %}
+    {% for block in section.blocks %}
+      {% if block.type == 'compliance' %}
+        {% assign flag = true %}
+      {% endif %}
+    {% endfor %}
+    {% if page.handle contains 'compliance' and flag %}
+      <div class="pt-sm w-full sm:w-2/3">
+        {% for block in section.blocks %}
+          {% if block.type == 'compliance' %}
+          <div class="compliance-accordion" id="accordionExample">
+            <div>
+              <div id="headingOne{{ forloop.index }}">
+                <h2>
+                  <button class="as-rotate row no-gutters align-items-center btn text-left text-black-50 p-0" style="font-size: 18px;" type="button" data-toggle="collapse" data-target="#collapseOne{{ forloop.index }}" aria-expanded="true" aria-controls="collapseOne{{ forloop.index }}">
+                    <span class='col'>{{ block.settings.title }}</span>&nbsp;&nbsp;&nbsp;{% render 'icon-arrow-down1' %}
+                  </button>
+                </h2>
+              </div>
+              <div id="collapseOne{{ forloop.index }}" class="collapse px-4" aria-labelledby="headingOne{{ forloop.index }}">
+                {% if block.settings.desp1 != blank %}
+                  <div>
+                    <div>
+                      <div id="headingOne{{ forloop.index }}1">
+                        <h2>
+                          <button class="as-rotate row no-gutters align-items-center btn text-left text-black-50 p-0" type="button" data-toggle="collapse" data-target="#collapseOne{{ forloop.index }}1" aria-expanded="true" aria-controls="collapseOne{{ forloop.index }}1">
+                            <span class='col'>{{ block.settings.desp1 }}</span>&nbsp;&nbsp;&nbsp;{% render 'icon-arrow-down1' %}
+                          </button>
+                        </h2>
+                      </div>
+                  
+                      <div id="collapseOne{{ forloop.index }}1" class="collapse px-4" aria-labelledby="headingOne{{ forloop.index }}1">
+                        <div>
+                          {{ block.settings.download1 }}
+                        </div>
+                      </div>
+                    </div>
+                    {% if block.settings.desp2 != blank %}
+                      <div>
+                        <div id="headingTwo{{ forloop.index }}1">
+                          <h2>
+                            <button class="as-rotate row no-gutters align-items-center btn text-left text-black-50 p-0 collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo{{ forloop.index }}1" aria-expanded="false" aria-controls="collapseTwo{{ forloop.index }}1">
+                              <span class='col'>{{ block.settings.desp2 }}</span>&nbsp;&nbsp;&nbsp;{% render 'icon-arrow-down1' %}
+                            </button>
+                          </h2>
+                        </div>
+                        <div id="collapseTwo{{ forloop.index }}1" class="collapse px-4" aria-labelledby="headingTwo{{ forloop.index }}1">
+                          <div>
+                            {{ block.settings.download2 }}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                    {% if block.settings.desp3 != blank %}
+                      <div>
+                        <div id="headingThree{{ forloop.index }}1">
+                          <h2>
+                            <button class="as-rotate row no-gutters align-items-center btn text-left text-black-50 p-0 collapsed" type="button" data-toggle="collapse" data-target="#collapseThree{{ forloop.index }}1" aria-expanded="false" aria-controls="collapseThree{{ forloop.index }}1">
+                              <span class='col'>{{ block.settings.desp3 }}</span>&nbsp;&nbsp;&nbsp;{% render 'icon-arrow-down1' %}
+                            </button>
+                          </h2>
+                        </div>
+                        <div id="collapseThree{{ forloop.index }}1" class="collapse px-4" aria-labelledby="headingThree{{ forloop.index }}1">
+                          <div>
+                            {{ block.settings.download3 }}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                    {% if block.settings.desp4 != blank %}
+                      <div>
+                        <div id="headingFour{{ forloop.index }}1">
+                          <h2>
+                            <button class="as-rotate row no-gutters align-items-center btn text-left text-black-50 p-0 collapsed" type="button" data-toggle="collapse" data-target="#collapseFour{{ forloop.index }}1" aria-expanded="false" aria-controls="collapseFour{{ forloop.index }}1">
+                              <span class='col'>{{ block.settings.desp4 }}</span>&nbsp;&nbsp;&nbsp;{% render 'icon-arrow-down1' %}
+                            </button>
+                          </h2>
+                        </div>
+                        <div id="collapseFour{{ forloop.index }}1" class="collapse px-4" aria-labelledby="headingFour{{ forloop.index }}1">
+                          <div>
+                            {{ block.settings.download4 }}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                    {% if block.settings.desp5 != blank %}
+                      <div>
+                        <div id="headingFive{{ forloop.index }}1">
+                          <h2>
+                            <button class="as-rotate row no-gutters align-items-center btn text-left text-black-50 p-0 collapsed" type="button" data-toggle="collapse" data-target="#collapseFive{{ forloop.index }}1" aria-expanded="false" aria-controls="collapseFive{{ forloop.index }}1">
+                              <span class='col'>{{ block.settings.desp5 }}</span>&nbsp;&nbsp;&nbsp;{% render 'icon-arrow-down1' %}
+                            </button>
+                          </h2>
+                        </div>
+                        <div id="collapseFive{{ forloop.index }}1" class="collapse px-4" aria-labelledby="headingFive{{ forloop.index }}1">
+                          <div>
+                            {{ block.settings.download5 }}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                    {% if block.settings.desp6 != blank %}
+                      <div>
+                        <div id="headingSix{{ forloop.index }}1">
+                          <h2>
+                            <button class="as-rotate row no-gutters align-items-center btn text-left text-black-50 p-0 collapsed" type="button" data-toggle="collapse" data-target="#collapseSix{{ forloop.index }}1" aria-expanded="false" aria-controls="collapseSix{{ forloop.index }}1">
+                              <span class='col'>{{ block.settings.desp6 }}</span>&nbsp;&nbsp;&nbsp;{% render 'icon-arrow-down1' %}
+                            </button>
+                          </h2>
+                        </div>
+                        <div id="collapseSix{{ forloop.index }}1" class="collapse px-4" aria-labelledby="headingSix{{ forloop.index }}1">
+                          <div>
+                            {{ block.settings.download6 }}
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                  </div>
+                {% else %}
+                  {{ block.settings.download1 }}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        {% endfor %}
+        
+      </div>
+    {% else %}
+      <div class="article-content">
+        <h2 class="tracking-fast hidden">{{ page.title }}</h2>
+        <div class="markdown-graph mt-spacing">
+          {{ page.content }}
+        </div>
+      </div>
+    {% endif %}
+  </section>
+
+  <script>
+    // 下拉框的吸顶
+    let headerHeight = document.querySelector('.page-header').offsetHeight;
+    document.querySelector('.dropdown-section-{{ section.id }}').style.top = headerHeight + 'px';
+  </script>
+
+  {% schema %}
+  {
+    "name": "Service Warranty",
+    "blocks": [
+      {
+        "type": "subnav",
+        "name": "Service Warranty Subnav",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Subnav Name"
+          },
+          {
+            "type": "url",
+            "id": "subnavUrl",
+            "label": "Subnav Url"
+          }
+        ]
+      },
+      {
+        "type": "compliance",
+        "name": "Compliance Files",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Compliance title"
+          },
+          {
+            "type": "text",
+            "id": "desp1",
+            "label": "Default compliance desp"
+          },
+          {
+            "type": "richtext",
+            "id": "download1",
+            "label": "Default compliance download"
+          },
+          {
+            "type": "text",
+            "id": "desp2",
+            "label": "Compliance desp 2"
+          },
+          {
+            "type": "richtext",
+            "id": "download2",
+            "label": "Compliance download 2"
+          },
+          {
+            "type": "text",
+            "id": "desp3",
+            "label": "Compliance desp 3"
+          },
+          {
+            "type": "richtext",
+            "id": "download3",
+            "label": "Compliance download 3"
+          },
+          {
+            "type": "text",
+            "id": "desp4",
+            "label": "Compliance desp 4"
+          },
+          {
+            "type": "richtext",
+            "id": "download4",
+            "label": "Compliance download 4"
+          },
+          {
+            "type": "text",
+            "id": "desp5",
+            "label": "Compliance desp 5"
+          },
+          {
+            "type": "richtext",
+            "id": "download5",
+            "label": "Compliance download 5"
+          },
+          {
+            "type": "text",
+            "id": "desp6",
+            "label": "Compliance desp 6"
+          },
+          {
+            "type": "richtext",
+            "id": "download6",
+            "label": "Compliance download 6"
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}

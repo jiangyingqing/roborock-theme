@@ -1,0 +1,5 @@
+{% assign data = shop.metafields.fstln %}
+{% assign key = 'app_data' %}
+<script type="application/json" class="as-app-data">
+  {{ data[key] | json }}
+</script>

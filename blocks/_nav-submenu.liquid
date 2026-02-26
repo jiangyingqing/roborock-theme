@@ -1,0 +1,29 @@
+<li role="none">
+  <div class="nav-menu-title" id="{{ block.id }}-toggle">
+    {{ block.settings.title }}
+  </div>
+
+  <div class="nav-submenu" aria-labelledby="{{ block.id }}-toggle" role="menu">
+    {% content_for 'blocks' %}
+  </div>
+</li>
+
+{% schema %}
+{
+  "name": "二级菜单",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "菜单名称",
+    },
+  ],
+  "blocks": [{
+    "type": "_nav-menuitem",
+  }],
+  "presets": [{
+    "name": "二级菜单"
+  }]
+}
+{% endschema %}

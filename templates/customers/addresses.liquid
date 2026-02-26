@@ -1,0 +1,372 @@
+{% layout 'bootstrap-shop' %}
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'index-shop.css' | asset_url }}">
+<script defer src="{{ 'index-shop.js' | asset_url }}"></script>
+{% render 'delete-address' %}
+<main role="main" id="root" class="bg-light">
+  <div class="container py-5 py-md-7">
+    <div class="row rounded-lg overflow-hidden">
+      <div class="bg-md-white col-md-4 px-md-0 border-right">
+        <div class="bg-md-white h-100">{% render 'account-sidebar' %}</div>
+      </div> 
+      
+      <div class="bg-md-white col-md-8 px-md-0 mt-4 mt-md-0 as-address">
+        <div class="bg-md-white py-md-6">
+          <div class="px-md-6 pt-3 pt-md-0 pb-3 pb-md-5" id="backtotop">
+            <h5 class="line-height-1">{{ 'customer.addresses.title' | t }}</h5>
+          </div>
+
+          <div class="px-md-6">
+          {% if customer.addresses.size > 0 %}
+          <div class="mt-4 as-address-list">
+            <div class="row mt-n4 g-3">
+              {% for address in customer.addresses %}
+                <div class="d-flex mt-3 mt-md-0 {% if address == customer.default_address %}order-0{% else %}order-1{% endif %}">
+                  <div class="w-100">
+                  <div class="w-100 border-top d-none d-md-block"></div>
+                  <div class="card border-0 w-100 py-3 py-md-4 px-3 px-md-0 rounded-lg">
+                    {% if address == customer.default_address %}
+                    <div class="d-flex d-md-none mt-n3 ml-n3 pb-3">
+                      <span class="badge px-3 py-0 text-white bg-primary" style="font-weight: 400;line-height:1.4;border-top-left-radius: 8px;border-bottom-right-radius: 8px;">{{ 'customer.addresses.default' | t }}</span>
+                    </div>
+                    {% endif %}
+                    <div class="card-body p-0">
+                      <div class="row justify-content-between">
+                        <p class="font-semibold col-auto card-title mb-0">{{ address.first_name }} {{address.last_name }}</p>
+                        <a class="col-auto px-4 as-btn-delete" style="font-size: 14px;" data-address-id='{{address.id}}' href="#address-modal">{{ 'customer.addresses.delete' | t }}</a>
+                      </div>
+                      <div class="pr-5 my-md-2">
+                      {% if address == customer.default_address %}
+                      <span class="d-none d-md-inline-block badge text-white bg-primary" style="font-weight: 400;padding-top:2px;padding-bottom:1px;border-top-left-radius: 8px;border-bottom-right-radius: 8px;color: #282828;">{{ 'customer.addresses.default' | t }}</span>
+                      {% endif %}
+                      <span class="my-1 my-md-0">
+                        {{ address.address1 }}
+                        {{ address.address2 }}
+                        {{ address.city }}
+                        {{ address.province | prepend: ', ' }}
+                        {{ address.country | prepend: ', ' }}
+                      </span>
+                        {% if address.phone != '' %}
+                          <p style="color: #8b8b8b;">{{ address.phone }}</p>
+                        {% endif %}
+                      </div>
+                    </div>
+                    <div class="w-100 border-top d-block d-md-none my-3"></div>
+                    <div class="bg-white border-0 card-footer p-0 d-flex justify-content-betweeen small">
+                      {% if address != customer.default_address %}
+                        {% capture form_id %}list_address_form_{{address.id}}{% endcapture %}
+                        {% form 'customer_address', address, id: form_id, class: "d-flex align-items-center pr-2", style: "outline:none;" %}
+                          <input type="hidden" name="address[first_name]" value="{{form.first_name}}">
+                          <input type="hidden" name="address[last_name]" value="{{form.last_name}}">
+                          <input type="hidden" name="address[company]" value="{{form.company}}">
+                          <input type="hidden" name="address[address1]" value="{{form.address1}}">
+                          <input type="hidden" name="address[address2]" value="{{form.address2}}">
+                          <input type="hidden" name="address[city]" value="{{form.city}}">
+                          <input type="hidden" name="address[country]" value="{{form.country}}">
+                          <input type="hidden" name="address[province]" value="{{form.province}}">
+                          <input type="hidden" name="address[zip]" value="{{form.zip}}">
+                          <input type="hidden" name="address[phone]" value="{{form.phone}}">
+                          <input class="d-none" type="checkbox" name="address[default]" checked>
+                          <button class="d-inline-flex align-items-center bg-transparent border-0 p-0 nav-link-group btn-link" style="outline:none;" type="submit">
+                            <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <rect x="0.5" y="0.716064" width="14" height="14" rx="3.5" fill="white" stroke="#C4C4C4"/>
+                            </svg>
+                            <span class="ml-2 line-height-1">{{ 'customer.addresses.save_default' | t }}</span>
+                          </button>
+                        {% endform %}
+                      {% else %}
+                      <div class="d-flex align-items-center">
+                        <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect y="0.456055" width="15" height="15" rx="4" fill="#0F7ECF"/>
+                          <path d="M2.5 8.60654L5.71397 12.1228L12.5 4.6228" stroke="#F7F8F8" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="ml-2 nav-link-group line-height-1" style="color: #717171;font-family: inherit;">{{ 'customer.addresses.save_default' | t }}</span>
+                      </div>
+                      {% endif %}
+                      
+                      <div class="d-flex flex-grow-1 justify-content-end">
+                        {% comment %} <a data-lazyload-toggle="modal" 
+                          data-target="#address-modal" 
+                          href="#address-modal"
+                          data-address-id='{{address.id}}'
+                          class="pr-3 nav-link-group as-btn-delete">
+                          <span class="invalid-feedback">{{ 'customer.addresses.delete' | t }}</span>
+                          {% render 'icon-user' %}
+                          
+                        </a> 
+                        <a class="pr-3 as-btn-delete" data-address-id='{{address.id}}' href="#address-modal">
+                          {% render 'icon-delete' %}
+                        </a>{% endcomment %}
+                        <a href="javascript:void(0);" 
+                          class="as-btn-edit px-4" 
+                          data-addressid="{{address.id}}">
+                          <span class="invalid-feedback">{{ 'customer.addresses.edit' | t }}</span>
+                          <svg width="13" height="15" viewBox="0 0 13 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1.56641 13.7666H12.9635" stroke="#8B8B8B"/>
+                            <path d="M8.0649 1.73138C8.42871 1.31586 9.06048 1.27393 9.47601 1.63774L11.5788 3.47879C11.9943 3.8426 12.0362 4.47437 11.6724 4.8899L5.66318 11.7534L2.05565 8.5949L8.0649 1.73138Z" fill="#8B8B8B"/>
+                            <path d="M5.31163 12.1544L1.7041 8.99585L2.10408 12.1785L5.31163 12.1544Z" fill="#8B8B8B"/>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="d-grid d-md-block text-md-right text-center mt-6">
+              <a href="#backtotop" class="font-semibold d-inline-flex justify-content-center btn btn-primary px-4 as-btn-add">{% include 'icon-add' %}{{ 'customer.addresses.add_new' | t }}</a>
+            </div>
+          </div>
+          {% endif %}
+          
+          {% if customer.addresses.size == 0 %}
+          <div class="mt-4 as-no-address">
+            <div class="border-top d-none d-md-block"></div>
+            <div class="bg-white py-7 text-center">
+              <div class="row justify-content-center pb-3 pb-md-0">
+                <div class="col-4 col-md-2">
+                  <img class="img-fluid lazyload" src="{{ 'addresses-location-icon.jpg' | asset_img_url: 'master' }}">
+                </div>
+              </div>
+              <div class="row justify-content-center">
+                <p class="col-11 col-md-6 px-4 p-md-3" style="color:#757575">{{ 'customer.addresses.add_new_tips' | t }}</p>
+              </div>
+              <div class="row justify-content-center">
+                <div class="col-10">
+                  <div class="d-grid d-md-block py-6 py-md-3 text-center">
+                    <div class="font-semibold d-inline-flex justify-content-center btn btn-primary px-4 as-btn-add">{% include 'icon-add' %}{{ 'customer.addresses.add_new' | t }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="as-address-form as-address-form-add d-none">
+
+            <div class="bg-md-white mt-n2 mt-md-0">
+              <div class="">
+                {% form 'customer_address', customer.new_address, novalidate: 'novalidate', class: 'as-validate-form' %}
+                  <p class="lead mb-n1">Add New Address</p>
+                  <div class="row">
+                    <div class="col-12 col-lg-6 mt-4">
+                      <label class="visually-hidden">{{ 'customer.addresses.first_name' | t }}</label>
+                      <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                        type="text" name="address[first_name]" placeholder="{{ 'customer.addresses.first_name' | t }}" required autocomplete="new-password">
+                      <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                        {{ 'customer.addresses.first_name' | t }} {{ 'general.error_message.format_error' | t }}
+                      </div>
+                    </div>
+                    
+                    <div class="col-12 col-lg-6 mt-4">
+                      <label class="visually-hidden">{{ 'customer.addresses.last_name' | t }}</label>
+                      <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                        type="text" name="address[last_name]" placeholder="{{ 'customer.addresses.last_name' | t }}" required autocomplete="new-password">
+                      <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                        {{ 'customer.addresses.last_name' | t }} {{ 'general.error_message.format_error' | t }}
+                      </div>
+                    </div>
+                    
+                    <div class="col-12 mt-4">
+                      <label class="visually-hidden">{{ 'customer.addresses.address1' | t }}</label>
+                      <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                        type="text" name="address[address1]" placeholder="{{ 'customer.addresses.address1' | t }}" required autocomplete="new-password">
+                      <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                        {{ 'customer.addresses.address1' | t }} {{ 'general.error_message.format_error' | t }}
+                      </div>
+                    </div>
+                    
+                    <div class="col-12 mt-4">
+                      <label class="visually-hidden">{{ 'customer.addresses.address2' | t }}</label>
+                      <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                        autocomplete="new-password"
+                        type="text" name="address[address2]" placeholder="{{ 'customer.addresses.address2' | t }}">
+                    </div>
+                    
+                    <div class="col-12 col-lg-6 mt-4">
+                      <label class="visually-hidden">{{ 'customer.addresses.city' | t }}</label>
+                      <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" type="text" 
+                        required autocomplete="new-password" name="address[city]" placeholder="{{ 'customer.addresses.city' | t }}">
+                      <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                        {{ 'customer.addresses.city' | t }} {{ 'general.error_message.format_error' | t }}
+                      </div>
+                    </div>
+                    
+                    <div class="col-12 col-lg-6 mt-4">
+                      <label class="visually-hidden">{{ 'customer.addresses.country' | t }}</label>
+                      <select id="address_country_new" style="font-size:16px;" class="bg-md-light border-0 form-select form-select-lg rounded-lg as-form-input" name="address[country]" data-default="{{form.country}}" required autocomplete="new-password">{{ country_option_tags }}</select>
+                      <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                        {{ 'customer.addresses.country' | t }} {{ 'general.error_message.format_error' | t }}
+                      </div>
+                    </div>
+
+                    <div id="address_province_container_new" class="col-12 col-lg-6 mt-4" style="display:none">
+                      <label class="visually-hidden">{{ 'customer.addresses.province' | t }}</label>
+                      <select id="address_province_new" style="font-size:16px;" class="bg-md-light border-0 form-select form-select-lg rounded-lg as-form-input" name="address[province]" data-default="{{form.province}}"></select>
+                    </div>
+
+                    <div class="col-12 col-lg-6 mt-4">
+                      <label class="visually-hidden">{{ 'customer.addresses.zip' | t }}</label>
+                      <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                        type="text" name="address[zip]" placeholder="{{ 'customer.addresses.zip' | t }}" required autocomplete="new-password">
+                      <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                        {{ 'customer.addresses.zip' | t }} {{ 'general.error_message.format_error' | t }}
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6 mt-4">
+                      <label class="visually-hidden">{{ 'customer.addresses.phone' | t }}</label>
+                      <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                        type="tel" name="address[phone]" placeholder="{{ 'customer.addresses.phone' | t }}" required autocomplete="new-password">
+                      <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                        {{ 'customer.addresses.phone' | t }} {{ 'general.error_message.format_error' | t }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 ml-3">
+                    {{ form.set_as_default_checkbox }}
+                    {% comment %} <label class="form-check-input ml-n4" for="address_default_address_new">
+                      <span class="icon-wrapper mx-0 icon-radio-unchecked">
+                        {% include 'icon-radio-unchecked' %}
+                      </span>
+                      <span class="icon-wrapper mx-0 icon-radio-checked">
+                        {% include 'icon-radio-checked' %}
+                      </span>
+                    </label> {% endcomment %}
+                    <label class="text-secondary ml-1" for="address_default_address_new">
+                      {{ 'customer.addresses.save_default' | t }}
+                    </label>
+                  </div>
+                  
+                  <div class="mt-4 row px-2 px-md-0 justify-content-end flex-column-reverse flex-md-row">
+                    <button type="button" class="as-cancel mx-0 mx-md-2 mt-3 mt-md-0 px-3 px-md-5 col-12 col-md-auto text-uppercase btn btn-outline-secondary">{{ 'customer.addresses.cancel' | t }}</button>
+                    <button type="submit" class="mx-0 mx-md-2 px-3 px-md-5 col-12 col-md-auto text-uppercase btn btn-primary">{{ 'customer.addresses.save' | t }}</button>
+                  </div>
+                {% endform %}
+              </div>
+            </div>
+          </div>
+
+          {% if customer.addresses.size > 0 %}
+            {% for address in customer.addresses %}
+            <div class="as-address-form as-edit-form_{{address.id}} d-none">
+
+              <div class="bg-md-white mt-n2 mt-md-0">
+                <div class="">
+                  {% form 'customer_address', address, novalidate: 'novalidate', autocomplete: "off", class: 'as-validate-form' %}
+                    <p class="lead mb-n1">{{ 'customer.addresses.edit_address' | t }}</p>
+                    <div class="row">
+                      <div class="col-12 col-lg-6 mt-4">
+                        <label class="visually-hidden">{{ 'customer.addresses.first_name' | t }}</label>
+                        <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                          type="text" name="address[first_name]" value="{{form.first_name}}" placeholder="{{ 'customer.addresses.first_name' | t }}" required autocomplete="new-password">
+                        <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                          {{ 'customer.addresses.first_name' | t }} {{ 'general.error_message.format_error' | t }}
+                        </div>
+                      </div>
+                      
+                      <div class="col-12 col-lg-6 mt-4">
+                        <label class="visually-hidden">{{ 'customer.addresses.last_name' | t }}</label>
+                        <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                          type="text" name="address[last_name]" value="{{form.last_name}}" placeholder="{{ 'customer.addresses.last_name' | t }}" required autocomplete="new-password">
+                        <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                          {{ 'customer.addresses.last_name' | t }} {{ 'general.error_message.format_error' | t }}
+                        </div>
+                      </div>
+                      
+                      <div class="col-12 mt-4">
+                        <label class="visually-hidden">{{ 'customer.addresses.address1' | t }}</label>
+                        <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                          type="text" name="address[address1]" value="{{form.address1}}" placeholder="{{ 'customer.addresses.address1' | t }}" required autocomplete="new-password">
+                        <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                          {{ 'customer.addresses.address1' | t }} {{ 'general.error_message.format_error' | t }}
+                        </div>
+                      </div>
+                      
+                      <div class="col-12 mt-4">
+                        <label class="visually-hidden">{{ 'customer.addresses.address2' | t }}</label>
+                        <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                          type="text" name="address[address2]" value="{{form.address2}}" placeholder="{{ 'customer.addresses.address2' | t }}">
+                      </div>
+                      
+                      <div class="col-12 col-lg-6 mt-4">
+                        <label class="visually-hidden">{{ 'customer.addresses.city' | t }}</label>
+                        <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" type="text" 
+                          required autocomplete="new-password" value="{{ form.city }}" 
+                          name="address[city]" placeholder="{{ 'customer.addresses.city' | t }}">
+                        <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                          {{ 'customer.addresses.city' | t }} {{ 'general.error_message.format_error' | t }}
+                        </div>
+                      </div>
+                      
+                      <div class="col-12 col-lg-6 mt-4">
+                        <label class="visually-hidden">{{ 'customer.addresses.country' | t }}</label>
+                        <select id="address_country_{{address.id}}" style="font-size:16px;" class="bg-md-light border-0 form-select form-select-lg rounded-lg as-form-input" name="address[country]" data-default="{{form.country}}" required autocomplete="new-password">{{ country_option_tags }}</select>
+                        <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                          {{ 'customer.addresses.city' | t }} {{ 'general.error_message.format_error' | t }}
+                        </div>
+                      </div>
+
+                      <div id="address_province_container_{{address.id}}" class="col-12 col-lg-6 mt-4" style="display:none">
+                        <label class="visually-hidden">{{ 'customer.addresses.province' | t }}</label>
+                        <select id="address_province_{{address.id}}" style="font-size:16px;" class="bg-md-light border-0 form-select form-select-lg rounded-lg as-form-input" name="address[province]" data-default="{{form.province}}"></select>
+                      </div>
+
+                      <div class="col-12 col-lg-6 mt-4">
+                        <label class="visually-hidden">{{ 'customer.addresses.zip' | t }}</label>
+                        <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                          type="text" name="address[zip]" value="{{form.zip}}" placeholder="{{ 'customer.addresses.zip' | t }}" required autocomplete="new-password">
+                        <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                          {{ 'customer.addresses.zip' | t }} {{ 'general.error_message.format_error' | t }}
+                        </div>
+                      </div>
+
+                      <div class="col-12 col-lg-6 mt-4">
+                        <label class="visually-hidden">{{ 'customer.addresses.phone' | t }}</label>
+                        <input style="font-size:16px;" class="bg-md-light rounded-lg form-control form-control-lg as-form-input border-0" 
+                          type="tel" name="address[phone]" value="{{form.phone}}" placeholder="{{ 'customer.addresses.phone' | t }}" required autocomplete="new-password">
+                        <div class="ml-3 mt-2 text-danger invalid-feedback as-error-tips">
+                          {{ 'customer.addresses.phone' | t }} {{ 'general.error_message.format_error' | t }}
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {% if address != customer.default_address %}
+                      <div class="mt-4 ml-3">
+                        {{ form.set_as_default_checkbox }}
+                        {% comment %} <label class="form-check-input ml-n4" for="address_default_address_{{address.id}}"><span class="icon-wrapper mx-0 icon-radio-unchecked">{% include 'icon-radio-unchecked' %}</span><span class="icon-wrapper mx-0 icon-radio-checked">{% include 'icon-radio-checked' %}</span></label>
+                        <label class="form-check-label" for="address_default_address_{{address.id}}">{{ 'customer.addresses.save_default' | t }}</label> {% endcomment %}
+                        <label class="ml-1" for="address_default_address_{{address.id}}">
+                          {{ 'customer.addresses.save_default' | t }}
+                        </label>
+                      </div>
+                    {% else %}
+                      <input class="d-none" type="checkbox" name="address[default]" value="1">
+                    {% endif %}
+                    
+                  <div class="mt-4 row px-2 px-md-0 justify-content-end flex-column-reverse flex-md-row">
+                    <button type="button" class="as-cancel mx-0 mx-md-2 mt-3 mt-md-0 px-3 px-md-4 col-12 col-md-auto text-uppercase btn btn-outline-secondary">{{ 'customer.addresses.cancel' | t }}</button>
+                    <button type="submit" class="mx-0 mx-md-2 px-3 px-md-4 col-12 col-md-auto text-uppercase btn btn-primary">{{ 'customer.addresses.save' | t }}</button>
+                  </div>
+                  {% endform %}
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script type="text/javascript" charset="utf-8">
+  // initialize observers on address selectors
+  new Shopify.CountryProvinceSelector('address_country_new', 'address_province_new', {hideElement: 'address_province_container_new'});  
+  {% for address in customer.addresses %}
+    new Shopify.CountryProvinceSelector('address_country_{{address.id}}', 'address_province_{{address.id}}', {hideElement: 'address_province_container_{{address.id}}'});
+  {% endfor %}
+</script>

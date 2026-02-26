@@ -1,0 +1,23 @@
+{% layout 'bootstrap' %}
+<!-- /templates/page.contact.liquid -->
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'article-index.css' | asset_url }}">
+<style>
+  html,body{
+    font-size: 16px;
+  }
+</style>
+{% comment %}
+  The contents of the article.liquid template can be found in /sections/article-template.liquid
+{% endcomment %}
+
+
+{% if blog.title == 'News' %}
+  {% section 'article-template' %}
+{% elsif blog.title == 'Event' %}
+  {% section 'event-template' %}
+{% else %}
+  {% section 'article-default' %}
+{% endif %}
+
+<script defer src="{{ 'index.js' | asset_url }}"></script>

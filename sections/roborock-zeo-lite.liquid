@@ -1,0 +1,200 @@
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+
+<style>
+.zeo_lite_product-container{
+  width: 100%;
+}
+.zeo_lite_product-container img{
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 750px) {
+  .zeo_lite_product-container .hide-pc {
+    display: none !important;
+  }
+  .zeo_lite_product-container .hide-mobile {
+    display: block !important;
+  }
+}
+@media (max-width: 750px) {
+  .zeo_lite_product-container .hide-pc {
+    display: block !important;
+  }
+  .zeo_lite_product-container .hide-mobile {
+    display: none !important;
+  }
+}
+</style>
+
+{% render 'recommend-product' %}
+
+  <div class="zeo_lite_product-container">
+    {%- for block in section.blocks -%}
+    {% if block.type == 'pc_image_list' %}
+      <img class="lazyload lazypreload hide-mob" src="{{ block.settings.pc_image | img_url: 'master' }}" >
+    {% endif %}
+    {% endfor %}
+
+    {%- for block in section.blocks -%}
+    {% if block.type == 'mob_image_list' %}
+      <img class="lazyload lazypreload hide-pc" src="{{ block.settings.mob_image | img_url: 'master' }}" >
+    {% endif %}
+    {% endfor %}
+
+  </div>
+
+{% render 'back-to-top' %}
+
+{% include 'ga4-data-layer' %}
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "pc_image",
+        "label": "Image for PC"
+      },
+      {
+        "type": "image_picker",
+        "id": "mob_image",
+        "label": "Image for Mob"
+      },
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          }, {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          }, {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          }, {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          }, {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          }, {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          }, {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          }, {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          }, {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          }, {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          }, {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      },
+      {
+        "type": "pc_image_list",
+        "name": "PC Image List",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "pc_image",
+            "label": "Image for PC"
+          }
+        ]
+      },
+      {
+        "type": "mob_image_list",
+        "name": "Mob Image List",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "mob_image",
+            "label": "Image for Mob"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

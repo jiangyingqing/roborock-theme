@@ -1,0 +1,50 @@
+{% layout 'bootstrap' %}
+<!-- /templates/page.contact.liquid -->
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'company-index.css' | asset_url }}">
+<style>
+  html,body{
+    font-size: 16px;
+  }
+</style>
+<main role="main" class="main-content page-home font-title" id="root">
+    
+  <section class="bg-white relative z-nav2nd flex justify-center items-center">
+    <div class="z-raised text-center text-white absolute z-10 pb-lg">
+      <h1 class="display-4">{{ 'general.Service.Cookies_Policy' | t }}</h1>
+    </div>
+    <div class="container-figure controller w-full as-bg-surfase">
+      <figure class="figure picture-wrap controller w-full">
+        <picture class="picture img-wrap">
+          <source 
+            data-srcset="{{ 'event-about-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-about-m@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(max-width: 600px)">
+          <source 
+            data-srcset="{{ 'event-about.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-about@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source 
+            data-srcset="{{ 'event-about.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-about@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload"
+            data-srcset="{{ 'event-about.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-about@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="{{ 'general.Service.Cookies_Policy' | t }}"
+            title="{{ 'general.Service.Cookies_Policy' | t }}">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  {% section 'service-warranty' %}
+  
+  <!-- {% if shop.locale == 'ko' %}
+    {% assign last = '개인 정보 보호 방침' %}
+  {% elsif shop.locale == 'sl-SI'%}
+    {% assign last = 'Politika zasebnosti' %}
+  {% else %}
+    {% assign last = 'Privacy Policy' %}
+  {% endif%}
+  {% include 'footer-snippet' %} -->
+</main>
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<!-- <script defer src="{{ 'company-index.js' | asset_url }}"></script> -->

@@ -1,0 +1,115 @@
+<style>
+  .tag{
+  border-radius: 10px 0px 6px 0px;
+  font-size: 14px;
+  line-height: 14px;
+  padding: 6px 11px;
+  }
+  @media (max-width: 752px){
+    .tag{
+      font-size: 11px;
+      height: 19px;
+      padding: 4px 8px;
+      border-radius: 6px 0px;
+    }
+  }
+</style>
+{%- if section.blocks.size > 0 -%}
+  <div class="my-2 my-md-9 recommendation-container">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 h3 mb-4">You might also like</div>
+        <div class="col-12">
+          <div class="recommendation-list">
+            <div class="row g-2 g-md-3">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'product' -%}
+                  {%- if block.settings.product != blank -%}
+                    {%- assign product = all_products[block.settings.product] -%}
+                    {%- assign variant = product.first_available_variant -%}
+
+                    {% if product.available %}
+                      {% if product.variants.size == 1 %}
+                      {%- assign product_url = product.url -%}
+                      {%- assign preview_image = product.featured_image -%}
+                      {% else %}
+                      {%- assign product_url = variant.url -%}
+                      {%- assign preview_image = variant.image.src -%}
+                      {% endif %}
+                    {% else %}
+                      {%- assign product_url = product.url -%}
+                      {%- assign preview_image = product.featured_image -%}
+                    {% endif %}
+
+                    <div class="col-6 col-md-3">
+                      <div class="card h-100 text-center rounded-lg border-0" style="border-radius: 10px!important;">
+                        {% if product.available %}
+                        {% if product.tags.size > 0 %}
+                        <div class="position-absolute" style="z-index: 1;">
+                          {% for tag in product.tags reversed %}
+                          <span class="bg-danger text-white tag d-flex align-items-center justify-content-center">{{ tag }}</span>
+                          {% break %}
+                          {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% endif %}
+                        <div class="row flex-md-row flex-column g-0 align-items-md-center">
+                          <div class="col-12">
+                            <div class="position-relative mb-3 ml-md-auto product-img big">
+                              <figure class="mb-0 embed-responsive embed-responsive-1by1">
+                                <picture class="embed-responsive-item">
+                                  <source media="(max-width: 767px)" 
+                                    data-srcset="{{ preview_image | img_url: '116x116' }} 1x, {{ preview_image | img_url: '116x116', scale: 2 }} 2x" />
+                                  <img class="lazyload w-100" style="border-radius:10px 10px 0px 0px;"
+                                    data-srcset="{{ preview_image | img_url: '240x240' }} 1x, {{ preview_image | img_url: '240x240', scale: 2 }} 2x" 
+                                    srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+                                    alt="{{ preview_image.alt | escape }}">
+                                </picture>
+                              </figure>
+                              <a href="{{ product_url }}" class="stretched-link"></a>
+                            </div>
+                          </div>
+                          <div class="col-12">
+                            <div class="card-body pt-0 pb-4 pb-md-6 px-2 px-md-5">
+                              <p class="product-title card-title line-height-1" style="min-height: 64px;">
+                                <a href="{{ product_url }}" class="font-semibold text-body text-decoration-none">
+                                  {{product.title}}{% if product.variants.size == 1 %}{% else %} {{variant.title}}{% endif %}
+                                </a>
+                              </p>
+                              <div class="price-wrap pb-md-3">{% render 'product-price-listing', product: product %}</div>
+                              {% render 'product-purchase', product: product, show_xs_btn: false %}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Cart Recommendations",
+    "blocks": [
+      {
+        "type": "product",
+        "name": "Product",
+        "limit": 6,
+        "settings": [
+          {
+            "type": "product",
+            "id": "product",
+            "label": "Product"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

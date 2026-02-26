@@ -1,0 +1,26 @@
+<!--产品页Breadcrumb-->
+<script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [{
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Roborock",
+          "item": "{{ shop.url }}"
+  },{
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Products",
+          "item": "{{ shop.url }}/pages/robot-vacuum-cleaner"
+  }]
+      }</script>
+
+<link rel="stylesheet" href="{{ 'products-index.css' | asset_url }}">
+<style>
+  .main-image {
+    max-width: 100% !important;
+  }
+</style>
+
+<script defer src="{{ 'products-index.js' | asset_url }}"></script>

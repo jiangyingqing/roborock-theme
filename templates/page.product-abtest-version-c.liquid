@@ -1,0 +1,432 @@
+{% layout 'bootstrap' %}
+
+<!--产品页Breadcrumb-->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Roborock",
+      "item": "{{ shop.url }}"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Products",
+      "item": "{{ shop.url }}/pages/robot-vacuum-cleaner-redirect-c"
+    }]
+  }
+</script>
+
+<link rel="stylesheet" href="{{ 'products-index.css' | asset_url }}">
+
+<main class="overflow-hidden" role="main" id="root">
+  <section class="heros container px-0">
+    <div class="row no-gutters">
+      <div class="col-12">
+        <div class="position-absolute w-100 h-100 d-flex align-items-center justify-content-center">
+          <div class="text-white text-center px-1">
+            <!--<h2 class="h5 font-family-bold d-none d-sm-block">Roborock’s S6</h5>-->
+            <h1 class="display-1 font-family-bold px-5 mb-6 space-responsive">{{ 'newProducts.heros.title' | t }}</h1>
+            <!--<h2 class="display-4 p-1 p-sm-0">Smarter, Cleaner, Faster</h2>
+            <button type="button" class="btn btn-primary rounded-pill px-5 py-2">{{ 'general.index.learn_more' | t }}</button>-->
+          </div>
+        </div>
+        <div class="heros-img-wrap">
+          <picture class="heros-img-pd">
+            <source media="(max-width: 751.98px)" data-srcset="{{ 'products-banner.jpg' | asset_img_url: 'master' }}">
+            <img alt="{{ 'newProducts.img_alt.img1' | t }}" class="img-fluid lazyload" src="{{ 'products-banner@2x.jpg' | asset_img_url: 'master' }}" title="{{ 'newProducts.img_alt.img1' | t }}">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products1 reviews pt-8 space-responsive _feature-products-section">
+    <div class="container pt-1 pt-sm-0">
+      <div class="row justify-content-center pb-6 space-responsive">
+        <div class="col-10 col-sm-9 text-center">
+          <h2 class="display-2 font-family-bold">{{ 'newProducts.incomparable_intelligence.title' | t }}</h2>
+        </div>
+      </div>
+      <div class="as-carousel carousel slide py-0 py-sm-5">
+        <ol class="carousel-indicators as-carousel-indicators d-none">
+          <li class="as-carousel-indicator carousel-indicator mx-0 active" data-slide-to="0"></li>
+          <li class="as-carousel-indicator carousel-indicator mx-0" data-slide-to="1"></li>
+          <li class="as-carousel-indicator carousel-indicator mx-0" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner carousel-products pointer-events-none as-carousel-slides">
+          <div class="carousel-item px-3 as-carousel-slide active">
+            <div class="card bg-white border-0 flex-column flex-md-row justify-content-between">
+              <div class="products-img">
+                {% assign p2ImageMob = images['B-P2-mob.jpg'] %}
+                {% assign p2ImagePc = images['B-P2-PC.jpg'] %}
+                <picture class="products-img-pd">
+                  <source media="(max-width: 751.98px)" data-srcset="https:{{ p2ImageMob | img_url: 'master' }}">
+                  <img alt="{{ 'newProducts.img_alt.img2' | t }}" class="img-fluid lazyload" src="https:{{ p2ImagePc | img_url: 'master' }}" title="{{ 'newProducts.img_alt.img2' | t }}">
+                </picture>
+              </div>
+              <div class="products-content d-flex align-items-center">
+                <div class="reviews-content text-center w-100 py-5">
+                  <h3 class="h4 font-family-bold px-2">{{ 'newProducts.incomparable_intelligence.subtitle1' | t }}</h3>
+                  <div class="px-2 py-sm-4">
+                    <p class="card-text h6">{{ 'newProducts.incomparable_intelligence.subdesp1a' | t }}</p>
+                    <p class="card-text h6">{{ 'newProducts.incomparable_intelligence.subdesp1b' | t }}</p>
+                    <p class="card-text h6">{{ 'newProducts.incomparable_intelligence.subdesp1c' | t }}</p>
+                  </div>
+                  <a href="/pages/roborock-s6-maxv">
+                    <button type="button" class="btn btn-primary rounded-pill px-5 py-2 my-3 my-sm-4">{{ 'general.index.learn_more' | t }}</button>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+          <!--<div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+            <svg class="svg-primary" width="12" height="22"><path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="svg-hover" width="12" height="22"><path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>-->
+          <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+          <!--<div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+            <svg class="svg-primary" width="12" height="22"><path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="svg-hover" width="12" height="22"><path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>-->
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews intro-section pt-8 space-responsive _feature-products-section" id="feature-products">
+    <div class="container">
+      <div class="row justify-content-center mb-n4 my-sm-0 space-responsive">
+        <div class="col-10 col-sm-7 text-center">
+          <h2 class="display-2 font-family-bold">{{ 'newProducts.ultra_versatile.title' | t }}</h2>
+        </div>
+      </div>
+      <div class="as-responsive-carousel2 carousel slide pt-7 pb-4 space-responsive">
+        <ol class="carousel-indicators as-carousel-indicators">
+          <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-md-none active" data-target="#feature-products" data-slide-to="0"></li>
+          <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-md-none" data-target="#feature-products" data-slide-to="1"></li>
+          <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-md-none" data-target="#feature-products" data-slide-to="2"></li>
+          <!-- {% if shop.locale == 'en' or shop.locale == 'en-US' %}
+          <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-sm-none" data-target="#feature-products" data-slide-to="3"></li>
+          {% endif %} -->
+        </ol>
+        <div class="carousel-inner carousel-products {% if shop.locale == 'en' or shop.locale == 'en-US' %}pointer-events-auto {% endif %}as-carousel-slides">
+          <div class="carousel-item px-3 as-carousel-slide active">
+            <div class="reviews-wrap card bg-white overflow-hidden border-0">
+              {% assign p3ImageMob = images['B-P3-mob.jpg'] %}
+              {% assign p3ImagePc = images['B-P3-PC.jpg'] %}
+              <picture class="reviews-img-pd1">
+                <source media="(max-width: 751.98px)" data-srcset="https:{{ p3ImageMob | img_url: 'master' }}">
+                <img alt="{{ 'newProducts.img_alt.img3' | t }}" class="img-fluid lazyload" src="https:{{ p3ImagePc | img_url: 'master' }}" title="{{ 'newProducts.img_alt.img3' | t }}">
+              </picture>
+              <div class="reviews-content text-center w-100 py-5">
+                <div class="px-2">
+                  <h3 class="h4 font-family-bold">{{ 'newProducts.ultra_versatile.subtitle1' | t }}</h3>
+                  <p class="card-text h6">{{ 'newProducts.ultra_versatile.subdesp1a' | t }}</p>
+                  <p class="card-text h6">{{ 'newProducts.ultra_versatile.subdesp1b' | t }}</p>
+                  <p class="card-text h6">{{ 'newProducts.ultra_versatile.subdesp1c' | t }}</p>
+                </div>
+                <a href="/pages/roborock-s5-max">
+                  <button type="button" class="btn btn-primary rounded-pill px-5 py-2 my-3 my-sm-4">{{ 'general.index.learn_more' | t }}</button>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item px-3 as-carousel-slide">
+            <div class="reviews-wrap card bg-white overflow-hidden border-0">
+              {% assign p4ImageMob = images['B-P4-mob.jpg'] %}
+              {% assign p4ImagePc = images['B-P4-PC.jpg'] %}
+              <picture class="reviews-img-pd1">
+                <source media="(max-width: 751.98px)" data-srcset="https:{{ p4ImageMob | img_url: 'master' }}">
+                <img alt="{{ 'newProducts.img_alt.img4' | t }}" class="img-fluid lazyload" src="https:{{ p4ImagePc | img_url: 'master' }}" title="{{ 'newProducts.img_alt.img4' | t }}">
+              </picture>
+              <div class="reviews-content text-center w-100 py-5">
+                <div class="px-2">
+                  <h3 class="h4 font-family-bold">{{ 'newProducts.ultra_versatile.subtitle2' | t }}</h3>
+                  <p class="card-text h6">{{ 'newProducts.ultra_versatile.subdesp2a' | t }}</p>
+                  <p class="card-text h6">{{ 'newProducts.ultra_versatile.subdesp2b' | t }}</p>
+                  <p class="card-text h6">{{ 'newProducts.ultra_versatile.subdesp2c' | t }}</p>
+                </div>
+                <a href="/pages/roborock-s6">
+                  <button type="button" class="btn btn-primary rounded-pill px-5 py-2 my-3 my-sm-4">{{ 'general.index.learn_more' | t }}</button>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- {% if shop.locale == 'en' or shop.locale == 'en-US' %}
+          {% if shop.domain == 'us.roborock.com' %}
+          <div class="carousel-item px-3 as-carousel-slide">
+            <div class="reviews-wrap card bg-white overflow-hidden border-0">
+              <picture class="reviews-img-pd1">
+                <source media="(max-width: 751.98px)" data-srcset="{{ 'products-s4-max-mob-B.jpg' | asset_img_url: 'master' }}">
+                <img alt="" class="img-fluid lazyload" src="{{ 'products-s4-max-pc-B.jpg' | asset_img_url: 'master' }}">
+              </picture>
+              <div class="reviews-content text-center w-100 py-5">
+                <div class="px-2">
+                  <h2 class="h4 font-family-bold">S4 Max</h2>
+                  <p class="card-text h6">Vacuuming Optimized.</p>
+                  <p class="card-text h6">2000 Pa Suction.</p>
+                  <p class="card-text h6">Precision LiDAR Navigation.</p>
+                </div>
+                <a href="/pages/roborock-s4-max">
+                  <button type="button" class="btn btn-primary rounded-pill px-5 py-2 my-3 my-sm-4">Подробнее</button>
+                </a>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% endif %} -->
+
+          <div class="carousel-item px-3 as-carousel-slide">
+            <div class="reviews-wrap card bg-white overflow-hidden border-0">
+              {% assign p5ImageMob = images['B-P5-mob.jpg'] %}
+              {% assign p5ImagePc = images['B-P5-PC.jpg'] %}
+              <picture class="reviews-img-pd1">
+                <source media="(max-width: 751.98px)" data-srcset="https:{{ p5ImageMob | img_url: 'master' }}">
+                <img alt="{{ 'newProducts.img_alt.img5' | t }}" class="img-fluid lazyload" src="https:{{ p5ImagePc | img_url: 'master' }}" title="{{ 'newProducts.img_alt.img5' | t }}">
+              </picture>
+              <div class="reviews-content text-center w-100 py-5">
+                <div class="px-2">
+                  <h3 class="h4 font-family-bold">{{ 'newProducts.ultra_versatile.subtitle3' | t }}</h3>
+                  <p class="card-text h6">{{ 'newProducts.ultra_versatile.subdesp3a' | t }}</p>
+                  <p class="card-text h6">{{ 'newProducts.ultra_versatile.subdesp3b' | t }}</p>
+                  <p class="card-text h6">{{ 'newProducts.ultra_versatile.subdesp3c' | t }}</p>
+                </div>
+                <a href="/pages/roborock-e4">
+                  <button type="button" class="btn btn-primary rounded-pill px-5 py-2 my-3 my-sm-4">{{ 'general.index.learn_more' | t }}</button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+          <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews intro-section pt-8 space-responsive _feature-products-section" id="feature-products">
+    <div class="container">
+      <div class="row justify-content-center mb-n4 my-sm-0 space-responsive">
+        <div class="col-10 col-sm-7 text-center">
+          <h2 class="display-2 font-family-bold">{{ 'newProducts.affordable_automation.title' | t }}</h2>
+        </div>
+      </div>
+      <div class="as-responsive-carousel3 carousel slide pt-7 pb-4 space-responsive">
+        <ol class="carousel-indicators as-carousel-indicators">
+          <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-sm-none active" data-target="#feature-products" data-slide-to="0"></li>
+          <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-sm-none" data-target="#feature-products" data-slide-to="1"></li>
+        </ol>
+        <div class="carousel-inner carousel-products as-carousel-slides">
+          <div class="carousel-item px-3 as-carousel-slide active">
+            <div class="reviews-wrap card bg-white overflow-hidden border-0">
+              {% assign p6ImageMob = images['B-P6-mob.jpg'] %}
+              {% assign p6ImagePc = images['B-P6-PC.jpg'] %}
+              <picture class="reviews-img-pd">
+                <source media="(max-width: 751.98px)" data-srcset="https:{{ p6ImageMob | img_url: 'master' }}">
+                <img alt="{{ 'newProducts.img_alt.img6' | t }}" class="img-fluid lazyload" src="https:{{ p6ImagePc | img_url: 'master' }}" title="{{ 'newProducts.img_alt.img6' | t }}">
+              </picture>
+              <div class="reviews-content text-center w-100 py-5">
+                <h3 class="h4 font-family-bold px-2">{{ 'newProducts.affordable_automation.subtitle1' | t }}</h3>
+                <p class="card-text h6 px-2">{{ 'newProducts.affordable_automation.subdesp1' | t }}</p>
+                {% if shop.locale == 'en' or shop.locale == 'en-US' or shop.locale == 'en-Global' %}
+                <a href="/pages/roborock-xiaowa-e3">
+                  <button type="button" class="btn btn-primary rounded-pill px-5 py-2 my-3 my-sm-4">{{ 'general.index.learn_more' | t }}</button>
+                </a>
+                {% else %}
+                  <div class="py-3"></div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item px-3 as-carousel-slide">
+            <div class="reviews-wrap card bg-white overflow-hidden border-0">
+              {% assign p7ImageMob = images['B-P7-mob.jpg'] %}
+              {% assign p7ImagePc = images['B-P7-PC.jpg'] %}
+              <picture class="reviews-img-pd">
+                <source media="(max-width: 751.98px)" data-srcset="https:{{ p7ImageMob | img_url: 'master' }}">
+                <img alt="{{ 'newProducts.img_alt.img7' | t }}" class="img-fluid lazyload" src="https:{{ p7ImagePc | img_url: 'master' }}" title="{{ 'newProducts.img_alt.img7' | t }}">
+              </picture>
+              <div class="reviews-content text-center w-100 py-5">
+                <h3 class="h4 font-family-bold px-2">{{ 'newProducts.affordable_automation.subtitle2' | t }}</h3>
+                <p class="card-text h6 px-2">{{ 'newProducts.affordable_automation.subdesp2' | t }}</p>
+                {% if shop.locale == 'en' or shop.locale == 'en-US' or shop.locale == 'en-Global' %}
+                <a href="/pages/roborock-xiaowa-e2">
+                  <button type="button" class="btn btn-primary rounded-pill px-5 py-2 my-3 my-sm-4">{{ 'general.index.learn_more' | t }}</button>
+                </a>
+                {% else %}
+                  <div class="py-3"></div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+          <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="app container mt-7 space-responsive">
+    <div class="row no-gutters bg-secondary pl-3 pr-5">
+      <div class="col-12 col-sm-6 pt-6 pt-sm-0 pl-4 pl-sm-8 d-flex align-items-center">
+        <h2 class="app-text font-family-bold">{{ 'newProducts.total_control.title' | t }}</h2>
+        <!--<h2 class="app-text font-family-bold mb-5 space-responsive">Total control at your fingertips</h2>
+        <button type="button" class="btn btn-primary rounded-pill px-5 py-2">{{ 'general.index.learn_more' | t }}</button>-->
+      </div>
+      <div class="col-12 col-sm-3 offset-sm-1 align-self-end pt-6">
+        <picture>
+          <img alt="{{ 'newProducts.img_alt.img8' | t }}" class="w-100 img-fluid lazyload" src="{{ 'products-app@2x.png' | asset_img_url: 'master' }}" title="{{ 'newProducts.img_alt.img8' | t }}">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="products mt-7 bg-white">
+    <div class="products-wrap mx-auto _feature-products-section">
+      <div class="row justify-content-center pt-8 space-responsive">
+        <div class="col-11 col-sm-7 text-center">
+          <h2 class="display-2 font-family-bold">{{ 'newProducts.features.title' | t }}</h2>
+          <p class="pt-2 pb-4 text-grey">{{ 'newProducts.features.subtitle' | t }}</p>
+        </div>
+      </div>
+      <div class="as-carousel carousel slide pt-lg-6">
+        <ol class="carousel-indicators as-carousel-indicators pb-5">
+          <li class="carousel-indicator as-carousel-indicator mx-0 active" data-slide-to="0"></li>
+          <li class="carousel-indicator as-carousel-indicator mx-0" data-slide-to="1"></li>
+          <li class="carousel-indicator as-carousel-indicator mx-0" data-slide-to="2"></li>
+          <li class="carousel-indicator as-carousel-indicator mx-0" data-slide-to="3"></li>
+          <li class="carousel-indicator as-carousel-indicator mx-0" data-slide-to="4"></li>
+        </ol>
+        <div class="carousel-inner as-carousel-slides py-6">
+          <div class="carousel-item as-carousel-slide px-3 px-sm-0 active">
+            <div class="card border-0 flex-column flex-sm-row justify-content-between">
+              <div class="products-content text-white">
+                <div class="row justify-content-center h-100">
+                  <div class="products-desp col-12 col-sm-10 col-md-7 align-self-center">
+                    <h3 class="display-2 font-family-bold">{{ 'newProducts.features.subtitle1' | t }}</h3>
+                    <p class="mt-5 space-responsive">{{ 'newProducts.features.subdesp1' | t }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="products-img d-flex align-items-center">
+                <picture class="products-img-pd">
+                  <img alt="{{ 'newProducts.img_alt.img9' | t }}" class="img-fluid lazyload" src="{{ 'products-8.jpg' | asset_img_url: 'master' }}" title="{{ 'newProducts.img_alt.img9' | t }}">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item as-carousel-slide px-3 px-sm-0">
+            <div class="card border-0 flex-column flex-sm-row justify-content-between">
+              <div class="products-content text-white">
+                <div class="row justify-content-center h-100">
+                  <div class="products-desp col-12 col-sm-10 col-md-7 align-self-center">
+                    <h3 class="display-2 font-family-bold">{{ 'newProducts.features.subtitle2' | t }}</h3>
+                    <p class="mt-5 space-responsive">{{ 'newProducts.features.subdesp2' | t }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="products-img d-flex align-items-center">
+                <picture class="products-img-pd">
+                  <img alt="{{ 'newProducts.img_alt.img10' | t }}" class="img-fluid lazyload" src="{{ 'products-9.jpg' | asset_img_url: 'master' }}" title="{{ 'newProducts.img_alt.img10' | t }}">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item as-carousel-slide px-3 px-sm-0">
+            <div class="card border-0 flex-column flex-sm-row justify-content-between">
+              <div class="products-content text-white">
+                <div class="row justify-content-center h-100">
+                  <div class="products-desp col-12 col-sm-10 col-md-7 align-self-center">
+                    <h3 class="display-2 font-family-bold">{{ 'newProducts.features.subtitle3' | t }}</h3>
+                    <p class="mt-5 space-responsive">{{ 'newProducts.features.subdesp3' | t }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="products-img d-flex align-items-center">
+                <picture class="products-img-pd">
+                  <img alt="{{ 'newProducts.img_alt.img11' | t }}" class="img-fluid lazyload" src="{{ 'products-10.jpg' | asset_img_url: 'master' }}" title="{{ 'newProducts.img_alt.img11' | t }}">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item as-carousel-slide px-3 px-sm-0">
+            <div class="card border-0 flex-column flex-sm-row justify-content-between">
+              <div class="products-content text-white">
+                <div class="row justify-content-center h-100">
+                  <div class="products-desp col-12 col-sm-10 col-md-7 align-self-center">
+                    <h3 class="display-2 font-family-bold">{{ 'newProducts.features.subtitle4' | t }}</h3>
+                    <p class="mt-5 space-responsive">{{ 'newProducts.features.subdesp4' | t }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="products-img d-flex align-items-center">
+                <picture class="products-img-pd">
+                  <img alt="{{ 'newProducts.img_alt.img12' | t }}" class="img-fluid lazyload" src="{{ 'products-11.jpg' | asset_img_url: 'master' }}" title="{{ 'newProducts.img_alt.img12' | t }}">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item as-carousel-slide px-3 px-sm-0">
+            <div class="card border-0 flex-column flex-sm-row justify-content-between">
+              <div class="products-content text-white">
+                <div class="row justify-content-center h-100">
+                  <div class="products-desp col-12 col-sm-10 col-md-7 align-self-center">
+                    <h3 class="display-2 font-family-bold">{{ 'newProducts.features.subtitle5' | t }}</h3>
+                    <p class="mt-5 space-responsive">{{ 'newProducts.features.subdesp5' | t }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="products-img d-flex align-items-center">
+                <picture class="products-img-pd">
+                  <img alt="{{ 'newProducts.img_alt.img13' | t }}" class="img-fluid lazyload" src="{{ 'products-12.jpg' | asset_img_url: 'master' }}" title="{{ 'newProducts.img_alt.img13' | t }}">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="carousel-control-prev as-carousel-prev justify-content-end ml-5 space-responsive" role="button" data-slide="prev">
+          <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-sm-flex p-3">
+            <svg class="svg-primary" width="12" height="22"><path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="svg-hover" width="12" height="22"><path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next as-carousel-next justify-content-start mr-5 space-responsive" role="button" data-slide="next">
+          <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-sm-flex p-3">
+            <svg class="svg-primary" width="12" height="22"><path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="svg-hover" width="12" height="22"><path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {% section "product-compare" %}
+
+  {% section "product-accessories" %}
+ 
+
+   {% section 'home-media' %}
+
+  
+</main>
+<script defer src="{{ 'products-index.js' | asset_url }}"></script>
+

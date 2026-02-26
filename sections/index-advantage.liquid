@@ -1,0 +1,382 @@
+<style>
+  .youm-title {
+    /* white-space: nowrap; */
+    word-break: break-word;
+    line-height: 100%;
+    padding: 15px 0;
+  }
+
+  .youm-text {
+    display: block;
+  }
+
+  .youm-text1 {
+    font-size: 12px;
+    color: #fff;
+    margin-top: 58px;
+  }
+
+  @media (max-width: 752px) {
+    .youm-title {
+      white-space: normal;
+    }
+
+    .youm-text1 {
+      margin-top: 14px;
+    }
+  }
+</style>
+<style>
+  .new-main-box {
+    width: 46%;
+  }
+
+  .new-img-box {
+    width: 54%;
+  }
+
+  .choose .container-header {
+    padding-top: 200px;
+    padding-bottom: 100px;
+  }
+
+  .choose .choose-reasons {
+    max-width: 100% !important;
+    background: #F9F9F9 !important;
+  }
+
+  .choose .choose-reasons .choose-reason {
+    color: rgba(0, 0, 0, 0.25);
+    font-family: ProximaNova-Semibold;
+    line-height: 52px;
+  }
+
+  .choose .choose-reasons .choose-reason-descs {
+    margin-top: 100px;
+    min-height: 12rem;
+  }
+
+  .choose .choose-reasons .choose-reason-descs .choose-reason-desc {
+    color: #000;
+    font-family: Proxima-Nova;
+    line-height: 26px;
+  }
+
+  .choose .choose-reasons .choose-reason.active {
+    color: #EB0029;
+    font-family: ProximaNova-Bold;
+
+  }
+
+  .youm-text {
+    color: #000;
+    font-family: Proxima-Nova;
+
+  }
+
+  .youm-text1 {
+    color: #707070;
+    font-family: Proxima-Nova;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 752px) {
+    .new-main-box {
+      width: calc(100% - 1.5rem);
+      background: #F9F9F9 !important;
+      padding: 40px 32px;
+    }
+
+    .new-img-box {
+      width: calc(100% - 1.5rem);
+      background: #F9F9F9 !important;
+    }
+
+    .choose .container-header {
+      padding-top: 56px;
+      padding-bottom: 40px;
+    }
+
+
+    .choose .choose-reasons {
+      max-width: 27.5rem !important;
+      background: #fff !important;
+      font-size: 24px !important;
+    }
+
+    .choose .choose-reasons .choose-reason {
+      font-size: 24px !important;
+      line-height: 24px !important;
+      margin-bottom: 24 !important;
+      color: rgba(0, 0, 0, 0.35) !important;
+    }
+
+    .choose .choose-reasons .choose-reason.active {
+      color: #EB0029 !important;
+    }
+
+    .choose .choose-reasons .choose-reason-descs {
+      margin-top: 40px;
+    }
+  }
+</style>
+
+<section class="choose bg-white  space-responsive">
+  <div class="container">
+    <div class="container-header row justify-content-center">
+      <div class="col-9 col-sm-7 text-center space-responsive">
+        <h2 class="display-2 font-family-bold">Roborock-nın üstünlükləri</h2>
+        {% comment %} <h2 class="display-2 font-family-bold">{{ 'home.the_roborock_advantage.title' | t }}</h2> {% endcomment %}
+      </div>
+    </div>
+  </div>
+  <div class="container choose-reasons row no-gutters justify-content-center ">
+    <div class="new-main-box align-self-center">
+      <div class="row justify-content-center text-white">
+        <div class="col-12 col-md-9 ">
+          <div class="mb-n4 ">
+            {% if section.settings.subtitle1.size > 0 %}
+              <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1 active">{{ section.settings.subtitle1 }}</h3>
+            {% else %}
+              <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1 active">{{
+              'home.the_roborock_advantage.subtitle1' | t }}</h3>
+            {% endif %}
+
+            {% if section.settings.subtitle2.size > 0  %}
+              <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1">{{ section.settings.subtitle2 }}</h3>
+            {% else %}
+              <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1">{{
+              'home.the_roborock_advantage.subtitle2' | t }}</h3>
+            {% endif %}
+
+            {% if section.settings.subtitle3.size > 0  %}
+              <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1">{{ section.settings.subtitle3 }}</h3>
+              {% else %}
+              <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1">{{
+              'home.the_roborock_advantage.subtitle3' | t }}</h3>
+              {% endif %}
+
+              {% if section.settings.subtitle4.size > 0  %}
+                <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1">{{ section.settings.subtitle4 }}</h3>
+              {% else %}
+                <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1">{{
+                  'home.the_roborock_advantage.subtitle4' | t }}</h3>
+              {% endif %}
+            <!-- <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1">{{ 'home.the_roborock_advantage.subtitle5' | t }}</h3>
+            <h3 class="youm-title choose-reason font-family-bold line-height-1 pt-1">{{ 'home.the_roborock_advantage.subtitle6' | t }}</h3> -->
+          </div>
+          <div class="choose-reason-descs space-responsive">
+
+            {% if section.settings.subdesp1.size > 0  %}
+              <p class="lead choose-reason-desc active">{{ section.settings.subdesp1 }}</p>
+            {% else %}
+            <p class="lead choose-reason-desc active">{{ 'home.the_roborock_advantage.subdesp1' | t }}</p>
+            {% endif %}
+
+            {% if section.settings.subdesp2.size > 0  %}
+              <p class="lead choose-reason-desc ">{{ section.settings.subdesp2 }}</p>
+            {% else %}
+            <p class="lead choose-reason-desc ">{{ 'home.the_roborock_advantage.subdesp2' | t }}</p>
+            {% endif %}
+
+
+            {% if section.settings.subdesp3.size > 0  %}
+              <p class="lead choose-reason-desc ">{{ section.settings.subdesp3 }}</p>
+            {% else %}
+            <p class="lead choose-reason-desc ">{{ 'home.the_roborock_advantage.subdesp3' | t }}</p>
+            {% endif %}
+
+            <p class="lead choose-reason-desc">
+              {% if section.settings.subdesp4.size > 0  %}
+                <span class="youm-text">{{ section.settings.subdesp4 }}</span>
+              {% else %}
+              <span class="youm-text">{{ 'home.the_roborock_advantage.subdesp4' | t }}</span>
+              {% endif %}
+
+              {% if section.settings.tips4.size > 0  %}
+                <span class="youm-text youm-text1">{{ section.settings.tips4 }}</span>
+              {% else %}
+              <span class="youm-text youm-text1">{{ 'home.the_roborock_advantage.tips4' | t }}</span>
+              {% endif %}
+            </p>
+            <!-- <p class="lead choose-reason-desc">{{ 'home.the_roborock_advantage.subdesp5' | t }}</p>
+            <p class="lead choose-reason-desc">{{ 'home.the_roborock_advantage.subdesp6' | t }}</p> -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="new-img-box d-flex align-items-center ">
+      <div class="choose-reason-img active">
+        {% if section.settings.image1.size > 0 and section.settings.image1-m.size >0 %}
+          <picture class="choose-reason-img-pd" aria-label="This is a image">
+          <source media="(max-width: 751.98px)"  data-srcset="{{ section.settings.image1-m | img_url: 'master' }}">
+          <img alt="This is a image" class="img-fluid lazyload" loading="lazy"
+            src="{{ section.settings.image1 | img_url: 'master' }}">
+        </picture>
+        {% else %}
+        <picture class="choose-reason-img-pd" aria-label="This is a image">
+          <source media="(max-width: 751.98px)" data-srcset="{{ 'advantage1-m.png' | asset_img_url: 'master' }}">
+          <img alt="This is a image" class="img-fluid lazyload" loading="lazy"
+            src="{{ 'advantage1.png' | asset_img_url: 'master' }}">
+        </picture>
+        {% endif %}
+      </div>
+      <div class="choose-reason-img">
+        {% if section.settings.image2.size > 0 and section.settings.image2-m.size >0  %}
+          <picture class="choose-reason-img-pd" aria-label="This is a image">
+          <source media="(max-width: 751.98px)"  data-srcset="{{ section.settings.image2-m | img_url: 'master' }}">
+          <img alt="This is a image" class="img-fluid lazyload" loading="lazy"
+            src="{{ section.settings.image2 | img_url: 'master' }}">
+        </picture>
+        {% else %}
+        <picture class="choose-reason-img-pd" aria-label="This is a image">
+          <source media="(max-width: 751.98px)" data-srcset="{{ 'advantage2-m.jpg' | asset_img_url: 'master' }}">
+          <img alt="This is a image" class="img-fluid lazyload" loading="lazy"
+            src="{{ 'advantage2.jpg' | asset_img_url: 'master' }}">
+        </picture>
+        {% endif %}
+      </div>
+      <div class="choose-reason-img">
+        {% if section.settings.image3.size > 0 and section.settings.image3-m.size >0 %}
+          <picture class="choose-reason-img-pd" aria-label="This is a image">
+          <source media="(max-width: 751.98px)"  data-srcset="{{ section.settings.image3-m | img_url: 'master' }}">
+          <img alt="This is a image" class="img-fluid lazyload" loading="lazy"
+            src="{{ section.settings.image3 | img_url: 'master' }}">
+        </picture>
+        {% else %}
+        <picture class="choose-reason-img-pd" aria-label="This is a image">
+          <source media="(max-width: 751.98px)" data-srcset="{{ 'advantage3-m.png' | asset_img_url: 'master' }}">
+          <img alt="This is a image" class="img-fluid lazyload" loading="lazy"
+            src="{{ 'advantage3.png' | asset_img_url: 'master' }}">
+        </picture>
+        {% endif %}
+      </div>
+      <div class="choose-reason-img">
+        {% if section.settings.image4.size > 0 and section.settings.image4-m.size >0 %}
+          <picture class="choose-reason-img-pd" aria-label="This is a image">
+          <source media="(max-width: 751.98px)"  data-srcset="{{ section.settings.image4-m | img_url: 'master' }}">
+          <img alt="This is a image" class="img-fluid lazyload" loading="lazy"
+            src="{{ section.settings.image4 | img_url: 'master' }}">
+        </picture>
+        {% else %}
+        <picture class="choose-reason-img-pd" aria-label="This is a image">
+          <source media="(max-width: 751.98px)" data-srcset="{{ 'advantage4-m.png' | asset_img_url: 'master' }}">
+          <img alt="This is a image" class="img-fluid lazyload" loading="lazy"
+            src="{{ 'advantage4.png' | asset_img_url: 'master' }}">
+        </picture>
+        {% endif %}
+      </div>
+      <!-- <div class="choose-reason-img">
+        <picture class="choose-reason-img-pd">
+          <source media="(max-width: 751.98px)" data-srcset="{{ 'homepage-update-hover5-m.jpg' | asset_img_url: 'master' }}">
+          <img alt="{{ 'home.img_alt.img7' | t }}" class="img-fluid lazyload" loading="lazy" src="{{ 'homepage-update-hover5.jpg' | asset_img_url: 'master' }}" title="{{ 'home.img_alt.img7' | t }}">
+        </picture>
+      </div>
+      <div class="choose-reason-img">
+        <picture class="choose-reason-img-pd">
+          <source media="(max-width: 751.98px)" data-srcset="{{ 'homepage-update-hover6-m.jpg' | asset_img_url: 'master' }}">
+          <img alt="{{ 'home.img_alt.img8' | t }}" class="img-fluid lazyload" loading="lazy" src="{{ 'homepage-update-hover6.jpg' | asset_img_url: 'master' }}" title="{{ 'home.img_alt.img8' | t }}">
+        </picture>
+      </div> -->
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "advantage",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle1",
+      "label": "Subtitle1"
+    },
+    {
+      "type": "text",
+      "id": "subdesp1",
+      "label": "Subdesp1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image1",
+      "label": "Image1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image1-m",
+      "label": "Image1-m"
+    },
+    {
+      "type": "text",
+      "id": "subtitle2",
+      "label": "Subtitle2"
+    },
+    {
+      "type": "text",
+      "id": "subdesp2",
+      "label": "Subdesp2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2",
+      "label": "Image2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2-m",
+      "label": "Image2-m"
+    },
+    {
+      "type": "text",
+      "id": "subtitle3",
+      "label": "Subtitle3"
+    },
+    {
+      "type": "text",
+      "id": "subdesp3",
+      "label": "Subdesp3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image3",
+      "label": "Image3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image3-m",
+      "label": "Image3-m"
+    },
+    {
+      "type": "text",
+      "id": "subtitle4",
+      "label": "Subtitle4"
+    },
+    {
+      "type": "text",
+      "id": "subdesp4",
+      "label": "Subdesp4"
+    },
+    {
+      "type": "text",
+      "id": "tips4",
+      "label": "Tips4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image4",
+      "label": "Image4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image4-m",
+      "label": "Image4-m"
+    }
+  ],
+  "presets": [
+    {
+      "name": "advantage - customize",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

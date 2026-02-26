@@ -1,0 +1,39 @@
+{% stylesheet %}
+  .ro-tabs__pane {
+    display: none;
+  }
+{% endstylesheet %}
+<div
+  id="pane-{{ block.settings.tab_title | replace: ' ', '-' }}"
+  class="ro-tabs__pane"
+  role="tabpanel"
+  aria-labelledby="tab-{{ block.settings.tab_title | replace: ' ', '-' }}"
+  tab-name="{{ block.settings.tab_title }}"
+  tabindex="0"
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "首页品类Tab页",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "tab_title",
+      "label": "品类Tab按钮文案"
+    }
+  ],
+  "blocks": [
+    { "type": "_product-card-list" },
+    { "type": "_highlight-text-list" },
+    { "type": "_technology-media-list" }
+  ],
+  "presets": [
+    {
+      "name": "首页品类Tab页"
+    }
+  ]
+}
+{% endschema %}

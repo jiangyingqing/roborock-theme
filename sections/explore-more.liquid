@@ -1,0 +1,144 @@
+  <link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+  <script src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+{% stylesheet %}
+  .ro-explore-bg {
+    display: block;
+    background: var(--bg-color);
+  }
+
+  .ro-explore__title {
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 44px;
+    color: var(--main-color);
+    padding: 80px 0 28px;
+    text-transform: capitalize;
+    width: var(--inner-content-width);
+    margin: auto;
+  }
+
+  .ro-explore-more{
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ro-explore-list {
+    overflow: visible;
+  }
+
+  .ro-explore__swiper{
+    width: 100%;
+    height: auto !important;
+    display: inline-flex;
+    /* gap: 16px; */
+    align-items: stretch;
+  }
+
+  .ro-explore__swiper .ro-explore__item:last-child {
+    margin-right:0 !important;
+  }
+
+  .exploreSwiper{
+    padding: 0 var(--inner-margin-x) !important;
+    padding-top: 4px;
+    height: max-content;
+    width: 100%;
+    overflow: visible;
+    margin: auto;
+  }
+
+  .ro-explore__list {
+    display: inline-flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 0;
+    width: auto;
+  }
+
+  @media (min-width: 1184px) {
+    .ro-explore__swiper.row .ro-explore__item:nth-child(3) {
+      margin-right:0 !important;
+    }
+
+    .ro-explore__swiper.row .ro-explore__item {
+      min-width: calc((100% - 16px * 2) / 3);
+    }
+
+    .ro-explore__swiper {
+      flex-wrap: wrap;
+      row-gap: 16px;
+    }
+  }
+
+  @media (max-width: 1183px) {
+    .ro-explore__title {
+      font-size: 24px;
+      line-height: 28px;
+      padding-top: 40px;
+      padding-bottom: 16px;
+    }
+
+    .ro-explore__list {
+      grid-template-columns: repeat(auto-fit, minmax(296px, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+<seciton id="{{ section.id }}" class="ro-explore-bg">
+  <h2 class="ro-explore__title">{{ section.settings.title }}</h2>
+  <div class="ro-explore-more ro_reset">
+    {% assign blocks_id = section.blocks | map: 'id' | join: ' ' %}
+    <ul class="ro-explore-list swiper exploreSwiper" role="list" aria-label="{{ section.settings.title }}" aria-owns="{{blocks_id}}">
+      <div class="swiper-wrapper ro-explore__swiper {% if section.blocks.size == 1 or section.blocks.size > 3 %} row {% endif %}">
+        {% content_for 'blocks' %}
+      </div>
+    </ul>
+  </div>
+</seciton>
+
+<script type="module">
+  (function () {
+      function setExploreSwiper() {
+        let exploreSwiper = new Swiper('#{{ section.id }} .exploreSwiper', {
+          slidesPerView: 'auto',
+          grabCursor: true,
+          spaceBetween: 16,
+          loop: false,
+          on: {
+            init: function(){
+              checkSwipingAbility($(this));
+            },
+            resize: function(){
+              checkSwipingAbility($(this));
+            },
+          },
+        });
+
+        function checkSwipingAbility(swiper){
+            let scrollWidth = $("#{{ section.id }} .ro-explore__swiper")[0].scrollWidth;
+            let width = $("#{{ section.id }} .exploreSwiper").width();
+            swiper[0].allowTouchMove = scrollWidth > width;
+        }
+      }
+      setExploreSwiper();
+    })();
+</script>
+{% schema %}
+{
+  "name": "探索模块组件",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题"
+    }
+  ],
+  "blocks": [{ "type": "explore-more-card" }],
+  "presets": [
+    {
+      "name": "探索模块组件"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,338 @@
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'pe-talc.css' | asset_url }}">
+<script defer src="{{ 'jquery.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+
+<style>
+  #pe-talc-container {
+    font-family: 'ProximaNova-Regular';
+    background: #f6f6f6;
+    min-height: calc(var(--body-font-size) * 5px);
+  }
+  #pe-talc-container .kv-container {
+    width: 100%;
+    /* min-height: 150px; */
+    height: calc(var(--body-font-size) * 1.5px);
+    background: linear-gradient(360deg, #151516 0%, #3a3a3e 100%);
+    position: relative;
+  }
+  #pe-talc-container .kv-container .kv-img {
+    width: 100%;
+    height: 100%;
+  }
+  #pe-talc-container .kv-container .spu-title {
+    font-family: 'ProximaNova-Semibold';
+    font-size: calc(var(--body-font-size) * 0.32px);
+    color: #000000;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #pe-talc-container .pe-talc-body {
+    width: calc(var(--body-font-size) * 11.36px);
+    margin: auto;
+  }
+  #pe-talc-container .spu-list {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--body-font-size) * 0.1px);
+    padding-top: calc(var(--body-font-size) * 0.4px);
+    padding-bottom: calc(var(--body-font-size) * 0.24px);
+  }
+  #pe-talc-container .spu-list .spu-item {
+    width: calc(var(--body-font-size) * 3.68px);
+    /* min-height: calc(var(--body-font-size) * 4px); */
+    border-radius: calc(var(--body-font-size) * 0.04px);
+    padding: calc(var(--body-font-size) * 0.16px) calc(var(--body-font-size) * 0.16px)
+      calc(var(--body-font-size) * 0.24px);
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    background: #ffffff;
+    transition: box-shadow 0.3s ease;
+  }
+  #pe-talc-container .spu-list .spu-item:hover {
+    box-shadow: 0px 0px 8px 0px #00000026;
+  }
+  #pe-talc-container .spu-item-content {
+    flex: 1;
+    width: 100%;
+  }
+  #pe-talc-container .spu-list .spu-item .spu-item-img {
+    width: 100%;
+    max-width: calc(var(--body-font-size) * 3.36px);
+    height: calc(var(--body-font-size) * 1.52px);
+    text-align: center;
+    margin-bottom: calc(var(--body-font-size) * 0.16px);
+  }
+  #pe-talc-container .spu-list .spu-item .spu-item-img img {
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #pe-talc-container .spu-list .spu-item .spu-item-title {
+    font-family: 'ProximaNova-Semibold';
+    color: #161616;
+    font-size: calc(var(--body-font-size) * 0.18px);
+    margin-bottom: calc(var(--body-font-size) * 0.08px);
+  }
+  #pe-talc-container  .spu-item-desc {
+    margin-bottom: calc(var(--body-font-size) * 0.16px);
+    font-size: calc(var(--body-font-size) * 0.12px);
+    line-height: calc(var(--body-font-size) * 0.16px);
+    color: #6c6d6e;
+  }
+  #pe-talc-container .item-btns {
+    display: flex;
+    align-items: center;
+  }
+  #pe-talc-container .item-btns .item-btn + .item-btn {
+    margin-left: 4px;
+  }
+  #pe-talc-container .item-btns .item-btn {
+    height: calc(var(--body-font-size) * 0.32px);
+    padding: calc(var(--body-font-size) * 0.06px) calc(var(--body-font-size) * 0.16px);
+    border-radius: calc(var(--body-font-size) * 0.24px);
+    background: #161616;
+    font-weight: 500;
+    font-size: calc(var(--body-font-size) * 0.14px);
+    color: #ffffff;
+    justify-self: flex-end;
+    /* transition: background-color 0.2s ease; */
+  }
+  #pe-talc-container .item-btns .item-btn-disabled {
+    color: #494949;
+    background: #e4e4e4;
+  }
+  #pe-talc-container .item-btns .spu-item-learnmore:hover,
+  #pe-talc-container .item-btns .spu-item-buynow:hover {
+    background: #414141;
+  }
+  #pe-talc-container .item-btns .spu-item-buynow:active {
+    background: #000000; 
+  }
+  #pe-talc-container .pe-talc-remask {
+    max-width: calc(var(--body-font-size) * 7.52px);
+    font-size: calc(var(--body-font-size) * 0.12px);
+    line-height: calc(var(--body-font-size) * 0.16px);
+    padding-bottom: calc(var(--body-font-size) * 0.28px);
+    color: #6C6D6E;
+  }
+  #pe-talc-container .pe-talc-remask p + p {
+    margin-top: calc(var(--body-font-size) * 0.08px);
+  }
+</style>
+
+<style>
+  .EQ-MOB {
+    display: none !important;
+  }
+  @media (max-width: 750px)  {
+    .EQ-PC {
+      display: none !important;
+    }
+    .EQ-MOB {
+      display: block !important;
+    }
+    #pe-talc-container .kv-container {
+      height: calc(var(--body-font-size) * 1.4px);
+    }
+    #pe-talc-container .kv-container .spu-title {
+      width: 100vw;
+      text-align: center;
+      font-size: calc(var(--body-font-size) * 0.24px);
+    }
+    #pe-talc-container .pe-talc-body {
+      width: calc(var(--body-font-size) * 3.27px);
+    }
+    #pe-talc-container .spu-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--body-font-size) * 0.16px);
+      padding-top: calc(var(--body-font-size) * 0.24px);
+    }
+    #pe-talc-container .spu-list .spu-item {
+      width: calc(var(--body-font-size) * 3.27px);
+    }
+    #pe-talc-container .spu-list .spu-item .spu-item-img {
+      max-width: calc(var(--body-font-size) * 2.95px);
+    }
+    #pe-talc-container  .spu-item-desc {
+      font-size: calc(var(--body-font-size) * 0.13px);
+    }
+  }
+</style>
+<section id="pe-talc-container">
+  <div class="kv-container">
+    {% if section.settings.title != blank %}
+      <h1 class="spu-title">{{ section.settings.title }}</h1>
+    {% endif %}
+    {% if section.settings.image != blank %}
+      <img class="kv-img EQ-PC" loading="lazy" src="{{ section.settings.image | img_url: 'master' }}" alt="This is a image">
+    {% endif %}
+    {% if section.settings.mob_image != blank %}
+      <img class="kv-img EQ-MOB" loading="lazy" src="{{ section.settings.mob_image | img_url: 'master' }}" alt="This is a image">
+    {% endif %}
+  </div>
+  <div class="pe-talc-body">
+    <div class="spu-list">
+      {% assign spu_list = section.blocks | where: 'type', 'spu_slider' %}
+      {% for spu_item in spu_list %}
+        <div class="spu-item">
+          <div class="spu-item-content">
+            <div class="spu-item-img">
+              <img loading="lazy" src="{{ spu_item.settings.product_image | img_url: 'master' }}" alt="{{ spu_item.settings.title }} image">
+            </div>
+            <h2 class="spu-item-title">{{ spu_item.settings.title }}</h2>
+            <h3 class="spu-item-desc">{{ spu_item.settings.product_desc }}</h3>
+          </div>
+          <div class="item-btns">
+            {% if spu_item.settings.buy_now != blank %}
+              <button class="item-btn spu-item-buynow" product-name="{{ spu_item.settings.spu_key }}" aria-label="Show {{ spu_item.settings.title }} Modal">
+                {{ spu_item.settings.buy_now }}
+              </button>
+            {% endif %}
+            {% if spu_item.settings.learn_more != blank %}
+              <a class="item-btn spu-item-learnmore" href="{{ spu_item.settings.learn_more_link }}" aria-label="Show {{ spu_item.settings.title }} Details">
+                {{ spu_item.settings.learn_more }}
+              </a>
+            {% endif %}
+            {% if spu_item.settings.coming_soon != blank %}
+              <a class="item-btn item-btn-disabled" disabled>{{ spu_item.settings.coming_soon }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% if section.settings.remask != blank %}
+      <h3 class="pe-talc-remask">{{ section.settings.remask }}</h3>
+    {% endif %}
+  </div>
+</section>
+<script>
+  let spuMaps = {};
+  {% assign sku_blocks = section.blocks | where: 'type', 'sku_slider' %}
+  {% for sku in sku_blocks %}
+    (function() {
+      let spuKey = "{{ sku.settings.spu_key }}";
+      let skuItem = {
+        skuName: "{{ sku.settings.title }}",
+        skuImage: "{{ sku.settings.sku_image | img_url: 'master' }}"
+      }
+      if(!spuMaps[spuKey]) {
+        spuMaps[spuKey] = [];
+      }
+      spuMaps[spuKey].push(skuItem)
+    })();
+  {% endfor %}
+  
+  document.addEventListener('DOMContentLoaded', function () {
+    // 设置产品buy now按钮事件
+    const spu_buy_now = document.querySelectorAll('.spu-item-buynow');
+    spu_buy_now.forEach((item) => {
+      item.addEventListener('click', function (event) {
+        const productName = this.getAttribute('product-name');
+        window.peTalcShareData.openChannelModal(spuMaps[productName]);
+      });
+    });
+  });
+</script>
+{% schema %}
+{
+  "name": "pe-talc",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "title"
+    },
+    {
+      "type": "richtext",
+      "id": "remask",
+      "label": "remask"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mob_image",
+      "label": "Mob Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spu_slider",
+      "name": "SPU Slider",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "SPU Name"
+        },
+        {
+          "type": "text",
+          "id": "spu_key",
+          "label": "SPU Key"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "SPU Image"
+        },
+        {
+          "type": "richtext",
+          "id": "product_desc",
+          "label": "SPU Des"
+        },
+        {
+          "type": "text",
+          "id": "buy_now",
+          "label": "Buy Now Text"
+        },
+        {
+          "type": "text",
+          "id": "learn_more",
+          "label": "Learn More Text"
+        },
+        {
+          "type": "url",
+          "id": "learn_more_link",
+          "label": "Learn More Link"
+        },
+        {
+          "type": "text",
+          "id": "coming_soon",
+          "label": "Coming Soon Text"
+        }
+      ]
+    },
+    {
+      "type": "sku_slider",
+      "name": "SKU Slider",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "SKU Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "sku_image",
+          "label": "SKU Image"
+        },
+        {
+          "type": "text",
+          "id": "spu_key",
+          "label": "SPU Key"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

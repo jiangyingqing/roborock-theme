@@ -1,0 +1,475 @@
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+
+<section id="{{ section.id }}" class="ro_banner {{ section.settings.banner_type }}" role="region">
+  <!-- slides -->
+  <ul class="swiper-wrapper" role="list">
+    {% content_for 'blocks' %}
+  </ul>
+
+  <!-- 左右箭头 -->
+  <div class="nav-btns">
+    <button class="ro-btn btn-prev">{{ 'ro_chevron_left.svg' | inline_asset_content }}</button>
+    <button class="ro-btn btn-next">{{ 'ro_chevron_right.svg' | inline_asset_content }}</button>
+  </div>
+
+  <!-- 分页 -->
+  <div class="swiper-pagination flat"></div>
+</section>
+
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script
+  type="module"
+>
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  (function() {
+    const bannerType = '{{ section.settings.banner_type }}';
+
+    // 有主banner时，需将导航栏设置为透明背景
+    if (bannerType === 'main') {
+      document.querySelector('.ro-site-navbar')?.classList.add('transparent');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const root = document.getElementById('{{ section.id }}');
+      const defaultSwiperInterval = '{{ section.settings.interval }}s';
+      const slides = root.querySelectorAll('.slide');
+      const pagination = root.querySelector('.swiper-pagination');
+      const now = new Date();
+  
+      // 幻灯片预处理
+      slides.forEach(slide => {
+        const { startTime, endTime, mobVideoDuration, pcVideoDuration } = slide.dataset;
+  
+        // 过滤掉过期的幻灯片
+        if (startTime && new Date(startTime) > now || endTime && new Date(endTime) < now) {
+          slide.remove();
+          return;
+        }
+  
+        // 包含视频的slide根据视频时长设置slide播放时长
+        if (isPc()) {
+          if (pcVideoDuration) {
+            slide.dataset.swiperAutoplay = pcVideoDuration;
+          }
+        } else {
+          // 注：移动端、pad端使用同一设置
+          if (mobVideoDuration) {
+            slide.dataset.swiperAutoplay = mobVideoDuration;
+          }
+        }
+      });
+  
+      const swiper = new Swiper(root, {
+        init: false,
+        rewind: true,
+        effect: 'fade',
+        {% if section.settings.autoplay %}
+        autoplay: {
+          delay: {{ section.settings.interval | times: 1000 }},
+          pauseOnMouseEnter: true,
+          disableOnInteraction: false,
+        },
+        {% endif %}
+        a11y: {
+          containerMessage: bannerType === 'main' ? '{{ "banner.main_banner_name" | t }}' : '{{ "banner.secondary_banner_name" | t }}',
+          containerRoleDescriptionMessage: '{{ "banner.carousel" | t }}',
+          itemRoleDescriptionMessage: '{{ "banner.slide" | t }}',
+          prevSlideMessage: '{{ "banner.prev_slide" | t }}',
+          nextSlideMessage: '{{ "banner.next_slide" | t }}',
+          firstSlideMessage: '{{ "banner.first_slide" | t }}',
+          lastSlideMessage: '{{ "banner.last_slide" | t }}',
+          paginationBulletMessage: '{{ "banner.pagination_bullet" | t }}',
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true
+        },
+        navigation: {
+          prevEl: '.btn-prev',
+          nextEl: '.btn-next',
+        },
+      });
+  
+      swiper.on('beforeTransitionStart', pauseVideo);
+
+      swiper.on('slideChangeTransitionStart', () => {
+        syncSlideTheme();
+        resetVideo();
+      });
+
+      swiper.on('slideChangeTransitionEnd', playVideo);
+
+      swiper.on('init', () => {
+        syncSlideTheme();
+        playVideo();
+      });
+
+      swiper.init();
+
+      function syncSlideTheme() {
+        const slide = swiper.slides[swiper.activeIndex];
+        const isDark = slide.classList.contains('dark');
+
+        pagination.classList.toggle('dark', isDark)
+
+        // 有主banner时，导航栏也需要根据当前slide风格切换
+        if (bannerType === 'main') {
+          document.body.style.setProperty('--navbar-text-color', isDark ? 'var(--main-color)' : '#fff');
+          document.body.style.setProperty('--navbar-logo-color', isDark ? 'var(--second-color)' : '#fff');
+        }
+      }
+
+      function resetVideo() {
+        const slide = swiper.slides[swiper.activeIndex]
+        const video = getCurrentSlideVideo()
+        const swiperInterval = video ? `${slide.dataset.swiperAutoplay}ms` : defaultSwiperInterval; 
+
+        root.style.setProperty('--swiper-interval', swiperInterval);
+      }
+  
+      function pauseVideo() {
+        const video = getCurrentSlideVideo();
+
+        if (video) {
+          video.pause();
+          video.currentTime = 0; // 重置视频播放位置
+        }
+      }
+  
+      function playVideo() {
+        const video = getCurrentSlideVideo();
+
+        if (video) {
+          video.play();
+        }
+      }
+  
+      function getCurrentSlideVideo() {
+        const { slides, activeIndex } = swiper;
+        const slide = slides[activeIndex];
+
+        lazyLoadVideo(slide);
+        // 提前加载下一个
+        lazyLoadVideo(slides[activeIndex + 1])
+
+        return slide.querySelector('video');
+      }
+
+      function lazyLoadVideo(slide) {
+        if (!slide || slide.dataset.rendered) return;
+
+        const template = slide.querySelector(isPc() ? '.pc-video' : '.mob-video');
+
+        // 懒加载机制，从template中创建video标签
+        if (template) {
+          const video = template.content.cloneNode(true).firstElementChild;
+
+          // chrome bugfix：封面图url中没有指定协议时，无法展示
+          if (video.poster && video.poster.startsWith('//')) {
+            video.setAttribute('poster', location.protocol + video.poster)
+          }
+
+          slide.prepend(video);
+        }
+
+        slide.dataset.rendered = true;
+      }
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .ro_banner {
+    --banner-height: 690;
+    /* slide中内容top定位 */
+    --slide-overlay-top: 50%;
+    /* 遮罩阴影角度 */
+    --bg-gradient-angle: 270deg;
+
+    --timer-margin-top: 16px;
+    --btns-margin-top: 24px;
+
+    /* tag 样式 */
+    --tag-font-size: 16px;
+    --tag-line-height: 20px;
+
+    position: relative;
+    width: 100%;
+    height: calc(var(--banner-height) * 1px);
+    overflow: hidden;
+  }
+
+  /* 屏幕宽度1920以上时，改为保持宽高比，高度自适应 */
+  /* @media (min-width: 1920px) {
+    .ro_banner {
+      aspect-ratio: 1920 / var(--banner-height);
+      height: auto;
+    }
+  } */
+
+  /* 屏幕宽度 900-1183 时，改为保持宽高比，高度自适应 */
+  @media (min-width: 900px) and (max-width: 1183px) {
+    .ro_banner {
+      aspect-ratio: 900 / var(--banner-height);
+      height: auto;
+    }
+  }
+
+  .ro_banner.main {
+    --banner-height: 690;
+
+    /* title 样式 */
+    --title-font-size: 48px;
+    --title-line-height: 52px;
+
+    /* desc 样式 */
+    --desc-font-size: 24px;
+    --desc-line-height: 28px;
+
+    --btns-margin-top: 32px;
+
+    /* 向上移动导航栏高度的距离，以实现导航栏压盖效果 */
+    margin-top: calc(var(--navbar-height) * -1);
+  }
+
+  .ro_banner.sub {
+    --banner-height: 480;
+
+    /* title 样式 */
+    --title-font-size: 40px;
+    --title-line-height: 44px;
+
+    /* desc 样式 */
+    --desc-font-size: 20px;
+    --desc-line-height: 24px;
+
+    margin-top: 8px;
+  }
+
+  /* 重置ul元素默认样式，否则swiper计算slide的透明度有问题 */
+  .ro_banner .swiper-wrapper {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 
+   * 上下渐变背景(注：需放在slide元素中，否则会遮挡内容)
+   */
+  .ro_banner .slide.dark {
+    /* 文字颜色为深色时，使用浅色渐变背景 */
+    --bg-color: 255, 255, 255;
+  }
+  .ro_banner .slide.white {
+    /* 文字颜色为浅色时，使用深色渐变背景 */
+    --bg-color: 0, 0, 0;
+  }
+
+  .ro_banner.main .slide::before,
+  .ro_banner .slide.video::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 100%;
+    opacity: 0.3;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* 只有主banner需要顶部阴影 */
+  .ro_banner.main .slide::before {
+    height: 180px;
+    background: linear-gradient(
+      180deg,
+      rgba(var(--bg-color), 0.56) 0%,
+      rgba(var(--bg-color), 0.56) 6.67%,
+      rgba(var(--bg-color), 0.54) 13.33%,
+      rgba(var(--bg-color), 0.51) 20%,
+      rgba(var(--bg-color), 0.48) 26.67%,
+      rgba(var(--bg-color), 0.43) 33.33%,
+      rgba(var(--bg-color), 0.37) 40%,
+      rgba(var(--bg-color), 0.31) 46.67%,
+      rgba(var(--bg-color), 0.25) 53.33%,
+      rgba(var(--bg-color), 0.18) 60%,
+      rgba(var(--bg-color), 0.13) 66.67%,
+      rgba(var(--bg-color), 0.08) 73.33%,
+      rgba(var(--bg-color), 0.05) 80%,
+      rgba(var(--bg-color), 0.02) 86.67%,
+      rgba(var(--bg-color), 0) 93.33%,
+      rgba(var(--bg-color), 0) 100%
+    );
+  }
+
+  .ro_banner .slide.video::after {
+    height: 100%;
+    background: linear-gradient(
+      var(--bg-gradient-angle),
+      rgba(var(--bg-color), 0) 0%,
+      rgba(var(--bg-color), 0) 6.67%,
+      rgba(var(--bg-color), 0.02) 13.33%,
+      rgba(var(--bg-color), 0.05) 20%,
+      rgba(var(--bg-color), 0.08) 26.67%,
+      rgba(var(--bg-color), 0.13) 33.33%,
+      rgba(var(--bg-color), 0.18) 40%,
+      rgba(var(--bg-color), 0.25) 46.67%,
+      rgba(var(--bg-color), 0.31) 53.33%,
+      rgba(var(--bg-color), 0.37) 60%,
+      rgba(var(--bg-color), 0.43) 66.67%,
+      rgba(var(--bg-color), 0.48) 73.33%,
+      rgba(var(--bg-color), 0.51) 80%,
+      rgba(var(--bg-color), 0.54) 86.67%,
+      rgba(var(--bg-color), 0.56) 93.33%,
+      rgba(var(--bg-color), 0.56) 100%
+    );
+  }
+
+  /* 分页指示器定位 */
+  .ro_banner .swiper-pagination {
+    position: absolute !important;
+    left: var(--inner-margin-x) !important;
+    bottom: 40px !important;
+    width: auto !important;
+    z-index: 10;
+  }
+
+  .ro_banner .nav-btns {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: var(--outer-margin-x);
+    right: var(--outer-margin-x);
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+
+  .ro_banner:hover .nav-btns {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .ro_banner .nav-btns button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    padding: 8px 0;
+    cursor: pointer;
+    color: #fff;
+    background: rgba(22, 22, 22, 0.3);
+  }
+
+  .ro_banner .nav-btns button:hover {
+    background: rgba(22, 22, 22, 0.4);
+  }
+
+  /* 移动\pad端适配 */
+  @media (max-width: 1183px) {
+    .ro_banner {
+      /* tag 样式 */
+      --tag-font-size: 14px;
+      --tag-line-height: 20px;
+
+      --timer-margin-top: 8px;
+    }
+
+    .ro_banner.main {
+      --banner-height: 600;
+      /* 移动端下主banner需要留出导航栏位置 */
+      --slide-overlay-top: calc(var(--navbar-height) + 24px);
+      /* 遮罩阴影角度 */
+      --bg-gradient-angle: 180deg;
+
+      /* title 样式 */
+      --title-font-size: 32px;
+      --title-line-height: 36px;
+
+      /* desc 样式 */
+      --desc-font-size: 16px;
+      --desc-line-height: 20px;
+
+      --btns-margin-top: 24px;
+    }
+
+    .ro_banner.sub {
+      --banner-height: 460;
+
+      --slide-overlay-top: 24px;
+
+      /* title 样式 */
+      --title-font-size: 24px;
+      --title-line-height: 28px;
+
+      /* desc 样式 */
+      --desc-font-size: 14px;
+      --desc-line-height: 20px;
+    }
+
+    /* 移动端上渐变背景 */
+    .ro_banner.main .slide::before {
+      height: 280px;
+    }
+
+    /* 内容处于底部时，顶部阴影缩小 */
+    .ro_banner.main .slide.layout-end::before {
+      height: 100px;
+    }
+
+    /* 分页器底部居中定位 */
+    .ro_banner .swiper-pagination {
+      right: var(--inner-margin-x);
+      bottom: 14px !important;
+      text-align: center;
+    }
+
+    /* 不展示左右箭头 */
+    .ro_banner .nav-btns {
+      display: none !important;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Banner",
+  "settings": [
+    {
+      "type": "select",
+      "id": "banner_type",
+      "label": "类型",
+      "default": "main",
+      "options": [
+        {
+          "value": "main",
+          "label": "主Banner"
+        },
+        {
+          "value": "sub",
+          "label": "营销Banner"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "是否自动播放",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "interval",
+      "label": "自动播放间隔(秒)",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_banner-slide"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,290 @@
+{% comment %} <script src="//js.maxmind.com/js/apis/geoip2/v2.1/geoip2.js"></script> {% endcomment %}
+<script src="{{ 'axios-1.2.6.min.js' | asset_url }}"></script>
+
+<style>
+  #{{ section.id }} {
+    display: none;
+  }
+  #{{ section.id }} ul, #{{ section.id }} li{
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  #{{ section.id }} .location-country{
+    width: 100%;
+    height: 72px;
+    background-color: #F6F6F6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #{{ section.id }} .location-content {
+    width: var(--outer-content-width);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: proxima-nova;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.1;
+    color: #161616;
+  }
+  #{{ section.id }} .select-text{
+    
+  }
+  #{{ section.id }} .flex1{
+    min-width: 32px;
+    flex: 1;
+  }
+  #{{ section.id }} .select-country{
+    width: 350px;
+    position: relative;
+    height: 40px;
+    border-radius: 4px;
+    background: #FFFFFF;
+    border: 1px solid #E1E1E1;
+    cursor: pointer;
+  }
+  #{{ section.id }} .select-value{
+    width: 100%;
+    height: 100%;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #{{ section.id }} .drop-down {
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+  }
+  #{{ section.id }} .select-country.open .drop-down {
+    transform: rotate(180deg);
+  }
+  #{{ section.id }} .select-country .country-list{
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 45px;
+    z-index: 100;
+    background: #FFFFFF;
+    border-radius: 4px;
+    /* display: none; */
+    max-height: 0;
+    overflow-y: auto;
+    transition: all 0.25s ease-out;
+  }
+  #{{ section.id }} .select-country.open .country-list {
+    max-height: 300px;
+    border: 1px solid #E1E1E1;
+    padding: 10px 0;
+  }
+  #{{ section.id }} .select-country .country-list li{
+    width: 100%;
+    height: 30px;
+    line-height: 30px;
+    padding: 0 16px;
+    cursor: pointer;
+  }
+  #{{ section.id }} .select-country .country-list li:hover{
+    background: #f5f7fa;
+  }
+  #{{ section.id }} .jump-btn{
+    height: 38px;
+    padding: 9px 24px;
+    background: #161616;
+    color: #FFFFFF;
+    margin: 0 32px;
+    border-radius: 50px;
+    line-height: 20px;
+    cursor: pointer;
+  }
+  #{{ section.id }} .close{
+    cursor: pointer;
+  }
+</style>
+<div id="{{ section.id }}">
+  <div class="location-country">
+    <div class="location-content">
+      <div class="select-text">Choose another country or region to see content specific to your location and shop online.</div>
+      <div class="flex1"></div>
+      <div class="select-country" id="countrySelector">
+        <div class="select-value" id="selectedValue">
+          <span class="text">Hongkong</span>
+          <svg class="drop-down" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M8.4 10.8L12 14.4L15.6 10.8" stroke="#161616" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <ul class="country-list">
+          <li data-prefix="us">English </li>
+          <li data-prefix="fr">France </li>
+          <li data-prefix="de">Germany </li>
+        </ul>
+      </div>
+      <div class="jump-btn">Continue</div>
+      <div class="close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.75781 16.2426L16.2431 7.75733M16.2431 16.2426L7.75781 7.75732" stroke="#161616" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="square" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function positioningCountry() {
+  // try {
+  //   window.geoip2.country(function (t) {
+  //     const n = t.country.iso_code && t.country.iso_code.toLowerCase();
+  //     console.log('geoip2', t);
+  //   });
+  // } catch (t) {
+  //   console.warn('geoip2 faile');
+  // }
+  
+  // localStorage
+  function drawSetLocal(name, value, days = 1) {
+    const expires = Date.now() + days * 60 * 1000; // 测试上线改为1天
+    const data = {
+      value,
+      expires
+    };
+    localStorage.setItem(name, JSON.stringify(data));
+  };
+  
+  function drawGetLocal(name) {
+    const item = localStorage.getItem(name);
+    if (!item) return null;
+    try {
+      const data = JSON.parse(item);
+      if (Date.now() > data.expires) {
+        localStorage.removeItem(name); // 过期后删除
+        return null;
+      }
+      return data.value;
+    } catch (e) {
+      // 数据异常，清除
+      localStorage.removeItem(name);
+      return null;
+    }
+  };
+
+  let isWhitelist = 0;
+  let mygeoip2 = {
+    "countryCode": "",
+    "countryName": "",
+    "isWhitelist": 0
+  };
+  // 代理 香港
+  // {
+  //   "ip_address": "103.151.172.96",
+  //   "network": "103.151.172.0/24"
+  // }
+  // 本机
+  // {
+  //   "ip_address": "111.202.143.41",
+  //   "network": "111.192.0.0/12"
+  // }
+
+  // let baseUrl = 'https://shopify.roborock.com'; //正式
+  // let baseUrl = 'https://s-api-eu.roborock.com'; //正式
+  // let baseUrl = 'https://dev-api-eu.roborock.com'; //测试
+  axios({
+    url: 'https://shopify.roborock.com/api/common/ip/query',
+    method: 'GET',
+  }).then(res => {
+    mygeoip2 = res.data.data;
+    isWhitelist = res.data.data.isWhitelist;
+    nextHandle();
+  }, err =>{
+    console.log('err', err)
+  });
+  
+  async function nextHandle() {
+
+    // console.log('-----------', mygeoip2.countryCode);
+    if(mygeoip2.countryCode === 'CN' && !isWhitelist){ // 判断为国内访问
+      // 判断app 逻辑有问题
+      // let isapp = null;
+      // try{
+      //   isapp = await getUserInfo();
+      //   console.log('nei isapp', isapp);
+      // } catch (err) {
+      //   console.log('waii', err);
+      //   isapp = false;
+      // }
+      // if(isapp){
+      //   return;
+      // };
+      window.location.replace('//www.roborock.com');
+      return;
+    }
+
+    const COOKIE_KEY = 'switchingCountry';
+    const secId = document.getElementById('{{ section.id }}');
+    const selector = secId.querySelector('#countrySelector');
+    const valueBox = selector.querySelector('.select-value');
+    const textEl = valueBox.querySelector('.text');
+    const listItems = selector.querySelectorAll('.country-list li');
+    const close = secId.querySelector('.close');
+    const jumpBtn = secId.querySelector('.jump-btn');
+
+    // 当前国家
+    const currentCountry = '{{ request.locale.iso_code }}';
+    let jumpDomain = listItems[0].dataset.prefix;
+    if(currentCountry != mygeoip2.countryCode.toLowerCase()){
+      // 不相同显示选择栏
+      const isShowModule = drawGetLocal(COOKIE_KEY);
+      if(!isShowModule){
+        // 国家选择框暂不上线;
+        // secId.style.display = 'block';
+      }
+    };
+
+    close.addEventListener('click', () => {
+      secId.style.display = 'none';
+      // 设置本地储蓄
+      drawSetLocal(COOKIE_KEY, 'true', 1); // 设置1天有效
+    });
+  
+
+    // 展开/收起下拉框
+    valueBox.addEventListener('click', () => {
+      selector.classList.toggle('open');
+    });
+
+    // 点击选项
+    listItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation(); // 防止冒泡导致 toggle
+        console.log('选择', item.textContent, item.dataset.prefix);
+        jumpDomain = item.dataset.prefix;
+        textEl.textContent = item.textContent;
+        selector.classList.remove('open');
+      });
+    });
+
+    // 点击外部关闭
+    document.addEventListener('click', (e) => {
+      if (!selector.contains(e.target)) {
+        selector.classList.remove('open');
+      }
+    });
+    // 点击跳转
+    jumpBtn.addEventListener('click', (e) => {
+      if (jumpDomain) {
+        window.location.href = `https://${jumpDomain}.roborock.com/`;
+      } else {
+        console.error('跳转失败');
+      }
+    });
+
+  };
+};
+positioningCountry();
+</script>
+
+{% schema %}
+  {
+    "name": "Location country",
+    "settings": []
+  }
+{% endschema %}

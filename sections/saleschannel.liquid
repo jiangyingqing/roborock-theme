@@ -1,0 +1,359 @@
+<!-- 每个产品的销售渠道按钮弹窗模块 -->
+<!-- <link rel="stylesheet" href="{{ 'saleschannel-index.css' | asset_url }}"> -->
+<style>
+  @media (min-width: 752px) {
+    #sales-channel-modal-of-roborock-s7-maxv .modal-dialog{
+      max-width: 700px;
+    }
+    .modal-dialog{
+      max-width: 600px;
+    }
+    .youm-flex{
+      flex-basis: 160px;
+    }
+  }
+  @media (max-width: 752px) {
+    .youm-size{
+      font-size: 14px;
+    }
+  }
+  #sales-channel-modal-of-roborock-s7-maxv .modal-dialog .modal-body ul li{
+    cursor: pointer;
+  }
+  #sales-channel-modal-of-roborock-s7-maxv .modal-dialog .modal-body ul li .tab-btn.active{
+    color: #eb0029;
+  }
+  #sales-channel-modal-of-roborock-s6 .modal-dialog .modal-body ul li{
+    cursor: pointer;
+  }
+  #sales-channel-modal-of-roborock-s6 .modal-dialog .modal-body ul li .tab-btn.active{
+    color: #eb0029;
+  }
+  .modal .modal-dialog .modal-body ul li{
+    cursor: pointer;
+  }
+  .modal .modal-dialog .modal-body ul li .tab-btn.active{
+    color: #eb0029;
+  }
+  #sales-channel-modal-of-roborock-s7-maxv .modal-dialog .modal-body .position-flex-center{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #sales-channel-modal-of-roborock-s7-maxv .modal-dialog .modal-body .tab-content .img-fluid{
+    max-width: 140px
+  }
+</style>
+<section>
+  <!-- Modal -->
+
+  <!-- {%- assign s7MaxvUltra = false -%}
+  {%- assign s7MaxvPlus = false -%}
+  {%- assign s7Maxv = false -%}
+  {%- assign EmptyWash = false -%}
+  {% for link in linklists.sales-channel.links %}
+    {%- assign linktitle = link.title | replace: ' ' , '-' | downcase -%}
+    {% if linktitle == 'roborock-s7-maxv-ultra' %}
+      {%- assign s7MaxvUltra = linktitle -%}
+    {% elsif linktitle == 'roborock-s7-maxv-plus' %}
+      {%- assign s7MaxvPlus = linktitle -%}
+    {% elsif linktitle == 'roborock-s7-maxv' %}
+      {%- assign s7Maxv = linktitle -%}
+    {% elsif linktitle == 'empty-wash-fill-dock' and link.links[0] %}
+      {%- assign EmptyWash = linktitle -%}
+    {% endif %}
+  {% endfor %}
+  {% if page.handle == s7Maxv or page.url == section.settings.pageQuiz %}
+    <div class="modal fade" id="sales-channel-modal-of-{{ s7Maxv }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+         aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered mx-7 mx-sm-auto pb-5 pb-sm-0" role="document">
+        <div class="modal-content border-0">
+          <button type="button" class="close-m close border border-white rounded-circle position-absolute d-none"
+                  data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <div class="modal-header justify-content-end{% if page.url == section.settings.pageQuiz %} border-bottom border-secondary py-3{% else %} border-0 p-3 d-none d-sm-flex{% endif %} position-relative">
+            <p class="modal-title h6 w-100 text-center" style="font-family: ProximaNova-Semibold;" id="exampleModalCenterTitle">{{ 's6series.where' | t }}</p>
+            <button type="button" class="close position-absolute m-0{% if page.url == section.settings.pageQuiz %} d-none d-sm-block{% endif %}" style="top: 0;right: 0;" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body d-flex no-gutters flex-column flex-sm-row justify-content-between p-0">
+            {% if page.url != section.settings.pageQuiz %}
+              <ul class="col-12 col-sm-3 nav border-right border-secondary rounded-top overflow-hidden row{% if shop.locale == 'en-CA' %} justify-content-center{% endif %} no-gutters my-sm-2" id="pills-tab" role="tablist">
+                {% if s7Maxv %}
+                <li class="col-6 col-sm-12 align-self-center">
+                  <div class="tab-btn h6 text-center py-3 {% if s7Maxv %}active{% else %}{% endif %}" id="{{ s7Maxv }}-tab" data-toggle="tab" href="#{{ s7Maxv }}" role="tab" {% if s7Maxv %}{% else %}style="pointer-events: none;"{% endif %}
+                       aria-controls="{{ s7Maxv }}" aria-selected="{% if s7Maxv %}true{% else %}false{% endif %}">{{ 's7maxvseries.s7maxv' | t }}</div>
+                </li>
+                {% endif %}
+                {% if s7MaxvPlus %}
+                <li class="col-6 col-sm-12 align-self-center">
+                  <div class="tab-btn h6 text-center py-3 {% if s7MaxvPlus and s7Maxv==false %}active{% else %}{% endif %}" id="{{ s7MaxvPlus }}-tab" data-toggle="tab" href="#{{ s7MaxvPlus }}" role="tab" {% if s7MaxvPlus %}{% else %}style="pointer-events: none;"{% endif %}
+                       aria-controls="{{ s7MaxvPlus }}" aria-selected="{% if s7MaxvPlus %}true{% else %}false{% endif %}">{{ 's7maxvseries.s7maxvplus' | t }}</div>
+                </li>
+                {% endif %}
+                {% if s7MaxvUltra %}
+                <li class="col-6 col-sm-12 align-self-center">
+                  <div class="tab-btn h6 text-center py-3 {% if s7MaxvUltra and s7Maxv==false and s7MaxvPlus==false %}active{% endif %}" id="{{ s7MaxvUltra }}-tab" data-toggle="tab" href="#{{ s7MaxvUltra }}" {% if s7MaxvUltra %}{% else %}style="pointer-events: none;"{% endif %}
+                       role="tab" aria-controls="{{ s7MaxvUltra }}" aria-selected="{% if s7MaxvUltra %}true{% else %}false{% endif %}">{{ 's7maxvseries.s7maxvultra' | t }}</div>
+                </li>
+                {% endif %}
+                {% if EmptyWash %}
+                <li class="col-6 col-sm-12 align-self-center">
+                  <div class="tab-btn h6 text-center py-3 {% if EmptyWash and s7MaxvUltra==false and s7MaxvPlus==false and s7Maxv==false%}active{% else %}{% endif %}" id="{{ EmptyWash }}-tab" data-toggle="tab" href="#{{ EmptyWash }}" role="tab" {% if EmptyWash %}{% else %}style="pointer-events: none;"{% endif %}
+                       aria-controls="{{ EmptyWash }}" aria-selected="{% if EmptyWash %}true{% else %}false{% endif %}">{{ 's7maxvseries.EmptyWash' | t }}</div>
+                </li>
+                {% endif %}
+              </ul>
+            {% endif %}
+            <div class="col-12{% if page.url != section.settings.pageQuiz %} col-sm-9{% endif %} tab-content px-3 px-sm-0 position-flex-center" id="pills-tabContent">
+              {%- assign count = 0 -%}
+              {% for link in linklists.sales-channel.links %}
+                {%- comment -%}Navigation里Product Url配置和页面Url一致时渲染弹窗{%- endcomment -%}
+                {%- assign curlinkurl = link.url | split: '/' | last -%}
+                {% if curlinkurl == s7Maxv or link.title == 'Empty Wash Fill Dock' %}
+                  {%- assign count = count | plus: 1 -%}
+                  {%- assign curlinktitle = link.title | replace: ' ' , '-' | downcase -%}
+                  <div class="tab-pane fade {% if count == 1 %}show active{% else %}{% endif %}" id="{{ curlinktitle }}" role="tabpanel" aria-labelledby="{{ curlinktitle }}-tab">
+                    <div class="row justify-content-around align-items-center py-3">
+                      {% for channel in link.links %}
+                        {% for block in section.blocks %}
+                          {%- comment -%}navigation里Sales Channel配置和Block配置一致时渲染Logo{%- endcomment -%}
+                          {%- assign channeltitle = channel.title | replace: ' ' , '-' | downcase -%}
+                          {%- assign curtitle = block.settings.title | replace: ' ' , '-' | downcase -%}
+                          {% if channeltitle == curtitle %}
+                            <div class="col-10 col-sm-4 p-3 position-flex-center">
+                              <a class="{% if page.url == section.settings.pageQuiz %}quiz-{% endif %}{{ curlinktitle }}-{% if channeltitle == 'roborock' %}ecommerce-link{% else %}purchase-channel-link{% endif %}" href="{{ channel.url }}" target="_blank" rel="nofollow" role="link">
+                                <picture aria-label="This is a image">
+                                  <img  class="img-fluid lazyload" src="{{ block.settings.image | img_url: 'master' }}" alt="This is a image">
+                                </picture>
+                              </a>
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+                      {% endfor %}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %} -->
+
+    <div class="modal fade" id="sales-channel-modal-of-{{ page.handle }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+         aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered mx-7 mx-sm-auto pb-5 pb-sm-0" role="document">
+        <div class="modal-content border-0">
+          <button type="button" class="close-m close border border-white rounded-circle position-absolute d-none"
+                  data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <div class="modal-header justify-content-end{% if page.url == section.settings.pageQuiz %} border-bottom border-secondary py-3{% else %} border-0 p-3 d-none d-sm-flex{% endif %} position-relative">
+            <p class="modal-title h6 w-100 text-center" style="font-family: ProximaNova-Semibold;" id="exampleModalCenterTitle">{{ 's6series.where' | t }}</p>
+            <button type="button" class="close position-absolute m-0{% if page.url == section.settings.pageQuiz %} d-none d-sm-block{% endif %}" style="top: 0;right: 0;" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body d-flex no-gutters flex-column flex-sm-row justify-content-between p-0">
+              <ul class="col-12 nav border-right border-secondary rounded-top overflow-hidden row{% if shop.locale == 'en-CA' %} justify-content-center{% endif %} no-gutters my-sm-2 youm-flex" id="pills-tab" role="tablist">
+                {%- assign countt = 0 -%}
+                {% for link in linklists.sales-channel.links %}
+                  {%- assign curlinkurl = link.url | split: '/' | last -%}
+                  {%- assign pagelinkurl = page.url | split: '/' | last -%}
+                    {% if curlinkurl == pagelinkurl %}
+                      {%- assign custitle = link.title | replace: ' ' , '-' | replace: '+' , 'plus' | replace: '&' , '-' | replace: '/' , '-' | downcase -%}
+                      {%- assign countt = countt | plus: 1 -%}
+                      <li class="col-6 col-sm-12 align-self-center">
+                        <div class="tab-btn h6 text-center py-3 px-1 youm-size {% if countt==1 %}active{% else %}{% endif %}" id="{{ custitle }}-tab" data-toggle="tab" href="#{{ custitle }}" role="tab" {% if custitle %}{% else %}style="pointer-events: none;"{% endif %}
+                            aria-controls="{{ custitle }}" aria-selected="{% if countt==1 %}true{% else %}false{% endif %}">
+                          {%- comment -%} 定义需要匹配的 动态关键词 和 精确标题 {%- endcomment -%}
+                          {% assign contains_terms = 'Qrevo,Flexi,F25,Q7,Q10,H60' | split: ',' %}
+                          {% assign exact_titles = 'Roborock S8 Pro,Roborock S8 Pro+,Roborock Q8 Max Pro,Roborock Q8 Max Pro+,Roborock Q8,Roborock Q8+' | split: ',' %}
+                          {%- comment -%} 检查是否包含动态关键词 {%- endcomment -%}
+                          {% assign contains_match = false %}
+                          {% for term in contains_terms %}
+                            {% if link.title contains term %}
+                              {% assign contains_match = true %}
+                              {% break %} {%- comment -%} 发现匹配后立即终止循环 {%- endcomment -%}
+                            {% endif %}
+                          {% endfor %}
+                          {%- comment -%} 匹配成功显示roborock，否则去除roborock {%- endcomment -%}
+                          {% if contains_match or exact_titles contains link.title %}
+                            {{ link.title }}
+                          {% else %}
+                            {{ link.title | replace: 'Roborock ', '' }}
+                          {% endif %}
+                        </div>
+                      </li>
+                    {% endif %}
+                {% endfor %}
+              </ul>
+
+              <div class="col-12{% if page.url != section.settings.pageQuiz %} {% endif %}  tab-content px-3 px-sm-0 position-flex-center" style="flex: 1;" id="pills-tabContent">
+                {%- assign count = 0 -%}
+                <style>
+                   @media (min-width:751px) {
+                    .containerbox.multi-line {
+                        justify-content: flex-start !important; /* Left align when multiple lines */
+                    }
+                 }
+                </style>
+                {% for link in linklists.sales-channel.links %}
+                  {%- comment -%}Navigation里Product Url配置和页面Url一致时渲染弹窗{%- endcomment -%}
+                  {%- assign curlinkurl = link.url | split: '/' | last -%}
+                  {%- assign pagelinkurl = page.url | split: '/' | last -%}
+                  {% if curlinkurl == pagelinkurl %}
+                    {%- assign count = count | plus: 1 -%}
+                    {%- assign curlinktitle = link.title | replace: ' ' , '-' | replace: '+' , 'plus' | replace: '&' , '-' | replace: '/' , '-' | downcase -%}
+                    <div class="tab-pane fade {% if count == 1 %}show active{% else %}{% endif %}" id="{{ curlinktitle }}" role="tabpanel" aria-labelledby="{{ curlinktitle }}-tab">
+                      <div class="row justify-content-around align-items-center py-3 containerbox {% if link.links.size > 3 %} multi-line {% endif %}">
+                        {% for channel in link.links %}
+                          {% for block in section.blocks %}
+                            {%- comment -%}navigation里Sales Channel配置和Block配置一致时渲染Logo{%- endcomment -%}
+                            {%- assign channeltitle = channel.title | replace: ' ' , '-' | downcase -%}
+                            {%- assign curtitle = block.settings.title | replace: ' ' , '-' | downcase -%}
+                            {% if channeltitle == curtitle %}
+                              <div class="col-10 col-sm-4 p-3 position-flex-center">
+                                <a class="{% if page.url == section.settings.pageQuiz %}quiz-{% endif %}{{ curlinktitle }}-{% if channeltitle == 'roborock' %}ecommerce-link{% else %}purchase-channel-link{% endif %}" href="{{ channel.url }}" target="_blank" rel="nofollow" role="link">
+                                  <picture aria-label="This is a image">
+                                    <img  class="img-fluid lazyload" src="{{ block.settings.image | img_url: 'master' }}" alt="This is a image">
+                                  </picture>
+                                </a>
+                              </div>
+                            {% endif %}
+                          {% endfor %}
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  <!-- {% for link in linklists.sales-channel.links %}
+    {%- assign linktitle = link.title | replace: ' ' , '-' | downcase -%}
+    {% if linktitle != s6pure and linktitle != s6 and linktitle != s7Maxv and linktitle != s7MaxvPlus and linktitle != s7MaxvUltra and linktitle != EmptyWash %}
+      {% if link.url == page.url or page.url == section.settings.pageQuiz %}
+
+      <div class="modal fade" id="sales-channel-modal-of-{{ linktitle }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+      aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered mx-7 mx-sm-auto" role="document">
+          <div class="modal-content border-0 px-3">
+            <div class="modal-header justify-content-end border-bottom border-secondary py-3 px-4 position-relative">
+              <p class="modal-title h6 w-100 text-center" style="font-family: ProximaNova-Semibold;" id="exampleModalCenterTitle">{{ 's6series.where' | t }}</p>
+              <button type="button" class="close position-absolute m-0" style="top: 0;right: 0;" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body d-flex no-gutters flex-column flex-sm-row justify-content-between p-0">
+              <div class="col-12 tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" role="tabpanel">
+                  <div class="row justify-content-around align-items-center py-3">
+                    {% for channel in link.links %}
+                      {% for block in section.blocks %}
+                        {%- comment -%}navigation里Sales Channel配置和Block配置一致时渲染Logo{%- endcomment -%}
+                        {%- assign channeltitle = channel.title | replace: ' ' , '-' | downcase -%}
+                        {%- assign curtitle = block.settings.title | replace: ' ' , '-' | downcase -%}
+                        {% if channeltitle == curtitle %}
+                        <div class="col-10 col-sm-4 p-3">
+                          <a class="{% if page.url == section.settings.pageQuiz %}quiz-{% endif %}{{ linktitle }}-{% if channeltitle == 'roborock' %}ecommerce-link{% else %}purchase-channel-link{% endif %}" href="{{ channel.url }}" target="_blank" rel="nofollow" role="link">
+                            <picture aria-label="This is a image">
+                              <img  class="img-fluid lazyload" src="{{ block.settings.image | img_url: 'master' }}" alt="This is a image">
+                            </picture>
+
+                            {%- comment -%}{%- endcomment -%}
+                            {% if shop.locale == 'ko' and page.handle == 'roborock-s7' %}
+                            <p class="text-body text-center" style="font-family: ProximaNova-Semibold;">{{ channel.title }}</p>
+                            {% endif %}
+                          </a>
+                        </div>
+                        {% endif %}
+                      {% endfor %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    {% endif %}
+  {% endfor %} -->
+
+
+
+  {% render 'product-sales-channel' %}
+</section>
+
+<!-- <script defer src="{{ 'saleschannel-index.js' | asset_url }}"></script> -->
+<script>
+  setTimeout(()=>{
+    if(window.location.search.includes('saleschannel=1')){
+      // $("#sales-channel-modal-of-{{ page.handle }}").modal('show'); //不生效？？
+      $(document.querySelectorAll('button[data-target="#sales-channel-modal-of-{{ page.handle }}"]')[0]).click();
+    };
+  },500);
+
+</script>
+<!-- <script>
+  function updateLayout() {
+    const container = document.getElementsByClassName('saleschannel_container');
+    const containerLen = document.getElementsByClassName('saleschannel_container').length;
+    for (i = 0; i < containerLen; i++) {
+      const itemsLengh = container[i].children.length;
+      if (itemsLengh > 3) {
+        container[i].classList.add('multi-line');
+      }
+    }
+
+  }
+  updateLayout()
+  window.addEventListener('load', updateLayout);
+
+</script> -->
+
+{% schema %}
+{
+  "name": "Sales Channel",
+  "settings": [
+    {
+      "type": "url",
+      "id": "pageQuiz",
+      "label": "Page like quiz with all the Sales Channel"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "channel",
+      "name": "Sales Channel",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Channel logo"
+        },
+        {
+          "type":      "text",
+          "id":        "title",
+          "label":     "Channel name"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "image",
+          "label":     "Channel logo",
+          "info":      "300px x 150px.png recommended"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

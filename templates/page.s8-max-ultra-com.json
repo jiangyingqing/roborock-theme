@@ -1,0 +1,93 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-s8-max-ultra-com": {
+      "type": "roborock-s8-max-ultra-com",
+      "settings": {
+        "isShowVacuum": false,
+        "showPurchase": false,
+        "purchaseText": "Купить",
+        "btn_text1": "Подробнее",
+        "open_purchase1": false,
+        "btn_link1": "https://roborock.com.ru/pages/roborock-s8-max-ultra",
+        "btn_text2": "Купить",
+        "open_purchase2": true,
+        "btn_link2": "",
+        "btn_text3": "",
+        "open_purchase3": false,
+        "btn_link3": "",
+        "show_recommend": false,
+        "recommend_product_title": "S8 Max Ultra",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_c6NTji": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Navigation_Bar.png"
+          }
+        },
+        "channel_npCg9P": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Navigation_Bar.png"
+          }
+        },
+        "channel_DkMtyN": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Navigation_Bar.png"
+          }
+        },
+        "channel_BNmmPq": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Navigation_Bar.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_c6NTji",
+        "channel_npCg9P",
+        "channel_DkMtyN",
+        "channel_BNmmPq"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    }
+  },
+  "order": [
+    "roborock-s8-max-ultra-com",
+    "saleschannel",
+    "subscription-popup"
+  ]
+}

@@ -1,0 +1,389 @@
+<style>
+  .ro-tabs-block{
+    background: #fff;
+  }
+
+  .ro-tabs-panes {
+    position: relative;
+  }
+  .ro-tabs__header {
+    position: relative;
+    z-index: 50;
+    width: 100%;
+    height: 48px;
+    margin: 40px 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sticky {
+    position: sticky;
+    top: 2px;
+  }
+
+  .ro-tabs__navs {
+    width: max-content;
+    height: 48px;
+    background: #f6f6f6cc;
+    border-radius: 89px;
+    margin: auto;
+    padding: 4px;
+  }
+  .ro-tabs__nav {
+    display: flex;
+    column-gap: 24px;
+    width: max-content;
+    height: 100%;
+    position: relative;
+  }
+
+  .ro-tabs__nav .ro-btn {
+    background: none;
+    transition: all 0.3s ease;
+    text-decoration-line: none !important;
+  }
+
+  .ro-tab_animation.ro-btn{
+    position: absolute;
+    background: var(--main-color);
+    height: 100%;
+    transition: all 0.3s ease;
+  }
+
+  [role="tab"][aria-selected="true"] {
+    font-weight: 500;
+    color: #ffffff !important;
+  }
+
+  @media (min-width: 1184px){
+    /* 悬停样式 */
+    .ro-tabs__nav .ro-btn:hover {
+      text-decoration-line: none;
+      color:#464646;
+      background: none;
+    }
+  
+    /* 点击样式 */
+    [role="tab"][aria-selected="true"] {
+      font-weight: 500;
+      /* background: var(--main-color); */
+      /* background: none; */
+      color: #ffffff;
+    }
+    [role="tab"][aria-selected="true"]:hover {
+       /* background: none; */
+       color:#fff;
+    }
+  }
+
+  @media (max-width: 1183px) {
+    .sticky {
+      width: 100% !important;
+      height: 64px !important;
+      top: 0;
+      left: 0;
+      transform: none;
+    }
+    .ro-tabs__header {
+      height: 64px;
+      margin: 0 0 8px 0;
+      top: 0px;
+    }
+    .ro-tabs__navs {
+      min-width: 100%;
+      width: auto;
+      height: 64px;
+      padding: 12px 24px;
+      background-color: var(--bg-color);
+      border-radius: 0;
+      overflow-x: auto;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .ro-tabs__nav {
+      min-width: 100%;
+      width: max-content;
+      column-gap: 0;
+      justify-content: center;
+    }
+    .ro-tabs__nav .ro-btn:hover{
+      background: none;
+    }
+  }
+</style>
+
+<div id="{{ section.id }}" class="ro-tabs-block">
+  <div class="ro-tabs__header ro_reset">
+    <div class="ro-tabs__navs">
+      <div class="ro-tabs__nav" role="tablist">
+        <div class="ro-btn theme-white size-l ro-tab_animation"></div>
+        {% for block in section.blocks %}
+          <button
+            class="ro-btn theme-white size-l GA4-index-tab ro-tab_btn"
+            id="{{ tab_title | replace: ' ', '-' }}"
+            aria-controls="{{ tab_title | replace: ' ', '-' }}"
+            role="tab"
+            aria-selected="{{ forloop.first | default:false }}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            type="button"
+          ></button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="ro-tabs-panes ro_reset">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+
+  (function () {
+    //悬停展示tabheader
+    function setSticky() {
+      //定义tabheader
+      let header = $('.page-header');
+      let tabHeader = $('.ro-tabs__header');
+
+      //获取计算top值
+      let windowScrollTop = $(window).scrollTop();
+      let tabHeaderTop = tabHeader.offset().top;
+
+      //获取当前展示tab pane top
+      let pane = $('#{{ section.id }} .ro-tabs__pane:visible');
+      let paneTop = pane.offset()?.top ?? 0;
+      let paneHeight = pane.height();
+
+      //判断是否需要吸顶
+      if (
+        windowScrollTop < tabHeaderTop - header.height() ||
+        paneTop + paneHeight - $(window).height() / 2 <= windowScrollTop
+      ) {
+        //取消吸顶
+        header.removeClass('ro_hide');
+        tabHeader.removeClass('sticky');
+      } else if (tabHeaderTop - windowScrollTop <= header.height() * 2) {
+        //吸顶
+        header.addClass('ro_hide');
+        tabHeader.addClass('sticky');
+      }
+    }
+    
+    let scrollTimer;
+    $(window)
+        .on('scroll', function () {
+          //MOB滚动展示视频
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(setSticky, 0);
+        })
+        .trigger('scroll.{{ section.id }}');
+
+    
+      $('#{{ section.id }}').ready(function () {
+        //生成对应的tab list
+        $('#{{ section.id }} .ro-tabs__pane').each(function (index, element) {
+          let $tabItem = $('#{{ section.id }} .ro-tabs__nav .ro-tab_btn').eq(index);
+  
+          //赋值控制tb label
+          let ariaLabel = $(element).attr('aria-labelledby');
+          $tabItem.attr('id', ariaLabel);
+  
+          //赋值显示tab name
+          let tabName = $(element).attr('tab-name');
+          $tabItem.text(tabName);
+  
+          //赋值控制tab pane
+          let ariaControl = $(element).attr('id');
+          $tabItem.attr('aria-controls', ariaControl);
+        });
+
+        //设置聚焦上一个
+        function setSelectedToPreviousTab(currentTab) {
+          var index;
+      
+          if (currentTab === this.firstTab) {
+            this.setSelectedTab(this.lastTab);
+          } else {
+            index = this.tabs.indexOf(currentTab);
+            this.setSelectedTab(this.tabs[index - 1]);
+          }
+        }
+        
+        //设置聚焦下一个
+        function setSelectedToNextTab(currentTab) {
+          var index;
+      
+          if (currentTab === this.lastTab) {
+            this.setSelectedTab(this.firstTab);
+          } else {
+            index = this.tabs.indexOf(currentTab);
+            this.setSelectedTab(this.tabs[index + 1]);
+          }
+        }
+
+        //手机端滚动到某个tab选项
+        function setScrollToTab($element){
+          // 如果是手机屏幕，则滚动到选项卡
+          if (!isPc()) {
+            event.preventDefault(); // 阻止默认行为（如跳转）
+  
+            let tabNavs = sectionDom.find('.ro-tabs__navs').eq(0);
+            // let tabsNav = $element. $('.ro-tabs__nav');
+  
+            let scrollObj = {}; //滚动对象
+            $element.offset().left > $element.width() / 2 || $element.offset().left < 0
+              ? (scrollObj = { left: $element.offset().left - 24 })
+              : (scrollObj = { right: $element.width() / 2 - 24 });
+  
+            tabNavs[0].scrollTo({
+              ...scrollObj,
+              behavior: 'smooth', // 平滑滚动效果
+            });
+          }
+        }
+
+        function setScrollToTop(){
+          // 滚动到当前页面的顶部
+          if ($('#{{ section.id }} .ro-tabs__header.sticky').length > 0)
+            $('html, body').animate({ scrollTop: $('#{{ section.id }}').offset().top }, 0);
+        }
+
+        //移动端滚动动态效果
+        function tabAnimation($this){
+          let left = $this.position().left;
+          let width = $this.outerWidth();
+          
+          $("#{{ section.id }} .ro-tab_animation").css({
+              'left': left + 'px',       // 设置 left 属性
+              'width': width + 'px',      // 设置 width 属性
+          });
+        }
+  
+        //按钮点击事件
+        function toggleTabs($element) {
+          // 移除所有选项卡项的 'is-active' 类和 'aria-selected=true'
+          // tabAnimation($element);
+          sectionDom.find('.ro-tabs__nav .ro-tab_btn').attr('aria-selected', 'false').css('tabIndex', '-1');
+  
+          // 给当前点击的选项卡项添加 'is-active' 类和设置 'aria-selected=true'
+          $element.attr('aria-selected', 'true').css('tabIndex', '0');
+
+          $element.focus();
+  
+          // 获取当前选项卡的 aria-controls 属性值
+          targetPaneId = '#' + $element.attr('aria-controls');
+
+          //获取当前tab Id
+          tabId = '#' + $element.attr('id');
+  
+          // 隐藏所有面板
+          sectionDom.find('.ro-tabs__pane').css('display', 'none');
+          
+  
+          // 显示与当前选项卡相关的面板
+          $(targetPaneId).css('display', 'block');
+  
+          // 如果是手机屏幕，则滚动到选项卡
+          setScrollToTab($element);
+
+          // 滚动到当前页面的顶部
+          {% comment %} setScrollToTop() {% endcomment %}
+
+          tabAnimation($element);
+        }
+
+
+        let sectionDom = $('#{{ section.id }}');
+        let firstPane = sectionDom.find('.ro-tabs__nav .ro-tab_btn').first();
+        let lastPane = sectionDom.find('.ro-tabs__nav .ro-tab_btn').last();
+        let targetPaneId = '#' + firstPane.attr('aria-controls');
+        let tabId = '#' + firstPane.attr('id');
+        tabAnimation(firstPane);
+        
+        // 显示与当前选项卡相关的面板
+        $(targetPaneId).css('display', 'block');
+
+
+        //调用更新对应的swiper gasp等动画
+        function clickChild(){
+          $(targetPaneId + ' .mediumSwiper').trigger('mediumSwiperClick');
+          $(targetPaneId + ' .productSwiper').trigger('productClick');
+          $(targetPaneId + ' .ro-highlights').trigger('highlightClick');
+        }
+
+        //点击函数绑定
+        $('#{{ section.id }} .ro-tabs__nav .ro-tab_btn').click(function () {
+          toggleTabs($(this));
+          clickChild();
+        });
+
+        //键盘函数绑定
+        $('#{{ section.id }} .ro-tabs__nav .ro-tab_btn').keydown(function(event) {
+          var tgt = event.currentTarget,
+          flag = false;
+      
+          switch (event.key) {
+            case 'ArrowLeft':
+              toggleTabs($(this).prev());
+              flag = true;
+              clickChild();
+              break;
+      
+            case 'ArrowRight':
+              toggleTabs($(this).next());
+              flag = true;
+              clickChild();
+              break;
+      
+            case 'Home':
+              toggleTabs(firstPane);
+              flag = true;
+              clickChild();
+              break;
+      
+            case 'End':
+              toggleTabs(lastPane);
+              flag = true;
+              clickChild();
+              break;
+      
+            default:
+              break;
+          }
+      
+          if (flag) {
+            event.stopPropagation();
+            event.preventDefault();
+          }
+        });
+
+      // 使用防抖封装处理函数
+      let timer;
+      const debouncedResize = ()=>{
+        clearTimeout(timer);
+        timer = setTimeout(()=>{
+          let $ele = $(tabId);
+          tabAnimation($ele);
+        }, 100)
+      };
+    
+      // 绑定 resize 事件
+      $(window).on('resize', debouncedResize);
+    });
+    
+  })();
+</script>
+{% schema %}
+{
+  "name": "首页品类Tabs集合",
+  "settings": [],
+  "blocks": [{ "type": "home-category-module-pane" }],
+  "presets": [
+    {
+      "name": "首页品类Tabs集合"
+    }
+  ]
+}
+{% endschema %}

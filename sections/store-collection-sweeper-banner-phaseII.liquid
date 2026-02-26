@@ -1,0 +1,120 @@
+{% render 'store-collection-sweeper-banner-phaseII', section: section %}
+
+{% schema %}
+{
+  "name": "Sweeper Banner",
+  "blocks": [
+    {
+      "type": "sweeper_banner",
+      "name": "sweeper",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product_select",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Heading"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Background image for PC",
+      "info": "1920px x 720px.jpg recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "mop_image",
+      "label": "Background image for Mobile",
+      "info": "750px x 1100px.jpg recommended"
+    },
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    {
+      "type": "paragraph",
+      "content": "Video takes priority over Image"
+    },
+    {
+      "type": "url",
+      "id": "pc_video",
+      "label": "PC video link",
+      "info":"1830px x 910px.mp4 recommended"
+    },
+    {
+      "type": "url",
+      "id": "mop_video",
+      "label": "Mob video link",
+      "info":"690px x 920px.mp4 recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "pc_poster",
+      "label": "Image for PC",
+      "info": "1830px x 910px.jpg recommended. Used when the video is not fully loaded."
+    },
+    {
+      "type": "image_picker",
+      "id": "mop_poster",
+      "label": "Image for Mobile",
+      "info": "690px x 920px.jpg recommended. Used when the video is not fully loaded."
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title"
+    },
+    {
+      "type": "checkbox",
+      "id": "sweeper_show",
+      "label": "Show sweeper banner",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "desp",
+      "label": "Text"
+    },
+    {
+      "type": "url",
+      "id": "buynow",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "buynowtext",
+      "label": "Primary button text"
+    },
+    {
+      "type": "url",
+      "id": "learnmore",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "text",
+      "id": "learnmoretext",
+      "label": "Secondary button text"
+    }
+  ]
+}
+{% endschema %}

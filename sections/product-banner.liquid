@@ -1,0 +1,187 @@
+<!-- 聚合页商品对比页 -->
+<style>
+  .youm-card{
+    padding: 50px 0;
+  }
+  .youm-content{
+    width: 100%;
+    height: 100%;
+    padding-right: 1.125rem;
+    text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .youm-content h2{
+    font-size: 38px;
+    color: #090909;
+    line-height: 46px;
+  }
+  .youm-one-items-cs{
+    border-radius: 10px;
+  }
+  .youm-one-items-cs:before{
+    padding-top: 27%;
+  }
+  .product-banner{
+    background-color: #fff;
+  }
+  .youm-btn-list{
+    display: flex;
+    padding: 0 430px;
+    justify-content: space-evenly;
+  }
+  .youm-btn{
+    border: 1px solid #979797;
+    padding: 11px 25px;
+    width: 200px;
+    font-size: 18px;
+    line-height: 100%;
+    font-weight: 600;
+    color: #090909;
+    transition: all .15s ease-in-out;
+  }
+  .youm-btn:hover{
+    color: #fff;
+    background-color: #eb0029;
+    border-color: #eb0029;
+  }
+  @media (max-width: 1488px){
+    .youm-content h2{
+      font-size: 32px;
+    }
+    .youm-btn-list{
+      padding: 0 256px;
+    }
+  }
+  @media (max-width: 1128px){
+    .youm-content h2{
+      font-size: 20px;
+    }
+    .youm-btn-list{
+      padding: 0 120px;
+    }
+    .youm-btn{
+      width: 170px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 750px){
+    .youm-content{
+      padding: 2rem 2.125rem 1rem 1rem;
+      justify-content: start;
+    }
+    .youm-content h2{
+      font-size: 24px;
+      margin-bottom: 10px;
+      padding: 0 20px;
+      line-height: 130%;
+    }
+    .youm-one-items-cs:before{
+      padding-top: 116.61808%;
+    }
+    .youm-btn-list{
+      display: flex;
+      padding: 0 10px;
+      justify-content: space-evenly;
+      flex-wrap: wrap;
+    }
+    .youm-btn{
+      border: 1px solid #000;
+      padding: 8px 25px;
+      font-weight: bold;
+      font-size: 18px;
+      margin: 10px;
+      width: 200px;
+    }
+  }
+</style>
+<section class="product-banner">
+  <div class="container">
+    {% comment %} <div class="mb-sm-n3 mt-sm-n4">
+      <h2 class="heading display-5 font-bold text-capitalize text-sm-center font-weight-bold pt-8 pb-6 space-responsive">{{ section.settings.title }}</h2>
+    </div> {% endcomment %}
+
+    {% for block in section.blocks %}
+      {% if block.type == 'add_one_item' %}
+      <div class="row justify-content-center youm-card">
+        <div class="col-sm-11">
+          <div class="position-absolute space-responsive youm-content" style="z-index: 1;">
+            <h2 class="font-family-bold" style="text-align: center;">{{ block.settings.title_1 }}</h2>
+            <div class="youm-btn-list pt-sm-4">
+              {% if block.settings.link_1.size>0 and block.settings.btnname_1.size>0 %}
+                <a class="youm-btn btn rounded-pill" href="{{ block.settings.link_1 }}">{{ block.settings.btnname_1 }}</a>
+              {% endif %}
+              {% if block.settings.link_2.size>0 and block.settings.btnname_2.size>0 %}
+                <a class="youm-btn btn rounded-pill" href="{{ block.settings.link_2 }}">{{ block.settings.btnname_2 }}</a>
+            {% endif %}
+            </div>
+          </div>
+          <figure class="mb-0 embed-responsive youm-one-items-cs">
+            <picture class="embed-responsive-item">
+              <source media="(max-width: 751.98px)"  data-srcset="
+                {{ block.settings.mb_image_1 | img_url: 'master' }}">
+              <img class="carefully-chosen-product img-fluid lazyload lazypreload h-100 w-100" style="object-fit:cover;cursor:pointer;"  data-srcset="
+              {{ block.settings.pc_image_1 | img_url: 'master' }}"
+                src="{{ block.settings.pc_image_1 | img_url: 'master' }}" {% if block.settings.image_alt
+                %}alt="{{ block.settings.image_alt }}"{% endif %}>
+            </picture>
+          </figure>
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image banner",
+  "blocks": [
+    {
+      "type": "add_one_item",
+      "name": "Add one item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "pc_image_1",
+          "label": "Image for PC"
+        },
+        {
+          "type": "image_picker",
+          "id": "mb_image_1",
+          "label": "Image for Mobile"
+        },
+        {
+          "type": "text",
+          "id": "title_1",
+          "label": "Heading"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "link_1"
+        },
+        {
+          "type": "text",
+          "id": "btnname_1",
+          "label": "link1 button text",
+          "default": "Help me choose"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "link_2"
+        },
+        {
+          "type": "text",
+          "id": "btnname_2",
+          "label": "link2 button text",
+          "default": "Compare products"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

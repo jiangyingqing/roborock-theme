@@ -1,0 +1,154 @@
+
+<section class="content-section">
+  <div class="container-text px-container">
+    <h2 class="text-black section-headline text-h2 text-center">Tutorial video</h2>
+    <div class="row">
+      {% for block in section.blocks %}
+      {% if block.type == 'video' %}
+      <div class="column w-full sm:w-1/2 md:w-1/3">
+        <a class="link-reset as-video-link cursor-pointer" data-href='https://www.youtube.com/embed/{{block.settings.link}}?enablejsapi=1&autoplay=1'>
+          <figure class="figure tutorial-video-placeholder">
+            <div class="img-wrap">
+              <img src=""
+                class="lazyload img"
+                data-src="{{block.settings.placeholder | img_url: '600x'}}"
+                alt="Xiaowa E3 tutorial">
+            </div>
+            <figcaption class="figcaption text-black bg-white text-caption">{{block.settings.title}}</figcaption>
+          </figure>
+        </a>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div id="videoBox" class="as-video-box">
+    <h3 id="video-title">
+      <span id="title">Roborock</span>
+      <span class="closeIcon as-video-close"></span>
+    </h3>
+    <div class="video-container w-full ">
+      <iframe id="player" type="text/html" class="w-full" width="800" height="450"
+        src=""
+        frameborder="0"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="content-section bg-white download-section">
+  <div class="container-text">
+    <div class="download-wrap">
+      <div class="manual-card-wrap flex justify-center items-center">
+        <div class="manual-card absolute text-left">
+          <h2 class="manual-card-headline">{{ section.settings.model }}</h2>
+          <div class="manual-card-underline"></div>
+          <p class="text-white uppercase">Instruction<br>manual</p>
+        </div>
+        <img class="lazyload"
+                style="width: 70%"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-srcset="{{ 'support-robot-download.png' | asset_img_url: '1200x' }} 1x, {{ 'support-robot-download@2x.png' | asset_img_url: '2400x' }} 2x"
+                alt="Xiaowa E3 manual">
+      </div>
+      <div class="manual-action-wrap text-black pt-sm">
+        <p class="action-headline">{{ section.settings.model }} Manual download</p>
+        <p class="action-subtitle">User manual v 1.2</p>
+        <p class="text-caption text-muted">PDF | 9.9 MB</p>
+        <div class="inline-block">
+          <a href="{{ section.settings.download_asset | file_url }}" class="button button-red">Download</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container-text">
+    <h2 class="text-black section-headline text-h2 text-center">FAQs</h2>
+    <ul class="list-reset faqs-wrap">
+      {% for block in section.blocks %}
+      {% if block.type == 'faq' %}
+      <li class="block">
+        <details class="module-details section-details">
+          <summary class="summary-reset">
+            <span class="summary-inner">
+              <span class="text-black mr-sm summary-message">{{ block.settings.question }}</span>
+              <span class="icon-wrapper text-grey"><span class="icon-plus"></span></span>
+            </span>
+          </summary>
+          <div class="text-grey text-body details-content">
+            <p>{{block.settings.answer}}</p>
+          </div>
+        </details>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+    <div class="h-space"></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Support setting",
+  "settings": [
+    {
+      "type": "text",
+      "id": "model",
+      "label": "Product model",
+      "info": "Model of the product, will be displayed in manual download"
+    },
+    {
+      "type": "text",
+      "id": "download_asset",
+      "label": "Manual name",
+      "info": "Url of the manual, upload your file first in shopify admin > settings > files, and then paste the name of the file here"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Youtube video list",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "placeholder",
+          "label": "Video plageholder image",
+          "info": "Image size should be of size 626x354, or with larger resolution of same aspect ratio"
+        },
+        {
+          "type":      "text",
+          "id":        "title",
+          "label":     "Video title",
+          "info":      "Title of the video"
+        },
+        {
+          "type":      "text",
+          "id":        "link",
+          "label":     "Video url",
+          "info":      "Url of the video"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ list",
+      "settings": [
+        {
+          "type":      "text",
+          "id":        "question",
+          "label":     "Question"
+        },
+        {
+          "type":      "richtext",
+          "id":        "answer",
+          "label":     "Answer",
+          "info":      "Answer of the FAQ question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

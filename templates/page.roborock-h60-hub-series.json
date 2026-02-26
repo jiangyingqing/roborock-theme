@@ -1,0 +1,134 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-h60-hub-series": {
+      "type": "roborock-h60-hub-series",
+      "blocks": {
+        "recommend_product_Ngb7jr": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Alioth_Pro_360_360.png",
+            "product_name": "Roborock H60 Hub Ultra",
+            "product_class_name_prefix": "roborock-h60-hub-ultra",
+            "link1": "https://www.ozon.ru/product/vertikalnyy-besprovodnoy-pylesos-h60-hub-ultra-so-stantsiey-samoochistki-2346403055/?_bctx=CAQQuqeZAQ&at=z6tOX0yAxc1M0y0wCx5NpXoivoWo63Ty2v8KqUJKrVk0&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/449052097/detail.aspx",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "https://market.yandex.ru/card/vertikalnyy-besprovodnoy-pylesos-roborock-h60-ultra-chernyy/4475292455?do-waremd5=sg-IZSSTN_NpFr9oqAkUsQ&businessId=182354000&cpc=QPjOdQmp-iH-hjZBm7aF1IGNpiJf2vv0cp5fevShXnV16JVKenLTu4WkKdOOgInH5cnzTOHZyQnmlVIsx5vhGvbzm4JqqvQ_Ew61nTubfC159vOgCAshy2AenJIINK2KVmWMVSCQccMOixAR73bwkRqLC9ETDh-UgL6z5SBSz0QQmbnUf1bC70XyGHCAQYXHCCTEsfBya3AUgLmpRag3K0MIjBk3n3NGi9-ErektIE4g99nedw6TSKE_M7ArSeDoLWswQjfe03UuVVwiX1tiv4V1BzfVJZxqAapItiqL05WXq8z9Xqfsh0gZZVGLCwDSk_R7be6LcFBXKTGgl86tSvQwj2eigxxdMVoK5liJmjJVOIuVJ6eGAg%2C%2C",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_Ngb7jr"
+      ],
+      "settings": {
+        "kv_show_image": true,
+        "show_product_more": true,
+        "show_product_1": true,
+        "show_product_2": true,
+        "show_product_3": true,
+        "showYoutubeBtnOrVideo": false,
+        "youtubeVideoId": "",
+        "showSubscribe": true,
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "live_link": "",
+        "btn_text1": "Купить",
+        "open_purchase1": true,
+        "show_link_btn1": false,
+        "btn_link1": "",
+        "btn_text2": "Скоро",
+        "open_purchase2": false,
+        "show_link_btn2": false,
+        "btn_link2": "",
+        "btn_text3": "Скоро",
+        "open_purchase3": false,
+        "show_link_btn3": false,
+        "btn_link3": "",
+        "show_recommend": true,
+        "recommend_product_title": "Roborock H60 Hub Ultra",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_aRNqi6": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_VYXNge": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_q8mfMe": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_8Yatpg": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_aRNqi6",
+        "channel_VYXNge",
+        "channel_q8mfMe",
+        "channel_8Yatpg"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_FcPRgT": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-h60-hub-series",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_FcPRgT"
+  ]
+}

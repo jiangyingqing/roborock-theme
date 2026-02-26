@@ -1,0 +1,191 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-qrevo-edge-series": {
+      "type": "roborock-qrevo-edge-series",
+      "blocks": {
+        "recommend_product_tzaAUY": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Roborock_Qrevo_Edge_360_360.png",
+            "product_name": "Roborock Qrevo Edge",
+            "product_class_name_prefix": "roborock-qrevo-edge",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-qrevo-edge-russkaya-versiya-s-alisoy-s-vlazhnoy-uborkoy-belyy-18500pa-2345777704/?_bctx=CAQQ3sR6&at=z6tOXzX3pc4XoNgxCvEBz8ji8voM0mUJAGWzOs0Lz4Ag&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_E3faza": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/vivian_CM_360_360.png",
+            "product_name": "Roborock Qrevo EdgeC",
+            "product_class_name_prefix": "roborock-qrevo-edgec",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-qrevo-edgec-white-russkaya-versiya-1933714902/?_bctx=CAQQykY&at=08tYX0OGJcWjgP5RhYYxpDgU8LKGpjtkB9MmKi4A4yGY&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_mwrUYn": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Vivian_SC_ID.png",
+            "product_name": "Roborock Qrevo EdgeT",
+            "product_class_name_prefix": "roborock-qrevo-edget",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-qrevo-edget-russkaya-versiya-s-alisoy-s-vlazhnoy-uborkoy-18500pa-2330840152/?_bctx=CAQQ3sR6&at=LZtl020Apc457zWwTV2ElMFMwRv52ik8pAZPFPggkYo&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_YHwPbd": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Vivian_CM_Black_ID.png",
+            "product_name": "Roborock Qrevo EdgeC",
+            "product_class_name_prefix": "roborock-qrevo-edgec",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-qrevo-edgec-black-russkaya-versiya-2561238295/?_bctx=CAQQ3Ju-AQ&at=VvtzNVDNOfWBrRJVfzzlJwncgrWmw3C9xylLgi08LkGB&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_tzaAUY",
+        "recommend_product_E3faza",
+        "recommend_product_mwrUYn",
+        "recommend_product_YHwPbd"
+      ],
+      "settings": {
+        "showYoutubeBtnOrVideo": false,
+        "youtubeVideoId": "",
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "showComparison1": true,
+        "btn_text1": "Купить",
+        "open_purchase1": true,
+        "btn_link1": "",
+        "showComparison2": true,
+        "btn_text2": "Купить",
+        "open_purchase2": true,
+        "btn_link2": "",
+        "showComparison3": false,
+        "btn_text3": "",
+        "open_purchase3": false,
+        "btn_link3": "",
+        "showComparison4": false,
+        "btn_text4": "",
+        "open_purchase4": false,
+        "btn_link4": "",
+        "showDimensions": true,
+        "showDimensions1": true,
+        "showDimensions2": true,
+        "showDimensions3": false,
+        "showDimensions4": false,
+        "show_recommend": true,
+        "recommend_product_title": "Серия Roborock Qrevo Edge",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_hcYaUJ": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_HbGRAr": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_LcRWmy": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_gGXyJa": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_hcYaUJ",
+        "channel_HbGRAr",
+        "channel_LcRWmy",
+        "channel_gGXyJa"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_HeHETe": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-qrevo-edge-series",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_HeHETe"
+  ]
+}

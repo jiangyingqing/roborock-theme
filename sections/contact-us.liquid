@@ -1,0 +1,262 @@
+<!-- /templates/page.contact.liquid -->
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'company-index.css' | asset_url }}">
+<style>
+  html,body{
+    font-size: 16px;
+  }
+</style>
+
+<main role="main" class="main-content page-home font-title" id="root">
+
+  <section class="bg-white relative z-nav2nd flex justify-center items-center">
+    <div class="z-raised text-center text-white absolute z-10 pb-lg">
+      <h1 class="display-4">{{ 'contact.general.Contact_Us' | t }}</h1>
+    </div>
+    <div class="container-figure controller w-full">
+      <figure class="figure picture-wrap controller w-full">
+        <picture class="picture img-wrap">
+          <source
+            data-srcset="{{ 'event-service-m.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-service-m@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(max-width: 600px)">
+          <source
+            data-srcset="{{ 'event-service.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-service@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source
+            data-srcset="{{ 'event-service.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-service@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload"
+            data-srcset="{{ 'event-service.jpg' | asset_img_url: '1200x' }} 1x, {{ 'event-service@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="{{ 'contact.general.Contact_roborock' | t }}"
+            title="{{ 'contact.general.Contact_roborock' | t }}">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <div class="dropdown bg-white sm:hidden block">
+    <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      {{ 'contact.general.Contact_Us' | t }}
+    </button>
+    <div class="dropdown-menu bg-white p-3" aria-labelledby="dropdownMenuButton">
+      {% comment %} 隐藏about-us {% endcomment %}
+      {% comment %} <a href='/pages/about-us' class="as-dropdown-target link-reset block text-accents py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.About_Us' | t }}</a> {% endcomment %}
+      <a href='/pages/contact-us' class="as-dropdown-target link-reset block text-selected py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.Contact_Us' | t }}</a>
+    </div>
+  </div>
+  <!-- <section class="sm:hidden block bg-white relative z-nav2nd">
+    <div class="as-dropdown text-accents py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.Contact_Us' | t }}
+      <i class="as-dropdown-ico ico inline-block ico-keyboard_arrow_left inline-flex items-center relative ml-xs down"></i>
+    </div>
+    <div class="absolute bg-white w-full as-dropdown-box hidden">
+      <a href='/pages/about-us' class="as-dropdown-target link-reset block text-accents py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.About_Us' | t }}</a>
+      <a href='/pages/contact-us' class="as-dropdown-target link-reset block text-selected py-md px-md flex items-center border-border border-b-1">{{ 'contact.general.Contact_Us' | t }}</a>
+    </div>
+  </section> -->
+
+  <div class="as-surface z-surface fixed w-full h-full pin-t pin-l hidden"  style="background: rgba(0, 0, 0, .8)"></div>
+
+  <section class="w-full text-accents font-header bg-white">
+    <div class="container py-5 space-responsive">
+      <div class='container-footer px-sm py-0 sm:py-lg-double flex flex-col sm:flex-row'>
+        <div class=""></div>
+        <div class="flex-wrap justify-center w-1/3 sm:flex hidden">
+          <ul class="list-reset options-wrapper w-full mt-lg">
+            {% comment %} 隐藏about-us {% endcomment %}
+            {% comment %} <li class="small whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-transparent text-accents-light pl-4 mb-4 space-responsive">
+              <a href='/pages/about-us' class='link-reset'>{{ 'contact.general.About_Us' | t }}</a>
+            </li> {% endcomment %}
+            <li class="small whitespace-no-wrap mb-gutter pl-lg cursor-pointer leading-none company-border text-accents-light pl-4 mb-4 space-responsive">
+              <a href='/pages/contact-us' class='link-reset'>{{ 'contact.general.Contact_Us' | t }}</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pt-sm pb-lg w-full sm:w-2/3">
+          <h2 class=" tracking-fast hidden">{{ page.title }}</h2>
+          <div class="flex support-border flex-row">
+            <div class="py-lg-double px-sm pr-6 space-responsive">
+              <svg width="21" height="26" viewBox="0 0 21 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_779_37)">
+                <path d="M10.0559 25.8929C10.1324 25.9694 10.2241 26 10.3235 26C10.4229 26 10.5147 25.9618 10.5912 25.8929C11.0041 25.4876 20.6471 15.9059 20.6471 10.3235C20.6471 4.63412 16.0129 0 10.3235 0C4.63412 0 0 4.63412 0 10.3235C0 15.9059 9.64294 25.4876 10.0559 25.8929ZM10.3235 6.11765C12.22 6.11765 13.7647 7.66235 13.7647 9.55882C13.7647 11.4553 12.22 13 10.3235 13C8.42706 13 6.88235 11.4553 6.88235 9.55882C6.88235 7.66235 8.42706 6.11765 10.3235 6.11765Z" fill="#888888"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_779_37">
+                <rect width="21" height="26" fill="white"/>
+                </clipPath>
+                </defs>
+              </svg>
+            </div>
+            <div class="flex flex-col justify-center mt-spacing ml-lg pl-0 sm:pl-lg">
+              {%- assign localtions = 0 -%}{% for block in section.blocks %}{% if block.type == 'contact-localtion' %}{%- assign localtions = localtions | plus: 1 -%}{% endif %}{% endfor %}
+              {%- assign index1 = 0 -%}
+              {% for block in section.blocks %}
+                {% if block.type == 'contact-localtion' %}
+                  {%- assign index1 = index1 | plus: 1 -%}
+                  {% if block.settings.title != '' %}{% unless index1 == 1 %}<div class="border-border border-b-1 pt-lg my-4 space-responsive" style="width: 40px;"></div>{% endunless %}{% endif %}
+                  {% if block.settings.title != '' %}<p class="leading-normal text-accents {% unless index1 == 1 %}pt-lg {% endunless %}font-semibold">{{ block.settings.title }}</p>{% endif %}
+                  {% if block.settings.subtitle != '' %}<p class="leading-normal text-accents font-semibold">{{ block.settings.subtitle }}</p>{% endif %}
+                  {% if block.settings.img %}<div class="w-2/3 pr-70"><img alt="" class="lazyload mx-100" src="{{ block.settings.img | img_url: 'master' }}"></div>{% endif %}
+                  {% if block.settings.desp1 != '' %}<p class="font-link leading-normal text-accents pt-xs">{{ block.settings.desp1 }}</p>{% endif %}
+                  {% if block.settings.desp2 != '' %}<p class="font-link leading-normal text-accents pt-xs">{{ block.settings.desp2 }}</p>{% endif %}
+                  {% if block.settings.desp3 != '' %}<p class="font-link leading-normal text-accents pt-xs">{{ block.settings.desp3 }}</p>{% endif %}
+                  {% if block.settings.desp4 != '' %}<p class="font-link leading-normal text-accents pt-xs">{{ block.settings.desp4 }}</p>{% endif %}
+                  {% if block.settings.linkurl %}<a href="{{ block.settings.linkurl }}" target="_blank" rel="nofollow"><p class="font-link leading-normal text-accents pt-xs">{{ block.settings.linklabel }}</p></a>{% endif %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          <div class="pt-5 space-responsive"></div>
+          <div class="flex support-border flex-row">
+            <div class="py-lg-double px-sm pr-6 space-responsive">
+              <img class="lazyload" style="width: 20px;max-width: none;"
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  data-srcset="{{ 'support-email.jpg' | asset_img_url: '20x' }} 1x, {{ 'support-email.jpg' | asset_img_url: '40x' }} 2x"
+                  alt="">
+            </div>
+            <div class="flex flex-col justify-center mt-spacing ml-lg pl-0 sm:pl-lg">
+              {%- assign index2 = 0 -%}
+              {% for block in section.blocks %}
+                {% if block.type == 'contact-emails' %}
+                  {%- assign index2 = index2 | plus: 1 -%}
+                  {% if block.settings.title != '' %}{% unless index2 == 1 %}<div class="border-border border-b-1 pt-lg my-4 space-responsive" style="width: 40px;"></div>{% endunless %}{% endif %}
+                  {% if block.settings.title != '' %}<p class="leading-normal text-accents {% unless index2 == 1 %}pt-lg {% endunless %}font-semibold">{{ block.settings.title }}</p>{% endif %}
+                  {% if block.settings.subtitle != '' %}<p class="leading-normal text-accents font-semibold">{{ block.settings.subtitle }}</p>{% endif %}
+                  {% if block.settings.img %}<div class="w-2/3 pr-70"><img alt="" class="lazyload mx-100" src="{{ block.settings.img | img_url: 'master' }}"></div>{% endif %}
+                  {% if block.settings.desp1 != '' %}<p class="font-link leading-normal text-accents pt-xs">{{ block.settings.desp1 }}</p>{% endif %}
+                  {% if block.settings.desp2 != '' %}<p class="font-link leading-normal text-accents pt-xs">{{ block.settings.desp2 }}</p>{% endif %}
+                  {% if block.settings.desp3 != '' %}<p class="font-link leading-normal text-accents pt-xs">{{ block.settings.desp3 }}</p>{% endif %}
+                  {% if block.settings.desp4 != '' %}<p class="font-link leading-normal text-accents pt-xs">{{ block.settings.desp4 }}</p>{% endif %}
+                  {% if block.settings.linkurl %}<a href="{{ block.settings.linkurl }}" target="_blank" rel="nofollow"><p class="font-link leading-normal text-accents pt-xs">{{ block.settings.linklabel }}</p></a>{% endif %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- {% assign pageLink = '/pages/company' %}
+  {% if shop.locale == 'ko' %}
+    {% assign last = '문의하기' %}
+  {% elsif shop.locale == 'sl-SI'%}
+    {% assign last = 'Navežite stik' %}
+  {% else %}
+    {% assign last = 'Contact Us' %}
+  {% endif%}
+  {% include 'footer-snippet' %} -->
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+</main>
+<!-- <script defer src="{{ 'company-index.js' | asset_url }}"></script> -->
+
+{% schema %}
+{
+  "name": "Contact Us",
+  "blocks": [
+    {
+      "type": "contact-localtion",
+      "name": "Contact localtion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Contact title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Contact subtitle"
+        },
+        {
+          "type": "image_picker",
+          "id": "img",
+          "label": "icon"
+        },
+        {
+          "type": "text",
+          "id": "desp1",
+          "label": "Contact desp"
+        },
+        {
+          "type": "text",
+          "id": "desp2",
+          "label": "Contact desp"
+        },
+        {
+          "type": "text",
+          "id": "desp3",
+          "label": "Contact desp"
+        },
+        {
+          "type": "text",
+          "id": "desp4",
+          "label": "Contact desp"
+        },
+        {
+          "type": "url",
+          "id": "linkurl",
+          "label": "Link url"
+        },
+        {
+          "type": "text",
+          "id": "linklabel",
+          "label": "Link label"
+        }
+      ]
+    },
+    {
+      "type": "contact-emails",
+      "name": "Contact emails",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Contact title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Contact subtitle"
+        },
+        {
+          "type": "image_picker",
+          "id": "img",
+          "label": "icon"
+        },
+        {
+          "type": "text",
+          "id": "desp1",
+          "label": "Contact desp"
+        },
+        {
+          "type": "text",
+          "id": "desp2",
+          "label": "Contact desp"
+        },
+        {
+          "type": "text",
+          "id": "desp3",
+          "label": "Contact desp"
+        },
+        {
+          "type": "text",
+          "id": "desp4",
+          "label": "Contact desp"
+        },
+        {
+          "type": "url",
+          "id": "linkurl",
+          "label": "Link url"
+        },
+        {
+          "type": "text",
+          "id": "linklabel",
+          "label": "Link label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

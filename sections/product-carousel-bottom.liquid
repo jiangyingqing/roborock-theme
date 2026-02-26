@@ -1,0 +1,186 @@
+
+{% if section.settings.total_control_isShowModule %}
+  {% if section.settings.total_control_isShowNew %}
+  <section class="app container mt-7 space-responsive">
+      <a href="{{ section.settings.total_control_link }}" class="row no-gutters bg-secondary pl-3 pr-5 total_control" role="link">
+          <style>
+              a.total_control {
+                  background: #d5d5d5 !important;
+                  color: #000 !important;
+              }
+
+              a.total_control:hover {
+                  background: #d5d5d5 !important;
+                  color: #000 !important;
+              }
+          </style>
+          <div class="col-12 col-sm-6 pt-6 pt-sm-0 pl-4 pl-sm-8 d-flex align-items-center">
+              <h2 class="app-text font-family-bold">{{ section.settings.total_control_title }}</h2>
+          </div>
+          <div class="col-12 col-sm-3 offset-sm-1 align-self-end pt-6">
+              <picture aria-label="This is a image">
+                  <img class="w-100 img-fluid lazyload" src="{{ section.settings.total_control_img | img_url: 'master' }}"
+                  alt="This is a image" title="{{ 'newProducts.img_alt.img8' | t }}">
+              </picture>
+          </div>
+      </a>
+  </section>
+  {% else %}
+  <section class="app container mt-7 space-responsive">
+      <div class="row no-gutters bg-secondary pl-3 pr-5">
+          <div class="col-12 col-sm-6 pt-6 pt-sm-0 pl-4 pl-sm-8 d-flex align-items-center">
+              <h2 class="app-text font-family-bold">{{ 'newProducts.total_control.title' | t }}</h2>
+              <!--<h2 class="app-text font-family-bold mb-5 space-responsive">Total control at your fingertips</h2>
+          <button type="button" class="btn btn-primary rounded-pill px-5 py-2">{{ 'general.index.learn_more' | t }}</button>-->
+          </div>
+          <div class="col-12 col-sm-3 offset-sm-1 align-self-end pt-6">
+              <picture aria-label="This is a image">
+                  <img class="w-100 img-fluid lazyload" src="{{ 'products-app@2x.png' | asset_img_url: 'master' }}"
+                  alt="This is a image" title="{{ 'newProducts.img_alt.img8' | t }}">
+              </picture>
+          </div>
+      </div>
+  </section>
+  {% endif %}
+{% endif %}
+
+
+{% if section.settings.show_accessories_section %}
+<style>
+    @media (min-width: 1128px) {
+        .accessories-section a.lead {
+            font-size: 28px;
+        }
+    }
+
+    @media (max-width: 752px) {
+        .accessories-section .display-3 {
+            font-size: 34px;
+        }
+
+        .accessories-section .display-4 {
+            font-size: 20px;
+        }
+
+        .accessories-section .lead {
+            font-size: 20px;
+        }
+    }
+</style>
+<section class="accessories-section container mt-7 space-responsive">
+    <div class="position-relative pt-6 pb-5 py-sm-0">
+        <picture aria-label="This is a image">
+            <source media="(max-width: 751.98px)"
+                data-srcset="{{ 'products-accessories-section-m.jpg' | asset_img_url: 'master' }}">
+            <img class="w-100 h-100 lazyload position-absolute"
+                src="{{ 'products-accessories-section.jpg' | asset_img_url: 'master' }}"
+                style="top:0;object-fit: fill;" alt="This is a image">
+        </picture>
+        <div class="px-3 space-responsive">
+            <div class="row align-items-center justify-content-center flex-sm-row-reverse">
+                <div class="col-12 col-sm-6 offset-sm-1 mb-6 my-sm-0">
+                    <div class="text-center text-sm-left">
+                        <a href="{{ section.settings.accessorieslink }}" style="color:#333" role="link">
+                            <h2 class="display-4">{{ section.settings.accessories_title }}</h2>
+                            <h2 class="display-3 font-family-bold mt-4 mb-5 space-responsive">{{
+                                section.settings.accessories_desp }}</h2>
+                        </a>
+                        <p class="my-link-area">
+                            <a href="{{ section.settings.buy_now_link }}" role="link">
+                                <button type="button" class="btn btn-primary rounded-pill px-4 py-2 my-2 my-sm-3">{{
+                                    'general.index.buy_now' | t }}</button>
+                            </a>
+                            <a href="{{ section.settings.accessorieslink }}" role="link">
+                                <button type="button" class="btn rounded-pill px-4 py-2 my-2 my-sm-3 buy-now-btn">{{
+                                    'general.index.learn_more' | t }}</button>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-4 offset-sm-1 pt-4 pb-2 space-responsive">
+                    <a href="{{ section.settings.accessorieslink }}" role="link">
+                        <picture aria-label="This is a image">
+                            <img class="img-fluid lazyload"
+                                src="{{ section.settings.accessories_image | img_url: 'master' }}" alt="This is a image">
+                        </picture>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+"name": "Product Bottom",
+"settings": [
+{
+"type": "checkbox",
+"id": "total_control_isShowModule",
+"label": "total control isShowModule",
+"default": true
+},
+{
+"type": "checkbox",
+"id": "total_control_isShowNew",
+"label": "total control isShowNew",
+"default": false
+},
+{
+"type": "text",
+"id": "total_control_title",
+"label": "total control title",
+"default": "Total control at your fingertips"
+},
+{
+"type": "image_picker",
+"id": "total_control_img",
+"label": "total control img",
+"info": "315px x 313px.png recommended"
+},
+{
+"type": "url",
+"id": "total_control_link",
+"label": "total control link"
+},
+{
+"type": "checkbox",
+"id": "show_accessories_section",
+"label": "Show accessories section"
+},
+{
+"type": "image_picker",
+"id": "accessories_image",
+"label": "Accessories image",
+"info": "920px x 690px.png recommended"
+},
+{
+"type": "text",
+"id": "accessories_title",
+"label": "Accessories Title"
+},
+{
+"type": "richtext",
+"id": "accessories_desp",
+"label": "Accessories Desp"
+},
+{
+"type": "url",
+"id": "buy_now_link",
+"label": "Buy Now link"
+},
+{
+"type": "url",
+"id": "accessorieslink",
+"label": "Accessories link"
+}
+],
+"presets": [
+        {
+            "name": "Product Bottom",
+            "category": "Product Bottom"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,88 @@
+<div class="position-relative border-top border-bottom">
+  {% assign originalSum = 0 %}
+  {% for item in order.line_items %}
+  <div class="px-3 px-md-4">
+    <div class="row align-items-lg-center p-3">
+      <div class="col-3 col-sm-2 col-lg-1 pr-sm-5 pr-md-4 pr-lg-0">
+        <img alt="{{ item.image.alt }}" class="img-fluid lazyload" data-srcset="{{ item.image | img_url: 'master' }}" src="{{ item.image | img_url 'master' }}" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=">
+      </div>
+      <div class="col-9 col-sm-10 col-lg-11 ml-sm-n4 ml-md-0 pl-md-0 pl-lg-4">
+        <div class="row">
+          <div class="col-12">
+            <p class="font-semibold">{{ item.product.title }}</p>
+            {% unless item.variant.title contains 'Default' %}
+            <p class="line-height-1" style="color: #282828;">{{ item.variant.title }}</p>
+            {% endunless %}
+            
+            {%- comment -%}
+            {% if request.page_type contains 'customers/order' %}
+              {%- if item.line_level_discount_allocations != blank -%}
+                <ul class="list-unstyled" aria-label="{{ 'customer.order.discount' | t }}">
+                  {%- for discount_allocation in item.line_level_discount_allocations -%}
+                    <li class="small text-primary">
+                      {{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {% endif %}{%- endcomment -%}
+          </div>
+          {%- comment -%}
+          <div class="col-12">
+            {%- if item.original_price != item.final_price and request.page_type contains 'customers/order' -%}
+              <p class="mb-0">{{ item.final_price | money }}</p>
+            {%- endif -%}
+            <p class="mb-0 {% if item.original_price != item.final_price and request.page_type contains 'customers/order' -%}gray-500 small text-decoration-line-through{%- endif -%}">{{ item.original_price | money }}</p>
+          </div>
+
+          <div class="col-12">
+            <p class="mb-0">{{ item.quantity }}</p>
+          </div>{%- endcomment -%}
+
+          <div class="col-12 d-md-flex justify-content-between" style="color: #717171;">
+            <span>
+              {%- if item.original_price != item.final_price and request.page_type contains 'customers/order' -%}
+                <span>{{ item.final_price | money }}</span>
+              {%- endif -%}
+              <span class="{% if item.original_price != item.final_price and request.page_type contains 'customers/order' -%}gray-500 small text-decoration-line-through{%- endif -%}">{{ item.original_price | money }}</span>
+            </span>
+            <span>x{{ item.quantity }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if request.page_type contains 'customers/account' %}
+      {% assign originalSum = originalSum | plus: item.original_line_price %}
+      {% if forloop.last %}
+      <div class="row py-3 justify-content-between align-items-center border-top">
+        <div class="col-auto">
+          <p class="mb-0">
+            {%- comment -%}{{ 'customer.order.total' | t }}：{{ originalSum | money }}{%- endcomment -%}
+            {{ 'customer.order.total' | t }}：<span class="font-semibold">{{ order.total_price | money }}</span>
+          </p>
+        </div>
+        <div class="col-auto">
+          <button class="as-sf-form-btn btn btn-sm text-capitalize px-3 px-md-4 btn-outline-secondary" data-toggle="modal" data-target="#contactus-{{ order.name | remove: '#' }}">Contact Us</button>
+          <a class="btn btn-sm text-capitalize px-3 px-md-4 ml-2 ml-md-3 btn-primary " href="{{ order.customer_url }}">More</a>
+        </div>
+      </div>
+      {% endif %}
+    {% endif %}
+  </div>
+  {% endfor %}
+  <div class="d-none as-sf-form-data">
+    <span class="as-sf-input-data">{{ order.name }}</span>
+    {%- comment -%}
+    <span class="as-sf-select-data">
+      <option value="">Select Product and Model</option>
+      {% for item in order.line_items %}
+      <option {% if forloop.first %}selected{% endif %} value="{{ item.title }}{% unless item.variant.title contains 'Default' %}{{ item.variant.title }}{% endunless %}">
+        {{ item.title }}{% unless item.variant.title contains 'Default' %}{{ item.variant.title }}{% endunless %}
+      </option>
+      {% endfor %}
+      <option value="UnknownModel">UnknownModel</option>
+      <option value="othermodel">OtherModel</option>
+    </span>
+    {%- endcomment -%}
+  </div>
+</div>

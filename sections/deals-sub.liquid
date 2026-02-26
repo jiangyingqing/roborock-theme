@@ -1,0 +1,199 @@
+<section class="deals_email-container">
+    <div class="deals_text-area">
+        <!-- form元素要保留 -->
+        <section class="deals_email deals_container">
+            {% form 'customer' %}
+            {{ form.errors | default_errors }}
+            {% if form.posted_successfully? %}
+            <div class="deals_newsletter--form deals_py-9 deals_space-responsive">
+                <div class="deals_note deals_form-success" style=" text-align: center">{{ 'general.index.subscription_success' | t }}
+                </div>
+            </div>
+            {% else %}
+            <h2 class="deals_p-title">{{ section.settings.deals_sub_title }}</h2>
+            <p class="deals_p-desc">{{ section.settings.deals_sub_des }}</p>
+
+            <div class="deals_p-input">
+                <input type="hidden" name="contact[tags]" value="{{ section.settings.deals_sub_tag}}">
+                <div class="deals_input-box" style="border: 1px solid #d6d6d6;">
+                    <input style="outline: none;" type="email" required
+                        value="{% if customer %}{{ customer.email }}{% endif %}"
+                        placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="Email"
+                        autocorrect="off" autocapitalize="off">
+                    <span class="deals_bg-primary">
+                        <button id="Subscribe" type="submit" aria-label="Subscription now">
+                            <span>
+                                <svg class="deals_subscription" xmlns="http://www.w3.org/2000/svg"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                                    <image class="deals_subscription" x="0px" y="0px" width="24px" height="25px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                                </svg>
+                            </span>
+                            <span class="deals_newsletter__submit-text--small">
+                                <span class="deals_icon deals_icon-arrow-right" aria-hidden="true"></span>
+                            </span>
+                        </button>
+                    </span>
+                </div>
+            </div>
+            {% endif %}
+            {% endform %}
+        </section>
+    </div>
+</section>
+<style>
+    .deals_email-container {
+        background-color: #fff;
+        padding: 104px 0
+    }
+
+    .deals_email-container .deals_text-area .deals_p-title {
+        font-family: ProximaNova-Bold;
+        font-size: 48px;
+        line-height: 105%;
+        padding: .2em 0 .4em;
+        text-align: center
+    }
+
+    .deals_email-container .deals_text-area .deals_p-desc {
+        font-size: 18px;
+        line-height: 144%;
+        margin: .2em auto;
+        max-width: 90%;
+        text-align: center
+    }
+
+    .deals_email-container .deals_text-area .deals_p-input {
+        -webkit-box-pack: center;
+        -moz-box-pack: center;
+        -webkit-box-align: center;
+        -moz-box-align: center;
+        -webkit-align-items: center;
+        align-items: center;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-box;
+        display: flex;
+        font-size: 30px;
+        -webkit-justify-content: center;
+        justify-content: center;
+        padding: 70px 0;
+        position: relative
+    }
+
+    .deals_email-container .deals_text-area .deals_p-input .deals_input-box {
+        border-radius: 500px;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -moz-box;
+        display: flex;
+        max-width: 350px;
+        min-width: 320px;
+        overflow: hidden;
+        width: 50%
+    }
+
+    .deals_email-container .deals_text-area .deals_p-input .deals_input-box input {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        border: none;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        -webkit-flex: 0 0 80%;
+        flex: 0 0 83%;
+        font-size: 18px;
+        outline: none;
+        padding: 0 20px
+    }
+
+    .deals_email-container .deals_text-area .deals_p-input .deals_bg-primary {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        background-color: #eb0029;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        cursor: pointer;
+        -webkit-flex: 0 0 20%;
+        flex: 0 0 17%;
+        padding: 0;
+        text-align: center
+    }
+
+    .deals_email-container .deals_text-area .deals_p-input .deals_bg-primary button {
+        background: none;
+        border: none;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        outline: none;
+        padding: 10px 5px
+    }
+
+    .deals_email-container .deals_text-area .deals_p-input .deals_email-input {
+        border: 2px solid #ececec;
+        border-radius: 1.5em;
+        font-size: 24px;
+        height: 2.4em;
+        padding: 0 4em 0 1em;
+        width: 20em
+    }
+
+    .deals_email-container .deals_text-area .deals_p-input .deals_input-button {
+        background-color: #ea0029;
+        border-radius: 0 1.5em 1.5em 0;
+        font-size: 24px;
+        height: 2.6em;
+        position: absolute;
+        right: 0;
+        top: -.02em;
+        width: 3.6em
+    }
+
+    @media (max-width:750px) {
+        .deals_email-container {
+            padding: 32px 0 38px;
+            background: #F3F3F3;
+        }
+
+        .deals_email-container .deals_text-area .deals_email {
+            margin: 0 auto;
+            width: 95%
+        }
+
+        .deals_email-container .deals_text-area .deals_p-title {
+            font-size: 36px;
+            width: 100%
+        }
+
+        .deals_email-container .deals_text-area .deals_p-desc {
+            font-size: 17px
+        }
+    }
+</style>
+
+{% schema %}
+{
+"name": "deals sub",
+"settings": [
+{
+"type": "text",
+"id": "deals_sub_title",
+"label": "title",
+"default": "Следите за новостями"
+},
+{
+"type": "text",
+"id": "deals_sub_des",
+"label": "des",
+"default": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом."
+},
+{
+"type": "text",
+"id": "deals_sub_tag",
+"label": "tag",
+"default": "IFA-detailed page"
+}
+]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+{% layout 'bootstrap' %}
+<!-- /templates/page.contact.liquid -->
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'compare-index.css' | asset_url }}">
+<style>
+  html,body{
+    font-size: 16px;
+  }
+</style>
+<!--产品页Breadcrumb-->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Roborock",
+      "item": "{{ shop.url }}"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Compare",
+      "item": "{{ shop.url }}/pages/robot-vacuum-cleaner-compare"
+    }]
+  }
+</script>
+<!-- /templates/page.contact.liquid -->
+
+<main role="main" class="main-content page-home font-title" id="root">
+    
+  {% section "compare-page-banner" %}
+  {% section "compare-product" %}
+
+    </div>
+  </section>
+  
+  <!-- {% assign link = 'Home > Compare' %}
+  {% include 'footer-snippet' %}   -->
+</main>
+<script defer src="{{ 'compare-index.js' | asset_url }}"></script>

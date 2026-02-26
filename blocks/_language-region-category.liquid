@@ -1,0 +1,133 @@
+{% stylesheet %}
+  .ro_switch-country-region .ro_switch-country-region-title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 28px;
+    margin-bottom: 16px;
+  }
+  .ro_switch-country-region .ro_switch-country-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .ro_switch-country-show-Mob {
+    display: none;
+  }
+  @media screen and (max-width: 1183px) {
+    .ro_switch-country-region {
+      max-height: 56px;
+      overflow: hidden;
+      border-bottom: 1px solid #e6e6e6;
+      transition: all 300ms ease;
+    }
+    
+    .ro_switch-country-region .ro_switch-country-region-title {
+      margin-bottom: 0;
+      padding: 16px 0;
+      font-size: 16px;
+      line-height: 20px;
+    }
+    .ro_switch-country-region .icon-arrow-right {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 300ms ease;
+    }
+    .ro_switch-country-region .mob-region-btn {
+      display: flex;
+      justify-content: space-between;
+    }
+    .ro_switch-country-region .ro_switch-country-list {
+      gap: 8px;
+      transition: all 300ms ease;
+    }
+    .ro_switch-country-mob-active {
+      max-height: unset;
+      border-bottom: none;
+      padding-bottom: 24px;
+    }
+
+    .ro_switch-country-mob-active .icon-arrow-right svg {
+      transform: rotate(90deg);
+      transition: all 300ms ease;
+    }
+    /* .ro_switch-country-region .ro_switch-country-list {
+      opacity: 0;
+    }
+    .ro_switch-country-mob-active .ro_switch-country-list {
+      opacity: 1;
+    } */
+  }
+{% endstylesheet %}
+{% comment %} 切换国家-区域 {% endcomment %}
+<div class="ro_switch-country-region region-block">
+  <div class="ro_switch-country-region-title mob-region-btn">
+    <span>{{ block.settings.title }}</span>
+    <div class="icon-arrow-right ro_switch-country-show-Mob">{{ 'ro_language_region_arrow_right.svg' | inline_asset_content }}</div>
+  </div>
+  <nav class="ro_switch-country-list" aria-label="region: {{ block.settings.title }}">
+    {% content_for 'blocks' %}
+  </nav>
+</div>
+
+{% javascript %}
+  document.addEventListener('DOMContentLoaded', function() {
+    // 获取区域标题块
+    const blockList = document.querySelectorAll('.mob-region-btn');
+    const isPad = window.innerWidth <= 1183;
+    blockList.forEach(menu => {
+      menu.addEventListener('click', function(event) {
+        // 为每个菜单添加点击事件(仅移动端触发)
+        if (window.innerWidth <= 1183) {
+          const parentUl = this.closest('.region-block');
+          const allBlocks = document.querySelectorAll('.region-block');
+          
+          // 如果当前块已展开，则收起
+          if (parentUl.classList.contains('ro_switch-country-mob-active')) {
+            parentUl.classList.remove('ro_switch-country-mob-active');
+          } else {
+            // 收起所有其他块
+            allBlocks.forEach(block => {
+              if (block !== parentUl) {
+                block.classList.remove('ro_switch-country-mob-active');
+              }
+            });
+            
+            // 展开当前块
+            parentUl.classList.add('ro_switch-country-mob-active');
+          }
+        }
+      });
+    });
+    // 默认展开第一个
+    // const firstBlock = document.querySelector('.region-block');
+    // firstBlock.classList.add('ro_switch-country-mob-active');
+  });
+{% endjavascript %}
+{% schema %}
+{
+  "name": "区域块",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "区域名称"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_language-region-country"
+    }
+  ],
+  "presets": [
+    {
+      "name": "区域块",
+      "settings": {
+      }
+    }
+  ]
+}
+{% endschema %}

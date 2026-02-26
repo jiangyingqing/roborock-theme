@@ -1,0 +1,341 @@
+
+<style>
+    .subscribe-modal{
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(27, 27, 31, 0.5);
+        z-index: 10000;
+        display: none;
+    }
+    .subscribe-modal .subscribe-container{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(188, 13, 45, 1);
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 90vw;
+        max-height: 90vw;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content{
+        width: 82%;
+        color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content p{
+        text-align: center;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .subscribe-title{
+        font-size: 38px;
+        font-weight: 600;
+        line-height: 2;
+        white-space: nowrap;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .subscribe-subtitle{
+        font-size: 18px;
+        line-height: 1.2;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .p-a-area{
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        width: 90%;
+        margin-top: 18px;
+        max-width: 300px;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .p-a-area a{
+        font-size: 12px;
+        border-bottom: 1px solid #FFFFFF;
+        color: #FFFFFF;
+        position: relative;
+        line-height: 1.1;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .p-a-area a + a{
+        margin-left: 60px;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .p-a-area a:after{
+        content: ">";
+        color: #FFFFFF;
+        position: absolute;
+        top: 7px;
+        right: -13px;
+        font-size: 13px;
+        transform: scaleY(1.5);
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .p-a-area a:hover{
+        opacity: 0.8;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content button#Subscribe:hover{
+        opacity: 0.8;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .close-area{
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        top: -25px;
+        right: -25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 36px;
+        color: #c3c3c3;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .close-area:hover{
+        opacity: 0.8;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .input-group{
+        align-items: center;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content input{
+        outline: none;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .btn-pd{
+        padding: 10px 12px;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .subscribe-success{
+        display: none;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .subscribe-fail{
+        display: block;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .subscribe-success-desc{
+        font-size: 28px;
+        line-height: 1.2;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .subscribe-success-img{
+        text-align: center;
+        margin: 28px 0 16px 0;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .subscribe-success-img img{
+        width: 50px;
+        height: 50px;
+    }
+    .subscribe-modal .subscribe-container .subscribe-content .line-height-12{
+        line-height: 1.2;
+    }
+    @media screen and (max-width: 450px) {
+        .subscribe-modal .subscribe-container{
+            width: 95vw;
+            height: 95vw;
+            left: 2vw;
+            transform: translate(0, -50%);
+            max-width: 95vw;
+            max-height: 95vw;
+        }
+        .subscribe-modal .subscribe-container .subscribe-content .subscribe-title{
+            font-size: 30px;
+            white-space: wrap;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+        .subscribe-modal .subscribe-container .subscribe-content .subscribe-subtitle{
+            font-size: 14px;
+        }
+        .subscribe-modal .subscribe-container .subscribe-content .subscribe-success-desc{
+            font-size: 24px;
+        }
+        .subscribe-modal .subscribe-container .subscribe-content .p-a-area a{
+            font-size: 10px;
+        }
+        .subscribe-modal .subscribe-container .subscribe-content .p-a-area a + a{
+            margin-left: 10px;
+        }
+    }
+    @media (max-width: 750px) {
+        .subscribe-modal .subscribe-container .subscribe-content .btn-pd{
+            padding: 7px 12px;
+        }
+    }
+
+</style>
+<div class="subscribe-modal" id="subscribe-modal">
+    <div class="subscribe-container">
+        <div class="subscribe-content">
+            <p class="subscribe-fail subscribe-title">Bildirləri izləyin</p>
+            <p class="subscribe-fail subscribe-subtitle">Birinciləri olun ki, eksklüziv təkliflər, məhsul yenilikləri, aksiyalar və bir çox başqa haqda məlumat əldə edəsiniz.</p>
+            {% form 'customer', class: 'row justify-content-center subscribe-fail w-100 space-responsive line-height-12' %}
+                {% if form.posted_successfully? %}
+                    {% comment %}<div class="newsletter--form w-100">{% endcomment %}
+                        {% comment %}<div class="note form-success">{{ 'general.index.subscription_success' | t }}</div>{% endcomment %}
+                    {% comment %}</div>{% endcomment %}
+                {% endif %}
+                {{ form.errors | default_errors }}
+                <label for="Email" class="lead newsletter__label hidden-label text-grey mb-0"></label>
+                {% if page.url %}
+                    <input type="hidden" name="contact[tags]" value="{{ shop.locale }}_{{ page.url }}">
+                {% else %}
+                    <input type="hidden" name="contact[tags]" value="home">
+                {% endif %}
+                <div class="newsletter--form input-group rounded-pill bg-white">
+                    <div class="input-group input-group-field form-input form-control rounded-pill border-0">
+                        <input class="newsletter__input border-0 w-100" type="email" required value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="Elektron poçt ünvanı" aria-label="Email address" name="contact[email]" id="Email" autocorrect="off" autocapitalize="off">
+                    </div>
+                    <div class="input-group-append d-sm-flex align-items-center">
+                        <button id="Subscribe" type="submit" class="btn newsletter__submit btn-pd SubscriptionButtons {% if page.url contains 'roborock-s8' %}S8 Series subscription{% endif %}" aria-label="Subscription now">
+                            <span class="newsletter__submit-text--large">
+                                <svg width="15px" height="16px" viewBox="0 0 15 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                  <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <g id="首页备份" transform="translate(-1592.000000, -6964.000000)" stroke="#666666" stroke-width="2">
+                                      <g id="编组-3备份-9" transform="translate(1582.000000, 6951.000000)">
+                                        <path d="M17.7,14 L23.65,21.0356441 L17.7602879,28 M23.3048581,21 L10.6946982,21" id="形状结合"></path>
+                                      </g>
+                                    </g>
+                                  </g>
+                                </svg>
+                            </span>
+                            <span class="newsletter__submit-text--small">
+                                <span class="icon icon-arrow-right" aria-hidden="true"></span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                {% comment %}<span class="input-group-btn col-10 mt-3 px-0 d-block d-sm-none">{% endcomment %}
+                  {% comment %}<button id="Subscribe" type="submit" class="newsletter__submit form-input btn btn-outline-light w-100 rounded-pill" aria-label="Subscription now">{% endcomment %}
+                    {% comment %}<span class="newsletter__submit-text--large">{% endcomment %}
+                      {% comment %}{{ 'home.subscription.title' | t }}{% endcomment %}
+                    {% comment %}</span>{% endcomment %}
+                    {% comment %}<span class="newsletter__submit-text--small">{% endcomment %}
+                      {% comment %}<span class="icon icon-arrow-right" aria-hidden="true"></span>{% endcomment %}
+                    {% comment %}</span>{% endcomment %}
+                  {% comment %}</button>{% endcomment %}
+                {% comment %}</span>{% endcomment %}
+            {% endform %}
+            <p class="subscribe-success subscribe-success-desc">Siz uğurla abunə oldunuz!</p>
+            <p class="subscribe-success subscribe-success-img">
+                <img src="{{'subscribeSuccess.png' | asset_img_url: 'master' }}" alt="subscribe success">
+            </p>
+            <p class="p-a-area">
+                <a href="/pages/privacy-policy" target="_blank">Konfidensialiyyət siyasəti</a>
+                <a href="/pages/user-agreement" target="_blank">İstifadəçi müqaviləsi</a>
+            </p>
+            <div class="close-area" id="close-modal-btn">×</div>
+        </div>
+    </div>
+</div>
+<script>
+function subscribeModal(){
+    // 控制初始时modal的显示与隐藏
+    let ele = document.getElementById('subscribe-modal');
+    let successEles = ele.querySelectorAll('.subscribe-success'),
+        failEles = ele.querySelectorAll('.subscribe-fail');
+    if(window.location.search.indexOf('customer') > -1 || (window.location.search !== '' && window.location.hash.indexOf('contact_form') > -1)) {
+        // URL为已订阅时，只有通过modal订阅返回时才会显示订阅modal
+        if(localStorage.getItem("subscribeWay") === 'modal') {
+            ele.style.display = 'block'
+        } else {
+            ele.style.display = 'none'
+        }
+
+        for (const element of successEles){
+            element.style.display = 'block'
+        }
+        for (const element of failEles){
+            element.style.display = 'none'
+        }
+        if(localStorage.getItem("subscribeWay") === 'indexLeftBottom'){
+            const a = document.createElement('a');
+            a.setAttribute('href', '#subscribe-area');
+            a.setAttribute('id', 'startTelMedicine');
+            a.style.display = 'none'
+            // 防止反复添加
+            if(document.getElementById('startTelMedicine')) {
+                document.body.removeChild(document.getElementById('startTelMedicine'));
+            }
+            document.body.appendChild(a);
+            a.click()
+        }
+    } else {
+        // URL为未订阅时，只有通过从未订阅过才会显示订阅modal
+        if(localStorage.getItem("subscribeWay") === 'modal' || localStorage.getItem("subscribeWay") === 'indexLeftBottom') {
+            ele.style.display = 'none'
+        } else {
+            ele.style.display = 'block'
+        }
+        for (const element of successEles){
+            element.style.display = 'none'
+        }
+        for (const element of failEles){
+            element.style.display = 'block'
+        }
+    }
+    // 添加关闭modal按钮
+    let btn = document.getElementById('close-modal-btn')
+    btn.addEventListener("click", function (){
+        ele.style.display = 'none'
+    })
+
+    let submitBtn = document.querySelector('#subscribe-modal #Subscribe')
+    submitBtn.addEventListener("click", function (){
+        let reg = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
+        if(reg.test(document.querySelector('#subscribe-modal #Email').value)) {
+            localStorage.setItem("subscribeWay", "modal");
+        }
+    })
+}
+subscribeModal()
+
+// localStorage.setItem("subscribeWay", "");
+
+</script>
+
+{% schema %}
+{
+  "name": "Subscription PopUp",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Следите за новостями",
+      "label": "Pop up window title"
+    },
+    {
+      "type": "text",
+      "id": "desc",
+      "default": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+      "label": "Pop up Details"
+    },
+    {
+      "type": "text",
+      "id": "suc_title",
+      "default": "SUCCESS!",
+      "label": "Successful pop-up title"
+    },
+    {
+      "type": "text",
+      "id": "suc_desc",
+      "default": "Your discount code is automatically added to your checkout page !",
+      "label": "Successful pop-up details"
+    },
+    {
+      "type": "text",
+      "id": "suc_btn",
+      "default": "CONTINUE & USE DISCOUNT",
+      "label": "Successful pop-up btn text"
+    },
+    {
+      "type": "text",
+      "id": "coupon_amount",
+      "default": "$15",
+      "label": "Coupon amount"
+    },
+    {
+      "type": "text",
+      "id": "coupon",
+      "default": "ROBOROCKS",
+      "label": "Coupon"
+    }
+  ]
+}
+{% endschema %}

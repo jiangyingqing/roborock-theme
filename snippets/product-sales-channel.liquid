@@ -1,0 +1,140 @@
+<style>
+    @media (min-width: 752px) {
+        #product-sales-channel .modal-dialog{
+            max-width: 700px;
+        }
+    }
+    #product-sales-channel .modal-dialog .modal-body ul li .tab-btn.active{
+        color: #eb0029;
+    }
+    #product-sales-channel .modal-dialog .modal-body .position-flex-center{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #product-sales-channel .modal-dialog .modal-body .tab-content .img-fluid{
+        max-width: 140px
+    }
+</style>
+
+<div class="modal fade" id="product-sales-channel" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitleProduct" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered mx-7 mx-sm-auto pb-5 pb-sm-0" role="document">
+        <div class="modal-content border-0">
+            <button type="button" class="close-m close border border-white rounded-circle position-absolute d-none"
+                    data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <div class="modal-header justify-content-end{% if page.url == section.settings.pageQuiz %} border-bottom border-secondary py-3{% else %} border-0 p-3 d-none d-sm-flex{% endif %} position-relative">
+                <p class="modal-title h6 w-100 text-center" style="font-family: ProximaNova-Semibold;color:#000;" id="exampleModalCenterTitleProduct">{{ 's6series.where' | t }}</p>
+                <button type="button" class="close position-absolute m-0{% if page.url == section.settings.pageQuiz %} d-none d-sm-block{% endif %}" style="top: 0;right: 0;" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body d-flex no-gutters flex-column flex-sm-row justify-content-between p-0">
+                <ul class="col-12 col-sm-3 nav border-right border-secondary rounded-top overflow-hidden row{% if shop.locale == 'en-CA' %} justify-content-center{% endif %} no-gutters my-sm-2" id="pills-tab"
+                    role="tablist">
+                    <li class="col-6 col-sm-12 align-self-center">
+                        <div class="tab-btn h6 text-center py-3 youm-size" style="color:#000;" id="sales-channel-product-name">product name</div>
+                    </li>
+                </ul>
+                <div class="col-12{% if page.url != section.settings.pageQuiz %} col-sm-9{% endif %} tab-content px-3 px-sm-0 position-flex-center" id="pills-tabContent">
+                    <div class="tab-pane fade show active" >
+                        <style>
+                          @media (min-width:751px) {
+                            .containerbox.multi-line {
+                              justify-content: flex-start !important;
+                            }
+                          }
+                        </style>
+                        <div class="row justify-content-around align-items-center py-3 containerbox" id="sales-channel-area">
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    var linkLists = []
+    {%- assign index = 0 -%}
+    {% for link in linklists.sales-channel.links %}
+        linkLists[{{ index }}] = {}
+        linkLists[{{ index }}].title = {{ link.title | replace: ' ' , '-' | replace: '+' , 'plus' | downcase | json }}
+        linkLists[{{ index }}].channelTitles = []
+        linkLists[{{ index }}].channelUrls = []
+        {% for channel in link.links %}
+            linkLists[{{ index }}].channelTitles.push({{ channel.title | replace: ' ' , '-' | downcase | json}})
+            linkLists[{{ index }}].channelUrls.push({{ channel.url | json}})
+        {% endfor %}
+    {%- assign index = index | plus: 1 -%}
+    {% endfor %}
+
+    var salesChannelList = []
+    {%- assign index = 0 -%}
+    {% for block in section.blocks %}
+        salesChannelList[{{ index }}] = {}
+        salesChannelList[{{ index }}].title = {{ block.settings.title | replace: ' ' , '-' | downcase | json }}
+        salesChannelList[{{ index }}].image = {{ block.settings.image | img_url: 'master' | json }}
+    {%- assign index = index | plus: 1 -%}
+    {% endfor %}
+
+    function ReloadSalesChannelEvents(){
+      var buyNowBtns = document.querySelectorAll('.purchase-sales-channel-btn');
+      for (const btn of buyNowBtns){
+          btn.addEventListener('click', function (){
+              generateElement(btn.getAttribute('product-name'))
+          })
+      }
+    }
+    ReloadSalesChannelEvents();
+    function generateElement(productName){
+        // 只修改显示逻辑
+        let productName1 = productName
+        if(productName.includes('Qrevo') || productName.includes('Flexi') || productName.includes('F25') || productName.includes('H60')){
+            productName1 = 'Roborock ' + productName;
+        };
+        // 只修改显示逻辑end
+        document.getElementById('sales-channel-product-name').innerHTML = productName1.replaceAll('-', ' ').replace('Plus', '+').replace('V +', 'V Plus');
+        let linktitle = "roborock-" + productName.toLowerCase();
+        let productLink = null
+        for (const link of linkLists) {
+            if(link.title === linktitle) {
+                productLink = link
+            }
+        }
+        let innerHtml = ''
+        if(productLink && productLink.channelTitles) {
+            for(let i = 0; i < productLink.channelTitles.length; i++) {
+                let channelTitle = productLink.channelTitles[i]
+                for (let j = 0; j < salesChannelList.length; j++) {
+                    if (channelTitle === salesChannelList[j].title) {
+                        innerHtml += `<div class="col-10 col-sm-4 p-3" style="display: flex;justify-content: center;">
+                                <a href="${productLink.channelUrls[i]}" target="_blank" rel="nofollow" role="link">
+                                    <picture aria-label="This is a image">
+                                        <img class="img-fluid lazyload" src="${salesChannelList[j].image}" alt="This is a image">
+                                    </picture>
+                                </a>
+                            </div>`
+                    }
+                }
+            }
+        }
+        document.getElementById('sales-channel-area').innerHTML = innerHtml
+        updateLayout()
+        function updateLayout() {
+          const container = document.getElementById('sales-channel-area');
+            const itemsLengh = container.children.length;
+            if (itemsLengh > 3) {
+              container.classList.add('multi-line');
+            }else{
+              container.classList.remove('multi-line');
+            }
+        }
+    }
+
+
+
+
+</script>

@@ -1,0 +1,1220 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+
+{% render 'recommend-product' %}
+
+<link href="{{ 'zeo_lite_main.css' | asset_url }}" rel="stylesheet">
+
+  <!-- 可能会碰到不同国家使用不同资源的情况，注入一下language变量，与全局变量LANGUAGE一致 -->
+  {% assign language = shop.locale | default:'en' %}
+  <div class="zeo_lite_main-page">
+    <div class="zeo_lite_product-container">
+      {% case language %}
+      {% when 'de' %}
+      <img class="zeo_lite_EQ-PC zeo_lite_kv-bg" src="{{ 'zeo_lite_section1-de.png' | file_img_url: 'master' }}" alt="">
+      <img class="zeo_lite_EQ-MOB zeo_lite_kv-bg" src="{{ 'zeo_lite_section1-mob-de.png' | file_img_url: 'master' }}" alt="">
+      {% when 'ko' %}
+      <img class="zeo_lite_EQ-PC zeo_lite_kv-bg" src="{{ 'zeo_lite_section1-ko.jpg' | file_img_url: 'master' }}" alt="">
+      <img class="zeo_lite_EQ-MOB zeo_lite_kv-bg" src="{{ 'zeo_lite_section1-mob-ko.png' | file_img_url: 'master' }}" alt="">
+      {% when 'ru' %}
+      <img class="zeo_lite_EQ-PC zeo_lite_kv-bg" src="{{ 'zeo_lite_section1-ru.jpg' | file_img_url: 'master' }}" alt="">
+      <img class="zeo_lite_EQ-MOB zeo_lite_kv-bg" src="{{ 'zeo_lite_section1-mob-ru.jpg' | file_img_url: 'master' }}" alt="">
+      {% else %}
+      <img class="zeo_lite_EQ-PC zeo_lite_kv-bg" src="{{ 'zeo_lite_section1.png' | file_img_url: 'master' }}" alt="">
+      <img class="zeo_lite_EQ-MOB zeo_lite_kv-bg" src="{{ 'zeo_lite_section1-mob.png' | file_img_url: 'master' }}" alt="">
+      {% endcase %}
+      <div class="zeo_lite_EQ-PC zeo_lite_kv-title-back">
+        <div class="zeo_lite_big-title zeo_lite_kv-title">Zeo Lite</div>
+      </div>
+      <section data-section="1" class="zeo_lite_section zeo_lite_section-first">
+        <div class="zeo_lite_arrow"></div>
+        <div class="zeo_lite_kv-container">
+          <div class="zeo_lite_section-content">
+            <div class="zeo_lite_big-title">Zeo Lite</div>
+            <div class="zeo_lite_subtitle">Стирайте с уверенностью в каждом убороте</div>
+            <div class="zeo_lite_kv-desc">Представляем Zeo Lite, решение «Все в одном» для ваших потребностей в стирке и сушке, разработанное для предоставления несравненного комфорта и чистоты. Благодаря революционной технологии сушки Zeo-cycle®, системе самообслуживания иинтеллектуальному приложению, вы можете стирать с уверенностью.</div>
+          </div>
+        </div>
+      </section>
+      <section data-section="2" class="zeo_lite_section zeo_lite_section-second">
+        <div class="zeo_lite_section-content">
+          <div class="zeo_lite_video-box zeo_lite_videoBtn">
+            {% if section.settings.showYoutubeBtnOrVideo %}
+            <!--  "pref"需要更换为项目中真实的"robo_prefixer"值-->
+              {{ section.settings.youtobe_video | video_tag: class: "zeo_lite_video-main", autoplay: true, loop: true, muted: true, webkitPlaysinline: true, playsinline: true, type: "video/mp4" }}
+              <img class="zeo_lite_video-play-icon" src="{{ 'zeo_lite_video-icon.png' | file_img_url: 'master' }}" alt="">
+            {% endif %}
+          </div>
+        </div>
+      </section>
+      <section data-section="3" class="zeo_lite_section zeo_lite_section-third">
+        <div class="zeo_lite_section-content">
+          <div class="zeo_lite_card zeo_lite_card-1">
+            <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section3-1.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section3-1-mob.png' | file_img_url: 'master' }}" alt="">
+            <div class="zeo_lite_text-block">
+              <div class="zeo_lite_card-title">Технология сушки Zeo-cycle®</div>
+              <div class="zeo_lite_card-desc"> Бережная и мощная сушка для разных типов одежды</div>
+            </div>
+          </div>
+          {% if language !='sv' and language !='nb' %}
+          <div class="zeo_lite_EQ-PC zeo_lite_card zeo_lite_card-2">
+            {% if language =='ko' %}
+            <img src="{{ 'zeo_lite_section3-2-ko.png' | file_img_url: 'master' }}" alt="">
+            {% elsif language =='ru' %}
+            <img src="{{ 'zeo_lite_section3-2-ru.png' | file_img_url: 'master' }}" alt="">
+            {% else %}
+            <img src="{{ 'zeo_lite_section3-2.png' | file_img_url: 'master' }}" alt="">
+            {% endif %}
+            <div class="zeo_lite_text-block">
+              <div class="zeo_lite_card-title">Система самоочистки <br/>Roborock LintClear®</div>
+              <div class="zeo_lite_card-desc">Попрощайтесь с ворсом и трудностями обслуживания</div>
+            </div>
+          </div>
+          {% endif %}
+          <div class="zeo_lite_card zeo_lite_card-3">
+            <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section3-3.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section3-3-mob.png' | file_img_url: 'master' }}" alt="">
+            <div class="zeo_lite_text-block">
+              {% if language == 'zh-TW' %}
+              <div class="zeo_lite_card-title zeo_lite_EQ-PC">Удаление стойких пятен<sup>1</sup> и гигиеническая чистка</div>
+              <div class="zeo_lite_card-title zeo_lite_EQ-MOB">error</div>
+              {% else %}
+              <div class="zeo_lite_card-title">Удаление стойких пятен<sup>1</sup> и гигиеническая чистка</div>
+              {% endif %}
+              <div class="zeo_lite_card-desc">Очистит глубже, чем вы можете себе представить</div>
+            </div>
+          </div>
+          <div class="zeo_lite_card zeo_lite_card-4">
+            <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section3-4.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section3-4-mob.png' | file_img_url: 'master' }}" alt="">
+            <div class="zeo_lite_text-block">
+              <div class="zeo_lite_card-title">Автодозирование</div>
+              <div class="zeo_lite_card-desc">Работает в течение 30 дней без обслуживания<sup>2</sup> с оптимизированным использованием моющих средств </div>
+            </div>
+          </div>
+          <div class="zeo_lite_card zeo_lite_card-5">
+            <div class="zeo_lite_text-block">
+              <div class="zeo_lite_card-title">Приложение Roborock App</div>
+              <div class="zeo_lite_card-desc"> Будьте в курсе происходящего, и никогда не пропускайте цикл стирки</div>
+            </div>
+            <div class="zeo_lite_img-block">
+                {% case language %}
+                {% when 'de' %}
+                <img class="zeo_lite_img1" src="{{ 'zeo_lite_section3-5-1-de.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_img2" src="{{ 'zeo_lite_section3-5-2-de.png' | file_img_url: 'master' }}" alt="">
+                {% when 'ko' %}
+                <img class="zeo_lite_img1" src="{{ 'zeo_lite_section3-5-1-ko.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_img2" src="{{ 'zeo_lite_section3-5-2-ko.png' | file_img_url: 'master' }}" alt="">
+                {% when 'ru' %}
+                <img class="zeo_lite_img1" src="{{ 'zeo_lite_section3-5-1-ru.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_img2" src="{{ 'zeo_lite_section3-5-2-ru.png' | file_img_url: 'master' }}" alt="">
+                {% else %}
+                <img class="zeo_lite_img1" src="{{ 'zeo_lite_section3-5-1.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_img2" src="{{ 'zeo_lite_section3-5-2.png' | file_img_url: 'master' }}" alt="">
+                {% endcase %}
+            </div>
+          </div>
+          {% if language !='sv' and language !='nb' %}
+          <div class="zeo_lite_EQ-MOB zeo_lite_card zeo_lite_card-2">
+            {% if language =='ko' %}
+            <img src="{{ 'zeo_lite_section3-2-mob-ko.png' | file_img_url: 'master' }}" alt="">
+            {% elsif language =='ru' %}
+            <img src="{{ 'zeo_lite_section3-2-mob-ru.png' | file_img_url: 'master' }}" alt="">
+            {% else %}
+            <img src="{{ 'zeo_lite_section3-2-mob.png' | file_img_url: 'master' }}" alt="">
+            {% endif %}
+            <div class="zeo_lite_text-block">
+              <div class="zeo_lite_card-title">Система самоочистки <br/>Roborock LintClear®</div>
+              <div class="zeo_lite_card-desc">Попрощайтесь с ворсом и трудностями обслуживания</div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </section>
+      <section data-section="4" class="zeo_lite_section zeo_lite_section-forth">
+        <div class="zeo_lite_section-content">
+          <div class="zeo_lite_page-subtitle zeo_lite_center zeo_lite_fadein-up">«Все в одном»</div>
+          <div class="zeo_lite_page-title zeo_lite_center zeo_lite_fadein-up">Непревзойденное удобство<br/> для наилучшего ухода за тканями</div>
+          <div class="zeo_lite_p-card-container zeo_lite_fadein-up">
+            <div class="zeo_lite_card">
+              {% case language %}
+                {% when 'de' %}
+                <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-1-de.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-1-mob-de.png' | file_img_url: 'master' }}" alt="">
+                {% when 'ko' %}
+                <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-1-ko.jpg' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-1-mob-ko.jpg' | file_img_url: 'master' }}" alt="">
+                {% when 'ru' %}
+                <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-1-ru.jpg' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-1-mob-ru.jpg' | file_img_url: 'master' }}" alt="">
+                {% else %}
+                <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-1.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-1-mob.png' | file_img_url: 'master' }}" alt="">
+              {% endcase %}
+
+
+              <div class="zeo_lite_text-block">
+                <div class="zeo_lite_card-title">Большая вместимость</div>
+                <div class="zeo_lite_desc-block">
+                  <div class="zeo_lite_desc-item">
+                    <div class="zeo_lite_card-num zeo_lite_center">10 кг</div>
+                    <div class="zeo_lite_card-desc zeo_lite_center">Стиральная машина</div>
+                  </div>
+                  <div class="zeo_lite_line"></div>
+                  <div class="zeo_lite_desc-item">
+                    <div class="zeo_lite_card-num zeo_lite_center">6 кг</div>
+                    <div class="zeo_lite_card-desc zeo_lite_center">Сушка</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {% if shop.locale != 'zh-TW' and shop.locale != 'en-Global' and shop.locale != 'de' and shop.locale != 'ko' and shop.locale != 'sv' and shop.locale !='nb' and shop.locale != 'ru' %}
+            <div class="zeo_lite_card">
+              {% case language %}
+              {% when 'de' %}
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-2-de.jpg' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-2-mob-de.png' | file_img_url: 'master' }}" alt="">
+              {% when 'ru' %}
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-2-ru.png' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-2-mob-ru.png' | file_img_url: 'master' }}" alt="">
+              {% else %}
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-2.png' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-2-mob.png' | file_img_url: 'master' }}" alt="">
+              {% endcase %}
+              <div class="zeo_lite_text-block">
+                <div class="zeo_lite_card-title">Экономия времени</div>
+                <div class="zeo_lite_desc-block">
+                  <div class="zeo_lite_desc-item">
+                    <div class="zeo_lite_card-num zeo_lite_center">1 час</div>
+                    <div class="zeo_lite_card-desc zeo_lite_center">Быстрая стирка и сушка за час</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% endif %}
+
+
+            <div class="zeo_lite_card">
+              {% case language %}
+              {% when 'de' %}
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-3-de.png' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-3-mob-de.png' | file_img_url: 'master' }}" alt="">
+              {% when 'zh-TW' %}
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-3-tw.png' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-3-mob-tw.png' | file_img_url: 'master' }}" alt="">
+              {% when 'ko' %}
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-3-ko.png' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-3-mob-ko.png' | file_img_url: 'master' }}" alt="">
+              {% when 'ru' %}
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-3-ru.png' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-3-mob-ru.png' | file_img_url: 'master' }}" alt="">
+              {% else %}
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section4-3.png' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section4-3-mob.png' | file_img_url: 'master' }}" alt="">
+              {% endcase %}
+              <div class="zeo_lite_text-block">
+                <div class="zeo_lite_card-title">Удобство приложения</div>
+                <div class="zeo_lite_desc-block">
+                  <div class="zeo_lite_desc-item">
+                    <div class="zeo_lite_card-num zeo_lite_center">27 режимов</div>
+                    <div class="zeo_lite_card-desc zeo_lite_center">Программы для стирки и сушкиd</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-section="5" class="zeo_lite_section zeo_lite_section-fifth">
+        <div class="zeo_lite_section-content">
+          <div class="zeo_lite_canvas-block">
+            <canvas id="image-sequence-5"></canvas>
+          </div>
+          <div class="zeo_lite_text-block">
+            <div class="zeo_lite_EQ-MOB zeo_lite_page-title">Бережная сушка. Прекрасный уход. </div>
+            <div class="zeo_lite_text-area">
+              <div class="zeo_lite_left">
+                <div class="zeo_lite_EQ-PC zeo_lite_page-title">Бережная сушка. Прекрасный уход. </div>
+                <div class="zeo_lite_page-desc">Откройте для себя мощность технологии сушки Zeo-cycle®, вдохновленной Zeo Lite, которая защищает вашу одежду от усадки и повреждений, одновременно обеспечивая яркий блеск без использования экстремальных температур. </div>
+                <div class="zeo_lite_btn-line">
+                  <p class="zeo_lite_hidden-text">Узнайте больше про Zeo-cycle®</p>
+                  <div class="zeo_lite_btn-text">
+                    <p class="zeo_lite_show-text">Узнайте больше про Zeo-cycle®</p>
+                    <div class="zeo_lite_btn-mask"></div>
+                  </div>
+                  <img class="zeo_lite_btn-icon" src="{{ 'zeo_lite_section5-btn.png' | file_img_url: 'master' }}" alt="">
+                </div>
+              </div>
+              <div class="zeo_lite_right">
+                <img class="zeo_lite_img1" src="{{ 'zeo_lite_section5-icon1.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_img2" src="{{ 'zeo_lite_section5-icon2.png' | file_img_url: 'master' }}" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-section="6" class="zeo_lite_section zeo_lite_section-sixth">
+        <div class="zeo_lite_section-content">
+          <div class="zeo_lite_flex-block">
+            <div class="zeo_lite_img-block">
+              <img class="zeo_lite_img1 zeo_lite_fadein-up" src="{{ 'zeo_lite_section6-1.png' | file_img_url: 'master' }}" alt="">
+            </div>
+            <div class="zeo_lite_text-block zeo_lite_text-1">
+              <div>
+                <div class="zeo_lite_page-subtitle zeo_lite_fadein-up">Гигиеническая чистка</div>
+                <div class="zeo_lite_page-title zeo_lite_fadein-up">Очищает глубже, чем можно увидеть невооруженным глазом</div>
+                <div class="zeo_lite_EQ-PC zeo_lite_page-desc zeo_lite_fadein-up">Насладитесь непревзойденной чистотой способствующих здоровью результатов антиаллергенной гигиенической очистки. Zeo Lite удаляет бактерии, клещей, перхоть домашних животных, пыльцу и аллергены<sup>3</sup>, что делает эту стиральную машину идеальным выбором для семьи с домашними питомцами. </div>
+              </div>
+              <img class="zeo_lite_icon zeo_lite_fadein-up" src="{{ 'zeo_lite_section6-icon.png' | file_img_url: 'master' }}" alt="">
+            </div>
+            <div class="zeo_lite_EQ-MOB zeo_lite_page-desc zeo_lite_fadein-up">Насладитесь непревзойденной чистотой способствующих здоровью результатов антиаллергенной гигиенической очистки. Zeo Lite удаляет бактерии, клещей, перхоть домашних животных, пыльцу и аллергены<sup>3</sup>, что делает эту стиральную машину идеальным выбором для семьи с домашними питомцами. </div>
+          </div>
+          <div class="zeo_lite_flex-block zeo_lite_flex-2">
+            <div class="zeo_lite_text-block">
+              <div class="zeo_lite_page-subtitle zeo_lite_fadein-up">Мотор с прямым приводом</div>
+              <div class="zeo_lite_page-title zeo_lite_fadein-up">Улучшенная продуктивность с минимизацией проблем</div>
+              <div class="zeo_lite_page-desc zeo_lite_fadein-up">Попробуйте улучшенную продуктивность стирки и повышенную надежность с помощью мотора с прямым приводом без ременной передачи, гарантируя превосходные и долгосрочные результаты</div>
+            </div>
+            <div class="zeo_lite_img-block">
+              <img class="zeo_lite_img2 zeo_lite_fadein-up" src="{{ 'zeo_lite_section6-2.png' | file_img_url: 'master' }}" alt="">
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-section="7" class="zeo_lite_section zeo_lite_section-seventh">
+        <div class="zeo_lite_sticky-block">
+          <img class="zeo_lite_EQ-PC zeo_lite_back-img" src="{{ 'zeo_lite_section7-back.png' | file_img_url: 'master' }}" alt="">
+          <img class="zeo_lite_EQ-MOB zeo_lite_back-img" src="{{ 'zeo_lite_section7-back-mob.png' | file_img_url: 'master' }}" alt="">
+          <div class="zeo_lite_canvas-block">
+            <canvas id="image-sequence-7"></canvas>
+          </div>
+          <div class="zeo_lite_content-back">
+            {% if language != 'sv' and language != 'nb' %}
+            <div class="zeo_lite_title-block zeo_lite_title-block1">
+              <div class="zeo_lite_page-subtitle zeo_lite_center">Система самоочистки Roborock LintClear®</div>
+              <div class="zeo_lite_page-title zeo_lite_center">Попрощайтесь с ворсом[ Слово «ворс» означает «ворс от тканей»,<br/> а не шерсть котов и собак.] и трудностями обслуживания</div>
+              <div class="zeo_lite_EQ-PC zeo_lite_page-desc zeo_lite_center">Автоматически собирает ворс<sup>4</sup> и удаляет его из фильтра через отдельный водопровод, устраняя необходимость ручной очистки.</div>
+              {% case language %}
+              {% when 'zh-TW' %}
+              <div class="zeo_lite_EQ-PC zeo_lite_page-desc zeo_lite_page-desc-tip zeo_lite_center">*There have been updates to the Roborock LintClear System. The visual may display a prior version of this feature.!!!!</div>
+              {% else %}
+              {% endcase %}
+              <div class="zeo_lite_EQ-MOB zeo_lite_page-desc zeo_lite_center">Автоматически собирает ворс⁴ и удаляет его из фильтра через отдельный водопровод, устраняя необходимость ручной очистки.</div>
+              {% case language %}
+              {% when 'zh-TW' %}
+               <div class="zeo_lite_EQ-MOB zeo_lite_page-desc zeo_lite_page-desc-tip zeo_lite_center">*There have been updates to the Roborock LintClear System. The visual may display a prior version of this feature.!!!!</div>
+              {% else %}
+              {% endcase %}
+
+            </div>
+            {% endif %}
+            <div class="zeo_lite_title-block zeo_lite_title-block2">
+              <div class="zeo_lite_page-subtitle zeo_lite_center">Интеллектуальное автодозирование</div>
+              <div class="zeo_lite_page-title zeo_lite_center"> Получайте идеальную чистоту каждый раз </div>
+              <div class="zeo_lite_EQ-PC zeo_lite_page-desc zeo_lite_center">Автоматически дозирует моющее средство и кондиционер в зависимости от веса одежды для обеспечения работы в режиме «освобождения от ручного обслуживания».</div>
+              <div class="zeo_lite_EQ-MOB zeo_lite_page-desc zeo_lite_center">Автоматически дозирует моющее средство и кондиционер в зависимости от веса одежды для обеспечения работы в режиме «освобождения от ручного обслуживания». </div>
+            </div>
+            <div class="zeo_lite_title-block zeo_lite_title-block3">
+              <div class="zeo_lite_num-item">
+                <div class="zeo_lite_num">30 дней</div>
+                <div class="zeo_lite_num-desc">без обслуживания<sup>5</sup></div>
+              </div>
+              <div class="zeo_lite_num-item">
+                <div class="zeo_lite_num">580мл</div>
+                <div class="zeo_lite_num-desc">моющего средства</div>
+              </div>
+              <div class="zeo_lite_num-item">
+                <div class="zeo_lite_num">420мл</div>
+                <div class="zeo_lite_num-desc">кондиционера</div>
+              </div>
+            </div>
+            {% case language %}
+            {% when 'de' %}
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_img2" src="{{ 'zeo_lite_section7-2-1-de.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_img3" src="{{ 'zeo_lite_section7-2-2-de.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB zeo_lite_img zeo_lite_img2" src="{{ 'zeo_lite_section7-2-1-mob-de.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB zeo_lite_img zeo_lite_img3" src="{{ 'zeo_lite_section7-2-2-mob-de.png' | file_img_url: 'master' }}" alt="">
+            {% when 'ko' %}
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_img2" src="{{ 'zeo_lite_section7-2-1-ko.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_img3" src="{{ 'zeo_lite_section7-2-2-ko.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB zeo_lite_img zeo_lite_img2" src="{{ 'zeo_lite_section7-2-1-mob-ko.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB zeo_lite_img zeo_lite_img3" src="{{ 'zeo_lite_section7-2-2-mob-ko.png' | file_img_url: 'master' }}" alt="">
+            {% when 'ru' %}
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_img2" src="{{ 'zeo_lite_section7-2-1-ru.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_img3" src="{{ 'zeo_lite_section7-2-2-ru.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB zeo_lite_img zeo_lite_img2" src="{{ 'zeo_lite_section7-2-1-mob-ru.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB zeo_lite_img zeo_lite_img3" src="{{ 'zeo_lite_section7-2-2-mob-ru.png' | file_img_url: 'master' }}" alt="">
+            {% else %}
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_img2" src="{{ 'zeo_lite_section7-2-1.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_img3" src="{{ 'zeo_lite_section7-2-2.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB zeo_lite_img zeo_lite_img2" src="{{ 'zeo_lite_section7-2-1-mob.png' | file_img_url: 'master' }}" alt="">
+            <img class="zeo_lite_EQ-MOB zeo_lite_img zeo_lite_img3" src="{{ 'zeo_lite_section7-2-2-mob.png' | file_img_url: 'master' }}" alt="">
+            {% endcase %}
+          </div>
+        </div>
+      </section>
+      <section data-section="8" class="zeo_lite_section zeo_lite_section-eighth">
+        <div class="zeo_lite_section-content">
+          <div class="zeo_lite_content-card">
+            <div class="zeo_lite_page-subtitle zeo_lite_center">Приложение Roborock App</div>
+            <div class="zeo_lite_page-title zeo_lite_center">Больше функций и возможностей -одним нажатием</div>
+            <div class="zeo_lite_page-desc zeo_lite_center">С 27 режимами интеллектуальных программ стирки и сушки, идеально разработанных для ваших потребностей, ваша одежда будет непревзойденно чистой. </div>
+            <div class="zeo_lite_content-container">
+              <div class="zeo_lite_left">
+                <div class="zeo_lite_video-back">
+                  <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+                    {% case language %}
+                    {% when 'de' %}
+                    <source src="{{ 'zeo_lite_section8-de.mp4' | file_url }}" type="video/mp4"/>
+                    {% when 'zh-TW' %}
+                    <source src="{{ 'zeo_lite_section8-tw.mp4' | file_url }}" type="video/mp4"/>
+                    {% when 'ko' %}
+                    <source src="{{ 'zeo_lite_section8-ko.mp4' | file_url }}" type="video/mp4"/>
+                    {% when 'ru' %}
+                    <source src="{{ 'zeo_lite_section8-ru.mp4' | file_url }}" type="video/mp4"/>
+                    {% else %}
+                    <source src="{{ 'zeo_lite_section8.mp4' | file_url }}" type="video/mp4"/>
+                    {% endcase %}
+                  </video>
+                  <img class="zeo_lite_video-border" src="{{ 'zeo_lite_section8.png' | file_img_url: 'master' }}" alt="">
+                </div>
+              </div>
+              <div class="zeo_lite_right">
+                <div class="zeo_lite_grid-block zeo_lite_container-fadein-up-list">
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon1-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon1.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Смешанный </div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon2-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon2.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Быстрый</div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' or 'ko' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon3-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon3.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">ЭКО<br/>40-60</div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon4-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon4.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Шелк</div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon5-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon5.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Пух</div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon6-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon6.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Освежение<br/>воздухом </div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon7-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon7.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Антиаллергенная</div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon8-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon8.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text zeo_lite_break">Дезинфекция </div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon9-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon9.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Интенсивная</div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon10-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon10.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Бережная</div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon11-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon11.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Детская <br/>одежда </div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon12-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon12.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Спортивная одежда </div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon13-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon13.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Постельное белье </div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon14-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon14.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Нижнее белье </div>
+                  </div>
+                  <div class="zeo_lite_item zeo_lite_fadein-up-list">
+                    {% case language %}
+                    {% when 'zh-TW' %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon15-tw.png' | file_img_url: 'master' }}" alt="">
+                    {% else %}
+                    <img class="zeo_lite_icon" src="{{ 'zeo_lite_section8-icon15.png' | file_img_url: 'master' }}" alt="">
+                    {% endcase %}
+                    <div class="zeo_lite_text">Сезон</div>
+                  </div>
+                  <div class="zeo_lite_EQ-PC zeo_lite_more zeo_lite_fadein-up-list">и другие...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-section="9" class="zeo_lite_section zeo_lite_section-ninth">
+        <div class="zeo_lite_section-content">
+          <div class="zeo_lite_page-title zeo_lite_center">Очистка барабана</div>
+          <div class="zeo_lite_page-desc zeo_lite_center">Очистка барабана внутри и снаружи без усилий для беспроблемного опыта стирки. </div>
+          <div class="zeo_lite_content-line">
+            <div class="zeo_lite_content-item">
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section9-1.png' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section9-1-mob.png' | file_img_url: 'master' }}" alt="">
+              <div class="zeo_lite_tip">
+                <p class="zeo_lite_center">Автостирка</p>
+              </div>
+            </div>
+            <div class="zeo_lite_content-item">
+              <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_section9-2.png' | file_img_url: 'master' }}" alt="">
+              <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section9-2-mob.png' | file_img_url: 'master' }}" alt="">
+              <div class="zeo_lite_tip">
+                <p class="zeo_lite_center">Автосушка</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-section="10" class="zeo_lite_section zeo_lite_section-tenth">
+        <div class="zeo_lite_section-content">
+          <div class="zeo_lite_EQ-PC zeo_lite_content-line">
+            <div class="zeo_lite_left">
+              <div class="zeo_lite_page-subtitle zeo_lite_fadein-up">Автоматическое определение загрузки</div>
+              <div class="zeo_lite_page-title zeo_lite_fadein-up">Экономьте время, экономьте энергию</div>
+              <div class="zeo_lite_page-desc zeo_lite_fadein-up">Автоматически настраивает количество воды и время сушки в соответствии с весом одежды, экономит энергию и время одновременно тщательно стирая и высушивая вашу одежду.</div>
+            </div>
+            <div class="zeo_lite_right">
+              <img class="zeo_lite_EQ-PC zeo_lite_fadein-up" src="{{ 'zeo_lite_section10.png' | file_img_url: 'master' }}" alt="">
+            </div>
+          </div>
+          <div class="zeo_lite_EQ-MOB">
+            <div class="zeo_lite_page-subtitle zeo_lite_center">Автоматическое определение загрузки</div>
+            <div class="zeo_lite_page-title zeo_lite_center">Экономьте время, экономьте энергию</div>
+            <img class="zeo_lite_img" src="{{ 'zeo_lite_section10-mob.png' | file_img_url: 'master' }}" alt="">
+            <div class="zeo_lite_page-desc zeo_lite_center">Автоматически настраивает количество воды и время сушки в соответствии с весом одежды, экономит энергию и время одновременно тщательно стирая и высушивая вашу одежду.</div>
+          </div>
+        </div>
+      </section>
+      <section data-section="11" class="zeo_lite_section zeo_lite_section-eleventh">
+        <div class="zeo_lite_section-content">
+          <div class="zeo_lite_grid-block">
+            <div class="zeo_lite_item">
+              <img class="zeo_lite_icon" src="{{ 'zeo_lite_section11-1.png' | file_img_url: 'master' }}" alt="">
+              <p>Добавление одежды </p>
+            </div>
+            <div class="zeo_lite_item">
+              <img class="zeo_lite_icon" src="{{ 'zeo_lite_section11-2.png' | file_img_url: 'master' }}" alt="">
+              <p>Управление по WiFi </p>
+            </div>
+            <div class="zeo_lite_item">
+              <img class="zeo_lite_icon" src="{{ 'zeo_lite_section11-3.png' | file_img_url: 'master' }}" alt="">
+              <p>Блокировки от детей </p>
+            </div>
+            <div class="zeo_lite_item">
+              <img class="zeo_lite_icon" src="{{ 'zeo_lite_section11-4.png' | file_img_url: 'master' }}" alt="">
+              <p>Внутренняя подсветка Функция </p>
+            </div>
+            <div class="zeo_lite_item">
+              <img class="zeo_lite_icon" src="{{ 'zeo_lite_section11-5.png' | file_img_url: 'master' }}" alt="">
+              <p>Запоминания при отключении электричества </p>
+            </div>
+            <div class="zeo_lite_item">
+              <img class="zeo_lite_icon" src="{{ 'zeo_lite_section11-6.png' | file_img_url: 'master' }}" alt="">
+              <p>Обновление прошивки </p>
+            </div>
+            <div class="zeo_lite_item">
+              <img class="zeo_lite_icon" src="{{ 'zeo_lite_section11-7.png' | file_img_url: 'master' }}" alt="">
+              <p>Система интеллектуального распыления </p>
+            </div>
+            <div class="zeo_lite_item">
+              <img class="zeo_lite_icon" src="{{ 'zeo_lite_section11-8.png' | file_img_url: 'master' }}" alt="">
+              <p>Барабан из нержавеющей стали</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-section="12" class="zeo_lite_section zeo_lite_section-twelfth">
+        <div class="zeo_lite_content">
+          <div class="zeo_lite_left">
+            <div class="zeo_lite_dimensions-title">Размеры Zeo Lite</div>
+            <div class="zeo_lite_line"></div>
+            <div class="zeo_lite_dimensions-number">595 × 682 × 850 mm</div>
+            <div class="zeo_lite_EQ-MOB zeo_lite_line"></div>
+            {% if shop.locale == 'zh-TW' %}
+            <!-- 台湾没有颜色选择 -->
+            {% else %}
+            <div class="zeo_lite_dimensions-title zeo_lite_colors">Доступна в 1 цвете：Белый</div>
+              {% if shop.locale  != 'ru' %}
+              <div class="zeo_lite_line"></div>
+              <div class="zeo_lite_btns">
+                <div class="zeo_lite_btn zeo_lite_btn1">
+                  <div class="zeo_lite_color zeo_lite_white"></div>
+                </div>
+                <div class="zeo_lite_btn zeo_lite_btn2">
+                  <div class="zeo_lite_color zeo_lite_black"></div>
+                </div>
+              </div>
+              {% endif %}
+            {% endif %}
+
+          </div>
+          <div class="zeo_lite_right">
+            {% if shop.locale == 'zh-TW' %}
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_white" src="{{ 'zeo_lite_section12-1-ko.png' | file_img_url: 'master' }}" alt="">
+            {% elsif shop.locale == 'ko' %}
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_white" src="{{ 'zeo_lite_section12-1-ko.png' | file_img_url: 'master' }}" alt="">
+            {% elsif shop.locale == 'ru' %}
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_white" src="{{ 'zeo_lite_section12-1-ru.png' | file_img_url: 'master' }}" alt="">
+            {% else %}
+            <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_white" src="{{ 'zeo_lite_section12-1.png' | file_img_url: 'master' }}" alt="">
+            {% endif %}
+            {% if shop.locale == 'zh-TW' %}
+                <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_black" src="{{ 'zeo_lite_section12-2-ko.png' | file_img_url: 'master' }}" alt="">
+            {% else %}
+                <img class="zeo_lite_EQ-PC zeo_lite_img zeo_lite_black" src="{{ 'zeo_lite_section12-2.png' | file_img_url: 'master' }}" alt="">
+            {% endif %}
+            {% if shop.locale == 'ko' %}
+            <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section12-1-mob-ko.png' | file_img_url: 'master' }}" alt="">
+            {% elsif shop.locale == 'ru' %}
+            <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section12-1-mob-ru.png' | file_img_url: 'master' }}" alt="">
+            {% else %}
+            <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_section12-1-mob.png' | file_img_url: 'master' }}" alt="">
+            {% endif %}
+
+            {% if shop.locale == 'zh-TW' or shop.locale == 'ru'%}
+            <!-- 台湾没有颜色选择 -->
+            {% else %}
+            <img class="zeo_lite_EQ-MOB zeo_lite_img" src="{{ 'zeo_lite_section12-3-mob.png' | file_img_url: 'master' }}" alt="">
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <section data-section="30" class="zeo_lite_section zeo_lite_section-modal">
+        <div class="zeo_lite_back">
+          <div class="zeo_lite_content">
+            <div class="zeo_lite_modal-card">
+              <div class="zeo_lite_left">
+                <div class="zeo_lite_title">Что такое технология сушки Zeo-cycle®？ </div>
+                <div class="zeo_lite_desc">В отличии от традиционной технологии сушки, технология сушки Zeo-cycle® эффективно захватывает влагу из влажной одежды, без применения экстремальных температур, благодаря высокой способности цеолит к абсорбцииводяного пара.<br/><br/>ZЦеолит обладаютсильной абсорбцией благодаря своему уникальному строению. Общая поверхность цеолит, используемого в Zeo-cycle® для абсорбции водного пара, составляет 288 000 кв. м<sup>6</sup>, чтов 41 143 раза больше его физической площади<sup>7</sup>. С помощью мощого потока воздуха вся поверхность может быть полностью задействована в течение минуты, что повышает эффективность сушки без необходимости применения высоких температур. </div>
+
+                <div class="zeo_lite_EQ-PC zeo_lite_num-block">
+                  <div class="zeo_lite_number">288,000 <span class="zeo_lite_unit">кв. м</span></div>
+                  <div class="zeo_lite_text">абсорбции водного пара</div>
+                  <div class="zeo_lite_number">41,143 <span class="zeo_lite_unit">раза больше его физической площади</span></div>
+                  {% if shop.locale == 'de' or shop.locale == 'en-Global' %}
+                  <div class="zeo_lite_text" style="margin-bottom: 0;">*На основе внутренних испытаний, проведённых производителем с использованием модуля Roborock Zeo One.*</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="zeo_lite_right">
+                <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_modal-1.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_modal-1-mob.png' | file_img_url: 'master' }}" alt="">
+              </div>
+            </div>
+            <div class="zeo_lite_modal-card">
+              <div class="zeo_lite_left">
+                <div class="zeo_lite_EQ-MOB zeo_lite_num-block">
+                  <div class="zeo_lite_number">288,000 <span class="zeo_lite_unit">кв. м</span></div>
+                  <div class="zeo_lite_text">абсорбции водного пара</div>
+                  <div class="zeo_lite_number">41,143 <span class="zeo_lite_unit">раза больше его физической площади</span></div>
+                  {% if shop.locale == 'de' or shop.locale == 'en-Global' %}
+                  <div class="zeo_lite_text" style="margin-bottom: 0;">*На основе внутренних испытаний, проведённых производителем с использованием модуля Roborock Zeo One.*</div>
+                  {% endif %}
+                </div>
+                <div class="zeo_lite_title">Как работает Zeo-cycle®?</div>
+                <div class="zeo_lite_desc">Zeo-cycle® разработана с уникальной системой двойной циркуляции воздуха :Воздух постоянно циркулирует, и направляя его к цеолит . Осушенный воздух затем возвращается в барабан, продолжая процесс удаления влаги из одежды.<br/><br/>Регенерационный воздушный контур обрабатывает цеолит, удаляя влагу и восстанавливая его способность цеолит к абсорбции.</div>
+              </div>
+              <div class="zeo_lite_right">
+                <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_modal-2.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_modal-2-mob.png' | file_img_url: 'master' }}" alt="">
+              </div>
+            </div>
+            <div class="zeo_lite_modal-card">
+              <div class="zeo_lite_left">
+                <div class="zeo_lite_title">Почему Zeo-cycle®?</div>
+                <div class="zeo_lite_desc">Знаете ли вы, что сушка одежды при высоких температурах не всегда является оптимальным решением? Традиционная технология конденсационной сушкиобычно работают при температурах выше 80 или даже 100 градусов. Такие высокие температуры могут ослаблять волокна ткани, нанося необратимый ущерб одежде, особенно шерстяным и шелковым изделиям. Zeo-cycle® вы можете не беспокоиться о усадке, деформации или потере цвета. <br/><br/>Идеальная температура для стирки и сушки шерстяных свитеров составляет от 30 до 40 градусов. С режимом стирки и сушки шерстяных вещей Zeo One вы можете быть уверены, что температура остается стабильной в этом оптимальном диапазоне<sup>8</sup>, обеспечивая вашим деликатным предметам гардероба необходимый уход.</div>
+              </div>
+              <div class="zeo_lite_right">
+                <img class="zeo_lite_EQ-PC" src="{{ 'zeo_lite_modal-3.png' | file_img_url: 'master' }}" alt="">
+                <img class="zeo_lite_EQ-MOB" src="{{ 'zeo_lite_modal-3-mob.png' | file_img_url: 'master' }}" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="zeo_lite_bottom">
+          <div class="zeo_lite_line-block">
+            <div class="zeo_lite_line">
+              <div class="zeo_lite_progress"></div>
+            </div>
+            <img class="zeo_lite_icon" src="{{ 'zeo_lite_close_ico.png' | file_img_url: 'master' }}" alt="">
+          </div>
+        </div>
+      </section>
+
+      <section data-section="58" class="zeo_lite_section zeo_lite_contrast-container"  {% if shop.locale == 'zh-TW' %} style="display: none;" {% endif %}>
+        <div class="zeo_lite_substance">
+          <div class="zeo_lite_title"> </div>
+          <div id="compare-table" class="zeo_lite_compare-table">
+            {% if shop.locale == 'ko' %}
+            <div>
+                <img style="display: none;" src="{{ 'zeo_lite_zeo_one-ko.png' | file_img_url: 'master' }}" alt="zeo-one">
+                <img style="display: none;" src="{{ 'zeo_lite_zeo_lite-ko.png' | file_img_url: 'master' }}" alt="zeo-lite">
+              </div>
+            {% elsif shop.locale == 'ru' %}
+              <div>
+                  <img style="display: none;" src="{{ 'zeo_lite_zeo_one-ru.png' | file_img_url: 'master' }}" alt="zeo-one">
+                  <img style="display: none;" src="{{ 'zeo_lite_zeo_lite-ru.png' | file_img_url: 'master' }}" alt="zeo-lite">
+                </div>
+            {% else %}
+            <div>
+              <img style="display: none;" src="{{ 'zeo_lite_zeo_one.png' | file_img_url: 'master' }}" alt="zeo-one">
+              <img style="display: none;" src="{{ 'zeo_lite_zeo_lite.png' | file_img_url: 'master' }}" alt="zeo-lite">
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% if shop.locale != 'sv' and shop.locale != 'ko' and shop.locale != 'nb' and shop.locale != 'ko' %}
+        <div class="zeo_lite_see-more-div">
+          <a class="zeo_lite_see-more-a" href="/pages/washer-dryer-compare">Посмотреть более детальные сравнения</a>
+        </div>
+        {% endif %}
+        {% if shop.locale == 'sv' or shop.locale == 'nb' %}
+        <script id="compare_data" type="application/json">
+            {
+              "pro1": {
+                "choose": "Выберите модели",
+                "name": "Zeo One",
+                "imgsrc": "{{ 'zeo_lite_zeo_one.png' | file_img_url: 'master' }}",
+                "open_purchase": {{ section.settings.open_purchase1 }},
+                "btntext": "{{ section.settings.btn_text1 }}",
+                "btn_link": "{{ section.settings.btn_link1 }}",
+                "show_link_btn": {{ section.settings.show_link_btn1 }},
+                "item1-1": "Большая вместимость",
+                "item2-1-b": "Сенсорный цветной дисплей",
+                "item3-1": "Технология сушки Zeo-cycle®",
+                "item4-1-b": "Пастеризация",
+                "item5-1": "Автодозирование",
+                "item7-1": "Дистанционного управление через приложение",
+                "item8-1": "Алгоритм стирки и сушки",
+                "item9-1": "27 режимов стирки",
+                "item10-1": "Сушка и стирка Woolmark",
+                "patentsrc1": "{{ 'zeo_lite_section5-icon1.png' | file_img_url: 'master' }}",
+                "patentsrc2": "{{ 'zeo_lite_section5-icon2.png' | file_img_url: 'master' }}"
+              },
+              "pro2": {
+                "choose": "Выберите модели",
+                "name": "Zeo Lite",
+                "imgsrc": "{{ 'zeo_lite_zeo_lite.png' | file_img_url: 'master' }}",
+                "open_purchase": {{ section.settings.open_purchase2 }},
+                "btntext": "{{ section.settings.btn_text2 }}",
+                "btn_link": "{{ section.settings.btn_link2 }}",
+                "show_link_btn": {{ section.settings.show_link_btn2 }},
+                "item1-1": "Большая вместимость",
+                "item2-1-b": "Диск + Сенсорный светодиодный дисплей",
+                "item3-1": "Технология сушки Zeo-cycle®",
+                "item4-1-b": "Стерилизация ультрафиолетом",
+                "item5-1": "Автодозирование",
+                "item7-1": "Дистанционного управление через приложение",
+                "item8-1": "Алгоритм стирки и сушки",
+                "item9-1": "27 режимов стирки",
+                "item10-1": "Сушка и стирка Woolmark",
+                "patentsrc1": "{{ 'zeo_lite_section5-icon1.png' | file_img_url: 'master' }}",
+                "patentsrc2": "{{ 'zeo_lite_section5-icon2.png' | file_img_url: 'master' }}"
+              }
+            }
+          </script>
+        {% elsif shop.locale == 'ko' %}
+        <script id="compare_data" type="application/json">
+            {
+              "pro1": {
+                "choose": "Выберите модели",
+                "name": "Zeo One",
+                "imgsrc": "{{ 'zeo_lite_zeo_one-ko.png' | file_img_url: 'master' }}",
+                "open_purchase": {{ section.settings.open_purchase1 }},
+                "btntext": "{{ section.settings.btn_text1 }}",
+                "btn_link": "{{ section.settings.btn_link1 }}",
+                "show_link_btn": {{ section.settings.show_link_btn1 }},
+                "item1-1": "Большая вместимость",
+                "item2-1-b": "Сенсорный цветной дисплей",
+                "item3-1": "Технология сушки Zeo-cycle®",
+                "item4-1-b": "Пастеризация",
+                "item5-1": "Автодозирование",
+                "item7-1": "Дистанционного управление через приложение",
+                "item8-1": "Алгоритм стирки и сушки",
+                "item9-1": "27 режимов стирки",
+                "item10-1": "Сушка и стирка Woolmark",
+                "patentsrc1": "{{ 'zeo_lite_section5-icon1.png' | file_img_url: 'master' }}",
+                "patentsrc2": "{{ 'zeo_lite_section5-icon2.png' | file_img_url: 'master' }}"
+              },
+              "pro2": {
+                "choose": "Выберите модели",
+                "name": "Zeo Lite",
+                "imgsrc": "{{ 'zeo_lite_zeo_lite-ko.png' | file_img_url: 'master' }}",
+                "open_purchase": {{ section.settings.open_purchase2 }},
+                "btntext": "{{ section.settings.btn_text2 }}",
+                "btn_link": "{{ section.settings.btn_link2 }}",
+                "show_link_btn": {{ section.settings.show_link_btn2 }},
+                "item1-1": "Большая вместимость",
+                "item2-1-b": "Диск + Сенсорный светодиодный дисплей",
+                "item3-1": "Технология сушки Zeo-cycle®",
+                "item4-1-b": "Стерилизация ультрафиолетом",
+                "item5-1": "Автодозирование",
+                "item7-1": "Дистанционного управление через приложение",
+                "item8-1": "Алгоритм стирки и сушки",
+                "item9-1": "27 режимов стирки",
+                "item10-1": "Сушка и стирка Woolmark",
+                "patentsrc1": "{{ 'zeo_lite_section5-icon1.png' | file_img_url: 'master' }}",
+                "patentsrc2": "{{ 'zeo_lite_section5-icon2.png' | file_img_url: 'master' }}"
+              }
+            }
+          </script>
+        {% else %}
+        <script id="compare_data" type="application/json">
+          {
+            "pro1": {
+              "choose": "Выберите модели",
+              "name": "Zeo One",
+              "imgsrc": "{{ 'zeo_lite_zeo_one.png' | file_img_url: 'master' }}",
+              "open_purchase": {{ section.settings.open_purchase1 }},
+              "btntext": "{{ section.settings.btn_text1 }}",
+              "btn_link": "{{ section.settings.btn_link1 }}",
+              "show_link_btn": {{ section.settings.show_link_btn1 }},
+              "item1-1": "Большая вместимость",
+              "item2-1-b": "Сенсорный цветной дисплей",
+              "item3-1": "Технология сушки Zeo-cycle®",
+              "item4-1-b": "Пастеризация",
+              "item5-1": "Автодозирование",
+              "item6-1": "Система самоочистки Roborock LintClear®",
+              "item7-1": "Дистанционного управление через приложение",
+              "item8-1": "Алгоритм стирки и сушки",
+              "item9-1": "27 режимов стирки",
+              "item10-1": "Сушка и стирка Woolmark",
+              "patentsrc1": "{{ 'zeo_lite_section5-icon1.png' | file_img_url: 'master' }}",
+              "patentsrc2": "{{ 'zeo_lite_section5-icon2.png' | file_img_url: 'master' }}"
+            },
+            "pro2": {
+              "choose": "Выберите модели",
+              "name": "Zeo Lite",
+              "imgsrc": "{{ 'zeo_lite_zeo_lite.png' | file_img_url: 'master' }}",
+              "open_purchase": {{ section.settings.open_purchase2 }},
+              "btntext": "{{ section.settings.btn_text2 }}",
+              "btn_link": "{{ section.settings.btn_link2 }}",
+              "show_link_btn": {{ section.settings.show_link_btn2 }},
+              "item1-1": "Большая вместимость",
+              "item2-1-b": "Диск + Сенсорный светодиодный дисплей",
+              "item3-1": "Технология сушки Zeo-cycle®",
+              "item4-1-b": "Стерилизация ультрафиолетом",
+              "item5-1": "Автодозирование",
+              "item6-1": "Система самоочистки Roborock LintClear®",
+              "item7-1": "Дистанционного управление через приложение",
+              "item8-1": "Алгоритм стирки и сушки",
+              "item9-1": "27 режимов стирки",
+              "item10-1": "Сушка и стирка Woolmark",
+              "patentsrc1": "{{ 'zeo_lite_section5-icon1.png' | file_img_url: 'master' }}",
+              "patentsrc2": "{{ 'zeo_lite_section5-icon2.png' | file_img_url: 'master' }}"
+            }
+          }
+        </script>
+        {% endif %}
+      </section>
+
+      <section data-section="54" class="zeo_lite_section zeo_lite_email-container">
+        <div class="zeo_lite_text-area">
+          <!-- form元素要保留 -->
+          <section class="zeo_lite_email zeo_lite_container">
+            {% form 'customer' %}
+            {{ form.errors | default_errors }}
+            {% if form.posted_successfully? %}
+            <div class="zeo_lite_newsletter--form zeo_lite_py-9 zeo_lite_space-responsive">
+              <div class="zeo_lite_note zeo_lite_form-success">{{ 'general.index.subscription_success' | t }}</div>
+            </div>
+            {% else %}
+            <h2 class="zeo_lite_p-title">Следите за новостями</h2>
+            <p class="zeo_lite_p-desc">Подписывайтесь на оповещения о наличии товаров, эксклюзивных предложениях, акциях и многом другом.</p>
+            <div class="zeo_lite_p-input">
+              <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-zeo-lite">
+              <div class="zeo_lite_input-box" style="border: 1px solid #d6d6d6;">
+                <input style="outline: none;" type="email" required
+                  value="{% if customer %}{{ customer.email }}{% endif %}"
+                  placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP" autocorrect="off"
+                  autocapitalize="off">
+                <span class="zeo_lite_bg-primary">
+                  <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                    <span>
+                      <svg class="zeo_lite_Subscription" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                        <image class="zeo_lite_Subscription" x="0px" y="0px" width="24px" height="25px"
+                          xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                      </svg>
+                    </span>
+                    <span class="zeo_lite_newsletter__submit-text--small">
+                      <span class="zeo_lite_icon zeo_lite_icon-arrow-right" aria-hidden="true"></span>
+                    </span>
+                  </button>
+                </span>
+              </div>
+            </div>
+            {% endif %}
+            {% endform %}
+            <div class="zeo_lite_agreement">
+              <div>
+                <a href="/pages/privacy-policy">{{ 'general.index.privacy_policy' | t }}</a>
+                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+                </svg>
+              </div>
+              <div>
+                <a href="/pages/user-agreement">{{ 'general.index.user_agreement' | t }}</a>
+                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+                </svg>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section data-section="57" class="zeo_lite_section zeo_lite_notes-container">
+        <p><span style='font-size:1.3em'>*</span> Изображения и видеоприведены исключительно в иллюстративных целях и могут представлять продукт не точным образом.</p>
+        <p><span>1.</span> Сертифицирована по правилам IEC 60456-2022, сертификация № 4840123157301 от TÜV SÜD.</p>
+        <p><span>2.</span> На основе внутреннего тестирования, проведенного производителем. Расчет проведен на основе загрузки стиральной машины семьи из трех человек при условии частоты стирок раз в два дня. Отдельные результаты могут отличаться.</p>
+        <p><span>3.</span> Сертифицирована по правилам GCN CCB GR 060CS, сертификация № Z2GCN 118006 0025 Rev. 01 от TUV SUD.</p>
+        <p><span>4.</span> Слово «ворс» означает «ворс от тканей», а не шерсть котов и собак.</p>
+        <p><span>5.</span> На основании внутренних испытаний, проведенных производителем. Расчеты основаны на нагрузке семьи из трех человек и частоте стирок — один раз в два дня. Индивидуальные результаты могут различаться.</p>
+        <p><span>6.</span> На основе внутреннего тестирования, проведенного производителем.</p>
+        <p><span>7.</span> На основе внутреннего тестирования, проведенного производителем.</p>
+
+        {% if shop.locale != 'zh-TW' and shop.locale != 'sv' and shop.locale != 'nb'%}
+        <p><span>8.</span> На основе внутреннего тестирования, проведенного производителем.</p>
+        {% if shop.locale != 'ko' and shop.locale != 'ru' %}
+        <p>error</p>
+        {% endif %}
+        {% endif %}
+
+      </section>
+    </div>
+    <div class="zeo_lite_full_screen_video">
+      <button type="button" class="zeo_lite_video-close zeo_lite_modal-close" data-dismiss="modal" aria-label="Close">
+        <img class="zeo_lite_ico-close"
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+      </button>
+      <div class="zeo_lite_full_video" role="document">
+        <div class="zeo_lite_modal-body">
+          <div class="zeo_lite_embed-responsive zeo_lite_embed-responsive-16by9">
+            {% comment %} q5eh1AufmCQ {% endcomment %}
+            <iframe class="zeo_lite_as-youtube-video" id="youtubeVideoFrame"
+              src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+<script defer src="{{ 'zeo_lite_main.js' | asset_url }}"></script>
+
+  {% schema %}
+    {
+      "name": "page",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "showYoutubeBtnOrVideo",
+          "label": "show Youtube Btn Or Video",
+          "default": true
+        },
+        {
+          "type": "video",
+          "id": "youtobe_video",
+          "label": "Web Video"
+        },
+        {
+          "type": "text",
+          "id": "youtubeVideoId",
+          "label": "youtubeVideoId",
+          "default": "youtubeVideo Id"
+        },
+        {
+          "type": "checkbox",
+          "id": "showPurchase",
+          "label": "Show purchase btn",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "purchaseText",
+          "label": "purchase btn text",
+          "default": "Purchase Now"
+        },
+        {
+          "type": "url",
+          "id": "live_link",
+          "label": "Live botton link"
+        },
+        {
+          "type": "text",
+          "id": "btn_text1",
+          "label": "compare btn text 1",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase1",
+          "label": "compare btn 1 open purchase",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_link_btn1",
+          "label": "show link btn1",
+          "default": false
+        }, {
+          "type": "url",
+          "id": "btn_link1",
+          "label": "btn link1"
+        }, {
+          "type": "text",
+          "id": "btn_text2",
+          "label": "compare btn text 2",
+          "default": "Coming Soon"
+        }, {
+          "type": "checkbox",
+          "id": "open_purchase2",
+          "label": "compare btn 2 open purchase",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_link_btn2",
+          "label": "show link btn2",
+          "default": false
+        },{
+          "type": "url",
+          "id": "btn_link2",
+          "label": "btn link2"
+        }, {
+          "type": "text",
+          "id": "btn_text3",
+          "label": "compare btn text 3",
+          "default": "Coming Soon"
+        }, {
+          "type": "checkbox",
+          "id": "open_purchase3",
+          "label": "compare btn 3 open purchase",
+          "default": false
+        }, {
+          "type": "checkbox",
+          "id": "show_link_btn3",
+          "label": "show link btn3",
+          "default": false
+        },{
+          "type": "url",
+          "id": "btn_link3",
+          "label": "btn link3"
+        }, {
+          "type": "checkbox",
+          "id": "show_recommend",
+          "label": "Show recommend navigation",
+          "default": false
+        }, {
+          "type": "text",
+          "id": "recommend_product_title",
+          "label": "Recommend product title",
+          "default": "Roborock S7 MaxV"
+        }, {
+          "type": "text",
+          "id": "recommend_product_btn",
+          "label": "Recommend product button",
+          "default": "Buy now"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "recommend_product",
+          "name": "Recommend product",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Recommend product"
+            },
+            {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Product image",
+              "info": "180 x 180.jpg recommended"
+            },
+            {
+              "type": "text",
+              "id": "product_name",
+              "label": "Product name"
+            },
+            {
+              "type": "text",
+              "id": "product_class_name_prefix",
+              "label": "Product class name prefix for SEO"
+            }, {
+              "type": "text",
+              "id": "link1",
+              "label": "link1"
+            }, {
+              "type": "image_picker",
+              "id": "link_image1",
+              "label": "link image 1",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link2",
+              "label": "link2"
+            }, {
+              "type": "image_picker",
+              "id": "link_image2",
+              "label": "link image 2",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link3",
+              "label": "link3"
+            }, {
+              "type": "image_picker",
+              "id": "link_image3",
+              "label": "link image 3",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link4",
+              "label": "link4"
+            }, {
+              "type": "image_picker",
+              "id": "link_image4",
+              "label": "link image 4",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link5",
+              "label": "link5"
+            }, {
+              "type": "image_picker",
+              "id": "link_image5",
+              "label": "link image 5",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link6",
+              "label": "link6"
+            }, {
+              "type": "image_picker",
+              "id": "link_image6",
+              "label": "link image 6",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link7",
+              "label": "link7"
+            }, {
+              "type": "image_picker",
+              "id": "link_image7",
+              "label": "link image 7",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link8",
+              "label": "link8"
+            }, {
+              "type": "image_picker",
+              "id": "link_image8",
+              "label": "link image 8",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link9",
+              "label": "link9"
+            }, {
+              "type": "image_picker",
+              "id": "link_image9",
+              "label": "link image 9",
+              "info": "70 x 25.jpg recommended"
+            }
+          ]
+        }
+      ]
+    }
+  {% endschema %}

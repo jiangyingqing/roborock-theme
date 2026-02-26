@@ -1,0 +1,152 @@
+{% assign key_values = settings.options | split: ';' %}
+<label for="form-field-{{ id }}"
+  class="form-label font-family-bold display-2 w-100 text-white text-center{% if forloopindex == 3 %} mb-0{% else %} mb-4{% endif %} mb-md-9 px-md-9">{{ settings.title }}</label>
+<div class="row no-gutters px-5 px-md-0 {% if forloopindex == 1 or forloopindex == 3 or forloopindex == 4 or forloopindex == 5 or forloopindex == 7 %}justify-content-between{% elsif forloopindex == 6 %} justify-content-around{% else %}justify-content-center{% endif %}">
+  <!-- 选项部分 -->
+  {% for key_value in key_values %}
+  {% assign value_label = key_value | split: ':' %}
+  <div
+    class="col-12 col-md-auto d-flex justify-content-center form-check{% if settings.inline %} form-check-inline{% endif %} {% if forloopindex == 1 or forloopindex == 3 or forloopindex == 4 or forloopindex == 5 or forloopindex == 6 or forloopindex == 7 %}mx-0{% else %}mx-9 space-responsive{% endif %}">
+    <input
+      class="form-check-input mx-0 next as-form-check-input{% if forloopindex == total %} as-form-check-button{% endif %}"
+      type="{{ type }}" {% if forloop.first %}{% if settings.required %}required="required" {% endif %}{% endif %}
+      name="{{ settings.name }}" id="form-field-{{ id }}-{{ forloop.index }}" data-question="{{ settings.title }}" data-options="{{ value_label[1] }}" value="{{ value_label[0] }}">
+    <label
+      class="form-check-label display-4 text-white rounded-lg px-3 py-md-0{% if forloopindex == 4 %} mt-5 mt-md-3{% else %} py-2 mt-3{% endif %} d-block d-md-flex align-items-center justify-content-center{% if forloopindex == 4 or forloopindex == 5 or forloopindex == 7 %} square-350{% elsif forloopindex == 1 or forloopindex == 3 %} square-300{% elsif forloopindex == 6 %} rectangle-500{% endif %}"
+      for="form-field-{{ id }}-{{ forloop.index }}">
+      {% if forloopindex == 1 %}
+        {% if forloop.index == 1 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-1 py-0 py-md-3" src="{{ 'quiz-q1-1.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 2 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-1 py-0 py-md-3" src="{{ 'quiz-q1-2.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 3 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-1 py-0 py-md-3" src="{{ 'quiz-q1-3.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 px-0 px-md-2 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 4 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-1 py-0 py-md-3" src="{{ 'quiz-q1-4.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 px-0 px-md-2 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% endif %}
+      {% elsif forloopindex == 3 %}
+        {% if forloop.index == 1 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-2 py-0 py-md-3" src="{{ 'quiz-q3-1.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 2 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-2 py-0 py-md-3" src="{{ 'quiz-q3-2.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 3 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-2 py-0 py-md-3" src="{{ 'quiz-q3-3.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 4 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-2 py-0 py-md-3" src="{{ 'quiz-q3-4.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% endif %}
+      {% elsif forloopindex == 4 %}
+        {% if forloop.index == 1 %}
+        <div class="row justify-content-center">
+          <div class="col-5 col-md-12 text-center py-0 py-md-3">
+            <div class="quiz-box rounded-pill d-inline-block overflow-hidden">
+              <picture>
+                <img class="img-fluid lazyload img-height-0" src="{{ 'quiz-q4-1.jpg' | asset_img_url: 'master' }}">
+              </picture>
+            </div>
+          </div>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 px-0 px-md-2 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 2 %}
+        <div class="row justify-content-center">
+          <div class="col-5 col-md-12 text-center py-0 py-md-3">
+            <div class="quiz-box rounded-pill d-inline-block overflow-hidden">
+              <picture>
+                <img class="img-fluid lazyload img-height-0" src="{{ 'quiz-q4-2.jpg' | asset_img_url: 'master' }}">
+              </picture>
+            </div>
+          </div>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 px-0 px-md-2 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 3 %}
+        <div class="row justify-content-center">
+          <div class="col-5 col-md-12 text-center py-0 py-md-3">
+            <div class="quiz-box rounded-pill d-inline-block overflow-hidden">
+              <picture>
+                <img class="img-fluid lazyload img-height-0" src="{{ 'quiz-q4-3.jpg' | asset_img_url: 'master' }}">
+              </picture>
+            </div>
+          </div>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 px-0 px-md-2 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% endif %}
+      {% elsif forloopindex == 7 %}
+        {% if forloop.index == 1 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-1 py-0 py-md-3" src="{{ 'quiz-q7-1.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 2 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-1 py-0 py-md-3" src="{{ 'quiz-q7-2.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% elsif forloop.index == 3 %}
+        <div class="row justify-content-center">
+          <picture class="col-5 col-md-12 text-center">
+            <img class="img-fluid lazyload img-height-1 py-0 py-md-3" src="{{ 'quiz-q7-3.png' | asset_img_url: 'master' }}">
+          </picture>
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-7 col-md-12 d-flex align-items-center justify-content-center text-center">{{ value_label[1] }}</p>
+        </div>
+        {% endif %}
+      {% else %}
+        <div class="row justify-content-center">
+          <p class="question0{{forloopindex}}-0{{forloop.index}} col-12 text-center">{{ value_label[1] }}</p>
+        </div>
+      {% endif %}
+    </label>
+  </div>
+  {% endfor %}
+</div>
+{% if settings.valid_feedback != blank %}
+<div class="valid-feedback as-valid-feedback">{{ settings.valid_feedback }}</div>
+{% endif %}
+{% if settings.invalid_feedback != blank %}
+<div class="invalid-feedback as-invalid-feedback">{{ settings.invalid_feedback }}</div>
+{% endif %}
+{% if settings.help != blank %}
+<div id="form-field-help-{{ id }}" class="form-text">{{ settings.help }}</div>
+{% endif %}

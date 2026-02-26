@@ -1,0 +1,2 @@
+/*! For license information please see q8max_src_assets_styles_ru_less.chunk.js.LICENSE.txt */
+"use strict";(self.webpackChunkshopify_web_preview=self.webpackChunkshopify_web_preview||[]).push([["src_assets_styles_ru_less"],{"./src/assets/styles/ru.less":function(s,e,r){r.r(e)}}]);

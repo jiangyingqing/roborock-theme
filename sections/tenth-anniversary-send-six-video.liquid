@@ -1,0 +1,349 @@
+<style>
+  .shopify-section .pin-spacer{
+    background-color: #fff;
+  }
+  .tenth-anniversary-send-six-video {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: #fff;
+    padding: 0px 14.58% ;
+    z-index: 2;
+  }
+  .tenth-anniversary-send-six-video .contron {
+    z-index: 1;
+    cursor: pointer;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .tenth-anniversary-send-six-video .contron svg {
+    pointer-events: none;
+  }
+  .tenth-anniversary-send-six-video .smv-video-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding:158px 0;
+  }
+  .tenth-anniversary-send-six-video .smv-video-wrapper video {
+    width:34.8%;
+    border-radius: 10px;
+  }
+   .smv_full_screen_video {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+   .smv_full_screen_video .full_video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    background-color: none;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+   .smv_full_screen_video .full_video .modal-body {
+    position: relative;
+  }
+   .smv_full_screen_video .full_video .as-youtube-video {
+    position: absolute !important;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+   .smv_full_screen_video .video-close {
+    position: absolute;
+    top: 60px;
+    right: 16px;
+    cursor: pointer;
+    padding: 10px 12px;
+    outline: none;
+    background: none;
+    box-shadow: none;
+    border: none;
+  }
+   .smv_full_screen_video .video-close img {
+    width: 15px;
+    height: auto;
+    vertical-align: middle;
+  }
+  .tenth-anniversary-send-six-video .m {
+    display: none;
+  }
+  @media (min-width: 2560px) {
+    .tenth-anniversary-send-six-video {
+      padding: 0 22.58% ;
+    }
+  }
+  @media (max-width: 2560px) {
+    .tenth-anniversary-send-six-video {
+      padding: 0 22.58% ;
+    }
+  }
+  @media (max-width: 2460px) {
+    .tenth-anniversary-send-six-video {
+      padding: 0 20.58% ;
+    }
+  }
+  @media (max-width: 2300px) {
+    .tenth-anniversary-send-six-video {
+      padding: 0 18.58% ;
+    }
+  }
+  @media (max-width: 2200px) {
+    .tenth-anniversary-send-six-video {
+      padding: 0 16.58% ;
+    }
+  }
+  @media (max-width: 2100px) {
+    .tenth-anniversary-send-six-video {
+      padding: 0 15.58% ;
+    }
+  }
+  @media (max-width: 1920px) {
+    .tenth-anniversary-send-six-video {
+      padding: 0 14.58% ;
+    }
+  }
+  @media (max-width: 1700px) {
+    .tenth-anniversary-send-six-video .section-title {
+      font-size: 58px;
+    }
+  }
+  @media (max-width: 1600px) {
+    .tenth-anniversary-send-six-video .section-title {
+      font-size: 26px;
+    }
+  }
+  @media (max-width: 1500px) {
+    .tenth-anniversary-send-six-video .section-title {
+      font-size: 24px;
+    }
+  }
+  @media (max-width: 1400px) {
+    .tenth-anniversary-send-six-video .section-title {
+      font-size: 22px;
+    }
+  }
+  @media (max-width: 1300px) {
+    .tenth-anniversary-send-six-video .section-title {
+      font-size: 20px;
+    }
+  }
+  @media (max-width: 1200px) {
+    .tenth-anniversary-send-six-video .section-title {
+      font-size: 20px;
+    }
+  }
+  @media (max-width: 750px) {
+    .tenth-anniversary-send-six-video .pc {
+      display: none;
+    }
+    .tenth-anniversary-send-six-video .m {
+      display: block;
+    }
+    .tenth-anniversary-send-six-video {
+      padding: 0;
+    }
+    .tenth-anniversary-send-six-video .smv-video-wrapper {
+      margin: 0 20px;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      padding:0;
+    }
+    .tenth-anniversary-send-six-video .smv-video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
+    .tenth-anniversary-send-six-video .contron {
+      width: 48px;
+      min-width: 48px;
+    }
+    .tenth-anniversary-send-six-video .contron svg {
+      width: 100%;
+    }
+    .tenth-anniversary-send-six-video .smv_full_screen_video .full_video {
+      width: 95%;
+      border-radius: 0;
+    }
+  }
+</style>
+<script src="{{ 'jquery.js' | asset_url }}" type="text/javascript"></script>
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+
+{% if section.settings.show_section6 %}
+  <div class="tenth-anniversary-send-six-video">
+    <div class="contron" onclick="playFullVideo('{{  section.settings.tenth_six_youtobe_link }}')">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="78" height="78" rx="39" stroke="white" stroke-width="2"/>
+        <path d="M53 38.2679C54.3333 39.0378 54.3333 40.9622 53 41.7321L35 52.1244C33.6667 52.8942 32 51.9319 32 50.3923L32 29.6077C32 28.0681 33.6667 27.1058 35 27.8756L53 38.2679Z" fill="white"/>
+      </svg>
+    </div>
+    {% if section.settings.tenth_six_video and section.settings.tenth_six_video != '' %}
+      <div class="smv-video-wrapper pc">
+        {% comment %}
+          <video aria-label="This is a video" autoplay loop muted webkit-playsinline="true" playsinline="true">
+            <source src="{{ section.settings.video }}" type="video/mp4" />
+          </video>
+        {% endcomment %}
+        {{
+          section.settings.tenth_six_video
+          | video_tag:
+            autoplay: true,
+            loop: true,
+            muted: true,
+            id: 'tenth-six-video',
+            webkit-playsinline: true,
+            playsinline: true
+        }}
+      </div>
+    {% endif %}
+    {% if section.settings.tenth_six_videom and section.settings.tenth_six_videom != '' %}
+      <div class="smv-video-wrapper m">
+        {% comment %}
+          <video aria-label="This is a video" autoplay loop muted webkit-playsinline="true" playsinline="true">
+            <source src="{{ section.settings.video }}" type="video/mp4" />
+          </video>
+        {% endcomment %}
+        {{
+          section.settings.tenth_six_videom
+          | video_tag:
+            autoplay: true,
+            loop: true,
+            muted: true,
+            id: 'tenth-six-video-m',
+            webkit-playsinline: true,
+            playsinline: true
+        }}
+      </div>
+    {% endif %}
+    
+  </div>
+  <div class="smv_full_screen_video">
+    <button type="button" class="video-close modal-close" data-dismiss="modal" aria-label="Close">
+      <img
+        loading="lazy"
+        class="ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC"
+      >
+    </button>
+    <div class="full_video" role="document">
+      <div class="modal-body">
+        <div class="embed-responsive embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe
+            class="as-youtube-video"
+            id="youtubeVideoFrame"
+            src=""
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  function playFullVideo(YouTubeId) {
+    let videoSrc = `https://www.youtube-nocookie.com/embed/${YouTubeId}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1`;
+    document.getElementById('youtubeVideoFrame').src = videoSrc;
+    $(' .smv_full_screen_video').show();
+  }
+  function closetan1() {
+    $(' .smv_full_screen_video').hide();
+    var e = new window.CustomEvent('hide.all.modals');
+    document.dispatchEvent(e);
+  }
+  $(' .smv_full_screen_video').on('click', function (event) {
+    closetan1();
+  });
+  $(' .smv_full_screen_video .video-close').on('click', function (event) {
+    closetan1();
+  });
+  function tenthSixVideo() {
+    let tenth_six_video_box = {
+      pin: true,
+      markers: false,
+      pinSpacing: true,
+      trigger: $('.tenth-anniversary-send-six-video'),
+      start: isPhone ? 'center center' : 'center center',
+      end: isPhone ? 'bottom center' : 'center+=100% center',
+      scrub: true,
+      toggleActions: 'play play reverse reverse',
+      invalidateOnRefresh: true,
+      onEnter: () => (tenth_six_video.scrollTrigger.spacer.style.backgroundColor = '#ffffff'),
+    };
+    let tenth_six_video = gsap.timeline({
+      scrollTrigger: tenth_six_video_box,
+    });
+    tenth_six_video.fromTo(
+      $('.tenth-anniversary-send-six-video #tenth-six-video'),
+      {
+        width: '34.8%',
+      },
+      {
+        width: '100%',
+        ease: "power1.out",
+      }
+    );
+  }
+
+  $(document).ready(function () {
+    gsap.registerPlugin(ScrollTrigger);
+    if (!isPhone) {
+      tenthSixVideo();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "tenth Section6",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section6",
+      "label": "tenth Section6",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tenth_six_youtobe_link",
+      "label": "Section6 youtob_link"
+    },
+    {
+      "type": "video",
+      "id": "tenth_six_video",
+      "label": "Section6 Video"
+    },
+    {
+      "type": "video",
+      "id": "tenth_six_videom",
+      "label": "Section6 Video mobile"
+    }
+  ],
+  "blocks": [],
+  "presets": []
+}
+{% endschema %}

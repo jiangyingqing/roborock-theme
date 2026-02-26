@@ -1,0 +1,69 @@
+<section class="w-full relative z-surface bg-white hidden sm:block py-5 space-responsive">
+  <div class="container-footer relative py-lg-double px-sm">
+    <p class="text-black text-center h5">{{ 'layout.download.Press_Kit' | t }}</p>
+    <div class="w-full flex pt-5 space-responsive">
+      <div class="w-1/2 flex support-border flex-row">
+        <div class=" rounded-full overflow-hidden flex justify-center items-center shadow-md mx-6 space-responsive" style="width: 110px;height:110px;">
+          <img class="lazyload rounded-full" style="width: 104px;height:104px;"
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              data-srcset="{{ 'event-imgs.png' | asset_img_url: '1200x' }} 1x, {{ 'event-imgs.png' | asset_img_url: '2400x' }} 2x"
+              alt="">
+        </div>
+        <div class="flex flex-col justify-center font-header">
+          <p class="leading-normal text-accents">{{ 'layout.download.Product_Images' | t }}</p>
+          <p class="small leading-tight text-accents-light mt-xs">ZIP | 2.3 MG</p>
+          <a href='/' class="link-reset event-btn text-white rounded-fullest text-center inline-block small">
+            {{ 'layout.download.DOWNLOAD' | t }}
+          </a>
+        </div>
+      </div>
+      <div class="w-1/2 flex flex-row">
+        <div class=" rounded-full overflow-hidden flex justify-center items-center shadow-md mx-6 space-responsive" style="width: 110px;height:110px;">
+          <img class="lazyload rounded-full" style="width: 104px;height:104px;"
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              data-srcset="{{ 'event-brand.png' | asset_img_url: '1200x' }} 1x, {{ 'event-brand.png' | asset_img_url: '2400x' }} 2x"
+              alt="">
+        </div>
+        <div class="flex flex-col justify-center font-header">
+          <p class="leading-normal text-accents">{{ 'layout.download.Brand_Resources' | t }}</p>
+          <p class="small leading-tight text-accents-light mt-xs">ZIP | 2.3 MG</p>
+          <a href='https://cdn.shopify.com/s/files/1/0018/6315/5748/files/download.zip?11462607378581567581' class="link-reset event-btn text-white rounded-fullest text-center inline-block small">
+            {{ 'layout.download.DOWNLOAD' | t }}
+          </a>
+        </div>
+      </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "download",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "download",
+      "name": "download list",
+      "settings": [
+        {
+          "type":      "text",
+          "id":        "title",
+          "label":     "download file title",
+          "info":      "Title of the download file"
+        },
+        {
+          "type":      "text",
+          "id":        "size",
+          "label":     "download file size",
+          "info":      "Size of the download file" 
+        },
+        {
+          "type":      "text",
+          "id":        "url",
+          "label":     "download file link",
+          "info":      "Link of the download file"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

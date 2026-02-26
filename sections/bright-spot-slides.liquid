@@ -1,0 +1,199 @@
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+{% stylesheet %}
+  .ro-bright-spots {
+    background-color: var(--bg-color);
+    padding: 80px 0;
+  }
+
+  .ro-bright__title {
+    display: flex;
+    align-items: center;
+    width: var(--inner-content-width);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 44px;
+    text-transform: capitalize;
+    margin: 0 auto 28px;
+  }
+
+  .ro-bright__swiper {
+    width: 100%;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brightSwiper {
+    height: max-content;
+    width: 100%;
+    overflow: visible;
+    padding: 0 var(--inner-margin-x) !important;
+  }
+
+  .ro-bright__list {
+    display: inline-flex;
+    align-items: stretch;
+    padding-top: 4px;
+  }
+
+  /* 自定义按键样式 */
+  .ro-bright__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 31px;
+    background-color: #1616164d !important;
+    border: 0;
+    padding: 0;
+    z-index: 10;
+    cursor: pointer;
+  }
+
+  .brightSwiper:hover .ro-bright__btn {
+    visibility: visible;
+  }
+
+  .ro-bright__btn.prev {
+    left: max(24px, calc(var(--inner-margin-x) - 96px));
+  }
+
+  .ro-bright__btn.next {
+    right: max(24px, calc(var(--inner-margin-x) - 96px));
+  }
+
+  @media (max-width: 1183px) {
+    .ro-bright-spots {
+      padding: 40px 0;
+    }
+
+    .ro-bright__title {
+      font-size: 24px;
+      line-height: 28px;
+      min-height: 56px;
+      margin-bottom: 12px;
+    }
+
+    .ro-bright__btn {
+      display: none; 
+    }
+  }
+{% endstylesheet %}
+
+<section id="{{ section.id }}" class="ro-bright-spots">
+  <h2 class="ro-bright__title">{{ section.settings.title }}</h2>
+  <div class="ro-bright__swiper ro_reset">
+    <!-- <div class="ro-bright__container"> -->
+      <div class="swiper brightSwiper">
+        <ul
+          class="swiper-wrapper ro-bright__list"
+          role="list"
+          aria-label="{{ section.settings.title }}"
+        >
+          {% content_for 'blocks' %}
+        </ul>
+        <button class="ro-bright__btn prev" tabindex="0" aria-label="Previous slide">
+          {{ 'ro_arrow_left.svg' | inline_asset_content }}
+        </button>
+        <button class="ro-bright__btn next" tabindex="0" aria-label="Next slide">
+          {{ 'ro_arrow_right.svg' | inline_asset_content }}
+        </button>
+      </div>
+    <!-- </div> -->
+  </div>
+</section>
+<script type="module">
+  import { isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+  (function () {
+    $(document).ready(function () {
+      //幻灯片宽度
+      const slideWidth = $('#{{ section.id }} .ro-bright__item').width();
+
+      //控制视频播放和暂停 swiperInstance - Swiper 实例
+      function handleVideoPlayback(swiperInstance) {
+        const activeIndex = swiperInstance.activeIndex; // 当前活动的幻灯片索引
+        const slides = swiperInstance.slides; // 所有幻灯片
+
+        const slideIndex = Math.trunc(window.innerWidth / slideWidth) - 1; //当前窗口展示幻灯片数量
+        // 遍历所有幻灯片
+        slides.forEach((slide, index) => {
+          let video = slide.querySelector('.brightSwiper video'); // 获取幻灯片中的视频元素
+
+          //非视频
+          if (!video) return;
+
+          // 如果是当前视图中的幻灯片，则播放视频
+          if (index >= activeIndex && index <= activeIndex + slideIndex) {
+            video.play();
+            return;
+          }
+          // 否则暂停视频
+          video.pause();
+          video.currentTime = 0; // 重置视频播放位置
+        });
+      }
+
+      // 更新按钮可见性 swiperInstance - Swiper 实例
+      function updateButtonVisibility(swiperInstance) {
+        const prevButton = $('.ro-bright__btn.prev');
+        const nextButton = $('.ro-bright__btn.next');
+        !swiperInstance.isBeginning ? prevButton.show() : prevButton.hide();
+        !swiperInstance.isEnd ? nextButton.show() : nextButton.hide();
+      }
+
+      var brightSwiper = new Swiper('.brightSwiper', {
+        slidesPerView: 'auto',
+        grabCursor: true,
+        spaceBetween: 16,
+        loop: false,
+        lazy: true, // 启用懒加载
+        preloadImages: false, // 禁止预加载所有图片
+        loadPrevNext: true, // 加载当前slide以及前后相邻的slide
+        keyboard: {
+          enabled: true, // 启用键盘控制
+          onlyInViewport: false, // 允许不在视口内时也能响应键盘事件
+        },
+        autoplay: false,
+        navigation: {
+          nextEl: '.ro-bright__btn.next',
+          prevEl: '.ro-bright__btn.prev',
+        },
+        on: {
+          init: function () {
+            //pc端展示按钮
+            isPc() && updateButtonVisibility(this);
+          },
+          slideChange: function () {
+            //移动端控制视频播放  pc端监控按钮显示
+            if (!isPc()) handleVideoPlayback(this);
+            else updateButtonVisibility(this);
+          },
+        },
+      });
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "亮点模块",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "模块标题"
+    }
+  ],
+  "blocks": [{ "type": "bright-spot-slide" }],
+  "presets": [
+    {
+      "name": "亮点模块"
+    }
+  ]
+}
+{% endschema %}

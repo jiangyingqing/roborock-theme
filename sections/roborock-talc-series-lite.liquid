@@ -1,0 +1,1248 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+
+<link href="{{ 'talc_series_lite_main.css' | asset_url }}" rel="stylesheet">
+{% render 'recommend-product' %}
+
+    <!-- 可能会碰到不同国家使用不同资源的情况，注入一下language变量，与全局变量LANGUAGE一致 -->
+    {% assign language = shop.locale | default:'en' %}
+    <div class="talc_series_lite_main-page">
+      <div class="talc_series_lite_product-container">
+        <section data-section="1" class="talc_series_lite_section talc_series_lite_section-first">
+          <div class="talc_series_lite_basemap">
+            <picture>
+              {% if section.settings.showProductPile %}
+              <picture>
+                {% if language == 'zh-TW' or language == 'ru' or language == 'tr' or language == 'ko' %}
+                <source srcset="{{ 'talc_series_lite_section1_KV_m_tw.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'talc_series_lite_section1_KV_tw.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                {% else %}
+                <source srcset="{{ 'talc_series_lite_section1_KV_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'talc_series_lite_section1_KV.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                {% endif %}
+              </picture>
+              {% else %}
+              <picture>
+                {% if language == 'zh-TW' or language == 'ru' or language == 'tr' or language == 'ko' %}
+                <source srcset="{{ 'talc_series_lite_section1_KV_mini_m_tw.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'talc_series_lite_section1_KV_mini_tw.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                {% else %}
+                <source srcset="{{ 'talc_series_lite_section1_KV_mini_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img src="{{ 'talc_series_lite_section1_KV_mini.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                {% endif %}
+              {% endif %}
+            </picture>
+          </div>
+          <div class="talc_series_lite_text-area">
+            <div class="talc_series_lite_moveToTop talc_series_lite_fadeLoad-up">
+              {% if section.settings.isProductLite %}
+              <h1 class="talc_series_lite_p-title">Roborock Q8 Max Pro seriyası</h1>
+              <p class="talc_series_lite_p-subtitle">Hər bir ev üçün üstün təmizlik həlli</p>
+              {% else %}
+              <h1 class="talc_series_lite_p-title">Roborock S8 Pro seriyası</h1>
+              <p class="talc_series_lite_p-subtitle">Kompromissiz mükəmməllik</p>
+              {% endif %}
+              <div class="talc_series_lite_btnbox">
+                {% if section.settings.showPurchase %}
+                <button class="talc_series_lite_btn talc_series_lite_purchase-btn" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+                  {{ section.settings.purchaseText }} >
+                </button>
+                {% endif %}
+                <div id="product_subscription_b" class="talc_series_lite_btn talc_series_lite_sub-btn">
+                  <p>Abunə olun</p>
+                  <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="22" height="16" rx="3" stroke="#171717" stroke-width="1.9" stroke-miterlimit="10"/>
+                    <path d="M4 7L11.6489 9.86833C11.8753 9.95322 12.1247 9.95322 12.3511 9.86833L20 7" stroke="#171717" stroke-width="2"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-section="2" class="talc_series_lite_section talc_series_lite_section-second">
+          {% if section.settings.showYoutubeBtnOrVideo %}
+          <div class="talc_series_lite_video-box">
+              <div class="talc_series_lite_video-wrap talc_series_lite_fadein-up">
+                <div class="talc_series_lite_video-item">
+                  {{ section.settings.youtobe_video | video_tag: class: "talc_series_lite_video-main", autoplay: true, loop: true, muted: true, webkitPlaysinline: true, playsinline: true }}
+                  <!-- <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+                    <source src="{{ 'talc_series_lite_section2_video.mp4' | file_url }}" />
+                  </video> -->
+                  <div class="talc_series_lite_video-mask"></div>
+                </div>
+                <svg class="talc_series_lite_video-svg talc_series_lite_videoBtn" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M61.5498 31.6201C61.5498 47.9247 48.2906 61.1524 31.9219 61.1524C15.5531 61.1524 2.29395 47.9247 2.29395 31.6201C2.29395 15.3156 15.5531 2.08789 31.9219 2.08789C48.2906 2.08789 61.5498 15.3156 61.5498 31.6201Z"
+                    stroke="white" stroke-width="4" />
+                  <path d="M42.4619 31.6232L26.648 43.3265L26.648 19.9199L42.4619 31.6232Z" fill="white" />
+                </svg>
+              </div>
+          </div>
+          {% endif %}
+        </section>
+        <section data-section="3" class="talc_series_lite_section talc_series_lite_section-third">
+          <div class="talc_series_lite_content-block">
+              {% if section.settings.showProductPile %}
+              <div class="talc_series_lite_grid-container talc_series_lite_container-fadein-up-list">
+              {% else %}
+              <div class="talc_series_lite_grid-container talc_series_lite_container-fadein-up-list talc_series_lite_grid_mini">
+              {% endif %}
+              <div class="talc_series_lite_box talc_series_lite_box1 talc_series_lite_fadein-up-list">
+                <div class="talc_series_lite_box-content">
+                  <picture class="talc_series_lite_img-point talc_series_lite_EQ-PC">
+                    <source srcset="{{ 'talc_series_lite_section3_point.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                    <img src="{{ 'talc_series_lite_section3_point.png' | file_img_url: 'master' }}" alt="This is image"/>
+                  </picture>
+                  <div class="talc_series_lite_box-content-img">
+                    <picture>
+                      <source srcset="{{ 'talc_series_lite_section3_pic1_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic1.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                    </picture>
+                    <div class="talc_series_lite_box-title">
+                      <p class="talc_series_lite_p-title"> <span>10 000 Pa</span><br/>HyperForce® sorulma<br/>gücünə malik sistem</p>
+                    </div>
+                  </div> 
+                </div>
+              </div>
+              <div class="talc_series_lite_box talc_series_lite_box2 talc_series_lite_fadein-up-list">
+                <div class="talc_series_lite_box-content">
+                  <div class="talc_series_lite_box-content-img">
+                    <picture>
+                      <source srcset="{{ 'talc_series_lite_section3_pic2_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic2.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                    </picture>
+                    <div class="talc_series_lite_box-title">
+                      <p class="talc_series_lite_p-title">Dolaşmaya qarşı<br/>ikili qoruma sistemi</p>
+                    </div>
+                  </div> 
+                </div>
+              </div>
+              <div class="talc_series_lite_box talc_series_lite_box3 talc_series_lite_boxHover talc_series_lite_fadein-up-list">
+                <div class="talc_series_lite_box-content">
+                  <div class="talc_series_lite_box-content-img">
+                    <picture>
+                      {% if section.settings.isProductLite %}
+                      <source srcset="{{ 'talc_series_lite_section3_pic3_2_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic3_2.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      {% else %}
+                      <source srcset="{{ 'talc_series_lite_section3_pic3_1_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic3_1.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      {% endif %}
+                    </picture>
+                    <div class="talc_series_lite_box-title">
+                      <p class="talc_series_lite_p-title">
+                        {% if section.settings.isProductLite %}
+                        Şvabra ilə təmizləmə<br/>sisteminin avtomatik<br/>qaldırılması
+                        {% else %}
+                        VibraRise® 2.0<br/>şvabra ilə təmizləmə sistemi
+                        {% endif %}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="talc_series_lite_box talc_series_lite_box4 talc_series_lite_fadein-up-list">
+                <div class="talc_series_lite_box-content">
+                  <div class="talc_series_lite_box-content-img">
+                    <picture>
+                      {% if section.settings.showProductPile %}
+                      <source srcset="{{ 'talc_series_lite_section3_pic4_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic4.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      {% else %}
+                      <source srcset="{{ 'talc_series_lite_section3_pic4_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic4_mini.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      {% endif %}
+                    </picture>
+                    <div class="talc_series_lite_box-title">
+                      <p class="talc_series_lite_p-title"> ReactiveTech<br/>maneələrdən yayınma<br/>texnologiyası</p>
+                    </div>
+                  </div> 
+                </div>
+              </div>
+              <div class="talc_series_lite_box talc_series_lite_box5 talc_series_lite_fadein-up-list">
+                <div class="talc_series_lite_box-content">
+                  <div class="talc_series_lite_box-content-img">
+                    <picture>
+                      {% if section.settings.showProductPile %}
+                      <source srcset="{{ 'talc_series_lite_section3_pic5_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic5.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      {% else %}
+                      <source srcset="{{ 'talc_series_lite_section3_pic5_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic5_mini.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      {% endif %}
+                    </picture>
+                    <div class="talc_series_lite_box-title">
+                      <p class="talc_series_lite_p-title"> PreciSense® lidar<br/>əsaslı naviqasiya</p>
+                    </div>
+                  </div> 
+                 
+                </div>
+              </div>
+              {% if section.settings.showProductPile %}
+              <div class="talc_series_lite_box talc_series_lite_box6 talc_series_lite_fadein-up-list">
+                <div class="talc_series_lite_box-content">
+                  <div class="talc_series_lite_box-content-img">
+                    <picture>
+                      <source srcset="{{ 'talc_series_lite_section3_pic6_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic6.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                    </picture>
+                    <div class="talc_series_lite_box-title">
+                      <p class="talc_series_lite_p-title"> Zibili avtomatik<br/>boşaldan dok stansiyası</p>
+                    </div>
+                  </div> 
+                </div>
+              </div>
+              {% endif %}
+              <div class="talc_series_lite_box talc_series_lite_box7 talc_series_lite_fadein-up-list">
+                <div class="talc_series_lite_box-content">
+                  <div class="talc_series_lite_box-content-img">
+                    <picture>
+                      {% if section.settings.showProductPile %}
+                      <source srcset="{{ 'talc_series_lite_section3_pic7_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic7.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      {% else %}
+                      <source srcset="{{ 'talc_series_lite_section3_pic7_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img src="{{ 'talc_series_lite_section3_pic7_mini.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      {% endif %}
+                    </picture>
+                    <div class="talc_series_lite_box-title">
+                      <p class="talc_series_lite_p-title"> Tətbiq vasitəsilə<br/>rahat idarəetmə</p>
+                    </div>
+                  </div> 
+                 
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        {% if section.settings.showAvailable %}
+        <section data-section="4" class="talc_series_lite_section talc_series_lite_section-forth">
+          <div class="talc_series_lite_content-block">
+            <p class="talc_series_lite_p-title talc_series_lite_fadein-up">{{ section.settings.available_product_title}}</p>
+            <div class="talc_series_lite_list talc_series_lite_container-fadein-up-list">
+              {% for block in section.blocks %}
+                {% if block.type == "available_product" %}
+                <div class="talc_series_lite_list-item talc_series_lite_fadein-up-list">
+                 <picture class="talc_series_lite_img-wrap">
+                    <source srcset="{{ block.settings.available_image_mob | img_url: 'master' }}" media="(max-width: 751.98px)">
+                    <img loading="lazy" src="{{ block.settings.available_image | img_url: 'master' }}"/>
+                  </picture>
+                  <p class="talc_series_lite_text">
+                    <span>{{ block.settings.available_title }}</span>
+                  </p>
+                </div>
+                {% endif %}
+              {% endfor%}
+            </div>
+          </div>
+        </section>
+        {% endif %}
+        <section data-section="5" class="talc_series_lite_section talc_series_lite_section-fifth">
+          <div class="talc_series_lite_content-block">
+            <p class="talc_series_lite_p-subtitle talc_series_lite_orange talc_series_lite_fadein-up talc_series_lite_EQ-PC">Təsiredici sorulma gücünə malik<br/>HyperForce® sistemi</p>
+            <p class="talc_series_lite_p-title talc_series_lite_fadein-up talc_series_lite_EQ-PC">Xalçaları və yarıqları saç və tüklərdən dərin təmizləyir</p>
+            <p class="talc_series_lite_p-subtitle talc_series_lite_orange talc_series_lite_fadein-up talc_series_lite_EQ-MOB">Təsiredici sorulma gücünə malik<br/>HyperForce® sistemi</p>
+            <p class="talc_series_lite_p-title talc_series_lite_fadein-up talc_series_lite_EQ-MOB">Xalçaları və yarıqları saç<br/>və tüklərdən dərin təmizləyir</p>
+            <div class="talc_series_lite_content">
+              <picture class="talc_series_lite_img-wrap">
+                <source srcset="{{ 'talc_series_lite_section5_10000pa_m.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img loading="lazy" src="//roborock.com.ru/cdn/shop/files/talc_series_lite_section5_10000pa.png?v=10846565729719385778" alt="This is image"/>
+              </picture>
+              <div class="talc_series_lite_container-box">
+                <div class="talc_series_lite_container-box-text">
+                  <div class="talc_series_lite_box-text">
+                    <picture>
+                      <source srcset="{{ 'talc_series_lite_section5_background_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                      <img loading="lazy" src="{{ 'talc_series_lite_section5_background.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                    </picture>
+                    <div class="talc_series_lite_number-text-content">
+                      <div class="talc_series_lite_number-text">
+                        <span class="talc_series_lite_number" panumber="10000">0</span>
+                        <span class="talc_series_lite_unit">Pa</span>
+                      </div>
+                      <p  class="talc_series_lite_p-desc talc_series_lite_gray">Yüksək sorulma gücünə malik HyperForce® sistemi <sup>1</sup></p>
+                    </div>
+                  </div>
+                  <p class="talc_series_lite_p-desc talc_series_lite_desc talc_series_lite_fadein-up">10 000 Pa güclü sorulma sayəsində bu sistem saçları, tükləri və zibilləri çətin əlçatan yerlərdən effektiv toplayır və xalçaları dərindən təmizləyir.</p>
+                </div>
+                <picture class="talc_series_lite_img-area talc_series_lite_fadein-up">
+                  <source srcset="{{ 'talc_series_lite_section5_pic_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                  <img loading="lazy" src="{{ 'talc_series_lite_section5_pic.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                </picture>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-section="6" class="talc_series_lite_section talc_series_lite_section-sixth">
+          <div class="talc_series_lite_content-block">
+            <p class="talc_series_lite_p-subtitle talc_series_lite_orange talc_series_lite_fadein-up">Daha az dolaşma — daha az əziyyət.</p>
+            <p class="talc_series_lite_p-title talc_series_lite_fadein-up">Dolaşmaya qarşı ikili<br/>qoruma konstruksiyası</p>
+            <div class="talc_series_lite_content">
+              <picture class="talc_series_lite_img-wrap">
+                <source srcset="{{ 'talc_series_lite_section6_Less_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img loading="lazy" src="{{ 'talc_series_lite_section6_Less.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+              </picture>
+              <div class="talc_series_lite_container-box">
+                <div class="talc_series_lite_container-box-text">
+                  <p class="talc_series_lite_p-desc talc_series_lite_gray talc_series_lite_desc talc_series_lite_fadein-up">JawScrapers™ darağı ilə dolaşmaya qarşı qorunmalı əsas fırça və dolaşmaya qarşı qorunmalı yan fırça ilə təchiz olunan bu qabaqcıl sistem daha hamar işləmə təmin edir və texniki xidmətə sərf olunan vaxtı azaldır.</p>
+                  <picture class="talc_series_lite_img-tuv talc_series_lite_fadein-up">
+                    <img loading="lazy" src="{{ 'talc_series_lite_section6_utv.png' | file_img_url: 'master' }}" alt="This is image"/>
+                  </picture>
+                </div>
+                <div class="talc_series_lite_container-box-list">
+                  <div class="talc_series_lite_list-item">
+                    <div class="talc_series_lite_item-icon">
+                      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <mask id="mask0_13833_992" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+                        <rect width="64" height="64" fill="#D9D9D9"/>
+                        </mask>
+                        <g mask="url(#mask0_13833_992)">
+                        <path d="M32.282 28.6624C32.5082 27.0756 32.3559 25.4676 31.8109 23.9454C31.2628 22.4051 30.3134 20.9598 29.0371 19.8066C30.5236 20.6751 31.8281 21.9397 32.7696 23.48C33.7322 25.0353 34.293 26.8745 34.4131 28.7084L32.282 28.6624Z" fill="#FFD344"/>
+                        <path d="M36.1722 24.8344C36.2064 23.8974 36.0233 22.9872 35.6047 22.1319C35.1828 21.2612 34.5137 20.4593 33.6543 19.8535C35.808 20.4316 37.6292 22.3227 38.276 24.484L36.1722 24.8344Z" fill="#FFD344"/>
+                        <path d="M18.3141 41.5332C18.1001 43.1239 18.2654 44.7282 18.8209 46.2466C19.3795 47.7829 20.3399 49.2194 21.6246 50.3659C20.1317 49.5094 18.8187 48.2538 17.8639 46.7196C16.8905 45.1708 16.3142 43.335 16.1814 41.5021L18.3141 41.5332Z" fill="#FFD344"/>
+                        <path d="M14.4561 45.3863C14.4294 46.3241 14.6202 47.2327 15.0443 48.0835C15.4743 48.9501 16.1464 49.7472 17.0114 50.3486C14.8533 49.7877 13.018 47.9102 12.3557 45.7522L14.4561 45.3863Z" fill="#FFD344"/>
+                        <path d="M41.803 27.2392L7.42383 30.9375L8.68786 42.688L43.067 38.9898L41.803 27.2392Z" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M11.8907 30.4577C16.854 29.9252 19.2823 41.5492 25.8738 40.8413" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M25.8048 28.9596C30.7681 28.4271 33.1963 40.0511 39.7879 39.3433" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M3.63178 37.2894L7.51339 36.8709" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M42.4328 33.117L46.3142 32.7009" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M44.0586 29.9805L44.6878 35.8371" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M5.79883 34.0938L6.42803 39.9503" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        </g>
+                        </svg>
+                      
+                        
+                      <p class="talc_series_lite_item-line-box">
+                        <span class="talc_series_lite_item-line"></span>
+                      </p>
+                    </div>
+                    <div class="talc_series_lite_item-text">
+                        <p class="talc_series_lite_number1">JawScrapers™ darağı</p>
+                        <p class="talc_series_lite_p-desc talc_series_lite_white talc_series_lite_feature">Dolaşmaya qarşı qorunmalı əsas fırça</p>
+                    </div>
+                  </div>
+                  <div class="talc_series_lite_list-item talc_series_lite_blue">
+                    <div class="talc_series_lite_item-icon">
+                      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M36.281 31.1686L34.1361 30.814C34.095 30.4228 33.9779 30.0227 33.7913 29.6367C33.6048 29.2506 33.3525 28.8861 33.0489 28.564C32.7453 28.2419 32.3964 27.9685 32.022 27.7595C31.6476 27.5504 31.2551 27.4098 30.867 27.3456L30.6387 25.1836C31.9931 25.4076 33.3493 26.1647 34.409 27.2884C35.4686 28.4121 36.145 29.8104 36.2891 31.1756L36.281 31.1686Z" fill="#FFD344"/>
+                        <path d="M36.3435 40.2415L34.1986 40.5962C34.1575 40.9874 34.0404 41.3874 33.8538 41.7735C33.6673 42.1595 33.415 42.524 33.1114 42.8461C32.8078 43.1682 32.4589 43.4416 32.0845 43.6507C31.7101 43.8598 31.3176 44.0004 30.9295 44.0646L30.7012 46.2266C32.0556 46.0026 33.4118 45.2455 34.4715 44.1218C35.5311 42.998 36.2075 41.5998 36.3516 40.2345L36.3435 40.2415Z" fill="#FFD344"/>
+                        <path d="M41.1484 31.3708L39.0035 31.0161C38.9016 30.0489 38.6107 29.0597 38.1474 28.1058C37.6841 27.1518 37.0576 26.252 36.3042 25.4583C35.5508 24.6645 34.6854 23.9926 33.758 23.4813C32.8305 22.97 31.8594 22.6295 30.9007 22.4794L30.6543 20.305C31.8967 20.4998 33.1551 20.9415 34.3568 21.6045C35.5585 22.2674 36.6797 23.1386 37.6555 24.1676C38.6313 25.1966 39.4424 26.363 40.042 27.5994C40.6415 28.8357 41.0176 30.1176 41.1484 31.3708Z" fill="#FFD344"/>
+                        <path d="M41.2089 40.0374L39.0641 40.3921C38.9622 41.3593 38.6712 42.3485 38.2079 43.3024C37.7446 44.2564 37.1182 45.1562 36.3648 45.9499C35.6114 46.7437 34.746 47.4156 33.8185 47.9269C32.8911 48.4382 31.9199 48.7787 30.9612 48.9288L30.7149 51.1032C31.9572 50.9084 33.2156 50.4667 34.4173 49.8037C35.619 49.1408 36.7402 48.2696 37.716 47.2406C38.6919 46.2116 39.503 45.0452 40.1025 43.8088C40.7021 42.5725 41.0781 41.2906 41.2089 40.0374Z" fill="#FFD344"/>
+                        <path d="M23.3613 18.1699L25.8422 29.9864" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M42 35L30 35" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M25.918 40.6797L21.5833 51.9991" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M8.56993 31.0016H25.5159C27.9903 31.0016 30 33.018 30 35.5008C30 37.9835 27.9903 40 25.5159 40H8.56993C8.25592 40 8 39.7448 8 39.4281V31.5719C8 31.2568 8.25435 31 8.56993 31V31.0016Z" fill="#A4A4A4" stroke="white" stroke-width="3" stroke-miterlimit="10"/>
+                        <path d="M25.5 37C26.3284 37 27 36.3284 27 35.5C27 34.6716 26.3284 34 25.5 34C24.6716 34 24 34.6716 24 35.5C24 36.3284 24.6716 37 25.5 37Z" fill="white"/>
+                        </svg>
+                        
+                      <p class="talc_series_lite_item-line-box">
+                        <span class="talc_series_lite_item-line"></span>
+                      </p>
+                    </div>
+                    <div class="talc_series_lite_item-text">
+                      <p class="talc_series_lite_number">0%</p>
+                      <p class="talc_series_lite_p-desc talc_series_lite_white talc_series_lite_feature">Yan fırçaya saç və tükün dolaşması <sup>2</sup></p>
+                  </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-section="7" class="talc_series_lite_section talc_series_lite_section-seventh">
+          <div class="talc_series_lite_content-block">
+            <p class="talc_series_lite_p-title talc_series_lite_fadein-up">Hətta gözə çarpmayan<br/>tozu da təmizləyir</p>
+            <div class="talc_series_lite_list">
+              <div class="talc_series_lite_list-item talc_series_lite_fadein-up">
+                <picture class="talc_series_lite_img-wrap">
+                  {% if section.settings.isProductLite %}
+                  <source srcset="{{ 'talc_series_lite_section7_Carpet2_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                  <img loading="lazy" src="{{ 'talc_series_lite_section7_Carpet2.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                  {% else %}
+                  <source srcset="{{ 'talc_series_lite_section7_Carpet1_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                  <img loading="lazy" src="{{ 'talc_series_lite_section7_Carpet1.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                  {% endif %}
+                </picture>
+                <div class="talc_series_lite_list-item-box">
+                  {% if section.settings.isProductLite %}
+                  <p class="talc_series_lite_item-title talc_series_lite_fadein-up">Şvabranın avtomatik qaldırılması</p>
+                  <p class="talc_series_lite_p-desc talc_series_lite_gray talc_series_lite_item-desc talc_series_lite_fadein-up">Şvabranın avtomatik qaldırılması sistemi xalçalara avtomatik uyğunlaşır və tam təmizliyi asanlıqla təmin edir. Hər dəfə qüsursuz nəticə verən yüngül və effektiv təmizliyin zövqünü çıxarın.</p>
+                  <p class="talc_series_lite_item-line"></p>
+                  <p class="talc_series_lite_item-text">8<span> mm</span></p>
+                  <p class="talc_series_lite_p-desc talc_series_lite_gray talc_series_lite_item-feture">Nəm təmizləmə modulunun qaldırılması <sup>3</sup></p>
+                  {% else %}
+                  <p class="talc_series_lite_item-title talc_series_lite_fadein-up">VibraRise® 2.0 şvabra ilə təmizləmə sistemi</p>
+                  <p class="talc_series_lite_p-desc talc_series_lite_gray talc_series_lite_item-desc talc_series_lite_fadein-up">VibraRise® 2.0 vibrasiyalı nəm təmizləmə sistemi qabaqcıl vibrasiya texnologiyasından istifadə edərək güclü çirklənmələri asanlıqla aradan qaldırır. O, yapışıb qalmış inadkar kiri effektiv təmizləyir və döşəmələri ideal təmiz saxlayır.</p>
+                  <p class="talc_series_lite_item-line"></p>
+                  <p class="talc_series_lite_item-text">3000 <span>dəfə/dəq</span></p>
+                  <p class="talc_series_lite_p-desc talc_series_lite_gray talc_series_lite_item-feture">Vibrasiya tezliyi<sup>3</sup></p>
+                  <p class="talc_series_lite_item-line"></p>
+                  <p class="talc_series_lite_item-text">8<span> mm</span></p>
+                  <p class="talc_series_lite_p-desc talc_series_lite_gray talc_series_lite_item-feture">Nəm təmizləmə modulunun qaldırılması <sup>3</sup></p>
+                  <p class="talc_series_lite_item-line"></p>
+                  <p class="talc_series_lite_item-text">İki zonalı konstruksiya</p>
+                  <p class="talc_series_lite_p-desc talc_series_lite_gray talc_series_lite_item-feture">Aktiv vibrasiya və su ləkələrinin azalması</p>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-section="8" class="talc_series_lite_section talc_series_lite_section-eighth">
+          <div class="talc_series_lite_content-block">
+            <div class="talc_series_lite_container-box">
+              <picture class="talc_series_lite_img-area">
+                <source srcset="{{ 'talc_series_lite_section8_bg_m.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img loading="lazy" src="{{ 'talc_series_lite_section8_bg.png' | file_img_url: 'master' }}" alt="This is image"/>
+              </picture>
+              <div class="talc_series_lite_container-box-text">
+                <div class="talc_series_lite_box-text-title">
+                  <p class="talc_series_lite_p-subtitle talc_series_lite_orange talc_series_lite_fadein-up">Həmişə maneələrdən yayınmağa hazırdır</p>
+                  <p class="talc_series_lite_p-title talc_series_lite_fadein-up">Reactive Tech<br/>maneələrdən yayınma sistemi</p>
+                </div>
+                <p class="talc_series_lite_p-desc talc_series_lite_gray talc_series_lite_desc talc_series_lite_fadein-up">Bu qabaqcıl sistem strukturlaşdırılmış işıqdan istifadə edərək döşəmədə çoxlu əşya səpələnmiş olsa belə maneələri asanlıqla aşkarlayır və onlardan yayınır.<sup>4</sup></p>
+              </div>
+            </div>
+            <picture class="talc_series_lite_img-wrap">
+              <source srcset="{{ 'talc_series_lite_section8_Reactive_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img loading="lazy" src="{{ 'talc_series_lite_section8_Reactive.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+            </picture>
+          </div>
+        </section>
+        <section data-section="9" class="talc_series_lite_section talc_series_lite_section-ninth">
+          <div class="talc_series_lite_content-block">
+            <picture class="talc_series_lite_img-wrap">
+              <source srcset="{{ 'talc_series_lite_section9_LiDAR_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+              <img loading="lazy" src="{{ 'talc_series_lite_section9_LiDAR.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+            </picture>
+            <div class="talc_series_lite_container-box">
+              <div class="talc_series_lite_container-box-top">
+                <div class="talc_series_lite_box-left">
+                  <p class="talc_series_lite_p-subtitle talc_series_lite_orange talc_series_lite_fadein-up">PreciSense® lidar əsaslı naviqasiya</p>
+                  <p class="talc_series_lite_p-title talc_series_lite_white talc_series_lite_fadein-up">Öyrənir,<br/>yol tapır, yadda saxlayır</p>
+                </div>
+                <div class="talc_series_lite_box-right">
+                  <p class="talc_series_lite_p-desc talc_series_lite_white talc_series_lite_fadein-up">Lidar ilə təchiz olunmuş sistem ətrafı 360° skan edir və eyni zamanda optimal marşrut üçün ətraflı xəritə yaradır. O, müxtəlif mərtəbələr üçün bir neçə xəritəni yadda saxlaya bilər.</p>
+                </div>
+              </div>
+              <div class="talc_series_lite_container-box-bottom">
+                <div class="talc_series_lite_box-left">
+                  <picture class="talc_series_lite_img-text talc_series_lite_fadein-up">
+                    <img loading="lazy" src="{{ 'talc_series_lite_section9_pic.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                  </picture>
+                </div>
+                <div class="talc_series_lite_box-right">
+                  <p class="talc_series_lite_p-text talc_series_lite_fadein-up">Qadağan zonalar üçün ağıllı tövsiyələr</p>
+                  <p class="talc_series_lite_p-desc talc_series_lite_desc talc_series_lite_white talc_series_lite_fadein-up">Ağıllı naviqasiya kreslo və masa altı kimi çətin yerləri aşkarlayır, işdə fasilələrin qarşısını alır və fasiləsiz təmizlik üçün avtomatik olaraq qadağan zonalar təklif edir.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        {% if section.settings.showProductPile %}
+        <section data-section="10" class="talc_series_lite_section talc_series_lite_section-tenth">
+          <div class="talc_series_lite_content-block">
+            <div class="talc_series_lite_container-box">
+              <div class="talc_series_lite_container-box1">
+                <picture class="talc_series_lite_img-wrap">
+                  <source srcset="{{ 'talc_series_lite_section10_Dock_m.png' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                  <img loading="lazy" src="{{ 'talc_series_lite_section10_Dock.png' | file_img_url: 'master' }}" alt="This is image"/>
+                </picture>
+              </div>
+              <div class="talc_series_lite_container-box2">
+                <div class="talc_series_lite_container-box2-text">
+                  <div class="talc_series_lite_box-text-title">
+                    <p class="talc_series_lite_p-subtitle talc_series_lite_fadein-up">RockDock® Plus</p>
+                    <p class="talc_series_lite_p-title talc_series_lite_fadein-up">Çirkli işi sizin yerinizə görür</p>
+                    <picture class="talc_series_lite_img-area talc_series_lite_fadein-up talc_series_lite_EQ-PC">
+                      <img loading="lazy" src="{{ 'talc_series_lite_section10_logo.png' | file_img_url: 'master' }}" alt="This is image"/>
+                    </picture>
+                  </div>
+                  <p class="talc_series_lite_p-desc talc_series_lite_desc talc_series_lite_fadein-up">RockDock® Plus ilə asan təmizliyin rahatlığını yaşayın. Böyük toz kisəsi zibili boşaltmadan 7 həftəyədək təmizlik etməyə imkan verir; bu sistem allergenlərin miqdarını azaldır və ev heyvanlı ailələr üçün ideal həlldir.<sup>5</sup></p>
+                  <picture class="talc_series_lite_img-area talc_series_lite_fadein-up talc_series_lite_EQ-MOB">
+                    <img loading="lazy" src="{{ 'talc_series_lite_section10_logo.png' | file_img_url: 'master' }}" alt="This is image"/>
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+        <section data-section="11" class="talc_series_lite_section talc_series_lite_section-eleventh">
+          <div class="talc_series_lite_content-block">
+            <p class="talc_series_lite_p-subtitle talc_series_lite_orange talc_series_lite_fadein-up">Roborock tətbiqi</p>
+            <p class="talc_series_lite_p-title talc_series_lite_fadein-up">Bir neçə toxunuşla təmizlik</p>
+            <div class="talc_series_lite_content-box">
+              <picture class="talc_series_lite_img-wrap">
+                <source srcset="{{ 'talc_series_lite_section10_Phone_m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+                <img loading="lazy" src="{{ 'talc_series_lite_section10_Phone.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+              </picture>
+              <div class="talc_series_lite_list talc_series_lite_container-fadein-up-list talc_series_lite_ talc_series_lite_EQ-PC">
+                <div class="talc_series_lite_list-item talc_series_lite_fadein-up-list">
+                  <div class="talc_series_lite_list-item-box">
+                    <div class="talc_series_lite_img-wrap">
+                      <picture>
+                          <img src="{{ 'talc_series_lite_section11_pic1.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      </picture>
+                    </div>
+                    <div class="talc_series_lite_list-item-box-text">
+                      <svg class="talc_series_lite_text-svg" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="13.502" cy="13.5" r="13.5" fill="#232323" fill-opacity="0.6"/>
+                        <path d="M18.2916 14.2209H14.4464V18.2896H12.5776V14.2209H8.71094V12.6374H12.5776V8.70898H14.4464V12.6374H18.2916V14.2209Z" fill="white"/>
+                      </svg>
+                      <p class="talc_series_lite_text-title talc_series_lite_white">Ayrı tapşırıqlar</p>
+                    </div>
+                  </div>
+                  <div class="talc_series_lite_list-item-boxmask">
+                    <p class="talc_series_lite_text-title">Ayrı tapşırıqlar</p>
+                    {% if section.settings.showProductPile %}
+                    <p class="talc_series_lite_text-desc">Hər hansı sahə kifayət qədər təmizlənməyibsə, robotu həmin sahənin yenidən təmizlənməsinə göndərin. Bitirdikdən sonra robot ilkin tapşırığa qayıdacaq.<sup>6</sup></p>
+                    {% else %}
+                    <p class="talc_series_lite_text-desc">{{ 'ppages.section-eleventh.items.0.des' | t | replace: '<sup>6</sup>', '<sup>5</sup>' }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="talc_series_lite_list-item talc_series_lite_fadein-up-list">
+                  <div class="talc_series_lite_list-item-box">
+                    <div class="talc_series_lite_img-wrap">
+                      <picture>
+                          <img src="{{ 'talc_series_lite_section11_pic2.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      </picture>
+                    </div>
+                    <div class="talc_series_lite_list-item-box-text">
+                      <svg class="talc_series_lite_text-svg" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="13.502" cy="13.5" r="13.5" fill="#232323" fill-opacity="0.6"/>
+                        <path d="M18.2916 14.2209H14.4464V18.2896H12.5776V14.2209H8.71094V12.6374H12.5776V8.70898H14.4464V12.6374H18.2916V14.2209Z" fill="white"/>
+                      </svg>
+                      <p class="talc_series_lite_text-title talc_series_lite_white">Xalçaların avtomatik intensiv təmizlənməsi</p>
+                    </div>
+                  </div>
+                  <div class="talc_series_lite_list-item-boxmask">
+                    <p class="talc_series_lite_text-title">Xalçaların avtomatik intensiv təmizlənməsi</p>
+                    {% if section.settings.showProductPile %}
+                    <p class="talc_series_lite_text-desc">Xalça örtülü zonaları avtomatik tanıyır və ya təyin edir, daha dərin təmizlik və çirkin keyfiyyətli çıxarılması üçün sorulma gücünü artırır, evdə təmizlik və təravət atmosferi yaradır.<sup>6</sup></p>
+                    {% else %}
+                    <p class="talc_series_lite_text-desc">{{ 'ppages.section-eleventh.items.1.des' | t | replace: '<sup>6</sup>', '<sup>5</sup>' }}</p>
+                    {% endif %}                  </div>
+                </div>
+                <div class="talc_series_lite_list-item talc_series_lite_fadein-up-list">
+                  <div class="talc_series_lite_list-item-box">
+                    <div class="talc_series_lite_img-wrap">
+                      <picture>
+                          <img src="{{ 'talc_series_lite_section11_pic3.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      </picture>
+                    </div>
+                    <div class="talc_series_lite_list-item-box-text">
+                      <svg class="talc_series_lite_text-svg" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="13.502" cy="13.5" r="13.5" fill="#232323" fill-opacity="0.6"/>
+                        <path d="M18.2916 14.2209H14.4464V18.2896H12.5776V14.2209H8.71094V12.6374H12.5776V8.70898H14.4464V12.6374H18.2916V14.2209Z" fill="white"/>
+                      </svg>
+                      <p class="talc_series_lite_text-title talc_series_lite_white">İntensiv nəm təmizləmə</p>
+                    </div>
+                  </div>
+                  <div class="talc_series_lite_list-item-boxmask">
+                    <p class="talc_series_lite_text-title">İntensiv nəm təmizləmə</p>
+                    {% if section.settings.showProductPile %}
+                    <p class="talc_series_lite_text-desc">DEEP+ nəm təmizləmə rejimində hərəkət yavaşıyır və təmizləmə trayektoriyaları bir-birinə daha yaxın olur; bu, daha dərin və hərtərəfli təmizlik təmin edir və güclü çirklənmələri yavaş, gücləndirilmiş hərəkətlərlə aradan qaldırmağa imkan verir.<sup>6</sup></p>
+                    {% else %}
+                    <p class="talc_series_lite_text-desc">{{ 'ppages.section-eleventh.items.2.des' | t | replace: '<sup>6</sup>', '<sup>5</sup>' }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="talc_series_lite_list-item talc_series_lite_fadein-up-list">
+                  <div class="talc_series_lite_list-item-box">
+                    <div class="talc_series_lite_img-wrap">
+                      <picture>
+                          <img src="{{ 'talc_series_lite_section11_pic4.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                      </picture>
+                    </div>
+                    <div class="talc_series_lite_list-item-box-text">
+                      <svg class="talc_series_lite_text-svg" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="13.502" cy="13.5" r="13.5" fill="#232323" fill-opacity="0.6"/>
+                        <path d="M18.2916 14.2209H14.4464V18.2896H12.5776V14.2209H8.71094V12.6374H12.5776V8.70898H14.4464V12.6374H18.2916V14.2209Z" fill="white"/>
+                      </svg>
+                      <p class="talc_series_lite_text-title talc_series_lite_white"> Döşəmə örtüyünün döşənmə istiqamətinə uyğun təmizləmə</p>
+                    </div>
+                  </div>
+                  <div class="talc_series_lite_list-item-boxmask">
+                    <p class="talc_series_lite_text-title"> Döşəmə örtüyünün döşənmə istiqamətinə uyğun təmizləmə</p>
+                    {% if section.settings.showProductPile %}
+                    <p class="talc_series_lite_text-desc">Bu rejimdə robot döşəmə örtüyünün döşənmə istiqaməti boyunca təmizləyir ki, yarıqları tozdan, tüklərdən və saçlardan daha yaxşı təmizləsin. Üstəlik, əsas fırça birləşmələr boyunca hərəkət edərkən daha səssiz işləyir.<sup>6</sup></p>
+                    {% else %}
+                    <p class="talc_series_lite_text-desc">{{ 'ppages.section-eleventh.items.3.des' | t | replace: '<sup>6</sup>', '<sup>5</sup>' }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+              <div class="talc_series_lite_content-swiper talc_series_lite_EQ-MOB">
+                <div class="swiper" id="eleventhSwiper">
+                  <div class="swiper-wrapper talc_series_lite_list">
+                    <div class="talc_series_lite_list-item swiper-slide">
+                      <div class="talc_series_lite_list-item-box">
+                        <div class="talc_series_lite_img-wrap">
+                          <picture>
+                              <img src="{{ 'talc_series_lite_section11_pic1.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                          </picture>
+                        </div>
+                        <div class="talc_series_lite_list-item-box-text">
+                          <svg class="talc_series_lite_text-svg" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="13.502" cy="13.5" r="13.5" fill="#232323" fill-opacity="0.6"/>
+                            <path d="M18.2916 14.2209H14.4464V18.2896H12.5776V14.2209H8.71094V12.6374H12.5776V8.70898H14.4464V12.6374H18.2916V14.2209Z" fill="white"/>
+                          </svg>
+                          <p class="talc_series_lite_text-title talc_series_lite_white">Ayrı tapşırıqlar</p>
+                        </div>
+                      </div>
+                      <div class="talc_series_lite_list-item-boxmask">
+                        <p class="talc_series_lite_text-title">Ayrı tapşırıqlar</p>
+                        {% if section.settings.showProductPile %}
+                        <p class="talc_series_lite_text-desc">Hər hansı sahə kifayət qədər təmizlənməyibsə, robotu həmin sahənin yenidən təmizlənməsinə göndərin. Bitirdikdən sonra robot ilkin tapşırığa qayıdacaq.<sup>6</sup></p>
+                        {% else %}
+                        <p class="talc_series_lite_text-desc">{{ 'ppages.section-eleventh.items.0.des' | t | replace: '<sup>6</sup>', '<sup>5</sup>' }}</p>
+                        {% endif %}
+                      </div>
+                    </div>
+                    <div class="talc_series_lite_list-item swiper-slide">
+                      <div class="talc_series_lite_list-item-box">
+                        <div class="talc_series_lite_img-wrap">
+                          <picture>
+                              <img src="{{ 'talc_series_lite_section11_pic2.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                          </picture>
+                        </div>
+                        <div class="talc_series_lite_list-item-box-text">
+                          <svg class="talc_series_lite_text-svg" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="13.502" cy="13.5" r="13.5" fill="#232323" fill-opacity="0.6"/>
+                            <path d="M18.2916 14.2209H14.4464V18.2896H12.5776V14.2209H8.71094V12.6374H12.5776V8.70898H14.4464V12.6374H18.2916V14.2209Z" fill="white"/>
+                          </svg>
+                          <p class="talc_series_lite_text-title talc_series_lite_white">Xalçaların avtomatik intensiv təmizlənməsi</p>
+                        </div>
+                      </div>
+                      <div class="talc_series_lite_list-item-boxmask">
+                        <p class="talc_series_lite_text-title">Xalçaların avtomatik intensiv təmizlənməsi</p>
+                        {% if section.settings.showProductPile %}
+                        <p class="talc_series_lite_text-desc">Xalça örtülü zonaları avtomatik tanıyır və ya təyin edir, daha dərin təmizlik və çirkin keyfiyyətli çıxarılması üçün sorulma gücünü artırır, evdə təmizlik və təravət atmosferi yaradır.<sup>6</sup></p>
+                        {% else %}
+                        <p class="talc_series_lite_text-desc">{{ 'ppages.section-eleventh.items.1.des' | t | replace: '<sup>6</sup>', '<sup>5</sup>' }}</p>
+                        {% endif %}
+                      </div>
+                    </div>
+                    <div class="talc_series_lite_list-item swiper-slide">
+                      <div class="talc_series_lite_list-item-box">
+                        <div class="talc_series_lite_img-wrap">
+                          <picture>
+                              <img src="{{ 'talc_series_lite_section11_pic3.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                          </picture>
+                        </div>
+                        <div class="talc_series_lite_list-item-box-text">
+                          <svg class="talc_series_lite_text-svg" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="13.502" cy="13.5" r="13.5" fill="#232323" fill-opacity="0.6"/>
+                            <path d="M18.2916 14.2209H14.4464V18.2896H12.5776V14.2209H8.71094V12.6374H12.5776V8.70898H14.4464V12.6374H18.2916V14.2209Z" fill="white"/>
+                          </svg>
+                          <p class="talc_series_lite_text-title talc_series_lite_white">İntensiv nəm təmizləmə</p>
+                        </div>
+                      </div>
+                      <div class="talc_series_lite_list-item-boxmask">
+                        <p class="talc_series_lite_text-title">İntensiv nəm təmizləmə</p>
+                        {% if section.settings.showProductPile %}
+                        <p class="talc_series_lite_text-desc">DEEP+ nəm təmizləmə rejimində hərəkət yavaşıyır və təmizləmə trayektoriyaları bir-birinə daha yaxın olur; bu, daha dərin və hərtərəfli təmizlik təmin edir və güclü çirklənmələri yavaş, gücləndirilmiş hərəkətlərlə aradan qaldırmağa imkan verir.<sup>6</sup></p>
+                        {% else %}
+                        <p class="talc_series_lite_text-desc">{{ 'ppages.section-eleventh.items.2.des' | t | replace: '<sup>6</sup>', '<sup>5</sup>' }}</p>
+                        {% endif %}
+                      </div>
+                    </div>
+                    <div class="talc_series_lite_list-item swiper-slide">
+                      <div class="talc_series_lite_list-item-box">
+                        <div class="talc_series_lite_img-wrap">
+                          <picture>
+                              <img src="{{ 'talc_series_lite_section11_pic4.jpg' | file_img_url: 'master' }}" alt="This is image"/>
+                          </picture>
+                        </div>
+                        <div class="talc_series_lite_list-item-box-text">
+                          <svg class="talc_series_lite_text-svg" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="13.502" cy="13.5" r="13.5" fill="#232323" fill-opacity="0.6"/>
+                            <path d="M18.2916 14.2209H14.4464V18.2896H12.5776V14.2209H8.71094V12.6374H12.5776V8.70898H14.4464V12.6374H18.2916V14.2209Z" fill="white"/>
+                          </svg>
+                          <p class="talc_series_lite_text-title talc_series_lite_white"> Döşəmə örtüyünün döşənmə istiqamətinə uyğun təmizləmə</p>
+                        </div>
+                      </div>
+                      <div class="talc_series_lite_list-item-boxmask">
+                        <p class="talc_series_lite_text-title"> Döşəmə örtüyünün döşənmə istiqamətinə uyğun təmizləmə</p>
+                        {% if section.settings.showProductPile %}
+                        <p class="talc_series_lite_text-desc">Bu rejimdə robot döşəmə örtüyünün döşənmə istiqaməti boyunca təmizləyir ki, yarıqları tozdan, tüklərdən və saçlardan daha yaxşı təmizləsin. Üstəlik, əsas fırça birləşmələr boyunca hərəkət edərkən daha səssiz işləyir.<sup>6</sup></p>
+                        {% else %}
+                        <p class="talc_series_lite_text-desc">{{ 'ppages.section-eleventh.items.3.des' | t | replace: '<sup>6</sup>', '<sup>5</sup>' }}</p>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-section="53" class="talc_series_lite_section talc_series_lite_dimensions-container">
+          {% if section.settings.showDimensions %}
+            <p class="talc_series_lite_title">Ölçülər</p>
+            {% for block in section.blocks %}
+            {% if block.type == "dimensions_product" %}
+            <div class="talc_series_lite_substance">
+              <div class="talc_series_lite_text-area">
+                <h3>{{ block.settings.dimensions_name}}</h3>
+                <div class="talc_series_lite_line"></div>
+                <div class="talc_series_lite_textmodule">
+                  <p>{{ block.settings.dimensions_label_1}}</p>
+                  <h4>{{ block.settings.dimensions_info_1}}</h4>
+                </div>
+                <div class="talc_series_lite_textmodule">
+                  <p>{{ block.settings.dimensions_label_2}}</p>
+                  <h4>{{ block.settings.dimensions_info_2}}</h4>
+                </div>
+              </div>
+              <div class="talc_series_lite_pic_size">
+                <picture>
+                  <img src="{{ block.settings.dimensions_image | img_url: 'master' }}" loading="lazy">
+                </picture>
+                </picture>
+              </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+          {% endif %}
+        </section>
+        <section data-section="52" class="talc_series_lite_section talc_series_lite_iconlist-container">
+          <div class="talc_series_lite_line"></div>
+          <ul class="talc_series_lite_iconList">
+            <li class="talc_series_lite_icon">
+              <svg width="96" height="94" viewBox="0 0 96 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.9147 71.0007H39.5972C45.5988 66.674 49.5119 59.6113 49.5119 51.6244C49.5119 38.4534 38.8766 27.7773 25.756 27.7773C12.6353 27.7773 2 38.4568 2 51.6244C2 59.608 5.91318 66.6706 11.9147 71.0007Z" stroke="#231815" stroke-width="4" stroke-miterlimit="10"/>
+                <path d="M25.756 27.7773C12.6353 27.7773 2 38.4534 2 51.6244C2 54.2331 2.42034 56.7414 3.19097 59.0922C10.2934 60.837 18.033 61.7981 26.1363 61.7981C34.2395 61.7981 41.3787 60.9073 48.2509 59.2898C49.0649 56.8854 49.5086 54.3068 49.5086 51.6244C49.5086 38.4534 38.8733 27.7773 25.7526 27.7773H25.756Z" stroke="#231815" stroke-width="4" stroke-miterlimit="10"/>
+                <path d="M40.4102 23.9023C42.662 24.5822 44.7804 25.8179 46.5585 27.6028C48.2432 29.294 49.4308 31.2899 50.1314 33.413" stroke="#EA0029" stroke-width="4" stroke-miterlimit="10"/>
+                <path d="M43.1836 17C46.3962 17.9712 49.422 19.7326 51.9607 22.2811C54.3627 24.6923 56.0641 27.5421 57.0582 30.5762" stroke="#EA0029" stroke-width="4" stroke-miterlimit="10"/>
+                <path d="M36.1477 40.9958C37.3618 40.9958 38.3461 40.0077 38.3461 38.7889C38.3461 37.5701 37.3618 36.582 36.1477 36.582C34.9335 36.582 33.9492 37.5701 33.9492 38.7889C33.9492 40.0077 34.9335 40.9958 36.1477 40.9958Z" fill="#231815"/>
+              </svg>
+                
+              <p>Alisa, Alexa və Google Home dəstəyi</p>
+            </li>
+            <li class="talc_series_lite_icon">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M48.5553 35H8.61136C4.96001 35 2 38.2416 2 42.2404V60.7596C2 64.7584 4.96001 68 8.61136 68H48.5553C52.2067 68 55.1667 64.7584 55.1667 60.7596V42.2404C55.1667 38.2416 52.2067 35 48.5553 35Z" stroke="#231815" stroke-width="4" stroke-miterlimit="10"/>
+                <path d="M59.4648 58.5797C61.2067 58.5797 62.6179 57.3593 62.6179 55.8494V47.1463C62.6179 45.6403 61.2067 44.416 59.4648 44.416H57V58.5757H59.4648V58.5797Z" fill="#231815"/>
+                <path d="M34.855 51.4141L26.9414 61.8931C26.5492 62.4133 25.7379 62.0613 25.8263 61.4159L26.9837 53.1938C27.0376 52.8105 26.7453 52.4663 26.3647 52.4663H22.7924C22.2733 52.4663 21.9811 51.86 22.2964 51.4415L30.1022 41.1072C30.4945 40.587 31.3097 40.939 31.2174 41.5883L30.0407 49.6617C29.983 50.0451 30.2791 50.3893 30.6598 50.3893H34.3589C34.8781 50.3893 35.1703 50.9956 34.855 51.4141Z" fill="#EA0029"/>
+                </svg>
+              <p>Akkumulyator tutumu 5200 mAh</p>
+            </li>
+            <li class="talc_series_lite_icon">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26.8008 31.3477H47.7103" stroke="#231815" stroke-width="4.25" stroke-miterlimit="10"/>
+                <path d="M0 31.3477H22.4209" stroke="#231815" stroke-width="4.25" stroke-miterlimit="10"/>
+                <path d="M16.2578 48.957L47.823 48.957" stroke="#231815" stroke-width="4.25" stroke-miterlimit="10"/>
+                <path d="M0 66.1738H24.8696" stroke="#231815" stroke-width="4.25" stroke-miterlimit="10"/>
+                <path d="M33.4766 66.1738L47.8244 66.1738" stroke="#231815" stroke-width="4.25" stroke-miterlimit="10"/>
+                <path d="M0 48.957H5.94" stroke="#231815" stroke-width="4.25" stroke-miterlimit="10"/>
+                <path d="M29.6537 35.5652C32.2951 35.5652 34.4363 33.424 34.4363 30.7826C34.4363 28.1412 32.2951 26 29.6537 26C27.0123 26 24.8711 28.1412 24.8711 30.7826C24.8711 33.424 27.0123 35.5652 29.6537 35.5652Z" fill="#EA0029"/>
+                <path d="M13.3881 53.739C16.0294 53.739 18.1707 51.5978 18.1707 48.9564C18.1707 46.3151 16.0294 44.1738 13.3881 44.1738C10.7467 44.1738 8.60547 46.3151 8.60547 48.9564C8.60547 51.5978 10.7467 53.739 13.3881 53.739Z" fill="#231815"/>
+                <path d="M31.5639 70.0008C34.2052 70.0008 36.3465 67.8595 36.3465 65.2182C36.3465 62.5768 34.2052 60.4355 31.5639 60.4355C28.9225 60.4355 26.7812 62.5768 26.7812 65.2182C26.7812 67.8595 28.9225 70.0008 31.5639 70.0008Z" fill="#231815"/>
+                </svg>
+              <p>Tənzimlənə bilən təmizlik rejimləri</p>
+            </li>
+            <li class="talc_series_lite_icon">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M35.8507 59.0402C36.4543 60.66 37.4284 62.0986 38.6694 63.2534C34.4108 67.1184 28.758 69.4729 22.5543 69.4729C15.6901 69.4729 9.49993 66.5903 5.12699 61.9681C3.43893 60.1839 2.02208 58.1408 0.942187 55.9048C3.04334 56.5909 5.29525 56.9628 7.63665 56.9628H7.63709L7.67615 56.9628H7.67661C19.1061 56.9421 28.4014 48.0512 28.4014 37.0425C28.4014 33.3427 27.3496 29.8781 25.5183 26.91C24.7733 25.7025 23.8994 24.5773 22.915 23.5518C22.2329 22.8413 21.4978 22.1786 20.7156 21.5694C21.3224 21.5234 21.9356 21.5 22.5543 21.5C24.6075 21.5 26.5998 21.7579 28.5009 22.2427C33.9397 23.6299 38.6366 26.8766 41.8735 31.2669C40.1956 31.77 38.8098 32.9464 38.0288 34.4822C36.7177 32.6417 35.0864 31.0452 33.2163 29.7738L32.0704 28.9948L32.4548 30.326C33.0702 32.4572 33.4011 34.709 33.4011 37.0425C33.4011 48.9595 24.8614 58.6652 13.6609 61.2727L12.3755 61.572L13.5365 62.1996C16.2212 63.6507 19.2936 64.4732 22.5543 64.4732C27.7318 64.4732 32.4259 62.4003 35.8507 59.0402ZM43.7042 34.9993C43.8582 34.9993 44.0085 35.014 44.1537 35.0419C45.0167 36.8233 45.6658 38.7276 46.0676 40.7214V42.5897H41.3407V37.3628C41.3407 36.0575 42.3989 34.9993 43.7042 34.9993Z" fill="black" stroke="white"/>
+                <path d="M38.6582 46.9505H62.9976V55.2C62.9976 59.3419 59.6399 62.6996 55.498 62.6996H46.1578C42.0159 62.6996 38.6582 59.3419 38.6582 55.2V46.9505Z" fill="url(#paint0_linear_15857_63)"/>
+                <path d="M45.7448 62.6996H55.7669V68.425H45.7448V62.6996Z" fill="url(#paint1_linear_15857_63)"/>
+                <path d="M41.7731 37.3635C41.7731 35.782 43.0551 34.5 44.6365 34.5C46.218 34.5 47.5 35.782 47.5 37.3635V45.3232H41.7731V37.3635Z" fill="url(#paint2_linear_15857_63)"/>
+                <path d="M53.6365 37.3635C53.6365 35.782 54.9186 34.5 56.5 34.5C58.0814 34.5 59.3635 35.782 59.3635 37.3635V45.3232H53.6365V37.3635Z" fill="url(#paint3_linear_15857_63)"/>
+                <path d="M38.6582 46.9505H62.9976V55.2C62.9976 59.3419 59.6399 62.6996 55.498 62.6996H46.1578C42.0159 62.6996 38.6582 59.3419 38.6582 55.2V46.9505Z" fill="url(#paint4_linear_15857_63)"/>
+                <path d="M45.7448 62.6996H55.7669V68.425H45.7448V62.6996Z" fill="url(#paint5_linear_15857_63)"/>
+                <path d="M41.7731 37.3635C41.7731 35.782 43.0551 34.5 44.6365 34.5C46.218 34.5 47.5 35.782 47.5 37.3635V45.3232H41.7731V37.3635Z" fill="url(#paint6_linear_15857_63)"/>
+                <path d="M47.248 55.5137L51.6471 49.8125L51.1889 54.4335H54.4067L48.9893 59.8346L50.7306 55.5137H47.248Z" fill="white"/>
+                <defs>
+                <linearGradient id="paint0_linear_15857_63" x1="50.8365" y1="46.3354" x2="50.8365" y2="76.8946" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DB2D30"/>
+                <stop offset="1" stop-color="#DB2C30" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="paint1_linear_15857_63" x1="50.8365" y1="46.3354" x2="50.8365" y2="76.8946" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DB2D30"/>
+                <stop offset="1" stop-color="#DB2C30" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="paint2_linear_15857_63" x1="50.8365" y1="46.3354" x2="50.8365" y2="76.8946" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DB2D30"/>
+                <stop offset="1" stop-color="#DB2C30" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="paint3_linear_15857_63" x1="50.8365" y1="46.3354" x2="50.8365" y2="76.8946" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DB2D30"/>
+                <stop offset="1" stop-color="#DB2C30" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="paint4_linear_15857_63" x1="50.8365" y1="46.3354" x2="50.8365" y2="76.8946" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DB2D30"/>
+                <stop offset="1" stop-color="#DB2C30" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="paint5_linear_15857_63" x1="50.8365" y1="46.3354" x2="50.8365" y2="76.8946" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DB2D30"/>
+                <stop offset="1" stop-color="#DB2C30" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="paint6_linear_15857_63" x1="50.8365" y1="46.3354" x2="50.8365" y2="76.8946" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DB2D30"/>
+                <stop offset="1" stop-color="#DB2C30" stop-opacity="0"/>
+                </linearGradient>
+                </defs>
+                </svg>
+                
+             
+              <p>Pik yüklənmə saatlarından kənar şarj</p>
+            </li>
+          
+           
+          </ul>
+        </section>
+        <section data-section="54" class="talc_series_lite_section talc_series_lite_email-container">
+          <div class="talc_series_lite_text-area">
+            <!-- form元素要保留 -->
+            <section class="talc_series_lite_email talc_series_lite_container">
+              {% form 'customer' %}
+              {{ form.errors | default_errors }}
+              {% if form.posted_successfully? %}
+              <div class="talc_series_lite_newsletter--form talc_series_lite_py-9 talc_series_lite_space-responsive">
+                <div class="talc_series_lite_note talc_series_lite_form-success">{{ 'general.index.subscription_success' | t }}</div>
+              </div>
+              {% else %}
+              <h2 class="talc_series_lite_p-title">Yenilikləri izləyin!</h2>
+              <p class="talc_series_lite_p-desc">Məhsulun mövcudluğu, eksklüziv təkliflər, kampaniyalar və daha çoxu barədə bildirişlər üçün abunə olun.</p>
+              <div class="talc_series_lite_p-input">
+                <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-q7-max-plus">
+                <div class="talc_series_lite_input-box" style="border: 1px solid #d6d6d6;">
+                  <input style="outline: none;" type="email" required
+                    value="{% if customer %}{{ customer.email }}{% endif %}"
+                    placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP" autocorrect="off"
+                    autocapitalize="off">
+                  <span class="talc_series_lite_bg-primary">
+                    <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                      <span>
+                        <svg class="talc_series_lite_Subscription" xmlns="http://www.w3.org/2000/svg"
+                          xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                          <image class="talc_series_lite_Subscription" x="0px" y="0px" width="24px" height="25px"
+                            xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                        </svg>
+                      </span>
+                      <span class="talc_series_lite_newsletter__submit-text--small">
+                        <span class="talc_series_lite_icon talc_series_lite_icon-arrow-right" aria-hidden="true"></span>
+                      </span>
+                    </button>
+                  </span>
+                </div>
+              </div>
+              {% endif %}
+              {% endform %}
+              <div class="talc_series_lite_agreement">
+                <div>
+                  <a role="link" href="/pages/privacy-policy">Məxfilik siyasəti</a>
+                  <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+                  </svg>
+                </div>
+                <div>
+                  <a role="link" href="/pages/user-agreement">İstifadəçi razılaşması</a>
+                  <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+                  </svg>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+  
+        <section data-section="57" class="talc_series_lite_section talc_series_lite_notes-container">
+          <p><span style='font-size:1.3em'>*</span> Şəkillər və videolar yalnız məlumat məqsədlidir; faktiki məhsullar bir qədər fərqlənə bilər. Burada verilən bütün müqayisəli göstəricilər, göstərilən funksiyalara malik olmayan əvvəlki Roborock məhsulları ilə müqayisədə təqdim olunub.</p>
+          <p><span>1.</span> Roborock-un IEC 62885-2:2021/5.11 standartının tələblərinə uyğun olaraq Max+ rejimində, tam doldurulmuş akkumulyatorla apardığı daxili sınaqlara əsasən. Faktiki nəticələr istifadə şəraitindən asılı olaraq dəyişə bilər.</p>
+          <p><span>2.</span> TÜV Rheinland tərəfindən aparılmış sınaqların nəticələrinə əsasən. Müxtəlif rejimlərdə saçın dolaşmaya qarşı qorunması CN251UKF 001 sertifikatı ilə təsdiqlənib. Ev heyvanı tüklərinin dolaşma ehtimalı 0%, qısa insan saçlarının dolaşma ehtimalı isə 0,063%-dir. Faktiki nəticələr istifadə şəraitindən asılı olaraq dəyişə bilər.</p>
+          <p><span>3.</span> Roborock-un daxili sınaqlarının nəticələrinə əsasən. Faktiki nəticələr istifadə şəraitindən asılı olaraq dəyişə bilər.</p>
+          <p><span>4.</span> Roborock-un daxili sınaqlarının nəticələrinə əsasən. Faktiki nəticələr istifadə şəraitindən asılı olaraq dəyişə bilər.</p>
+            {% if section.settings.showProductPile %}
+          <p><span>5.</span> SGS tərəfindən PT-22-000-100650 və PT-22-000-401140 standartlarına əsasən aparılan toz kisəsi sınaqlarına görə, tut ağacı tozcuğu, pişik allergeni, it allergeni və toz gənəsi allergeninin filtrasiya dərəcəsi 98,1%-dən çoxdur. Faktiki nəticələr istifadə şəraitindən asılı olaraq dəyişə bilər.</p>
+          <p><span>6.</span> Bəzi funksiyalar müəyyən modullar üçün gələcək OTA proqram yeniləməsindən sonra əlçatan olacaq. Faktiki nəticələr istifadə şəraitindən və proqram təminatının son yeniləmələrindən asılıdır.</p>
+          {% else %}
+          <p> {{ 'ppages.notes-container.comment.comment6_html' | t | replace: '6.', '5.' }}</p>
+          {% endif %}
+        </section>
+      </div>
+      <div class="talc_series_lite_full_screen_video">
+        <button type="button" class="talc_series_lite_video-close talc_series_lite_modal-close" data-dismiss="modal" aria-label="Close">
+          <img class="talc_series_lite_ico-close"
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+        </button>
+        <div class="talc_series_lite_full_video" role="document">
+          <div class="talc_series_lite_modal-body">
+            <div class="talc_series_lite_embed-responsive talc_series_lite_embed-responsive-16by9">
+              {% comment %} q5eh1AufmCQ {% endcomment %}
+              <iframe class="talc_series_lite_as-youtube-video" id="youtubeVideoFrame"
+                src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+  </div>
+
+<script defer src="{{ 'talc_series_lite_main.js' | asset_url }}"></script>
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showYoutubeBtnOrVideo",
+        "label": "show Youtube Btn Or Video",
+        "default": false
+      },
+      {
+        "type": "video",
+        "id": "youtobe_video",
+        "label": "Web Video"
+      },
+      {
+        "type": "text",
+        "id": "youtubeVideoId",
+        "label": "youtubeVideoId",
+        "default": "youtubeVideo Id"
+      },
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Купить"
+      }, 
+      {
+        "type": "checkbox",
+        "id": "showProductPile",
+        "label": "Show Product Pile",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "isProductLite",
+        "label": "Is Product Lite&Lite+",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "showAvailable",
+        "label": "available_product",
+        "default": true
+      }, 
+      {
+        "type": "text",
+        "id": "available_product_title",
+        "label": "Available product title",
+        "default": "Available in 2 Options"
+      }, 
+      {
+        "type": "checkbox",
+        "id": "showDimensions",
+        "label": "Show Dimensions",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      }, 
+      {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title"
+      }, 
+      {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          }, {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          }, {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          }, {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          }, {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          }, {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          }, {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          }, {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          }, {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          }, {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          }, {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link10",
+            "label": "link10"
+          }, {
+            "type": "image_picker",
+            "id": "link_image10",
+            "label": "link image 10",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link11",
+            "label": "link11"
+          }, {
+            "type": "image_picker",
+            "id": "link_image11",
+            "label": "link image 11",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link12",
+            "label": "link12"
+          }, {
+            "type": "image_picker",
+            "id": "link_image12",
+            "label": "link image 12",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link13",
+            "label": "link13"
+          }, {
+            "type": "image_picker",
+            "id": "link_image13",
+            "label": "link image 13",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link14",
+            "label": "link14"
+          }, {
+            "type": "image_picker",
+            "id": "link_image14",
+            "label": "link image 14",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link15",
+            "label": "link15"
+          }, {
+            "type": "image_picker",
+            "id": "link_image15",
+            "label": "link image 15",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link16",
+            "label": "link16"
+          }, {
+            "type": "image_picker",
+            "id": "link_image16",
+            "label": "link image 16",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link17",
+            "label": "link17"
+          }, {
+            "type": "image_picker",
+            "id": "link_image17",
+            "label": "link image 17",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link18",
+            "label": "link18"
+          }, {
+            "type": "image_picker",
+            "id": "link_image18",
+            "label": "link image 18",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link19",
+            "label": "link19"
+          }, {
+            "type": "image_picker",
+            "id": "link_image19",
+            "label": "link image 19",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link20",
+            "label": "link20"
+          }, {
+            "type": "image_picker",
+            "id": "link_image20",
+            "label": "link image 20",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      },
+      {
+        "type": "available_product",
+        "name": "Available product",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "available_image",
+            "label": "Available image",
+            "info": "695 x 485.jpg recommended"
+          },
+          {
+            "type": "image_picker",
+            "id": "available_image_mob",
+            "label": "Available image(MOBILE)",
+            "info": "331 x 351.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "available_title",
+            "label": "Available title",
+            "default": "Roborock Q10"
+          }
+        ]
+      },
+      {
+        "type": "dimensions_product",
+        "name": "Dimensions product",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "dimensions_image",
+            "label": "Dimensions image"
+          },
+          {
+            "type": "text",
+            "id": "dimensions_name",
+            "label": "Dimensions name",
+            "default": "Roborock Qrevo"
+          },
+         {
+           "type": "text",
+           "id": "dimensions_label_1",
+           "label": "Label 1",
+           "default": "Robot Vacuum"
+         },
+         {
+           "type": "text",
+           "id": "dimensions_info_1",
+           "label": "Info 1",
+           "default": "353 * 350 * 79.8 mm"
+         },
+         {
+           "type": "text",
+           "id": "dimensions_label_2",
+           "label": "Label 2",
+           "default": "Dock"
+         },
+         {
+           "type": "text",
+           "id": "dimensions_info_2",
+           "label": "Info 2",
+           "default": "381 * 475 * 300 mm"
+         }
+        ]
+      }
+    ]
+  }
+{% endschema %}

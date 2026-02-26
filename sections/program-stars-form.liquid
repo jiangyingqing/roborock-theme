@@ -1,0 +1,340 @@
+<link rel="stylesheet" href="{{ 'program-stars-form-index.css' | asset_url }}">
+
+<main class="container stars-form-page" role="main" id="root">
+  <section class="py-6 py-sm-8 py-md-9 row">
+    <div class="col-12 col-sm-10 col-md-9 mx-auto">
+    <div class="text-center mb-4 mb-sm-5 mb-md-6">
+      <h1 class="display-3 font-bold">Roborock Stars Apply</h1>
+      <p>The fields marked * are required</p>
+    </div>
+  <form action="https://trial.fastgrowth.app/api/application/form/apply-for" class="as-apply-form apply-form" method="post" enctype="multipart/form-data">
+    <div class="form-group as-checkbox-group as-apply-products-group">
+      <legend class="_form-item-title font-bold col-form-label ">Select the product you wish to apply for: (Select all that apply) *</legend>
+      <div class="row container">
+        <div class="custom-control mb-2 mb-2 custom-checkbox col-sm-6">
+          <input class="as-apply-products custom-control-input as-checkbox-item" type="checkbox" id="apply_product_option1" value="S6 MaxV" name="apply_form[apply_product][]" required>
+          <label class="custom-control-label" for="apply_product_option1">S6 MaxV</label>
+        </div>
+        <div class="custom-control mb-2 mb-2 custom-checkbox col-sm-6">
+          <input class="as-apply-products custom-control-input as-checkbox-item" type="checkbox" id="apply_product_option2" value="S5 Max" name="apply_form[apply_product][]" required>
+          <label class="custom-control-label" for="apply_product_option2">S5 Max</label>
+        </div>
+         <div class="custom-control mb-2 mb-2 custom-checkbox col-sm-6">
+          <input class="as-apply-products custom-control-input as-checkbox-item" type="checkbox" id="apply_product_option3" value="S6 Pure" name="apply_form[apply_product][]" required>
+          <label class="custom-control-label" for="apply_product_option3">S6 Pure</label>
+        </div>
+        <div class="custom-control mb-2 mb-2 custom-checkbox col-sm-6">
+          <input class="as-apply-products custom-control-input as-checkbox-item" type="checkbox" id="apply_product_option4" value="E4" name="apply_form[apply_product][]" required>
+          <label class="custom-control-label" for="apply_product_option4">E4</label>
+        </div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label class="_form-item-title font-bold" for="username">Your name *</label>
+        <input type="text" class="form-control " id="username" name="apply_form[username]" required>
+      </div>
+      <div class="form-group col-md-6">
+        <label class="_form-item-title font-bold" for="email">Email Address *</label>
+        <input type="email" class="form-control " id="email" name="apply_form[email]" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label class="_form-item-title font-bold" for="country">Country *</label>
+        <input type="text" class="form-control " id="country" name="apply_form[country]" required>
+      </div>
+      <div class="form-group col-md-6">
+        <label class="_form-item-title font-bold" for="occupation">Occupation</label>
+        <input type="text" class="form-control " id="occupation" name="apply_form[occupation]">
+      </div>
+    </div> 
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label class="_form-item-title font-bold" for="gender">Gender</label>
+        <input type="text" class="form-control " id="gender"  name="apply_form[gender]">
+      </div>
+      <div class="form-group col-md-6">
+        <label class="_form-item-title font-bold" for="age">Age</label>
+        <input type="number" min="1" class="form-control " id="age" name="apply_form[age]">
+      </div>
+    </div>
+    
+    
+    <div class="form-group as-checkbox-group">
+      <legend class="_form-item-title font-bold col-form-label ">Active on: (Please provide links) *</legend>
+      <div class="custom-control mb-2 mb-2 custom-checkbox as-dynamic-choice-wrap">
+        <input type="checkbox" id="social_media_option_1" name="apply_form[social_media][]" value="Facebook, Twitter, Instagram" class="as-checkbox-item as-dynamic-choice custom-control-input" required>
+        <label class="custom-control-label mb-1" for="social_media_option_1">Facebook, Twitter, Instagram</label>
+        <textarea data-gramm_editor="false" class="d-none as-dynamic-input form-control as-required-textarea" name="apply_form[social_media][]"></textarea>
+      </div>
+      <div class="custom-control mb-2 custom-checkbox as-dynamic-choice-wrap">
+        <input type="checkbox" id="social_media_option_2" name="apply_form[social_media][]" value="YouTube" class="as-checkbox-item as-dynamic-choice custom-control-input" required>
+        <label class="custom-control-label mb-1" for="social_media_option_2">YouTube</label>
+        <textarea data-gramm_editor="false" class="d-none as-dynamic-input form-control as-required-textarea" name="apply_form[social_media][]"></textarea>
+      </div>
+      <div class="custom-control mb-2 custom-checkbox as-dynamic-choice-wrap">
+        <input type="checkbox" id="social_media_option_3" name="apply_form[social_media][]" value="Forums" class="as-checkbox-item as-dynamic-choice custom-control-input" required>
+        <label class="custom-control-label mb-1" for="social_media_option_3">Forums</label>
+        <textarea data-gramm_editor="false" class="d-none as-dynamic-input form-control as-required-textarea" name="apply_form[social_media][]"></textarea>
+      </div>
+      <div class="custom-control mb-2 custom-checkbox as-dynamic-choice-wrap">
+        <input type="checkbox" id="social_media_option_4" name="apply_form[social_media][]" value="Other websites" class="as-checkbox-item as-dynamic-choice custom-control-input" required>
+        <label class="custom-control-label mb-1" for="social_media_option_4">Other websites (Please specify)</label>
+        <textarea data-gramm_editor="false" class="d-none as-dynamic-input form-control as-required-textarea" name="apply_form[social_media][]"></textarea>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <legend class="_form-item-title font-bold col-form-label ">Have you ever reviewed any tech products?</legend>
+      <div class="custom-control mb-2 custom-radio as-dynamic-choice-wrap">
+        <input type="radio" id="is_reviewed_option1" name="apply_form[is_reviewed][]" value="Yes" class="as-dynamic-choice custom-control-input">
+        <label class="custom-control-label mb-1" for="is_reviewed_option1">Yes (Please provide links)</label>
+        <textarea data-gramm_editor="false" class="d-none as-dynamic-input form-control" name="apply_form[is_reviewed][]"></textarea>
+      </div>
+      
+      <div class="custom-control mb-2 custom-radio">
+        <input type="radio" id="is_reviewed_option2" name="apply_form[is_reviewed][]" value="No" class="custom-control-input">
+        <label class="custom-control-label" for="is_reviewed_option2">No</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="_form-item-title font-bold" for="reason">Why are you applying to join this program? *</label>
+      <input type="text" class="form-control " id="reason" name="apply_form[reason]" required>
+    </div>
+    <div class="form-group">
+      <legend class="_form-item-title font-bold col-form-label ">How many rooms do you have (including kitchen, bathroom, study etc.) *</legend>
+      <div class="row container">
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="room_number_option_1" name="apply_form[room_number]" class="custom-control-input" value="1-2" required>
+          <label class="custom-control-label" for="room_number_option_1">1-2</label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="room_number_option_2" name="apply_form[room_number]" class="custom-control-input" value="3-4" required>
+          <label class="custom-control-label" for="room_number_option_2">3-4</label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="room_number_option_3" name="apply_form[room_number]" class="custom-control-input" value="5-6" required>
+          <label class="custom-control-label" for="room_number_option_3">5-6</label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="room_number_option_4" name="apply_form[room_number]" class="custom-control-input" value="7+" required>
+          <label class="custom-control-label" for="room_number_option_4">7+</label>
+        </div>
+      </div>  
+    </div>
+    <div class="form-group">
+      <legend class="_form-item-title font-bold col-form-label ">How many levels do you have *</legend>
+      <div class="row container">
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="level_number_option_1" value="1" name="apply_form[level_number]" class="custom-control-input" required>
+          <label class="custom-control-label" for="level_number_option_1">1</label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="level_number_option_2" value="2" name="apply_form[level_number]" class="custom-control-input" required>
+          <label class="custom-control-label" for="level_number_option_2">2</label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="level_number_option_3" value="3" name="apply_form[level_number]" class="custom-control-input" required>
+          <label class="custom-control-label" for="level_number_option_3">3</label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="level_number_option_4" value="4" name="apply_form[level_number]" class="custom-control-input" required>
+          <label class="custom-control-label" for="level_number_option_4">4</label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="level_number_option_5" value="4+" name="apply_form[level_number]" class="custom-control-input" required>
+          <label class="custom-control-label" for="level_number_option_5">4+</label>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="form-group as-checkbox-group">
+      <legend class="_form-item-title font-bold col-form-label" class="col-form-label ">What types of floor do you have at home? (Select all that apply) *</legend>
+      <div class="row container">
+        <div class="custom-control mb-2 custom-checkbox col-sm-6">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="floor_types_option1" value="Carpet" name="apply_form[floor_types][]" required>
+          <label class="custom-control-label" for="floor_types_option1">Carpet</label>
+        </div>
+        <div class="custom-control mb-2 custom-checkbox col-sm-6">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="floor_types_option2" value="Wood" name="apply_form[floor_types][]" required>
+          <label class="custom-control-label" for="floor_types_option2">Wood</label>
+        </div>
+         <div class="custom-control mb-2 custom-checkbox col-sm-6">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="floor_types_option3" value="Tile" name="apply_form[floor_types][]" required>
+          <label class="custom-control-label" for="floor_types_option3">Tile</label>
+        </div>
+        <div class="custom-control mb-2 custom-checkbox col-sm-6">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="floor_types_option4" value="Stone" name="apply_form[floor_types][]" required>
+          <label class="custom-control-label" for="floor_types_option4">Stone</label>
+        </div>
+        <div class="custom-control mb-2 custom-checkbox col-12">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="floor_types_option5" value="Laminate" name="apply_form[floor_types][]" required>
+          <label class="custom-control-label" for="floor_types_option5">Laminate</label>
+        </div>
+        <div class="custom-control mb-2 custom-checkbox col-12 as-dynamic-choice-wrap">
+          <input class="custom-control-input as-dynamic-choice as-checkbox-item" type="checkbox" id="floor_types_option6" value="other" name="apply_form[floor_types][]" required>
+          <label class="custom-control-label mb-1" for="floor_types_option6">Other(Please specify)</label>
+          <textarea data-gramm_editor="false" class="d-none as-dynamic-input form-control" name="apply_form[floor_types][]"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <legend class="_form-item-title font-bold col-form-label ">House size *</legend>
+      <div class="row container">
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="house_size_option_1" name="apply_form[house_size]" class="custom-control-input" value="&lt;1600 sqft(148.6 sqm)" required>
+          <label class="custom-control-label" for="house_size_option_1">&lt;&nbsp;1600 sqft(148.6 sqm) </label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="house_size_option_2" name="apply_form[house_size]" class="custom-control-input" value="1600-2150 sqft(148.6-199.7 sqm)" required>
+          <label class="custom-control-label" for="house_size_option_2">1600 &minus; 2150 sqft(148.6-199.7 sqm)</label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="house_size_option_3" name="apply_form[house_size]" class="custom-control-input" value="2150-2700 sqft(199.7-250.8 sqm)" required>
+          <label class="custom-control-label" for="house_size_option_3">2150 &minus; 2700 sqft(199.7-250.8 sqm)</label>
+        </div>
+        <div class="custom-control mb-2 custom-radio col-sm-6">
+          <input type="radio" id="house_size_option_4" name="apply_form[house_size]" class="custom-control-input" value="&gt;2700 sqf(250.8 sqm)" required>
+          <label class="custom-control-label" for="house_size_option_4">&gt;&nbsp;2700 sqf(250.8 sqm)</label>
+        </div>
+      </div>  
+    </div>
+
+
+    <div class="form-group as-checkbox-group">
+      <legend class="_form-item-title font-bold col-form-label ">What kind of carpet(s) do you have? (Select all that apply) *</legend>
+      <div class="row container">
+        <div class="custom-control mb-2 custom-checkbox col-sm-6">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="carpet_types_option1" value="High pile" name="apply_form[carpet_types][]" required>
+          <label class="custom-control-label" for="carpet_types_option1">High pile</label>
+        </div>
+        <div class="custom-control mb-2 custom-checkbox col-sm-6">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="carpet_types_option2" value="Low pile" name="apply_form[carpet_types][]" required>
+          <label class="custom-control-label" for="carpet_types_option2">Low pile</label>
+        </div>
+         <div class="custom-control mb-2 custom-checkbox col-sm-6">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="carpet_types_option3" value="Dark colored" name="apply_form[carpet_types][]" required>
+          <label class="custom-control-label" for="carpet_types_option3">Dark colored</label>
+        </div>
+        <div class="custom-control mb-2 custom-checkbox col-sm-6">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="carpet_types_option4" value="Light colored" name="apply_form[carpet_types][]" required>
+          <label class="custom-control-label" for="carpet_types_option4">Light colored</label>
+        </div>
+        <div class="custom-control mb-2 custom-checkbox col-sm-6">
+          <input class="custom-control-input as-checkbox-item" type="checkbox" id="carpet_types_option5" value="Patterned" name="apply_form[carpet_types][]" required>
+          <label class="custom-control-label" for="carpet_types_option5">Patterned</label>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <legend class="_form-item-title font-bold col-form-label ">Do you have cats and/or dogs? *</legend>
+      <div class="custom-control mb-2 custom-radio">
+        <input type="radio" id="have_pets_option1" name="apply_form[has_pets]" class="custom-control-input" value="Yes" required>
+        <label class="custom-control-label" for="have_pets_option1">Yes</label>
+      </div>
+      <div class="custom-control mb-2 custom-radio">
+        <input type="radio" id="have_pets_option2" name="apply_form[has_pets]" class="custom-control-input" value="No" required>
+        <label class="custom-control-label" for="have_pets_option2">No</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <legend class="_form-item-title font-bold col-form-label">Measure the space between the bottom of the following items and the floor and fill out the table below.Leave blank if there is no gap.</legend>
+      <div class="mb-2">
+        <label class="mb-1" for="space_bed">Bed:</label>
+        <input type="text" class="form-control " id="space_bed" name="apply_form[space][bed]">
+      </div>
+      <div class="mb-2">
+        <label class="mb-1" for="space_sofa">Sofa:</label>
+        <input type="text" class="form-control " id="space_sofa" name="apply_form[space][sofa]">
+      </div>
+      <div class="mb-2">
+        <label class="mb-1" for="space_cabinet">Cabinet:</label>
+        <input type="text" class="form-control " id="space_cabinet" name="apply_form[space][cabinet]">
+      </div>
+    </div>
+    <div class="form-group">
+      <legend class="_form-item-title font-bold col-form-label ">Are you already a Roborock user *</legend>
+      <div class="custom-control mb-2 custom-radio">
+        <input type="radio" id="is_user_option1" name="apply_form[is_user]" class="as-user-check custom-control-input" value="yes" required>
+        <label class="custom-control-label" for="is_user_option1">Yes</label>
+      </div>
+      <div class="custom-control mb-2 custom-radio">
+        <input type="radio" id="is_user_option2" name="apply_form[is_user]" class="as-user-check custom-control-input" value="no" required>
+        <label class="custom-control-label" for="is_user_option2">No</label>
+      </div>
+    </div>
+
+    <div class="d-none as-user-list">
+      <div class="form-group as-checkbox-group">
+        <legend class="_form-item-title font-bold col-form-label ">Which product(s) have you owned/used: (Select all that apply) *</legend>
+        <div class="row container">
+          <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option1" value="E2" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option1">E2</label>
+          </div>
+          <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option2" value="E3" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option2">E3</label>
+          </div>
+           <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option3" value="E4" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option3">E4</label>
+          </div>
+          <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option4" value="S4" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option4">S4</label>
+          </div>
+          <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option5" value="S5" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option5">S5</label>
+          </div>
+          <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option6" value="S5 Max" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option6">S5 Max</label>
+          </div>
+          <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option7" value="S6" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option7">S6</label>
+          </div>
+          <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option8" value="S6 Pure" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option8">S6 Pure</label>
+          </div>
+          <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option9" value="S6 MaxV" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option9">S6 MaxV</label>
+          </div>
+          <div class="custom-control mb-2 custom-checkbox col-sm-6">
+            <input class="custom-control-input as-checkbox-item as-required-item" type="checkbox" id="used_product_option10" value="H6 Adapt" name="apply_form[used_products][]">
+            <label class="custom-control-label" for="used_product_option10">H6 Adapt</label>
+          </div>
+        </div>
+      </div>
+    <div class="form-group">
+      <label class="_form-item-title font-bold" for="login_email">Roborock app or forum login email *</label>
+      <input type="email" class="form-control as-required-item" id="login_email" name="apply_form[login_email]">
+    </div>
+    <div class="form-group">
+      <label class="_form-item-title font-bold" for="app_version">Roborock app version/Mi Home version</label>
+      <input type="text" class="form-control " id="app_version" name="apply_form[app_version]">
+    </div>
+    <div class="form-group">
+      <label class="_form-item-title font-bold" for="short_review">Provide a short review of your Roborock products(pros and cons)</label>
+      <input type="text" class="form-control " id="short_review" name="apply_form[short_review]">
+    </div>
+    </div>
+    <button class="btn btn-primary rounded-pill px-5 mb-2 mt-4 mt-sm-5 mt-md-6 py-2" type="submit">Submit</button>
+    <p class="as-field-tips text-success d-none">Submit success</p>
+    <p class="as-field-error text-danger d-none"></p>
+    <p class="as-field-limit text-danger d-none">You have exceeded the number of times available to check your order. Please wait 60 seconds before trying again.</p>
+    <p class="text-black-50 mt-3 mt-sm-5">If selected, we will email you for further discussion.</p>
+    <p class="text-black-50">Problems submitting your application? Contact us at <a href="mailto:forum_ideas@roborock.com" class="link-mail">forum_ideas@roborock.com</a>. We’ll get back to you soon.</p>
+    <p class="text-black-50">All rights of explanation are reserved by Roborock.</p>
+  </form>
+  </div>
+  </section>
+</main>
+
+<script defer src="{{ 'program-stars-form-index.js' | asset_url }}"></script>

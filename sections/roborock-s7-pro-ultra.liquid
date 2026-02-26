@@ -1,0 +1,1551 @@
+<script defer src="{{ 'jquery-1.12.4.min.js' | asset_url }}"></script><link rel="stylesheet" href="{{ 'index.css' | asset_url }}"><script defer src="{{ 'index.js' | asset_url }}"></script>
+
+<script defer src="{{ 'tweenMax1.20.3.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+
+{% render 'recommend-product' %}
+
+<script defer src="{{ 's7pro_main.js' | asset_url }}"></script><link href="{{ 's7pro_main.css' | asset_url }}" rel="stylesheet">
+  <!-- <div id="sideBtn2">
+    {{ 's7proultra.side-btn' | t }}
+  </div>
+  <section class="s7pro_serise-container">
+    <div class="s7pro_content">
+        <div class="s7pro_img_box s7pro_pc">
+          <img alt="" class="s7pro_img s7pro_active" src="{{ 's7pro_q7serise_1.jpg' |  asset_img_url: 'master'  }}">
+          <img alt="" class="s7pro_img" src="{{ 's7pro_q7serise.jpg' |  asset_img_url: 'master'  }}">
+        </div>
+        <div class="s7pro_img_box s7pro_mob">
+          <img alt="" class="s7pro_img s7pro_active" src="{{ 's7pro_q7serise_1_mob.jpg' |  asset_img_url: 'master'  }}">
+          <img alt="" class="s7pro_img" src="{{ 's7pro_q7serise_mob.jpg' |  asset_img_url: 'master'  }}">
+        </div>
+        <div class="s7pro_popup-img"></div>
+        <div class="s7pro_textcont">
+            <div class="s7pro_contbox">
+                <div class="s7pro_title">{{ 's7proultra.q7-container.title' | t }}</div>
+                <div id="popup-tab" class="s7pro_tab">
+                    <div class="s7pro_tabTitle s7pro_active" data-pid="0">{{ 's7proultra.q7-container.tabTitle1' | t }}</div>
+                    <div class="s7pro_tabTitle" data-pid="1">{{ 's7proultra.q7-container.tabTitle2' | t }}</div>
+                </div>
+                <div class="s7pro_tabbody">
+                    <div class="s7pro_tabCard s7pro_active" data-pid="1">
+                        {{ 's7proultra.q7-container.tabCard1_html' | t }}
+                    </div>
+                    <div class="s7pro_tabCard" data-pid="2">
+                        {{ 's7proultra.q7-container.tabCard2_html' | t }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section> -->
+  <div class="s7pro_s7proultra-container">
+    <section data-section="1" class="s7pro_section s7pro_section-first">
+      <div class="s7pro_s1-box">
+        <div class="s7pro_galaxy"></div>
+        <div class="s7pro_text-box">
+          <h2 class="s7pro_title s7pro_p-title">{{ 's7proultra.section-first.title' | t }}</h2>
+          <p class="s7pro_subtitle s7pro_p-desc">{{ 's7proultra.section-first.titledes' | t }}</p>
+          <div class="s7pro_btnbox s7pro_p-desc">
+            {% if section.settings.showPurchase %}
+            <button class="s7pro_purchase-btn s7pro_p-desc" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+              {{ section.settings.purchaseText }}
+            </button>
+            {% endif %}
+            <p class="s7pro_p-play s7pro_videoBtn">
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.9011 6.25685C14.2604 7.02146 14.2604 8.97854 12.9011 9.74315L2.98053 15.3235C1.64732 16.0734 1.20316e-06 15.11 1.27002e-06 13.5803L1.75787e-06 2.41969C1.82473e-06 0.890042 1.64732 -0.0733862 2.98052 0.676544L12.9011 6.25685Z" fill="black"/>
+              </svg>
+            </p>
+            <p id="product_subscription_b" class="s7pro_subscribe">
+              {{ 's7proultra.section-first.subscribe' | t }}
+              <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="22" height="16" rx="3" stroke="#1D1D1D" stroke-width="1.9" stroke-miterlimit="10"/>
+                <path d="M4 7L11.6489 9.86833C11.8753 9.95322 12.1247 9.95322 12.3511 9.86833L20 7" stroke="#1D1D1D" stroke-width="2"/>
+              </svg>
+            </p>
+          </div>
+          <!-- <div class="s7pro_prize">
+            <img class="s7pro_Ganador" src="{{ 's7pro_Ganador.png' |  asset_img_url: 'master'  }}" loading="lazy" alt="" >
+          </div> -->
+        </div>
+        <div class="s7pro_img-box">
+          <picture>
+            <img class="s7pro_s7-pro-ultra s7pro_EQ-PC" src="{{ 's7pro_s7proultra-s1-1.png' |  asset_img_url: 'master'  }}" loading="lazy" alt="" >
+            <img class="s7pro_s7-pro-ultra s7pro_EQ-MOB" src="{{ 's7pro_s7proultra-m.png' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+          </picture>
+          <!-- <canvas id ="s7-pro-ultra"></canvas> -->
+        </div>
+
+      </div>
+
+    </section>
+    <section data-section="2" class="s7pro_section s7pro_section-second">
+
+      <div class="s7pro_s2-box">
+        <div class="s7pro_video-box">
+          <video autoplay muted loop webkit-playsinline="true" playsinline="true" class="s7pro_EQ-PC">
+            <source src="{{ 's7pro_s2.mp4' |  asset_url  }}">
+          </video>
+        </div>
+        <div class="s7pro_img-box s7pro_EQ-MOB">
+          <img src="{{ 's7pro_s2.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+        </div>
+        
+        <div class="s7pro_title-box">
+          <h2 class="s7pro_title s7pro_title1 s7pro_p-subtitle"><span>{{ 's7proultra.section-second.title1_html' | t }}</span><span class="s7pro_red">{{ 's7proultra.section-second.title1-2_html' | t }}</span></h2>
+          <h2 class="s7pro_title s7pro_title2 s7pro_p-subtitle"><span class="s7pro_red">{{ 's7proultra.section-second.title2_html' | t }}</span><span>{{ 's7proultra.section-second.title2-2_html' | t }}</span></h2>
+          <h2 class="s7pro_title s7pro_title3 s7pro_p-subtitle"><span class="s7pro_red">{{ 's7proultra.section-second.title3_html' | t }}</span><span>{{ 's7proultra.section-second.title3-2_html' | t }}</span></h2>
+          <h2 class="s7pro_title s7pro_title4 s7pro_p-subtitle"><span class="s7pro_red">{{ 's7proultra.section-second.title4_html' | t }}</span><span>{{ 's7proultra.section-second.title4-2_html' | t }}</span></h2>
+        </div>
+        <p class="s7pro_desc s7pro_p-desc">{{ 's7proultra.section-second.desc_html' | t }}</p>
+      </div>
+
+    </section>
+    <div id="ae-wrapper">
+      <div class="s7pro_ae-nav-container">
+        <div id="ae-nav" class="s7pro_ae-h6">
+          <a href="#" data-id="1" class="s7pro_ae-active s7pro_ae-common">
+            <svg>
+              <circle cx="9" cy="9" r="8" /></svg>
+            <span data-datalayer="{{ 's7proultra.ae-nav.nav1' | t }}">{{ 's7proultra.ae-nav.nav1' | t }}</span>
+          </a>
+          <a href="#" data-id="2" class="s7pro_ae-common">
+            <svg>
+              <circle cx="9" cy="9" r="8" /></svg>
+            <span data-datalayer="{{ 's7proultra.ae-nav.nav2' | t }}">{{ 's7proultra.ae-nav.nav2' | t }}</span>
+          </a>
+          <a href="#" data-id="3" class="s7pro_ae-common">
+            <svg>
+              <circle cx="9" cy="9" r="8" /></svg>
+            <span data-datalayer="{{ 's7proultra.ae-nav.nav3' | t }}">{{ 's7proultra.ae-nav.nav3' | t }}</span>
+          </a>
+          <a href="#" data-id="4" class="s7pro_ae-common">
+            <svg>
+              <circle cx="9" cy="9" r="8" /></svg>
+            <span data-datalayer="{{ 's7proultra.ae-nav.nav4' | t }}">{{ 's7proultra.ae-nav.nav4' | t }}</span>
+          </a>
+        </div>
+        <div id="ae-design" class="s7pro_ae-section" data-id="1">
+          <section data-section="3" class="s7pro_section s7pro_section-third">
+            <div class="s7pro_s3">
+              <picture>
+                <source srcset="{{ 's7pro_s3-img-1x.png' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                <source
+                  srcset="{{ 's7pro_s3-img-1x.png' |  asset_img_url: 'master'  }}, {{ 's7pro_s3-img-2x.png' |  asset_img_url: 'master'  }} 2x"
+                  media="(max-width:1200px)">
+                <source
+                  srcset="{{ 's7pro_s3-img-1.5x.png' |  asset_img_url: 'master'  }}, {{ 's7pro_s3-img-3x.png' |  asset_img_url: 'master'  }} 2x"
+                  media="(min-width:0px)">
+                <img src="{{ 's7pro_s3-img-1x.png' |  asset_img_url: 'master'  }}" loading="lazy" alt="" class="s7pro_s3-img">
+              </picture>
+              <h2 class="s7pro_p-title"><span class="s7pro_red">{{ 's7proultra.section-third.title_html' | t }}</span><span>{{ 's7proultra.section-third.title-2_html' | t }}</span></h2>
+              <p class="s7pro_p-desc">{{ 's7proultra.section-third.desc_html' | t }}</p>
+            </div>
+          </section>
+          <section data-section="4" class="s7pro_section s7pro_section-forth">
+            <div class="s7pro_forth-content s7pro_EQ-PC-FL">
+              <div id="swiper4" class="s7pro_forth-swiper">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide s7pro_item s7pro_paginitemfirst"></div>
+                  <div class="swiper-slide s7pro_item s7pro_video1">
+                    <div class="s7pro_cross-box" data-videoid="1">
+                      <div class="s7pro_con_box">
+                        <h3 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-forth.title1_html' | t }}</h3>
+                        <p class="s7pro_dsec s7pro_p-desc">{{ 's7proultra.section-forth.text1_html' | t }}</p>
+                      </div>
+                      <video class="s7pro_item-video" id="vid1" preload="metadata" playsinline="true" muted>
+                        <source src="{{ 's7pro_roborock1.mp4' |  asset_url  }}" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+                  <div class="swiper-slide s7pro_item s7pro_video2">
+                    <div class="s7pro_cross-box" data-videoid="2">
+                      <div class="s7pro_con_box">
+                        <h3 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-forth.title2_html' | t }}</h3>
+                        <p class="s7pro_dsec s7pro_p-desc">{{ 's7proultra.section-forth.text2_html' | t }}</p>
+                        <p class="s7pro_tips s7pro_p-desc"><span class="s7pro_spot"></span>{{ 's7proultra.section-forth.tips2_html' | t }}</p>
+                      </div>
+                      <video class="s7pro_item-video" id="vid2" preload="metadata" playsinline="true" muted>
+                        <source src="{{ 's7pro_roborock2.mp4' |  asset_url  }}" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+                  <div class="swiper-slide s7pro_item s7pro_video3">
+                    <div class="s7pro_cross-box" data-videoid="3">
+                      <div class="s7pro_con_box">
+                        <h3 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-forth.title4_html' | t }}</h3>
+                        <p class="s7pro_dsec s7pro_p-desc">{{ 's7proultra.section-forth.text4_html' | t }}</p>
+                      </div>
+                      <video class="s7pro_item-video" id="vid3" preload="metadata" playsinline="true" muted>
+                        <source src="{{ 's7pro_roborock3.mp4' |  asset_url  }}" type="video/mp4">
+                        <!-- <source src="{{ 's7pro_roborock34.mp4' |  asset_url  }}"> -->
+                      </video>
+                    </div>
+                  </div>
+                  <div class="swiper-slide s7pro_item s7pro_video4">
+                    <div class="s7pro_cross-box" data-videoid="4">
+                      <div class="s7pro_con_box">
+                        <h3 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-forth.title3_html' | t }}</h3>
+                        <p class="s7pro_dsec s7pro_p-desc">{{ 's7proultra.section-forth.text3_html' | t }}</p>
+                      </div>
+                      <video class="s7pro_item-video" id="vid4" preload="metadata" playsinline="true" muted>
+                        <source src="{{ 's7pro_roborock4.mp4' |  asset_url  }}" type="video/mp4">
+                      </video>
+                    </div>
+                  </div>
+                </div>
+                <!-- 导航按钮 -->
+                <!-- <div class="swiper-button-prev s7pro_sw4prevbtn"></div>
+                <div class="swiper-button-next s7pro_sw4nextbtn"></div> -->
+                <!-- 滚动条 -->
+                <!-- <div class="swiper-scrollbar s7pro_scrollbar-card"></div> -->
+                <!-- 如果需要分页器 -->
+                <div class="swiper-pagination s7pro_pagination-card"></div>
+              </div>
+            </div>
+            <div class="s7pro_forth-content s7pro_EQ-MOB-FL">
+              <div class="s7pro_item-mob">
+                <div class="s7pro_con_box">
+                  <h3 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-forth.title1_html' | t }}</h3>
+                  <p class="s7pro_dsec s7pro_p-desc">{{ 's7proultra.section-forth.text1_html' | t }}</p>
+                </div>
+                <picture>
+                  <img class="s7pro_roborock_pic" src="{{ 's7pro_roborock_p1.jpg' |  asset_img_url: 'master'  }}" alt=""
+                    loading="lazy">
+                </picture>
+              </div>
+              <div class="s7pro_item-mob">
+                <div class="s7pro_con_box">
+                  <h3 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-forth.title2_html' | t }}</h3>
+                  <p class="s7pro_dsec s7pro_p-desc">{{ 's7proultra.section-forth.text2_html' | t }}</p>
+                  <p class="s7pro_tips s7pro_p-desc">{{ 's7proultra.section-forth.tips2_html' | t }}</p>
+                </div>
+                <picture>
+                  <img class="s7pro_roborock_pic" src="{{ 's7pro_roborock_p2.jpg' |  asset_img_url: 'master'  }}" alt=""
+                    loading="lazy">
+                </picture>
+              </div>
+              <div class="s7pro_item-mob">
+                <div class="s7pro_con_box">
+                  <h3 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-forth.title3_html' | t }}</h3>
+                  <p class="s7pro_dsec s7pro_p-desc">{{ 's7proultra.section-forth.text3_html' | t }}</p>
+                </div>
+                <picture>
+                  <img class="s7pro_roborock_pic" src="{{ 's7pro_roborock_p3.jpg' |  asset_img_url: 'master'  }}" alt=""
+                    loading="lazy">
+                </picture>
+              </div>
+              <div class="s7pro_item-mob">
+                <div class="s7pro_con_box">
+                  <h3 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-forth.title4_html' | t }}</h3>
+                  <p class="s7pro_dsec s7pro_p-desc">{{ 's7proultra.section-forth.text4_html' | t }}</p>
+                </div>
+                <picture>
+                  <img class="s7pro_roborock_pic" src="{{ 's7pro_roborock_p4.jpg' |  asset_img_url: 'master'  }}" alt=""
+                    loading="lazy">
+                </picture>
+              </div>
+            </div>
+          </section>
+          <section data-section="5" class="s7pro_section s7pro_section-fifth">
+            <div class="s7pro_s5-box s7pro_morning">
+              <div class="s7pro_battery-box">
+                <svg class="s7pro_battery" width="193" height="95" viewBox="0 0 193 95" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="4" width="175" height="87" rx="30" stroke="url(#paint0_linear_199_3)"
+                    stroke-width="8" />
+                  <path d="M186 34C189.866 34 193 37.134 193 41V55C193 58.866 189.866 62 186 62V34Z" fill="#96FCC4" />
+                  <defs>
+                    <linearGradient id="paint0_linear_199_3" x1="4" y1="77.7083" x2="181.303" y2="29.3633"
+                      gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#A6F5FC" />
+                      <stop offset="1" stop-color="#96FBC5" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="s7pro_battery-fill-box">
+                  <picture class="s7pro_battery-fill">
+                    <svg width="153" height="65" viewBox="0 0 153 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M0 19C0 8.50659 8.50659 0 19 0H134C144.493 0 153 8.50659 153 19V46C153 56.4934 144.493 65 134 65H19C8.50659 65 0 56.4934 0 46V19Z"
+                        fill="url(#paint0_linear_3_91)" />
+                      <defs>
+                        <linearGradient id="paint0_linear_3_91" x1="156.5" y1="31" x2="4.11718" y2="18.9142"
+                          gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#97FBC8" />
+                          <stop offset="1" stop-color="#A5F6F9" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </picture>
+                </div>
+              </div>
+              <h2 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-fifth.title_html' | t }}</h2>
+              <p class="s7pro_desc s7pro_p-desc">{{ 's7proultra.section-fifth.subtitle_html' | t }}</p>
+              <div class="s7pro_switch-box">
+                <div class="s7pro_check-box">
+                  <label class="s7pro_label1 s7pro_p-desc">{{ 's7proultra.section-fifth.tip1' | t }}</label>
+                  <input type="checkbox" id="switch">
+                  <label for="switch" class="s7pro_switch" id="label-switch"></label>
+                  <label class="s7pro_label2 s7pro_p-desc">{{ 's7proultra.section-fifth.tip2' | t }}</label>
+                </div>
+                <div class="s7pro_text-box">
+                  <svg width="39" height="31" viewBox="0 0 39 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_3_79)">
+                      <path
+                        d="M22.4 21.6V13.7V11H24.4C24.4 9 25.8 7.3 27.7 6.9C25.3 3 20.9 0.3 16 0C18.6 2.2 20.2 5.4 20.2 9C20.2 15.5 14.9 20.8 8.4 20.8C5.1 20.8 2.1 19.4 0 17.3C1.1 24.6 7.3 30.2 14.9 30.2C18.4 30.2 21.7 29 24.3 26.9C23.1 25.5 22.4 23.6 22.4 21.6Z"
+                        fill="#76EEC4" />
+                      <path
+                        d="M36.6 13.2V10.5C36.6 9.7 35.9 9 35.1 9C34.3 9 33.6 9.7 33.6 10.5V13.2H29.9V10.5C29.9 9.7 29.2 9 28.4 9C27.6 9 26.9 9.7 26.9 10.5V13.2H24.9V21.1C24.9 24.1 27.3 26.4 30.2 26.4H33.2C36.2 26.4 38.5 24 38.5 21.1V13.2H36.6ZM29.3 23.9L31.5 20.1L29.2 18.1L33.8 14.6L32.3 18L34.5 19.9L29.3 23.9Z"
+                        fill="#76EEC4" />
+                      <path d="M32.1 23.7998V28.9998" stroke="#76EEC4" stroke-width="2" stroke-miterlimit="10"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_3_79">
+                        <rect width="38.7" height="30.3" fill="white" />
+                      </clipPath>
+                    </defs>
+                  </svg><span class="s7pro_p-desc">{{ 's7proultra.section-fifth.subtitle1_html' | t }}</span>
+                </div>
+
+              </div>
+              <p class="s7pro_text s7pro_p-desc">{{ 's7proultra.section-fifth.desc' | t }}</p>
+              <!-- <p class="s7pro_text2 s7pro_p-tips"><sup>*</sup>{{ 's7proultra.section-fifth.tips3' | t }}</p> -->
+            </div>
+          </section>
+        </div>
+        <div class="s7pro_ae-section" data-id="2">
+          <section data-section="6" class="s7pro_section s7pro_section-sixth">
+            <div class="s7pro_s6-box">
+              <div class="s7pro_text-flex">
+                <svg width="342" height="100" viewBox="0 0 342 100" fill="none" class="s7pro_img s7pro_img-hide"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M202.44 0C186.216 0 173.009 13.2571 173.009 29.5429C173.009 45.8286 186.216 59.0857 202.44 59.0857H215.761C220.998 59.0857 225.268 63.3714 225.268 68.6286C225.268 73.8857 220.998 78.1714 215.761 78.1714H150.467L138 99.8286H215.761C232.896 99.8286 246.899 85.8286 246.899 68.5714C246.899 51.3143 232.953 37.3143 215.761 37.3143H202.44C198.171 37.3143 194.641 33.8286 194.641 29.4857C194.641 25.2 198.114 21.6571 202.44 21.6571H287.032L258.455 99.9429H281.454L318 0H202.44Z"
+                    fill="black" />
+                </svg>
+                <svg width="228" height="100" viewBox="0 0 228 100" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  class="s7pro_img s7pro_img2">
+                  <path
+                    d="M21.6708 100H0V0H57.8839C75.7909 0 90.3332 14.5714 90.3332 32.5143C90.3332 50.4571 75.7909 65.0286 57.8839 65.0286H21.6708V100ZM21.6708 43.3143H57.8839C63.8149 43.3143 68.6623 38.4571 68.6623 32.5143C68.6623 26.5714 63.8149 21.7143 57.8839 21.7143H21.6708V43.3143Z"
+                    fill="#DA162B" />
+                  <path
+                    d="M184.943 100C161.22 100 141.887 80.6286 141.887 56.8572C141.887 33.0858 161.22 13.7144 184.943 13.7144C208.667 13.7144 228 33.0858 228 56.8572C228 80.6286 208.724 100 184.943 100ZM184.943 35.3715C173.139 35.3715 163.558 44.9715 163.558 56.8001C163.558 68.6286 173.139 78.2286 184.943 78.2286C196.748 78.2286 206.329 68.6286 206.329 56.8001C206.329 44.9715 196.748 35.3715 184.943 35.3715Z"
+                    fill="#DA162B" />
+                  <path
+                    d="M119.988 100H98.3171V49.4287C98.3171 29.6001 114.399 13.4858 134.188 13.4858V35.2001C126.375 35.2001 119.988 41.6001 119.988 49.4287V100Z"
+                    fill="#DA162B" />
+                </svg>
+                <svg width="342" height="100" viewBox="0 0 342 100" fill="none" class="s7pro_img s7pro_img-hide"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_253_14)">
+                    <path
+                      d="M65.6726 99.7737C41.0237 99.7737 21 79.6946 21 54.9774V0H42.4338V54.9774C42.4338 67.8167 52.8687 78.2805 65.6726 78.2805C78.4765 78.2805 88.9114 67.8167 88.9114 54.9774V0H110.345V54.9774C110.345 79.6946 90.3216 99.7737 65.6726 99.7737Z"
+                      fill="black" />
+                    <path d="M143.963 0H122.529V100H143.963V0Z" fill="black" />
+                    <path d="M199.409 14.3667H155.92V35.8599H199.409V14.3667Z" fill="black" />
+                    <path
+                      d="M199.465 99.7737C180.457 99.7737 164.945 84.276 164.945 65.1584V0H186.379V65.1584C186.379 72.3982 192.245 78.2805 199.465 78.2805V99.7737Z"
+                      fill="black" />
+                    <path
+                      d="M299.358 99.7173C275.894 99.7173 256.772 80.5431 256.772 57.0137C256.772 33.4843 275.894 14.3101 299.358 14.3101C322.822 14.3101 341.944 33.4843 341.944 57.0137C341.944 80.5431 322.879 99.7173 299.358 99.7173ZM299.358 35.7467C287.682 35.7467 278.206 45.249 278.206 56.9571C278.206 68.6653 287.682 78.1675 299.358 78.1675C311.034 78.1675 320.51 68.6653 320.51 56.9571C320.51 45.249 311.034 35.7467 299.358 35.7467Z"
+                      fill="black" />
+                    <path
+                      d="M232.857 100H211.423V49.9436C211.423 30.3169 227.329 14.3667 246.901 14.3667V35.8599C239.174 35.8599 232.857 42.1948 232.857 49.9436V100Z"
+                      fill="black" />
+                    <path d="M342 57.0137H320.566V100H342V57.0137Z" fill="black" />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_253_14">
+                      <rect width="321" height="100" fill="white" transform="translate(21)" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="s7pro_s6-img-box">
+              <picture>
+                <source srcset="{{ 's7pro_s7-img-m.png' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                <source
+                  srcset="{{ 's7pro_s7-img-1x.png' |  asset_img_url: 'master'  }}, {{ 's7pro_s7-img-2x.png' |  asset_img_url: 'master'  }} 2x"
+                  media="(max-width:1200px)">
+                <source
+                  srcset="{{ 's7pro_s7-img-1.5x.png' |  asset_img_url: 'master'  }}, {{ 's7pro_s7-img-3x.png' |  asset_img_url: 'master'  }} 2x"
+                  media="(min-width:0px)">
+                <img src="{{ 's7pro_s7-img-1x.png' |  asset_img_url: 'master'  }}" loading="lazy" alt="" class="s7pro_s7-img">
+              </picture>
+            </div>
+          </section>
+          <section data-section="7" class="s7pro_section s7pro_section-seventh">
+            <div class="s7pro_s7-video-box">
+              <video class="s7pro_pc-show" autoplay muted loop webkit-playsinline="true" playsinline="true">
+                <source
+                  src="//cdn.shopify.com/s/files/1/0082/3666/2902/t/65/assets/5100-Pa.mp4?v=67310765683227951591640748702"
+                  type="video/mp4" />
+              </video>
+              <div class="s7pro_text-box">
+                <h2 class="s7pro_title" id="s7-title">{{ 's7proultra.section-seventh.num_html' | t }}</h2>
+                <h3 class="s7pro_p-subtitle">{{ 's7proultra.section-seventh.title' | t }}</h3>
+                <p class="s7pro_p-desc">{{ 's7proultra.section-seventh.desc_html' | t }}</p>
+              </div>
+            </div>
+          </section>
+          <section data-section="8" class="s7pro_section s7pro_section-eighth">
+            <h2 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-eighth.title_html' | t }}</h2>
+            <p class="s7pro_subtitle s7pro_p-desc">{{ 's7proultra.section-eighth.desc' | t }}</p>
+            <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+              <source src="{{ 's7pro_upgraded.mp4' |  asset_url  }}" type="video/mp4" />
+            </video>
+          </section>
+        </div>
+        <div class="s7pro_ae-section" data-id="3">
+          <section data-section="9" class="s7pro_section s7pro_section-ninth">
+            <div class="s7pro_s1-box">
+              <h2 class="s7pro_title s7pro_p-title">{{ 's7proultra.section-ninth.title_html' | t }}</h2>
+              <div class="s7pro_content">
+                <div class="s7pro_video-box">
+                  <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+                    <source
+                      src="{{ 's7pro_mop.mp4' |  asset_url  }}"
+                      type="video/mp4" />
+                  </video>
+                </div>
+                <div class="s7pro_text-box s7pro_text-box1">
+                  <h3 class="s7pro_p-subtitle">{{ 's7proultra.section-ninth.subtitle1_html' | t }}</h3>
+                  <p class="s7pro_text s7pro_p-subtitle s7pro_EQ-PC">
+                    {{ 's7proultra.section-ninth.keywords1' | t }}<span class="s7pro_p-tips">{{ 's7proultra.section-ninth.keywords2' | t }}</span>{{ 's7proultra.section-ninth.keywords3' | t }}<span class="s7pro_p-tips">{{ 's7proultra.section-ninth.keywords4' | t }}</span>
+                  </p>
+                  <div class="s7pro_text s7pro_p-subtitle s7pro_EQ-MOB-FL">
+                    <p class="s7pro_keyword">
+                        <span>{{ 's7proultra.section-ninth.keywords1' | t }}</span>
+                        <span class="s7pro_p-tips">{{ 's7proultra.section-ninth.keywords2' | t }}</span>
+                    </p>
+                    <p class="s7pro_keyword">
+                        <span>{{ 's7proultra.section-ninth.keywords3' | t }}</span>
+                        <span class="s7pro_p-tips">{{ 's7proultra.section-ninth.keywords4' | t }}</span>
+                    </p>
+                  </div>
+                  <p class="s7pro_p-desc">{{ 's7proultra.section-ninth.desc1_html' | t }}</p>
+                </div>
+                <div class="s7pro_video-box s7pro_EQ-MOB-FL">
+                  <video autoplay muted webkit-playsinline="true" playsinline="true" id="readyVideo1">
+                    <source src="{{ 's7pro_ready.mp4' |  asset_url  }}" type="video/mp4" />
+                  </video>
+                  <div class="s7pro_videoPlaybtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59">
+                      <g id="图层_2" data-name="图层 2">
+                        <g id="图层_1-2" data-name="图层 1">
+                          <path style="fill:#fff"
+                            d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z">
+                          </path>
+                          <path style="fill:#fff"
+                            d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z">
+                          </path>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="s7pro_text-box s7pro_text-box2">
+                  <h3 class="s7pro_p-subtitle">{{ 's7proultra.section-ninth.subtitle2_html' | t }}</h3>
+                  <p class="s7pro_p-desc">{{ 's7proultra.section-ninth.desc2_html' | t }}</p>
+                </div>
+                <div class="s7pro_video-box s7pro_EQ-PC-FL">
+                  <video autoplay muted webkit-playsinline="true" playsinline="true" id="readyVideo">
+                    <source src="{{ 's7pro_ready.mp4' |  asset_url  }}" type="video/mp4" />
+                  </video>
+                  <div class="s7pro_videoPlaybtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59">
+                      <g id="图层_2" data-name="图层 2">
+                        <g id="图层_1-2" data-name="图层 1">
+                          <path style="fill:#fff"
+                            d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z">
+                          </path>
+                          <path style="fill:#fff"
+                            d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z">
+                          </path>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="s7pro_s2-box">
+              <div class="s7pro_img-box">
+                <picture>
+                  <source srcset="{{ 's7pro_s9-m.png' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                  <source
+                    srcset="{{ 's7pro_s9-1x.png' |  asset_img_url: 'master'  }}, {{ 's7pro_s9-2x.png' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)">
+                  <source
+                    srcset="{{ 's7pro_s9-1.5x.png' |  asset_img_url: 'master'  }}, {{ 's7pro_s9-3x.png' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)">
+                  <img src="{{ 's7pro_s9-1x.png' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+                </picture>
+              </div>
+              <div class="s7pro_text-box">
+                <h2 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-ninth.subtitle3_html' | t }}</h2>
+                <p class="s7pro_desc s7pro_p-desc">{{ 's7proultra.section-ninth.desc3_html' | t }}</p>
+                <div class="s7pro_icon-box s7pro_p-desc">
+                  <div class="s7pro_icon">
+                    <svg width="50" height="44" viewBox="0 0 50 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M38.7936 1.77734C31.5046 1.77734 32.8138 14.427 23.1541 14.427" stroke="#D3171A"
+                        stroke-width="3" stroke-miterlimit="10" />
+                      <path d="M43.8626 12.9887V3.29883L6.10858 3.29883V12.9887L43.8626 12.9887Z" stroke="#D3171A"
+                        stroke-width="3" stroke-miterlimit="10" />
+                      <path d="M24.4633 1.77734C17.139 1.77734 18.4482 14.427 8.78851 14.427" stroke="#D3171A"
+                        stroke-width="3" stroke-miterlimit="10" />
+                      <path
+                        d="M48.1348 18.9375C48.1348 31.6928 37.7675 42.0169 24.9587 42.0169C12.15 42.0169 1.81805 31.6928 1.81805 18.9375H48.1348Z"
+                        stroke="white" stroke-width="3" stroke-miterlimit="10" />
+                      <path d="M2 24L47 24" stroke="white" stroke-width="3" stroke-miterlimit="10" />
+                    </svg><span>{{ 's7proultra.section-ninth.icons1' | t }}</span>
+                  </div>
+                  <div class="s7pro_icon">
+                    <svg width="57" height="31" viewBox="0 0 57 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4 8H53" stroke="#C61D1E" stroke-width="3" stroke-miterlimit="10" />
+                      <path d="M55 2C55 16.9221 43.1367 29 28.4798 29C13.8228 29 2 16.8809 2 2H55Z" stroke="white"
+                        stroke-width="3" stroke-miterlimit="10" />
+                    </svg><span>{{ 's7proultra.section-ninth.icons2' | t }}</span>
+                  </div>
+                  <div class="s7pro_icon">
+                    <svg width="52" height="18" viewBox="0 0 52 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip0_3_171)">
+                        <path
+                          d="M3.10404 18L3.0733 0.0918367L48.9575 0L48.9882 17.9082L3.10404 18ZM6.57685 3.55102L6.60758 14.5102L45.4847 14.449V3.4898L6.57685 3.55102Z"
+                          fill="#C61D1E" />
+                        <path
+                          d="M26.0308 17.9387C20.6832 17.9387 17.7943 13.0408 15.4894 9.12241C13.7991 6.24486 12.201 3.55098 10.357 3.55098V0.0917969C14.1986 0.0917969 16.3806 3.79588 18.5012 7.37751C20.6525 11.0204 22.7116 14.4796 26.0615 14.4796L26.0308 17.9387Z"
+                          fill="#C61D1E" />
+                        <path
+                          d="M43.1797 17.9085C37.8322 17.9085 34.9433 13.0105 32.6383 9.09214C30.948 6.21458 29.3499 3.52071 27.5059 3.52071V0.0615234C31.3475 0.0615234 33.5296 3.7656 35.6501 7.34724C37.8014 10.9901 39.8605 14.4493 43.2104 14.4493L43.1797 17.9085C43.1797 17.9085 43.2104 17.9085 43.1797 17.9085Z"
+                          fill="#C61D1E" />
+                        <path d="M4.79103 7.31224L-0.0032959 7.32129L0.0032845 10.7805L4.79761 10.7714L4.79103 7.31224Z"
+                          fill="white" />
+                        <path d="M52.0275 7.22044L47.2332 7.22949L47.2398 10.6887L52.0341 10.6796L52.0275 7.22044Z"
+                          fill="white" />
+                        <path d="M51.3478 5.35374L47.875 5.36035L47.8888 12.5542L51.3616 12.5476L51.3478 5.35374Z"
+                          fill="white" />
+                        <path d="M4.17276 5.44553L0.699951 5.45215L0.713763 12.646L4.18658 12.6394L4.17276 5.44553Z"
+                          fill="white" />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_3_171">
+                          <rect width="52" height="18" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg><span>{{ 's7proultra.section-ninth.icons3' | t }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section data-section="10" class="s7pro_section s7pro_section-tenth">
+            <div class="s7pro_img-box s7pro_img1-box">
+              <picture>
+                <source srcset="{{ 's7pro_s10mask1_l.jpg' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)"
+                  loading="lazy">
+                <source
+                  srcset="{{ 's7pro_s10bg1_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10bg1_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                  media="(max-width:1200px)" loading="lazy">
+                <source
+                  srcset="{{ 's7pro_s10bg1_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10bg1_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                  media="(min-width:0px)" loading="lazy">
+                <img class="s7pro_bg" src="{{ 's7pro_s10bg1_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+              </picture>
+              <picture>
+                <source
+                  srcset="{{ 's7pro_s10mask1_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10mask1_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                  media="(max-width:1200px)" loading="lazy">
+                <source
+                  srcset="{{ 's7pro_s10mask1_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10mask1_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                  media="(min-width:0px)" loading="lazy">
+                <img src="{{ 's7pro_s10mask1_l.jpg' |  asset_img_url: 'master'  }}" alt="" class="s7pro_mask s7pro_mask1 s7pro_EQ-PC" loading="lazy">
+              </picture>
+            </div>
+            <h2 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-tenth.title' | t }}</h2>
+            <p class="s7pro_desc s7pro_p-desc">{{ 's7proultra.section-tenth.desc_html' | t }}</p>
+            <div class="s7pro_img-box s7pro_img2-box">
+              <picture>
+                <source srcset="{{ 's7pro_s10mask2_l.jpg' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)"
+                  loading="lazy">
+                <source
+                  srcset="{{ 's7pro_s10bg2_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10bg2_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                  media="(max-width:1200px)" loading="lazy">
+                <source
+                  srcset="{{ 's7pro_s10bg2_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10bg2_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                  media="(min-width:0px)" loading="lazy">
+                <img class="s7pro_bg" src="{{ 's7pro_s10bg2_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy" alt="">
+              </picture>
+              <picture>
+                <source
+                  srcset="{{ 's7pro_s10mask2_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10mask2_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                  media="(max-width:1200px)" loading="lazy">
+                <source
+                  srcset="{{ 's7pro_s10mask2_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10mask2_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                  media="(min-width:0px)" loading="lazy">
+                <img src="{{ 's7pro_s10mask2_l.jpg' |  asset_img_url: 'master'  }}" alt="" class="s7pro_mask s7pro_mask2 s7pro_EQ-PC" loading="lazy">
+              </picture>
+            </div>
+          </section>
+        </div>
+        <div class="s7pro_ae-section" data-id="4">
+          <section data-section="11" class="s7pro_section s7pro_section-eleventh" id="yourVirtualHome">
+            <div class="s7pro_eleventh-content">
+              <div class="s7pro_slide_box">
+                <div class="s7pro_animation-box s7pro_box1">
+                  <div id="swiper11" class="s7pro_eleventh-swiper">
+                    <div class="swiper-wrapper">
+                      <div class="swiper-slide s7pro_item-slide">
+                        <div class="s7pro_subtitle">{{ 's7proultra.section-eleventh.swipertips1' | t }}</div>
+                        <picture>
+                          <source srcset="{{ 's7pro_sw11slide_1_small.png' |  asset_img_url: 'master'  }}"
+                            media="(max-width: 751.98px)" loading="lazy">
+                          <source
+                            srcset="{{ 's7pro_sw11slide_1_small.png' |  asset_img_url: 'master'  }}, {{ 's7pro_sw11slide_1_small_2x.png' |  asset_img_url: 'master'  }} 2x"
+                            media="(max-width:1200px)" loading="lazy">
+                          <source
+                            srcset="{{ 's7pro_sw11slide_1_large.png' |  asset_img_url: 'master'  }}, {{ 's7pro_sw11slide_1_large_2x.png' |  asset_img_url: 'master'  }} 2x"
+                            media="(min-width:0px)" loading="lazy">
+                          <img class="s7pro_img_pic" src="{{ 's7pro_sw11slide_1_large.png' |  asset_img_url: 'master'  }}"
+                            loading="lazy">
+                        </picture>
+                      </div>
+                      <div class="swiper-slide s7pro_item-slide">
+                        <div class="s7pro_subtitle">{{ 's7proultra.section-eleventh.swipertips2' | t }}</div>
+                        <picture>
+                          <source srcset="{{ 's7pro_sw11slide_3_small.png' |  asset_img_url: 'master'  }}"
+                            media="(max-width: 751.98px)" loading="lazy">
+                          <source
+                            srcset="{{ 's7pro_sw11slide_3_small.png' |  asset_img_url: 'master'  }}, {{ 's7pro_sw11slide_3_small_2x.png' |  asset_img_url: 'master'  }} 2x"
+                            media="(max-width:1200px)" loading="lazy">
+                          <source
+                            srcset="{{ 's7pro_sw11slide_3_large.png' |  asset_img_url: 'master'  }}, {{ 's7pro_sw11slide_3_large_2x.png' |  asset_img_url: 'master'  }} 2x"
+                            media="(min-width:0px)" loading="lazy">
+                          <img class="s7pro_img_pic" src="{{ 's7pro_sw11slide_3_large.png' |  asset_img_url: 'master'  }}"
+                            loading="lazy">
+                        </picture>
+                      </div>
+                      <div class="swiper-slide s7pro_item-slide">
+                        <div class="s7pro_subtitle">{{ 's7proultra.section-eleventh.swipertips3' | t }}</div>
+                        <picture>
+                          <source srcset="{{ 's7pro_sw11slide_2_small.png' |  asset_img_url: 'master'  }}"
+                            media="(max-width: 751.98px)" loading="lazy">
+                          <source
+                            srcset="{{ 's7pro_sw11slide_2_small.png' |  asset_img_url: 'master'  }}, {{ 's7pro_sw11slide_2_small_2x.png' |  asset_img_url: 'master'  }} 2x"
+                            media="(max-width:1200px)" loading="lazy">
+                          <source
+                            srcset="{{ 's7pro_sw11slide_2_large.png' |  asset_img_url: 'master'  }}, {{ 's7pro_sw11slide_2_large_2x.png' |  asset_img_url: 'master'  }} 2x"
+                            media="(min-width:0px)" loading="lazy">
+                          <img class="s7pro_img_pic" src="{{ 's7pro_sw11slide_2_large.png' |  asset_img_url: 'master'  }}"
+                            loading="lazy">
+                        </picture>
+                      </div>
+                    </div>
+                    <!-- 分页器 -->
+                    <div class="s7pro_pagination">
+                      <div class="swiper-pagination-bullet s7pro_pagination-item">
+                        <img src="{{ 's7pro_sw11phone_1.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                        <div class="s7pro_text">{{ 's7proultra.section-eleventh.swipertips1' | t }}</div>
+                      </div>
+                      <div class="swiper-pagination-bullet s7pro_pagination-item">
+                        <img src="{{ 's7pro_sw11phone_2.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                        <div class="s7pro_text">{{ 's7proultra.section-eleventh.swipertips2' | t }}</div>
+                      </div>
+                      <div class="swiper-pagination-bullet s7pro_pagination-item">
+                        <img src="{{ 's7pro_sw11phone_3.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                        <div class="s7pro_text">{{ 's7proultra.section-eleventh.swipertips3' | t }}</div>
+                      </div>
+                    </div>
+
+                  </div>
+                  <!-- 蒙层 -->
+                  <div class="s7pro_mark s7pro_left"></div>
+                  <div class="s7pro_mark s7pro_right"></div>
+                  <div class="s7pro_slide_bg">
+                    {% if shop.locale == 'de' %}
+                      <img class="s7pro_sw11_bg" src="//cdn.shopify.com/s/files/1/0261/9844/2046/t/26/assets/s7pro_sw11_bg_de.svg" loading="lazy">
+                    {% elsif shop.locale == 'es' %}
+                      <img class="s7pro_sw11_bg" src="//cdn.shopify.com/s/files/1/0261/9844/2046/t/26/assets/s7pro_sw11_bg_es.svg" loading="lazy">
+                    {% elsif shop.locale == 'fr' %}
+                      <img class="s7pro_sw11_bg" src="//cdn.shopify.com/s/files/1/0261/9844/2046/t/26/assets/s7pro_sw11_bg_fr.svg" loading="lazy">
+                    {% else %}
+                      <img class="s7pro_sw11_bg" src="//cdn.shopify.com/s/files/1/0261/9844/2046/t/26/assets/s7pro_sw11_bg.svg" loading="lazy">
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="s7pro_animation-box s7pro_box2">
+                  <div class="s7pro_animation-box-img">
+                    <picture>
+                      <source srcset="{{ 's7pro_sw11slide_big_small.png' |  asset_img_url: 'master'  }}"
+                        media="(max-width: 751.98px)" loading="lazy">
+                      <source
+                        srcset="{{ 's7pro_sw11slide_big_small.png' |  asset_img_url: 'master'  }}, {{ 's7pro_sw11slide_big_small_2x.png' |  asset_img_url: 'master'  }} 2x"
+                        media="(max-width:1200px)" loading="lazy">
+                      <source
+                        srcset="{{ 's7pro_sw11slide_big_large.png' |  asset_img_url: 'master'  }}, {{ 's7pro_sw11slide_big_large_2x.png' |  asset_img_url: 'master'  }} 2x"
+                        media="(min-width:0px)" loading="lazy">
+                      <img class="" src="{{ 's7pro_sw11slide_big_large.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                    <div class="s7pro_icons">
+                      <picture>
+                        <source srcset="{{ 's7pro_big_icon_small.png' |  asset_img_url: 'master'  }}"
+                          media="(max-width: 751.98px)" loading="lazy">
+                        <source
+                          srcset="{{ 's7pro_big_icon_small.png' |  asset_img_url: 'master'  }}, {{ 's7pro_big_icon_small_2x.png' |  asset_img_url: 'master'  }} 2x"
+                          media="(max-width:1200px)" loading="lazy">
+                        <source
+                          srcset="{{ 's7pro_big_icon_large.png' |  asset_img_url: 'master'  }}, {{ 's7pro_big_icon_large_2x.png' |  asset_img_url: 'master'  }} 2x"
+                          media="(min-width:0px)" loading="lazy">
+                        <img class="" src="{{ 's7pro_big_icon_large.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                      </picture>
+                      <div class="s7pro_room"><span
+                          class="s7pro_swbroom"></span><span>{{ 's7proultra.section-eleventh.swipertips4' | t }}</span></div>
+                    </div>
+                    <div class="s7pro_mark s7pro_top"></div>
+                    <div class="s7pro_mark s7pro_right"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="s7pro_contentbox">
+                <h2 class="s7pro_title">{{ 's7proultra.section-eleventh.title' | t }}</h2>
+                <div class="s7pro_desc">
+                  {{ 's7proultra.section-eleventh.desc2' | t }}
+                  <p class="s7pro_desc_p s7pro_desc1"><span>{{ 's7proultra.section-eleventh.desc1_html' | t }}</span></p>
+                  <p class="s7pro_desc_p s7pro_desc2">{{ 's7proultra.section-eleventh.desc2' | t }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="s7pro_content-mob s7pro_EQ-MOB-FL">
+              <div class="s7pro_mob-pic">
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_sw11slide_mob.png' |  asset_img_url: 'master'  }}, {{ 's7pro_sw11slide_mob_2x.png' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img class="" src="{{ 's7pro_sw11slide_mob.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                <div class="s7pro_room"><span
+                    class="s7pro_swbroom"></span><span>{{ 's7proultra.section-eleventh.swipertips4' | t }}</span></div>
+              </div>
+              <div class="s7pro_contentbox">
+                <h2 class="s7pro_title">{{ 's7proultra.section-eleventh.title' | t }}</h2>
+                <div class="s7pro_desc s7pro_desc-mob">{{ 's7proultra.section-eleventh.desc2' | t }}</div>
+              </div>
+            </div>
+          </section>
+          <section data-section="12" class="s7pro_section s7pro_section-twelfth">
+            <div class="s7pro_content-card s7pro_card1">
+              <div class="s7pro_contbox">
+                <h2 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-twelfth.title1' | t }}</h2>
+                <p class="s7pro_desc s7pro_p-desc">{{ 's7proultra.section-twelfth.text1' | t }}</p>
+              </div>
+              <div class="s7pro_contimg">
+                {% if shop.locale == 'de' %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_tailored_de_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_tailored_de_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_tailored_de_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_tailored_de_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_tailored_de_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% elsif shop.locale == 'es' %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_tailored_es_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_tailored_es_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_tailored_es_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_tailored_es_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_tailored_es_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% elsif shop.locale == 'fr' %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_tailored_fr_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_tailored_fr_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_tailored_fr_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_tailored_fr_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_tailored_fr_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% else %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_tailored_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_tailored_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_tailored_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_tailored_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_tailored_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% endif %}
+              </div>
+            </div>
+            <div class="s7pro_content-card s7pro_card2">
+              <div class="s7pro_contimg s7pro_contimg2">
+                {% if shop.locale == 'de' %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_onetap_de_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_onetap_de_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_onetap_de_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_onetap_de_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_onetap_de_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% elsif shop.locale == 'es' %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_onetap_es_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_onetap_es_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_onetap_es_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_onetap_es_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_onetap_es_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% elsif shop.locale == 'fr' %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_onetap_fr_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_onetap_fr_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_onetap_fr_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_onetap_fr_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_onetap_fr_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% else %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_onetap_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_onetap_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_onetap_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_onetap_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_onetap_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% endif %}
+              </div>
+              <div class="s7pro_contbox s7pro_contbox2">
+                <h2 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-twelfth.title2' | t }}</h2>
+                <p class="s7pro_desc s7pro_p-desc">{{ 's7proultra.section-twelfth.text2' | t }}</p>
+              </div>
+            </div>
+            <div class="s7pro_content-card s7pro_card3">
+              <div class="s7pro_contbox">
+                <h2 class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-twelfth.title3' | t }}</h2>
+                <p class="s7pro_desc s7pro_p-desc">{{ 's7proultra.section-twelfth.text3' | t }}</p>
+              </div>
+              <div class="s7pro_contimg">
+                {% if shop.locale == 'de' %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_voice_de_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_voice_de_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_voice_de_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_voice_de_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_voice_de_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% elsif shop.locale == 'es' %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_voice_es_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_voice_es_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_voice_es_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_voice_es_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_voice_es_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% elsif shop.locale == 'fr' %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_voice_fr_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_voice_fr_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_voice_fr_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_voice_fr_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_voice_fr_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% else %}
+                <picture>
+                  <source
+                    srcset="{{ 's7pro_voice_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_voice_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(max-width:1200px)" loading="lazy">
+                  <source
+                    srcset="{{ 's7pro_voice_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_voice_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img src="{{ 's7pro_voice_l.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% endif %}
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section data-section="13" class="s7pro_section s7pro_section-thirteenth">
+      <div class="s7pro_stickybox s7pro_EQ-PC-FL">
+        <div class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-thirteenth.title' | t }}</div>
+        <div class="s7pro_movebox">
+          <div class="s7pro_rolling-box s7pro_roll1">
+            <div class="s7pro_rolling-box-wrapper swiper" id="qswiper12">
+              <ul class="s7pro_cont swiper-wrapper">
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <source
+                      srcset="{{ 's7pro_pic_1.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_pic_1.jpg' |  asset_img_url: 'master'  }} 2x"
+                      media="(min-width:0px)" loading="lazy">
+                    <img src="{{ 's7pro_pic_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <!-- <source srcset="{{ 's7pro_pic_1.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_pic_1.jpg' |  asset_img_url: 'master'  }} 2x" 
+                    media="(max-width:1200px)" loading="lazy">
+                    <source srcset="{{ 's7pro_pic_2.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_pic_2.jpg' |  asset_img_url: 'master'  }} 2x" 
+                    media="(min-width:0px)" loading="lazy"> -->
+                    <img src="{{ 's7pro_pic_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_5.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_6.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_7.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_8.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_9.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_10.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="s7pro_rolling-box s7pro_roll2">
+            <div class="s7pro_rolling-box-wrapper swiper" id="qswiper12-1">
+              <ul class="s7pro_cont s7pro_ swiper-wrapper">
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_11.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_12.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_13.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_14.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_15.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_16.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_17.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_18.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_19.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="s7pro_item-box swiper-slide">
+                  <picture>
+                    <img src="{{ 's7pro_pic_20.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s7pro_stickybox s7pro_EQ-MOB-FL">
+        <div class="s7pro_title s7pro_p-subtitle">{{ 's7proultra.section-thirteenth.title' | t }}</div>
+        <div class="swiper s7pro_movebox" id="qswiper12_mob">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob5.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob6.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob7.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob8.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob9.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob10.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob11.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob12.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob13.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob14.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob15.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob16.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob17.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob18.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob19.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide s7pro_move-item">
+              <picture>
+                <img src="{{ 's7pro_pic_mob20.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+          </div>
+          <div class="swiper-button-next s7pro_button s7pro_next"><svg width="17" height="29" viewBox="0 0 17 29" fill="none">
+              <path d="M2 2L14 14.5L2 27" stroke="#fff" stroke-width="3" /></svg></div>
+          <div class="swiper-button-prev s7pro_button s7pro_prev"><svg width="17" height="29" viewBox="0 0 17 29" fill="none">
+              <path d="M15 2L3 14.5L15 27" stroke="#fff" stroke-width="3" /></svg></div>
+        </div>
+      </div>
+    </section>
+    <section data-section="14" class="s7pro_section s7pro_section-fourteenth">
+      <div class="s7pro_features">
+        <div class="s7pro_feature">
+          <div class="s7pro_icon s7pro_featicon1"></div>
+          <p>{{ 's7proultra.section-fourteenth.feature1' | t }}</p>
+        </div>
+        <div class="s7pro_feature">
+          <div class="s7pro_icon s7pro_featicon2"></div>
+          <p>{{ 's7proultra.section-fourteenth.feature2' | t }}</p>
+        </div>
+        <div class="s7pro_feature">
+          <div class="s7pro_icon s7pro_featicon3"></div>
+          <p>{{ 's7proultra.section-fourteenth.feature3' | t }}</p>
+        </div>
+        <div class="s7pro_feature">
+          <div class="s7pro_icon s7pro_featicon4"></div>
+          <p>{{ 's7proultra.section-fourteenth.feature4' | t }}</p>
+        </div>
+        <div class="s7pro_feature">
+          <div class="s7pro_icon s7pro_featicon5"></div>
+          <p>{{ 's7proultra.section-fourteenth.feature5' | t }}</p>
+        </div>
+        <div class="s7pro_feature">
+          <div class="s7pro_icon s7pro_featicon6"></div>
+          <p>{{ 's7proultra.section-fourteenth.feature6' | t }}</p>
+        </div>
+        <div class="s7pro_feature">
+          <div class="s7pro_icon s7pro_featicon7"></div>
+          <p>{{ 's7proultra.section-fourteenth.feature7' | t }}</p>
+        </div>
+        <div class="s7pro_feature">
+          <div class="s7pro_icon s7pro_featicon8"></div>
+          <p>{{ 's7proultra.section-fourteenth.feature8' | t }}</p>
+        </div>
+        <div class="s7pro_feature">
+          <div class="s7pro_icon s7pro_featicon9"></div>
+          <p>{{ 's7proultra.section-fourteenth.feature9' | t }}</p>
+        </div>
+      </div>
+    </section>
+    <section data-section="15" class="s7pro_section s7pro_email-container">
+      <div class="s7pro_text-area">
+        <!-- form元素要保留 -->
+        <section class="s7pro_email s7pro_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="s7pro_newsletter--form s7pro_py-9 s7pro_space-responsive">
+            <div class="s7pro_note s7pro_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <h2 class="s7pro_p-title">{{ 's7proultra.email-container.email.h2' | t }}</h2>
+          <p class="s7pro_p-desc">{{ 's7proultra.email-container.email.label' | t }}</p>
+          <div class="s7pro_p-input">
+            <input type="hidden" name="contact[tags]" value="s7-pro-ultra">
+            <div class="s7pro_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ 's7proultra.email-container.email.Email_address' | t }}" name="contact[email]" id="Email" autocorrect="off"
+                autocapitalize="off">
+              <span class="s7pro_bg-primary">
+                <button id="Subscribe" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
+                      height="25px">
+                      <image x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="s7pro_newsletter__submit-text--small">
+                    <span class="s7pro_icon s7pro_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+        </section>
+      </div>
+    </section>
+
+    <!-- <section data-section="11" class="s7pro_section s7pro_contrast-container s7pro_EQ-PC">
+      <div class="s7pro_section-tenth-title">
+        <p class="s7pro_p-title">{{ 's7proultra.compare.title' | t }}</p>
+      </div>
+      <table class="s7pro_compare-table">
+        <tr>
+          <th>{{ 's7proultra.compare.item1' | t }}</th>
+          <th>{{ 's7proultra.compare.item2' | t }}</th>
+        </tr>
+        <tr>
+          <td><img src="{{ 's7pro_q7add.jpg' |  asset_img_url: 'master'  }}" alt="Q7-Max-Plus"></td>
+          <td><img src="{{ 's7pro_q7.jpg' |  asset_img_url: 'master'  }}" alt="Q7-Max"></td>
+        </tr>
+        <tr>
+          <td>
+            {% if section.settings.btn_link1 %}
+              <a href="{{ section.settings.btn_link1 }}"><button class="s7pro_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% else %}
+              <button class="s7pro_buy-now">{{ section.settings.btn_text2 }}</button>
+            {% endif %}
+          </td>
+          <td>
+            {% if section.settings.btn_link2 %}
+              <a href="{{ section.settings.btn_link2 }}"><button class="s7pro_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% else %}
+              <button class="s7pro_buy-now">{{ section.settings.btn_text2 }}</button>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><p>{{ 's7proultra.compare.item1-1' | t }}</p></td>
+          <td><p>{{ 's7proultra.compare.item1-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 's7proultra.compare.item2-1' | t }}</p></td>
+          <td><p>{{ 's7proultra.compare.item2-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 's7proultra.compare.item3-1' | t }}</p></td>
+          <td><p>{{ 's7proultra.compare.item3-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 's7proultra.compare.item4-1' | t }}</p></td>
+          <td><p>{{ 's7proultra.compare.item4-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 's7proultra.compare.item5-1' | t }}</p></td>
+          <td><p>{{ 's7proultra.compare.item5-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 's7proultra.compare.item6-1' | t }}</p></td>
+          <td><p>{{ 's7proultra.compare.item6-2' | t }}</p></td>
+        </tr>
+      </table>
+      <div class="s7pro_see-more-div">
+        <a class="s7pro_see-more-a" href="/pages/robot-vacuum-cleaner-compare">{{ 's7proultra.compare.see_more_btn' | t }}</a>
+      </div>
+    </section>
+    <section data-section="11-1" class="s7pro_section s7pro_contrast-container s7pro_EQ-MOB-FL">
+      <div class="s7pro_section-tenth-title">
+        <p class="s7pro_p-title">{{ 's7proultra.compare.title' | t }}</p>
+        <p class="s7pro_p-subtitle">{{ 's7proultra.compare.subtitle' | t }}</p>
+      </div>
+      <div class="s7pro_compare">
+        <div class="s7pro_left">
+          <div class="s7pro_info">
+            <img src="{{ 's7pro_q7add.jpg' |  asset_img_url: 'master'  }}" alt="Q7-Max-Plus">
+            <h5>{{ 's7proultra.compare.item1' | t }}</h5>
+            {% if section.settings.btn_link1 %}
+              <a href="{{ section.settings.btn_link1 }}"><button class="s7pro_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% else %}
+              <button class="s7pro_buy-now">{{ section.settings.btn_text1 }}</button>
+            {% endif %}
+          </div>
+          <div class="s7pro_info">
+            <img src="{{ 's7pro_q7.jpg' |  asset_img_url: 'master'  }}" alt="Q7-Max">
+            <h5>{{ 's7proultra.compare.item2' | t }}</h5>
+            {% if section.settings.btn_link2 %}
+              <a href="{{ section.settings.btn_link2 }}"><button class="s7pro_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% else %}
+              <button class="s7pro_buy-now">{{ section.settings.btn_text2 }}</button>
+            {% endif %}
+          </div>
+        </div>
+        <div class="s7pro_right">
+          <div class="s7pro_function">
+            <p>{{ 's7proultra.compare.item1-1' | t }}</p>
+            <p>{{ 's7proultra.compare.item2-1' | t }}</p>
+            <p>{{ 's7proultra.compare.item3-1' | t }}</p>
+            <p>{{ 's7proultra.compare.item4-1' | t }}</p>
+            <p>{{ 's7proultra.compare.item5-1' | t }}</p>
+            <p>{{ 's7proultra.compare.item6-1' | t }}</p>
+          </div>
+          <div class="s7pro_function">
+            <p>{{ 's7proultra.compare.item1-2' | t }}</p>
+            <p>{{ 's7proultra.compare.item2-2' | t }}</p>
+            <p>{{ 's7proultra.compare.item3-2' | t }}</p>
+            <p>{{ 's7proultra.compare.item4-2' | t }}</p>
+            <p>{{ 's7proultra.compare.item5-2' | t }}</p>
+            <p>{{ 's7proultra.compare.item6-2' | t }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="s7pro_see-more-div">
+        <a class="s7pro_see-more-a" href="/pages/robot-vacuum-cleaner-compare">{{ 's7proultra.compare.see_more_btn' | t }}</a>
+      </div>
+    </section> -->
+
+    <section data-section="16" class="s7pro_section s7pro_notes-container">
+      <p>{{ 's7proultra.notes-container.comment.comment_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment1_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment2_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment3_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment4_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment5_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment6_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment7_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment8_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment9_html' | t }}</p>
+      <p>{{ 's7proultra.notes-container.comment.comment10_html' | t }}</p>
+    </section>
+  </div>
+  <div class="s7pro_full_screen_video">
+    <button type="button" class="s7pro_video-close s7pro_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="s7pro_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="s7pro_full_video" role="document">
+      <div class="s7pro_modal-body">
+        <div class="s7pro_embed-responsive s7pro_embed-responsive-16by9">
+          <iframe class="s7pro_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ 's7proultra.youtubeVideo' | t }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+{% schema %}
+{
+  "name": "page",
+  "settings": [
+    {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+    },
+    {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Purchase now"
+    },
+    {
+      "type": "text",
+      "id": "btn_text1",
+      "label": "compare btn text 1",
+      "default": "Coming soon"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_purchase1",
+      "label": "compare btn 1 open purchase",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "btn_text2",
+      "label": "compare btn text 2",
+      "default": "Coming soon"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_purchase2",
+      "label": "compare btn 2 open purchase",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "btn_text3",
+      "label": "compare btn text 3",
+      "default": "Coming soon"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_purchase3",
+      "label": "compare btn 3 open purchase",
+      "default": false
+    },
+    {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+    },
+    {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+    },
+    {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+    }
+  ],
+  "blocks": [
+        {
+            "type": "recommend_product",
+            "name": "Recommend product",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Recommend product"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "image",
+                    "label":     "Product image",
+                    "info":      "180 x 180.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "product_name",
+                    "label":     "Product name"
+                },
+                {
+                    "type":      "text",
+                    "id":        "product_class_name_prefix",
+                    "label":     "Product class name prefix for SEO"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link1",
+                    "label":     "link1"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image1",
+                    "label":     "link image 1",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link2",
+                    "label":     "link2"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image2",
+                    "label":     "link image 2",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link3",
+                    "label":     "link3"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image3",
+                    "label":     "link image 3",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link4",
+                    "label":     "link4"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image4",
+                    "label":     "link image 4",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link5",
+                    "label":     "link5"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image5",
+                    "label":     "link image 5",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link6",
+                    "label":     "link6"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image6",
+                    "label":     "link image 6",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link7",
+                    "label":     "link7"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image7",
+                    "label":     "link image 7",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link8",
+                    "label":     "link8"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image8",
+                    "label":     "link image 8",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link9",
+                    "label":     "link9"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image9",
+                    "label":     "link image 9",
+                    "info":      "70 x 25.jpg recommended"
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,140 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-qrevo-master": {
+      "type": "roborock-qrevo-master",
+      "blocks": {
+        "recommend_product_VgTxFH": {
+          "type": "recommend_product",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Roborock_Qrevo_Master_Black_360_360.png",
+            "product_name": "Roborock Qrevo Master",
+            "product_class_name_prefix": "roborock-qrevo-master",
+            "link1": "",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_VgTxFH"
+      ],
+      "settings": {
+        "youtobe_text": "lWAYfzgYa7M",
+        "showVideo": false,
+        "showPurchase": false,
+        "purchaseText": "Buy Now",
+        "live_link": "",
+        "btn_text1": "Подробнее",
+        "open_purchase1": false,
+        "btn_link1": "shopify://pages/roborock-qrevo-master",
+        "btn_text2": "Подробнее",
+        "open_purchase2": false,
+        "btn_link2": "shopify://pages/roborock-q-revo-maxv",
+        "btn_text3": "Подробнее",
+        "open_purchase3": false,
+        "btn_link3": "shopify://pages/roborock-q-revo-pro",
+        "show_recommend": false,
+        "recommend_product_title": "Roborock Qrevo Master",
+        "recommend_product_btn": "Buy Now"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_9R6g7M": {
+          "type": "channel",
+          "settings": {
+            "title": "Roborock",
+            "image": "shopify://shop_images/Roborock_store.jpg"
+          }
+        },
+        "channel_6Th6B9": {
+          "type": "channel",
+          "settings": {
+            "title": "Shopee",
+            "image": "shopify://shop_images/shopee-seeklogo_1.svg"
+          }
+        },
+        "channel_3TqELD": {
+          "type": "channel",
+          "settings": {
+            "title": "TikTok",
+            "image": "shopify://shop_images/Tik_Tok_logo.png"
+          }
+        },
+        "channel_eEc4Nd": {
+          "type": "channel",
+          "settings": {
+            "title": "Mustafa",
+            "image": "shopify://shop_images/Mustafa_Logo.jpg"
+          }
+        },
+        "channel_fCnDnD": {
+          "type": "channel",
+          "settings": {
+            "title": "Lazada",
+            "image": "shopify://shop_images/Lazada_logo.png"
+          }
+        },
+        "channel_AfqxaC": {
+          "type": "channel",
+          "settings": {
+            "title": "Best Denki",
+            "image": "shopify://shop_images/Best_Denki_logo.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "channel_9R6g7M",
+        "channel_6Th6B9",
+        "channel_3TqELD",
+        "channel_eEc4Nd",
+        "channel_fCnDnD",
+        "channel_AfqxaC"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_4Wwp7M": {
+      "type": "back-to-top-con",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "roborock-qrevo-master",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_4Wwp7M"
+  ]
+}

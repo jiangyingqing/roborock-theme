@@ -1,0 +1,147 @@
+<section class="_feature-products-section">
+  <div class="as-responsive-carousel1 carousel slide">
+    <ol class="carousel-indicators as-carousel-indicators mb-4 space-responsive">
+      {% for block in section.blocks %}
+      <li
+        class="carousel-indicator as-carousel-indicator rounded-circle bg-dark{% if forloop.first %} active{% endif %}"
+        data-slide-to="{{ forloop.index0 }}"></li>
+      {% endfor %}
+    </ol>
+    <div class="carousel-inner as-carousel-slides">
+      {% for block in section.blocks %}
+      <div class="carousel-item as-carousel-slide{% if forloop.first %} active{% endif %}">
+        {% if block.settings.link %}<a href="{{ block.settings.link }}">{% endif %}
+          <figure class="mb-0 mx-auto embed-responsive embed-responsive-1920by720" style="transform: translate3d(0, 0, 0);overflow:hidden;">
+            {% if block.settings.pc_video and block.settings.mop_video %}
+            <video class="w-100 d-none d-sm-block" style="transform: translate3d(0, 0, 0);object-fit: cover;background: black;" autoplay muted loop webkit-playsinline playsinline
+              poster="{{ block.settings.pc_poster | img_url: 'master' }}">
+              <source src="{{ block.settings.pc_video }}" type="video/mp4">
+              <source src="{{ block.settings.pc_video }}" type="video/webm">
+              <source src="{{ block.settings.pc_video }}" type="video/ogg">
+            </video>
+            <video class="w-100 d-block d-sm-none" style="transform: translate3d(0, 0, 0);object-fit: cover;background: black;" autoplay muted loop webkit-playsinline playsinline x5-video-player-type="h5"
+              poster="{{ block.settings.mop_poster | img_url: 'master' }}">
+              <source src="{{ block.settings.mop_video }}" type="video/mp4">
+              <source src="{{ block.settings.mop_video }}" type="video/webm">
+              <source src="{{ block.settings.mop_video }}" type="video/ogg">
+            </video>
+            {% else %}
+            <picture class="embed-responsive-item">
+              <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 100vw, 750px" data-srcset="
+                {{ block.settings.mop_image | img_url: '50x' }} 50w,
+                {{ block.settings.mop_image | img_url: '169x' }} 169w,
+                {{ block.settings.mop_image | img_url: '243x' }} 243w,
+                {{ block.settings.mop_image | img_url: '310x' }} 310w,
+                {{ block.settings.mop_image | img_url: '357x' }} 357w,
+                {{ block.settings.mop_image | img_url: '403x' }} 403w,
+                {{ block.settings.mop_image | img_url: '446x' }} 446w,
+                {{ block.settings.mop_image | img_url: '483x' }} 483w,
+                {{ block.settings.mop_image | img_url: '522x' }} 522w,
+                {{ block.settings.mop_image | img_url: '555x' }} 555w,
+                {{ block.settings.mop_image | img_url: '587x' }} 587w,
+                {{ block.settings.mop_image | img_url: '618x' }} 618w,
+                {{ block.settings.mop_image | img_url: '649x' }} 649w,
+                {{ block.settings.mop_image | img_url: '681x' }} 681w,
+                {{ block.settings.mop_image | img_url: '714x' }} 714w,
+                {{ block.settings.mop_image | img_url: '745x' }} 745w,
+                {{ block.settings.mop_image | img_url: '750x' }} 750w">
+              <img class="w-100 lazyload lazypreload" src="{{ block.settings.desktop_image | img_url: 'master' }}" 
+                {% if block.settings.image_alt %}alt="{{ block.settings.image_alt }}"{% endif %}>
+            </picture>
+            {% endif %}
+          </figure>
+          {% if block.settings.link %}
+        </a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <a class="carousel-control-prev as-carousel-prev justify-content-end" style="padding-right: 10%;" role="button" data-slide="prev">
+      <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+        <svg width="12" height="22">
+          <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next as-carousel-next justify-content-start" style="padding-left: 10%;" role="button" data-slide="next">
+      <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+        <svg width="12" height="22">
+          <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Text over image slider",
+  "blocks": [
+    {
+      "type": "Content",
+      "name": "Text over image slider",
+      "limit": 3,
+      "settings": [
+        {
+          "type":      "image_picker",
+          "id":        "desktop_image",
+          "label":     "Image for PC",
+          "info":      "1920px x 720px.jpg recommended"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "mop_image",
+          "label":     "Image for Mob",
+          "info":      "750px x 1100px.jpg recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "image_alt",
+          "label":     "Alt",
+          "info":      "Image alt"
+        },
+        {
+          "type": "header",
+          "content": "Video"
+        },
+        {
+          "type": "paragraph",
+          "content": "Video takes priority over Image"
+        },
+        {
+          "type": "url",
+          "id": "pc_video",
+          "label": "Video's link for PC in Shopify files",
+          "info":"1830px x 910px.mp4 recommended"
+        },
+        {
+          "type": "url",
+          "id": "mop_video",
+          "label": "Video's link for Mob in Shopify files",
+          "info":"690px x 920px.mp4 recommended"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "pc_poster",
+          "label":     "Poster for PC",
+          "info":      "1830px x 910px.jpg recommended. Used when the video is not fully loaded."
+        },
+        {
+          "type":      "image_picker",
+          "id":        "mop_poster",
+          "label":     "Poster for Mob",
+          "info":      "690px x 920px.jpg recommended. Used when the video is not fully loaded."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Banner link",
+          "info":      "If link is set for image, the whole section becomes clickable."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

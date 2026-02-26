@@ -1,0 +1,510 @@
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<link href="{{ 'qRevoPro_main.css' | asset_url }}" rel="stylesheet">
+
+{% render 'recommend-product' %}
+
+  <div class="qRevoPro_product-container">
+    <section data-section="1" class="qRevoPro_section qRevoPro_section-first">
+      <div class="qRevoPro_basemap">
+        <picture>
+          <source srcset="{{ 'qRevoPro_section1-kv-m.jpg' | file_img_url: 'master' }}" media="(max-width: 751.98px)">
+          <img src="{{ 'qRevoPro_section1-kv.jpg' | file_img_url: 'master' }}" alt="q7plus"/>
+        </picture>
+      </div>
+      <div class="qRevoPro_text-area">
+        <div class="qRevoPro_moveToTop">
+            <div class="qRevoPro_first-title-r">
+              Roborock Qrevo Pro
+            </div>
+          <p class="qRevoPro_p-subtitle">Get Closer, Clean Deeper</p>
+          <div class="qRevoPro_btnbox">
+            {% if section.settings.showPurchase %}
+            <button class="qRevoPro_purchase-btn" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+              {{ section.settings.purchaseText }} >
+            </button>
+            {% endif %}
+            <!-- <a target="_balnk" href="error" class="qRevoPro_live">
+              <span>LIVE</span>
+              <svg width="27" height="22" viewBox="0 0 27 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.7595 4.38473V17.0918C19.7595 18.9563 18.2392 20.4766 16.3747 20.4766H4.38473C2.52026 20.4766 1 18.9563 1 17.0918V4.38473C1 2.52026 2.52026 1 4.38473 1H16.3747C18.2392 1 19.7595 2.52026 19.7595 4.38473Z" stroke="#1D1D1D" stroke-width="1.9" stroke-miterlimit="10"/>
+                <path d="M26.5003 4.06915C26.5003 3.58152 25.7258 3.38073 25.3243 3.75362L19.7595 9.08888V12.4162L25.3816 17.7515C25.7832 18.1244 26.5577 17.9236 26.5577 17.436L26.5003 4.06915Z" fill="#151515"/>
+                <path d="M13.6907 10.291L9.07841 7.52882C8.77228 7.33905 8.38452 7.57099 8.38452 7.92945V13.4539C8.38452 13.8123 8.77228 14.0443 9.07841 13.8545L13.7111 11.0923C13.9968 10.9236 13.9968 10.4597 13.6907 10.291Z" fill="#151515"/>
+              </svg>
+            </a> -->
+            <p id="product_subscription_b" class="qRevoPro_subscribe">
+              Subscribe
+              <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="22" height="16" rx="3" stroke="#1D1D1D" stroke-width="1.9" stroke-miterlimit="10"/>
+                <path d="M4 7L11.6489 9.86833C11.8753 9.95322 12.1247 9.95322 12.3511 9.86833L20 7" stroke="#1D1D1D" stroke-width="2"/>
+              </svg>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="2" class="qRevoPro_section qRevoPro_section-second">
+      <div class="qRevoPro_second-box">
+        <div class="qRevoPro_second-list qRevoPro_list1">
+          <a class="qRevoPro_alink" href="#">
+            <picture>
+              <source srcset="{{ 'qRevoPro_section2-1-m.png' | file_img_url: 'master' }}" 
+              media="((max-width: 751.98px))" loading="lazy">
+              <img src="{{ 'qRevoPro_section2-1.png' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+            <div class="qRevoPro_second-list-text">
+              <h3 class="qRevoPro_second-list-title">
+                FlexiArm Design™ Edge<br/>Mopping System
+              </h3>
+              <p class="qRevoPro_second-list-des">
+                Ensures thorough cleaning even in hard-to-reach areas and along edges as the robot extends its mop.
+              </p>
+            </div>
+          </a>
+        </div>
+        <div class="qRevoPro_second-list qRevoPro_list2">
+          <a class="qRevoPro_alink" href="#">
+            <picture>
+              <source srcset="{{ 'qRevoPro_section2-2-m.png' | file_img_url: 'master' }}" 
+              media="((max-width: 751.98px))" loading="lazy">
+              <img src="{{ 'qRevoPro_section2-2.png' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+            <div class="qRevoPro_second-list-text">
+              <h3 class="qRevoPro_second-list-title">
+                Dynamic Hot Water<br/>Re-Wash and Re-Mop
+              </h3>
+              <p class="qRevoPro_second-list-des">
+                Utilizes 60℃ hot water and a dynamic cleaning strategy during the cleaning process, leaving your floors clean and hygienic.
+              </p>
+            </div>
+          </a>
+        </div>
+        <div class="qRevoPro_second-three">
+          <div class="qRevoPro_second-list qRevoPro_list3">
+            <a class="qRevoPro_alink" href="#">
+              <picture>
+                <source srcset="{{ 'qRevoPro_section2-3-m.png' | file_img_url: 'master' }}" 
+                media="((max-width: 751.98px))" loading="lazy">
+                <img src="{{ 'qRevoPro_section2-3.png' | file_img_url: 'master' }}" loading="lazy">
+              </picture>
+              <div class="qRevoPro_second-list-text">
+                <h3 class="qRevoPro_second-list-title">
+                  7,000 Pa HyperForce™<br/>Suction
+                </h3>
+                <p class="qRevoPro_second-list-des">
+                  Provides powerful suction, guaranteeing the removal of even the most stubborn dirt and debris.
+                </p>
+              </div>
+            </a>
+          </div>
+          <div class="qRevoPro_second-three-right">
+            <div class="qRevoPro_second-list qRevoPro_list4">
+              <a class="qRevoPro_alink" href="#">
+                <picture>
+                  <source srcset="{{ 'qRevoPro_section2-4-m.png' | file_img_url: 'master' }}" 
+                  media="((max-width: 751.98px))" loading="lazy">
+                  <img src="{{ 'qRevoPro_section2-4.png' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+                <div class="qRevoPro_second-list-text">
+                  <h3 class="qRevoPro_second-list-title">
+                    Reactive Tech<br/>Obstacle Avoidance
+                  </h3>
+                  <p class="qRevoPro_second-list-des">
+                    Detects and avoids potential hazards precisely, taking away the hassle of picking up things from the floor before every clean.
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="qRevoPro_second-list qRevoPro_list5">
+              <a class="qRevoPro_alink" href="#">
+                <picture>
+                  <source srcset="{{ 'qRevoPro_section2-5-m.png' | file_img_url: 'master' }}" 
+                  media="((max-width: 751.98px))" loading="lazy">
+                  <img src="{{ 'qRevoPro_section2-5.png' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+                <div class="qRevoPro_second-list-text">
+                  <h3 class="qRevoPro_second-list-title">
+                    Easy-to-Use<br/>App Control
+                  </h3>
+                  <p class="qRevoPro_second-list-des">
+                    With multiple customizable app features, you’ve got everything you need to control the robot vacuum at your fingertips.
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="54" class="qRevoPro_section qRevoPro_email-container">
+      <div class="qRevoPro_text-area">
+        <!-- form元素要保留 -->
+        <section class="qRevoPro_email qRevoPro_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="qRevoPro_newsletter--form qRevoPro_py-9 qRevoPro_space-responsive">
+            <div class="qRevoPro_note qRevoPro_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <h2 class="qRevoPro_p-title">Следите за новостями</h2>
+          <p class="qRevoPro_p-desc">Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.</p>
+          <div class="qRevoPro_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-q-revo-pro">
+            <div class="qRevoPro_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="Email address" name="contact[email]" id="EmailP" autocorrect="off"
+                autocapitalize="off">
+              <span class="qRevoPro_bg-primary">
+                <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg class="qRevoPro_Subscription" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                      <image class="qRevoPro_Subscription" x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="qRevoPro_newsletter__submit-text--small">
+                    <span class="qRevoPro_icon qRevoPro_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+          <div class="qRevoPro_agreement">
+            <div>
+              <a href="/pages/privacy-policy">Privacy Policy</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>  
+            </div>
+            <div>
+              <a href="/pages/user-agreement">User Agreement</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>  
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section data-section="56" class="qRevoPro_section qRevoPro_contrast-container">
+      <div class="qRevoPro_contrast-title">Available Combinations</div>
+      <div class="qRevoPro_contrast-arrow-right qRevoPro_EQ-MOB">
+        <svg width="13" height="16" viewBox="0 0 13 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 6.26795C13.3333 7.03775 13.3333 8.96225 12 9.73205L3 14.9282C1.66667 15.698 2.12948e-06 14.7358 2.19678e-06 13.1962L2.65104e-06 2.80385C2.71834e-06 1.26425 1.66667 0.301996 3 1.0718L12 6.26795Z" fill="#DFE1E9"/>
+        </svg>
+      </div>
+      <div class="qRevoPro_compare-table-wrapper">
+        <div class="qRevoPro_compare-table">
+          <div>
+            <picture>
+              <source srcset="{{ 'qRevoPro_compare-1-m.png' | file_img_url: 'master' }}" 
+              media="((max-width: 751.98px))" loading="lazy">
+              <img src="{{ 'qRevoPro_compare-1.png' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+            <h4>Roborock Qrevo MaxV</h4>
+            <div>
+              {% if section.settings.open_purchase1 %}
+                <button class="qRevoPro_buy-now purchase-sales-channel-btn" product-name="Qrevo-MaxV" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+              {% else %}
+                <a href="{{ section.settings.btn_link1 }}"><button class="qRevoPro_buy-now">{{ section.settings.btn_text1 }}</button></a>
+              {% endif %}
+            </div>
+            <div class="qRevoPro_line"></div>
+            <ul>
+              <li class="qRevoPro_item1">FlexiArm Design™ Edge Mopping System</li>
+              <li class="qRevoPro_item2">Hot Water Mop Washing</li>
+              <li class="qRevoPro_item3">Intelligent Dirt Detection</li>
+              <li class="qRevoPro_item4">Intelligent Voice Assistant</li>
+              <li class="qRevoPro_item5">Reactive AI Obstacle Recognition</li>
+              <li class="qRevoPro_item6">7,000 Pa HyperForce™ Suction</li>
+              <li class="qRevoPro_item7">Auto Brush and Mop Lifting</li>
+            </ul>
+          </div>
+          <div>
+            <picture>
+              <source srcset="{{ 'qRevoPro_compare-2-m.png' | file_img_url: 'master' }}" 
+              media="((max-width: 751.98px))" loading="lazy">
+              <img src="{{ 'qRevoPro_compare-2.png' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+            <h4>Roborock Qrevo Pro</h4>
+            <div>
+              {% if section.settings.open_purchase2 %}
+                <button class="qRevoPro_buy-now purchase-sales-channel-btn" product-name="Qrevo-Pro" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+              {% else %}
+                <a href="{{ section.settings.btn_link2 }}"><button class="qRevoPro_buy-now">{{ section.settings.btn_text2 }}</button></a>
+              {% endif %}
+            </div>
+            <div class="qRevoPro_line"></div>
+            <ul>
+              <li class="qRevoPro_item1">FlexiArm Design™ Edge Mopping System</li>
+              <li class="qRevoPro_item2">Hot Water Mop Washing</li>
+              <li class="qRevoPro_item3">Intelligent Dirt Detection</li>
+              <li class="qRevoPro_item4">-</li>
+              <li class="qRevoPro_item5">Reactive Tech Obstacle Avoidance</li>
+              <li class="qRevoPro_item6">7,000 Pa HyperForce™ Suction</li>
+              <li class="qRevoPro_item7">Auto Mop Lifting</li>
+            </ul>
+          </div>
+          <div>
+            <picture>
+              <source srcset="{{ 'qRevoPro_compare-3-m.png' | file_img_url: 'master' }}" 
+              media="((max-width: 751.98px))" loading="lazy">
+              <img src="{{ 'qRevoPro_compare-3.png' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+            <h4>Roborock Qrevo</h4>
+            <div>
+              {% if section.settings.open_purchase3 %}
+                <button class="qRevoPro_buy-now purchase-sales-channel-btn" product-name="Qrevo" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text3 }}</button>
+              {% else %}
+                <a href="{{ section.settings.btn_link3 }}"><button class="qRevoPro_buy-now">{{ section.settings.btn_text3 }}</button></a>
+              {% endif %}
+            </div>
+            <div class="qRevoPro_line"></div>
+            <ul>
+              <li class="qRevoPro_item1">-</li>
+              <li class="qRevoPro_item2">Room Temp Water Mop Washing</li>
+              <li class="qRevoPro_item3">-</li>
+              <li class="qRevoPro_item4">-</li>
+              <li class="qRevoPro_item5">Reactive Tech Obstacle Avoidance</li>
+              <li class="qRevoPro_item6">5,500 Pa HyperForce™ Suction</li>
+              <li class="qRevoPro_item7">Auto Mop Lifting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="qRevoPro_see-more-div">
+        <a class="qRevoPro_see-more-a" href="/pages/robot-vacuum-cleaner-compare">See More Detailed Comparison</a>
+      </div>
+    </section>
+  </div>
+  <div class="qRevoPro_full_screen_video">
+    <button type="button" class="qRevoPro_video-close qRevoPro_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="qRevoPro_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="qRevoPro_full_video" role="document">
+      <div class="qRevoPro_modal-body">
+        <div class="qRevoPro_embed-responsive qRevoPro_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="qRevoPro_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/a-XNjywpolE?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script defer src="{{ 'qRevoPro_main.js' | asset_url }}"></script>
+
+{% render 'back-to-top' %}
+
+{% include 'ga4-data-layer' %}
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "isShowVacuum",
+        "label": "isShowVacuum",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Purchase Now"
+      },
+      {
+        "type": "text",
+        "id": "btn_text1",
+        "label": "compare btn text 1",
+        "default": "Coming Soon"
+      }, {
+        "type": "checkbox",
+        "id": "open_purchase1",
+        "label": "compare btn 1 open purchase",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "btn_link1",
+        "label": "btn link1",
+        "default": "https://sg.roborock.com/pages/roborock-dyad-pro-combo"
+      }, {
+        "type": "text",
+        "id": "btn_text2",
+        "label": "compare btn text 2",
+        "default": "Purchase Now"
+      }, {
+        "type": "checkbox",
+        "id": "open_purchase2",
+        "label": "compare btn 2 open purchase",
+        "default": true
+      }, {
+        "type": "text",
+        "id": "btn_link2",
+        "label": "btn link2",
+        "default": "https://sg.roborock.com/pages/roborock-dyad-pro"
+      }, {
+        "type": "text",
+        "id": "btn_text3",
+        "label": "compare btn text 3",
+        "default": "Coming Soon"
+      }, {
+        "type": "checkbox",
+        "id": "open_purchase3",
+        "label": "compare btn 3 open purchase",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "btn_link3",
+        "label": "btn link3",
+        "default": "https://sg.roborock.com/pages/roborock-dyad"
+      }, {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+      }, {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          }, {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          }, {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          }, {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          }, {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          }, {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          }, {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          }, {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          }, {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          }, {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          }, {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

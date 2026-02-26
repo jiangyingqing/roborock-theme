@@ -1,0 +1,35 @@
+{% render 'store-collection-text-row-with-image-phaseII', section:section %}
+{% schema %}
+{
+  "name": "Text row with image",
+  "blocks": [
+    {
+      "type": "text_row_with_image",
+      "name": "Text row with image",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Text row with image"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "image",
+          "label":     "Image for PC and Mob",
+          "info":      "64px x 64px.jpg recommended"
+        },
+        {
+          "type":      "richtext",
+          "id":        "title",
+          "label":     "Heading"
+        },
+        {
+          "type":      "text",
+          "id":        "image_alt",
+          "label":     "Alt",
+          "info":      "Image alt"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

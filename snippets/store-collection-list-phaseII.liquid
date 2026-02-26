@@ -1,0 +1,107 @@
+<section class="container">
+  {% comment %} <div class="mb-sm-n3 mt-sm-n4">
+    <h2 class="heading display-5 font-bold text-capitalize text-sm-center font-weight-bold pt-8 pb-6 space-responsive">{{ section.settings.title }}</h2>
+  </div> {% endcomment %}
+  {% for block in section.blocks %}
+    {% if block.type == 'add_one_item' %}
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-11">
+        <div class="row product-adjust-spacing">
+          <div class="col-12 col-12-adjust card-up-down-margin">
+            <div class="carefully-chosen-image">
+            {% comment %} <div class="carefully-chosen-section">{% endcomment %}
+              <div class="position-absolute width-responsive h-100 w-100 pl-6 py-6 space-responsive" style="z-index: 1;">
+                <div class="width-responsive">
+                  <h2 class="display-5 pt-2 pt-sm-4 font-bold">{{ block.settings.title_1 }}</h2>
+                  <p class="display-7 line-height-1 pt-sm-1">{{ block.settings.desp_1 }}</p>
+                  {% if block.settings.link_1 %}
+                  <div class="d-flex align-items-center mt-4 space-responsive">
+                    <div class="icon-link-left  mr-2" style="margin-bottom: 2px;"></div>
+                    <a class="display-7 text-primary stretched-link" href="{{ block.settings.link_1 }}">{{ 'general.index.learn_more' | t }}</a>
+                  </div>
+                {% endif %}
+                </div>
+              </div>
+              <figure class="mb-0 embed-responsive add-one-items-cs" style="border-radius: 10px;">
+                <picture class="embed-responsive-item">
+                  <source media="(max-width: 751.98px)"  data-srcset="
+                    {{ block.settings.mb_image_1 | img_url: 'master' }}">
+                  <img class="carefully-chosen-product img-fluid lazyload lazypreload h-100 w-100" style="object-fit:cover;cursor:pointer;"  data-srcset="
+                  {{ block.settings.pc_image_1 | img_url: 'master' }}"
+                    src="{{ block.settings.pc_image_1 | img_url: 'master' }}" {% if block.settings.image_alt
+                    %}alt="{{ block.settings.image_alt }}"{% endif %}>
+                </picture>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    {% if block.type == 'add_two_items' %}
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-11">
+          <div class="row product-adjust-spacing">
+            <div class="col-12 col-md-6 card-col-md-6 card-up-down-margin" >
+              <div class="carefully-chosen-image">
+                {% comment %} <div class="carefully-chosen-section">{% endcomment %}
+                <div class="position-absolute width-responsive h-100 w-100 pl-6 py-6 space-responsive" style="z-index: 1;">
+                  <div class="width-responsive">
+                    <h2 class="display-5 pt-2 pt-sm-4 font-bold">{{ block.settings.title_2_1 }}</h2>
+                    <p class="display-7 line-height-1 pt-sm-1">{{ block.settings.desp_2_1 }}</p>
+                    {% if block.settings.link_2_1 %}
+                    <div class="d-flex align-items-center mt-4 space-responsive">
+                      <div class="icon-link-left mr-2" style="margin-bottom: 2px;"></div>
+                      <a class="display-7 text-primary stretched-link" href="{{ block.settings.link_2_1 }}">{{ 'general.index.learn_more' | t }}</a>
+                    </div>
+                    {% endif %}
+                  </div>
+                </div>
+                <figure class="mb-0 embed-responsive add-two-items-cs" style="border-radius: 10px;">
+                  <picture class="embed-responsive-item">
+                    <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 100vw, 750px" data-srcset="
+                      {{ block.settings.mb_image_2_1 | img_url: 'master' }} 
+                      ">
+                    <img class="carefully-chosen-product img-fluid lazyload lazypreload h-100 w-100" style="object-fit:cover;cursor:pointer;" data-sizes="(max-width: 1830px) 100vw, 1830px" data-srcset="
+                    {{ block.settings.pc_image_2_1 | img_url: 'master' }}"
+                      src="{{ block.settings.pc_image_2_1 | img_url: 'master' }}" {% if block.settings.image_alt
+                      %}alt="{{ block.settings.image_alt }}"{% endif %}>
+                  </picture>
+                </figure>
+              </div>
+            </div>
+            
+            <div class="col-12 col-md-6 card-col-md-6 card-up-down-margin">
+              <div class="carefully-chosen-image">
+                {% comment %} <div class="carefully-chosen-section">{% endcomment %}
+                <div class="position-absolute width-responsive h-100 w-100 pl-6 py-6 space-responsive" style="z-index: 1;">
+                  <div class="width-responsive">
+                    <h2 class="display-5 pt-2 pt-sm-4 font-bold">{{ block.settings.title_2_2 }}</h2>
+                    <p class="display-7 line-height-1 pt-sm-1">{{ block.settings.desp_2_2 }}</p>
+                    {% if block.settings.link_2_2 %}
+                    <div class="d-flex align-items-center mt-4 space-responsive">
+                      <div class="icon-link-left  mr-2" style="margin-bottom: 2px;"></div>
+                      <a class="display-7 text-primary stretched-link" href="{{ block.settings.link_2_2 }}">{{ 'general.index.learn_more' | t }}</a>
+                    </div>
+                    {% endif %}
+                  </div>
+                </div>
+                <figure class="mb-0 embed-responsive add-two-items-cs" style="border-radius: 10px;">
+                  <picture class="embed-responsive-item">
+                    <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 100vw, 750px" data-srcset="
+                      {{ block.settings.mb_image_2_2 | img_url: 'master' }}">
+                    <img class="carefully-chosen-product img-fluid lazyload lazypreload h-100 w-100" style="object-fit:cover;cursor:pointer;" data-sizes="(max-width: 1830px) 100vw, 1830px" data-srcset="
+                    {{ block.settings.pc_image_2_2 | img_url: 'master' }} "
+                      src="{{ block.settings.pc_image_2_2 | img_url: 'master' }}" {% if block.settings.image_alt
+                      %}alt="{{ block.settings.image_alt }}"{% endif %}>
+                  </picture>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+</section>
+

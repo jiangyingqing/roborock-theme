@@ -1,0 +1,843 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'garfield_main.css' | asset_url }}">
+
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'MotionPath3.11.5.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script  src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+
+  <div class="garfield_product-container">
+    <section data-section="1" class="garfield_section garfield_section-first">
+      <div class="garfield_section-first-main">
+        <div class="garfield_section-first-left">
+          <div class="garfield_first-left-logo-box">
+            <div class="garfield_first-left-logo garfield_first_left-logo-1">
+              <img class="garfield_first-left-logo-img" src="{{ section.settings.garfield_first_logo1 | img_url: 'master'  }}"
+                alt="This is a image">
+            </div>
+            <div class="garfield_first-left-logo-line"></div>
+            <div class="garfield_first-left-logo garfield_first_left-logo-2">
+              <img class="garfield_first-left-logo-img" src="{{ section.settings.garfield_first_logo2  | img_url: 'master' }}"
+                alt="This is a image">
+            </div>
+          </div>
+          <div class="garfield_first-left-title">{{ section.settings.garfield_first_title }}</div>
+          <div class="garfield_first-left-img-box garfield_EQ-MOB">
+            <img class="garfield_first-left-img" src="{{ section.settings.garfield_first_main_img_mob  | img_url: 'master' }}"
+              alt="This is a image">
+            <div class="garfield_first-left-main-btn-box">
+
+              <div class="garfield_first-left-main-btn garfield_first_leftmain-btn-1">
+                {% if section.settings.showFirstBtn1 %}
+                <div class="garfield_first-left-main-btn-name">{{ section.settings.garfield_first_btn_name1 }}</div>
+                <a href="{{ section.settings.garfield_first_btn_jumpUrl1 }}" class="garfield_first-left-main-btn-main"
+                  role="button">{{ section.settings.garfield_first_btn_text1 }}</a>
+                {% endif %}
+              </div>
+
+
+
+              <div class="garfield_first-left-main-btn garfield_first_left-main-btn-2">
+                {% if section.settings.showFirstBtn2 %}
+                <div class="garfield_first-left-main-btn-name">{{ section.settings.garfield_first_btn_name2 }}</div>
+                <a href="{{ section.settings.garfield_first_btn_jumpUrl2 }}" class="garfield_first-left-main-btn-main"
+                  role="button">{{ section.settings.garfield_first_btn_text2 }}</a>
+                {% endif %}
+              </div>
+
+            </div>
+          </div>
+          <div class="garfield_first-left-des garfield_first_left-des-1">{{ section.settings.garfield_first_des1 }}</div>
+
+          <div class="garfield_first-left-des garfield_first_left-des-2">{{ section.settings.garfield_first_des2 }}
+          </div>
+
+          <!-- pc展示的周边礼物 -->
+          <div class="garfield_first-left-periphery-box garfield_EQ-PC">
+            {% if section.settings.showFirstImg1 %}
+            <div class="garfield_periphery-item garfield_periphery-item-1">
+              <div class="garfield_periphery-item-img-box">
+                <img class="garfield_periphery-item-img" src="{{ section.settings.garfield_first_img1_pc  | img_url: 'master' }}"
+                  alt="This is a image">
+              </div>
+              <div class="garfield_periphery-item-name">
+                {{ section.settings.garfield_first_imgName1 }}
+              </div>
+            </div>
+            {% endif %}
+
+
+            {% if section.settings.showFirstImg2 %}
+            <div class="garfield_periphery-item garfield_periphery-item-2">
+              <div class="garfield_periphery-item-img-box">
+                <img class="garfield_periphery-item-img" src="{{ section.settings.garfield_first_img2_pc  | img_url: 'master' }}"
+                  alt="This is a image">
+              </div>
+              <div class="garfield_periphery-item-name">
+                {{ section.settings.garfield_first_imgName2 }}
+              </div>
+            </div>
+            {% endif %}
+
+          </div>
+
+        </div>
+        <div class="garfield_section-first-right garfield_EQ-PC">
+          <img class="garfield_right-main-img-pc" src="{{ section.settings.garfield_first_main_img_pc  | img_url: 'master' }}"
+            alt="This is a image">
+          <div class="garfield_right-main-btn-box">
+
+            <div class="garfield_right-main-btn garfield_right-main-btn-1">
+              {% if section.settings.showFirstBtn1 %}
+              <div class="garfield_right-main-btn-name">
+                {{ section.settings.garfield_first_btn_name1 }}
+              </div>
+              <a href="{{ section.settings.garfield_first_btn_jumpUrl1 }}" class="garfield_right-main-btn-main" role="button">
+                {{section.settings.garfield_first_btn_text1 }}
+              </a>
+              {% endif %}
+            </div>
+
+
+            <div class="garfield_right-main-btn garfield_right-main-btn-2">
+              {% if section.settings.showFirstBtn2 %}
+              <div class="garfield_right-main-btn-name">
+                {{ section.settings.garfield_first_btn_name2 }}
+              </div>
+              <a href="{{ section.settings.garfield_first_btn_jumpUrl2 }}" class="garfield_right-main-btn-main" role="button">
+                {{section.settings.garfield_first_btn_text2 }}
+              </a>
+              {% endif %}
+            </div>
+
+
+          </div>
+        </div>
+        <div class="garfield_mob-periphery-box garfield_EQ-MOB" style="display: none;">
+          <div class="swiper-container" id="swiperPeripheryMob">
+
+            <div class="swiper-pagination"></div>
+            <div class="swiper-wrapper">
+              {% if section.settings.showFirstImg1 %}
+              <div class="swiper-slide">
+                <div class="garfield_slide-main-img-box">
+                  <img class="garfield_slide-main-img" src="{{ section.settings.garfield_first_img1_mob  | img_url: 'master' }}"
+                    alt="This is a image">
+                </div>
+                <div class="garfield_slide-main-name">{{ section.settings.garfield_first_imgName1 }}</div>
+              </div>
+              {% endif %}
+              {% if section.settings.showFirstImg2 %}
+              <div class="swiper-slide">
+                <div class="garfield_slide-main-img-box">
+                  <img class="garfield_slide-main-img" src="{{ section.settings.garfield_first_img2_mob  | img_url: 'master' }}"
+                    alt="This is a image">
+                </div>
+                <div class="garfield_slide-main-name">{{ section.settings.garfield_first_imgName2 }}</div>
+              </div>
+              {% endif %}
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+    <section data-section="2" class="garfield_section garfield_section-second">
+      <div class="garfield_section-second-main-box">
+        <div class="garfield_section-second-main">
+          <div class="garfield_main-video">
+            <video class="garfield_video-con" poster="{{ section.settings.garfield_second_img  | img_url: 'master' }}" autoplay
+              muted loop webkit-playsinline="true" playsinline="true">
+              <source src="{{ section.settings.garfield_second_videoUrl  }}" type="video/mp4" />
+            </video>
+            {% if section.settings.garfield_second_youtubeVideoId %}
+            <div class="garfield_video-play">
+              <div class="garfield_video-play-svg"><svg width="80" height="80" viewBox="0 0 80 80" fill="none"
+                  xmlns="http:www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="76" height="76" rx="38" stroke="#F99C24" stroke-width="4" />
+                  <path
+                    d="M50.5 37.4019C52.5 38.5566 52.5 41.4434 50.5 42.5981L37 50.3923C35 51.547 32.5 50.1036 32.5 47.7942L32.5 32.2058C32.5 29.8964 35 28.453 37 29.6077L50.5 37.4019Z"
+                    fill="#F99C24" />
+                </svg>
+              </div>
+              <div class="garfield_video-play-text">
+                {{ section.settings.garfield_second_videoText }}
+              </div>
+
+            </div>
+            <div class="garfield_main-video-bg"></div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="3" class="garfield_section garfield_section-third" style="display: none;">
+      <div class="garfield_section-third-main">
+        <div class="garfield_third-main-left">
+          <div class="garfield_main-left-title"></div>
+          <div class="garfield_main-left-des">
+          </div>
+        </div>
+        <div class="garfield_third-main-right">
+          <div class="garfield_third-main-iframe-box">
+            <iframe src="" width="100%" height="100%">
+            </iframe>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+    <section data-section="4" class="garfield_section garfield_section-fourth">
+      <div class="garfield_section-fourth-main">
+        <div class="garfield_fourth-main-top">
+          <div class="garfield_main-top-title"> {{ section.settings.garfield_fourth_title }}</div>
+        </div>
+        <div class="garfield_fourth-main-bottom">
+          <div class="garfield_fourth-main-bot-left">
+            <img class="garfield_bot-left-img garfield_EQ-PC" src="{{ section.settings.garfield_fourth_main_img  | img_url: 'master' }}"
+              alt="This is a image">
+            <img class="garfield_bot-left-img garfield_EQ-MOB" src="{{ section.settings.garfield_fourth_main_img  | img_url: 'master' }}"
+              alt="This is a image">
+          </div>
+          <div class="garfield_fourth-main-bot-right">
+            {% if section.settings.showFourthConTitle %}
+            <div class="garfield_bot-right-title">
+              {{ section.settings.garfield_fourth_con_title }}
+            </div>
+            {% endif %}
+            {% if section.settings.showFourthCon1 %}
+            <div class="garfield_bot-right-item">
+              <div class="garfield_bot-right-item-num-box">
+                <div class="garfield_bot-right-item-num">1</div>
+              </div>
+              <div class="garfield_bot-right-item-con-box">
+                <div class="garfield_bot-right-item-con">
+                  {{ section.settings.garfield_fourth_con1 }}
+                </div>
+              </div>
+            </div>
+            {% endif %}
+            {% if section.settings.showFourthCon2 %}
+            <div class="garfield_bot-right-item">
+              <div class="garfield_bot-right-item-num-box">
+                <div class="garfield_bot-right-item-num">2</div>
+              </div>
+              <div class="garfield_bot-right-item-con-box">
+
+                <div class="garfield_bot-right-item-con">
+                  {{ section.settings.garfield_fourth_con2 }}
+                </div>
+              </div>
+            </div>
+            {% endif %}
+            {% if section.settings.showFourthCon3 %}
+            <div class="garfield_bot-right-item">
+              <div class="garfield_bot-right-item-num-box">
+                <div class="garfield_bot-right-item-num">3</div>
+              </div>
+              <div class="garfield_bot-right-item-con-box">
+
+                <div class="garfield_bot-right-item-con">
+                  {{ section.settings.garfield_fourth_con3 }}
+                </div>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    {% if section.settings.showFifth %}
+
+    <section data-section="5" class="garfield_section garfield_section-fifth">
+      <div class="garfield_section-fifth-main">
+        <div class="garfield_section-fifth-top">
+          <div class="garfield_fifth-top-title">{{ section.settings.garfield_fifth_title }}</div>
+
+        </div>
+        <div class="garfield_section-fifth-bottom">
+          <div class="garfield_fifth-bottom-left">
+            <div class="garfield_fifth-bottom-secondary-title">
+              {{ section.settings.garfield_fifth_secondary_title}}
+            </div>
+            <div class="garfield_fifth-bottom-des">
+              {{ section.settings.garfield_fifth_des}}
+            </div>
+            {% if shop.locale == 'en'  or shop.locale == 'en-CA' or shop.locale == 'de' or shop.locale == 'fr' or shop.locale == 'it' %}
+            {% if customer %}
+              <a href="{{ section.settings.garfield_fifth_btn_jumpUrl }}" class="garfield_fifth-bottom-btn" role="button">
+                {{ section.settings.garfield_fifth_btn_text_login }}
+              </a>
+              {% else %}
+              <div class="garfield_fifth-bottom-btn" onclick="goLogin()">
+                {{ section.settings.garfield_fifth_btn_text_noLogin }}
+              </div>
+              {% endif %}
+          {% else %}
+            <a href="{{ section.settings.garfield_fifth_btn_jumpUrl }}" class="garfield_fifth-bottom-btn" role="button">
+              {{ section.settings.garfield_fifth_btn_text_login }}
+            </a>
+          {% endif %}
+          </div>
+          <div  class="garfield_fifth-bottom-right">
+            <div class="garfield_fifth-bottom-img-box">
+              <img class="garfield_fifth-bottom-img garfield_EQ-PC" src="{{ section.settings.garfield_fifth_img_pc  | img_url: 'master' }}"
+                alt="This is a image">
+              <img class="garfield_fifth-bottom-img garfield_EQ-MOB"
+                src="{{ section.settings.garfield_fifth_img_mob  | img_url: 'master' }}" alt="This is a image">
+                <div class="garfield_fifth-bottom-img-shadow"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    {% endif %}
+    {% if section.settings.showSixth %}
+    <section data-section="6" class="garfield_section garfield_section-sixth">
+      <div class="garfield_section-sixth-main">
+        <div class="garfield_sixth-main-top">
+          <div class="garfield_sixth-main-title">
+            {{ section.settings.garfield_sixth_title }}
+          </div>
+        </div>
+
+        <div class="garfield_sixth-main-con">
+          <div class="garfield_main-con-left">
+            {% if section.settings.showSixthCon1 %}
+            <div class="garfield_main-con-left-item">
+              <div class="garfield_main-con-left-item-num">
+                1
+              </div>
+              <div class="garfield_main-con-left-item-text">
+                {{ section.settings.garfield_sixth_con1 }}
+              </div>
+            </div>
+            {% endif %}
+            {% if section.settings.showSixthCon2 %}
+            <div class="garfield_main-con-left-item">
+              <div class="garfield_main-con-left-item-num">
+                2
+              </div>
+              <div class="garfield_main-con-left-item-text">
+                {{ section.settings.garfield_sixth_con2 }}
+              </div>
+            </div>
+            {% endif %}
+            {% if section.settings.showSixthCon3 %}
+            <div class="garfield_main-con-left-item">
+              <div class="garfield_main-con-left-item-num">
+                3
+              </div>
+              <div class="garfield_main-con-left-item-text">
+                {{ section.settings.garfield_sixth_con3 }}
+              </div>
+            </div>
+            {% endif %}
+          </div>
+          <div class="garfield_main-con-right">
+            <img class="garfield_main-con-right-img" src="{{ section.settings.garfield_sixth_img  | img_url: 'master' }}"
+              alt="This is a image">
+              <div class="garfield_main-con-right-shadow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+
+
+
+    <section data-section="7" class="garfield_section garfield_section-seventh">
+      <div class="garfield_section-seventh-main">
+        <!-- form元素要保留 -->
+        <section class="garfield_seventh-main-box">
+          {% form 'customer' %}
+          <!-- {{ form.errors | default_errors }} -->
+          <div class="garfield_seventh-main-con">
+            <div class="garfield_seventh-main-left">
+              <h2 class="garfield_seventh-main-title"> {{ section.settings.garfield_seventh_title }}</h2>
+              <p class="garfield_seventh-main-desc">{{ section.settings.garfield_seventh_label }}</p>
+            </div>
+            <div class="garfield_seventh-main-right">
+
+              <div class="garfield_main-right">
+                <div class="garfield_main-right-img-box">
+                  <img src="{{ section.settings.garfield_seventh_main_img  | img_url: 'master' }}"
+                    alt="This is a image">
+                </div>
+                <input type="hidden" name="contact[tags]" value="roborock-thegarfieldmovie">
+                <div class="garfield_email-input-box">
+                  <input class="garfield_email-input" style="outline: none;" type="email" required
+                    value="{% if customer %}{{ customer.email }}{% endif %}"
+                    placeholder="{{ section.settings.garfield_seventh_email }}" name="contact[email]" id="EmailP"
+                    autocorrect="off" autocapitalize="off">
+                  <span class="garfield_email-primary">
+                    {% if form.posted_successfully? %}
+                    <div>
+                      <span>
+                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http:www.w3.org/2000/svg">
+                          <rect width="56" height="56" rx="28" fill="#F99C24" />
+                          <path d="M39 21.2505L25.3752 34.8752L17.5 27" stroke="white" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </div>
+                    {% else %}
+                    <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                      <span class="garfield_Subscription">
+                        <svg class="garfield_Subscription" width="56" height="56" viewBox="0 0 56 56" fill="none"
+                          xmlns="http:www.w3.org/2000/svg">
+                          <rect width="56" height="56" rx="28" fill="#F99C24" />
+                          <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M28.8143 18.1898C29.4001 17.604 30.3499 17.604 30.9357 18.1898L39.0607 26.3148C39.6464 26.9006 39.6464 27.8504 39.0607 28.4361L30.9357 36.5611C30.3499 37.1469 29.4001 37.1469 28.8143 36.5611C28.2286 35.9754 28.2286 35.0256 28.8143 34.4398L34.3787 28.8755H18C17.1716 28.8755 16.5 28.2039 16.5 27.3755C16.5 26.5471 17.1716 25.8755 18 25.8755H34.3787L28.8143 20.3111C28.2286 19.7254 28.2286 18.7756 28.8143 18.1898Z"
+                            fill="white" />
+                        </svg>
+                      </span>
+
+                      <span class="garfield_newsletter__submit-text--small">
+                        <span class="garfield_icon garfield_icon-arrow-right" aria-hidden="true"></span>
+                      </span>
+                    </button>
+                    {% endif %}
+                  </span>
+                </div>
+
+                <div class="garfield_agreement">
+                  <div class="garfield_agreement-item">
+                    <a href="/pages/privacy-policy">{{ section.settings.garfield_seventh_privacy }}
+                      <div class="garfield_line"></div>
+                    </a>
+
+                  </div>
+                  <div class="garfield_agreement-item">
+                    <a href="/pages/user-agreement">{{ section.settings.garfield_seventh_user }}
+                      <div class="garfield_line"></div>
+                    </a>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          {% endform %}
+
+        </section>
+        <div class="garfield_seventh-main-tip">{{ section.settings.garfield_seventh_tip }}</div>
+
+      </div>
+    </section>
+  </div>
+  {% if section.settings.garfield_second_youtubeVideoId %}
+  <div class="garfield_full_screen_video">
+    <button type="button" class="garfield_video-close garfield_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="garfield_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="garfield_full_video" role="document">
+      <div class="garfield_modal-body">
+        <div class="garfield_embed-responsive garfield_embed-responsive-16by9">
+          <iframe class="garfield_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.garfield_second_youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% endif %}
+  <script type="text/javascript">
+    //  检查状态
+  function goLogin(){
+    //  未登录状态下
+    var url = `${window.location.href}`
+    // window.location.replace("https://test-cnaccount.roborock.com/login/entry?service=" + url)   //测试环境
+     // window.location.replace("https://usaccount.roborock.com/login/entry?service=" + url)   //线上环境
+  }
+  </script>
+
+
+
+<script defer src="{{ 'garfield_main.js' | asset_url }}"></script>
+
+
+{% schema %}
+  {
+  "name": "active-Garfield",
+  "settings": [
+  {
+  "type": "image_picker",
+  "id": "garfield_first_logo1",
+  "label": "garfield first logo1"
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_first_logo2",
+  "label": "garfield first logo2"
+  },
+  {
+  "type": "text",
+  "id": "garfield_first_title",
+  "label": "garfield first title1",
+  "default": "Cleaning is like an adventure. "
+  },
+  {
+  "type": "text",
+  "id": "garfield_first_des1",
+  "label": "garfield first des1",
+  "default": "It's full of twists and turns, challenges abound, and one can easily find themselves in uncharted territory, never knowing what might lurk in the nooks and crannies. Yet, no one can resist the clean environment that follows, not even the inherently lazy Garfield. The only solution is to use fully automated cleaning tools (vacuum cleaners) to completely rid oneself of the tedious cleaning tasks. "
+  },
+  {
+  "type": "text",
+  "id": "garfield_first_des2",
+  "label": "garfield first des2",
+  "default": "Roborock is here to support the real fun of cleaning everywhere! Embark on an indoor cleaning adventure with Garfield and his friends! <br />Super Prizes for Roborock X Garfield"
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_first_img1_pc",
+  "label": "garfield first img1 pc"
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_first_img1_mob",
+  "label": "garfield first img1 mob"
+  },
+  {
+  "type": "text",
+  "id": "garfield_first_imgName1",
+  "label": "garfield first imgName1",
+  "default": "Tickets for premiere or advanced screening activities"
+  },
+  {
+  "type": "checkbox",
+  "id": "showFirstImg1",
+  "label": "showFirstImg1",
+  "default": true
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_first_img2_pc",
+  "label": "garfield first img2 pc"
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_first_img2_mob",
+  "label": "garfield first img2 mob"
+  },
+  {
+  "type": "text",
+  "id": "garfield_first_imgName2",
+  "label": "garfield first imgName2",
+  "default": "Super Prizes for Roborock X Garfield"
+  },
+  {
+  "type": "checkbox",
+  "id": "showFirstImg2",
+  "label": "showFirstImg2",
+  "default": true
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_first_main_img_pc",
+  "label": "garfield first main img pc"
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_first_main_img_mob",
+  "label": "garfield first main img mob"
+  },
+  {
+  "type": "text",
+  "id": "garfield_first_btn_name1",
+  "label": "garfield first btn name1",
+  "default": "S8 MaxV Ultra"
+  },
+  {
+  "type": "text",
+  "id": "garfield_first_btn_text1",
+  "label": "garfield first btn text1",
+  "default": "Подробнее"
+  },
+  {
+  "type": "url",
+  "id": "garfield_first_btn_jumpUrl1",
+  "label": "garfield first btn jumpUrl1"
+  },
+  {
+  "type": "checkbox",
+  "id": "showFirstBtn1",
+  "label": "showFirstBtn1",
+  "default": false
+  },
+  {
+  "type": "text",
+  "id": "garfield_first_btn_name2",
+  "label": "garfield first btn name2",
+  "default": "Flexi Pro"
+  },
+  {
+  "type": "text",
+  "id": "garfield_first_btn_text2",
+  "label": "garfield first btn text2",
+  "default": "Подробнее"
+  },
+  {
+  "type": "url",
+  "id": "garfield_first_btn_jumpUrl2",
+  "label": "garfield first btn jumpUrl2"
+  },
+  {
+  "type": "checkbox",
+  "id": "showFirstBtn2",
+  "label": "showFirstBtn2",
+  "default": false
+  },
+
+  {
+  "type": "text",
+  "id": "garfield_second_videoText",
+  "label": "garfield second videoText",
+  "default": "Video"
+  },
+  {
+  "type": "url",
+  "id": "garfield_second_videoUrl",
+  "label": "garfield second videoUrl"
+  },
+  {
+  "type": "text",
+  "id": "garfield_second_youtubeVideoId",
+  "label": "garfield second youtubeVideoId"
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_second_img",
+  "label": "garfield second img"
+  },
+
+  {
+  "type": "text",
+  "id": "garfield_fourth_title",
+  "label": "garfield fourth title",
+  "default": "Win Supper Prizes for <br />Roborock X TheGarfield"
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_fourth_main_img",
+  "label": "garfield fourth main img"
+  },
+  {
+  "type": "checkbox",
+  "id": "showFourthConTitle",
+  "label": "showFourthConTitle",
+  "default": true
+  },
+  {
+  "type": "text",
+  "id": "garfield_fourth_con_title",
+  "label": "garfield fourth con title",
+  "default": "100 luckiers will win advance screening tickets and a gift package!"
+  },
+  {
+  "type": "checkbox",
+  "id": "showFourthCon1",
+  "label": "showFourthCon1",
+  "default": true
+  },
+  {
+  "type": "text",
+  "id": "garfield_fourth_con1",
+  "label": "garfield fourth con1",
+  "default": "Follow @Roborock;"
+  },
+  {
+  "type": "checkbox",
+  "id": "showFourthCon2",
+  "label": "showFourthCon2",
+  "default": true
+  },
+  {
+  "type": "text",
+  "id": "garfield_fourth_con2",
+  "label": "garfield fourth con2",
+  "default": "Participate into any social campaigns of Roborock X TheGarfieldMovie from May 1 to May 30 "
+  },
+  {
+  "type": "checkbox",
+  "id": "showFourthCon3",
+  "label": "showFourthCon3",
+  "default": true
+  },
+  {
+  "type": "text",
+  "id": "garfield_fourth_con3",
+  "label": "garfield fourth con3",
+  "default": "Use hashtag <span>>#RoborockXTheGarfieldMovie</span> in your TikTok, Twitter, Facebook, or Instagram ocial post"
+  },
+
+  {
+  "type": "checkbox",
+  "id": "showFifth",
+  "label": "showFifth",
+  "default": true
+  },
+  {
+  "type": "checkbox",
+  "id": "showSixth",
+  "label": "showSixth",
+  "default": true
+  },
+  {
+  "type": "text",
+  "id": "garfield_fifth_title",
+  "label": "garfield fifth title",
+  "default": "The benefits for Roborock Fans!<br />Roborock Points Program (TBD)"
+  },
+  {
+    "type": "text",
+    "id": "garfield_fifth_secondary_title",
+    "label": "garfield fifth secondary title",
+    "default": "Exclusive benefits for Roborock fans!"
+    },
+    {
+      "type": "text",
+      "id": "garfield_fifth_des",
+      "label": "garfield fifth ses",
+      "default": "SOnly 100 points for the entire gift package.<br/>Simply log in to redeem your rewards."
+      },
+  {
+  "type": "image_picker",
+  "id": "garfield_fifth_img_pc",
+  "label": "garfield fifth img pc"
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_fifth_img_mob",
+  "label": "garfield fifth img mob"
+  },
+
+  {
+  "type": "text",
+  "id": "garfield_fifth_btn_text_noLogin",
+  "label": "garfield fifth btn text(noLogin)",
+  "default": "Login to access "
+  },
+  {
+  "type": "text",
+  "id": "garfield_fifth_btn_text_login",
+  "label": "garfield fifth btn text(login)",
+  "default": "Access "
+  },
+  {
+  "type": "url",
+  "id": "garfield_fifth_btn_jumpUrl",
+  "label": "garfield fifth btn jumpUrl"
+  },
+  {
+  "type": "text",
+  "id": "garfield_sixth_title",
+  "label": "garfield sixth title",
+  "default": "We’ll be here to wait for you!"
+  },
+     {
+    "type": "checkbox",
+    "id": "showSixthCon1",
+    "label": "showSixthCon1",
+    "default": true
+    },
+  {
+  "type": "text",
+  "id": "garfield_sixth_con1",
+  "label": "garfield sixth con1",
+  "default": "May 19, TCL Chinese Theater, LA<br />*****************"
+  },
+  {
+    "type": "checkbox",
+    "id": "showSixthCon2",
+    "label": "showSixthCon2",
+    "default": true
+    },
+  {
+  "type": "text",
+  "id": "garfield_sixth_con2",
+  "label": "garfield sixth con2",
+  "default": "May 18, TCL Chinese Theater, LA<br />*****************"
+
+  },
+  {
+    "type": "checkbox",
+    "id": "showSixthCon3",
+    "label": "showSixthCon3",
+    "default": true
+    },
+  {
+  "type": "text",
+  "id": "garfield_sixth_con3",
+  "label": "garfield sixth con3",
+  "default": "May 17, TCL Chinese Theater, LA<br />*****************"
+
+  },
+
+  {
+  "type": "image_picker",
+  "id": "garfield_sixth_img",
+  "label": "garfield sixth img"
+  },
+  {
+  "type": "text",
+  "id": "garfield_seventh_title",
+  "label": "garfield seventh title",
+  "default": "Следите за новостями"
+  },
+  {
+  "type": "text",
+  "id": "garfield_seventh_label",
+  "label": "garfield seventh label",
+  "default": "Subscribe now to get more information about Roborock X Garfield campaign"
+  },
+  {
+  "type": "image_picker",
+  "id": "garfield_seventh_main_img",
+  "label": "garfield seventh main img"
+  },
+  {
+  "type": "text",
+  "id": "garfield_seventh_email",
+  "label": "garfield seventh email",
+  "default": "Адрес электронной почты"
+  },
+  {
+  "type": "text",
+  "id": "garfield_seventh_privacy",
+  "label": "garfield seventh privacy",
+  "default": "Политика конфиденциальности"
+  },
+  {
+  "type": "text",
+  "id": "garfield_seventh_user",
+  "label": "garfield seventh user",
+  "default": "Пользовательское соглашение"
+  },
+  {
+  "type": "text",
+  "id": "garfield_seventh_tip",
+  "label": "garfield seventh tip",
+  "default": "©2024 Columbia TriStar Marketing Group. All Rights Reserved."
+  }
+  ]
+  }
+  {% endschema %}
+
+

@@ -1,0 +1,55 @@
+{%- if section.settings.enable_faq_list -%}
+<section class="pt-5 pt-md-9">
+  <div class="container">
+    <div class="mx-auto mw-product">
+      {%- if section.settings.title != blank -%}
+      <h2 class="mb-4 mb-md-5 text-center">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- assign collapseItems = section.blocks | where: "type", "faq" -%}
+      {%- if collapseItems.size > 0 -%}
+      <div>
+        {% render 'accordion', section %}
+      </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "FAQ"
+    },
+    {
+      "label": "Show FAQ list",
+      "type": "checkbox",
+      "id": "enable_faq_list",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Question"
+        },
+        {
+          "id": "details",
+          "type": "richtext",
+          "label": "Answer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{% if customer %}
+<input type="hidden" id="as-logged-in" name="logged_in">
+{% endif %}
+{% section "app-toast" %}
+ <script>
+   function getQueryString(name) {
+     var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
+     var r = window.location.search.substr(1).match(reg);
+     if (r != null) return unescape(r[2]); return null;
+   }
+   var isFromApp = getQueryString('fromApp');
+   if(isFromApp){
+     document.getElementById('showAppToast').style.display='block';
+   }
+   window.onload = function(){
+   	var cookieBar = document.getElementById('as-cookie-banner');
+    cookieBar && (document.getElementById('showAppToast').style.bottom=cookieBar.offsetHeight + 'px');
+   }
+</script>

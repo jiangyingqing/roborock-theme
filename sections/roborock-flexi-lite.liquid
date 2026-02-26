@@ -1,0 +1,1163 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script><script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'MotionPath3.11.5.min.js' | asset_url }}"></script>
+
+<link href="{{ 'flexi_lite_main.css' | asset_url }}" rel="stylesheet">
+{% render 'recommend-product' %}
+
+<div class="flexi_lite_product-container">
+  <section data-section="1" class="flexi_lite_section flexi_lite_section-first">
+    <div class="flexi_lite_page-height">
+      <div class="flexi_lite_page-stickybox">
+        <div class="flexi_lite_content-block">
+          <img class="flexi_lite_back-img flexi_lite_EQ-PC" src="{{ 'flexi_lite_section1-back.jpg' | file_img_url: 'master' }}" alt="">
+          <img class="flexi_lite_back-img flexi_lite_EQ-MOB" src="{{ 'flexi_lite_section1-back-mb.png' | file_img_url: 'master' }}" alt="">
+          <div class="flexi_lite_white-card flexi_lite_EQ-PC"></div>
+          <canvas id="image-sequence1" class="flexi_lite_EQ-PC"></canvas>
+          <img class="flexi_lite_sofa-img flexi_lite_EQ-PC" src="{{ 'flexi_lite_section1-left.png' | file_img_url: 'master' }}" alt="">
+          <img class="flexi_lite_flexi-img flexi_lite_EQ-MOB" src="{{ 'flexi_lite_section1-img-mb.png' | file_img_url: 'master' }}" alt="">
+          <div class="flexi_lite_text-block">
+            <svg width="444" height="44" viewBox="0 0 444 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="flexi_lite_big-title">
+              <g clip-path="url(#clip00_547_645)">
+                <path
+                  d="M77.7776 38.811C69.7533 38.811 63.2275 32.2097 63.2275 24.0925C63.2275 15.9753 69.7533 9.37402 77.7776 9.37402C85.8019 9.37402 92.3276 15.9753 92.3276 24.0925C92.3276 32.2097 85.8019 38.811 77.7776 38.811ZM77.7776 17.1479C73.9928 17.1479 70.9124 20.2639 70.9124 24.0925C70.9124 27.9211 73.9928 31.0372 77.7776 31.0372C81.5624 31.0372 84.6427 27.9211 84.6427 24.0925C84.6427 20.2639 81.5624 17.1479 77.7776 17.1479Z"
+                  fill="black" />
+                <path d="M70.9124 0H63.2275V38.4223H70.9124V0Z" fill="black" />
+                <path d="M211.923 0H204.238V38.4223H211.923V0Z" fill="black" />
+                <path d="M31.2456 40.6054L22.7602 21.3975L15.9463 24.9799L24.2524 43.9999L31.2456 40.6054Z" fill="black" />
+                <path
+                  d="M46.4358 38.7329C38.4115 38.7329 31.8857 32.1316 31.8857 24.0144C31.8857 15.8972 38.4115 9.2959 46.4358 9.2959C54.4601 9.2959 60.9858 15.8972 60.9858 24.0144C60.9858 32.1316 54.4601 38.7329 46.4358 38.7329ZM46.4358 17.0698C42.651 17.0698 39.5706 20.1858 39.5706 24.0144C39.5706 27.843 42.651 30.959 46.4358 30.959C50.2206 30.959 53.3009 27.843 53.3009 24.0144C53.3009 20.1858 50.2206 17.0698 46.4358 17.0698Z"
+                  fill="black" />
+                <path
+                  d="M109.477 38.7329C101.453 38.7329 94.9272 32.1316 94.9272 24.0144C94.9272 15.8972 101.453 9.2959 109.477 9.2959C117.502 9.2959 124.027 15.8972 124.027 24.0144C124.027 32.1316 117.502 38.7329 109.477 38.7329ZM109.477 17.0698C105.692 17.0698 102.612 20.1858 102.612 24.0144C102.612 27.843 105.692 30.959 109.477 30.959C113.262 30.959 116.342 27.843 116.342 24.0144C116.342 20.1858 113.262 17.0698 109.477 17.0698Z"
+                  fill="black" />
+                <path
+                  d="M157.393 38.7329C149.369 38.7329 142.843 32.1316 142.843 24.0144C142.843 15.8972 149.369 9.2959 157.393 9.2959C165.417 9.2959 171.943 15.8972 171.943 24.0144C171.943 32.1316 165.417 38.7329 157.393 38.7329ZM157.393 17.0698C153.608 17.0698 150.528 20.1858 150.528 24.0144C150.528 27.843 153.608 30.959 157.393 30.959C161.178 30.959 164.258 27.843 164.258 24.0144C164.258 20.1858 161.178 17.0698 157.393 17.0698Z"
+                  fill="black" />
+                <path d="M7.68487 0.239258H0V38.6615H7.68487V0.239258Z" fill="black" />
+                <path d="M134.242 9.56152H126.557V38.6033H134.242V9.56152Z" fill="black" />
+                <path
+                  d="M133.717 24.6233L126.986 20.8789C127.134 20.6003 128.517 18.1062 130.931 15.5085C134.434 11.7381 138.411 9.6392 142.439 9.41895L142.843 17.1798C138.59 17.4066 134.812 22.628 133.717 24.6168V24.6233Z"
+                  fill="black" />
+                <path
+                  d="M17.2013 27.1825H0V0.0517578H17.2013C24.5916 0.0517578 30.6114 6.1348 30.6114 13.6171C30.6114 21.0995 24.598 27.1825 17.2013 27.1825ZM7.68487 19.4086H17.2013C20.3585 19.4086 22.9265 16.8109 22.9265 13.6171C22.9265 10.4234 20.3585 7.82561 17.2013 7.82561H7.68487V19.4022V19.4086Z"
+                  fill="black" />
+                <path
+                  d="M193.704 27.8301C192.474 29.7152 190.367 30.959 187.972 30.959C184.187 30.959 181.107 27.843 181.107 24.0144C181.107 20.1858 184.187 17.0698 187.972 17.0698C190.322 17.0698 192.404 18.2747 193.64 20.1016H201.997C200.3 13.8825 194.658 9.2959 187.972 9.2959C179.948 9.2959 173.422 15.8972 173.422 24.0144C173.422 32.1316 179.948 38.7329 187.972 38.7329C194.69 38.7329 200.357 34.101 202.022 27.8301H193.704Z"
+                  fill="black" />
+                <path d="M206.313 37.9363L230.879 9.2832H221.273L204.565 27.9145L206.313 37.9363Z" fill="black" />
+                <path d="M214.619 18.6504L231.993 38.6616H221.113L212.058 27.1951L214.619 18.6504Z" fill="black" />
+                <path d="M250.251 0H242.566V38.4223H250.251V0Z" fill="#DA162B" />
+                <path d="M278.833 0H271.148V38.4223H278.833V0Z" fill="#DA162B" />
+                <path d="M386.274 30.8359H363.898V38.6098H386.274V30.8359Z" fill="black" />
+                <path d="M370.891 0H363.207V38.4223H370.891V0Z" fill="black" />
+                <path d="M268.58 0H247.037V7.77385H268.58V0Z" fill="#DA162B" />
+                <path d="M265.179 15.3213H243.636V23.0951H265.179V15.3213Z" fill="#DA162B" />
+                <path d="M310.693 20.0498H284.193V27.2212H310.693V20.0498Z" fill="#DA162B" />
+                <path
+                  d="M303.886 27.2279C303.886 27.2279 303.553 22.2915 303.38 21.676C302.547 18.7868 299.909 16.6684 296.783 16.6684C292.999 16.6684 289.918 19.7844 289.918 23.613C289.918 27.4416 292.999 30.5577 296.783 30.5577C298.653 30.5577 300.344 29.7997 301.586 28.5689L309.162 31.3351C306.594 35.5329 302.009 38.3315 296.783 38.3315C288.759 38.3315 282.233 31.7302 282.233 23.613C282.233 15.4958 288.759 8.89453 296.783 8.89453C304.808 8.89453 311.333 15.4958 311.333 23.613C311.333 24.8633 311.18 26.0747 310.885 27.2279H303.886Z"
+                  fill="#DA162B" />
+                <path d="M339.204 38.2993H329.598L310.264 8.54492H319.87L339.204 38.2993Z" fill="#DA162B" />
+                <path d="M310.264 38.2993H319.87L339.204 8.54492H329.598L310.264 38.2993Z" fill="#DA162B" />
+                <path d="M349.54 8.66113H341.855V38.6617H349.54V8.66113Z" fill="#DA162B" />
+                <path d="M349.54 0.563477H341.855V6.70482H349.54V0.563477Z" fill="#DA162B" />
+                <path d="M415.316 8.54492H399.479V16.3188H415.316V8.54492Z" fill="black" />
+                <path d="M395.976 8.66113H388.291V38.6617H395.976V8.66113Z" fill="black" />
+                <path d="M406.754 38.6618C402.508 38.6618 399.069 35.183 399.069 30.888V0.563477H406.754V38.6618Z" fill="black" />
+                <path d="M395.976 0.563477H388.291V6.70482H395.976V0.563477Z" fill="black" />
+                <path d="M443.366 20.5234H416.866V27.6948H443.366V20.5234Z" fill="black" />
+                <path
+                  d="M436.552 27.7005C436.552 27.7005 436.219 22.7641 436.046 22.1487C435.214 19.2594 432.575 17.141 429.45 17.141C425.665 17.141 422.585 20.2571 422.585 24.0857C422.585 27.9143 425.665 31.0303 429.45 31.0303C431.32 31.0303 433.011 30.2724 434.253 29.0415L441.829 31.8077C439.261 36.0056 434.676 38.8042 429.45 38.8042C421.426 38.8042 414.9 32.2029 414.9 24.0857C414.9 15.9685 421.426 9.36719 429.45 9.36719C437.474 9.36719 444 15.9685 444 24.0857C444 25.336 443.846 26.5474 443.552 27.7005H436.552Z"
+                  fill="black" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M407.887 30.7981C408.37 30.6914 408.818 30.3999 409.123 29.9199L415.873 34.2139C414.398 36.5325 412.119 38.055 409.617 38.609C407.117 39.1624 404.399 38.7487 402.081 37.2396L406.445 30.535C406.893 30.8269 407.403 30.9054 407.887 30.7981Z"
+                  fill="#040000" />
+              </g>
+              <defs>
+                <clipPath id="clip00_547_645">
+                  <rect width="444" height="44" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+            <p class="flexi_lite_p-subtitle">Təmizliyə çeviklik verin</p>
+            <div class="flexi_lite_btn-group">
+              <p class="flexi_lite_button flexi_lite_p-button flexi_lite_button-sub" id="product_subscription_b">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="17" viewBox="0 0 22 17" fill="none" class="flexi_lite_icon-sub">
+                  <path d="M19 0.950195H3C1.34315 0.950195 0 2.29334 0 3.9502V13.9502C0 15.607 1.34315 16.9502 3 16.9502H19C20.6569 16.9502 22 15.607 22 13.9502V3.9502C22 2.29334 20.6569 0.950195 19 0.950195Z" fill="#DA162B"/>
+                  <path d="M3 6.9502L10.65 9.8202C10.88 9.9002 11.13 9.9002 11.35 9.8202L19 6.9502" stroke="white" stroke-width="2"/>
+                </svg>
+                Abunə olun</p>
+                {% if section.settings.showTryBtn %}
+                <a class="flexi_lite_button flexi_lite_p-button flexi_lite_button-sub" style="border: 2px solid #000;color:#000" target="_blank" href=" {{ section.settings.tryJumpUrl }}">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9.25 19.3199H17.02C18.16 19.3199 19.09 18.3899 19.09 17.2499V16.9499C19.09 15.8099 18.16 14.8799 17.02 14.8799H9.25" stroke="black" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="square"/>
+                  <path d="M9.66999 16.62C9.66999 17.52 8.94999 18.24 8.04999 18.24C7.14999 18.24 6.45999 17.52 6.45999 16.62C6.45999 15.72 7.17999 15 8.07999 15C8.97999 15 9.66999 15.72 9.66999 16.62Z" fill="white" stroke="black" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="square"/>
+                  <path d="M16.93 21.12H4V19.02C4 18.15 4.69 17.46 5.56 17.46H19.12C19.99 17.46 20.68 18.15 20.68 19.02V21.12H16.93Z" fill="white" stroke="black" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="square"/>
+                  <path d="M7.75 11.4502C7.78 11.4502 11.08 12.6202 11.11 12.6202" stroke="black" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12.2133 11.1714C12.1233 11.1114 12.0033 11.0814 11.8833 11.0214C11.7633 10.9614 11.6433 10.9014 11.4933 10.8414C11.3433 10.7814 11.1933 10.6914 11.0433 10.6014C10.9533 10.5714 10.8933 10.5114 10.8333 10.4514C10.7733 10.3914 10.7133 10.3314 10.6533 10.2414C10.5933 10.1814 10.5633 10.0914 10.5333 10.0014C10.5033 9.91139 10.4733 9.82139 10.4733 9.73139C10.4733 9.64139 10.4433 9.55139 10.4733 9.46139L11.0912 2.3999" stroke="black" stroke-width="0.6" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9.75999 2.35986L9.18999 8.74986C9.18999 8.80986 9.18999 8.89986 9.15999 8.95986C9.15999 9.01986 9.12999 9.07986 9.12999 9.13986C9.09999 9.19986 9.09999 9.25986 9.06999 9.28986C9.03999 9.34986 9.00999 9.37986 8.97999 9.40986C8.94999 9.43986 8.88999 9.46986 8.85999 9.49986C8.79999 9.52986 8.76999 9.55986 8.70999 9.58986C8.58999 9.64986 8.49999 9.67986 8.40999 9.70986C8.31999 9.73986 8.22999 9.79986 8.13999 9.82986C8.04999 9.85986 7.98999 9.88986 7.89999 9.91986" stroke="black" stroke-width="0.6" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11.11 14.9398C11.11 14.9098 11.11 14.9098 11.11 14.8798C11.11 14.8198 11.11 13.7598 11.11 13.6998C11.11 13.6398 11.11 13.5798 11.11 13.5198C11.11 13.4598 11.11 13.3998 11.11 13.3098C11.11 13.2498 11.11 13.1598 11.11 13.0698C11.11 12.9798 11.11 12.9198 11.11 12.8298C11.11 12.7398 11.11 12.6798 11.11 12.6198C11.2 12.6498 11.29 12.6798 11.38 12.7098C11.47 12.7398 11.53 12.7698 11.62 12.7998C11.8 12.8398 12.214 12.9018 12.43 12.8298C12.49 12.7998 12.52 12.7998 12.58 12.7398C12.5881 12.7316 12.5957 12.7235 12.6028 12.7153C12.6828 12.6237 12.7062 12.4977 12.7183 12.3766L12.79 11.6598V11.6298L13.48 3.52976C13.54 2.92976 13.09 2.41976 12.49 2.41976L9.36998 2.29976C8.76998 2.26976 8.25998 2.71976 8.19998 3.31976L7.62998 9.94976V10.0998L7.59998 10.3998V10.4298L7.68998 11.3898L8.45999 15L8.48999 15.12" stroke="black" stroke-width="1.4" stroke-miterlimit="10"/>
+                  </svg>
+                  {{ section.settings.tryBtnText }}
+                </a>
+              {% endif %}
+                {% if section.settings.showPurchase %}
+                <p class="flexi_lite_button flexi_lite_p-button flexi_lite_button-buy" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+                  {{ section.settings.purchaseText }}
+                </p>
+                {% endif %}
+            </div>
+            <div class="flexi_lite_logo-group flexi_lite_EQ-PC" style="padding-top: 35px">
+               <img class="flexi_lite_logo-item-img" style="height: 114px; width: auto;" src="{{ 'flexi_lite_awards1.png' | file_img_url: 'master' }}"  alt="">
+            </div>
+          </div>
+          <div class="flexi_lite_desc-block">
+            <p class="flexi_lite_p-desc">
+              <img class="flexi_lite_logo-item-img flexi_lite_EQ-MOB"  style="display: block; margin: 0 auto; margin-bottom: 20px; height: 88px;  width: auto;" src="{{ 'flexi_lite_awards1.png' | file_img_url: 'master' }}"  alt="">
+              Roborock Flexi Lite ilə tanış olun — bütün təmizlik ehtiyaclarınız üçün maksimum çevik və yüngül həll. Bu tozsoran Roborock-un ev təmizliyi cihazları sahəsində zəngin təcrübəsini əks etdirir. O, həm quru, həm də yaş çirkləri effektiv şəkildə təmizləyir, kənarları keyfiyyətlə yığışdırır və alçaq mebelin altında asanlıqla hərəkət edir. Adaptiv təmizləmə və özünütəmizləmə kimi ağıllı funksiyalar tozsorandan istifadəni rahat və qayğısız edir.</p>
+           <!-- 主视频露出 start -->
+           {% if section.settings.showMainLive %}
+           <div class="flexi_lite_video-block flexi_lite_EQ-PC flexi_lite_videoBtn">
+             <video class="flexi_lite_video" autoplay muted loop webkit-playsinline="true" playsinline="true">
+               <source src="{{ 'flexi_lite_section1-video.mp4' | file_url }}" />
+             </video>
+             <div class="flexi_lite_play-block">
+               <img class="flexi_lite_play" src="{{ 'flexi_lite_play.png' | file_img_url: 'master' }}" alt="">
+             </div>
+           </div>
+           {% endif %}
+           <!-- 主视频露出 end -->
+          </div>
+          <div class="flexi_lite_highlight-block flexi_lite_EQ-PC">
+            <p class="flexi_lite_p-highlight flexi_lite_p1">Bir keçiddə <span class="flexi_lite_red">yaş və quru</span> çirkləri asanlıqla aradan qaldırır</p>
+            <p class="flexi_lite_p-highlight flexi_lite_p2"><span class="flexi_lite_red">Kənarların təmizlənməsi</span>: heç bir künc diqqətdən kənarda qalmayacaq</p>
+            <p class="flexi_lite_p-highlight flexi_lite_p3"><span class="flexi_lite_red">FlatReach® texnologiyası</span>: hətta alçaq mebelin altında belə hər küncə çatır</p>
+            <p class="flexi_lite_p-highlight flexi_lite_p4">Özünütəmizləmə və qurutma funksiyalı rulon: rulon həmişə təmiz və baxımlıdır</p>
+            <p class="flexi_lite_p-highlight flexi_lite_p5"><span class="flexi_lite_red">DirTect®</span>: təmizlik və özünütəmizləmə rejimlərinin effektivliyini avtomatik uyğunlaşdırır</p>
+            <p class="flexi_lite_p-highlight flexi_lite_p6">Maksimum rahat təmizlik üçün <span class="flexi_lite_red">LED ekran</span> və <span class="flexi_lite_red">səsli bildirişlər</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 主视频露出 start -->
+    {% if section.settings.showMainLive %}
+    <div class="flexi_lite_video-mobile flexi_lite_EQ-MOB-FL flexi_lite_videoBtn">
+      <div class="flexi_lite_video-block">
+        <video class="flexi_lite_video" autoplay muted loop webkit-playsinline="true" playsinline="true">
+          <source src="{{ 'flexi_lite_section1-video.mp4' | file_url }}" />
+        </video>
+        <div class="flexi_lite_play-block">
+          <img class="flexi_lite_play" src="{{ 'flexi_lite_play.png' | file_img_url: 'master' }}" alt="">
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    <!-- 主视频露出 end -->
+    <div class="flexi_lite_sofa-block flexi_lite_EQ-MOB">
+      <img class="flexi_lite_img flexi_lite_left" src="{{ 'flexi_lite_section1-left-mb.png' | file_img_url: 'master' }}" alt="">
+      <img class="flexi_lite_img flexi_lite_right" src="{{ 'flexi_lite_section1-right-mb.png' | file_img_url: 'master' }}" alt="">
+    </div>
+    <div class="flexi_lite_highlight-block flexi_lite_EQ-MOB">
+      <p class="flexi_lite_p-highlight">Bir keçiddə <span class="flexi_lite_red">yaş və quru</span> çirkləri asanlıqla aradan qaldırır</p>
+      <p class="flexi_lite_p-highlight"><span class="flexi_lite_red">Kənarların təmizlənməsi</span>: heç bir künc diqqətdən kənarda qalmayacaq</p>
+      <p class="flexi_lite_p-highlight"><span class="flexi_lite_red">FlatReach® texnologiyası</span>: hətta alçaq mebelin altında belə hər küncə çatır</p>
+      <p class="flexi_lite_p-highlight">Özünütəmizləmə və qurutma funksiyalı rulon: rulon həmişə təmiz və baxımlıdır</p>
+      <p class="flexi_lite_p-highlight"><span class="flexi_lite_red">DirTect®</span>: təmizlik və özünütəmizləmə rejimlərinin effektivliyini avtomatik uyğunlaşdırır</p>
+      <p class="flexi_lite_p-highlight">Maksimum rahat təmizlik üçün <span class="flexi_lite_red">LED ekran</span> və <span class="flexi_lite_red">səsli bildirişlər</span></p>
+    </div>
+  </section>
+  <section data-section="3" class="flexi_lite_section flexi_lite_section-third">
+    <div class="flexi_lite_page-stickybox">
+      <div class="flexi_lite_content-block">
+        <div class="flexi_lite_img-back">
+          <img class="flexi_lite_section3-img flexi_lite_img4" src="{{ 'flexi_lite_section3-4.png' | file_img_url: 'master' }}" alt="">
+          <img class="flexi_lite_section3-img flexi_lite_img3" src="{{ 'flexi_lite_section3-3.png' | file_img_url: 'master' }}" alt="">
+          <img class="flexi_lite_section3-img flexi_lite_img2" src="{{ 'flexi_lite_section3-2.png' | file_img_url: 'master' }}" alt="">
+          <img class="flexi_lite_section3-img flexi_lite_img1" src="{{ 'flexi_lite_section3-1.png' | file_img_url: 'master' }}" alt="">
+
+          <div class="flexi_lite_white-line"></div>
+          <p class="flexi_lite_line-text flexi_lite_p-subtitle flexi_lite_bold flexi_lite_center">Quru və yaş çirklərin bir hərəkətlə aradan qaldırılması</p>
+        </div>
+        <p class="flexi_lite_p-desc flexi_lite_center">Təmizlik elə səmərəli olmalıdır ki, dəyərli vaxtınızı daha vacib işlərə sərf edə biləsiniz. Mətbəxdəki dağınıqlıqdan uşaqların “sürpriz”lərinə qədər — Roborock Flexi Lite bunların hamısını bir keçiddə həll edir. 17 000 Pa<sup>1</sup> sorulma gücü evinizdə yüksək təmizlik və qayda standartlarına şübhəsiz uyğun gələcək.</p>
+      </div>
+      <div class="flexi_lite_title-block">
+        <p class="flexi_lite_title flexi_lite_bold flexi_lite_center">Təmizliyi sevirsiniz, amma təmizləməyi sevmirsiniz?</p>
+      </div>
+    </div>
+  </section>
+  <section data-section="4" class="flexi_lite_section flexi_lite_section-forth">
+    <div class="flexi_lite_page-stickybox">
+      <div class="flexi_lite_content-block">
+        <div class="flexi_lite_left-block">
+          <img class="flexi_lite_litter" src="{{ 'flexi_lite_section4-litter.png' | file_img_url: 'master' }}" alt="">
+          <img class="flexi_lite_dashboard" src="{{ 'flexi_lite_section4-dashboard.png' | file_img_url: 'master' }}" alt="">
+          <svg class="flexi_lite_line flexi_lite_line1" width="243" height="117" viewBox="0 0 243 117" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M238.724 116.689C236.489 116.689 234.626 114.972 234.455 112.712C234.025 107.791 233.337 103.099 232.363 98.5214C231.733 95.5174 230.959 92.4847 230.042 89.5092C229.154 86.5337 228.123 83.5869 226.977 80.7259C225.831 77.8362 224.57 74.9752 223.166 72.1714C221.791 69.3962 220.272 66.621 218.639 63.9317C215.402 58.5815 211.677 53.4317 207.58 48.6824C205.517 46.3078 203.368 43.9903 201.134 41.7873C199.271 39.9849 197.38 38.2111 195.432 36.5517C194.229 35.5217 192.997 34.5203 191.765 33.519C191.077 32.9754 190.39 32.4604 189.702 31.9454C189.072 31.4877 188.441 31.0013 187.782 30.5435C187.152 30.0858 186.493 29.628 185.834 29.1702C181.565 26.252 177.067 23.5912 172.483 21.2738C167.813 18.9278 162.942 16.925 158.014 15.2657C153 13.5776 147.843 12.233 142.629 11.2888C137.3 10.3161 131.856 9.71527 126.412 9.48639C123.633 9.37195 120.854 9.37195 118.075 9.48639C115.353 9.57222 112.574 9.77249 109.852 10.0586C104.494 10.6308 99.1653 11.5749 94.0081 12.891C88.9369 14.1785 83.8944 15.8379 79.0237 17.8406C74.2104 19.8147 69.5116 22.1321 65.0421 24.7643C62.8073 26.0803 60.6012 27.4536 58.4811 28.9127L56.0744 30.6007C55.2435 31.2016 54.384 31.831 53.5245 32.489C52.1492 33.5476 50.8026 34.6348 49.4561 35.722C46.9348 37.8391 44.4995 40.0707 42.1501 42.3882C39.1131 45.4208 36.2194 48.6538 33.5548 52.0012C30.8903 55.3486 28.3977 58.8676 26.1343 62.5011C23.8708 66.106 21.808 69.8826 19.9743 73.7164C18.1693 77.5215 16.5362 81.4697 15.161 85.4752C13.7857 89.452 12.6397 93.5719 11.7229 97.6631C10.8634 101.497 10.233 105.416 9.77463 109.307C9.66003 110.337 9.54542 111.396 9.45947 112.426C9.25891 114.801 7.19605 116.546 4.81803 116.346C2.44001 116.145 0.69231 114.085 0.892866 111.711C0.978818 110.595 1.09342 109.479 1.20803 108.363C1.66644 104.158 2.38271 99.9519 3.29954 95.8321C4.27367 91.3975 5.50565 86.9915 6.9955 82.7C8.48534 78.3798 10.233 74.1169 12.1813 70.0256C14.1582 65.8772 16.393 61.8145 18.7996 57.9521C21.235 54.0611 23.9281 50.256 26.7932 46.6511C29.6583 43.0462 32.7813 39.5557 36.0475 36.3228C38.5687 33.8051 41.2046 31.4018 43.8978 29.1416C45.3303 27.94 46.7915 26.7956 48.2527 25.6512C49.1695 24.9359 50.0864 24.2493 51.0318 23.5912L53.5818 21.8174C55.8738 20.2438 58.2519 18.7561 60.6585 17.3542C65.4719 14.5504 70.5144 12.0327 75.7002 9.91554C80.9433 7.76977 86.3583 5.96733 91.8307 4.59404C97.3889 3.19214 103.119 2.16217 108.878 1.53274C111.8 1.21803 114.78 1.01776 117.702 0.931927C120.682 0.817486 123.662 0.846096 126.67 0.931927C132.515 1.16081 138.36 1.81884 144.09 2.84881C149.705 3.87878 155.264 5.3379 160.65 7.14035C165.95 8.91418 171.193 11.1172 176.236 13.6349C181.193 16.124 186.035 18.985 190.619 22.1321C191.335 22.6185 192.023 23.1049 192.71 23.5912C193.398 24.0776 194.086 24.5926 194.745 25.079C195.489 25.6512 196.234 26.2234 196.979 26.7956C198.326 27.8542 199.644 28.9413 200.933 30.0285C203.025 31.831 205.087 33.7193 207.064 35.6647C209.471 38.0394 211.82 40.5285 214.027 43.1034C218.439 48.2246 222.421 53.7464 225.917 59.5257C227.664 62.4153 229.297 65.3908 230.787 68.3949C232.277 71.3989 233.652 74.4888 234.884 77.5787C236.088 80.64 237.205 83.8444 238.179 87.0487C239.153 90.2531 239.984 93.5146 240.672 96.7476C241.703 101.669 242.448 106.704 242.878 111.768V112.083C243.078 114.457 241.302 116.517 238.953 116.689C238.838 116.689 238.724 116.689 238.638 116.689H238.724Z"
+              fill="url(#paint0_linear_3_159)" />
+            <defs>
+              <linearGradient id="paint0_linear_3_159" x1="1.00747" y1="58.7818" x2="243.021" y2="58.7818"
+                gradientUnits="userSpaceOnUse">
+                <stop stop-color="#172A88" />
+                <stop offset="0.07" stop-color="#1B2A85" />
+                <stop offset="0.16" stop-color="#292A7E" />
+                <stop offset="0.25" stop-color="#402B73" />
+                <stop offset="0.34" stop-color="#612B63" />
+                <stop offset="0.43" stop-color="#8A2C4F" />
+                <stop offset="0.53" stop-color="#BC2D36" />
+                <stop offset="0.6" stop-color="#E72F22" />
+                <stop offset="0.65" stop-color="#BC2D36" />
+                <stop offset="0.71" stop-color="#8A2C4F" />
+                <stop offset="0.78" stop-color="#612B63" />
+                <stop offset="0.84" stop-color="#402B73" />
+                <stop offset="0.9" stop-color="#292A7E" />
+                <stop offset="0.95" stop-color="#1B2A85" />
+                <stop offset="1" stop-color="#172A88" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg class="flexi_lite_line flexi_lite_line2" width="243" height="117" viewBox="0 0 243 117" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M238.724 116.689C236.489 116.689 234.626 114.972 234.455 112.712C234.025 107.791 233.337 103.099 232.363 98.5214C231.733 95.5174 230.959 92.4847 230.042 89.5092C229.154 86.5337 228.123 83.5869 226.977 80.7259C225.831 77.8362 224.57 74.9752 223.166 72.1714C221.791 69.3962 220.272 66.621 218.639 63.9317C215.402 58.5815 211.677 53.4317 207.58 48.6824C205.517 46.3078 203.368 43.9903 201.134 41.7873C199.271 39.9849 197.38 38.2111 195.432 36.5517C194.229 35.5217 192.997 34.5203 191.765 33.519C191.077 32.9754 190.39 32.4604 189.702 31.9454C189.072 31.4877 188.441 31.0013 187.782 30.5435C187.152 30.0858 186.493 29.628 185.834 29.1702C181.565 26.252 177.067 23.5912 172.483 21.2738C167.813 18.9278 162.942 16.925 158.014 15.2657C153 13.5776 147.843 12.233 142.629 11.2888C137.3 10.3161 131.856 9.71527 126.412 9.48639C123.633 9.37195 120.854 9.37195 118.075 9.48639C115.353 9.57222 112.574 9.77249 109.852 10.0586C104.494 10.6308 99.1653 11.5749 94.0081 12.891C88.9369 14.1785 83.8944 15.8379 79.0237 17.8406C74.2104 19.8147 69.5116 22.1321 65.0421 24.7643C62.8073 26.0803 60.6012 27.4536 58.4811 28.9127L56.0744 30.6007C55.2435 31.2016 54.384 31.831 53.5245 32.489C52.1492 33.5476 50.8026 34.6348 49.4561 35.722C46.9348 37.8391 44.4995 40.0707 42.1501 42.3882C39.1131 45.4208 36.2194 48.6538 33.5548 52.0012C30.8903 55.3486 28.3977 58.8676 26.1343 62.5011C23.8708 66.106 21.808 69.8826 19.9743 73.7164C18.1693 77.5215 16.5362 81.4697 15.161 85.4752C13.7857 89.452 12.6397 93.5719 11.7229 97.6631C10.8634 101.497 10.233 105.416 9.77463 109.307C9.66003 110.337 9.54542 111.396 9.45947 112.426C9.25891 114.801 7.19605 116.546 4.81803 116.346C2.44001 116.145 0.69231 114.085 0.892866 111.711C0.978818 110.595 1.09342 109.479 1.20803 108.363C1.66644 104.158 2.38271 99.9519 3.29954 95.8321C4.27367 91.3975 5.50565 86.9915 6.9955 82.7C8.48534 78.3798 10.233 74.1169 12.1813 70.0256C14.1582 65.8772 16.393 61.8145 18.7996 57.9521C21.235 54.0611 23.9281 50.256 26.7932 46.6511C29.6583 43.0462 32.7813 39.5557 36.0475 36.3228C38.5687 33.8051 41.2046 31.4018 43.8978 29.1416C45.3303 27.94 46.7915 26.7956 48.2527 25.6512C49.1695 24.9359 50.0864 24.2493 51.0318 23.5912L53.5818 21.8174C55.8738 20.2438 58.2519 18.7561 60.6585 17.3542C65.4719 14.5504 70.5144 12.0327 75.7002 9.91554C80.9433 7.76977 86.3583 5.96733 91.8307 4.59404C97.3889 3.19214 103.119 2.16217 108.878 1.53274C111.8 1.21803 114.78 1.01776 117.702 0.931927C120.682 0.817486 123.662 0.846096 126.67 0.931927C132.515 1.16081 138.36 1.81884 144.09 2.84881C149.705 3.87878 155.264 5.3379 160.65 7.14035C165.95 8.91418 171.193 11.1172 176.236 13.6349C181.193 16.124 186.035 18.985 190.619 22.1321C191.335 22.6185 192.023 23.1049 192.71 23.5912C193.398 24.0776 194.086 24.5926 194.745 25.079C195.489 25.6512 196.234 26.2234 196.979 26.7956C198.326 27.8542 199.644 28.9413 200.933 30.0285C203.025 31.831 205.087 33.7193 207.064 35.6647C209.471 38.0394 211.82 40.5285 214.027 43.1034C218.439 48.2246 222.421 53.7464 225.917 59.5257C227.664 62.4153 229.297 65.3908 230.787 68.3949C232.277 71.3989 233.652 74.4888 234.884 77.5787C236.088 80.64 237.205 83.8444 238.179 87.0487C239.153 90.2531 239.984 93.5146 240.672 96.7476C241.703 101.669 242.448 106.704 242.878 111.768V112.083C243.078 114.457 241.302 116.517 238.953 116.689C238.838 116.689 238.724 116.689 238.638 116.689H238.724Z"
+              fill="url(#paint1_linear_3_159)" />
+            <defs>
+              <linearGradient id="paint1_linear_3_159" x1="1.00747" y1="58.7818" x2="243.021" y2="58.7818"
+                gradientUnits="userSpaceOnUse">
+                <stop stop-color="#172A88" />
+                <stop offset="1" stop-color="#172A88" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="flexi_lite_right-block">
+          <p class="flexi_lite_p-subtitle flexi_lite_bold">Maksimum səmərəlilik üçün ağıllı təmizləmə</p>
+          <p class="flexi_lite_p-desc">DirTect® adaptiv təmizləmə funksiyasına malik Roborock Flexi Lite döşəmənin çirklənmə səviyyəsinə görə sorulma gücünü tənzimləyir, təmizliyi daha keyfiyyətli edir və vaxta qənaət etməyə kömək edir. Dok stansiyada təmizləmə zamanı DirTect® rulonun təmizlənməsinin effektivliyini yoxlayır və yuyulmadan sonra rulonun hələ də çirkli qaldığını müəyyən edərsə, dərin təmizləmə rejimini işə salır.</p>
+        </div>
+      </div>
+      <div class="flexi_lite_bottom-block flexi_lite_EQ-PC">
+        <img src="{{ 'flexi_lite_section4-bottom.png' | file_img_url: 'master' }}" alt="">
+      </div>
+    </div>
+  </section>
+  <section data-section="5" class="flexi_lite_section flexi_lite_section-fifth">
+    <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+      <source src="https://cdn.shopify.com/videos/c/o/v/7b6ae1dbbea34b4899b7985be4330860.mp4" />
+    </video>
+    <p class="flexi_lite_p-subtitle flexi_lite_bold flexi_lite_center">Təmizlik və təravəti qoruma</p>
+    <p class="flexi_lite_p-desc flexi_lite_center">Avtomatik qurutma və özünütəmizləmə texnologiyası sayəsində Roborock Flexi Lite rulon üçün skreper və su püskürtmə modulu vasitəsilə özünü təmizləyir və döşəmənin yuyulması zamanı üstün təmizlik təmin edir.</p>
+  </section>
+  <section data-section="6" class="flexi_lite_section flexi_lite_section-sixth">
+    <div class="flexi_lite_page-stickybox">
+      <div class="flexi_lite_content-block">
+        <canvas id="image-sequence6"></canvas>
+        <p class="flexi_lite_p-back-title flexi_lite_bold flexi_lite_center">50°C</p>
+        <div class="flexi_lite_black"></div>
+        <div class="flexi_lite_section6-title-block flexi_lite_EQ-PC">
+          <div class="flexi_lite_t">
+            <p class="flexi_lite_p-bigtitle flexi_lite_bold">60</p>
+            <p class="flexi_lite_p-bigger-subtitle flexi_lite_bold">dəq</p>
+          </div>
+          <p class="flexi_lite_p-smalltitle">Fırçanın avtomatik qurudulması</p>
+        </div>
+        <div class="flexi_lite_EQ-MOB"></div>
+        <div class="flexi_lite_center-line">
+          <div class="flexi_lite_line">
+            <div class="flexi_lite_b1">
+              <p class="flexi_lite_p-subtitle flexi_lite_bold">60 dəq</p>
+            </div>
+            <div class="flexi_lite_b2">
+              <p class="flexi_lite_p-subtitle flexi_lite_bold">50 ℃</p>
+            </div>
+          </div>
+          <div class="flexi_lite_line">
+            <div class="flexi_lite_b1">
+              <p class="flexi_lite_p-desc flexi_lite_bold">Fırçanın avtomatik qurudulması</p>
+            </div>
+            <div class="flexi_lite_b2">
+              <p class="flexi_lite_p-desc flexi_lite_bold">İsti hava</p>
+            </div>
+          </div>
+        </div>
+        <p class="flexi_lite_sub flexi_lite_p-subtitle flexi_lite_bold flexi_lite_center">İndi rulonların təmizlənməsini unuda bilərsiniz</p>
+        <p class="flexi_lite_desc flexi_lite_p-desc flexi_lite_center">Roborock Flexi Lite-də isti hava ilə avtomatik qurutma funksiyası sayəsində rulon iki istiqamətdə su ilə təmizlənir və 50 ℃³-dək qızdırılmış hava ilə qurudulur. Bu, cəmi 1 saat ərzində gigiyeniklik və qoxusuzluq təmin edir.</p>
+      </div>
+    </div>
+  </section>
+  <section data-section="7" class="flexi_lite_section flexi_lite_section-seventh">
+    <div class="flexi_lite_page-stickybox">
+      <div class="flexi_lite_content-block">
+        <div class="flexi_lite_img-block">
+          <div class="flexi_lite_left">
+            <img src="{{ 'flexi_lite_section7-left.png' | file_img_url: 'master' }}" alt="">
+            <div class="flexi_lite_draw-line">
+              <div class="flexi_lite_ball-block">
+                <svg width="608" height="590" viewBox="0 0 608 590" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path id="line-path"
+                    d="M1.79269 589C1.74857 588.167 1.70627 587.334 1.66581 586.5C1.22364 577.389 1 568.221 1 559C1 250.825 250.825 1 559 1C575.17 1 591.179 1.68779 607 3.0357"
+                    stroke="black" stroke-width="2" />
+                </svg>
+                <div class="flexi_lite_ball"></div>
+                <div class="flexi_lite_line-ball"></div>
+                <div class="flexi_lite_masker-block">
+                  <div class="flexi_lite_masker"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flexi_lite_height-text">
+              <svg width="24" height="70" viewBox="0 0 19 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1H18" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9.5 1L9.5 51" stroke="black" stroke-width="0.7" stroke-linecap="round"
+                  stroke-linejoin="round" stroke-dasharray="2 2" />
+                <path d="M1 51H18" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <p class="flexi_lite_p-bigger-subtitle flexi_lite_bold">15 sm<sup>3</sup></p>
+            </div>
+          </div>
+          <!-- <div class="flexi_lite_right flexi_lite_EQ-PC">
+            <img src="{{ 'flexi_lite_section7-right.png' | file_img_url: 'master' }}" alt="">
+            <div class="flexi_lite_masker"></div>
+          </div> -->
+          <div class="flexi_lite_right flexi_lite_EQ-MOB"></div>
+        </div>
+        <p class="flexi_lite_p-subtitle flexi_lite_bold">Əsas olan çeviklikdir</p>
+        <p class="flexi_lite_p-desc flexi_lite_center">FlatReach® texnologiyası sayəsində Roborock Flexi Lite alçaq mebelin altında belə təmizlik edə bilir, çirkə heç bir şans vermir və qüsursuz təmizlik təmin edir.</p>
+      </div>
+      <div class="flexi_lite_title-block">
+        <p class="flexi_lite_title flexi_lite_bold flexi_lite_center">Mebel altı məkan və künclər artıq nəzarətdədir</p>
+      </div>
+    </div>
+  </section>
+  <section data-section="9" class="flexi_lite_section flexi_lite_section-ninth">
+    <div class="flexi_lite_page-stickybox">
+      <div class="flexi_lite_content-block">
+        <div class="flexi_lite_left-block">
+          <p class="flexi_lite_p-subtitle flexi_lite_bold">Kənarların təmizlənməsi</p>
+          <p class="flexi_lite_p-desc">Roborock Flexi Lite yan çıxıntısı 1 mm<sup>4</sup>-dən çox olmadığı üçün kənarlara və künclərə asanlıqla çatır.</p>
+        </div>
+        <div class="flexi_lite_right-block">
+          <canvas id="image-sequence9"></canvas>
+          <div class="flexi_lite_left-masker"></div>
+          <div class="flexi_lite_right-masker"></div>
+          <div class="flexi_lite_top-masker"></div>
+          <div class="flexi_lite_bottom-masker"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-section="10" class="flexi_lite_section flexi_lite_section-tenth">
+    <div class="flexi_lite_page-stickybox">
+      <div class="flexi_lite_content-block">
+        <div class="flexi_lite_top-block">
+          <div class="flexi_lite_text-block flexi_lite_EQ-PC">
+            <p class="flexi_lite_p-subtitle flexi_lite_bold">Hər şey nəzarətdə, hər şey əl altında</p>
+            <p class="flexi_lite_p-desc">Tozsorandakı LED ekran sayəsində iş rejimlərini və onların icra vəziyyətini izləmək indi daha asandır. Roborock Flexi Lite həmçinin vəziyyət dəyişiklikləri barədə real vaxt bildirişləri və istifadəyə dair xatırlatmaları rahat səsli xəbərdarlıqlar vasitəsilə təqdim edir.</p>
+          </div>
+          <img class="flexi_lite_img flexi_lite_img1 flexi_lite_EQ-PC" src="{{ 'flexi_lite_section10-1.jpg' | file_img_url: 'master' }}" alt="">
+          <img class="flexi_lite_img flexi_lite_img1 flexi_lite_EQ-MOB" src="{{ 'flexi_lite_section10-1-mb.jpg' | file_img_url: 'master' }}" alt="">
+        </div>
+        <div class="flexi_lite_bottom-block">
+          <img class="flexi_lite_img flexi_lite_img2 flexi_lite_EQ-PC" src="{{ 'flexi_lite_section10-2.jpg' | file_img_url: 'master' }}" alt="">
+          <img class="flexi_lite_img flexi_lite_img2 flexi_lite_EQ-MOB" src="{{ 'flexi_lite_section10-2-mb.jpg' | file_img_url: 'master' }}" alt="">
+          <div class="flexi_lite_tip-block">
+            <div class="flexi_lite_tip flexi_lite_tip1">
+              <p class="flexi_lite_p-desc">Avto</p>
+            </div>
+            <div class="flexi_lite_tip flexi_lite_tip2">
+              <p class="flexi_lite_p-desc">Təmizləmə rulonları</p>
+            </div>
+            <div class="flexi_lite_tip flexi_lite_tip3">
+              <p class="flexi_lite_p-desc">Çirkli su çənini boşaldın</p>
+            </div>
+          </div>
+        </div>
+        <div class="flexi_lite_text-block flexi_lite_EQ-MOB">
+          <p class="flexi_lite_p-subtitle flexi_lite_bold">Hər şey nəzarətdə, hər şey əl altında</p>
+          <p class="flexi_lite_p-desc">Tozsorandakı LED ekran sayəsində iş rejimlərini və onların icra vəziyyətini izləmək indi daha asandır. Roborock Flexi Lite həmçinin vəziyyət dəyişiklikləri barədə real vaxt bildirişləri və istifadəyə dair xatırlatmaları rahat səsli xəbərdarlıqlar vasitəsilə təqdim edir.</p>
+        </div>
+      </div>
+      <div class="flexi_lite_title-block">
+        <p class="flexi_lite_title flexi_lite_bold flexi_lite_center">Hər şey nəzarətdə, hər şey əl altında</p>
+      </div>
+    </div>
+  </section>
+  <section data-section="11" class="flexi_lite_section flexi_lite_section-eleventh">
+    <div class="flexi_lite_page-stickybox">
+      <div class="flexi_lite_content-block">
+        <div class="flexi_lite_title-line">
+          <p class="flexi_lite_p-subtitle flexi_lite_center flexi_lite_bold">Yüngül konstruksiya</p>
+          <p class="flexi_lite_p-desc flexi_lite_center">Cəmi 4 kq çəki ilə Roborock Flexi Lite-də çirkləri təmizləmək asan olur — ağır tozsoranı arxanızca daşımağa ehtiyac yoxdur.</p>
+        </div>
+        <div class="flexi_lite_img-block">
+          <img src="{{ 'flexi_lite_section11.png' | file_img_url: 'master' }}" alt="">
+          <p class="flexi_lite_bold">4 kq</p>
+        </div>
+      </div>
+      <div class="flexi_lite_title-block">
+        <p class="flexi_lite_title flexi_lite_bold flexi_lite_center">Bitməyən enerji ehtiyatı</p>
+      </div>
+    </div>
+  </section>
+  <section data-section="12" class="flexi_lite_section flexi_lite_section-twelfth">
+    <div class="flexi_lite_page-stickybox">
+      <div class="flexi_lite_area-block">
+        <div class="flexi_lite_title-line flexi_lite_EQ-PC">
+          <p class="flexi_lite_p-subtitle flexi_lite_bold">Uzun iş müddəti</p>
+          <p class="flexi_lite_p-desc">Akkumulyator 40 dəq<sup>5</sup> ərzində fasiləsiz uzunmüddətli təmizlik imkanı verir.</p>
+        </div>
+        <div class="flexi_lite_center-line">
+          <div class="flexi_lite_blank"></div>
+          <div class="flexi_lite_block">
+            <img class="flexi_lite_img1" src="{{ 'flexi_lite_section12-left.png' | file_img_url: 'master' }}" alt="">
+          </div>
+          <div class="flexi_lite_block">
+            <img class="flexi_lite_img2" src="{{ 'flexi_lite_section12-center.png' | file_img_url: 'master' }}" alt="">
+          </div>
+          <div class="flexi_lite_block">
+            <img class="flexi_lite_img3" src="{{ 'flexi_lite_section12-right.png' | file_img_url: 'master' }}" alt="">
+          </div>
+          <div class="flexi_lite_blank"></div>
+        </div>
+        <div class="flexi_lite_bottom-line">
+          <div class="flexi_lite_blank"></div>
+          <div class="flexi_lite_block flexi_lite_center">
+            <p class="flexi_lite_p-bottom-title flexi_lite_bold">620 ml</p>
+            <p class="flexi_lite_p-desc">Təmiz su çəninin həcmi</p>
+          </div>
+          <div class="flexi_lite_block flexi_lite_block-center flexi_lite_center">
+            <p class="flexi_lite_p-bottom-title flexi_lite_bold">40 dəq</p>
+            <p class="flexi_lite_p-desc">Akkumulyatorla işləmə müddəti</p>
+          </div>
+          <div class="flexi_lite_block flexi_lite_center">
+            <p class="flexi_lite_p-bottom-title flexi_lite_bold">400 ml</p>
+            <p class="flexi_lite_p-desc">Çirkli su çəninin həcmi</p>
+          </div>
+          <div class="flexi_lite_blank"></div>
+        </div>
+        <div class="flexi_lite_title-line flexi_lite_EQ-MOB-FL">
+          <p class="flexi_lite_p-subtitle flexi_lite_bold">Uzun iş müddəti</p>
+          <p class="flexi_lite_p-desc">Akkumulyator 40 dəq<sup>5</sup> ərzində fasiləsiz uzunmüddətli təmizlik imkanı verir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-section="51" class="flexi_lite_section flexi_lite_album">
+    <div class="flexi_lite_stickybox flexi_lite_EQ-PC-FL">
+      <div class="flexi_lite_title flexi_lite_p-subtitle">Fotogalereya</div>
+      <div class="flexi_lite_movebox">
+        <div class="flexi_lite_rolling-box flexi_lite_roll1">
+          <div class="flexi_lite_rolling-box-wrapper swiper" id="qSwiperAlbum">
+            <ul class="flexi_lite_cont swiper-wrapper">
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-1.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-2.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-3.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-4.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-5.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-6.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-7.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-8.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flexi_lite_rolling-box flexi_lite_roll2">
+          <div class="flexi_lite_rolling-box-wrapper swiper" id="qSwiperAlbum-1">
+            <ul class="flexi_lite_cont flexi_lite_ swiper-wrapper">
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-9.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-10.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-11.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-12.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-13.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-14.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-15.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-16.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+              <li class="flexi_lite_item-box swiper-slide">
+                <picture>
+                  <img src="{{ 'flexi_lite_album-17.jpg' | file_img_url: 'master' }}" loading="lazy">
+                </picture>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flexi_lite_stickybox flexi_lite_EQ-MOB-FL">
+      <div class="flexi_lite_title flexi_lite_p-subtitle">Fotogalereya</div>
+      <div class="swiper flexi_lite_movebox" id="qSwiperAlbum_mob">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-1.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-2.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-3.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-4.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-5.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-6.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-7.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-8.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-9.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-10.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-11.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-12.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-13.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-14.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-15.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-16.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+          <div class="swiper-slide flexi_lite_move-item">
+            <picture>
+              <img src="{{ 'flexi_lite_album-17.jpg' | file_img_url: 'master' }}" loading="lazy">
+            </picture>
+          </div>
+      </div>
+      <div class="swiper-button-next flexi_lite_button flexi_lite_next">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <circle cx="19.1083" cy="18.8915" r="18.8915" fill="#EA5A51" />
+          <path d="M15.3301 9.44629L23.8313 18.4198L15.3301 27.3932" stroke="white" stroke-width="3" />
+        </svg>
+      </div>
+      <div class="swiper-button-prev flexi_lite_button flexi_lite_prev">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <circle cx="19.1083" cy="18.8915" r="18.8915" fill="#EA5A51" />
+          <path d="M22.6699 9.44629L14.1687 18.4198L22.6699 27.3932" stroke="white" stroke-width="3" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- <section data-section="53" class="flexi_lite_section flexi_lite_dimensions-container">
+    <div class="flexi_lite_substance">
+      <div class="flexi_lite_text-area">
+        <h3>Q8 Max Dimensions</h3>
+        <div class="flexi_lite_line"></div>
+        <div class="flexi_lite_textmodule">
+          <p>Robot vacuum</p>
+          <h4>350*353*96.5 mm</h4>
+        </div>
+        <div class="flexi_lite_textmodule">
+          <p>Dock</p>
+          <h4>305*440*448 mm</h4>
+        </div>
+      </div>
+      <div class="flexi_lite_pic_size">
+        <picture>
+          <source srcset="{{ 'flexi_lite_section22_size.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+          <img src="{{ 'flexi_lite_section22_size.jpg' | file_img_url: 'master' }}" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </section> -->
+
+  <section data-section="54" class="flexi_lite_section flexi_lite_email-container">
+    <div class="flexi_lite_text-area">
+      <!-- form元素要保留 -->
+      <section class="flexi_lite_email flexi_lite_container">
+        {% form 'customer' %}
+        {{ form.errors | default_errors }}
+        {% if form.posted_successfully? %}
+        <div class="flexi_lite_newsletter--form flexi_lite_py-9 flexi_lite_space-responsive">
+          <div class="flexi_lite_note flexi_lite_form-success">{{ 'general.index.subscription_success' | t }}</div>
+        </div>
+        {% else %}
+        <h2 class="flexi_lite_p-title">Yeniliklərdən xəbərdar olun</h2>
+        <p class="flexi_lite_p-desc">Məhsulların mövcudluğu, eksklüziv təkliflər, kampaniyalar və daha çoxu barədə bildirişlərə abunə olun.</p>
+        <div class="flexi_lite_p-input">
+          <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-roborock-flexi-lite">
+          <div class="flexi_lite_input-box" style="border: 1px solid #d6d6d6;">
+            <input style="outline: none;" type="email" required
+              value="{% if customer %}{{ customer.email }}{% endif %}"
+              placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP"
+              autocorrect="off" autocapitalize="off">
+            <span class="flexi_lite_bg-primary">
+              <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                <span>
+                  <svg class="flexi_lite_Subscription" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                    <image class="flexi_lite_Subscription" x="0px" y="0px" width="24px" height="25px"
+                      xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                  </svg>
+                </span>
+                <span class="flexi_lite_newsletter__submit-text--small">
+                  <span class="flexi_lite_icon flexi_lite_icon-arrow-right" aria-hidden="true"></span>
+                </span>
+              </button>
+            </span>
+          </div>
+        </div>
+        {% endif %}
+        {% endform %}
+        <div class="flexi_lite_agreement">
+          <div>
+            <a href="/pages/privacy-policy">Məxfilik siyasəti</a>
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3"
+                d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F" />
+            </svg>
+          </div>
+          <div>
+            <a href="/pages/user-agreement">İstifadəçi razılaşması</a>
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3"
+                d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F" />
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section data-section="55" class="flexi_lite_section flexi_lite_contrast-container1 flexi_lite_EQ-PC">
+    <div class="flexi_lite_section-tenth-title">
+      <p class="flexi_lite_p-title">Seriyanın mövcud modelləri</p>
+    </div>
+    <table class="flexi_lite_compare-table">
+      <tr>
+        <th>Roborock Flexi Pro</th>
+        <th>Roborock Flexi Lite</th>
+      </tr>
+      <tr>
+        <td><img src="{{ 'flexi_lite_compare-flexi-pro.png' | file_img_url: 'master' }}" alt="Flexi-Pro"></td>
+        <td><img src="{{ 'flexi_lite_compare-flexi-lite.png' | file_img_url: 'master' }}" alt="Flexi-Lite"></td>
+      </tr>
+      <tr>
+        <td>
+          {% if section.settings.open_purchase1 %}
+          <button class="flexi_lite_buy-now purchase-sales-channel-btn" product-name="Flexi-Pro" data-toggle="modal"
+            data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+          {% else %}
+          <a href="{{ section.settings.btn_link1 }}"><button
+              class="flexi_lite_buy-now">{{ section.settings.btn_text1 }}</button></a>
+          {% endif %}
+        </td>
+        <td>
+          {% if section.settings.open_purchase2 %}
+          <button class="flexi_lite_buy-now purchase-sales-channel-btn" product-name="Flexi-Lite" data-toggle="modal"
+            data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+          {% else %}
+          <a href="{{ section.settings.btn_link2 }}"><button
+              class="flexi_lite_buy-now">{{ section.settings.btn_text2 }}</button></a>
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>Akkumulyatorla işləmə müddəti: 50 dəqiqəyədək</p>
+        </td>
+        <td>
+          <p>Akkumulyatorla işləmə müddəti: 40 dəqiqəyədək</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>Fırçanın avtomatik qurudulması: 30 dəqiqə</p>
+        </td>
+        <td>
+          <p>Fırçanın avtomatik qurudulması: 60 dəqiqə</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>5 kq</p>
+        </td>
+        <td>
+          <p>4 kq</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>Təmiz su çəninin həcmi: 730 ml</p>
+        </td>
+        <td>
+          <p>Təmiz su çəninin həcmi: 620 ml</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>Çirkli su çəninin həcmi: 450 ml</p>
+        </td>
+        <td>
+          <p>Çirkli su çəninin həcmi: 400 ml</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>Hər iki tərəfdən kənarların təmizlənməsi</p>
+        </td>
+        <td>
+          <p>Bir tərəfdən kənarların təmizlənməsi</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>İsti hava ilə avtomatik qurutma</p>
+        </td>
+        <td>
+          <p>İsti hava ilə avtomatik qurutma</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>İsti su ilə avtomatik yuma</p>
+        </td>
+        <td>
+          <p>Standart avtomatik yuma</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>SlideTech adaptiv təkərlər</p>
+        </td>
+        <td>
+          <p>–</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>Daxili fənər</p>
+        </td>
+        <td>
+          <p>–</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p>Tətbiq dəstəyi</p>
+        </td>
+        <td>
+          <p>–</p>
+        </td>
+      </tr>
+    </table>
+    <div class="flexi_lite_see-more-div">
+      <a class="flexi_lite_see-more-a" href="/pages/wet-dry-vacuum-compare">Daha ətraflı müqayisəyə baxın</a>
+    </div>
+  </section>
+  <section data-section="55-1" class="flexi_lite_section flexi_lite_contrast-container1 flexi_lite_EQ-MOB-FL">
+    <div class="flexi_lite_section-tenth-title">
+      <p class="flexi_lite_p-title">Seriyanın mövcud modelləri</p>
+    </div>
+    <div class="flexi_lite_compare">
+      <div class="flexi_lite_left">
+        <div class="flexi_lite_info">
+          <img src="{{ 'flexi_lite_compare-flexi-pro.png' | file_img_url: 'master' }}" alt="Flexi-Pro">
+          <h5>Roborock Flexi Pro</h5>
+          {% if section.settings.open_purchase1 %}
+          <button class="flexi_lite_buy-now purchase-sales-channel-btn" product-name="Flexi-Pro" data-toggle="modal"
+            data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+          {% else %}
+          {% if section.settings.btn_text1.size > 0 %}
+            <a role="button" href="{{ section.settings.btn_link1 }}"><button class="flexi_lite_buy-now">{{ section.settings.btn_text1 }}</button></a>
+          {% endif %}
+          {% endif %}
+        </div>
+        <div class="flexi_lite_info">
+          <img src="{{ 'flexi_lite_compare-flexi-lite.png' | file_img_url: 'master' }}" alt="Flexi-Lite">
+          <h5>Roborock Flexi Lite</h5>
+          {% if section.settings.open_purchase2 %}
+          <button class="flexi_lite_buy-now purchase-sales-channel-btn" product-name="Flexi-Lite" data-toggle="modal"
+            data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+          {% else %}
+          {% if section.settings.btn_text2.size > 0 %}
+            <a role="button" href="{{ section.settings.btn_link2 }}"><button class="flexi_lite_buy-now">{{ section.settings.btn_text2 }}</button></a>
+          {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      <div class="flexi_lite_right">
+        <div class="flexi_lite_function">
+          <p>Akkumulyatorla işləmə müddəti: 50 dəqiqəyədək</p>
+          <p>Fırçanın avtomatik qurudulması: 30 dəqiqə</p>
+          <p>5 kq</p>
+          <p>Təmiz su çəninin həcmi: 730 ml</p>
+          <p>Çirkli su çəninin həcmi: 450 ml</p>
+          <p>Hər iki tərəfdən kənarların təmizlənməsi</p>
+          <p>İsti hava ilə avtomatik qurutma</p>
+          <p>İsti su ilə avtomatik yuma</p>
+          <p>SlideTech adaptiv təkərlər</p>
+          <p>Daxili fənər</p>
+          <p>Tətbiq dəstəyi</p>
+        </div>
+        <div class="flexi_lite_function">
+          <p>Akkumulyatorla işləmə müddəti: 40 dəqiqəyədək</p>
+          <p>Fırçanın avtomatik qurudulması: 60 dəqiqə</p>
+          <p>4 kq</p>
+          <p>Təmiz su çəninin həcmi: 620 ml</p>
+          <p>Çirkli su çəninin həcmi: 400 ml</p>
+          <p>Bir tərəfdən kənarların təmizlənməsi</p>
+          <p>İsti hava ilə avtomatik qurutma</p>
+          <p>Standart avtomatik yuma</p>
+          <p>–</p>
+          <p>–</p>
+          <p>–</p>
+        </div>
+      </div>
+    </div>
+    <div class="flexi_lite_see-more-div">
+      <a class="flexi_lite_see-more-a" href="/pages/wet-dry-vacuum-compare">Daha ətraflı müqayisəyə baxın</a>
+    </div>
+  </section>
+
+  <section data-section="57" class="flexi_lite_section flexi_lite_notes-container">
+    <p><span style='font-size:1.3em'>*</span> Şəkillər və videolar yalnız illüstrasiya məqsədi daşıyır və cihazı dəqiq əks etdirməyə bilər.</p>
+    {% if shop.locale == 'zh-TW' %}
+      <p><span style='font-size:1.3em'>**</span> BSMI字號：R3D458</p>
+    {% endif %}
+    <p><span>1.</span> İstehsalçı tərəfindən IEC 62885-2:2021/5.11 standartlarına uyğun aparılmış daxili sınaq nəticələrinə əsasən.</p>
+    <p><span>2.</span> Daxili sınaq nəticələrinə əsasən. Faktiki temperatur ətraf mühit şəraitindən asılıdır.</p>
+    <p><span>3.</span> İstehsalçı tərəfindən aparılmış daxili sınaq nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+    <p><span>4.</span> Daxili sınaq nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+    <p><span>5.</span> İstehsalçı tərəfindən ekonom rejimdə aparılmış daxili sınaq nəticələrinə əsasən.</p>
+  </section>
+</div>
+<div class="flexi_lite_full_screen_video">
+  <button type="button" class="flexi_lite_video-close flexi_lite_modal-close" data-dismiss="modal" aria-label="Close">
+    <img class="flexi_lite_ico-close"
+      src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+  </button>
+  <div class="flexi_lite_full_video" role="document">
+    <div class="flexi_lite_modal-body">
+      <div class="flexi_lite_embed-responsive flexi_lite_embed-responsive-16by9">
+        {% comment %} q5eh1AufmCQ {% endcomment %}
+        <iframe class="flexi_lite_as-youtube-video" id="youtubeVideoFrame"
+          src="https://www.youtube-nocookie.com/embed/{{ section.settings.mainLiveYoutubeId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script defer src="{{ 'flexi_lite_main.js' | asset_url }}"></script>
+
+  {% schema %}
+    {
+      "name": "page",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "showPurchase",
+          "label": "Show purchase btn",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "purchaseText",
+          "label": "purchase btn text",
+          "default": "Купить"
+        },
+        {
+          "type": "text",
+          "id": "btn_text1",
+          "label": "compare btn text 1",
+          "default": "Скоро"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase1",
+          "label": "compare btn 1 open purchase",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "showMainLive",
+          "label": "Show main live btn",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "mainLiveYoutubeId",
+          "label": "main live YoutubeId",
+          "default": "dZEbo2UZXow"
+        },
+        {
+          "type": "url",
+          "id": "btn_link1",
+          "label": "btn link1"
+        }, {
+          "type": "text",
+          "id": "btn_text2",
+          "label": "compare btn text 2",
+          "default": "Скоро"
+        }, {
+          "type": "checkbox",
+          "id": "open_purchase2",
+          "label": "compare btn 2 open purchase",
+          "default": false
+        }, {
+          "type": "url",
+          "id": "btn_link2",
+          "label": "btn link2"
+        }, {
+          "type": "text",
+          "id": "btn_text3",
+          "label": "compare btn text 3",
+          "default": "Скоро"
+        }, {
+          "type": "checkbox",
+          "id": "open_purchase3",
+          "label": "compare btn 3 open purchase",
+          "default": false
+        }, {
+          "type": "url",
+          "id": "btn_link3",
+          "label": "btn link3"
+        }, {
+          "type": "checkbox",
+          "id": "show_recommend",
+          "label": "Show recommend navigation",
+          "default": false
+        }, {
+          "type": "text",
+          "id": "recommend_product_title",
+          "label": "Recommend product title",
+          "default": "Roborock S7 MaxV"
+        }, {
+          "type": "text",
+          "id": "recommend_product_btn",
+          "label": "Recommend product button",
+          "default": "Купить"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "recommend_product",
+          "name": "Recommend product",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Recommend product"
+            },
+            {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Product image",
+              "info": "180 x 180.jpg recommended"
+            },
+            {
+              "type": "text",
+              "id": "product_name",
+              "label": "Product name"
+            },
+            {
+              "type": "text",
+              "id": "product_class_name_prefix",
+              "label": "Product class name prefix for SEO"
+            }, {
+              "type": "text",
+              "id": "link1",
+              "label": "link1"
+            }, {
+              "type": "image_picker",
+              "id": "link_image1",
+              "label": "link image 1",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link2",
+              "label": "link2"
+            }, {
+              "type": "image_picker",
+              "id": "link_image2",
+              "label": "link image 2",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link3",
+              "label": "link3"
+            }, {
+              "type": "image_picker",
+              "id": "link_image3",
+              "label": "link image 3",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link4",
+              "label": "link4"
+            }, {
+              "type": "image_picker",
+              "id": "link_image4",
+              "label": "link image 4",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link5",
+              "label": "link5"
+            }, {
+              "type": "image_picker",
+              "id": "link_image5",
+              "label": "link image 5",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link6",
+              "label": "link6"
+            }, {
+              "type": "image_picker",
+              "id": "link_image6",
+              "label": "link image 6",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link7",
+              "label": "link7"
+            }, {
+              "type": "image_picker",
+              "id": "link_image7",
+              "label": "link image 7",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link8",
+              "label": "link8"
+            }, {
+              "type": "image_picker",
+              "id": "link_image8",
+              "label": "link image 8",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link9",
+              "label": "link9"
+            }, {
+              "type": "image_picker",
+              "id": "link_image9",
+              "label": "link image 9",
+              "info": "70 x 25.jpg recommended"
+            }
+          ]
+        }
+      ]
+    }
+  {% endschema %}

@@ -1,0 +1,110 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-zeo-one": {
+      "type": "roborock-zeo-one",
+      "settings": {
+        "showPurchase": false,
+        "purchaseText": "Purchase Now",
+        "btn_text1": "Coming Soon",
+        "open_purchase1": false,
+        "btn_text2": "Coming Soon",
+        "open_purchase2": true,
+        "btn_text3": "Coming Soon",
+        "open_purchase3": false,
+        "show_recommend": false,
+        "recommend_product_title": "Roborock S7 MaxV",
+        "recommend_product_btn": "Buy now",
+        "showLive": false,
+        "LiveBtn": "LIVE",
+        "LiveUrl": "https:\/\/www.instagram.com\/roborockde\/"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "f0c3b85b-8bfb-4fe6-bad4-7b45cee900f2": {
+          "type": "channel",
+          "settings": {
+            "title": "Roborock",
+            "image": "shopify:\/\/shop_images\/Roborock_logo.jpg"
+          }
+        },
+        "1598511255998": {
+          "type": "channel",
+          "settings": {
+            "title": "Amazon"
+          }
+        },
+        "1598847126570": {
+          "type": "channel",
+          "settings": {
+            "title": "Homedepot"
+          }
+        },
+        "c6fba5a2-fda1-4a79-8152-5b63a5eebaca": {
+          "type": "channel",
+          "settings": {
+            "title": "ebay"
+          }
+        },
+        "8470bf64-52bc-480e-b3c8-b80fda915d3d": {
+          "type": "channel",
+          "settings": {
+            "title": "Bestbuy"
+          }
+        },
+        "ed5c589b-be84-492d-a385-b26f0ee3a0d6": {
+          "type": "channel",
+          "settings": {
+            "title": "Target"
+          }
+        },
+        "8352d100-ff56-4df1-ba73-902828edfebe": {
+          "type": "channel",
+          "settings": {
+            "title": "Walmart"
+          }
+        }
+      },
+      "block_order": [
+        "f0c3b85b-8bfb-4fe6-bad4-7b45cee900f2",
+        "1598511255998",
+        "1598847126570",
+        "c6fba5a2-fda1-4a79-8152-5b63a5eebaca",
+        "8470bf64-52bc-480e-b3c8-b80fda915d3d",
+        "ed5c589b-be84-492d-a385-b26f0ee3a0d6",
+        "8352d100-ff56-4df1-ba73-902828edfebe"
+      ],
+      "settings": {
+        "pageQuiz": "shopify:\/\/pages\/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    }
+  },
+  "order": [
+    "roborock-zeo-one",
+    "saleschannel",
+    "subscription-popup"
+  ]
+}

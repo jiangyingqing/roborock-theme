@@ -1,0 +1,99 @@
+{% stylesheet %}
+  .ro_switch-country-item {
+    min-width: 368px;
+    min-height: 52px;
+    display: flex;
+    gap: 4px;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+    padding: 16px;
+    color: var(--main-color);
+    background: var(--bg-color);
+  }
+  .ro_switch-country-item:hover,
+  .ro_switch-country-item:hover > .country-info {
+    text-decoration: underline;
+    color: var(--main-color);
+  }
+  .ro_switch-country-item .country-content {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .ro_switch-country-item .country-content svg path {
+    /* 设置svg的外部线条颜色 */
+    stroke: var(--second-color);
+  }
+  .ro_switch-country-item .country-info {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--second-color);
+  }
+  @media screen and (max-width: 1183px) {
+    .ro_switch-country-item {
+      width: 100%;
+      min-width: unset;
+      transition: all 500ms ease;
+    }
+    .ro_switch-country-item .country-content {
+      font-size: 14px;
+    }
+    /* .ro_switch-country-item .country-info {
+      font-size: 16px;
+    } */
+  }
+{% endstylesheet %}
+{% comment %} 切换国家-国家列表 {% endcomment %}
+<a 
+  class="ro_switch-country-item"
+  href="{{ block.settings.country_url }}"
+  aria-label="View: {{ block.settings.title }}"
+  role="link">
+  <div class="country-content">
+    <div class="country-name">{{ block.settings.title }}</div>
+    {% if block.settings.show_country_icon %}
+      {{ 'ro_language_region_cart.svg' | inline_asset_content }}
+    {% endif %}
+  </div>
+  <div class="country-info">{{ block.settings.country_info }}</div>
+</a>
+
+{% schema %}
+  {
+    "name": "国家项",
+    "tag": null,
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "国家名称"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_country_icon",
+        "label": "是否展示商店图标",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "country_info",
+        "label": "国家语言以及货币信息(右侧内容)"
+      },
+      {
+        "type": "url",
+        "id": "country_url",
+        "label": "对应跳转链接"
+      }
+    ],
+    "presets": [
+      {
+        "name": "国家项",
+        "settings": {
+        }
+      }
+    ]
+  }
+  {% endschema %}

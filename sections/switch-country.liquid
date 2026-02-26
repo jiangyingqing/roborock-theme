@@ -1,0 +1,127 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    background: #ffffff;
+  }
+  .ro_switch-country {
+    width: var(--inner-content-width);
+    margin: 0 auto;
+  }
+  .ro_switch-country .ro_switch-country-header {
+    text-align: center;
+    padding: 80px 0;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  .ro_switch-country .ro_switch-country-header .title {
+    /* font-family: ProximaNova-Semibold; */
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 44px;
+  }
+  .ro_switch-country .ro_switch-country-header .subtitle {
+    /* font-family: Proxima-Nova; */
+    margin-top: 16px;
+    line-height: 16px;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  .ro_switch-country .ro_switch-country-header .subtitle .subtitle-info {
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .ro_switch-country .ro_switch-country-content {
+    padding: 80px 0;
+    display: flex;
+    gap: 40px;
+    flex-direction: column;
+  }
+  @media screen and (max-width: 1183px) {
+    .ro_switch-country .ro_switch-country-header {
+      padding: 40px 0;
+    }
+    .ro_switch-country .ro_switch-country-header .title {
+      font-size: 32px;
+      line-height: 36px;
+    }
+    .ro_switch-country .ro_switch-country-header .subtitle {
+      margin-top: 12px;
+      padding: 0 48px;
+    }
+    
+    .ro_switch-country .ro_switch-country-content {
+      padding: 24px 0 40px;
+      gap: 0;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .ro_switch-country .ro_switch-country-header .title {
+      font-size: 24px;
+      line-height: 28px;
+    }
+    .ro_switch-country .ro_switch-country-header .subtitle .subtitle-info {
+      flex: 1;
+      text-align: left;
+    }
+  }
+</style>
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+
+<section class="ro_switch-country ro_reset">
+  <section class="ro_switch-country-header">
+    <h1 class="title">{{ section.settings.title }}</h1>
+    {% if section.settings.subtitle != blank %}
+    <div class="subtitle">
+      {{ 'ro_language_region_cart.svg' | inline_asset_content }}
+      <p class="subtitle-info">{{ section.settings.subtitle }}</p>
+    </div>
+    {% endif %}
+  </section>
+  <section class="ro_switch-country-content">
+    {% content_for 'blocks' %}
+    {% comment %} {% for item in (1..4) %}
+    <div class="ro_switch-country-region">
+      <div class="ro_switch-country-region-title">Region</div>
+      <nav class="ro_switch-country-list">
+        {% for item in (1..4) %}
+        <a href="{{ section.settings.title }}" class="ro_switch-country-item">
+          <div class="country-content">
+            <div class="country-name">Austra</div>
+            {{ 'ro_language_region_cart.svg' | inline_asset_content }}
+          </div>
+          <div class="country-info">English / $ AUD</div>
+        </a>
+        {% endfor %}
+      </nav>
+    </div>
+    {% endfor %} {% endcomment %}
+  </section>
+</section>
+
+{% schema %}
+{
+  "name": "区域列表",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "页面标题",
+      "info": "没有配置则不展示"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题",
+      "info": "没有配置则不展示"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_language-region-category"
+    }
+  ]
+}
+{% endschema %}

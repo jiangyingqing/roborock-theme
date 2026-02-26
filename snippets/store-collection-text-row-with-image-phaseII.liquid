@@ -1,0 +1,23 @@
+<section class="after-sale-section bg-white">
+  <div class="container">
+    <div class="row justify-content-center pb-2 py-sm-0">
+      <div class="col-11 col-sm-12 col-md-8 py-3 py-sm-0">
+        <div class="row justify-content-sm-between position-relative py-1">
+          {% for block in section.blocks %}
+          <div class="col-3 col-sm-auto row no-gutters">
+            <div class="after-sale-icon col-12 col-sm-auto">
+            <figure class="mb-0 embed-responsive embed-responsive-1by1">
+              <picture class="d-flex embed-responsive-item">
+                <img class="w-75 m-auto lazyload" src="{{ block.settings.image | img_url: 'master' }}" 
+                {% if block.settings.image_alt%}alt="{{ block.settings.image_alt }}"{% endif %}>
+              </picture>
+            </figure>
+            </div>
+            <div class="col-12 col-sm-auto align-self-center line-height-1 text-center row-tips-link">{{ block.settings.title }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

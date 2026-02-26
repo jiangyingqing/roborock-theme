@@ -1,0 +1,79 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-s8-max-ultra": {
+      "type": "roborock-s8-max-ultra",
+      "blocks": {
+        "recommend_product_X8bh3H": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/S8_Max_Ultra_White_360_360.png",
+            "product_name": "S8 Max Ultra",
+            "product_class_name_prefix": "s8-max-ultra",
+            "link1": "",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_X8bh3H"
+      ],
+      "settings": {
+        "isShowVacuum": false,
+        "showPurchase": false,
+        "purchaseText": "Купить",
+        "btn_text1": "Подробнее",
+        "open_purchase1": false,
+        "btn_link1": "https://roborock.com.ru/pages/roborock-s8-max-ultra",
+        "btn_text2": "Подробнее",
+        "open_purchase2": false,
+        "btn_link2": "https://roborock.com.ru/pages/roborock-s8-maxv-ultra",
+        "btn_text3": "",
+        "open_purchase3": false,
+        "btn_link3": "",
+        "show_recommend": false,
+        "recommend_product_title": "S8 Max Ultra",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    }
+  },
+  "order": [
+    "roborock-s8-max-ultra",
+    "saleschannel",
+    "subscription-popup"
+  ]
+}

@@ -1,0 +1,234 @@
+<style>
+  .buy-now-btn{
+    border-color: #000;
+    /* margin-left:1rem; */
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+  .buy-now-btn:hover{
+    color: #4d4d4d;
+    background-color: #f0f0f0;
+    border-color: #4d4d4d;
+  }
+</style>
+<section class="reviews intro-section bg-white py-6 space-responsive _feature-products-section" id="feature-products">
+  <div class="container">
+    <h2 class="display-2 text-center font-family-bold">{{ section.settings.title}}</h2>
+    <div class="as-responsive-carousel4 carousel slide pt-7 pb-4">
+      <ol class="carousel-indicators as-carousel-indicators">
+        {% for block in section.blocks %}
+        <li class="as-carousel-indicator carousel-indicator mx-0{% if forloop.first %} active{% endif %}" data-target="#feature-products" data-slide-to="{{ forloop.index0 }}"></li>
+        {% endfor %}
+      </ol>
+      <div class="carousel-inner as-carousel-slides">
+        {% for block in section.blocks %}
+        <div class="carousel-item px-2 as-carousel-slide{% if forloop.first %} active{% endif %}">
+          <div class="reviews-wrap card bg-light overflow-hidden border-0">
+            <div class="row justify-content-center py-6 space-responsive">
+              <div class="col-10 col-sm-7 py-4 space-responsive">
+                <picture class="compare-img-pd" aria-label="This is a image">
+                  <img alt="This is a image" class="img-fluid lazyload" src="{{ block.settings.desktop_image | img_url: 'master' }}" title="{{ block.settings.title }}">
+                </picture>
+                <div class="reviews-content w-100">
+                  <div class="font-family-bold pb-5 space-responsive">
+                    <h3 class="reviews-title h5 pt-4">{{ block.settings.title }}</h3>
+                    {% if block.settings.paragraph1 %}<p class="text-primary pb-2 pb-sm-0">{{ block.settings.paragraph1 }}</p>{% endif %}
+                  </div>
+                  <div class="pb-5 space-responsive">
+                    <p class="h6 font-weight-bold">{{ block.settings.paragraph2 }}</p>
+                    <p class="pb-2 pb-sm-0">{{ 'newProducts.compare.item1' | t }}</p>
+                  </div>
+                  <div class="pb-5 space-responsive">
+                    <p class="h6 font-weight-bold">{{ block.settings.paragraph3 }}</p>
+                    <p class="pb-2 pb-sm-0">{{ 'newProducts.compare.item2' | t }}</p>
+                  </div>
+                  <div class="pb-5 space-responsive">
+                    <p class="h6 font-weight-bold">{{ block.settings.paragraph4 }}</p>
+                    <p class="pb-2 pb-sm-0">{{ 'newProducts.compare.item3' | t }}</p>
+                  </div>
+                  <div class="pb-5 space-responsive">
+                    <p class="h6 font-weight-bold">{{ block.settings.paragraph5 }}</p>
+                    <p class="pb-2 pb-sm-0">{{ 'newProducts.compare.item4' | t }}</p>
+                  </div>
+                  <div class="pb-5 space-responsive">
+                    <p class="h6 font-weight-bold">{{ block.settings.paragraph6 }}</p>
+                    <p class="pb-2 pb-sm-0">{{ 'newProducts.compare.item5' | t }}</p>
+                  </div>
+                </div>
+                <p class="compare-btn-area">
+                  {% if block.settings.buy_now_link %}
+                    <a href="{{ block.settings.buy_now_link }}" role="link">
+                      <button type="button" class="btn btn-primary rounded-pill px-4 py-2 my-2 my-sm-2">{{ 'general.index.buy_now' | t }}</button>
+                    </a>
+                    {% else %}
+                      {% comment %}<div class="py-3"></div>{% endcomment %}
+                  {% endif %}
+                  {% if block.settings.link %}
+                    <a href="{{ block.settings.link }}" role="link">
+                      <button type="button" class="btn rounded-pill px-4 py-2 my-2 my-sm-2 buy-now-btn">{{ 'general.index.learn_more' | t }}</button>
+                    </a>
+                    {% else %}
+                      {% comment %}<div class="py-3"></div>{% endcomment %}
+                  {% endif %}
+                </p>
+<!--                 {% if block.settings.link %}
+                <a href="{{ block.settings.link }}" role="link">
+                  <button type="button" class="btn btn-primary rounded-pill px-3 py-0 px-md-5 py-md-2">{{ 's6series.compare.buy_now' | t }}</button>
+                </a>
+                {% else %}
+                <a style="opacity: 0;" role="button">
+                  <button type="button" class="btn btn-primary rounded-pill px-3 py-0 px-md-5 py-md-2">{{ 's6series.compare.buy_now' | t }}</button>
+                </a>
+                {% endif %} -->
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <a class="carousel-control-prev as-carousel-prev justify-content-end bg-white" role="button" data-slide="prev">
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="carousel-control-next as-carousel-next justify-content-start bg-white" role="button" data-slide="next">
+        <span class="sr-only">Next</span>
+      </a>
+    </div>
+    <div class="row justify-content-center">
+      {% if section.settings.isShowBtnAll %}
+        <div class="col-12 col-md-auto mt-4 space-responsive d-flex justify-content-center">
+          <a href="{{ section.settings.btnAllLink}}" class="btn border-secondary rounded-pill pl-5 pr-4 py-2 mx-4 d-flex justify-content-center" role="link">
+            <p class="mr-2">{{ 'newProducts.compare.subtitle' | t }}</p>
+            <svg style="width: 12px;height:12px" sdth="8px" height="14px" viewBox="0 0 8 14" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <g id="聚合页面_1920备份-14" transform="translate(-1038.000000, -6131.000000)" stroke="#333333" stroke-width="1.5">
+                        <g id="编组备份" transform="translate(864.000000, 6114.000000)">
+                            <polyline id="Path-2" points="175 18 181 24.0305521 175.060795 30"></polyline>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+          </a>
+        </div>
+      {% endif %}
+
+      {% if section.settings.isShowBtnHelp %}
+      {% comment %} {% if shop.locale == 'en' or shop.locale == 'en-US' or shop.locale == 'en-Global' or shop.locale == 'fr' or shop.locale == 'de' or shop.locale == 'es' %} {% endcomment %}
+      <div class="col-12 col-md-auto mt-4 space-responsive d-flex justify-content-center">
+        <a href="{{ section.settings.btnFindLink}}" alt="{{ 'newProducts.compare.quizalt' | t }}" title="{{ 'newProducts.compare.quizalt' | t }}" class="btn border-secondary rounded-pill pl-5 pr-4 py-2 mx-4 d-flex justify-content-center"  role="link">
+          <p class="mr-2">{{ 'newProducts.compare.quiztitle' | t }}</p>
+          <svg style="width: 12px;height:12px" sdth="8px" height="14px" viewBox="0 0 8 14" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                  <g id="聚合页面_1920备份-14" transform="translate(-1038.000000, -6131.000000)" stroke="#333333" stroke-width="1.5">
+                      <g id="编组备份" transform="translate(864.000000, 6114.000000)">
+                          <polyline id="Path-2" points="175 18 181 24.0305521 175.060795 30"></polyline>
+                      </g>
+                  </g>
+              </g>
+          </svg>
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product compare",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Banner title"
+    },
+    {
+      "type": "checkbox",
+      "id": "isShowBtnAll",
+      "label": "isShowBtnAll",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "btnAllLink",
+      "label": "btnAllLink"
+    },
+    {
+      "type": "checkbox",
+      "id": "isShowBtnHelp",
+      "label": "isShowBtnHelp",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "btnFindLink",
+      "label": "btnFindLink"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "carousel",
+      "name": "Carousel item",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Carousel item"
+        },
+        {
+          "type":      "image_picker",
+          "id":        "desktop_image",
+          "label":     "Image",
+          "info":      "300px x 300px.png recommended"
+        },
+        {
+          "type":      "text",
+          "id":        "title",
+          "label":     "Heading",
+          "default":   "Product title"
+        },
+        {
+          "type":      "text",
+          "id":        "paragraph1",
+          "label":     "Price"
+        },
+        {
+          "type":      "text",
+          "id":        "paragraph2",
+          "label":     "Volume"
+        },
+        {
+          "type":      "text",
+          "id":        "paragraph3",
+          "label":     "Battery Capacity"
+        },
+        {
+          "type":      "text",
+          "id":        "paragraph4",
+          "label":     "Suitable Area"
+        },
+        {
+          "type":      "text",
+          "id":        "paragraph5",
+          "label":     "Rated Power"
+        },
+        {
+          "type":      "text",
+          "id":        "paragraph6",
+          "label":     "Runtime"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Product link"
+        },
+		{
+          "type": "url",
+          "id": "buy_now_link",
+          "label": "Buy now link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

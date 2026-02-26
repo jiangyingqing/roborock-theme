@@ -1,0 +1,67 @@
+<style>
+    .main-image .heros-img-wrap{
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+.main-image .heros-img-wrap .img-fluid{
+  width: 100% !important;
+}
+</style>
+<section class="heros container main-image px-0">
+    <div class="row no-gutters">
+      <div class="col-12">
+        <div class="position-absolute w-100 h-100 d-flex align-items-center justify-content-center">
+          <div class="text-white text-center px-1">
+            <!--<h2 class="h5 font-family-bold d-none d-sm-block">Roborock’s S6</h5>-->
+                <h1 class="display-1 font-family-bold px-5 mb-6 space-responsive">{{ section.settings.title}}</h1>
+            <!--<h2 class="display-4 p-1 p-sm-0">Smarter, Cleaner, Faster</h2>
+            <button type="button" class="btn btn-primary rounded-pill px-5 py-2">{{ 'general.index.learn_more' | t }}</button>-->
+          </div>
+        </div>
+        <div class="heros-img-wrap">
+          <picture class="heros-img-pd">
+            <source media="(max-width: 751.98px)" data-srcset="{{ section.settings.img2 | img_url: 'master' }}">
+            <img alt="{{ section.settings.alt }}" class="img-fluid lazyload hs-lazyload hs-id-b9bfb11e" data-src="{{ section.settings.img1 | img_url: 'master' }}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" title="{{ section.settings.alt}}">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% schema %}
+{
+  "name": "New Product Banner",
+  "settings": [
+    
+    {
+      "type": "text",
+      "id": "title",
+      "label": "title",
+      "default": "Intelligent Robot Vacuums"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "img_alt",
+      "default": "Roborock intelligent robot vacuums"
+    },
+    {
+      "type": "image_picker",
+      "id": "img1",
+      "label": "image_picker of PC",
+      "info": "3840px x 1380px.jpg recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "img2",
+      "label": "image_picker of MOB",
+      "info": "1500px x 2196px.jpg recommended"
+    }
+
+  ],
+  "presets": [
+      {
+        "name": "New Product Banner"
+      }
+    ]
+}
+{% endschema %}

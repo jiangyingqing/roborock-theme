@@ -1,0 +1,742 @@
+<!doctype html>
+<!--[if IE 9]> <html class="ie9 supports-no-js" lang="{{ shop.locale }}"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--> <html class="supports-no-js" lang="{{ shop.locale }}"> <!--<![endif]-->
+<head>
+   <!-- Pandectes tag-rules: place always first on your head section -->
+  <script src="{{ 'pandectes-rules.min.js' | asset_url }}"></script>
+  {% include 'minmaxify-head' %}
+  {% if handle contains 'roborock-s5-rose-gold' %}<meta name="robots" content="noindex">{% endif %}{% if template.name == 'collection' %}<meta name="robots" content="noindex">{% endif %}{% if template.name == 'product' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'compliance' %}<meta name="robots" content="noindex">{% endif %}{% if blog.handle == 'media-coverage' %}{% if template.name == 'article' %}<meta name="robots" content="noindex">{% endif %}{% endif %}{% if handle contains 'roborock-europe-contest' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'main-brush' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'charging-dock' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'washable-strainer' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'left-wheel' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'magnetic-strip' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'mopping-cloth' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'lds-omni-directional-cover-bumper-sensor' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'right-wheel' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'side-brush' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'filter' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'products/roborock-rose-gold' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'water-tank' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'main-brush-cover' %}<meta name="robots" content="noindex">{% endif %}{% if handle contains 'accessory' %}<meta name="robots" content="noindex">{% endif %}
+
+  {% if settings.favicon %}
+    <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png" />
+  {% endif %}
+  {{ settings.head_html }}
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_primary }}">
+  <meta name='ir-site-verification-token' value='1606134327'> <!-- app.impact.com 验证码 -->
+  <!-- yandex-verification -->
+  <meta name="yandex-verification" content="8647a1db0e1e0202" />
+
+  <link rel="stylesheet" href="{{ 'vars.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'button.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'reset.css' | asset_url }}">
+
+  {% if page.handle contains '-redirect-b' %}
+    <link rel="canonical" href="https://{{ shop.domain }}{{ page.url | remove: '-redirect-b' }}">
+  {% elsif page.handle contains '-redirect-c' %}
+    <link rel="canonical" href="https://{{ shop.domain }}{{ page.url | remove: '-redirect-c' }}">
+  {% elsif page.handle contains '-redirect' %}
+    <link rel="canonical" href="https://{{ shop.domain }}{{ page.url | remove: '-redirect' }}">
+  {% else %}
+    <link rel="canonical" href="{{ canonical_url }}">
+  {% endif %}
+
+  {% include 'minmaxify-head' %}
+  {% render 'alternates' %}
+
+  {% if page.handle contains 'roborock-s7' %}
+    {% assign thumbnail = images['roborock-s7-thumbnail.jpg'] %}
+    <meta name="thumbnail" content="https:{{ thumbnail | img_url: 'master' }}" />
+    <PageMap>
+      <DataObject type="thumbnail">
+        <Attribute name="src" value="https:{{ thumbnail | img_url: 'master' }}"/>
+        <Attribute name="width" value="100"/>
+        <Attribute name="height" value="100"/>
+      </DataObject>
+    </PageMap>
+  {% elsif page.handle contains 'roborock-h6' %}
+    {% assign thumbnail = images['roborock-h6-thumbnail.jpg'] %}
+    <meta name="thumbnail" content="https:{{ thumbnail | img_url: 'master' }}" />
+    <PageMap>
+      <DataObject type="thumbnail">
+        <Attribute name="src" value="https:{{ thumbnail | img_url: 'master' }}"/>
+        <Attribute name="width" value="100"/>
+        <Attribute name="height" value="100"/>
+      </DataObject>
+    </PageMap>
+  {% elsif page.handle contains 'roborock-s6-maxv' %}
+    {% assign thumbnail = images['roborock-s6-maxv-thumbnail.jpg'] %}
+    <meta name="thumbnail" content="https:{{ thumbnail | img_url: 'master' }}" />
+    <PageMap>
+      <DataObject type="thumbnail">
+        <Attribute name="src" value="https:{{ thumbnail | img_url: 'master' }}"/>
+        <Attribute name="width" value="100"/>
+        <Attribute name="height" value="100"/>
+      </DataObject>
+    </PageMap>
+  {% elsif page.handle contains 'roborock-s6' %}
+    {% assign thumbnail = images['roborock-s6-thumbnail.jpg'] %}
+    <meta name="thumbnail" content="https:{{ thumbnail | img_url: 'master' }}" />
+    <PageMap>
+      <DataObject type="thumbnail">
+        <Attribute name="src" value="https:{{ thumbnail | img_url: 'master' }}"/>
+        <Attribute name="width" value="100"/>
+        <Attribute name="height" value="100"/>
+      </DataObject>
+    </PageMap>
+  {% elsif page.handle contains 'roborock-s4-max' %}
+    {% assign thumbnail = images['roborock-s4-max-thumbnail.jpg'] %}
+    <meta name="thumbnail" content="https:{{ thumbnail | img_url: 'master' }}" />
+    <PageMap>
+      <DataObject type="thumbnail">
+        <Attribute name="src" value="https:{{ thumbnail | img_url: 'master' }}"/>
+        <Attribute name="width" value="100"/>
+        <Attribute name="height" value="100"/>
+      </DataObject>
+    </PageMap>
+  {% elsif page.handle contains 'roborock-s4' %}
+    {% assign thumbnail = images['roborock-s4-thumbnail.jpg'] %}
+    <meta name="thumbnail" content="https:{{ thumbnail | img_url: 'master' }}" />
+    <PageMap>
+      <DataObject type="thumbnail">
+        <Attribute name="src" value="https:{{ thumbnail | img_url: 'master' }}"/>
+        <Attribute name="width" value="100"/>
+        <Attribute name="height" value="100"/>
+      </DataObject>
+    </PageMap>
+  {% elsif page.handle contains 'roborock-s5-max' %}
+    {% assign thumbnail = images['roborock-s5-max-thumbnail.jpg'] %}
+    <meta name="thumbnail" content="https:{{ thumbnail | img_url: 'master' }}" />
+    <PageMap>
+      <DataObject type="thumbnail">
+        <Attribute name="src" value="https:{{ thumbnail | img_url: 'master' }}"/>
+        <Attribute name="width" value="100"/>
+        <Attribute name="height" value="100"/>
+      </DataObject>
+    </PageMap>
+  {% elsif page.handle contains 'roborock-e4' %}
+    {% assign thumbnail = images['roborock-e4-thumbnail.jpg'] %}
+    <meta name="thumbnail" content="https:{{ thumbnail | img_url: 'master' }}" />
+    <PageMap>
+      <DataObject type="thumbnail">
+        <Attribute name="src" value="https:{{ thumbnail | img_url: 'master' }}"/>
+        <Attribute name="width" value="100"/>
+        <Attribute name="height" value="100"/>
+      </DataObject>
+    </PageMap>
+  {% endif %}
+
+  {% if shop.locale == 'ko' %}
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  {% else %}
+  <meta name="googlefont" content="https://fonts.googleapis.com/css?family=Roboto:400,700">
+  {% endif %}
+
+  <title>
+    {% if template.name != 'index' %}
+      {{ page_title }}{% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} | {{ 'general.meta.tags' | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} | {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}
+    {% else %}
+      {% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} | {{ 'general.meta.tags' | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} | {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %}{{ shop.name }} | {% endunless %}{{ page_title }}
+    {% endif %}
+  </title>
+
+  {% if shop.locale == 'ko' %}
+    {% if template.name == 'index' %}
+      <span itemscope="" itemtype="http://schema.org/Organization">
+        <link itemprop="url" href="https://kr.roborock.com/"/>
+        <a itemprop="sameAs" href="https://blog.naver.com/roborock"></a>
+        <a itemprop="sameAs" href="https://www.facebook.com/RoborockKorea/"></a>
+        <a itemprop="sameAs" href="https://www.youtube.com/channel/UC86CMysBnOMlRdBJEfihcUQ"></a>
+      </span>
+    {% endif %}
+  {% endif %}
+
+
+  {% include 'social-meta-tags' %}
+  {% include 'keywords' %}
+
+  <link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'vars.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'button.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'reset.css' | asset_url }}">
+
+  <style>
+    body:lang(ko){
+      font-family: "Noto Sans KR"!important;
+    }
+
+    .font-bold:lang(ko){
+      font-family: "Noto Sans KR"!important;
+      font-weight: bold!important;
+    }
+
+    .font-header:lang(ko),
+    .font-header:lang(ko){
+      font-family: "Noto Sans KR"!important;
+    }
+
+    .font-family-bold:lang(ko){
+      font-family: "Noto Sans KR"!important;
+      font-weight: bold!important;
+    }
+
+    .popover:lang(ko){
+      font-family: Noto Sans KR;
+    }
+    .pageloadingblink {animation: pageloadingblink infinite 1s;}
+    .invisible {visibility: hidden;}
+    .page-loading {visibility: visible; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%)}
+    @keyframes pageloadingblink {
+      from {color: #ffffff;}
+      to {color: #68d44f;}
+    }
+  </style>
+
+  {% comment %} {{ 'theme.scss' | asset_url | stylesheet_tag }} {% endcomment %}
+
+
+  {% if template.name  %}
+    {% if template.name == '404' %}
+    {% endif %}
+  {% else %}
+    <link rel="stylesheet" href="{{ 'index1.css' | asset_url }}">
+  {% endif %}
+  {{ content_for_header }}
+
+
+ 
+</head>
+
+<body id="{{ page_title | handle }}" class="invisible bg-accents-lighter {% if customer %}customer-logged-in {% endif %}template-{{ template | split: '.' | first | handle }}">
+
+
+{% if template.directory == 'customers' %}
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}"></script>
+{% endif %}
+
+
+  <!--[if (gt IE 9)|!(IE)]><!--><script async src="{{ 'lazysizes.min.js' | asset_url }}"></script><!--<![endif]-->
+  <!--[if lte IE 9]><script src="{{ 'lazysizes.min.js' | asset_url }}"></script><![endif]-->
+
+{% if template.directory == 'customers' %}
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}"></script>
+{% endif %}
+
+{% if page_description %}
+  <meta name="description" content="{{ page_description | escape }}">
+{% endif %}
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace('supports-no-js', 'supports-js');
+
+  var theme = {
+    mapStrings: {
+      addressError: {{ 'homepage.map.address_error' | t | json }},
+      addressNoResults: {{ 'homepage.map.address_no_results' | t | json }},
+      addressQueryLimit: {{ 'homepage.map.address_query_limit_html' | t | json }},
+      authError: {{ 'homepage.map.auth_error_html' | t | json }}
+    }
+  }
+</script>
+
+
+<style>
+
+body .language-popup {
+  display: none;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 999;
+  width: 100%;
+  height: calc(100% + 2px);
+  margin-top: -1px;
+  padding: 20px;
+  border-radius: 0;
+  box-sizing: border-box;
+  background-color: #fff;
+  overflow-y: scroll;
+}
+body .language-popup .language-popup-hr {
+      width: 100%;
+      height: 1px;
+      background-color: rgba(0, 0, 0, 0.1);
+  }
+
+body .language-popup .language-popup-close {
+      width: 20px;
+      height: 20px;
+      float: right;
+      cursor: pointer;
+  }
+
+body .language-popup .language-popup-title {
+      font-size: 24px;
+      font-weight: bold;
+      line-height: 46px;
+      color: black;
+      text-align: left;
+      padding: 0 40px;
+      margin-top: 10px;
+      padding-top: 50px;
+      margin-bottom: 24px;
+  }
+
+body .language-popup .country-region-wrap {
+      padding: 20px 0;
+  }
+body .language-popup .country-region-wrap::after {
+          content: '';
+          display: block;
+          height: 0;
+          clear: both;
+      }
+
+body .language-popup .country-region-wrap .country-region {
+          width: 33.3%;
+          padding-left: 40px;
+          margin: 25px 0;
+          float: left;
+      }
+
+body .language-popup .country-region-wrap img {
+              width: 48px;
+              height: 48px;
+              float: left;
+          }
+
+body .language-popup .country-region-wrap p {
+              float: left;
+              font-size: 20px;
+              line-height: 48px;
+              font-weight: bold;
+              color: black;
+              margin-left: 16px;
+          }
+
+@media (max-width: 941px){
+body .language-popup .country-region-wrap .country-region {
+          padding-left: 0;
+          width: 50%;
+          height: 32px;
+          margin: 20px 0;
+      }
+body .language-popup .language-popup-title {
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 24px;
+      padding: 0 0;
+      margin-top: 10px;
+      padding-top: 20px;
+      margin-bottom: 24px;
+  }
+body .language-popup .language-popup-close {
+      width: 12px;
+      height: 12px;
+  }
+
+body .language-popup .country-region-wrap {
+      padding: 0 0;
+  }
+}
+  .as-localeswitcher{
+    position: relative;
+    z-index: 100;
+  }
+
+
+  .as-localeswitcher.bg-dark {
+      background-color: #333 !important;
+  }
+  .as-localeswitcher .py-2 {
+      padding-top: 16px !important;
+
+      padding-bottom: 16px !important;
+  }
+  .as-localeswitcher .select-region-wrap{
+    width: 400px;
+    padding-left: 8px;
+  }
+  .as-localeswitcher .align-items-start {
+      -ms-flex-align: start !important;
+      align-items: flex-start !important;
+  }
+  .as-localeswitcher .flex-wrap {
+      -ms-flex-wrap: wrap !important;
+      flex-wrap: wrap !important;
+  }
+  .as-localeswitcher .d-flex {
+      display: -ms-flexbox !important;
+      display: flex !important;
+  }
+  .as-localeswitcher .ml-auto, .mx-auto {
+      margin-left: auto !important;
+  }
+  .as-localeswitcher .container {
+      width: 100%;
+      padding-right: 9px;
+      padding-left: 9px;
+      margin-right: auto;
+      margin-left: auto;
+      max-width: 360px;
+  }
+  .as-localeswitcher .text-secondary {
+      color: #d5d5d5 !important;
+  }
+  .as-localeswitcher .order-5 {
+      -ms-flex-order: 5;
+      order: 5;
+  }
+  .as-localeswitcher .select-region-close {
+      min-width: auto;
+  }
+  .as-localeswitcher .select-region-close:hover {
+      background:none;
+  }
+  .as-localeswitcher .select-region-close:focus {
+    background:none;
+  }
+
+  .as-localeswitcher .pr-0, .px-0 {
+      padding-right: 0 !important;
+  }
+  .as-localeswitcher .mr-0, .mx-0 {
+      margin-right: 0 !important;
+  }
+  .as-localeswitcher .mr-1{
+    margin-right: 8px;
+  }
+  .as-localeswitcher .order-3 {
+      -ms-flex-order: 3;
+      order: 3;
+  }
+  .as-localeswitcher .btn {
+      display: inline-block;
+      font-weight: 400;
+      color: #000;
+      text-align: center;
+      vertical-align: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      background-color: transparent;
+      border: 1px solid transparent;
+      padding: 6px 12px;
+      font-size: 16px;
+      line-height: 1.5;
+      border-radius: 2px;
+      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+  }
+  .as-localeswitcher .btn > svg {
+      fill: currentColor;
+      -ms-flex-item-align: center;
+      -ms-grid-row-align: center;
+      align-self: center;
+      width: 1.5em;
+      height: 1.5em;
+      display: block;
+  }
+  .as-localeswitcher .flex-grow-1 {
+      -ms-flex-positive: 1 !important;
+      flex-grow: 1 !important;
+  }
+  .as-localeswitcher .dropdown, .dropleft {
+      position: relative;
+  }
+  .as-localeswitcher .w-100{
+    width: 100%;
+  }
+  .as-localeswitcher .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 1000;
+      display: none;
+      float: left;
+      min-width: 160px;
+      padding: 8px 0;
+      margin: 2px 0 0;
+      font-size: 16px;
+      color: #000;
+      text-align: left;
+      list-style: none;
+      background-color: #f8f8f8;
+      background-clip: padding-box;
+      border: 1px solid rgba(0,0,0,.15);
+      border-radius: 2px;
+  }
+  .as-localeswitcher .btn-blue {
+    color: #fff;
+    background-color: #4b71d9;
+    border-color: #4b71d9;
+  }
+
+  .as-localeswitcher .dropdown-toggle:after {
+      display: inline-block;
+      margin-left: .17em;
+      vertical-align: .17em;
+      content: "";
+      border-top: .2em solid;
+      border-right: .2em solid transparent;
+      border-bottom: 0;
+      border-left: .2em solid transparent;
+      margin-left: auto;
+  }
+  .as-localeswitcher .align-items-center {
+      -ms-flex-align: center!important;
+      align-items: center!important;
+  }
+  .as-localeswitcher .bg-white {
+      background-color: #fff!important;
+  }
+  .as-localeswitcher .select-region-wrap .as-select-region-link {
+      border-radius: 4px;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      text-decoration: none;
+  }
+  .as-localeswitcher .select-region-wrap .as-select-region-link:hover {
+    color: #fff;
+    background-color: #4b71d9;
+    border-color: #4b71d9;
+  }
+  .as-localeswitcher .select-region-wrap .as-select-region-link:focus {
+    color: #fff;
+    background-color: #4b71d9;
+    border-color: #4b71d9;
+  }
+  .as-localeswitcher .select-region-wrap .dropdown-toggle {
+      border-radius: 4px;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      white-space: nowrap;
+      border-color: #fff!important;
+      color: #000!important;
+  }
+
+  .as-localeswitcher .select-region-wrap .dropdown-toggle:hover {
+    border-color: #fff!important;
+    color: #000!important;
+  }
+
+  .as-localeswitcher .select-region-wrap .dropdown-toggle:active {
+    border-color: #fff!important;
+    color: #000!important;
+  }
+
+  .as-localeswitcher .select-region-wrap .dropdown-menu {
+      padding: 6px 12px;
+  }
+  @media (min-width: 752px){
+
+    .as-localeswitcher .order-sm-2 {
+        -ms-flex-order: 2;
+        order: 2;
+    }
+    .as-localeswitcher .container {
+        max-width: 720px;
+    }
+    .as-localeswitcher .align-items-sm-center {
+        -ms-flex-align: center !important;
+        align-items: center !important;
+    }
+    .as-localeswitcher .flex-sm-nowrap {
+        -ms-flex-wrap: nowrap !important;
+        flex-wrap: nowrap !important;
+    }
+
+  }
+
+  @media (min-width: 1128px){
+    .as-localeswitcher .container {
+        max-width: 1080px;
+    }
+  }
+
+  .as-localeswitcher .seclect-region-wrap .dropdown-toggle{
+    border-radius: 4px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .as-localeswitcher .seclect-region-wrap .seclect-region-link{
+    border-radius: 4px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .as-localeswitcher .seclect-region-wrap .dropdown-toggle::after{
+    margin-left: auto;
+  }
+
+  aside.as-localeswitcher .seclect-region-close{
+    min-width: auto;
+  }
+
+  .as-localeswitcher .as-region-name{
+    width: calc(100% - 60px);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  .as-localeswitcher .as-select-region-text{
+    flex-basis: 50%;
+  }
+
+  @media (max-width:751.98px){
+    .as-localeswitcher .as-select-region-text{
+      flex: 1;
+    }
+    .as-localeswitcher .select-region-wrap{
+      padding-left: 0px;
+      margin-top: 8px;
+    }
+  }
+
+  .as-localeswitcher.hidden{
+    display: none;
+  }
+
+  .as-localeswitcher .as-region-img{
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: 24px 24px;
+    margin-right: 12px;
+  }
+
+  .as-localeswitcher .dropdown{
+    width: 0;
+  }
+
+  .as-localeswitcher .flex-shrink-2{
+    flex-shrink: 2;
+  }
+
+  .as-localeswitcher .as-region-info:focus + .dropdown-menu{
+    display: block;
+  }
+  .as-localeswitcher a.dropdown-item{
+    color: #000;
+    text-decoration: none;
+  }
+  .as-localeswitcher a.dropdown-item:active{
+    background:none;
+  }
+</style>
+
+  <aside class="bg-dark as-localeswitcher hidden">
+    <div class="container d-flex align-items-start align-items-sm-center py-2 flex-wrap flex-sm-nowrap">
+      <p class="text-secondary as-select-region-text flex-shrink-2"></p>
+      <div class="ml-auto d-flex select-region-wrap order-5 order-sm-2">
+        <div class="dropdown flex-grow-1">
+          <button class="btn btn-secondary dropdown-toggle w-100 bg-white border-right-0 d-flex align-items-center as-region-info" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <img class="as-region-img rounded-pill" src="{{'logo-globalicon.png' | asset_img_url: 'master' }}">
+            <span class="as-region-name mr-1"></span>
+          </button>
+          <div class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton">
+            <a href="javascript:(0)" class="dropdown-item px-0 d-flex align-items-center as-region-item" data-region="default">
+              <img class="as-region-img" src="{{'logo-globalicon.png' | asset_img_url: 'master' }}">
+              <span class="as-region-name mr-1"></span>
+            </a>
+          </div>
+        </div>
+        <a href="###" class="btn btn-blue as-select-region-link" id="region-continue"></a>
+      </div>
+      <button class="btn pr-0 mr-0 text-secondary order-3 select-region-close" id="localeswitcher-close">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+        <desc>x</desc>
+        <path d="M7.057 8.943l7.057 7.057-7.057 7.057c-0.521 0.521-0.521 1.365 0 1.885s1.365 0.521 1.885 0l7.057-7.057 7.057 7.057c0.521 0.521 1.365 0.521 1.885 0s0.521-1.365 0-1.885l-7.057-7.057 7.057-7.057c0.521-0.521 0.521-1.365 0-1.885s-1.365-0.521-1.885 0l-7.057 7.057-7.057-7.057c-0.521-0.521-1.365-0.521-1.885 0s-0.521 1.365 0 1.885z"></path>
+        </svg>
+      </button>
+    </div>
+  </aside>
+  
+  {% section "location-country" %}
+
+  <header class="page-header">
+    {% section 'message-bar' %}
+    {% section "nav-bar" %}
+  </header>
+
+  {% include "global-settings" %}
+
+  <div class="site-wrapper">
+
+    <div class="grid">
+
+      {{ content_for_layout }}
+
+    </div>
+
+    {% section "main-footer" %}
+
+  </div>
+
+  {% if template.name == 'product' or template.name == 'index' %}
+    <script src="{{ 'option_selection.js' | shopify_asset_url }}"></script>
+    <script>
+      // Set a global variable for theme.js to use on product single init
+      window.theme = window.theme || {};
+      theme.moneyFormat = {{ shop.money_format | json }};
+      theme.productSingleObject = {{ product | json }};
+    </script>
+  {% endif %}
+
+  {% if template.name != 'page' %}
+  {% if template.name != 'article' %}
+  <script src="{{ 'theme.js' | asset_url }}"></script>
+  {% endif %}
+  {% endif %}
+ {% include 'smile-initializer' %}
+
+{% include 'booster-discounts' %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.body.classList.remove('invisible')
+    document.querySelector('.as-page-loading') && document.querySelector('.as-page-loading').classList.add('hidden')
+    document.querySelector('.as-page-loading') && document.querySelector('.as-page-loading').remove()
+  })
+</script>
+
+
+{% if shop.locale == 'en' or shop.locale == 'en-US' or shop.locale == 'en-Global' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="us">
+{% endif %}
+{% if shop.locale == 'fr' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="fr">
+{% endif %}
+{% if shop.locale == 'de' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="de">
+{% endif %}
+{% if shop.locale == 'es' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="es">
+{% endif %}
+{% if shop.locale == 'cn' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="cn">
+{% endif %}
+{% if shop.locale == 'ko' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="kr">
+{% endif %}
+{% if shop.locale == 'sv' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="se">
+{% endif %}
+{% if shop.locale == 'ja' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="jp">
+{% endif %}
+{% if shop.locale == 'ru' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="ru">
+{% endif %}
+{% if shop.locale == 'sl-SI' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="si">
+{% endif %}
+{% if shop.locale == 'en-CA' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="ca">
+{% endif %}
+{% if shop.locale == 'nb' %}
+<input type="hidden" class="as-current-stores" name="current-stores" value="no">
+{% endif %}
+<input type="hidden" class="as-current-page" name="current-page" value="{{page.url | remove_first: "/" }}">
+</body>
+</html>

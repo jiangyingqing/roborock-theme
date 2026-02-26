@@ -1,0 +1,32 @@
+{% if product.available %}
+  {% if product.variants.size == 1 %}
+    {% form 'product', product, class: 'as-purchase-form', novalidate: 'novalidate' %}
+      {% for variant in product.variants %}
+      <input class="as-variant-id" type="hidden" name="id" value="{{ variant.id }}">
+      {% endfor %}
+      <input type="hidden" name="quantity" value="1">
+      <div class="d-grid d-md-block">
+      <button class="as-add2cart btn px-md-4 {% if show_xs_btn %}btn-xs{% else %}btn-sm{% endif %} btn-primary text-capitalize" 
+        type="submit" 
+        data-loading-text="{{ 'products.product.in_cart' | t }}" 
+        data-normal-text="{{ 'products.product.add_to_cart' | t }}">{{ 'products.product.add_to_cart' | t }}</button>
+      </div>
+        {% endform %}
+  {% else %}
+    {% assign variant = product.first_available_variant %}
+    {% form 'product', product, class: 'as-purchase-form', novalidate: 'novalidate' %}
+      <input class="as-variant-id" type="hidden" name="id" value="{{ variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <div class="d-grid d-md-block">
+      <button class="as-add2cart btn px-md-4 {% if show_xs_btn %}btn-xs{% else %}btn-sm{% endif %} btn-primary text-capitalize" 
+        type="submit" 
+        data-loading-text="{{ 'products.product.in_cart' | t }}" 
+        data-normal-text="{{ 'products.product.add_to_cart' | t }}">{{ 'products.product.add_to_cart' | t }}</button>
+      </div>
+    {% endform %}
+  {% endif %}
+{% else %}
+<div class="d-grid d-md-block">
+  <button class="btn px-md-4 {% if show_xs_btn %}btn-xs{% else %}btn-sm{% endif %} btn-dark text-white text-capitalize" type="button" disabled>{{ 'products.product.sold_out' | t }}</button>
+</div>
+  {% endif %}

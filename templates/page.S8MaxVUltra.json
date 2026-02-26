@@ -1,0 +1,144 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-s8mvu": {
+      "type": "roborock-S8MaxVUltra",
+      "blocks": {
+        "recommend_product_Ub9RFM": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/S8_MaxV_Ultra_White_360_360.png",
+            "product_name": "S8 MaxV Ultra",
+            "product_class_name_prefix": "s8-maxv-ultra",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-s8-maxv-ultra-s-alisoy-russkaya-versiya-belyy-2343302093/?_bctx=CAQQ0fiHAQ&at=k2toDMp2EIGk64p3UKDlOqzfXEjNY8UGjDNDJFwj5L5K&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/438912294/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4468956080?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_xW7UaG": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/S8_MaxV_Ultra_Black_ID.png",
+            "product_name": "S8 MaxV Ultra",
+            "product_class_name_prefix": "s8-maxv-ultra",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-s8-maxv-ultra-s-alisoy-russkaya-versiya-chernyy-2343312451/?_bctx=CAQQ0fiHAQ&at=RltywAz46IQEYppkS0yRjBBfMnMlPJsrLOolQHlGgm1j&hs=1",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/438912295/detail.aspx?targetUrl=GP",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/4468954186?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_Ub9RFM",
+        "recommend_product_xW7UaG"
+      ],
+      "settings": {
+        "isShowVacuum": false,
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "btn_text1": "",
+        "open_purchase1": false,
+        "btn_link1": "",
+        "btn_text2": "",
+        "open_purchase2": false,
+        "btn_link2": "",
+        "btn_text3": "",
+        "open_purchase3": false,
+        "btn_link3": "",
+        "show_recommend": true,
+        "recommend_product_title": "S8 MaxV Ultra",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_BEFLYz": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_9N6zH8": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_n38jYm": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_jgzzkF": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_BEFLYz",
+        "channel_9N6zH8",
+        "channel_n38jYm",
+        "channel_jgzzkF"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_NyBnqe": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-s8mvu",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_NyBnqe"
+  ]
+}

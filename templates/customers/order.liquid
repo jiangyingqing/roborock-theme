@@ -1,0 +1,17 @@
+{% layout 'bootstrap-shop' %}
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'index-shop.css' | asset_url }}">
+<script defer src="{{ 'index-shop.js' | asset_url }}"></script>
+<main role="main" id="root" class="bg-light">
+  <div class="container py-5 py-md-7">
+    <div class="row rounded-lg overflow-hidden">
+      <div class="bg-md-white col-md-4 px-md-0 border-right">
+        <div class="bg-md-white h-100">{% render 'account-sidebar' %}</div>
+      </div>    
+      
+      <div class="bg-md-white col-md-8 px-md-0 mt-4 mt-md-0">
+        <div class="bg-md-white">{% render 'order-list', order: order %}</div>
+      </div>
+    </div>
+  </div>
+</main>

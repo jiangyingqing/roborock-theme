@@ -1,0 +1,472 @@
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<link href="{{ 'tof_main.css' | asset_url }}" rel="stylesheet">
+
+{% render 'recommend-product' %}
+
+  <div class="tof_product-container">
+    <section class="tof_section-system">
+      <div class="tof_title">StarSight™ Autonomous System</div>
+      <div class="tof_line"></div>
+      <div class="tof_ecoration">
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+          
+      </div>
+      <div class="tof_subtitle">What is the StarSight™ Autonomous System?</div>
+      <div class="tof_des1"><span>Roborock's StarSight™ Autonomous System leverages industry-first dual-light solid-state LiDAR with 3D Time-of-Flight (ToF) technology to deliver unrivaled navigation.<sup>1</sup> Imagine a world where your robot vacuum can see its surroundings in 3D detail, and seamlessly navigate around and under furniture. That's the power of this autonomous system!  </span>Its advanced depth-sensing provides true 3D spatial awareness, enabling precise localization, comprehensive mapping, and reliable obstacle avoidance - all within a remarkably compact design.</div>
+      <div class="tof_des2">This breakthrough lays the foundation for future upgrades and expanded functionalities, redefining robot vacuum performance.</div>
+      {% if section.settings.indexVideo  %}
+      <div class="tof_video tof_section-video tof_contron-active">
+        <video  muted loop webkit-playsinline="true" poster="{{ 'tof_system_video1_poster.jpg' | file_img_url: 'master'}}" playsinline="true">
+          <source src="{{ 'tof_system_video1.mp4' | file_url }}" type="video/mp4" />
+        </video>
+        <svg class="tof_play" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+          <path d="M52.7061 39.9144L32.9464 54.6963L32.9464 25.1325L52.7061 39.9144Z" fill="white"/>
+        </svg>
+        <svg class="tof_pause" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M35 28C35 27.4477 34.5523 27 34 27H31C30.4477 27 30 27.4477 30 28V52C30 52.5523 30.4477 53 31 53H34C34.5523 53 35 52.5523 35 52V28ZM50 28C50 27.4477 49.5523 27 49 27H46C45.4477 27 45 27.4477 45 28V52C45 52.5523 45.4477 53 46 53H49C49.5523 53 50 52.5523 50 52V28Z" fill="white"/>
+        </svg>
+      </div>
+      {% endif %}
+    </section>
+    <div class="tof_section-system-line">
+      <div class="tof_line"></div>
+    </div>
+    <section class="tof_technologies tof_container-fadein-up-list" start="40%">
+      <div class="tof_title tof_fadein-up">Milestone in Navigation Technologies</div>
+      <div class="tof_img tof_fadein-up-list tof_pc">
+        <picture>
+          <source srcset="{{ 'tof_technologies.png' | file_img_url: 'master' }}"
+        media="(max-width: 751.98px)" loading="lazy">
+          <img class="tof_second-main-con-img tof_second-main-con-1-img"
+            src="{{ 'tof_technologies.png' | file_img_url: 'master' }}" alt="This is a image">
+        </picture>
+      </div>
+      <div class="tof_content">
+        <div class="tof_item tof_item1 tof_fadein-up-list">
+          <div class="tof_title">Before LiDAR Navigation</div>
+          <div class="tof_des1">Random Collision for Navigation</div>
+          <div class="tof_des2">Gyroscope Navigation</div>
+          <div class="tof_des3">Visual Simultaneous Localization and Mapping (VSLAM)</div>
+        </div>
+        <div class="tof_item tof_item2 tof_fadein-up-list">
+          <div class="tof_title">PreciSense™ LiDAR Navigation System</div>
+          <div class="tof_des1">In September 2016, Roborock achieved an early industry breakthrough by mass-producing its LDS-based LiDAR navigation system, improving precision in robot vacuum location and mapping.</div>
+        </div>
+        <div class="tof_item tof_item3 tof_fadein-up-list">
+          <div class="tof_title">StarSight™ Autonomous System</div>
+          <div class="tof_des1">In March 2024, Roborock released the thinnest 3D ToF-navigation robot vacuum<sup>2</sup> with industry-first dual-light solid-state LiDAR, unlocking advanced precision and laying the groundwork for future upgrades.</div>
+        </div>
+      </div>
+      <div class="tof_ecoration">
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+          
+      </div>
+      <div class="tof_technologies-bg">
+        <source srcset="{{ 'tof_section3_bg_m.png' | file_img_url: 'master' }}"
+        media="(max-width: 751.98px)" loading="lazy">
+          <img class="tof_second-main-con-img tof_second-main-con-1-img"
+            src="{{ 'tof_section3_bg.png' | file_img_url: 'master' }}" alt="This is a image">
+        </picture> 
+      </div>
+    </section>
+    <div class="tof_outer-line">
+      <div class="tof_line"></div>
+    </div>
+    <section class="tof_advantages">
+      <div class="tof_ecoration">
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+          
+      </div>
+      <div class="tof_title tof_fadein-up">Advantages of the StarSight™ Autonomous System</div>
+      <div class="tof_line"></div>
+      {% if section.settings.section3Video  %}
+      <div class="tof_box1">
+        <div class="tof_title tof_fadein-up">Enables a Compact Design for Increased Cleaning Coverage</div>
+        <div class="tof_item">
+          <div class="tof_video tof_fadein-up">
+            <video  muted loop webkit-playsinline="true" playsinline="true">
+              <source src="{{ 'tof_advantages1.mp4' | file_url }}" type="video/mp4" />
+            </video>
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+              <path d="M52.7061 39.9144L32.9464 54.6963L32.9464 25.1325L52.7061 39.9144Z" fill="white"/>
+            </svg>
+              
+          </div>
+          <div class="tof_video tof_fadein-up">
+            <video  muted loop webkit-playsinline="true" playsinline="true">
+              <source src="{{ 'tof_advantages2.mp4' | file_url }}" type="video/mp4" />
+            </video>
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+              <path d="M52.7061 39.9144L32.9464 54.6963L32.9464 25.1325L52.7061 39.9144Z" fill="white"/>
+            </svg>
+          </div>
+          <div class="tof_video tof_fadein-up">
+            <video  muted loop webkit-playsinline="true" playsinline="true">
+              <source src="{{ 'tof_advantages3.mp4' | file_url }}" type="video/mp4" />
+            </video>
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M77.0551 39.9089C77.0551 60.8148 60.2425 77.7358 39.5358 77.7358C18.8291 77.7358 2.0166 60.8148 2.0166 39.9089C2.0166 19.0031 18.8291 2.08203 39.5358 2.08203C60.2425 2.08203 77.0551 19.0031 77.0551 39.9089Z" stroke="white" stroke-width="4"/>
+              <path d="M52.7061 39.9144L32.9464 54.6963L32.9464 25.1325L52.7061 39.9144Z" fill="white"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      <div class="tof_box2">
+        <div class="tof_title tof_fadein-up">3D Sensing for Precise Mapping<br> Even in Tricky Areas</div>
+        <div class="tof_content">
+          <div class="tof_item tof_fadein-up">
+            <div class="tof_img">
+              <picture>
+                <source srcset="{{ 'tof_section4_pic1.jpg' | file_img_url: 'master' }}"
+              media="(max-width: 751.98px)" loading="lazy">
+                <img class="tof_second-main-con-img tof_second-main-con-1-img"
+                  src="{{ 'tof_section4_pic1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+              </picture>
+            </div>
+            <div class="tof_text">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 1H14V15" stroke="#FF6535"/>
+                <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+              </svg>
+              Suspended Cabinets
+            </div>
+          </div>
+          <div class="tof_item tof_fadein-up">
+            <div class="tof_img">
+              <picture>
+                <source srcset="{{ 'tof_section4_pic2.jpg' | file_img_url: 'master' }}"
+              media="(max-width: 751.98px)" loading="lazy">
+                <img class="tof_second-main-con-img tof_second-main-con-1-img"
+                  src="{{ 'tof_section4_pic2.jpg' | file_img_url: 'master' }}" alt="This is a image">
+              </picture>
+            </div>
+            <div class="tof_text">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 1H14V15" stroke="#FF6535"/>
+                <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+              </svg>
+              Thin-legged Furniture
+            </div>
+          </div>
+          <div class="tof_item tof_fadein-up">
+            <div class="tof_img">
+              <picture>
+                <source srcset="{{ 'tof_section4_pic3.jpg' | file_img_url: 'master' }}"
+              media="(max-width: 751.98px)" loading="lazy">
+                <img class="tof_second-main-con-img tof_second-main-con-1-img"
+                  src="{{ 'tof_section4_pic3.jpg' | file_img_url: 'master' }}" alt="This is a image">
+              </picture>
+            </div>
+            <div class="tof_text">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 1H14V15" stroke="#FF6535"/>
+                <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+              </svg>
+              Under Furniture
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tof_box3">
+        <div class="tof_title tof_fadein-up">Smooth Cleaning with Improved Obstacle Recognition</div>
+        <div class="tof_content">
+          <div class="tof_item tof_fadein-up">
+            <div class="tof_img">
+              <picture>
+                <source srcset="{{ 'tof_section5_pic1.jpg' | file_img_url: 'master' }}"
+              media="(max-width: 751.98px)" loading="lazy">
+                <img class="tof_second-main-con-img tof_second-main-con-1-img"
+                  src="{{ 'tof_section5_pic1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+              </picture>
+            </div>
+            <div class="tof_text">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 1H14V15" stroke="#FF6535"/>
+                <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+              </svg>
+              Small Items<sup>*</sup>
+              </div>
+          </div>
+          <div class="tof_item tof_fadein-up">
+            <div class="tof_img">
+              <picture>
+                <source srcset="{{ 'tof_section5_pic2.jpg' | file_img_url: 'master' }}"
+              media="(max-width: 751.98px)" loading="lazy">
+                <img class="tof_second-main-con-img tof_second-main-con-1-img"
+                  src="{{ 'tof_section5_pic2.jpg' | file_img_url: 'master' }}" alt="This is a image">
+              </picture>
+            </div>
+            <div class="tof_text">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 1H14V15" stroke="#FF6535"/>
+                <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+              </svg>
+              Unexpected Obstacles
+              </div>
+          </div>
+          <div class="tof_item tof_fadein-up">
+            <div class="tof_img">
+              <picture>
+                <source srcset="{{ 'tof_section5_pic3.jpg' | file_img_url: 'master' }}"
+              media="(max-width: 751.98px)" loading="lazy">
+                <img class="tof_second-main-con-img tof_second-main-con-1-img"
+                  src="{{ 'tof_section5_pic3.jpg' | file_img_url: 'master' }}" alt="This is a image">
+              </picture>
+            </div>
+            <div class="tof_text">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 1H14V15" stroke="#FF6535"/>
+                <path d="M14.0002 1L1.07715 13.9231" stroke="#FF6535"/>
+              </svg>
+              73 Types of Objects Recognizable
+              </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tof_des tof_fadein-up">* Based on internal testing carried out by the manufacturer, Roborock Qrevo Slim can see and bypass square building blocks down to as small 3cm wide and 3cm tall. Actual accuracy depends on the environment.</div>
+      <div class="tof_ecoration tof_ecoration2">
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+          
+      </div>
+    </section>
+    <div class="tof_outer-line">
+      <div class="tof_line"></div>
+    </div>
+    <div class="tof_experience">
+      <div class="tof_ecoration">
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M9.78223 12.4844L-0.000382781 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M25 12.4844L15.2174 12.4844" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 9.7832L12.5 0.000593781" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+          <path d="M12.5 25L12.5 15.2174" stroke="#DE1818"/>
+        </svg>
+          
+      </div>
+      <div class="tof_title tof_fadein-up">Experience the StarSight™ Autonomous System with</div>
+      <div class="tof_content">
+        <div class="tof_item tof_fadein-up">
+          <div class="tof_img">
+            <picture>
+              <source srcset="{{ 'tof_section6_pic1.jpg' | file_img_url: 'master' }}"
+            media="(max-width: 751.98px)" loading="lazy">
+              <img class="tof_second-main-con-img tof_second-main-con-1-img"
+                src="{{ 'tof_section6_pic1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            </picture>
+          </div>
+          <div class="tof_left">
+            <div class="tof_item-title">Roborock Qrevo Slim with Multifunctional Dock 3.0</div>
+            <a href="{{ section.settings.learn_more_url }}" class="tof_item-btn">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="tof_experience-bg">
+        <source srcset="{{ 'tof_experience_bg_m.png' | file_img_url: 'master' }}"
+        media="(max-width: 751.98px)" loading="lazy">
+          <img class="tof_second-main-con-img tof_second-main-con-1-img"
+            src="{{ 'tof_experience_bg.png' | file_img_url: 'master' }}" alt="This is a image">
+        </picture> 
+      </div>
+    </div>
+    <section data-section="57" class="tof_section tof_notes-container">
+      <p><span style='font-size:1.3em'>*</span>Images are for illustration purposes only and may not exactly represent the product.</p>
+      <p><span>1.</span>Roborock was the first in the robot vacuum industry to implement 3D ToF functionality using a dual-transmitter approach, as the technology officially launched earlier in 2024.</p>
+      <p><span>2.</span>Based on research conducted by the manufacturer as of Sept 1, 2024, within the 3D ToF-navigation robot vacuum category.</p>
+    </section>
+   
+  </div>
+  
+
+  <div class="tof_full_screen_video">
+    <button type="button" class="tof_video-close tof_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="tof_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="tof_full_video" role="document">
+      <div class="tof_modal-body">
+        <div class="tof_embed-responsive tof_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="tof_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<script defer src="{{ 'tof_main.js' | asset_url }}"></script>
+
+{% render 'back-to-top' %}
+
+{% include 'ga4-data-layer' %}
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "text",
+        "id": "learn_more_url",
+        "label": "learn_more_url",
+      },
+      {
+        "type": "checkbox",
+        "id": "indexVideo",
+        "label": "Show indexVideo",
+        "default": false
+      }, 
+      {
+        "type": "checkbox",
+        "id": "section3Video",
+        "label": "Show section3Video",
+        "default": false
+      }, 
+    ],
+    "blocks": [
+     
+    ]
+  }
+{% endschema %}

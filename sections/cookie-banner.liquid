@@ -1,0 +1,225 @@
+{% if section.settings.eu_only %}
+  <input type="hidden" class="as-cookie-banner-setting" value="eu">
+{% else %}
+  <input type="hidden" class="as-cookie-banner-setting" value="global">
+{% endif %}
+<!-- {% if section.settings.policy_link %}
+  {% capture cookies_policy_link %}
+    <a class="text-primary" target="_blank" rel="noopener" href="{{ section.settings.policy_link }}">{{ 'general.cookie.cookies_policy_link' | t }}</a>
+  {% endcapture %}
+{% else %}
+  {% capture cookies_policy_link %}
+    {{ 'general.cookie.cookies_policy_link' | t }}
+  {% endcapture %}
+{% endif %} -->
+<script type="text/template" id="as-cookie-banner-template">
+  <div id="as-cookie-banner" class="cookie-bar cookie-bar-height w-100 is-active position-fixed" style="background: rgba(0,0,0,0.9);">
+    <div class="container-fluid" style="padding: 3px 0;">
+      <div class="pt-5 pb-4 pt-sm-4 mr-lg-5 row align-items-center justify-content-center justify-content-sm-between text-left position-relative flex-column flex-sm-row">
+        <div class="mb-4 mb-sm-0 col-12 col-sm-5 offset-sm-1 px-sm-2" style="padding:0 34px;">
+          <p class="mb-0 text-white font-adjust">{{ 'general.cookie.cookies_information_html' | t }}</p>
+        </div>
+        <div class="pr-md-6 col-12 col-sm-auto d-flex flex-sm-row flex-column-reverse px-sm-2 cookie-btn-wrapper" style="padding:0 34px;">
+          <a data-lazyload-toggle="modal" data-target="#as-cookie-popup" class="as-cookie-setting btn btn-light rounded-pill mx-sm-2 mt-sm-0 text-uppercase d-block d-sm-inline-block" style="margin-top:16px;cursor: pointer;font-size: 14px;padding-left:32px;padding-right:32px;padding-top:8px;padding-bottom:6px;">{{ 'general.cookie.cookie_settings_button' | t }}</a>
+          <a class="as-cookie-accept btn btn-primary rounded-pill mx-sm-2 text-white text-uppercase d-block d-sm-inline-block" style="cursor: pointer;font-size: 14px;padding-left:32px;padding-right:32px;padding-top:8px;padding-bottom:6px;">{{ 'general.cookie.accept_all' | t }}</a>
+        </div>
+        <button class="as-close border-0 btn cookie-close w-auto position-absolute px-4 py-3" style="top:0;right:0;">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L13 13" stroke="#ABABAB" stroke-linecap="round"/>
+              <path d="M13 1L0.999999 13" stroke="#ABABAB" stroke-linecap="round"/>
+            </svg>                
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</script>
+
+<style>
+  @media (max-width: 752px) {
+    .modal-content.modal-content-cookiepopup{
+      min-height: 100vh;
+      border-radius: 0;
+    }
+  }
+
+  .cookie-bar-height {
+    min-height: 120px;
+  }
+
+  @media (max-width: 576px) {
+    /*.cookie-bar-height {*/
+    /*  min-height: 340px;*/
+    /*}*/
+    .font-adjust {
+    font-size: 14px;
+    }
+    #as-cookie-banner{
+      z-index: 99999
+    }
+    #as-cookie-banner .cookie-btn-wrapper{
+      flex-direction: row !important;
+      justify-content: space-between !important;
+    }
+    .cookie-btn-wrapper .as-cookie-setting.btn{
+      padding: 0.375rem 0.75rem !important;
+      margin-top: 0 !important;
+      width: 48.5% !important;
+      font-size: 12px !important;
+    }
+    .cookie-btn-wrapper .as-cookie-accept.btn{
+      padding: 0.375rem 0.75rem !important;
+      width: 48.5% !important;
+      font-size: 12px !important;
+    }
+  }
+  .cookie-banner-link {
+    color: blue !important;
+    text-decoration: underline !important;
+  }
+</style>
+
+<script type="text/template" id="as-cookie-popup-template">
+  <div class="fade modal cookie-popup" id="as-cookie-popup" tabindex="-1" aria-labelledby="cookiePopup" aria-hidden="true">
+    <div class="modal-dialog modal-lg m-0 m-sm-auto modal-dialog-centered" role="document">
+      <div class="modal-content modal-content-cookiepopup p-4 p-sm-5 row no-gutters flex-column justify-content-between flex-sm-row justify-content-sm-center" style="border:0;">
+        <button type="button" class="btn popup-close m-0 m-sm-3 px-3" style="top:0" data-dismiss="modal" aria-label="close">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L13 13" stroke="#ABABAB" stroke-linecap="round"/>
+              <path d="M13 1L0.999999 13" stroke="#ABABAB" stroke-linecap="round"/>
+            </svg>                
+          </span>
+        </button>
+        <div class="col-12 col-sm-11">
+          <div class="modal-header px-0 py-sm-4 py-4 position-relative" style="border-color:#727272;">
+            <h5 class="modal-title" style="font-size: 24px;font-family:ProximaNova-Bold;">{{ 'general.cookie.settings.cookie_settings_title' | t }}</h5>
+          </div>
+          <div class="modal-body p-0 mt-4 mt-sm-6">
+            <div>
+              <p class="mb-2 mb-sm-4">{{ 'general.cookie.settings.newsletter_policy_information_html' | t }}</p>
+            </div>
+            <div class="accordion" id="accordionCookieList">
+              <div class="accordion-item">
+                <h2 class="accordion-header d-flex font-family-bold" id="headingOne">
+                  <button class="accordion-btn btn collapsed text-left w-100 px-4 position-relative" style="font-size: 16px;font-family:ProximaNova-Bold;" type="button" data-toggle="collapse" data-target="#collapseCookieOne" aria-expanded="false" aria-controls="collapseCookieOne">
+                    <div class="d-flex align-items-center h-100 position-absolute" style="left:0;top:-1px;">{% render 'icon-check-circle' %}</div>
+                    {{ 'general.cookie.settings.necessary_and_functional_cookies_title' | t }}
+                  </button>
+                </h2>
+                <div id="collapseCookieOne" class="accordion-collapse collapse border-0" aria-labelledby="headingOne" data-parent="#accordionCookieList">
+                  <div class="accordion-body px-4 py-0">
+                      {{ 'general.cookie.settings.necessary_and_functional_cookies_description_html' | t }}
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header d-flex font-family-bold" id="headingTwo">
+                  <button class="accordion-btn btn collapsed text-left w-100 px-4 position-relative" style="font-size: 16px;font-family:ProximaNova-Bold;" type="button" data-toggle="collapse" data-target="#collapseCookieTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    <div class="d-flex align-items-center h-100 position-absolute" style="left:0;top:-1px;">{% render 'icon-minus-circle' %}</div>
+                    {{ 'general.cookie.settings.reporting_and_analytical_cookies_title' | t }}
+                  </button>
+                </h2>
+                <div id="collapseCookieTwo" class="accordion-collapse collapse border-0" aria-labelledby="headingTwo" data-parent="#accordionCookieList">
+                  <div class="accordion-body px-4 py-0">
+                      {{ 'general.cookie.settings.reporting_and_analytical_cookies_description_html' | t }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-11 pb-sm-0" style="padding-bottom:48px;">
+          <div class="d-flex flex-column-reverse d-lg-block py-3 py-sm-4 border-top-0 text-sm-right mx-sm-n2">
+            <button class="as-cookie-popup-required-only btn btn-outline-dark mt-lg-0 rounded-pill px-4 mx-sm-2" style="margin-top:16px;font-size: 14px;"><p style="padding-top:2px;">{{ 'general.cookie.required_only_button' | t }}</p></button>
+            <button class="as-cookie-popup-accept btn btn-primary rounded-pill px-4 mx-sm-2" style="font-size: 14px;"><p style="padding-top:2px;">{{ 'general.cookie.accept_all' | t }}</p></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</script>
+
+<script type="text/template" id="as-global-cookie-popup-template">
+  <div class="fade modal cookie-popup" id="as-global-cookie-popup" tabindex="-1" aria-labelledby="globalCookiePopup" aria-hidden="true">
+    <div class="modal-dialog modal-lg m-0 m-sm-auto modal-dialog-centered" role="document">
+      <div class="modal-content modal-content-cookiepopup p-4 px-sm-7 p-sm-5 row no-gutters flex-column justify-content-between flex-sm-row justify-content-sm-center" style="border:0;">
+        <button type="button" class="btn popup-close m-0 m-sm-3 px-3" style="top:0" data-dismiss="modal" aria-label="close">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L13 13" stroke="#ABABAB" stroke-linecap="round"/>
+              <path d="M13 1L0.999999 13" stroke="#ABABAB" stroke-linecap="round"/>
+            </svg>                
+          </span>
+        </button>
+        <div class="col-12 col-sm-11">
+          <div class="modal-header px-0 py-sm-4 py-4 position-relative" style="border-color:#727272;">
+            <h5 class="modal-title" style="font-size: 24px;font-family:ProximaNova-Bold;">{{ 'general.cookie.settings.cookie_settings_title' | t }}</h5>
+          </div>
+          <div class="modal-body p-0 mt-4 mt-sm-6">
+            <div>
+              <p class="mb-2 mb-sm-4">{{ 'general.cookie.settings.newsletter_policy_information_html' | t }}</p>
+            </div>
+            <div class="accordion" id="globalAccordionCookieList">
+              <div class="accordion-item">
+                <h2 class="accordion-header d-flex font-family-bold" id="headingOne">
+                  <button class="accordion-btn btn collapsed text-left w-100 px-4 position-relative" style="font-size: 16px;font-family:ProximaNova-Bold;" type="button" data-toggle="collapse" data-target="#collapseCookieOne" aria-expanded="false" aria-controls="collapseCookieOne">
+                    <div class="d-flex align-items-center h-100 position-absolute" style="left:0;top:-1px;">{% render 'icon-check-circle' %}</div>
+                    {{ 'general.cookie.settings.necessary_and_functional_cookies_title' | t }}
+                  </button>
+                </h2>
+                <div id="collapseCookieOne" class="accordion-collapse collapse border-0" aria-labelledby="headingOne" data-parent="#globalAccordionCookieList">
+                  <div class="accordion-body px-4 py-0">
+                      {{ 'general.cookie.settings.necessary_and_functional_cookies_description_html' | t }}
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header d-flex font-family-bold" id="headingTwo">
+                  <button class="accordion-btn btn collapsed text-left w-100 px-4 position-relative" style="font-size: 16px;font-family:ProximaNova-Bold;" type="button" data-toggle="collapse" data-target="#collapseCookieTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    <div class="d-flex align-items-center h-100 position-absolute" style="left:0;top:-1px;">{% render 'icon-check-circle' %}</div>
+                    {{ 'general.cookie.settings.reporting_and_analytical_cookies_title' | t }}
+                  </button>
+                </h2>
+                <div id="collapseCookieTwo" class="accordion-collapse collapse border-0" aria-labelledby="headingTwo" data-parent="#globalAccordionCookieList">
+                  <div class="accordion-body px-4 py-0">
+                      {{ 'general.cookie.settings.reporting_and_analytical_cookies_description_html' | t }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-11 pb-sm-0" style="padding-bottom:72px;">
+          <div class="d-flex flex-column-reverse d-lg-block py-3 py-sm-4 border-top-0 text-sm-right mx-sm-n2">
+            <button class="as-cookie-popup-required-only btn btn-outline-dark mt-lg-0 rounded-pill px-4 mx-sm-2" style="margin-top:16px;font-size: 14px;"><p style="padding-top:2px;">{{ 'general.cookie.required_only_button' | t }}</p></button>
+            <button class="as-cookie-popup-accept btn btn-primary rounded-pill px-4 mx-sm-2" style="font-size: 14px;"><p style="padding-top:2px;">{{ 'general.cookie.accept_all' | t }}</p></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</script>
+
+
+{% schema %}
+  {
+    "name": "Cookie Banner",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "eu_only",
+        "label": "Cookies Bar only shows on EU regions",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "policy_link",
+        "label": "Cookie policy link"
+      }
+    ]
+  }
+{% endschema %}
+
+

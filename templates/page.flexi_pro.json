@@ -1,0 +1,124 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-flexi-pro": {
+      "type": "roborock-flexi-pro",
+      "blocks": {
+        "recommend_product_ihRDBL": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/Flexi_Pro_360_360.png",
+            "product_name": "Roborock Flexi Pro",
+            "product_class_name_prefix": "roborock-flexi-pro",
+            "link1": "https://www.ozon.ru/product/vertikalnyy-moyushchiy-pylesos-roborock-flexi-pro-russkaya-versiya-17000-pa-uborka-po-krayam-1mm-1664150692/?at=DqtD7R9AKIAo6X7RFjgpVEuwkjVp4C9kZYpwf4w5Yq5",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "https://www.wildberries.ru/catalog/253933428/detail.aspx?targetUrl=EX",
+            "link_image2": "shopify://shop_images/WB_Navigation_Bar.png",
+            "link3": "//market.yandex.ru/card/slug/103481181722?businessId=29845802",
+            "link_image3": "shopify://shop_images/Yandex_Navigation_Bar.png",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_ihRDBL"
+      ],
+      "settings": {
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "showMainLive": false,
+        "mainLiveYoutubeId": "",
+        "btn_text1": "Купить",
+        "open_purchase1": true,
+        "btn_link1": "",
+        "btn_text2": "Купить",
+        "open_purchase2": true,
+        "btn_link2": "",
+        "btn_text3": "",
+        "open_purchase3": false,
+        "btn_link3": "",
+        "show_recommend": true,
+        "recommend_product_title": "Roborock Flexi Pro",
+        "recommend_product_btn": "Купить"
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_DndPNn": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_kgKEjr": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_dwfjFC": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_MiWt4E": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_DndPNn",
+        "channel_kgKEjr",
+        "channel_dwfjFC",
+        "channel_MiWt4E"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_T3pr7n": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-flexi-pro",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_T3pr7n"
+  ]
+}

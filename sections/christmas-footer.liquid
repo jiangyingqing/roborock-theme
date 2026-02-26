@@ -1,0 +1,694 @@
+<link rel="stylesheet" href="{{ 'store-collectionPage-index.css' | asset_url }}">
+<script defer src="{{ 'new-deals.js' | asset_url }}"></script>
+<style>
+.EQ-MOB{
+  display: none !important;
+}
+.EQ-PC{
+  display: block !important;
+}
+.christmas-footer-container{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 141px 0 60px 0;
+  box-sizing: border-box;
+  position: relative;
+}
+.christmas-footer-bg{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -2;
+}
+.christmas-footer-bg figure{
+  width: 100%;
+  height: 100%;
+}
+.christmas-footer-bg img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.christmas-playlists{
+  width: 708px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.christmas-playlists .christmas-playlists-title{
+  width: 100%;
+  text-align: center;
+  font-size: 40px;
+  line-height: 1;
+  color: #fff;
+  font-family: ProximaNova-Bold;
+  margin-bottom: 32px;
+}
+.christmas-playlists .christmas-playlists-subtitle{
+  width: 100%;
+  text-align: center;
+  font-size: 22px;
+  line-height: 1;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.christmas-playlists .christmas-playlists-des{
+  width: 543px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 18px;
+  color: #fff;
+}
+.christmas-playlists .christmas-playlists-box{
+  width: 100%;
+  margin-top: 32px;
+  background-color: #FFFBF2;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 48px 64px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+}
+.christmas-playlists .christmas-playlists-ct{
+  width: 230px;
+}
+.christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-banner{
+  width: 230px;
+  height: 230px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-banner img{
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+}
+.christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-title{
+  width: 100%;
+  font-size: 18px;
+  line-height: 1;
+  color: #000;
+  font-family: ProximaNova-Bold;
+  margin-top: 15px;
+}
+.christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-des{
+  width: 100%;
+  font-size: 13px;
+  line-height: 16px;
+  color: #535353;
+  word-break: break-all;
+  margin-top: 10px;
+}
+.christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-listen{
+  display: block;
+  width: 100%;
+  height: 50px;
+  line-height: 50px;
+  border-radius: 25px;
+  background: rgba(0, 72, 43, 1);
+  font-size: 14px;
+  color: #F2EAD8;
+  text-align: center;
+  margin-top: 16px;
+  cursor: pointer;
+  transition: all 0.5s;
+}
+.christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-listen:hover{
+  background: rgba(0, 72, 43, 0.9);
+  color: #F2EAD8;
+}
+.christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-listen img{
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  margin-left: 4px;
+}
+.christmas-playlists .christmas-playlists-list{
+  width: 286px;
+}
+.christmas-playlists .christmas-playlists-list .christmas-playlists-list-item{
+  width: 100%;
+  padding-bottom: 14px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #E1E1E1;
+  display: flex;
+  align-items: center;
+}
+.christmas-playlists .christmas-playlists-list .christmas-playlists-list-item .christmas-playlists-list-item-banner{
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-right: 16px;
+}
+.christmas-playlists .christmas-playlists-list .christmas-playlists-list-item .christmas-playlists-list-item-banner img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.christmas-playlists .christmas-playlists-list .christmas-playlists-list-item .christmas-playlists-list-item-text{
+  flex: 1;
+}
+.christmas-playlists .christmas-playlists-list .christmas-playlists-list-item .christmas-playlists-list-item-song{
+  width: 100%;
+  font-size: 14px;
+  line-height: 1;
+  color: #000;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.christmas-playlists .christmas-playlists-list .christmas-playlists-list-item .christmas-playlists-list-item-singer{
+  width: 100%;
+  font-size: 12px;
+  line-height: 1;
+  color: #535353;
+}
+.christmas-playlists .christmas-playlists-list .christmas-playlists-list-item + .christmas-playlists-list-item{
+  margin-top: 14px;
+} 
+.christmas-playlists .christmas-playlists-list .christmas-playlists-list-item:last-child{
+  border-bottom: 0;
+}
+
+.christmas-email-container {
+  padding-top: 240px;
+}
+.christmas-email-container .christmas-email-text-area .christmas-p-title {
+  font-family: ProximaNova-Bold;
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 40px;
+  text-align: center;
+  color: #fff;
+}
+.christmas-email-container .christmas-email-text-area .christmas-p-input {
+  -webkit-box-pack: center;
+  -moz-box-pack: center;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: flex;
+  font-size: 18px;
+  -webkit-justify-content: center;
+  justify-content: center;
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+  border-radius: 500px;
+}
+.christmas-email-container .christmas-email-text-area .christmas-p-input .christmas-input-box {
+  border-radius: 500px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: flex;
+  width: 450px;
+  overflow: hidden;
+}
+.christmas-email-container .christmas-email-text-area .christmas-p-input .christmas-input-box input {
+  -webkit-box-flex: 0;
+  -moz-box-flex: 0;
+  border: none;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 83%;
+  font-size: 18px;
+  color: #757575;
+  line-height: 26px;
+  outline: none;
+  padding: 15px 37px;
+  box-sizing: border-box;
+}
+.christmas-email-container .christmas-email-text-area .christmas-p-input .christmas-bg-primary {
+  -webkit-box-flex: 0;
+  -moz-box-flex: 0;
+  background-color: #fff;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 17%;
+  padding: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 6px;
+}
+.christmas-email-container .christmas-email-text-area .christmas-p-input .christmas-bg-primary button {
+  background: none;
+  border: none;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  outline: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #00482B;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.christmas-email-container .christmas-email-text-area .christmas-p-input .christmas-email-input {
+  border: 2px solid #ececec;
+  border-radius: 1.5em;
+  font-size: 24px;
+  height: 2.4em;
+  padding: 0 4em 0 1em;
+  width: 20em;
+}
+.christmas-email-container .christmas-email-text-area .christmas-p-input .christmas-input-button {
+  background-color: #ea0029;
+  border-radius: 0 1.5em 1.5em 0;
+  font-size: 24px;
+  height: 2.6em;
+  position: absolute;
+  right: 0;
+  top: -0.02em;
+  width: 3.6em;
+}
+.christmas-email-container .christmas-a-area{
+  margin-top: 20px;
+  text-align: center;
+}
+.christmas-email-container .christmas-a-area a{
+  font-size: 14px;
+  line-height: 14px;
+  color: #fff;
+  text-decoration: underline;
+}
+.christmas-email-container .christmas-a-area a + a{
+  margin-left: 20px;
+}
+.christmas-email-container .christmas-a-area a:hover{
+  color: #fff;
+  opacity: 0.9;
+}
+@media(max-width:750px) {
+  .EQ-MOB{
+    display: block !important;
+  }
+  .EQ-PC{
+    display: none !important;
+  }
+  .christmas-footer-container{
+    padding: 70px 16px 80px 16px;
+  }
+  .christmas-playlists{
+    width: 100%;
+  }
+  .christmas-playlists .christmas-playlists-title{
+    width: 100%;
+    font-size: 32px;
+    line-height: 39px;
+  }
+  .christmas-playlists .christmas-playlists-subtitle{
+    width: 287px;
+    font-size: 16px;
+    line-height: 20px;
+    margin-top: 20px;
+  }
+  .christmas-playlists .christmas-playlists-des{
+    width: 287px;
+    font-size: 16px;
+    line-height: 20px;
+    margin-top: 16px;
+  }
+  .christmas-playlists .christmas-playlists-box{
+    margin-top: 40px;
+    padding: 40px 28px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .christmas-playlists .christmas-playlists-ct{
+    width: 100%;
+  }
+  .christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-banner{
+    margin: 0 auto;
+  }
+  .christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-title{
+    text-align: center;
+    margin-top: 20px;
+  }
+  .christmas-playlists .christmas-playlists-ct .christmas-playlists-ct-des{
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 16px;
+  }
+  .christmas-playlists .christmas-playlists-ct-listen{
+    display: block;
+    width: 100%;
+    height: 50px;
+    line-height: 50px;
+    border-radius: 25px;
+    background: rgba(0, 72, 43, 1);
+    font-size: 14px;
+    color: #F2EAD8!important;
+    text-align: center;
+    margin-top: 49px;
+    cursor: pointer;
+    transition: all 0.5s;
+  }
+  .christmas-playlists.christmas-playlists-ct-listen:hover{
+    background: rgba(0, 72, 43, 0.9);
+    color: #F2EAD8!important;
+  }
+  .christmas-playlists .christmas-playlists-ct-listen img{
+    width: 24px;
+    height: 24px;
+    object-fit: cover;
+    margin-left: 4px;
+  }
+  .christmas-playlists .christmas-playlists-list{
+    width: 100%;
+  }
+  .christmas-playlists .christmas-playlists-list .christmas-playlists-list-item{
+    width: 100%;
+    border-top: 1px solid #E1E1E1;
+    border-bottom: 0;
+    padding-top: 14px;
+    padding-bottom: 0;
+  }
+  
+
+  .christmas-email-container {
+    padding-top: 160px;
+    width: 100%;
+  }
+  .christmas-email-container .christmas-text-area .christmas-email {
+    margin: 0 auto;
+    width: 100%;
+  }
+  .christmas-email-container .christmas-text-area .christmas-p-title {
+    font-size: 32px;
+    width: 100%;
+  }
+  .christmas-email-container .christmas-text-area .christmas-p-desc {
+    font-size: 16px;
+  }
+  .christmas-email-container .christmas-text-area .christmas-p-input .christmas-input-box {
+    width: 90%;
+  }
+  .christmas-email-container .christmas-text-area .christmas-p-input .christmas-input-box input {
+    font-size: 14px;
+    line-height: 20px;
+    padding: 10px 20px;
+  }
+  .christmas-email-container .christmas-text-area .christmas-p-input .christmas-bg-primary button svg {
+    width: 17px;
+    height: 16px;
+  }
+  .christmas-email-container .christmas-text-area .christmas-p-input .christmas-bg-primary button svg image{
+    width: 17px;
+    height: 16px;
+  }
+}
+</style>
+<div class="christmas-footer-container">
+
+  <div class="christmas-footer-bg">
+    <figure>
+      <picture>
+      {% if section.settings.mob_image and section.settings.mob_image != ''%}
+      <source media="(max-width: 751.98px)" srcset="{{ section.settings.mob_image | img_url: 'master' }}">
+      {% else %}
+      <source media="(max-width: 751.98px)" srcset="{{'christmas-footer-bg_mob.png'| file_img_url: 'master' }}">
+      {% endif %}
+        {% if section.settings.pc_image and section.settings.pc_image != ''%}
+        <img alt="{{ section.settings.image_alt }}" class="lazyload lazypreload w-100" src="{{ section.settings.pc_image | img_url: 'master' }}" srcset="{{ section.settings.pc_image | img_url: 'master' }}">
+        {% else %}
+        <img loading="lazy" src="{{ 'christmas-footer-bg.png' | file_img_url: 'master' }}" srcset="{{ 'christmas-footer-bg.png' | file_img_url: 'master' }}" alt="" />
+        {% endif %}
+      </picture>
+    </figure>
+  </div>
+
+  {% if section.settings.show_playlists %}
+  <div class="christmas-playlists">
+    {% if section.settings.playlists_title and section.settings.playlists_title != ''%}
+    <p class="christmas-playlists-title">
+      {{ section.settings.playlists_title }}
+    </p>
+    {% endif %}
+    {% if section.settings.playlists_subtitle and section.settings.playlists_subtitle != ''%}
+    <p class="christmas-playlists-subtitle">
+      {{ section.settings.playlists_subtitle }}
+    </p>
+    {% endif %}
+    {% if section.settings.playlists_des and section.settings.playlists_des != ''%}
+    <p class="christmas-playlists-des">
+      {{ section.settings.playlists_des }}
+    </p>
+    {% endif %}
+    <div class="christmas-playlists-box">
+      <div class="christmas-playlists-ct">
+        <div class="christmas-playlists-ct-banner">
+          {% if section.settings.playlists_box_image and section.settings.playlists_box_image != ''%}
+            <img loading="lazy" src="{{ section.settings.playlists_box_image | img_url: 'master' }}" alt="" />
+            {% else %}
+            <img loading="lazy" src="{{ 'christmas-playlists-banner.png' | file_img_url: 'master' }}" alt="" />
+          {% endif %}
+        </div>
+        <p class="christmas-playlists-ct-title">
+          {{ section.settings.playlists_box_title }}
+        </p>
+        <p class="christmas-playlists-ct-des">
+          {{ section.settings.playlists_box_des }}
+        </p>
+        <a class="christmas-playlists-ct-listen EQ-PC" href="{{ section.settings.playlists_link}}">
+          {{ section.settings.playlists_btn_text }}
+          <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.5 17L12.5 12L15 9.5L16.25 8.25L16.875 7.625L17.1875 7.3125" stroke="#F2EAD8" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+            <path d="M17.5 15.75V14.5V12V7H12.5L10 7H8.75" stroke="#F2EAD8" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="christmas-playlists-list">
+        {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="christmas-playlists-list-item">
+            {% if block.settings.song_image and block.settings.song_image != ''%}
+            <div class="christmas-playlists-list-item-banner">
+              <img loading="lazy" src="{{ block.settings.song_image | img_url: 'master' }}" alt="" />
+            </div>
+            {% endif %}
+            <div class="christmas-playlists-list-item-text">
+              <p class="christmas-playlists-list-item-song">
+                {{block.settings.song_name}}
+              </p>
+              <p class="christmas-playlists-list-item-singer">
+                {{block.settings.song_singer}}
+              </p>
+            </div>
+          </div>
+        {%- endfor -%}
+        {%- endif -%}
+      </div>
+      <a class="christmas-playlists-ct-listen EQ-MOB">
+        {{ section.settings.playlists_btn_text }}
+        <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.5 17L12.5 12L15 9.5L16.25 8.25L16.875 7.625L17.1875 7.3125" stroke="#F2EAD8" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+          <path d="M17.5 15.75V14.5V12V7H12.5L10 7H8.75" stroke="#F2EAD8" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if section.settings.show_email %}
+  <div class="christmas-email-container">
+    <div class="christmas-email-text-area">
+      <!-- form元素要保留 -->
+      <section class="christmas-email christmas-container">
+        {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+            <div class="christmas-newsletter--form christmas-py-9 christmas-space-responsive">
+              <div class="christmas-note christmas-form-success">{{ 'christmas.index.subscription_success' | t }}</div>
+            </div>
+          {% else %}
+            <h2 class="christmas-p-title">{{ section.settings.email_title }}</h2>
+            <div class="christmas-p-input">
+              <input
+                type="hidden"
+                name="contact[tags]"
+                autocomplete="off"
+                value="{{ shop.locale }}-{{section.settings.link}}">
+              <div class="christmas-input-box">
+                <input
+                  style="outline: none;"
+                  type="email"
+                  required
+                  value="{% if customer %}{{ customer.email }}{% endif %}"
+                  placeholder="{{ 'general.index.Email_address' | t }}"
+                  name="contact[email]"
+                  id="Email"
+                  autocorrect="off"
+                  autocapitalize="off">
+                <span class="christmas-bg-primary">
+                  <button
+                    id="Subscribe"
+                    type="submit"
+                    aria-label="Subscription now">
+                    <span>
+                      <svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M17.3748 4.83612L18.082 5.54323L26.207 13.6682L26.9141 14.3753L26.207 15.0824L18.082 23.2074L17.3748 23.9146L15.9606 22.5003L16.6677 21.7932L23.0856 15.3753L5.49985 15.3753L4.49985 15.3753V13.3753L5.49985 13.3753L23.0856 13.3753L16.6677 6.95744L15.9606 6.25034L17.3748 4.83612Z" fill="white"/>
+                      </svg>
+                    </span>
+                    <span class="christmas-newsletter__submit-text--small">
+                      <span class="christmas-icon christmas-icon-arrow-right" aria-hidden="true"></span>
+                    </span>
+                  </button>
+                </span>
+              </div>
+            </div>
+          {% endif %}
+        {% endform %}
+      </section>
+    </div>
+    <p class="christmas-a-area">
+      <a href="{{ section.settings.footer_link1}}" target="_blank">{{ section.settings.footer_text1}}</a>
+      <a href="{{ section.settings.footer_link2}}" target="_blank">{{ section.settings.footer_text2}}</a>
+    </p>
+  </div>
+  {% endif %}
+</div>
+{% schema %}
+  {
+    "name": "Christmas Footer",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_playlists",
+        "label": "Show Roborock Spotify Playlists",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "pc_image",
+        "label": "Christmas Footer Background image for pc"
+      },
+      {
+        "type": "image_picker",
+        "id": "mob_image",
+        "label": "Christmas Footer Background image for mobile"
+      },
+      {
+        "type": "text",
+        "id": "playlists_title",
+        "label": "Playlists Title",
+        "default": "Roborock Playlists"
+      },
+      {
+        "type": "text",
+        "id": "playlists_subtitle",
+        "label": "Playlists Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "playlists_des",
+        "label": "Playlists Description"
+      },
+      {
+        "type": "image_picker",
+        "id": "playlists_box_image",
+        "label": "Playlists Box Image"
+      },
+      {
+        "type": "text",
+        "id": "playlists_box_title",
+        "label": "Playlists Box Title",
+        "default": "Roborock Spotify Playlists"
+      },
+      {
+        "type": "text",
+        "id": "playlists_box_des",
+        "label": "Playlists Box Description"
+      },
+      {
+        "type": "text",
+        "id": "playlists_btn_text",
+        "label": "Playlists Button Text",
+        "default": "Listen Now"
+      },
+      {
+        "type": "url",
+        "id": "playlists_link",
+        "label": "Listen Link",
+        "info": "Listen Link"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_email",
+        "label": "Show Roborock Email",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "email_title",
+        "label": "Email title",
+        "default": "Welcome to Roborock!"
+      },
+      {
+        "type": "text",
+        "id": "footer_text1",
+        "label": "Footer text 1",
+        "default": "Политика конфиденциальности"
+      },
+      {
+        "type": "url",
+        "id": "footer_link1",
+        "label": "Footer Link 1",
+        "info": "Footer Link 1"
+      },
+      {
+        "type": "text",
+        "id": "footer_text2",
+        "label": "Footer text 2",
+        "default": "Пользовательское соглашение"
+      },
+      {
+        "type": "url",
+        "id": "footer_link2",
+        "label": "Footer Link 2",
+        "info": "Footer Link 2"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "SongList",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "song_image",
+            "label": "Song Image"
+          },
+          {
+            "type": "text",
+            "label": "Song Name",
+            "id": "song_name"
+          },
+          {
+            "type": "text",
+            "label": "Song Singer",
+            "id": "song_singer"
+          }
+        ]
+      }
+    ],
+    "presets": []
+  }
+{% endschema %}

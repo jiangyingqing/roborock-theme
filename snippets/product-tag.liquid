@@ -1,0 +1,19 @@
+<span class="product-tag {% if content == blank %} transparent {% endif %}">{{ content }}</span>
+
+{% style %}
+.product-tag {
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--brand-color);
+  background: #FEF2F4;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-transform: capitalize;
+  height: 20px;
+}
+
+.product-tag.transparent {
+  background: none;
+}
+{% endstyle %}

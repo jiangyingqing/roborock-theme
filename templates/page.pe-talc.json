@@ -1,0 +1,289 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "pe-talc": {
+      "type": "pe-talc",
+      "blocks": {
+        "spu_slider_yUqJzg": {
+          "type": "spu_slider",
+          "settings": {
+            "title": "Серия Roborock QV / QR",
+            "spu_key": "Roborock QV / QR Series+",
+            "product_image": "shopify://shop_images/PE_B.png",
+            "product_desc": "<p>Система HyperForce® с мощностью всасывания 10 000 Па¹</p><p>Многофункциональная док-станция</p><p>Система обхода препятствий Reactive Tech</p><p>Боковая щетка с защитой от наматывания</p><p>Цельнорезиновая основная щетка</p><p>Две подъемные вращающиеся салфетки</p><p>Простое управление в приложении</p>",
+            "buy_now": "Купить сейчас",
+            "learn_more": "",
+            "learn_more_link": "",
+            "coming_soon": ""
+          }
+        },
+        "spu_slider_qr3bHB": {
+          "type": "spu_slider",
+          "settings": {
+            "title": "Серия Roborock QV / QR",
+            "spu_key": "Roborock QV / QR Series",
+            "product_image": "shopify://shop_images/PE_B.png",
+            "product_desc": "<p>Система HyperForce® с мощностью всасывания 8000 Па¹</p><p>Многофункциональная док-станция</p><p>Система обхода препятствий Reactive Tech</p><p>Боковая щетка с защитой от наматывания</p><p>Цельнорезиновая основная щетка</p><p>Две подъемные вращающиеся салфетки</p><p>Простое управление в приложении</p>",
+            "buy_now": "Купить сейчас",
+            "learn_more": "",
+            "learn_more_link": "",
+            "coming_soon": ""
+          }
+        },
+        "spu_slider_p7JTXY": {
+          "type": "spu_slider",
+          "settings": {
+            "title": "Roborock S8 Pro/S8 Pro+",
+            "spu_key": "Roborock Q10V / Q10V+",
+            "product_image": "shopify://shop_images/Talc_plus_B.png",
+            "product_desc": "<p>Система HyperForce® с мощностью всасывания 10 000 Па¹</p><p>Двойная система защиты от наматывания</p><p>Система уборки шваброй VibraRise® 2.0</p><p>Система обхода препятствий Reactive Tech</p><p>Навигация с помощью лидара PreciSense®</p><p>Док-станция с автовыгрузкой мусора*</p><p>Простое управление в приложении</p>",
+            "buy_now": "Купить сейчас",
+            "learn_more": "",
+            "learn_more_link": "",
+            "coming_soon": ""
+          }
+        },
+        "spu_slider_NnWePb": {
+          "type": "spu_slider",
+          "settings": {
+            "title": "Roborock Q8 Max Pro/ Q8 Max Pro+",
+            "spu_key": "Roborock Q10P / Q10P+",
+            "product_image": "shopify://shop_images/Talc_Lite_plus_B.png",
+            "product_desc": "<p>Система HyperForce® с мощностью всасывания 10 000 Па¹</p><p>Двойная система защиты от наматывания</p><p>Автоматический подъем системы уборки шваброй</p><p>Система обхода препятствий Reactive Tech</p><p>Навигация с помощью лидара PreciSense®</p><p>Док-станция с автовыгрузкой мусора*</p><p>Простое управление в приложении</p>",
+            "buy_now": "Купить сейчас",
+            "learn_more": "",
+            "learn_more_link": "",
+            "coming_soon": ""
+          }
+        },
+        "spu_slider_U4H63c": {
+          "type": "spu_slider",
+          "settings": {
+            "title": "Roborock Q8 / Q8+",
+            "spu_key": "Roborock Q7T / Q7T+",
+            "product_image": "shopify://shop_images/Talc_c_pro_plus_B.png",
+            "product_desc": "<p>Система HyperForce® с мощностью всасывания 10 000 Па¹</p><p>Двойная система защиты от наматывания</p><p>Три уровня расхода воды</p><p>Навигация с помощью лидара PreciSense®</p><p>Док-станция с автовыгрузкой мусора*</p><p>Удобное приложение для управления</p>",
+            "buy_now": "Купить сейчас",
+            "learn_more": "",
+            "learn_more_link": "",
+            "coming_soon": ""
+          }
+        },
+        "spu_slider_a9qKGx": {
+          "type": "spu_slider",
+          "disabled": true,
+          "settings": {
+            "title": "Roborock Q7B / Q7B+",
+            "spu_key": "Roborock Q7B / Q7B+",
+            "product_image": "shopify://shop_images/Talc_c_plus_B.png",
+            "product_desc": "<p>Система HyperForce® с мощностью всасывания 8000 Па¹</p><p>Двойная система защиты от наматывания</p><p>Три уровня расхода воды</p><p>Навигация с помощью лидара PreciSense®</p><p>Док-станция с автовыгрузкой мусора*</p><p>Удобное приложение для управления</p>",
+            "buy_now": "Купить сейчас",
+            "learn_more": "",
+            "learn_more_link": "",
+            "coming_soon": ""
+          }
+        },
+        "sku_slider_HUYFnn": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock QV35S",
+            "sku_image": "shopify://shop_images/PE_B.png",
+            "spu_key": "Roborock QV / QR Series+"
+          }
+        },
+        "sku_slider_pHwqNC": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock QV35A",
+            "sku_image": "shopify://shop_images/PE_B.png",
+            "spu_key": "Roborock QV / QR Series"
+          }
+        },
+        "sku_slider_XAMW3Q": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock S8 Pro",
+            "sku_image": "shopify://shop_images/Talc_B.png",
+            "spu_key": "Roborock Q10V / Q10V+"
+          }
+        },
+        "sku_slider_x6gA7c": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock S8 Pro+",
+            "sku_image": "shopify://shop_images/Talc_plus_B.png",
+            "spu_key": "Roborock Q10V / Q10V+"
+          }
+        },
+        "sku_slider_k9k3dR": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock Q8 Max Pro",
+            "sku_image": "shopify://shop_images/Talc_Lite_B.png",
+            "spu_key": "Roborock Q10P / Q10P+"
+          }
+        },
+        "sku_slider_6FdGMx": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock Q8 Max Pro+",
+            "sku_image": "shopify://shop_images/Talc_Lite_plus_B.png",
+            "spu_key": "Roborock Q10P / Q10P+"
+          }
+        },
+        "sku_slider_VzkEDm": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock Q8",
+            "sku_image": "shopify://shop_images/Talc_c_pro_B.png",
+            "spu_key": "Roborock Q7T / Q7T+"
+          }
+        },
+        "sku_slider_WUzWai": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock Q8+",
+            "sku_image": "shopify://shop_images/Talc_c_pro_plus_B.png",
+            "spu_key": "Roborock Q7T / Q7T+"
+          }
+        },
+        "sku_slider_FbQYBj": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock Q7B",
+            "sku_image": "shopify://shop_images/Talc_c_B.png",
+            "spu_key": "Roborock Q7B / Q7B+"
+          }
+        },
+        "sku_slider_kLqKYr": {
+          "type": "sku_slider",
+          "settings": {
+            "title": "Roborock Q7B+",
+            "sku_image": "shopify://shop_images/Talc_c_plus_B.png",
+            "spu_key": "Roborock Q7B / Q7B+"
+          }
+        }
+      },
+      "block_order": [
+        "spu_slider_yUqJzg",
+        "spu_slider_qr3bHB",
+        "spu_slider_p7JTXY",
+        "spu_slider_NnWePb",
+        "spu_slider_U4H63c",
+        "spu_slider_a9qKGx",
+        "sku_slider_HUYFnn",
+        "sku_slider_pHwqNC",
+        "sku_slider_XAMW3Q",
+        "sku_slider_x6gA7c",
+        "sku_slider_k9k3dR",
+        "sku_slider_6FdGMx",
+        "sku_slider_VzkEDm",
+        "sku_slider_WUzWai",
+        "sku_slider_FbQYBj",
+        "sku_slider_kLqKYr"
+      ],
+      "settings": {
+        "title": "Серия Roborock Q",
+        "remask": "<p>Изображения и видеоролики приведены исключительно в справочных целях; фактическое изделие может немного отличаться. </p><p>*Эту функцию имеют только некоторые модели. Точная информация находится в описании продукта.</p><p>1. В соответствии с результатами внутренних испытаний, выполненных производителем согласно требованиям стандарта IEC 62885-2:2021 / 5.11 в режиме Max+ с полностью заряженным аккумулятором. Фактические результаты зависят от внешних факторов. Мощность всасывания может варьироваться в зависимости от страны или региона.</p>",
+        "image": "shopify://shop_images/PeTalc_top_banner_PC.png",
+        "mob_image": "shopify://shop_images/PeTalc_top_banner_Mob.png"
+      }
+    },
+    "pe-talc-channel": {
+      "type": "pe-talc-channel",
+      "blocks": {
+        "channel_b6MMyG": {
+          "type": "channel",
+          "settings": {
+            "title": "Roborock",
+            "image": "shopify://shop_images/pe-talc-logo-roborock.png"
+          }
+        },
+        "channel_Uy6WN6": {
+          "type": "channel",
+          "settings": {
+            "title": "Target",
+            "image": "shopify://shop_images/pe-talc-logo-target.png"
+          }
+        },
+        "channel_in4Kr3": {
+          "type": "channel",
+          "settings": {
+            "title": "Amazon",
+            "image": "shopify://shop_images/pe-talc-logo-Amazon.png"
+          }
+        },
+        "channel_qNXKeR": {
+          "type": "channel",
+          "settings": {
+            "title": "Costco",
+            "image": "shopify://shop_images/pe-talc-logo-costco.png"
+          }
+        },
+        "channel_qBVFW9": {
+          "type": "channel",
+          "settings": {
+            "title": "Walmart"
+          }
+        },
+        "channel_pKUjHp": {
+          "type": "channel",
+          "settings": {
+            "title": "Bestbuy",
+            "image": "shopify://shop_images/pe-talc-logo-Bestbuy.png"
+          }
+        },
+        "1598847126570": {
+          "type": "channel",
+          "settings": {
+            "title": "Homedepot"
+          }
+        }
+      },
+      "block_order": [
+        "channel_b6MMyG",
+        "channel_Uy6WN6",
+        "channel_in4Kr3",
+        "channel_qNXKeR",
+        "channel_qBVFW9",
+        "channel_pKUjHp",
+        "1598847126570"
+      ],
+      "settings": {
+        "product_title": "Выберите предпочитаемую модель",
+        "channel_title": "Где вы хотели бы совершить покупку?"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Subscribe now to receive a $15 Roborock  voucher for your next robot purchase.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_eY8xbN": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "pe-talc",
+    "pe-talc-channel",
+    "subscription-popup",
+    "back_to_top_con_eY8xbN"
+  ]
+}

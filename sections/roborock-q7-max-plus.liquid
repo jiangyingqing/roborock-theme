@@ -1,0 +1,896 @@
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+
+<link href="{{ 'reactff_main.css' | asset_url }}" rel="stylesheet">
+
+{% render 'recommend-product' %}
+
+<div id="sideBtn" >
+    {{ 'q7max.side-btn' | t }}
+</div>
+<section class="reactff_q7-maxv-serise-container">
+      <div class="reactff_content">
+        <div class="reactff_img_box reactff_pc">
+          <img loading="lazy" class="reactff_img reactff_active" src="{{ 'reactff_q7max1.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+          <img loading="lazy" class="reactff_img" src="{{ 'reactff_q7max.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+        </div>
+        <div class="reactff_img_box reactff_mob">
+          <img loading="lazy" class="reactff_img reactff_active" src="{{ 'reactff_q7max1_mob.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+          <img loading="lazy" class="reactff_img" src="{{ 'reactff_q7max_mob.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+        </div>
+        <div class="reactff_popup-img"></div>
+        <div class="reactff_textcont">
+          <div class="reactff_contbox">
+            <div class="reactff_title">{{ 'q7max.q7-container.title' | t }}</div>
+            <div id="popup-tab" class="reactff_tab">
+              <div class="reactff_tabTitle reactff_active" data-pid="0">{{ 'q7max.q7-container.tabTitle1' | t }}</div>
+              <div class="reactff_tabTitle" data-pid="1">{{ 'q7max.q7-container.tabTitle2' | t }}</div>
+            </div>
+            <div class="reactff_tabbody">
+              <div class="reactff_tabCard reactff_active" data-pid="1">
+                {{ 'q7max.q7-container.tabCard1_html' | t }}
+              </div>
+              <div class="reactff_tabCard" data-pid="2">
+                {{ 'q7max.q7-container.tabCard2_html' | t }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="reactff_q7max-container">
+      <section data-section="1" class="reactff_section reactff_section-first">
+        <div class="reactff_section-first-container">
+          <picture aria-label="This is a image" class="reactff_section-first-picture">
+            <source media="(max-width:750px)" srcset="{{ 'reactff_section-first-bg-mobile.jpg' |  asset_img_url: 'master'  }}">
+            <img loading="lazy" src="{{ 'reactff_section-first-bg.jpg' |  asset_img_url: 'master'  }}" alt="q7max" />
+          </picture>
+          <div class="reactff_text-area">
+            <div class="reactff_moveToTop">
+              <p class="reactff_p-title reactff_font-bold">{{ 'q7max.container.title' | t }}</p>
+              <p class="reactff_p-subtitle">{{ 'q7max.container.titledes' | t }}</p>
+              <div class="reactff_flex reactff_play-div">
+                <p class="reactff_p-play reactff_videoBtn">{{ 'q7max.container.btn' | t }}<span class="reactff_icon-play"></span></p>
+                {% if section.settings.showPurchase %}
+                <button class="reactff_purchase-btn" data-toggle="modal"
+                  data-target="#sales-channel-modal-of-{{ page.handle }}">
+                  {{ section.settings.purchaseText }} >
+                </button>
+                {% endif %}
+                <p id="product_subscription_b" class="reactff_subscribe">
+                  {{ 'q7max.container.subscribe' | t }}<svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="22" height="16" rx="3" stroke="#1D1D1D" stroke-width="1.9" stroke-miterlimit="10"/>
+                    <path d="M4 7L11.6489 9.86833C11.8753 9.95322 12.1247 9.95322 12.3511 9.86833L20 7" stroke="#1D1D1D" stroke-width="2"/>
+                  </svg>
+                </p>
+              </div>
+              <div class="reactff_prizeList">
+                <!-- <picture aria-label="This is a image" class="reactff_prize_robo">
+                  <source media="(max-width:750px)" srcset="{{ 'reactff_RO202205.png' |   asset_img_url: 'master'   }}">
+                  <img loading="lazy" src="{{ 'reactff_RO202205.png' |   asset_img_url: 'master'   }}" alt="red dot">
+                </picture> -->
+                <picture aria-label="This is a image" class="reactff_red-dot">
+                  <source media="(max-width:750px)" srcset="{{ 'reactff_PD2022_mob.png' |   asset_img_url: 'master'   }}">
+                  <img loading="lazy" src="{{ 'reactff_PD2022_web.png' |   asset_img_url: 'master'   }}" alt="red dot">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!--      <div class="reactff_height-50"></div>-->
+      <section data-section="2" class="reactff_section reactff_section-second">
+        <div class="reactff_section-second-container">
+          <div class="reactff_section-second-item">
+            <picture aria-label="This is a image" class="reactff_width-100 reactff_item-pic">
+              <source media="(max-width:750px)"
+                srcset="{{ 'reactff_section-second-bg1-mobile.jpg' |  asset_img_url: 'master'  }}">
+              <img loading="lazy" src="{{ 'reactff_section-second-bg1.jpg' |  asset_img_url: 'master'  }}" alt="q7max" class="reactff_width-100" />
+            </picture>
+            <p class="reactff_position-center reactff_font-bold reactff_item-text">{{ 'q7max.section-second.title1_html' | t }}</p>
+          </div>
+          <div class="reactff_section-second-item" id="autoEmptyDockPure">
+            <picture aria-label="This is a image" class="reactff_width-100 reactff_item-pic">
+              <source media="(max-width:750px)"
+                srcset="{{ 'reactff_section-second-bg2-mobile.jpg' |  asset_img_url: 'master'  }}">
+              <img loading="lazy" src="{{ 'reactff_section-second-bg2.jpg' |  asset_img_url: 'master'  }}" alt="q7max" class="reactff_width-100" />
+            </picture>
+            <p class="reactff_position-center reactff_font-bold reactff_item-text">{{ 'q7max.section-second.title2_html' | t }}</p>
+          </div>
+          <div class="reactff_section-second-item">
+            <picture aria-label="This is a image" class="reactff_width-100 reactff_item-pic">
+              <source media="(max-width:750px)"
+                srcset="{{ 'reactff_section-second-bg3-mobile.jpg' |  asset_img_url: 'master'  }}">
+              <img loading="lazy" src="{{ 'reactff_section-second-bg3.jpg' |  asset_img_url: 'master'  }}" alt="q7max" class="reactff_width-100" />
+            </picture>
+            <p class="reactff_position-center reactff_font-bold reactff_item-text">{{ 'q7max.section-second.title3_html' | t }}</p>
+          </div>
+          <div class="reactff_section-second-item">
+            <picture aria-label="This is a image" class="reactff_width-100 reactff_item-pic">
+              <source media="(max-width:750px)"
+                srcset="{{ 'reactff_section-second-bg4-mobile.jpg' |  asset_img_url: 'master'  }}">
+              <img loading="lazy" src="{{ 'reactff_section-second-bg4.jpg' |  asset_img_url: 'master'  }}" alt="q7max" class="reactff_width-100" />
+            </picture>
+            <p class="reactff_position-center reactff_font-bold reactff_item-text">{{ 'q7max.section-second.title4_html' | t }}</p>
+          </div>
+          <div class="reactff_section-second-item">
+            <picture aria-label="This is a image" class="reactff_width-100 reactff_item-pic">
+              <source media="(max-width:750px)"
+                srcset="{{ 'reactff_section-second-bg5-mobile.jpg' |  asset_img_url: 'master'  }}">
+              <img loading="lazy" src="{{ 'reactff_section-second-bg5.jpg' |  asset_img_url: 'master'  }}" alt="q7max" class="reactff_width-100" />
+            </picture>
+            <p class="reactff_position-center reactff_font-bold reactff_item-text">{{ 'q7max.section-second.title5_html' | t }}</p>
+          </div>
+          <div class="reactff_section-second-item">
+            <picture aria-label="This is a image" class="reactff_width-100 reactff_item-pic">
+              <source media="(max-width:750px)"
+                srcset="{{ 'reactff_section-second-bg6-mobile.jpg' |  asset_img_url: 'master'  }}">
+              <img loading="lazy" src="{{ 'reactff_section-second-bg6.jpg' |  asset_img_url: 'master'  }}" alt="q7max" class="reactff_width-100" />
+            </picture>
+            <p class="reactff_position-center reactff_font-bold reactff_item-text">{{ 'q7max.section-second.title6_html' | t }}</p>
+          </div>
+          <div class="reactff_section-second-item">
+            <p class="reactff_position-center reactff_item-p reactff_item-text">
+              {{ 'q7max.section-second.title7_html' | t }}
+            </p>
+          </div>
+        </div>
+      </section>
+      <section data-section="3" class="reactff_section reactff_section-third">
+        <div class="reactff_section-third-container reactff_flex-center">
+          <!--          <picture aria-label="This is a image" class="reactff_height-100">-->
+          <!--            <source media="(max-width:750px)" srcset="{{ 'reactff_section-third-bg-mobile.png' |  asset_img_url: 'master'  }}">-->
+          <!--            <img loading="lazy"-->
+          <!--              src="{{ 'reactff_section-third-bg.png' |  asset_img_url: 'master'  }}"-->
+          <!--              alt="q7max"-->
+          <!--              class="reactff_height-100"-->
+          <!--            />-->
+          <!--          </picture>-->
+          <video aria-label="This is a video" class="reactff_height-100 reactff_pc-show" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'reactff_section-third-bg.mp4' |  asset_url  }}" type="video/mp4" />
+          </video>
+          <video aria-label="This is a video" class="reactff_height-100 reactff_mobile-show" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'reactff_section-third-bg-mob.mp4' |  asset_url  }}" type="video/mp4" />
+          </video>
+          <div class="reactff_position-center reactff_text-area1">
+            <p class="reactff_p-title reactff_font-bold">{{ 'q7max.section-third.title1' | t }}</p>
+            <p class="reactff_p-desc reactff_font-content">
+              {{ 'q7max.section-third.desc1_html' | t }}
+            </p>
+          </div>
+          <div class="reactff_position-center reactff_text-area2">
+            <p class="reactff_p-title reactff_font-bold">{{ 'q7max.section-third.title2' | t }}</p>
+            <p class="reactff_p-desc reactff_font-content">
+              {{ 'q7max.section-third.desc2_html' | t }}
+            </p>
+          </div>
+          <div class="reactff_white-modal"></div>
+          <!--          <div class="reactff_mobile-show">-->
+          <!--            <picture aria-label="This is a image" class="reactff_height-100">-->
+          <!--              <source media="(max-width:750px)" srcset="{{ 'reactff_section-third-bg-mobile.png' |  asset_img_url: 'master'  }}">-->
+          <!--              <img loading="lazy"-->
+          <!--                      src="{{ 'reactff_section-third-bg.png' |  asset_img_url: 'master'  }}"-->
+          <!--                      alt="q7max"-->
+          <!--                      class="reactff_height-100"-->
+          <!--              />-->
+          <!--            </picture>-->
+          <!--            <div class="reactff_position-center reactff_text-area2">-->
+          <!--              <p class="reactff_p-title reactff_font-bold">Durable Grime Removal</p>-->
+          <!--              <p class="reactff_p-desc reactff_font-content">-->
+          <!--                A long-lasting all-rubber brush with spiraling blades powerfully-->
+          <!--                agitates carpets to release more dirt, flicks dust into the vacuum-->
+          <!--                stream, and strongly resists hair tangles.-->
+          <!--              </p>-->
+          <!--            </div>-->
+          <!--            <div class="reactff_white-modal"></div>-->
+          <!--          </div>-->
+        </div>
+      </section>
+      <section data-section="4" class="reactff_section reactff_section-forth" id="section4">
+        <div class="reactff_s1">
+          <h2 class="reactff_section-title">{{ 'q7max.section-forth.title_html' | t }}</h2>
+          <h3 class="reactff_section-subtitle">{{ 'q7max.section-forth.subtitle' | t }}</h3>
+        </div>
+        <div class="reactff_s1-box reactff_pc-show">
+          <img loading="lazy" class="reactff_s1-fixed" alt="This is a image">
+
+          <div class="reactff_s3">
+            <div class="reactff_s3-content">
+              <img loading="lazy" src="{{ 'reactff_section4-4.png' |  asset_img_url: 'master'  }}" class="reactff_s3-fixed" alt="This is a image">
+              <div class="reactff_s3-text">
+                <div class="reactff_s3-text-div reactff_s3-text1">
+                  <h5>{{ 'q7max.section-forth.s3text1' | t }}</h5>
+                  <p>{{ 'q7max.section-forth.s3text2' | t }}</p>
+                </div>
+                <div class="reactff_s3-text-div reactff_s3-text2">
+                  <h5>{{ 'q7max.section-forth.s3text3' | t }}</h5>
+                  <p>{{ 'q7max.section-forth.s3text4' | t }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reactff_s1-box-m reactff_mobile-show">
+          <img loading="lazy" class="reactff_s1-fixed reactff_s1-fixed-m" alt="This is a image">
+          <canvas id="s1-fixed-m"></canvas>
+        </div>
+        <div class="reactff_s2">
+          <p class="reactff_p-text reactff_font-content">{{ 'q7max.section-forth.s2text_html' | t }}</p>
+        </div>
+        <div class="reactff_s3 reactff_mobile-show">
+          <div class="reactff_s3-content">
+            <img loading="lazy" src="{{ 'reactff_section4-4.png' |  asset_img_url: 'master'  }}" class="reactff_s3-fixed" alt="This is a image">
+            <div class="reactff_s3-text">
+              <div class="reactff_s3-text-div reactff_s3-text1">
+                <h5>{{ 'q7max.section-forth.s3text1' | t }}</h5>
+                <p>{{ 'q7max.section-forth.s3text2' | t }}</p>
+              </div>
+              <div class="reactff_s3-text-div reactff_s3-text2">
+                <h5>{{ 'q7max.section-forth.s3text3' | t }}</h5>
+                <p>{{ 'q7max.section-forth.s3text4' | t }}</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+      <section data-section="5" class="reactff_section reactff_section-fifth">
+        <div class="reactff_s1">
+          <div class="reactff_s1-content reactff_mobile-hide">
+            <div class="reactff_left">
+              <img loading="lazy" src="{{ 'reactff_section5-1.png' |  asset_img_url: 'master'  }}" alt="This is a image">
+            </div>
+            <div class="reactff_right">
+              <h2 class="reactff_moveToTop reactff_font-bold">{{ 'q7max.section-fifth.title' | t }}</h2>
+              <p class="reactff_moveToTop">{{ 'q7max.section-fifth.desc' | t }}</p>
+              <div class="reactff_animate-text">
+                <div class="reactff_moveToTop">
+                  <h5>{{ 'q7max.section-fifth.content1.quantity' | t }}<span>
+                      {{ 'q7max.section-fifth.content1.unit' | t }}</span></h5>
+                  <p>{{ 'q7max.section-fifth.content1.text_html' | t }}</p>
+                </div>
+                <div class="reactff_moveToTop">
+                  <h5>{{ 'q7max.section-fifth.content2.quantity' | t }}<span>
+                      {{ 'q7max.section-fifth.content2.unit' | t }}</span></h5>
+                  <p>{{ 'q7max.section-fifth.content2.text' | t }}</p>
+                </div>
+                <div class="reactff_moveToTop">
+                  <h5 style="font-size: 40px;">{{ 'q7max.section-fifth.content3.text1' | t }}</h5>
+                  <p>{{ 'q7max.section-fifth.content3.text2' | t }}</p>
+                </div>
+              </div>
+              <div class="reactff_moveToTop" style="padding-top: 10px">
+                <img loading="lazy" src="{{ 'reactff_section5-2.png' |  asset_img_url: 'master'  }}" class="reactff_right-bottom-img" alt="This is a image">
+              </div>
+            </div>
+          </div>
+          <div class="reactff_s1-content reactff_mobile-show">
+            <h2 class="reactff_font-bold reactff_moveToTop">{{ 'q7max.section-fifth.title' | t }}</h2>
+            <p class="reactff_moveToTop">{{ 'q7max.section-fifth.desc' | t }}</p>
+            <img loading="lazy" src="{{ 'reactff_section5-1.png' |  asset_img_url: 'master'  }}" alt="This is a image">
+            <h5 class="reactff_moveToTop">
+              {{ 'q7max.section-fifth.content1.quantity' | t }}<span>{{ 'q7max.section-fifth.content1.unit' | t }}</span>
+            </h5>
+            <p class="reactff_moveToTop">{{ 'q7max.section-fifth.content1.text_html' | t }}</p>
+            <h5 class="reactff_moveToTop">
+              {{ 'q7max.section-fifth.content2.quantity' | t }}<span>{{ 'q7max.section-fifth.content2.unit' | t }}</span>
+            </h5>
+            <p class="reactff_moveToTop">{{ 'q7max.section-fifth.content2.text' | t }}</p>
+            <h5 class="reactff_special-text reactff_moveToTop">{{ 'q7max.section-fifth.content3.text1' | t }}</h5>
+            <p class="reactff_moveToTop">{{ 'q7max.section-fifth.content3.text2' | t }}</p>
+            <img loading="lazy" src="{{ 'reactff_section5-2.png' |  asset_img_url: 'master'  }}" alt="This is a image">
+          </div>
+        </div>
+
+      </section>
+      <section data-section="6" class="reactff_section reactff_section-sixth">
+        <div class="reactff_s1 reactff_mobile-hide">
+          <div class="reactff_s1-left">
+            <h2 class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.title_html' | t }}</h2>
+            <p class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.desc' | t }}</p>
+            <h5 class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.text1' | t }}</h5>
+            <p class="reactff_s1-left-p reactff_moveToTop">{{ 'q7max.section-sixth.content1.text2' | t }}</p>
+            <h5 class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.text3' | t }}</h5>
+            <p class="reactff_s1-left-p reactff_moveToTop">{{ 'q7max.section-sixth.content1.text4' | t }}</p>
+          </div>
+          <div class="reactff_s1-right">
+            <img loading="lazy" src="{{ 'reactff_section6-1.png' |  asset_img_url: 'master'  }}" alt="This is a image">
+          </div>
+        </div>
+        <div class="reactff_s2 reactff_mobile-hide">
+          <div class="reactff_s2-left">
+            <h2 class="reactff_moveToTop">{{ 'q7max.section-sixth.content2.title_html' | t }}</h2>
+            <p class="reactff_moveToTop">{{ 'q7max.section-sixth.content2.desc_html' | t }}</p>
+            <h5 class="reactff_moveToTop">{{ 'q7max.section-sixth.content2.desc2' | t }}</h5>
+            <p class="reactff_moveToTop">{{ 'q7max.section-sixth.content2.desc3_html' | t }}</p>
+            <img loading="lazy" src="{{ 'reactff_section6-2.png' |  asset_img_url: 'master'  }}" alt="This is a image">
+          </div>
+          <div class="reactff_s2-right">
+            <img loading="lazy" src="{{ 'reactff_section6-3.png' |  asset_img_url: 'master'  }}" alt="This is a image">
+          </div>
+        </div>
+        <div class="reactff_s1 reactff_mobile-show">
+          <h2 class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.title_html' | t }}</h2>
+          <p class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.desc' | t }}</p>
+          <h5 class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.text1' | t }}</h5>
+          <p class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.text2' | t }}</p>
+          <h5 class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.text3' | t }}</h5>
+          <p class="reactff_moveToTop">{{ 'q7max.section-sixth.content1.text4' | t }}</p>
+          <img loading="lazy" src="{{ 'reactff_section6-1.png' |  asset_img_url: 'master'  }}" alt="This is a image">
+        </div>
+        <div class="reactff_s2 reactff_mobile-show">
+          <h2 class="reactff_moveToTop">{{ 'q7max.section-sixth.content2.title_html' | t }}</h2>
+          <p class="reactff_moveToTop">{{ 'q7max.section-sixth.content2.desc_html' | t }}</p>
+          <h5 class="reactff_moveToTop">{{ 'q7max.section-sixth.content2.desc2' | t }}</h5>
+          <p class="reactff_moveToTop">{{ 'q7max.section-sixth.content2.desc3_html' | t }}</p>
+          <img loading="lazy" class="reactff_special-img" src="{{ 'reactff_section6-2.png' |  asset_img_url: 'master'  }}" alt="This is a image">
+          <img loading="lazy" src="{{ 'reactff_section6-3.png' |  asset_img_url: 'master'  }}" alt="This is a image">
+        </div>
+      </section>
+      <div class="reactff_clearBox">
+        <!-- 隔离盒子 -->
+      </div>
+      <section data-section="7" class="reactff_section reactff_section-seventh">
+        <div class="reactff_stickybox">
+          <canvas id="seventh_canvas"></canvas>
+          <h2 class="reactff_p-title reactff_centerbox reactff_animate__animated">{{ 'q7max.section-seventh.title' | t }}</h2>
+          <p class="reactff_p-desc reactff_centerbox reactff_animate__animated">{{ 'q7max.section-seventh.desc' | t }}</p>
+        </div>
+      </section>
+      <section data-section="7-1" class="reactff_section reactff_section-seventh-one">
+        <div class="reactff_contextBox">
+          <div class="reactff_seventh-context">
+            <div class="reactff_left">
+              <div class="reactff_double_speed">
+                <div class="reactff_contentCard">
+                  <img loading="lazy" class="reactff_pc" src="{{ 'reactff_sleft1.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <img loading="lazy" class="reactff_mob" src="{{ 'reactff_sleft_mob1.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <div class="reactff_title">{{ 'q7max.section-seventh.contextCard1.title' | t }}</div>
+                  <div class="reactff_btn"></div>
+                  <div class="reactff_redbg">{{ 'q7max.section-seventh.contextCard1.desc' | t }}</div>
+                </div>
+                <div class="reactff_contentCard">
+                  <img loading="lazy" class="reactff_pc" src="{{ 'reactff_sleft2.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <img loading="lazy" class="reactff_mob" src="{{ 'reactff_sleft_mob2.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <div class="reactff_title">{{ 'q7max.section-seventh.contextCard2.title' | t }}</div>
+                  <div class="reactff_btn"></div>
+                  <div class="reactff_redbg">{{ 'q7max.section-seventh.contextCard2.desc' | t }}</div>
+                </div>
+                <div class="reactff_contentCard">
+                  <img loading="lazy" class="reactff_pc" src="{{ 'reactff_sleft3.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <img loading="lazy" class="reactff_mob" src="{{ 'reactff_sleft_mob3.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <div class="reactff_title">{{ 'q7max.section-seventh.contextCard3.title_html' | t }}</div>
+                  <div class="reactff_btn"></div>
+                  <div class="reactff_redbg reactff_C3">{{ 'q7max.section-seventh.contextCard3.desc' | t }}</div>
+                </div>
+              </div>
+            </div>
+            <div class="reactff_right">
+              <div class="reactff_alone_speed">
+                <div class="reactff_contentCard">
+                  <img loading="lazy" class="reactff_pc" src="{{ 'reactff_sright1.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <img loading="lazy" class="reactff_mob" src="{{ 'reactff_sright_mob1.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <div class="reactff_title">{{ 'q7max.section-seventh.contextCard4.title' | t }}</div>
+                  <div class="reactff_btn"></div>
+                  <div class="reactff_redbg">{{ 'q7max.section-seventh.contextCard4.desc' | t }}</div>
+                </div>
+                <div class="reactff_contentCard">
+                  <img loading="lazy" class="reactff_pc" src="{{ 'reactff_sright2.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <img loading="lazy" class="reactff_mob" src="{{ 'reactff_sright_mob2.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                  <div class="reactff_title">{{ 'q7max.section-seventh.contextCard5.title' | t }}</div>
+                  <div class="reactff_btn"></div>
+                  <div class="reactff_redbg">{{ 'q7max.section-seventh.contextCard5.desc' | t }}</div>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="reactff_clear_box"></div> -->
+          </div>
+        </div>
+      </section>
+      <section data-section="8" class="reactff_section reactff_section-eighth">
+        <div class="reactff_speakBox">
+          <div class="reactff_microphone">
+            <svg width="66" height="93" viewBox="0 0 66 93" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M42 43V17C42 12.0294 37.9706 8 33 8C28.0294 8 24 12.0294 24 17V43C24 47.9706 28.0294 52 33 52C37.9706 52 42 47.9706 42 43ZM33 0C23.6112 0 16 7.61116 16 17V43C16 52.3888 23.6112 60 33 60C42.3888 60 50 52.3888 50 43V17C50 7.61116 42.3888 0 33 0ZM4 38C6.20914 38 8 39.7909 8 42C8 55.8071 19.1929 67 33 67C46.8071 67 58 55.8071 58 42C58 39.7909 59.7909 38 62 38C64.2091 38 66 39.7909 66 42C66 58.8739 53.3354 72.7898 36.993 74.7609C36.9976 74.84 37 74.9197 37 75V89C37 91.2091 35.2091 93 33 93C30.7909 93 29 91.2091 29 89V75C29 74.9197 29.0024 74.84 29.007 74.7609C12.6646 72.7898 0 58.8739 0 42C0 39.7909 1.79086 38 4 38Z"
+                fill="#FF5F5F" fill-opacity="0.2" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M42 43V17C42 12.0294 37.9706 8 33 8C28.0294 8 24 12.0294 24 17V43C24 47.9706 28.0294 52 33 52C37.9706 52 42 47.9706 42 43ZM33 0C23.6112 0 16 7.61116 16 17V43C16 52.3888 23.6112 60 33 60C42.3888 60 50 52.3888 50 43V17C50 7.61116 42.3888 0 33 0ZM4 38C6.20914 38 8 39.7909 8 42C8 55.8071 19.1929 67 33 67C46.8071 67 58 55.8071 58 42C58 39.7909 59.7909 38 62 38C64.2091 38 66 39.7909 66 42C66 58.8739 53.3354 72.7898 36.993 74.7609C36.9976 74.84 37 74.9197 37 75V89C37 91.2091 35.2091 93 33 93C30.7909 93 29 91.2091 29 89V75C29 74.9197 29.0024 74.84 29.007 74.7609C12.6646 72.7898 0 58.8739 0 42C0 39.7909 1.79086 38 4 38Z"
+                fill="url(#paint0_linear_447_1675)" fill-opacity="0.92" />
+              <defs>
+                <linearGradient id="paint0_linear_447_1675" x1="32.9564" y1="7.69301" x2="32.9564" y2="70.0919"
+                  gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF7979" />
+                  <stop offset="1" stop-color="#B6325F" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h2 class="reactff_s-title">{{ 'q7max.section-seventh.stitle' | t }}</h2>
+          <p class="reactff_s-desc">{{ 'q7max.section-seventh.sdesc' | t }}</p>
+          <img loading="lazy" class="reactff_speakImg" src="{{ 'reactff_eighthmain.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+          <img loading="lazy" class="reactff_speakImg reactff_speakImg_mob" src="{{ 'reactff_eighthmain_mob.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+        </div>
+        <div class="reactff_eighthCard">
+          <img loading="lazy" class="reactff_childImg" src="{{ 'reactff_eighthchild.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+          <img loading="lazy" class="reactff_childImg reactff_childImg_mob" src="{{ 'reactff_eighthchild_mob.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+          <div class="reactff_card1">
+            <svg class="reactff_card_svg reactff_animate__animated" width="68" height="86" viewBox="0 0 68 86" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M2.19646 19.149C1.01692 19.1126 0 20.0311 0 21.2112V52.3939C0 70.954 15.046 86 33.6061 86C52.1663 86 67.2122 70.954 67.2122 52.3938V21.2112C67.2122 20.0311 66.1953 19.1126 65.0158 19.149C64.6652 19.1598 64.3133 19.1653 63.9601 19.1653C62.8629 19.1653 61.7781 19.1127 60.7079 19.01C51.9435 18.1683 44.1625 13.9604 38.6731 7.69448C37.674 6.55399 36.4247 4.66123 35.4166 3.03844C34.5957 1.7169 32.6166 1.7169 31.7957 3.03844C30.7876 4.66123 29.5383 6.55399 28.5392 7.69447C23.0498 13.9604 15.2688 18.1683 6.50446 19.01C5.43425 19.1127 4.34938 19.1653 3.25223 19.1653C2.89901 19.1653 2.54706 19.1598 2.19646 19.149ZM9.04106 26.9257C8.53855 26.9953 8.15835 27.421 8.15835 27.9283V52.3939C8.15835 66.4483 19.5517 77.8416 33.6061 77.8416C47.6605 77.8416 59.0539 66.4483 59.0539 52.3938V27.9283C59.0539 27.421 58.6737 26.9953 58.1712 26.9257C49.2745 25.6919 41.2781 21.6557 35.0976 15.744C34.2675 14.95 32.9448 14.95 32.1146 15.744C25.9341 21.6557 17.9377 25.6919 9.04106 26.9257Z"
+                fill="#FFB865" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M2.19646 19.149C1.01692 19.1126 0 20.0311 0 21.2112V52.3939C0 70.954 15.046 86 33.6061 86C52.1663 86 67.2122 70.954 67.2122 52.3938V21.2112C67.2122 20.0311 66.1953 19.1126 65.0158 19.149C64.6652 19.1598 64.3133 19.1653 63.9601 19.1653C62.8629 19.1653 61.7781 19.1127 60.7079 19.01C51.9435 18.1683 44.1625 13.9604 38.6731 7.69448C37.674 6.55399 36.4247 4.66123 35.4166 3.03844C34.5957 1.7169 32.6166 1.7169 31.7957 3.03844C30.7876 4.66123 29.5383 6.55399 28.5392 7.69447C23.0498 13.9604 15.2688 18.1683 6.50446 19.01C5.43425 19.1127 4.34938 19.1653 3.25223 19.1653C2.89901 19.1653 2.54706 19.1598 2.19646 19.149ZM9.04106 26.9257C8.53855 26.9953 8.15835 27.421 8.15835 27.9283V52.3939C8.15835 66.4483 19.5517 77.8416 33.6061 77.8416C47.6605 77.8416 59.0539 66.4483 59.0539 52.3938V27.9283C59.0539 27.421 58.6737 26.9953 58.1712 26.9257C49.2745 25.6919 41.2781 21.6557 35.0976 15.744C34.2675 14.95 32.9448 14.95 32.1146 15.744C25.9341 21.6557 17.9377 25.6919 9.04106 26.9257Z"
+                fill="url(#paint0_linear_273_196)" fill-opacity="0.2" />
+              <path
+                d="M32.7564 32.4107C33.1232 31.6675 34.1831 31.6675 34.5499 32.4107L37.5494 38.4884L44.2564 39.463C45.0767 39.5822 45.4042 40.5901 44.8107 41.1687L39.9574 45.8994L41.1031 52.5794C41.2432 53.3963 40.3858 54.0193 39.6521 53.6336L33.6531 50.4797L27.6542 53.6336C26.9205 54.0193 26.0631 53.3963 26.2032 52.5794L27.3489 45.8994L22.4956 41.1687C21.9021 40.5901 22.2296 39.5822 23.0498 39.463L29.7569 38.4884L32.7564 32.4107Z"
+                fill="#FFB865" />
+              <path
+                d="M32.7564 32.4107C33.1232 31.6675 34.1831 31.6675 34.5499 32.4107L37.5494 38.4884L44.2564 39.463C45.0767 39.5822 45.4042 40.5901 44.8107 41.1687L39.9574 45.8994L41.1031 52.5794C41.2432 53.3963 40.3858 54.0193 39.6521 53.6336L33.6531 50.4797L27.6542 53.6336C26.9205 54.0193 26.0631 53.3963 26.2032 52.5794L27.3489 45.8994L22.4956 41.1687C21.9021 40.5901 22.2296 39.5822 23.0498 39.463L29.7569 38.4884L32.7564 32.4107Z"
+                fill="url(#paint1_linear_273_196)" fill-opacity="0.2" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M26.1804 63.3177C26.6939 62.0066 28.173 61.36 29.484 61.8735L29.4891 61.8755C30.2581 62.1767 31.6394 62.7177 33.7617 62.7177C35.8443 62.7177 37.0631 62.1968 37.7291 61.9121L37.7505 61.903C39.0453 61.3498 40.5434 61.9509 41.0966 63.2457C41.6499 64.5405 41.0487 66.0386 39.7539 66.5919C38.8239 66.9892 36.8642 67.8167 33.7617 67.8167C30.6812 67.8167 28.5923 67.0004 27.6245 66.6213C26.3134 66.1078 25.6669 64.6287 26.1804 63.3177Z"
+                fill="#FFB865" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M26.1804 63.3177C26.6939 62.0066 28.173 61.36 29.484 61.8735L29.4891 61.8755C30.2581 62.1767 31.6394 62.7177 33.7617 62.7177C35.8443 62.7177 37.0631 62.1968 37.7291 61.9121L37.7505 61.903C39.0453 61.3498 40.5434 61.9509 41.0966 63.2457C41.6499 64.5405 41.0487 66.0386 39.7539 66.5919C38.8239 66.9892 36.8642 67.8167 33.7617 67.8167C30.6812 67.8167 28.5923 67.0004 27.6245 66.6213C26.3134 66.1078 25.6669 64.6287 26.1804 63.3177Z"
+                fill="url(#paint2_linear_273_196)" fill-opacity="0.2" />
+              <defs>
+                <linearGradient id="paint0_linear_273_196" x1="27.5344" y1="84.6429" x2="27.5344" y2="9.68804"
+                  gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#B84200" />
+                  <stop offset="1" stop-color="#FFBD5A" />
+                </linearGradient>
+                <linearGradient id="paint1_linear_273_196" x1="31.3751" y1="54.198" x2="31.3751" y2="33.2954"
+                  gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FA6900" />
+                  <stop offset="1" stop-color="#FFA654" />
+                </linearGradient>
+                <linearGradient id="paint2_linear_273_196" x1="32.2712" y1="67.7201" x2="32.2712" y2="62.3866"
+                  gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FA6900" />
+                  <stop offset="1" stop-color="#FFA654" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <h2 class="reactff_p-title reactff_hide reactff_animate__animated">{{ 'q7max.section-eighth.title_html' | t }}</h2>
+            <p class="reactff_p-desc reactff_hide reactff_animate__animated">{{ 'q7max.section-eighth.desc' | t }}</p>
+          </div>
+        </div>
+        <div class="reactff_eighthCard reactff_eigth2">
+          <div class="reactff_text_part">
+            <h2 class="reactff_p-title reactff_hide reactff_animate__animated">{{ 'q7max.section-eighth.title2' | t }}</h2>
+            <p class="reactff_p-desc reactff_hide reactff_animate__animated">{{ 'q7max.section-eighth.desc2' | t }}</p>
+          </div>
+          <div class="reactff_eighthCard3">
+            <img loading="lazy" class="reactff_img0 reactff_pc" src="{{ 'reactff_eighthrobo.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+            <img loading="lazy" class="reactff_mob" src="{{ 'reactff_eighthrobo_mob.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+            <div class="reactff_flex reactff_eighthCard4">
+              <div class="reactff_img1">
+                <img loading="lazy" class="reactff_pc" src="{{ 'reactff_ebottom1.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                <img loading="lazy" class="reactff_mob" src="{{ 'reactff_ebottom_mob1.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+              </div>
+              <div class="reactff_img2">
+                <img loading="lazy" class="reactff_pc" src="{{ 'reactff_ebottom2.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                <img loading="lazy" class="reactff_mob" src="{{ 'reactff_ebottom_mob2.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+              </div>
+            </div>
+            <div class="reactff_flex reactff_eighthCard5">
+              <div class="reactff_img3">
+                <img loading="lazy" class="reactff_pc" src="{{ 'reactff_ebottom3.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                <img loading="lazy" class="reactff_mob" src="{{ 'reactff_ebottom_mob3.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+              </div>
+              <div class="reactff_img4">
+                <img loading="lazy" class="reactff_pc" src="{{ 'reactff_ebottom4.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+                <img loading="lazy" class="reactff_mob" src="{{ 'reactff_ebottom_mob4.jpg' |  asset_img_url: 'master'  }}" alt="This is a image">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-section="9" class="reactff_section-ninth">
+        <div class="reactff_text-area reactff_s7maxv-flex reactff_s7maxv-flex-column reactff_s7maxv-align-center">
+          <section class="reactff_email reactff_container">
+            {% form 'customer' %}
+            {{ form.errors | default_errors }}
+            {% if form.posted_successfully? %}
+            <div class="reactff_newsletter--form reactff_py-9 reactff_space-responsive">
+              <div class="reactff_note reactff_form-success">{{ 'general.index.subscription_success' | t }}</div>
+            </div>
+            {% else %}
+            <h2 class="reactff_p-title reactff_font-bold">{{ 'q7max.section-ninth.email.h2' | t }}</h2>
+            <p class="reactff_p-desc">{{ 'q7max.section-ninth.email.label' | t }}</p>
+            <div class="reactff_p-input">
+              <input type="hidden" name="contact[tags]" value="q7-max-plus">
+              <div class="reactff_input-box" style="border: 1px solid #d6d6d6;">
+                <input style="outline: none;" type="email" required
+                  value="{% if customer %}{{ customer.email }}{% endif %}"
+                  placeholder="{{ 'q7max.section-ninth.email.Email_address' | t }}" name="contact[email]" id="Email"
+                  autocorrect="off" autocapitalize="off">
+                <span class="reactff_bg-primary">
+                  <button id="Subscribe" type="submit" aria-label="Subscription now">
+                    <span>
+                      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
+                        height="25px">
+                        <image x="0px" y="0px" width="24px" height="25px"
+                          xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                      </svg>
+                    </span>
+                    <span class="reactff_newsletter__submit-text--small">
+                      <span class="reactff_icon reactff_icon-arrow-right" aria-hidden="true"></span>
+                    </span>
+                  </button>
+                </span>
+              </div>
+            </div>
+            {% endif %}
+            {% endform %}
+          </section>
+        </div>
+      </section>
+      <section data-section="10" class="reactff_section reactff_section-tenth reactff_pc-show">
+        <div class="reactff_section-tenth-title">
+          <p class="reactff_p-title reactff_font-bold reactff_text-center">{{ 'q7max.compare.title' | t }}</p>
+        </div>
+        <table class="reactff_compare-table">
+          <tr>
+            <th>{{ 'q7max.compare.item1' | t }}</th>
+            <th>{{ 'q7max.compare.item2' | t }}</th>
+          </tr>
+          <tr>
+            <td><img loading="lazy" src="{{ 'reactff_q7-max-plus.jpg' |  asset_img_url: 'master'  }}" alt="Q7-Max-Plus"></td>
+            <td><img loading="lazy" src="{{ 'reactff_q7-max.jpg' |  asset_img_url: 'master'  }}" alt="Q7-Max"></td>
+          </tr>
+          <tr>
+            <td>
+              {% if section.settings.open_purchase1 %}
+              <button class="reactff_buy-now purchase-sales-channel-btn" product-name="Q7-Max-Plus" data-toggle="modal"
+                data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+              {% else %}
+              <a role="button" href="{{ section.settings.btn_link1 }}"><button class="reactff_buy-now">{{ section.settings.btn_text1 }}</button></a>
+              {% endif %}
+            </td>
+            <td>
+              {% if section.settings.open_purchase2 %}
+              <button class="reactff_buy-now purchase-sales-channel-btn" product-name="Q7-Max" data-toggle="modal"
+                data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+              {% else %}
+              <a role="button" href="{{ section.settings.btn_link2 }}"><button class="reactff_buy-now">{{ section.settings.btn_text2 }}</button></a>
+              {% endif %}
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>{{ 'q7max.compare.item1-1' | t }}</p>
+            </td>
+            <td>
+              <p>{{ 'q7max.compare.item1-2' | t }}</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>{{ 'q7max.compare.item2-1' | t }}</p>
+            </td>
+            <td>
+              <p>{{ 'q7max.compare.item2-2' | t }}</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>{{ 'q7max.compare.item3-1' | t }}</p>
+            </td>
+            <td>
+              <p>{{ 'q7max.compare.item3-2' | t }}</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>{{ 'q7max.compare.item4-1' | t }}</p>
+            </td>
+            <td>
+              <p>{{ 'q7max.compare.item4-2' | t }}</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>{{ 'q7max.compare.item5-1' | t }}</p>
+            </td>
+            <td>
+              <p>{{ 'q7max.compare.item5-2' | t }}</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>{{ 'q7max.compare.item6-1' | t }}</p>
+            </td>
+            <td>
+              <p>{{ 'q7max.compare.item6-2' | t }}</p>
+            </td>
+          </tr>
+        </table>
+        <div class="reactff_flex reactff_justify-center reactff_see-more-div">
+          <a role="button" class="reactff_font-bold reactff_see-more-a reactff_justify-center reactff_flex reactff_align-center">{{ 'q7max.compare.see_more_btn' | t }}</a>
+        </div>
+      </section>
+      <section class="reactff_section-tenth reactff_flex reactff_flex-column reactff_align-center reactff_mobile-show">
+        <div class="reactff_section-tenth-title">
+          <p class="reactff_p-title reactff_font-bold reactff_text-center">{{ 'q7max.compare.title' | t }}</p>
+          <p class="reactff_p-subtitle reactff_text-center">{{ 'q7max.compare.subtitle' | t }}</p>
+        </div>
+        <div class="reactff_compare">
+          <div class="reactff_left">
+            <div class="reactff_info">
+              <img loading="lazy" src="{{ 'reactff_q7-max-plus.jpg' |  asset_img_url: 'master'  }}" alt="Q7-Max-Plus">
+              <h5>{{ 'q7max.compare.item1' | t }}</h5>
+              {% if section.settings.open_purchase1 %}
+              <button class="reactff_buy-now purchase-sales-channel-btn" product-name="Q7-Max-Plus" data-toggle="modal"
+                data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+              {% else %}
+              {% if section.settings.btn_text1.size > 0 %}
+                <a role="button" href="{{ section.settings.btn_link1 }}"><button class="reactff_buy-now">{{ section.settings.btn_text1 }}</button></a>
+              {% endif %}
+              {% endif %}
+            </div>
+            <div class="reactff_info">
+              <img loading="lazy" src="{{ 'reactff_q7-max.jpg' |  asset_img_url: 'master'  }}" alt="Q7-Max">
+              <h5>{{ 'q7max.compare.item2' | t }}</h5>
+              {% if section.settings.open_purchase2 %}
+              <button class="reactff_buy-now purchase-sales-channel-btn" product-name="Q7-Max" data-toggle="modal"
+                data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+              {% else %}
+              {% if section.settings.btn_text2.size > 0 %}
+                <a role="button" href="{{ section.settings.btn_link2 }}"><button class="reactff_buy-now">{{ section.settings.btn_text2 }}</button></a>
+              {% endif %}
+              {% endif %}
+            </div>
+          </div>
+          <div class="reactff_right">
+            <div class="reactff_function">
+              <p>{{ 'q7max.compare.item1-1' | t }}</p>
+              <p>{{ 'q7max.compare.item2-1' | t }}</p>
+              <p>{{ 'q7max.compare.item3-1' | t }}</p>
+              <p>{{ 'q7max.compare.item4-1' | t }}</p>
+              <p>{{ 'q7max.compare.item5-1' | t }}</p>
+              <p>{{ 'q7max.compare.item6-1' | t }}</p>
+            </div>
+            <div class="reactff_function">
+              <p>{{ 'q7max.compare.item1-2' | t }}</p>
+              <p>{{ 'q7max.compare.item2-2' | t }}</p>
+              <p>{{ 'q7max.compare.item3-2' | t }}</p>
+              <p>{{ 'q7max.compare.item4-2' | t }}</p>
+              <p>{{ 'q7max.compare.item5-2' | t }}</p>
+              <p>{{ 'q7max.compare.item6-2' | t }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="reactff_flex reactff_justify-center reactff_see-more-div">
+          <a role="button" class="reactff_font-bold reactff_font-size-22 reactff_see-more-a reactff_justify-center reactff_flex reactff_align-center">{{ 'q7max.compare.see_more_btn' | t }}</a>
+        </div>
+      </section>
+      <section class="reactff_section-eleven reactff_flex reactff_flex-column reactff_align-center">
+        <p>{{ 'q7max.section-eleven.comment.comment_html' | t }}</p>
+        <p>{{ 'q7max.section-eleven.comment.comment1_html' | t }}</p>
+        <p>{{ 'q7max.section-eleven.comment.comment2_html' | t }}</p>
+        <p>{{ 'q7max.section-eleven.comment.comment3_html' | t }}</p>
+        <p>{{ 'q7max.section-eleven.comment.comment4_html' | t }}</p>
+      </section>
+    </div>
+    <div class="reactff_full_screen_video">
+      <button type="button" class="reactff_video-close reactff_modal-close" data-dismiss="modal" aria-label="Close">
+        <img loading="lazy" class="reactff_ico-close"
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+      </button>
+      <div class="reactff_full_video" role="document">
+        <div class="reactff_modal-body">
+          <div class="reactff_embed-responsive reactff_embed-responsive-16by9">
+            {% comment %}
+            src="https://www.youtube-nocookie.com/embed/q5eh1AufmCQ?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            {% endcomment %}
+            <iframe class="reactff_as-youtube-video" id="youtubeVideoFrame"
+              src="https://www.youtube-nocookie.com/embed/a-XNjywpolE?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<script defer src="{{ 'reactff_main.js' | asset_url }}"></script>
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Purchase now"
+      },
+      {
+        "type": "text",
+        "id": "btn_text1",
+        "label": "compare btn text 1",
+        "default": "Coming soon"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase1",
+        "label": "compare btn 1 open purchase",
+        "default": false
+      }, 
+      {
+        "type": "url",
+        "id": "btn_link1",
+        "label": "btn link1"
+      },
+      {
+        "type": "text",
+        "id": "btn_text2",
+        "label": "compare btn text 2",
+        "default": "Coming soon"
+      }, 
+      {
+        "type": "checkbox",
+        "id": "open_purchase2",
+        "label": "compare btn 2 open purchase",
+        "default": false
+      }, 
+      {
+        "type": "url",
+        "id": "btn_link2",
+        "label": "btn link2"
+      }, 
+      {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      }, 
+      {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+      }, 
+      {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      }
+    ],
+    "blocks": [
+        {
+            "type": "recommend_product",
+            "name": "Recommend product",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Recommend product"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "image",
+                    "label":     "Product image",
+                    "info":      "180 x 180.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "product_name",
+                    "label":     "Product name"
+                },
+                {
+                    "type":      "text",
+                    "id":        "product_class_name_prefix",
+                    "label":     "Product class name prefix for SEO"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link1",
+                    "label":     "link1"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image1",
+                    "label":     "link image 1",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link2",
+                    "label":     "link2"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image2",
+                    "label":     "link image 2",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link3",
+                    "label":     "link3"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image3",
+                    "label":     "link image 3",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link4",
+                    "label":     "link4"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image4",
+                    "label":     "link image 4",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link5",
+                    "label":     "link5"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image5",
+                    "label":     "link image 5",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link6",
+                    "label":     "link6"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image6",
+                    "label":     "link image 6",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link7",
+                    "label":     "link7"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image7",
+                    "label":     "link image 7",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link8",
+                    "label":     "link8"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image8",
+                    "label":     "link image 8",
+                    "info":      "70 x 25.jpg recommended"
+                },
+                {
+                    "type":      "text",
+                    "id":        "link9",
+                    "label":     "link9"
+                },
+                {
+                    "type":      "image_picker",
+                    "id":        "link_image9",
+                    "label":     "link image 9",
+                    "info":      "70 x 25.jpg recommended"
+                }
+            ]
+        }
+    ]
+  }
+{% endschema %}

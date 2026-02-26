@@ -1,0 +1,752 @@
+<style>
+  @font-face{
+      font-family: ProximaNova-Bold;
+      src:url(https://roborock.com.ru/cdn/shop/t/4/assets/AlibabaSans-Bold.otf)
+  }
+  button {
+      background-color: transparent;
+      outline: none;
+      border: none;
+  }
+  body{
+      --body-font-size: 100
+  }
+
+  body sup{
+      /* position: relative; */
+      font-size: 75%;
+      line-height: 0;
+      /* vertical-align: baseline; */
+  }
+  /* full_screen_video 样式 */
+  .full_screen_more{
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 999;
+      background-color:rgba(0, 0, 0, 0.4);
+      overflow-y: auto;
+  }
+  .separation_layer{
+      width: 100%;
+      height: auto;
+      padding: 200px 0;
+  }
+  .power_more{
+      width: 1440px;
+      height: auto;
+      background-color: #fff;
+      margin: 0 auto;
+      position: relative;
+  }
+  .power_more .more-close{
+      position: absolute;
+      width: 38px;
+      /* height: 36px; */
+      padding: 0;
+      outline: none;
+      background: none;
+      border: none;
+      top:-50px;
+      right: 0;
+  }
+  .power_more .more-close img{
+      width: 100%;
+  }
+
+  .s7pro_p-title {
+      font-size: calc(var(--body-font-size) * 0.68px);
+  }
+  .s7pro_p-subtitle {
+      font-size: calc(var(--body-font-size) * 0.4px);
+  }
+  .s7pro_p-desc {
+      font-size: calc(var(--body-font-size) * 0.2px);
+  }
+  .s7pro_p-tips {
+      font-size: calc(var(--body-font-size) * 0.14px);
+  }
+  .s7pro_EQ-MOB,
+  .s7pro_EQ-MOB-FL {
+    display: none !important;
+  }
+  .s7pro_EQ-PC-FL {
+    display: -webkit-box !important;
+    display: -webkit-flex !important;
+    display: -moz-box !important;
+    display: flex !important;
+  }
+  .s7pro_section-ninth {
+    position: relative;
+    padding-top: 90px;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_title {
+    color: #ea0a2a;
+    font-family: ProximaNova-Bold;
+    text-align: center;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_title sup {
+    font-size: 50px;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_title span {
+    color: #000;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content {
+    background: #f9f9f9;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-box;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-top: 100px;
+    position: relative;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content div {
+    width: 50%;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_video-box {
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-box;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    position: relative;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_video-box video {
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%;
+  }
+  .s7pro_section-ninth
+    .s7pro_s1-box
+    .s7pro_content
+    .s7pro_video-box
+    .s7pro_videoPlaybtn {
+    bottom: 10px;
+    color: #fff;
+    cursor: pointer;
+    height: 40px;
+    position: absolute;
+    right: 10px;
+    width: 40px;
+  }
+  .s7pro_section-ninth
+    .s7pro_s1-box
+    .s7pro_content
+    .s7pro_video-box
+    .s7pro_videoPlaybtn
+    svg {
+    color: #fff;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    justify-content: center;
+    height: 26vw;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box h3 {
+    font-family: ProximaNova-Bold;
+    margin-bottom: 30px;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box p {
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box .s7pro_text {
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
+    background: -webkit-gradient(
+      linear,
+      left top,
+      left bottom,
+      from(#5180ec),
+      to(#a0baf3)
+    );
+    background: -webkit-linear-gradient(top, #5180ec, #a0baf3);
+    background: -moz-linear-gradient(top, #5180ec 0, #a0baf3 100%);
+    background: linear-gradient(180deg, #5180ec, #a0baf3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-family: ProximaNova-Bold;
+    white-space: nowrap;
+    margin-top: 0px;
+  }
+  .s7pro_section-ninth
+    .s7pro_s1-box
+    .s7pro_content
+    .s7pro_text-box
+    .s7pro_text
+    span {
+    /* font-family: Proxima-Nova; */
+    margin: 0 40px 0 10px;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box1 {
+    padding: 0 10% 0 5%;
+  }
+  .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box2 {
+    padding: 0 5% 0 10%;
+  }
+  .s7pro_section-ninth .s7pro_s2-box {
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    background: #2f2f2f;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-box;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding: 80px 0;
+  }
+  .s7pro_section-ninth .s7pro_s2-box .s7pro_img-box {
+    width: 486px;
+  }
+  .s7pro_section-ninth .s7pro_s2-box .s7pro_img-box img {
+    width: 100%;
+  }
+  .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box {
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    padding-left: 70px;
+    width: 714px;
+  }
+  .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box h2 {
+    color: #fff;
+    font-family: ProximaNova-Bold;
+  }
+  .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box p {
+    color: #fff;
+    line-height: 1.5;
+    margin: 40px 0;
+  }
+  .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box .s7pro_icon-box {
+    -webkit-box-pack: start;
+    -moz-box-pack: start;
+    -webkit-justify-content: flex-start;
+    justify-content: flex-start;
+  }
+  .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box .s7pro_icon-box,
+  .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box .s7pro_icon-box .s7pro_icon {
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-box;
+    display: flex;
+  }
+  .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box .s7pro_icon-box .s7pro_icon {
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-right: 50px;
+  }
+  .s7pro_section-ninth
+    .s7pro_s2-box
+    .s7pro_text-box
+    .s7pro_icon-box
+    .s7pro_icon
+    span {
+    color: #fff;
+    margin-left: 15px;
+    white-space: nowrap;
+  }
+  .s7pro_section-tenth {
+    overflow: hidden;
+    padding: 100px 0;
+    position: relative;
+    text-align: center;
+  }
+  .s7pro_section-tenth .s7pro_img-box {
+    border-radius: 20px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    width: 1100px;
+  }
+  .s7pro_section-tenth .s7pro_img-box .s7pro_bg {
+    display: block;
+    width: 100%;
+  }
+  .s7pro_section-tenth h2 {
+    font-family: ProximaNova-Bold;
+    margin: 60px auto;
+  }
+  .s7pro_section-tenth p {
+    line-height: 2;
+    margin: 0 auto 100px;
+    width: 1100px;
+  }
+  .power_more_content .footnote{
+    width: 1100px;
+    margin: 0 auto;
+    padding: 30px 170px 90px;
+    border-top: 1px solid #C2BEBA;
+    font-size: 18px;
+    color: #909090;
+    line-height: 35px;
+  }
+  .power_more_content .footnote p{
+    display: flex;
+  }
+  .power_more_content .footnote .s1{
+    margin-right: 5px;
+  }
+
+  @media (max-width: 1600px) {
+    html,body{
+        /*font-size: 90px;*/
+        --body-font-size: 90;
+    }
+    .power_more{
+        width: 1240px;
+    }
+  }
+
+  @media (max-width: 1440px) {
+    html,body{
+        /*font-size: 80px;*/
+        --body-font-size: 80;
+    }
+    .power_more{
+        width: 1100px;
+        transform: scale(0.9);
+    }
+    .s7pro_section-ninth .s7pro_s2-box .s7pro_img-box {
+        width: 380px;
+    }
+    .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box {
+        padding-left: 50px;
+        width: 614px;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box h3{
+        margin-bottom: 10px;
+    }
+    .s7pro_section-tenth .s7pro_img-box {
+        width: 1000px;
+    }
+    .s7pro_section-tenth p {
+        width: 1000px;
+    }
+  }
+  @media (max-width: 750px){
+    html {
+        --body-font-size: 70;
+    }
+    .s7pro_EQ-MOB {
+        display: block !important;
+    }
+    .s7pro_EQ-MOB-FL {
+        display: -webkit-box !important;
+        display: -webkit-flex !important;
+        display: -moz-box !important;
+        display: flex !important;
+    }
+    .s7pro_EQ-PC,
+    .s7pro_EQ-PC-FL {
+        display: none !important;
+    }
+
+    .separation_layer{
+        padding: 100px 0;
+    }
+    .power_more{
+        width: 86%;
+        transform: scale(1);
+    }
+    .power_more .more-close{
+        width: 22px;
+        /* height: 20px; */
+        top:-32px;
+    }
+    .s7pro_section-ninth {
+        padding-top: 45px;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_title {
+      font-size: 24px;
+      line-height: 30px;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_title sup {
+      font-size: 65%;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_title span {
+      color: #000;
+      display: block;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content {
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -moz-box-orient: vertical;
+      -moz-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      margin-top: 25px;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content div {
+      margin: 0 auto;
+      width: 87%;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box {
+      margin-bottom: 40px;
+      height: auto;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box h3 {
+      font-family: ProximaNova-Bold;
+      font-size: 22px;
+      line-height: 140%;
+      margin: 10px 0;
+      text-align: left;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box .s7pro_text {
+      margin-left: 0px;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box .s7pro_keyword {
+      display: flex;
+      flex-direction: column;
+      font-size: 28px;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box .s7pro_keyword span{
+      font-family: ProximaNova-Bold;
+      margin: 0 40px 0 0px;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box .s7pro_p-tips{
+      font-size: 12px;
+      line-height: 100%;
+      white-space: nowrap;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box .s7pro_p-desc{
+      margin-top: 18px;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box p {
+      font-size: 14px;
+      line-height: 180%;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box1,
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box2 {
+      padding: 0;
+    }
+    .s7pro_section-ninth .s7pro_s1-box .s7pro_content .s7pro_text-box2 {
+      margin-top: 16px;
+    }
+    .s7pro_section-ninth .s7pro_s2-box {
+      -webkit-box-pack: center;
+      -moz-box-pack: center;
+      -webkit-box-align: center;
+      -moz-box-align: center;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -moz-box-orient: vertical;
+      -moz-box-direction: normal;
+      -webkit-align-items: center;
+      align-items: center;
+      background: #2f2f2f;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -moz-box;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 70px 0;
+    }
+    .s7pro_section-ninth .s7pro_s2-box .s7pro_img-box {
+      width: 68%;
+    }
+    .s7pro_section-ninth .s7pro_s2-box .s7pro_img-box img {
+      width: 100%;
+    }
+    .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box {
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+      margin-top: 50px;
+      padding-left: 0;
+      width: 87%;
+    }
+    .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box h2 {
+      color: #fff;
+      font-family: ProximaNova-Bold;
+      font-size: 22px;
+      line-height: 35px;
+    }
+    .s7pro_section-ninth .s7pro_s2-box .s7pro_text-box p {
+      color: #fff;
+      font-size: 14px;
+      line-height: 180%;
+      margin: 20px 0;
+    }
+    .s7pro_section-ninth
+      .s7pro_s1-box
+      .s7pro_content
+      .s7pro_video-box
+      .s7pro_videoPlaybtn {
+        height: 20px;
+        width: 20px;
+    }
+    .s7pro_section-ninth
+      .s7pro_s2-box
+      .s7pro_text-box
+      .s7pro_icon-box
+      .s7pro_icon {
+      margin-right: 4vw; 
+    }
+    .s7pro_section-ninth
+      .s7pro_s2-box
+      .s7pro_text-box
+      .s7pro_icon-box
+      .s7pro_icon
+      span {
+      color: #fff;
+      font-size: 14px;
+      margin-left: 8px;
+      white-space: normal;
+    }
+    .s7pro_section-ninth
+      .s7pro_s2-box
+      .s7pro_text-box
+      .s7pro_icon-box
+      .s7pro_icon
+      svg {
+      width: 26px;
+    }
+    .s7pro_section-tenth {
+      padding: 0;
+      width: 100%;
+    }
+    .s7pro_section-tenth .s7pro_img-box {
+      border-radius: 0;
+      width: 100%;
+    }
+    .s7pro_section-tenth h2 {
+      font-size: 22px;
+      line-height: 150%;
+      margin: 20px auto;
+      text-align: left;
+      width: 87%;
+    }
+    .s7pro_section-tenth p {
+      font-size: 14px;
+      line-height: 170%;
+      margin: 0 auto 40px;
+      text-align: left;
+      width: 87%;
+    }
+    .power_more_content .footnote{
+      width: 90%;
+      margin: 28px auto 0;
+      padding: 11px 0px 37px;
+      border-top: 1px solid #C2BEBA;
+      font-size: 10px;
+      color: #909090;
+      line-height: 120%;
+    }
+    .power_more_content .footnote p{
+      margin-bottom: 6px;
+    }
+
+  }
+
+</style>
+<div class="full_screen_more">
+  <div class="separation_layer">
+      <div class="power_more">
+          <button type="button" class="more-close">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+          </button>
+          <div class="power_more_content">
+              <section data-section="9" class="s7pro_section s7pro_section-ninth">
+                  <div class="s7pro_s1-box">
+                    <h2 class="s7pro_title s7pro_p-title">{{ 's7maxv.s7pro-section-ninth.title_html' | t }}</h2>
+                    <div class="s7pro_content">
+                      <div class="s7pro_video-box">
+                        <video autoplay muted loop webkit-playsinline="true" playsinline="true">
+                          <source
+                            src="{{ 's7pro_mop.mp4' |  asset_url  }}"
+                            type="video/mp4" />
+                        </video>
+                      </div>
+                      <div class="s7pro_text-box s7pro_text-box1">
+                        <h3 class="s7pro_p-subtitle">{{ 's7maxv.s7pro-section-ninth.subtitle1_html' | t }}</h3>
+                        <p class="s7pro_text s7pro_p-subtitle s7pro_EQ-PC">
+                          {{ 's7maxv.s7pro-section-ninth.keywords1' | t }}<span class="s7pro_p-tips">{{ 's7maxv.s7pro-section-ninth.keywords2' | t }}</span>{{ 's7maxv.s7pro-section-ninth.keywords3' | t }}<span class="s7pro_p-tips">{{ 's7maxv.s7pro-section-ninth.keywords4' | t }}</span>
+                        </p>
+                        <div class="s7pro_text s7pro_p-subtitle s7pro_EQ-MOB-FL">
+                          <p class="s7pro_keyword">
+                              <span>{{ 's7maxv.s7pro-section-ninth.keywords1' | t }}</span>
+                              <span class="s7pro_p-tips">{{ 's7maxv.s7pro-section-ninth.keywords2' | t }}</span>
+                          </p>
+                          <p class="s7pro_keyword">
+                              <span>{{ 's7maxv.s7pro-section-ninth.keywords3' | t }}</span>
+                              <span class="s7pro_p-tips">{{ 's7maxv.s7pro-section-ninth.keywords4' | t }}</span>
+                          </p>
+                        </div>
+                        <p class="s7pro_p-desc">{{ 's7maxv.s7pro-section-ninth.desc1_html' | t }}</p>
+                      </div>
+                      <div class="s7pro_video-box s7pro_EQ-MOB-FL">
+                        <video autoplay muted webkit-playsinline="true" playsinline="true" id="readyVideo1">
+                          <source src="{{ 's7pro_ready.mp4' |  asset_url }}" type="video/mp4" />
+                        </video>
+                        <div class="s7pro_videoPlaybtn">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59">
+                            <g id="图层_2" data-name="图层 2">
+                              <g id="图层_1-2" data-name="图层 1">
+                                <path style="fill:#fff"
+                                  d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z">
+                                </path>
+                                <path style="fill:#fff"
+                                  d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z">
+                                </path>
+                              </g>
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="s7pro_text-box s7pro_text-box2">
+                        <h3 class="s7pro_p-subtitle">{{ 's7maxv.s7pro-section-ninth.subtitle2_html' | t }}</h3>
+                        <p class="s7pro_p-desc">{{ 's7maxv.s7pro-section-ninth.desc2_html' | t }}</p>
+                      </div>
+                      <div class="s7pro_video-box s7pro_EQ-PC-FL">
+                        <video autoplay muted webkit-playsinline="true" playsinline="true" id="readyVideo">
+                          <source src="{{ 's7pro_ready.mp4' |  asset_url }}" type="video/mp4" />
+                        </video>
+                        <div class="s7pro_videoPlaybtn">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59">
+                            <g id="图层_2" data-name="图层 2">
+                              <g id="图层_1-2" data-name="图层 1">
+                                <path style="fill:#fff"
+                                  d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z">
+                                </path>
+                                <path style="fill:#fff"
+                                  d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z">
+                                </path>
+                              </g>
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="s7pro_s2-box">
+                    <div class="s7pro_img-box">
+                      <picture>
+                        <source srcset="{{ 's7pro_s9-m.png' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                        <source
+                          srcset="{{ 's7pro_s9-1x.png' |  asset_img_url: 'master'  }}, {{ 's7pro_s9-2x.png' |  asset_img_url: 'master'  }} 2x"
+                          media="(max-width:1200px)">
+                        <source
+                          srcset="{{ 's7pro_s9-1.5x.png' |  asset_img_url: 'master'  }}, {{ 's7pro_s9-3x.png' |  asset_img_url: 'master'  }} 2x"
+                          media="(min-width:0px)">
+                        <img alt="" loading="lazy" src="{{ 's7pro_s9-1x.png' |  asset_img_url: 'master'  }}">
+                      </picture>
+                    </div>
+                    <div class="s7pro_text-box">
+                      <h2 class="s7pro_title s7pro_p-subtitle">{{ 's7maxv.s7pro-section-ninth.subtitle3_html' | t }}</h2>
+                      <p class="s7pro_desc s7pro_p-desc">{{ 's7maxv.s7pro-section-ninth.desc3_html' | t }}</p>
+                      <div class="s7pro_icon-box s7pro_p-desc">
+                        <div class="s7pro_icon">
+                          <svg width="50" height="44" viewBox="0 0 50 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M38.7936 1.77734C31.5046 1.77734 32.8138 14.427 23.1541 14.427" stroke="#D3171A"
+                              stroke-width="3" stroke-miterlimit="10" />
+                            <path d="M43.8626 12.9887V3.29883L6.10858 3.29883V12.9887L43.8626 12.9887Z" stroke="#D3171A"
+                              stroke-width="3" stroke-miterlimit="10" />
+                            <path d="M24.4633 1.77734C17.139 1.77734 18.4482 14.427 8.78851 14.427" stroke="#D3171A"
+                              stroke-width="3" stroke-miterlimit="10" />
+                            <path
+                              d="M48.1348 18.9375C48.1348 31.6928 37.7675 42.0169 24.9587 42.0169C12.15 42.0169 1.81805 31.6928 1.81805 18.9375H48.1348Z"
+                              stroke="white" stroke-width="3" stroke-miterlimit="10" />
+                            <path d="M2 24L47 24" stroke="white" stroke-width="3" stroke-miterlimit="10" />
+                          </svg><span>{{ 's7maxv.s7pro-section-ninth.icons1' | t }}</span>
+                        </div>
+                        <div class="s7pro_icon">
+                          <svg width="57" height="31" viewBox="0 0 57 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 8H53" stroke="#C61D1E" stroke-width="3" stroke-miterlimit="10" />
+                            <path d="M55 2C55 16.9221 43.1367 29 28.4798 29C13.8228 29 2 16.8809 2 2H55Z" stroke="white"
+                              stroke-width="3" stroke-miterlimit="10" />
+                          </svg><span>{{ 's7maxv.s7pro-section-ninth.icons2' | t }}</span>
+                        </div>
+                        <div class="s7pro_icon">
+                          <svg width="52" height="18" viewBox="0 0 52 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_3_171)">
+                              <path
+                                d="M3.10404 18L3.0733 0.0918367L48.9575 0L48.9882 17.9082L3.10404 18ZM6.57685 3.55102L6.60758 14.5102L45.4847 14.449V3.4898L6.57685 3.55102Z"
+                                fill="#C61D1E" />
+                              <path
+                                d="M26.0308 17.9387C20.6832 17.9387 17.7943 13.0408 15.4894 9.12241C13.7991 6.24486 12.201 3.55098 10.357 3.55098V0.0917969C14.1986 0.0917969 16.3806 3.79588 18.5012 7.37751C20.6525 11.0204 22.7116 14.4796 26.0615 14.4796L26.0308 17.9387Z"
+                                fill="#C61D1E" />
+                              <path
+                                d="M43.1797 17.9085C37.8322 17.9085 34.9433 13.0105 32.6383 9.09214C30.948 6.21458 29.3499 3.52071 27.5059 3.52071V0.0615234C31.3475 0.0615234 33.5296 3.7656 35.6501 7.34724C37.8014 10.9901 39.8605 14.4493 43.2104 14.4493L43.1797 17.9085C43.1797 17.9085 43.2104 17.9085 43.1797 17.9085Z"
+                                fill="#C61D1E" />
+                              <path d="M4.79103 7.31224L-0.0032959 7.32129L0.0032845 10.7805L4.79761 10.7714L4.79103 7.31224Z"
+                                fill="white" />
+                              <path d="M52.0275 7.22044L47.2332 7.22949L47.2398 10.6887L52.0341 10.6796L52.0275 7.22044Z"
+                                fill="white" />
+                              <path d="M51.3478 5.35374L47.875 5.36035L47.8888 12.5542L51.3616 12.5476L51.3478 5.35374Z"
+                                fill="white" />
+                              <path d="M4.17276 5.44553L0.699951 5.45215L0.713763 12.646L4.18658 12.6394L4.17276 5.44553Z"
+                                fill="white" />
+                            </g>
+                            <defs>
+                              <clipPath id="clip0_3_171">
+                                <rect width="52" height="18" fill="white" />
+                              </clipPath>
+                            </defs>
+                          </svg><span>{{ 's7maxv.s7pro-section-ninth.icons3' | t }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              </section>
+              <section data-section="10" class="s7pro_section s7pro_section-tenth">
+                  <div class="s7pro_img-box s7pro_img1-box">
+                    <picture>
+                      <source srcset="{{ 's7pro_s10mask1_l.jpg' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)"
+                        loading="lazy">
+                      <source
+                        srcset="{{ 's7pro_s10mask1_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10mask1_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                        media="(max-width:1200px)" loading="lazy">
+                      <source
+                        srcset="{{ 's7pro_s10mask1_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10mask1_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                        media="(min-width:0px)" loading="lazy">
+                      <img alt="" class="s7pro_bg" loading="lazy" src="{{ 's7pro_s10mask1_l.jpg' |  asset_img_url: 'master'  }}">
+                    </picture>
+                  </div>
+                  <h2 class="s7pro_title s7pro_p-subtitle">{{ 's7maxv.s7pro-section-tenth.title' | t }}</h2>
+                  <p class="s7pro_desc s7pro_p-desc">{{ 's7maxv.s7pro-section-tenth.desc_html' | t }}</p>
+                  <div class="s7pro_img-box s7pro_img2-box">
+                    <picture>
+                      <source srcset="{{ 's7pro_s10mask2_l.jpg' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)"
+                        loading="lazy">
+                      <source
+                        srcset="{{ 's7pro_s10mask2_s.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10mask2_s_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                        media="(max-width:1200px)" loading="lazy">
+                      <source
+                        srcset="{{ 's7pro_s10mask2_l.jpg' |  asset_img_url: 'master'  }}, {{ 's7pro_s10mask2_l_2x.jpg' |  asset_img_url: 'master'  }} 2x"
+                        media="(min-width:0px)" loading="lazy">
+                      <img alt="" class="s7pro_bg" loading="lazy" src="{{ 's7pro_s10mask2_l.jpg' |  asset_img_url: 'master'  }}">
+                    </picture>
+                  </div>
+              </section>
+              <section class="footnote">
+                  <p><span class="s1">1.</span><span>{{ 's7maxv.s7pro-section-tenth.footnote1_html' | t }}</span></p>
+                  <p><span class="s1">2.</span><span>{{ 's7maxv.s7pro-section-tenth.footnote2' | t }}</span></p>
+              </section>
+          </div>
+      </div>
+  </div>
+  
+</div>

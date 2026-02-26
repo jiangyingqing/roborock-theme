@@ -1,0 +1,781 @@
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<link href="{{ 'S8MaxUltra_main.css' | asset_url }}" rel="stylesheet">
+
+{% render 'recommend-product' %}
+
+  <div class="S8MaxUltra_product-container">
+    <section data-section="1" class="S8MaxUltra_section S8MaxUltra_section-first">
+      <div class="S8MaxUltra_first-box">
+        <div class="S8MaxUltra_first-banner">
+          <picture>
+            <source srcset="{{ 'S8MaxUltra_section1_KV.jpg' | file_img_url: 'master' }}" 
+            media="(min-width:752px)" loading="lazy">
+            <img src="{{ 'S8MaxUltra_section1_KV_m.jpg' | file_img_url: 'master' }}" loading="lazy">
+          </picture>
+        </div>
+        <p class="S8MaxUltra_first-title">
+          S8 Max Ultra
+        </p>
+        <p class="S8MaxUltra_first-subtitle">
+          Cleaning Beyond Limits.
+        </p>
+        <div class="S8MaxUltra_btnbox">
+          {% if section.settings.showPurchase %}
+          <button class="S8MaxUltra_purchase-btn" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+            {{ section.settings.purchaseText }} >
+          </button>
+          {% endif %}
+          <!-- <a target="_balnk" href="error" class="S8MaxUltra_live">
+            <span>LIVE</span>
+            <svg width="27" height="22" viewBox="0 0 27 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19.7595 4.38473V17.0918C19.7595 18.9563 18.2392 20.4766 16.3747 20.4766H4.38473C2.52026 20.4766 1 18.9563 1 17.0918V4.38473C1 2.52026 2.52026 1 4.38473 1H16.3747C18.2392 1 19.7595 2.52026 19.7595 4.38473Z" stroke="#1D1D1D" stroke-width="1.9" stroke-miterlimit="10"/>
+              <path d="M26.5003 4.06915C26.5003 3.58152 25.7258 3.38073 25.3243 3.75362L19.7595 9.08888V12.4162L25.3816 17.7515C25.7832 18.1244 26.5577 17.9236 26.5577 17.436L26.5003 4.06915Z" fill="#151515"/>
+              <path d="M13.6907 10.291L9.07841 7.52882C8.77228 7.33905 8.38452 7.57099 8.38452 7.92945V13.4539C8.38452 13.8123 8.77228 14.0443 9.07841 13.8545L13.7111 11.0923C13.9968 10.9236 13.9968 10.4597 13.6907 10.291Z" fill="#151515"/>
+            </svg>
+          </a> -->
+          <p id="product_subscription_b" class="S8MaxUltra_subscribe">
+            Subscribe
+            <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="22" height="16" rx="3" stroke="#1D1D1D" stroke-width="1.9" stroke-miterlimit="10"/>
+              <path d="M4 7L11.6489 9.86833C11.8753 9.95322 12.1247 9.95322 12.3511 9.86833L20 7" stroke="#1D1D1D" stroke-width="2"/>
+            </svg>
+          </p>
+        </div>
+        <p class="S8MaxUltra_first-des">
+          Get ready for the S8 Max Ultra’s superior cleaning performance. With total corner-to-edge cleaning, advanced mopping, and smooth navigation, your floors have never looked better. The RockDock™ Ultra and easy-to-use App set a new standard for convenient floor care.
+        </p>
+      </div>
+    </section>
+    <section data-section="2" class="S8MaxUltra_section S8MaxUltra_section-second">
+      <div class="S8MaxUltra_second-box">
+        <p class="S8MaxUltra_second-title S8MaxUltra_title">
+          Available in 2 Options
+        </p>
+        <div class="S8MaxUltra_second-banner S8MaxUltra_banner">
+          <picture>
+            <source srcset="{{ 'S8MaxUltra_section2_product.jpg' | file_img_url: 'master' }}" media="(min-width:752px)" loading="lazy">
+            <img src="{{ 'S8MaxUltra_section2_product_m.jpg' | file_img_url: 'master' }}" loading="lazy">
+          </picture>
+        </div>
+        <div class="S8MaxUltra_second-list">
+          <div class="S8MaxUltra_second-list-item">
+            <p class="S8MaxUltra_second-list-item-title S8MaxUltra_title1">
+              S8 Max Ultra
+            </p>
+            <div class="S8MaxUltra_second-list-item-line S8MaxUltra_line1"></div>
+            <div class="S8MaxUltra_second-list-item-info S8MaxUltra_info1">
+              <p class="S8MaxUltra_second-list-item-info-item">
+                Manual Water Replacement
+              </p>
+              <p class="S8MaxUltra_second-list-item-info-item">
+                Flexible Base Station Placement
+              </p>
+            </div>
+          </div>
+          <div class="S8MaxUltra_second-list-item">
+            <p class="S8MaxUltra_second-list-item-title S8MaxUltra_title1">
+              S8 Max Ultra with Refill & Drainage System
+            </p>
+            <div class="S8MaxUltra_second-list-item-line S8MaxUltra_line1"></div>
+            <div class="S8MaxUltra_second-list-item-info S8MaxUltra_info1">
+              <p class="S8MaxUltra_second-list-item-info-item">
+                Automated Water Replacement
+              </p>
+              <p class="S8MaxUltra_second-list-item-info-item">
+                Pre-Check for Installation Required
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-section="3" class="S8MaxUltra_section S8MaxUltra_section-third">
+      <div class="S8MaxUltra_third-box">
+        <div class="S8MaxUltra_third-list">
+          <div class="S8MaxUltra_third-list-item S8MaxUltra_list1">
+            <div class="S8MaxUltra_third-list-item-banner">
+              <picture>
+                <source srcset="{{ 'S8MaxUltra_section3_1.jpg' | file_img_url: 'master' }}" 
+                media="(min-width:752px)" loading="lazy">
+                <img src="{{ 'S8MaxUltra_section3_1.jpg' | file_img_url: 'master' }}" loading="lazy">
+              </picture>
+            </div>
+            <p class="S8MaxUltra_third-list-item-title">
+              Revolutionary Corner-to-Edge Cleaning
+            </p>
+            <div class="S8MaxUltra_third-list-item-line"></div>
+            <p class="S8MaxUltra_third-list-item-des">
+              Experience extra cleanliness with FlexiArm Design™ Side Brush and Extra Edge Mopping System, conquering hard-to-reach areas.
+            </p>
+          </div>
+          <div class="S8MaxUltra_third-list-item S8MaxUltra_list2">
+            <div class="S8MaxUltra_third-list-item-banner">
+              <picture>
+                <source srcset="{{ 'S8MaxUltra_section3_2.jpg' | file_img_url: 'master' }}" 
+                media="(min-width:752px)" loading="lazy">
+                <img src="{{ 'S8MaxUltra_section3_2.jpg' | file_img_url: 'master' }}" loading="lazy">
+              </picture>
+            </div>
+            <p class="S8MaxUltra_third-list-item-title">
+              The Cleaning Mastery Duet
+            </p>
+            <div class="S8MaxUltra_third-list-item-line"></div>
+            <p class="S8MaxUltra_third-list-item-des">
+              Meet higher cleaning efficiency with the DuoRoller Riser® Brush and VibraRise™ 3.0 Mopping System.
+            </p>
+          </div>
+          <div class="S8MaxUltra_third-list-item S8MaxUltra_list3">
+            <div class="S8MaxUltra_third-list-item-banner">
+              <picture>
+                <source srcset="{{ 'S8MaxUltra_section3_3.jpg' | file_img_url: 'master' }}" 
+                media="(min-width:752px)" loading="lazy">
+                <img src="{{ 'S8MaxUltra_section3_3.jpg' | file_img_url: 'master' }}" loading="lazy">
+              </picture>
+            </div>
+            <p class="S8MaxUltra_third-list-item-title">
+              8,000 Pa HyperForce™ Suction<sup>1</sup>
+            </p>
+            <div class="S8MaxUltra_third-list-item-line"></div>
+            <p class="S8MaxUltra_third-list-item-des">
+              Dirt and debris removal is made easy with 8,000 Pa extreme suction.
+            </p>
+          </div>
+          <div class="S8MaxUltra_third-list-item S8MaxUltra_list4">
+            <div class="S8MaxUltra_third-list-item-banner">
+              <picture>
+                <source srcset="{{ 'S8MaxUltra_section3_4.jpg' | file_img_url: 'master' }}" 
+                media="(min-width:752px)" loading="lazy">
+                <img src="{{ 'S8MaxUltra_section3_4.jpg' | file_img_url: 'master' }}" loading="lazy">
+              </picture>
+            </div>
+            <p class="S8MaxUltra_third-list-item-title">
+              Ultimate Ease with RockDock™ Ultra
+            </p>
+            <div class="S8MaxUltra_third-list-item-line"></div>
+            <p class="S8MaxUltra_third-list-item-des">
+              Take convenience to the next level with the upgraded features, including hot water mop washing, intelligent dirt detection, and an auto detergent dispenser.
+            </p>
+          </div>
+          <div class="S8MaxUltra_third-list-item S8MaxUltra_list5">
+            <div class="S8MaxUltra_third-list-item-banner">
+              <picture>
+                <source srcset="{{ 'S8MaxUltra_section3_5.jpg' | file_img_url: 'master' }}" 
+                media="(min-width:752px)" loading="lazy">
+                <img src="{{ 'S8MaxUltra_section3_5.jpg' | file_img_url: 'master' }}" loading="lazy">
+              </picture>
+            </div>
+            <p class="S8MaxUltra_third-list-item-title">
+              Precision Meets Efficiency
+            </p>
+            <div class="S8MaxUltra_third-list-item-line"></div>
+            <p class="S8MaxUltra_third-list-item-des">
+              Reactive 3D Obstacle Recognition guarantees you a worry-free experience as it detects and avoids obstacles precisely.
+            </p>
+          </div>
+          <div class="S8MaxUltra_third-list-item S8MaxUltra_list6">
+            <div class="S8MaxUltra_third-list-item-banner">
+              <picture>
+                <source srcset="{{ 'S8MaxUltra_section3_6.jpg' | file_img_url: 'master' }}" 
+                media="(min-width:752px)" loading="lazy">
+                <img src="{{ 'S8MaxUltra_section3_6.jpg' | file_img_url: 'master' }}" loading="lazy">
+              </picture>
+            </div>
+            <p class="S8MaxUltra_third-list-item-title">
+              Effortless App Control
+            </p>
+            <div class="S8MaxUltra_third-list-item-line"></div>
+            <p class="S8MaxUltra_third-list-item-des">
+              Explore more customizable features and flexibility on the Roborock App.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>  
+
+    <section data-section="54" class="S8MaxUltra_section S8MaxUltra_email-container">
+      <div class="S8MaxUltra_text-area">
+        <!-- form元素要保留 -->
+        <section class="S8MaxUltra_email S8MaxUltra_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="S8MaxUltra_newsletter--form S8MaxUltra_py-9 S8MaxUltra_space-responsive">
+            <div class="S8MaxUltra_note S8MaxUltra_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <h2 class="S8MaxUltra_p-title">Следите за новостями</h2>
+          <p class="S8MaxUltra_p-desc">Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.</p>
+          <div class="S8MaxUltra_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-s8-max-ultra">
+            <div class="S8MaxUltra_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="EmailP" autocorrect="off"
+                autocapitalize="off">
+              <span class="S8MaxUltra_bg-primary">
+                <button id="SubscribeP" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg class="S8MaxUltra_Subscription" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                      <image class="S8MaxUltra_Subscription" x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="S8MaxUltra_newsletter__submit-text--small">
+                    <span class="S8MaxUltra_icon S8MaxUltra_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+          <div class="S8MaxUltra_agreement">
+            <div>
+              <a href="/pages/privacy-policy">Privacy Policy</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>  
+            </div>
+            <div>
+              <a href="/pages/user-agreement">User Agreement</a>
+              <svg width="8" height="13" viewBox="0 0 8 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path id="&#232;&#183;&#175;&#229;&#190;&#132; 3" d="M0.600525 0.402344L7.78108 6.14679L0.600525 11.8912" stroke="#1B1B1F"/>
+              </svg>  
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section data-section="55" class="S8MaxUltra_contrast-container S8MaxUltra_EQ-PC">
+      <p class="S8MaxUltra_contrast-container-title">
+        Available Combinations
+      </p>
+      <table class="S8MaxUltra_compare-table">
+        <tr>
+          <td><img src="{{ 'S8MaxUltra_section4_1.jpg' | file_img_url: 'master' }}" alt="S8-Max-Ultra"></td>
+          <td><img src="{{ 'S8MaxUltra_section4_2.jpg' | file_img_url: 'master' }}" alt="S8-MaxV-Ultra"></td>
+          <td><img src="{{ 'S8MaxUltra_section4_3.jpg' | file_img_url: 'master' }}" alt="S7-Max-Ultra"></td>
+        </tr>
+        <tr>
+          <th>S8 Max Ultra</th>
+          <th>S8 MaxV Ultra</th>
+          <th>S7 Max Ultra</th>
+        </tr>
+        <tr>
+          <td>
+            {% if section.settings.open_purchase1 %}
+              <button class="S8MaxUltra_buy-now purchase-sales-channel-btn" product-name="S8-Max-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link1 }}"><button class="S8MaxUltra_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% endif %}
+          </td>
+          <td>
+            {% if section.settings.open_purchase2 %}
+              <button class="S8MaxUltra_buy-now purchase-sales-channel-btn" product-name="S8-MaxV-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link2 }}"><button class="S8MaxUltra_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% endif %}
+          </td>
+          <td>
+            {% if section.settings.open_purchase3 %}
+              <button class="S8MaxUltra_buy-now purchase-sales-channel-btn" product-name="S7-Max-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text3 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link3 }}"><button class="S8MaxUltra_buy-now">{{ section.settings.btn_text3 }}</button></a>
+            {% endif %}
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>FlexiArm Design™ Side Brush</p>
+          </td>
+          <td>
+            <p>FlexiArm Design™ Side Brush</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>Extra Edge Mopping System</p>
+          </td>
+          <td>
+            <p>Extra Edge Mopping System</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>DuoRoller Riser® Brush</p>
+          </td>
+          <td>
+            <p>DuoRoller Riser® Brush</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>8,000 Pa HyperForce™ Suction</p>
+          </td>
+          <td>
+            <p>10,000 Pa HyperForce™ Suction</p>
+          </td>
+          <td>
+            <p>5,500 Pa HyperForce™ Suction</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>VibraRise™ 3.0 Mopping System</p>
+          </td>
+          <td>
+            <p>VibraRise™ 3.0 Mopping System</p>
+          </td>
+          <td>
+            <p>VibraRise Mopping System</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>Reactive 3D Obstacle Recognition</p>
+          </td>
+          <td>
+            <p>Reactive AI 2.0 Obstacle Recognition</p>
+          </td>
+          <td>
+            <p>Reactive Tech Obstacle Avoidance</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>-</p>
+          </td>
+          <td>
+            <p>DirTect® Technolgy</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>-</p>
+          </td>
+          <td>
+            <p>Built-in Intelligent Voice Assistant</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>Hot Water Mop Washing</p>
+          </td>
+          <td>
+            <p>Hot Water Mop Washing</p>
+          </td>
+          <td>
+            <p>Room Temperature Mop Washing</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>Intelligent Re-Wash and Re-Mop</p>
+          </td>
+          <td>
+            <p>Intelligent Re-Wash and Re-Mop</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+        <tr class="S8MaxUltra_text-line">
+          <td>
+            <p>Auto Detergent Dispenser</p>
+          </td>
+          <td>
+            <p>Auto Detergent Dispenser</p>
+          </td>
+          <td>
+            <p>-</p>
+          </td>
+        </tr>
+      </table>
+      <div class="S8MaxUltra_see-more-div">
+        <a class="S8MaxUltra_see-more-a" href="/pages/robot-vacuum-cleaner-compare">See More Detailed Comparison</a>
+      </div>
+    </section>
+
+    <section data-section="55-1" class="S8MaxUltra_contrast-container-m S8MaxUltra_EQ-MOB">
+      <div class="S8MaxUltra_compare-table-arrow">
+        <img src="{{ 'S8MaxUltra_section4_arrow.png' | file_img_url: 'master' }}" alt="S8-Max-Ultra">
+      </div>
+      <p class="S8MaxUltra_contrast-container-title">
+        Available Combinations
+      </p>
+      <div class="S8MaxUltra_compare-table-wrapper">
+        <div class="S8MaxUltra_compare-table">
+          <div class="S8MaxUltra_compare-table-item">
+            <div class="S8MaxUltra_compare-table-item-banner">
+              <img src="{{ 'S8MaxUltra_section4_1.jpg' | file_img_url: 'master' }}" alt="S8-Max-Ultra">
+            </div>
+            <div class="S8MaxUltra_compare-table-item-title">
+              S8 Max Ultra
+            </div>
+            {% if section.settings.open_purchase1 %}
+              <button class="S8MaxUltra_buy-now purchase-sales-channel-btn" product-name="S8-Max-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link1 }}"><button class="S8MaxUltra_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% endif %}
+            <p class="S8MaxUltra_compare-table-item-feature">
+              FlexiArm Design™ Side Brush
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Extra Edge Mopping System
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              DuoRoller Riser® Brush
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              8,000 Pa HyperForce™ Suction
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              VibraRise™ 3.0 Mopping System
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Reactive 3D Obstacle Recognition
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              -
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              -
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Hot Water Mop Washing
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Intelligent Re-Wash and Re-Mop
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Auto Detergent Dispenser
+            </p>
+          </div>
+          <div class="S8MaxUltra_compare-table-item">
+            <div class="S8MaxUltra_compare-table-item-banner">
+              <img src="{{ 'S8MaxUltra_section4_2.jpg' | file_img_url: 'master' }}" alt="S8-MaxV-Ultra">
+            </div>
+            <div class="S8MaxUltra_compare-table-item-title">
+              S8 MaxV Ultra
+            </div>
+            {% if section.settings.open_purchase2 %}
+              <button class="S8MaxUltra_buy-now purchase-sales-channel-btn" product-name="S8-MaxV-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link2 }}"><button class="S8MaxUltra_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% endif %}
+            <p class="S8MaxUltra_compare-table-item-feature">
+              FlexiArm Design™ Side Brush
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Extra Edge Mopping System
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              DuoRoller Riser® Brush
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              10,000 Pa HyperForce™ Suction
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              VibraRise™ 3.0 Mopping System
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Reactive AI 2.0 Obstacle Recognition
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              DirTect® Technolgy
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Built-in Intelligent Voice Assistant
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Hot Water Mop Washing
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Intelligent Re-Wash and Re-Mop
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Auto Detergent Dispenser
+            </p>
+          </div>
+          <div class="S8MaxUltra_compare-table-item">
+            <div class="S8MaxUltra_compare-table-item-banner">
+              <img src="{{ 'S8MaxUltra_section4_3.jpg' | file_img_url: 'master' }}" alt="S7-Max-Ultra">
+            </div>
+            <div class="S8MaxUltra_compare-table-item-title">
+              S7 Max Ultra
+            </div>
+            {% if section.settings.open_purchase3 %}
+              <button class="S8MaxUltra_buy-now purchase-sales-channel-btn" product-name="S7-Max-Ultra" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text3 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link3 }}"><button class="S8MaxUltra_buy-now">{{ section.settings.btn_text3 }}</button></a>
+            {% endif %}
+            <p class="S8MaxUltra_compare-table-item-feature">
+              -
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              -
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              -
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              5,500 Pa HyperForce™ Suction
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              VibraRise Mopping System
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Reactive Tech Obstacle Avoidance
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              -
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              -
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              Room Temperature Mop Washing
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              -
+            </p>
+            <p class="S8MaxUltra_compare-table-item-feature">
+              -
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="S8MaxUltra_see-more-div">
+        <a class="S8MaxUltra_see-more-a" href="/pages/robot-vacuum-cleaner-compare">See More Detailed Comparison</a>
+      </div>
+    </section>
+
+    <section data-section="57" class="S8MaxUltra_section S8MaxUltra_notes-container">
+      <p><span style='font-size:1.3em'>*</span> Images are for illustration purposes only and may not exactly represent the product.</p>
+      <p><span>1.</span> Based on Roborock internal testing according to IEC 62885-2:2021 / 5.11 standards, using Max+ mode with a full battery.</p>
+    </section>
+  </div>
+
+<script defer src="{{ 'S8MaxUltra_main.js' | asset_url }}"></script>
+
+{% render 'back-to-top' %}
+
+{% include 'ga4-data-layer' %}
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "isShowVacuum",
+        "label": "isShowVacuum",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Purchase Now"
+      },
+      {
+        "type": "text",
+        "id": "btn_text1",
+        "label": "compare btn text 1",
+        "default": "Coming Soon"
+      }, {
+        "type": "checkbox",
+        "id": "open_purchase1",
+        "label": "compare btn 1 open purchase",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "btn_link1",
+        "label": "btn link1",
+        "default": "https://sg.roborock.com/pages/roborock-dyad-pro-combo"
+      }, {
+        "type": "text",
+        "id": "btn_text2",
+        "label": "compare btn text 2",
+        "default": "Purchase Now"
+      }, {
+        "type": "checkbox",
+        "id": "open_purchase2",
+        "label": "compare btn 2 open purchase",
+        "default": true
+      }, {
+        "type": "text",
+        "id": "btn_link2",
+        "label": "btn link2",
+        "default": "https://sg.roborock.com/pages/roborock-dyad-pro"
+      }, {
+        "type": "text",
+        "id": "btn_text3",
+        "label": "compare btn text 3",
+        "default": "Coming Soon"
+      }, {
+        "type": "checkbox",
+        "id": "open_purchase3",
+        "label": "compare btn 3 open purchase",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "btn_link3",
+        "label": "btn link3",
+        "default": "https://sg.roborock.com/pages/roborock-dyad"
+      }, {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+      }, {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          }, {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          }, {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          }, {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          }, {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          }, {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          }, {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          }, {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          }, {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          }, {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          }, {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

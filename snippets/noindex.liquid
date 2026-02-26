@@ -1,0 +1,27 @@
+{% case template %}
+  {% when 'page' %}
+  {% assign current_url = page.url %}
+  {% when 'blog' %}
+  {% assign current_url = blog.url %}
+  {% when 'article' %}
+  {% assign current_url = article.url %}
+  {% when 'collection' %}
+  {% assign current_url = collection.url %}
+  {% when 'product' %}
+  {% assign current_url = product.url %}
+{% endcase %}
+{%- for link in linklists.noindex.links -%}
+  {% if link.url == current_url %}
+    <meta name="robots" content="noindex">
+  {% endif %}
+  {%- if link.links != blank -%}
+    {%- for child_link in link.links -%}
+    <meta name="robots" content="noindex">
+    {%- if child_link.links != blank -%}
+        {%- for grandchild_link in child_link.links -%}
+        <meta name="robots" content="noindex">
+        {%- endfor -%}
+    {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{% endfor %}

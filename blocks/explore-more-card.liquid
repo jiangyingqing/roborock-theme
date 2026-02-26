@@ -1,0 +1,305 @@
+{% stylesheet %}
+  .ro-explore__item{
+    background:  #fff;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .ro-explore__swiper .ro-explore__item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex:1;
+    height: inherit;
+  }
+
+  .ro-explore__swiper .ro-explore__item .ro-explore__content {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .ro-explore__swiper .ro-explore__item .ro-explore__item-img {
+    width: auto;
+    height: 224px;
+    margin: 0 auto;
+  }
+  .ro-explore__item-img{
+    display: block;
+  }
+
+  /* card文案 */
+  .ro-explore__item-title {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--second-color);
+  }
+
+  .ro-explore__item-desc {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 28px;
+    color: var(--main-color);
+    margin: 4px 0 16px !important;
+  }
+
+  /* 按钮样式 */
+  .ro-explore__item-btns {
+    display: flex; 
+    column-gap: 8px;
+  }
+
+  .ro-explore__item-btns .ro-btn {
+    gap: 6px;
+  }
+
+  .ro-explore__item-btns .ro-icon {
+    height: 20px !important;
+  }
+
+  .ro-explore__item-imgs{
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (min-width: 1184px) {
+    /* 一个/3个以上样式 */
+    .ro-explore-list .ro-explore__item:only-child,
+    .ro-explore-list .ro-explore__item:nth-child(n+4){
+      flex-direction: row;
+      column-gap: 16px;
+      height: 216px;
+      width: var(--inner-content-width);
+    }
+
+    .ro-explore-list .ro-explore__item:only-child .ro-explore__content,
+    .ro-explore-list .ro-explore__item:nth-child(n+4) .ro-explore__content{
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 368px;
+      padding-left: 64px;
+    }
+
+    .ro-explore-list .ro-explore__item:only-child .ro-explore__item-img,
+    .ro-explore-list .ro-explore__item:nth-child(n+4) .ro-explore__item-img {
+      height: 100%;
+      width: auto;
+    }
+
+    .ro-explore-list .ro-explore__item:only-child .ro-explore__item-desc,
+    .ro-explore-list .ro-explore__item:nth-child(n+4) .ro-explore__item-desc {
+      margin-top: 8px !important;
+    }
+  }
+
+  @media (max-width: 1183px) {
+    .ro-explore__swiper .ro-explore__item {
+      min-width: 296px;
+    }
+
+    .ro-explore__swiper .ro-explore__item {
+      min-width: 296px;
+      min-height: 368px;
+    }
+    
+    .ro-explore__swiper .ro-explore__item .ro-explore__content {
+      padding: 16px;
+    }
+    
+    .ro-explore__item-desc {
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    .ro-explore__swiper .ro-explore__item .ro-explore__item-img{
+      width: auto;
+      height: 188px;
+    }
+
+    /* 只有一个的时候 */
+    .ro-explore__swiper .ro-explore__item:only-child .ro-explore__content {
+      text-align: center;
+      padding: 24px;
+      padding-bottom: 0;
+    }
+
+    .ro-explore__swiper .ro-explore__item {
+      width: 100%;
+      min-height: 356px;
+    }
+
+    .ro-explore__swiper .ro-explore__item:only-child .ro-explore__item-btns{
+      justify-content: center;
+    }
+
+    .ro-explore__swiper .ro-explore__item:only-child .ro-explore__item-img{
+      height: 216px;
+    }
+  }
+  @media (max-width: 767px) {
+    /* 只有一个的时候 */
+    .ro-explore__swiper .ro-explore__item:only-child .ro-explore__content {
+      text-align: center;
+    }
+
+    .ro-explore__swiper .ro-explore__item {
+      width: 100%;
+      min-height: 213px;
+    }
+
+    .ro-explore__swiper .ro-explore__item:only-child .ro-explore__item-btns{
+      justify-content: center;
+    }
+
+    .ro-explore__swiper .ro-explore__item:only-child .ro-explore__item-img{
+      height: 93px;
+    }
+  }
+{% endstylesheet %}
+<li
+  id="{{ block.id }}"
+  class="swiper-slide ro-explore__item"
+  role="listitem"
+  aria-roledescription="slide"
+  tabindex="0"
+>
+  <div class="ro-explore__content">
+    <h3 class="ro-explore__item-title">{{ block.settings.title }}</h3>
+    <p class="ro-explore__item-desc">{{ block.settings.description }}</p>
+    <div class="ro-explore__item-btns">
+      {% if block.settings.btn1_text != blank %}
+        {% render 'link', 
+           theme: 'dark', 
+           size: 'm', 
+           width: '',
+           icon_url:block.settings.btn1_icon, 
+           url: block.settings.btn1_link, 
+           label: block.settings.btn1_text, 
+           aria_label:block.settings.btn1_text,
+           class:'GA4-explore-more'
+      %}
+      {% endif %}
+      {% if block.settings.btn2_text != blank %}
+        {% render 'link', 
+           theme: 'dark', 
+           size: 'm', 
+           width: '', 
+           icon_url:block.settings.btn2_icon, 
+           url: block.settings.btn2_link, 
+           label: block.settings.btn2_text, 
+           aria_label:block.settings.btn2_text,
+           class:'GA4-explore-more'     
+      %}
+      {% endif %}
+    </div>
+  </div>
+  <div class="ro-explore__item-imgs">
+    <picture>
+    <!-- PC 端（大屏） -->
+    <source media="(min-width: 1184px)" srcset="{{ block.settings.pc_image | img_url:'master' }}">
+    <!-- Pad 端（中屏） -->
+    <source media="(min-width: 768px) and (max-width: 1183px)" srcset="{{ block.settings.pad_image | img_url:'master' }}">
+    <!-- 手机端（小屏）默认 -->
+    <img class="ro-explore__item-img" src="{{ block.settings.mob_image | img_url:'master' }}" 
+      alt="{{ block.settings.image_alt | default: block.settings.title }}" 
+      loading="lazy" width="296"
+      height="193">
+  </picture>
+  </div>
+</li>
+{% schema %}
+{
+  "name": "探索卡片",
+  "tag": null,
+  "settings": [
+    {
+      "content": "文案",
+      "type": "header"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "描述"
+    },
+    {
+      "content": "图片",
+      "type": "header"
+    },
+    {
+      "type": "image_picker",
+      "id": "pc_image",
+      "label": "PC端图片",
+      "info": "图片尺寸1: 1504 * 432.png(1张卡片/第4张卡片及以上); 图片尺寸2: 736 * 448.png(2-3张)"
+    },
+    {
+      "type": "image_picker",
+      "id": "pad_image",
+      "label": "PAD端图片",
+      "info": "图片尺寸1: 1440 * 432.png (1张卡片); 图片尺寸2: 592 * 376.png(2张及以上)"
+    }, 
+    {
+      "type": "image_picker",
+      "id": "mob_image",
+      "label": "MOB端图片",
+      "info": "图片尺寸1: 684 * 154.png (1张卡片); 图片尺寸2: 592 * 376.png(2张及以上)"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "图片Alt",
+      "info": "用于无障碍，默认标题"
+    },
+    {
+      "content": "按钮1",
+      "type": "header"
+    },
+    {
+      "type": "image_picker",
+      "id": "btn1_icon",
+      "label": "按钮1图标",
+      "info": "icon尺寸：18 x 20.svg"
+    },
+    {
+      "type": "text",
+      "id": "btn1_text",
+      "label": "按钮1文本"
+    },
+    {
+      "type": "url",
+      "id": "btn1_link",
+      "label": "按钮1链接"
+    },
+    {
+      "content": "按钮2",
+      "type": "header"
+    },
+    {
+      "type": "image_picker",
+      "id": "btn2_icon",
+      "label": "按钮2图标",
+      "info": "icon尺寸：18px x 20px.svg"
+    },
+    {
+      "type": "text",
+      "id": "btn2_text",
+      "label": "按钮2文本"
+    },
+    {
+      "type": "url",
+      "id": "btn2_link",
+      "label": "按钮2链接"
+    }
+  ],
+  "presets": [
+    {
+      "name": "探索卡片"
+    }
+  ]
+}
+{% endschema %}

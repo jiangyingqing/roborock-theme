@@ -1,0 +1,249 @@
+{% stylesheet %}
+  .ro-service__item:first-child{
+    border-left: 0;
+  }
+  .ro-service__item {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    padding: 48px 40px 64px;
+  }
+
+  .ro-service--6 .ro-service__item{
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .ro-service__item img {
+    width: 48px;
+    height: 48px;
+  }
+  .ro-service__list-title {
+    padding: 24px 0 12px;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    text-align: center;
+    color: var(--main-color);
+  }
+  .ro-service__list-tip {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+    color: var(--second-color);
+  }
+
+  .ro-service__list-tip p{
+    display: inline;
+  }
+
+  .ro-service__list-tip .ro-tooltip-wrapper {
+    position: relative;
+    white-space: normal;
+    padding-left: 2px;
+    --after-left: 50%;
+  }
+  
+  .ro-service__list-tip .ro-tooltip-wrapper svg{
+    cursor: pointer;
+    transform: translateY(5px);
+  }
+  
+  .ro-service__list-tip .ro-tooltip-wrapper span{
+    z-index: 1;
+    position: absolute;
+    bottom: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 240px;
+    width: max-content;
+    height: max-content;
+    padding:12px 16px;
+    border-radius: 4px;
+    background: #000000E5;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    text-align: left;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .ro-service__list-tip .ro-tooltip-wrapper span::after{
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: var(--after-left);
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4.5px solid transparent;
+    border-right: 4.5px solid transparent;
+    border-top: 5px solid #000000E5;
+  }
+
+  .ro-service__list-tip .ro-tooltip-wrapper:hover span{
+    visibility: visible;
+    opacity: 1;
+  }
+
+  @media (min-width: 768px) and (max-width: 1183px) {
+    .ro-service__item{
+      padding: 40px 24px 48px;
+    }
+    .ro-service--6 .ro-service__item,
+    .ro-service--5 .ro-service__item {
+      /* min-height: 204px; */
+      border: 1px solid var(--border-color);
+      border-right: 0;
+    }
+
+    .ro-service--5 .ro-service__item {
+      min-width: calc(100% / 3);
+      flex: 1 1 calc(100% / 3);
+    }
+    .ro-service--5 .ro-service__item:nth-last-of-type(-n + 2) {
+      border-bottom: 1px solid var(--border-color);
+      border-top: 0;
+    }
+    .ro-service--5 .ro-service__item:nth-last-of-type(2) {
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 1183px) {
+    .ro-service__item img {
+      width: 40px;
+      height: 40px;
+    }
+    .ro-service__list-title {
+      padding-top: 16px;
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+  
+   @media (min-width: 768px) {
+    .ro-service__item {
+      /* min-height: 264px; */
+      border: 1px solid var(--border-color);
+      border-right: 0;
+    }
+    .ro-service--6 .ro-service__item {
+      /* min-height: 240px; */
+      border-bottom: 0;
+    }
+
+    .ro-service--6 .ro-service__item {
+      min-width: calc(100% / 3);
+      flex: 1 1 calc(100% / 3);
+    }
+    .ro-service--6 .ro-service__item:nth-last-of-type(-n + 3) {
+      border-bottom: 1px solid var(--border-color);
+    }
+    .ro-service--6 .ro-service__item:nth-last-of-type(3n) {
+      border-left: 0;
+    }
+  }
+  
+  @media (max-width: 767px) {
+    .ro-service__item{
+      padding: 0 16px !important;
+    }
+  }
+{% endstylesheet %}
+<li id="{{ block.id }}" class="ro-service__list-item ro-service__item" role="option" tabindex="0" aria-selected="false">
+  <!-- <div class="ro-service__item"> -->
+    <img
+      src="{{ block.settings.image | img_url }}"
+      aria-hidden="true"
+      loading="lazy"
+      width="48"
+      height="48"
+    >
+    <h3 class="ro-service__list-title">{{ block.settings.title }}</h3>
+    <span class="ro-service__list-tip">{{ block.settings.des }}
+    {% if block.settings.tip != blank %}
+        <span class="ro-tooltip-wrapper">
+          {{ 'ro_tip.svg' | inline_asset_content }}
+          <span>
+            {{ block.settings.tip }}
+          </span>
+        </span>
+      {% endif %}
+    </span>
+  <!-- </div> -->
+</li>
+
+<script src="{{ 'jquery.js' | asset_url }}"></script>
+<script>
+  (function(){
+    $("#{{ block.id }} .ro-tooltip-wrapper").each(function(){
+      $this = $(this);
+      // 找到最近的父容器（可以根据结构修改）
+      const $container = $this.closest('.ro-service__list-tip');
+    
+      if (!$container.length) return; // 没有找到容器就跳过
+    
+      // 找到最后一个 p
+      const $lastP = $container.find('p');
+    
+       const $ps = $container.find('p');
+      if ($ps.length > 1) {
+        $ps.last().css("white-space", "nowrap")
+        $ps.last().append($this);
+      }
+
+      $this.find("span").each(function(){
+        $this = $(this);
+  
+        let offsetLeft = $this.offset().left;
+        let offsetRight = $(window).width() -  $this.offset().left - $this.innerWidth();
+        if(offsetLeft > 24 && offsetRight > 24) return;
+        let left = offsetLeft < 24 ? "calc(50% + (24px - " + offsetLeft + "px))" : "calc(50% + " + offsetRight + 'px' + " - 24px)";
+        let afterLeft = offsetLeft < 24 ? "calc(50% - (24px - " + offsetLeft + "px))" : "calc(50% - " + offsetRight + 'px' + " + 24px)";
+        $this.css("left", left);
+        $this.parent().get()[0].style.setProperty("--after-left", afterLeft);
+      });
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "服务卡片",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "图标",
+      "info": "图标尺寸：48 x 48.svg"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题"
+    },
+    {
+      "type": "richtext",
+      "id": "des",
+      "label": "描述"
+    },
+    {
+      "type": "text",
+      "id": "tip",
+      "label": "提示"
+    }
+  ],
+  "presets": [
+    {
+      "name": "服务卡片"
+    }
+  ]
+}
+{% endschema %}

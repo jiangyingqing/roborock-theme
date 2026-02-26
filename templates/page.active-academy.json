@@ -1,0 +1,227 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "layout": "bootstrap",
+  "sections": {
+    "active-academy": {
+      "type": "active-academy",
+      "blocks": {
+        "second_follow_main_4iw6am": {
+          "type": "second_follow_main",
+          "settings": {
+            "follow_icon_img": "shopify:\/\/shop_images\/Facebook_18cccc15-1ef5-4221-8877-417e83cce1d6.png",
+            "follow_icon_hover_img": "shopify:\/\/shop_images\/Facebook-1.png",
+            "follow_icon_jumpUrl": "https:\/\/www.facebook.com\/RoborockSG"
+          }
+        },
+        "second_follow_main_A8UEcU": {
+          "type": "second_follow_main",
+          "settings": {
+            "follow_icon_img": "shopify:\/\/shop_images\/Instagram_244a229f-8720-4ad5-b3fe-1a96a5384e99.png",
+            "follow_icon_hover_img": "shopify:\/\/shop_images\/Instagram-1.png",
+            "follow_icon_jumpUrl": "https:\/\/www.instagram.com\/roborock_sg\/"
+          }
+        },
+        "second_follow_main_qPYjpp": {
+          "type": "second_follow_main",
+          "settings": {
+            "follow_icon_img": "shopify:\/\/shop_images\/TikTok.png",
+            "follow_icon_hover_img": "shopify:\/\/shop_images\/TikTok-1.png",
+            "follow_icon_jumpUrl": "https:\/\/www.tiktok.com\/@roborock_singapore?lang=en"
+          }
+        },
+        "second_follow_main_pACyQf": {
+          "type": "second_follow_main",
+          "settings": {
+            "follow_icon_img": "shopify:\/\/shop_images\/Youtube.png",
+            "follow_icon_hover_img": "shopify:\/\/shop_images\/Youtube-1.png",
+            "follow_icon_jumpUrl": "https:\/\/www.youtube.com\/@roborocksingapore7446"
+          }
+        },
+        "third_main_FxgRWd": {
+          "type": "third_main",
+          "settings": {
+            "item_num": "Episode 01",
+            "item_title": "A Champion Boxer in Your Corner",
+            "item_icon1_img": "shopify:\/\/shop_images\/Extra_Edge_Mopping_icon_eed68e87-2a20-462e-a868-908e58c3fe0b.png",
+            "item_icon1_des": "Extra Edge Mopping System",
+            "item_icon2_img": "shopify:\/\/shop_images\/FlexiArm_Design_icon_e7125c02-e032-4950-b291-9b26d8479d69.png",
+            "item_icon2_des": "FlexiArm Design™ Side Brush",
+            "item_icon3_img": "shopify:\/\/shop_images\/PreciSense_LiDAR_icon_d997a63e-8cfd-4c69-b46d-ee684d43f2ee.png",
+            "item_icon3_des": "PreciSense™ LiDAR Navigation System",
+            "item_icon4_des": "",
+            "item_icon5_des": "",
+            "item_icon6_des": "",
+            "item_icon7_des": "",
+            "item_icon8_des": "",
+            "item_video_img": "shopify:\/\/shop_images\/Academy_Video.jpg",
+            "item_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/cd8b414da71d4ee1bc33736b35bec86c.mp4",
+            "item_video_YouTubeId": "K6Dcx7ZOQv4",
+            "item_product1_img": "shopify:\/\/shop_images\/KV2.jpg",
+            "item_product1_des": "Extra Edge Mopping System",
+            "item_product2_img": "shopify:\/\/shop_images\/KV1.jpg",
+            "item_product2_des": "FlexiArm Design™ Side Brush",
+            "item_product3_img": "shopify:\/\/shop_images\/KV3.jpg",
+            "item_product3_des": "PreciSense™ LiDAR Navigation System"
+          }
+        },
+        "third_main_kVUADY": {
+          "type": "third_main",
+          "settings": {
+            "item_num": "Episode 02",
+            "item_title": "Roborock Cleaning Symphony",
+            "item_icon1_img": "shopify:\/\/shop_images\/EP_02-FlexiArm_Design_icon_9696701f-b06f-4948-9061-a99580c805a7.png",
+            "item_icon1_des": "FlexiArm Design™",
+            "item_icon2_img": "shopify:\/\/shop_images\/EP_02-DuoRoller_Riser_Brush_icon_312ef5ac-bbac-4bc6-af2d-d72ee7c7bb77.png",
+            "item_icon2_des": "DuoRoller Riser®",
+            "item_icon3_img": "shopify:\/\/shop_images\/EP_02-10_000_Pa_HyperForce_icon_b31a0482-3c50-466c-b620-da1a25f4faca.png",
+            "item_icon3_des": "10,000 Pa HyperForce™",
+            "item_icon4_img": "shopify:\/\/shop_images\/EP_02-VibraRise_3.0_Mopping_System_icon_2bf15010-db96-4833-844c-9d6cbd6ffcd7.png",
+            "item_icon4_des": "VibraRise™ 3.0  Mopping System",
+            "item_icon5_img": "shopify:\/\/shop_images\/EP_02-Roborock_Carpet_Boost_System_icon_16655b46-6c97-4a90-a020-d1643c364b57.png",
+            "item_icon5_des": "Roborock Carpet Boost+ System®",
+            "item_icon6_des": "",
+            "item_icon7_des": "",
+            "item_icon8_des": "",
+            "item_video_img": "shopify:\/\/shop_images\/EP_02_-_Roborock_Cleaning_Symphony_Cover.jpg",
+            "item_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/783f02936ef847c8987ddf06e2fd8099.mp4",
+            "item_video_YouTubeId": "_Z6EVWYIUDg",
+            "item_product1_img": "shopify:\/\/shop_images\/EP_02-_KV1.jpg",
+            "item_product1_des": "",
+            "item_product2_img": "shopify:\/\/shop_images\/EP_02-_KV2.jpg",
+            "item_product2_des": "",
+            "item_product3_img": "shopify:\/\/shop_images\/EP_02-_KV3jpg.jpg",
+            "item_product3_des": ""
+          }
+        },
+        "third_main_VMULmX": {
+          "type": "third_main",
+          "settings": {
+            "item_num": "Episode 03",
+            "item_title": "Your Very Own Butler at Home",
+            "item_icon1_img": "shopify:\/\/shop_images\/Auto_Dust_Emptying_icon_7a83c7ee-b57e-4a90-864e-4ee1567a6c16.svg",
+            "item_icon1_des": "Auto Dust Emptying",
+            "item_icon2_img": "shopify:\/\/shop_images\/Hot_Water_Mop_Washing.svg",
+            "item_icon2_des": "Hot Water Mop Washing",
+            "item_icon3_img": "shopify:\/\/shop_images\/Intelligent_Dirt_Detection.svg",
+            "item_icon3_des": "Intelligent Dirt Detection",
+            "item_icon4_img": "shopify:\/\/shop_images\/Auto_Detergent_Dispenser_icon_e3e76ffc-4817-480d-9bde-e085af5b22ac.svg",
+            "item_icon4_des": "Auto Detergent Dispenser",
+            "item_icon5_img": "shopify:\/\/shop_images\/Dock_Self-Cleaning_icon_0148fd6f-7c7a-4b6d-8be6-e330010c1f3c.svg",
+            "item_icon5_des": "Dock Self-Cleaning",
+            "item_icon6_img": "shopify:\/\/shop_images\/Heated_Air_Drying_icon_95e9e6cc-db84-4ba5-afa4-43e4a5d11c5c.svg",
+            "item_icon6_des": "Heated Air Drying",
+            "item_icon7_img": "shopify:\/\/shop_images\/Auto_Tank_Refilling_icon_2f2aa8c5-dce8-4181-b311-c70aa61ff29d.svg",
+            "item_icon7_des": "Auto Tank Refilling",
+            "item_icon8_img": "shopify:\/\/shop_images\/30_Faster_Charging_Off-Peak_Charging_icon_1e431055-be77-4705-b266-1ab86e8d4af5.svg",
+            "item_icon8_des": "30% Faster Charging & Off-Peak Charging",
+            "item_video_img": "shopify:\/\/shop_images\/Academy_Video_EN_EP3.jpg",
+            "item_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/d4f34d1bbf994052963f3785801dd79c.mp4",
+            "item_video_YouTubeId": "wkKOiTTY2Vo",
+            "item_product1_img": "shopify:\/\/shop_images\/Key_Feature_1_EP3.png",
+            "item_product1_des": "",
+            "item_product2_img": "shopify:\/\/shop_images\/Key_Feature_2_EP3.png",
+            "item_product2_des": "",
+            "item_product3_img": "shopify:\/\/shop_images\/Key_Feature_3_EP3.png",
+            "item_product3_des": ""
+          }
+        },
+        "third_main_yACQXV": {
+          "type": "third_main",
+          "settings": {
+            "item_num": "Episode 04",
+            "item_title": "The Brain for Clean Living",
+            "item_icon1_img": "shopify:\/\/shop_images\/PreciSense_LiDAR_Navigation_Academy_icon_824e3712-2191-45bd-bc27-0a05df27bc03.svg",
+            "item_icon1_des": "PreciSense™ LiDAR Navigation",
+            "item_icon2_img": "shopify:\/\/shop_images\/Reactive_AI_2.0_Obstacle_Recognition_Academy_icon_7e2ac58e-cd74-4c6e-9642-8dcd1a26eb26.svg",
+            "item_icon2_des": "Reactive AI  2.0 Obstacle Recognition",
+            "item_icon3_img": "shopify:\/\/shop_images\/DirTect_Technology_Academy_icon_0627c601-c961-4818-b660-f39cbce994c1.svg",
+            "item_icon3_des": "DirTect® Technology",
+            "item_icon4_img": "shopify:\/\/shop_images\/Roborock_SmartPlan_Technology_Academy_icon_645f45d7-ca05-4bac-ab5b-f5e4f60a04ce.svg",
+            "item_icon4_des": "Roborock SmartPlan™ Technology",
+            "item_icon5_des": "",
+            "item_icon6_des": "",
+            "item_icon7_des": "",
+            "item_icon8_des": "",
+            "item_video_img": "shopify:\/\/shop_images\/Academy_Video_EN_EP4.png",
+            "item_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/472e563ffbfd4f36bebdbb6be545173e.mp4",
+            "item_video_YouTubeId": "wtbF5O2N8Kk",
+            "item_product1_img": "shopify:\/\/shop_images\/Key_Feature_1_EP4.png",
+            "item_product1_des": "",
+            "item_product2_img": "shopify:\/\/shop_images\/Key_Feature_2_EP4.png",
+            "item_product2_des": "",
+            "item_product3_img": "shopify:\/\/shop_images\/Key_Feature_3_EP4.png",
+            "item_product3_des": ""
+          }
+        },
+        "third_main_Hd8eLc": {
+          "type": "third_main",
+          "settings": {
+            "item_num": "Episode 05",
+            "item_title": "The Cleaning Dynamo in Your House",
+            "item_icon1_img": "shopify:\/\/shop_images\/VibraRise_3.0_Mopping_Sysem_Academy_icon_b8e82b6e-e4eb-4be2-a78e-8afdc2963159.svg",
+            "item_icon1_des": "VibraRise™ 3.0 Mopping System",
+            "item_icon2_img": "shopify:\/\/shop_images\/DuoRoller_Riser_Brush_Academy_icon_40126eb8-cb62-4c8c-9015-20dff534cf82.svg",
+            "item_icon2_des": "DuoRoller Riser® Brush",
+            "item_icon3_des": "",
+            "item_icon4_des": "",
+            "item_icon5_des": "",
+            "item_icon6_des": "",
+            "item_icon7_des": "",
+            "item_icon8_des": "",
+            "item_video_img": "shopify:\/\/shop_images\/Academy_Video_EN_EP5.png",
+            "item_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/edc4e35754e5425f8e7f3082c1908eeb.mp4",
+            "item_video_YouTubeId": "ZkjnS1r91Sk",
+            "item_product1_img": "shopify:\/\/shop_images\/Key_Feature_1_EP5.png",
+            "item_product1_des": "",
+            "item_product2_img": "shopify:\/\/shop_images\/Key_Feature_2_EP5.png",
+            "item_product2_des": "",
+            "item_product3_img": "shopify:\/\/shop_images\/Key_Feature_3_EP5.png",
+            "item_product3_des": ""
+          }
+        }
+      },
+      "block_order": [
+        "second_follow_main_4iw6am",
+        "second_follow_main_A8UEcU",
+        "second_follow_main_qPYjpp",
+        "second_follow_main_pACyQf",
+        "third_main_FxgRWd",
+        "third_main_kVUADY",
+        "third_main_VMULmX",
+        "third_main_yACQXV",
+        "third_main_Hd8eLc"
+      ],
+      "settings": {
+        "first_bg_img_pc": "shopify:\/\/shop_images\/Academy_Banner_PC.jpg",
+        "first_bg_img_mob": "shopify:\/\/shop_images\/20240412-111137.jpg",
+        "first_academy_text": "",
+        "second_about_text": "About",
+        "second_about_des": "Through the Roborock Academy video series, we aim to present the cutting-edge technology of Roborock products in a simple and humorous way. Each episode is designed to convey our pursuit of elegant living and attention to product details. These videos will not only offer users a deeper understanding of the technological aspects of Roborock smart cleaning devices but will also familiarize them with our products, making home cleaning easier. Roborock Academy is your gateway to exploring the perfect integration of technology and life, leading the way into a new era of smart cleaning. Let's embark on this journey together!",
+        "second_product_title": "S8 MaxV Ultra",
+        "second_product_btn1": "Подробнее",
+        "second_product_jumpUrl1": "shopify:\/\/pages\/roborock-s8-maxv-ultra",
+        "isShow_btn1": true,
+        "second_product_btn2": "Buy Now",
+        "second_product_jumpUrl2": "",
+        "isShow_btn2": false,
+        "second_product_name1": "",
+        "second_product_name2": "",
+        "second_product_img1": "shopify:\/\/shop_images\/S8_MaxV_Ultra_b971e6f3-dad7-4738-94d7-a4bb3ee8a6b7.png",
+        "second_product_img2": "shopify:\/\/shop_images\/S8_MaxV_Ultra_White_Roborock_Academy.webp",
+        "second_follow_title": "Follow Us",
+        "second_follow_des": "We want to hear from you"
+      }
+    }
+  },
+  "order": [
+    "active-academy"
+  ]
+}

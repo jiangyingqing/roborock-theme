@@ -1,0 +1,1871 @@
+{% render 'recommend-product' %}
+
+<script defer src="{{ 'jquery.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'gsap3.11.5.min.js' | asset_url }}"></script>
+<script defer="defer" src="{{ 'ScrollTrigger3.11.5.min.js' | asset_url }}"></script>
+<link href="{{ 'F25_Combo_main.css' | asset_url }}" rel="stylesheet">
+<script defer="defer" src="{{ 'F25_Combo_main.js' | asset_url }}"></script>
+
+  <!-- 可能会碰到不同国家使用不同资源的情况，注入一下language变量，与全局变量LANGUAGE一致 -->
+  {% assign language = shop.locale | default:'en' %}
+  <!-- DA、RO、KO、TR、TW、AU、SG、MY、ID 隐藏全家福图片模块 -->
+  {% assign noFamilyLocale = 'da, ro, ko, zh-TW, en-AU, en-SG, en-MY, id, sk, ru, en-SA, en-AE, vi, th' %}
+  <div class="F25_Combo_product-container">
+    <section data-section="1" class="F25_Combo_section F25_Combo_section-first">
+      <div class="F25_Combo_kv-box">
+        <video id="kv-video-pc" aria-label="This is a video" class="F25_Combo_bigimg F25_Combo_full-width F25_Combo_full-height F25_Combo_EQ-PC" autoplay muted webkit-playsinline="true" playsinline="true">
+          <source src="https://cdn.shopify.com/videos/c/o/v/a383297dcbc249a6976d89d241831751.mp4" />
+        </video>
+        <!-- Mob KV视频有问题，显示不出来，暂时先使用静态图 -->
+        {% if section.settings.showMobKvVideo %}
+        <video id="kv-video-mob" aria-label="This is a video" class="F25_Combo_bigimg F25_Combo_full-width F25_Combo_full-height F25_Combo_EQ-MOB" autoplay muted webkit-playsinline="true" playsinline="true">
+          <source src="{{ 'F25_Combo_section1_KV_m.mp4' | file_url }}" />
+        </video>
+        {% else %}
+        <img alt="This is a image" src="{{ 'F25_Combo_section1_KV_image_m.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+        {% endif %}
+        <div class="F25_Combo_gradient"></div>
+      </div>
+
+      <!-- 文案 -->
+      <div class="F25_Combo_text-area F25_Combo_text-area-pc F25_Combo_EQ-PC">
+        <h1 class="F25_Combo_section1-title F25_Combo_font1 F25_Combo_section1-title-pc">Roborock F25 ACE Combo</h1>
+        <h2 class="F25_Combo_section1-keyword F25_Combo_font3 F25_Combo_section1-keyword-pc">Universal, <br>hər yerdə istifadəyə hazır</h2>
+
+        <!-- 按钮 -->
+        <div class="F25_Combo_section1-btnbox">
+          <p id="product_subscription_b" class="F25_Combo_subscribe F25_Combo_font2">
+            <svg width="22" height="17" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 0.950195H3C1.34315 0.950195 0 2.29334 0 3.9502V13.9502C0 15.607 1.34315 16.9502 3 16.9502H19C20.6569 16.9502 22 15.607 22 13.9502V3.9502C22 2.29334 20.6569 0.950195 19 0.950195Z" fill="#DA162B"/>
+              <path d="M3 6.9502L10.65 9.8202C10.88 9.9002 11.13 9.9002 11.35 9.8202L19 6.9502" stroke="white" stroke-width="2"/>
+            </svg>  
+            Abunə olun
+          </p>
+          {% if section.settings.showPurchase %}
+          <button class="F25_Combo_purchase-btn F25_Combo_font2" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+            Satın alın
+          </button>
+          {% endif %}
+        </div>
+      </div>
+      <div class="F25_Combo_text-area F25_Combo_EQ-MOB">
+        <h1 class="F25_Combo_section1-title F25_Combo_font1 F25_Combo_fadein-up">Roborock F25 ACE Combo</h1>
+        <h2 class="F25_Combo_section1-keyword F25_Combo_font3 F25_Combo_fadein-up">Universal, <br>hər yerdə istifadəyə hazır</h2>
+
+        <!-- 按钮 -->
+        <div class="F25_Combo_section1-btnbox F25_Combo_fadein-up">
+          <p id="product_subscription_b" class="F25_Combo_subscribe F25_Combo_font2">
+            <svg width="22" height="17" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 0.950195H3C1.34315 0.950195 0 2.29334 0 3.9502V13.9502C0 15.607 1.34315 16.9502 3 16.9502H19C20.6569 16.9502 22 15.607 22 13.9502V3.9502C22 2.29334 20.6569 0.950195 19 0.950195Z" fill="#DA162B"/>
+              <path d="M3 6.9502L10.65 9.8202C10.88 9.9002 11.13 9.9002 11.35 9.8202L19 6.9502" stroke="white" stroke-width="2"/>
+            </svg>  
+            Abunə olun
+          </p>
+          {% if section.settings.showPurchase %}
+          <button class="F25_Combo_purchase-btn F25_Combo_font2" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+            Satın alın
+          </button>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section data-section="2" class="F25_Combo_section F25_Combo_section-second">
+      <!-- 获奖Logo -->
+      {% if section.settings.show_awards %}
+      <div class="F25_Combo_awards-wrap F25_Combo_fadein-up">
+        <img alt="This is a image" src="{{ 'F25_Combo_section2_IF_Awards_Logo.jpg' | file_img_url: 'master' }}" class="F25_Combo_img-if" />
+      </div>
+      {% endif %}
+
+      <div class="F25_Combo_section-wrap">
+        <!-- 7 -->
+        <div class="F25_Combo_second-item F25_Combo_fadein-up">
+          <div class="F25_Combo_item F25_Combo_item-full">
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_no_place_out.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_no_place_out_m.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+
+            <div class="F25_Combo_item-text-box">
+              <p class="F25_Combo_item-title F25_Combo_font2">Onun üçün əlçatmaz yerlər yoxdur</p>
+              <p class="F25_Combo_item-desc F25_Combo_font3">5-in-1 təmizlik üçün ideal həll</p>
+            </div>
+          </div>
+        </div>
+        <!-- 1 -->
+        <div class="F25_Combo_second-item F25_Combo_fadein-up">
+          <div class="F25_Combo_item F25_Combo_item-long">
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_wet_and_dry.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_wet_and_dry_m.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+          </div>
+          <div class="F25_Combo_item F25_Combo_item-short F25_Combo_bg1">
+            <div class="F25_Combo_item-text-box">
+              <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_color-white">Ağıllı yaş və quru təmizləmə</p>
+              <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_color-white">Cəmi bir keçidlə qüsursuz təmizlik</p>
+            </div>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="F25_Combo_second-item F25_Combo_fadein-up">
+          <div class="F25_Combo_item F25_Combo_item-full">
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_JawScrapers.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_JawScrapers_m.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+
+            <div class="F25_Combo_item-text-box F25_Combo_padding-l-654">
+              <p class="F25_Combo_item-title F25_Combo_font2">JawScraper</p>
+              <p class="F25_Combo_item-desc F25_Combo_font3">Rolikə saç dolaşmadan və izlər buraxmadan təmizlik</p>
+            </div>
+          </div>
+        </div>
+        <!-- 3 -->
+        <div class="F25_Combo_second-item F25_Combo_fadein-up">
+          <div class="F25_Combo_item F25_Combo_item-short F25_Combo_bg2">
+            <div class="F25_Combo_item-text-box">
+              <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_color-white">Hərtərəfli təmizlik</p>
+              <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_color-white">Kənarlara və mebelin altına qədər çatır</p>
+            </div>
+          </div>
+          <div class="F25_Combo_item F25_Combo_item-long">
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_complete_clean.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_complete_clean_m.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+          </div>
+        </div>
+        <!-- 4 -->
+        <div class="F25_Combo_second-item F25_Combo_fadein-up">
+          <div class="F25_Combo_item F25_Combo_item-full">
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_drying_roller.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_drying_roller_m.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+
+            <div class="F25_Combo_item-text-box">
+              <p class="F25_Combo_item-title F25_Combo_font2">Özünü təmizləmə və qurutma funksiyalı <br>ağıllı rolik</p>
+              <p class="F25_Combo_item-desc F25_Combo_font3">Həmişə təmiz və istifadəyə hazır</p>
+            </div>
+          </div>
+        </div>
+        <!-- 5、6 -->
+        <div class="F25_Combo_second-item F25_Combo_fadein-up">
+          <div class="F25_Combo_item F25_Combo_item-bisect">
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_SlideTech.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_SlideTech_m.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+
+            <div class="F25_Combo_item-text-box">
+              <p class="F25_Combo_item-title F25_Combo_font2">SlideTech 2.0</p>
+              <p class="F25_Combo_item-desc F25_Combo_font3">Qüsursuz və təkmilləşdirilmiş <br>manevr qabiliyyəti</p>
+            </div>
+          </div>
+          <div class="F25_Combo_item F25_Combo_item-bisect">
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_intelligent_app.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+            <img alt="This is a image" src="{{ 'F25_Combo_section2_intelligent_app_m.png' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+
+            <div class="F25_Combo_item-text-box">
+              <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_app">Ağıllı tətbiq və səsli bildirişlər</p>
+              <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_desc6">Maksimum rahat <br>təmizləmə üçün hazırlanıb</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    {% if noFamilyLocale contains shop.locale and shop.locale != 'en' %}
+    {% else %}
+    <section data-section="3" class="F25_Combo_section F25_Combo_section-third">
+      <p class="F25_Combo_section-title F25_Combo_font2 F25_Combo_third-title F25_Combo_fadein-up">Roborock F25 ACE Combo</p>
+      <div class="F25_Combo_section-title-line-wrap">
+        <div class="F25_Combo_section-title-line"></div>
+      </div>
+
+      <div class="F25_Combo_third-img-box">
+        <img alt="This is a image" src="{{ 'F25_Combo_section3_family.png' | file_img_url: 'master' }}" class="F25_Combo_third-img-family F25_Combo_EQ-PC" />
+        <img alt="This is a image" src="{{ 'F25_Combo_section3_family_m.png' | file_img_url: 'master' }}" class="F25_Combo_third-img-family F25_Combo_EQ-MOB" />
+        <!-- 文案 F25_All -->
+        <p class="F25_Combo_fadein-up F25_Combo_font2 F25_Combo_F25_All">Roborock F25 Combo | Roborock F25 ACE Combo</p>
+      </div>
+    </section>
+    {% endif %}
+
+    <section data-section="4" class="F25_Combo_section F25_Combo_section-forth">
+      {% if section.settings.showYoutubeVideo %}
+      <div class="F25_Combo_section-wrap F25_Combo_video-box">
+        <div class="F25_Combo_left">
+          <video aria-label="This is a video" class="F25_Combo_full-width F25_Combo_full-height F25_Combo_EQ-PC" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'F25_Combo_section4_video.mp4' | file_url   }}"/>
+          </video>
+          <video aria-label="This is a video" class="F25_Combo_full-width F25_Combo_full-height F25_Combo_EQ-MOB" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'F25_Combo_section4_video_m.mp4' | file_url   }}"/>
+          </video>
+        </div>
+
+        <div class="F25_Combo_right">
+          <div class="F25_Combo_btn-box">
+            <p id="play-video-text" class="F25_Combo_text F25_Combo_font2">Videonu <br>oynat</p>
+            <div class="F25_Combo_svg-box">
+              <div class="F25_Combo_svg">
+                <svg class="F25_Combo_svg-normal" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="16.5061" cy="16.5061" r="16.5061" fill="white"/>
+                  <path d="M22.5723 15.6399C23.2389 16.0248 23.2389 16.987 22.5723 17.3719L14.2248 22.1913C13.5582 22.5762 12.7248 22.0951 12.7248 21.3253L12.7248 11.6865C12.7248 10.9167 13.5582 10.4356 14.2248 10.8205L22.5723 15.6399Z" fill="black"/>
+                </svg>
+
+                <svg class="F25_Combo_svg-hover" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M33.0122 16.5061C33.0122 25.6222 25.6222 33.0122 16.5061 33.0122C7.39003 33.0122 0 25.6222 0 16.5061C0 7.39003 7.39003 0 16.5061 0C25.6222 0 33.0122 7.39003 33.0122 16.5061Z" fill="#FF4E0A"/>
+                  <path d="M22.5723 15.6399C23.2389 16.0248 23.2389 16.987 22.5723 17.3719L14.2248 22.1913C13.5582 22.5762 12.7248 22.0951 12.7248 21.3253L12.7248 11.6865C12.7248 10.9167 13.5582 10.4356 14.2248 10.8205L22.5723 15.6399Z" fill="white"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div id="play-video-line-box" class="F25_Combo_line-box">
+            <div id="play-video-line" class="F25_Combo_line-left">
+              <div class="F25_Combo_line-vertical"></div>
+            </div>
+            <div class="F25_Combo_line-right">
+
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <section data-section="19" class="F25_Combo_section F25_Combo_section-nineteenth">
+      <div class="F25_Combo_section-wrap">
+        <p class="F25_Combo_section-title F25_Combo_font2 F25_Combo_fadein-up">Dəyişiklik bir, iki, üçdə.</p>
+        <div class="F25_Combo_section-title-line-wrap">
+          <div class="F25_Combo_section-title-line"></div>
+        </div>
+
+        <div class="F25_Combo_content">
+          <!-- 图片 -->
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image1.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image1 F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image1_m.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image1 F25_Combo_EQ-MOB" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image2.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image2 F25_Combo_bigger F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image2_m.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image2 F25_Combo_bigger F25_Combo_EQ-MOB" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image3.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image3 F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image3_m.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image3 F25_Combo_EQ-MOB" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image4.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image4 F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image4_m.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image4 F25_Combo_EQ-MOB" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image5.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image5 F25_Combo_bigger F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image5_m.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image5 F25_Combo_bigger F25_Combo_EQ-MOB" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image6.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image6 F25_Combo_EQ-PC" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image7.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image7 F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image7_m.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image7 F25_Combo_EQ-MOB" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image8.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image8 F25_Combo_bigger F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image8_m.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image8 F25_Combo_bigger F25_Combo_EQ-MOB" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image9.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image9 F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image9_m.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image9 F25_Combo_EQ-MOB" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image10.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image10 F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image10_m.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image10 F25_Combo_EQ-MOB" />
+
+          <img alt="This is a image" src="{{ 'F25_Combo_section19_image11.png' | file_img_url: 'master' }}" class="F25_Combo_section19_image11 F25_Combo_EQ-PC" />
+
+          <!-- 文字 -->
+          <div class="F25_Combo_text-box">
+            <p class="F25_Combo_sub-title F25_Combo_font1 F25_Combo_fadein-up">Hər şey üçün bir cihaz</p>
+            <p class="F25_Combo_desc F25_Combo_font3 F25_Combo_fadein-up">Hər iki korpus və üç dəyişdirilə bilən fırça başlığı ilə uyğun olan mühərrikli çıxarıla bilən blok sayəsində cihazınız asanlıqla yaş təmizləmə funksiyalı tozsorana, simsiz əl tozsoranına və ya toz gənələrinə qarşı cihaza çevrilir.</p>
+            <div class="F25_Combo_rate-box F25_Combo_flex F25_Combo_fadein-up">
+              <i class="F25_Combo_divider"></i>
+              <div>
+                <p class="F25_Combo_font2">99.99%<sup style='font-size:0.3em;top:-10px'>1</sup></p>
+                <span class="F25_Combo_font3">Bakteriyaların aradan qaldırılması</span>
+              </div>
+              <div>
+                <p class="F25_Combo_font2">99.99%<sup style='font-size:0.3em;top:-10px'>2</sup></p>
+                <span class="F25_Combo_font3">Toz gənələrinin aradan qaldırılması</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="20" class="F25_Combo_section F25_Combo_section-twentieth">
+      <div class="F25_Combo_sticky-box">
+        <img alt="This is a image" src="{{ 'F25_Combo_section20_image1.jpg' | file_img_url: 'master' }}" class="F25_Combo_section20-image" />
+
+        <p class="F25_Combo_title F25_Combo_font2">Təkcə döşəmə deyil — hər yerdə</p>
+
+      </div>
+
+      <div class="F25_Combo_sticky-video-box F25_Combo_item-box1">
+        <div class="F25_Combo_divider F25_Combo_EQ-PC"></div>
+        <!-- 1 -->
+        <div class="F25_Combo_item">
+          <div class="F25_Combo_long">
+            <div class="F25_Combo_video-play-box">
+              <video id="s20-video1" aria-label="This is a video" class="F25_Combo_full-width F25_Combo_listen-video" preload="metadata" muted webkit-playsinline="true" playsinline="true">
+                <source src="https://cdn.shopify.com/videos/c/o/v/f344addb8cfe4bb8a3b6e5e03951b253.mp4"/>
+              </video>
+
+              <!-- 播放按钮 -->
+              <a href="javascript:;" class="F25_Combo_btn-play-video F25_Combo_right">
+                <svg width="29" height="33" viewBox="0 0 29 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M27 13.0359C29.6667 14.5755 29.6667 18.4245 27 19.9641L6.74999 31.6554C4.08333 33.195 0.749998 31.2705 0.749999 28.1913L0.75 4.80865C0.75 1.72945 4.08333 -0.195047 6.75 1.34455L27 13.0359Z" fill="black"/>
+                </svg>
+              </a>
+            </div>
+            <div class="F25_Combo_item-text F25_Combo_item-text-left">
+              <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_fadein-up">Yaş təmizləmə funksiyalı tozsoran</p>
+              <div class="F25_Combo_section-line-wrap">
+                <div class="F25_Combo_section-line"></div>
+              </div>
+              <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_fadein-up">Həm yaş, həm də quru çirklərin silinməsi</p>
+            </div>
+            
+          </div>
+          <div class="F25_Combo_short F25_Combo_EQ-PC">
+            <video id="s20-video2" aria-label="This is a video" class="F25_Combo_full-width" preload="metadata" muted webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/70b5ec1b62534b989845b36d81ed1172.mp4"/>
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="F25_Combo_sticky-video-box F25_Combo_item-box1">
+        <div class="F25_Combo_divider F25_Combo_EQ-PC"></div>
+        <!-- 2 -->
+        <div class="F25_Combo_item">
+          <div class="F25_Combo_short">
+            <video id="s20-video3" aria-label="This is a video" class="F25_Combo_full-width" preload="metadata" muted webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/ee22fdf9fba7455d9a2799ca0a66c6ba.mp4"/>
+            </video>
+          </div>
+          <div class="F25_Combo_long">
+            <div class="F25_Combo_video-play-box">
+              <video id="s20-video4" aria-label="This is a video" class="F25_Combo_full-width F25_Combo_listen-video" preload="metadata" muted webkit-playsinline="true" playsinline="true">
+                <source src="https://cdn.shopify.com/videos/c/o/v/38e41c12918b4a958b32bc841f6a9434.mp4"/>
+              </video>
+
+              <!-- 播放按钮 -->
+              <a href="javascript:;" class="F25_Combo_btn-play-video F25_Combo_left">
+                <svg width="29" height="33" viewBox="0 0 29 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M27 13.0359C29.6667 14.5755 29.6667 18.4245 27 19.9641L6.74999 31.6554C4.08333 33.195 0.749998 31.2705 0.749999 28.1913L0.75 4.80865C0.75 1.72945 4.08333 -0.195047 6.75 1.34455L27 13.0359Z" fill="black"/>
+                </svg>
+              </a>
+            </div>
+            <div class="F25_Combo_item-text F25_Combo_item-text-right">
+              <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_fadein-up">Simsiz əl tozsoranı</p>
+              <div class="F25_Combo_section-line-wrap">
+                <div class="F25_Combo_section-line"></div>
+              </div>
+              <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_fadein-up">Güc itkisi olmadan güclü sorma sayəsində tozun ideal şəkildə aradan qaldırılması<sup>3</sup></p>
+              <img alt="This is a image" src="{{ 'F25_Combo_section20_sign1.png' | file_img_url: 'master' }}" class="F25_Combo_section20-sign1 F25_Combo_fadein-up" />
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="F25_Combo_sticky-video-box F25_Combo_item-box1">
+        <div class="F25_Combo_divider F25_Combo_EQ-PC"></div>
+        <!-- 3 -->
+        <div class="F25_Combo_item">
+          <div class="F25_Combo_long">
+            <div class="F25_Combo_video-play-box">
+              <video id="s20-video5" aria-label="This is a video" class="F25_Combo_full-width F25_Combo_listen-video" preload="metadata" muted webkit-playsinline="true" playsinline="true">
+                <source src="https://cdn.shopify.com/videos/c/o/v/db3cf62db71547d0b91bedfca51bcd50.mp4"/>
+              </video>
+
+              <!-- 播放按钮 -->
+              <a href="javascript:;" class="F25_Combo_btn-play-video F25_Combo_right">
+                <svg width="29" height="33" viewBox="0 0 29 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M27 13.0359C29.6667 14.5755 29.6667 18.4245 27 19.9641L6.74999 31.6554C4.08333 33.195 0.749998 31.2705 0.749999 28.1913L0.75 4.80865C0.75 1.72945 4.08333 -0.195047 6.75 1.34455L27 13.0359Z" fill="black"/>
+                </svg>
+              </a>
+            </div>
+            <div class="F25_Combo_item-text F25_Combo_item-text-left">
+              <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_fadein-up">Toz gənələrinə qarşı cihaz</p>
+              <div class="F25_Combo_section-line-wrap">
+                <div class="F25_Combo_section-line"></div>
+              </div>
+              <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_fadein-up">Allergiyaya meyilli insanlar üçün uyğunlaşdırılmış hərtərəfli qulluq<sup>4</sup></p>
+            </div>
+
+          </div>
+          <div class="F25_Combo_short">
+            <video id="s20-video6" aria-label="This is a video" class="F25_Combo_full-width" preload="metadata" muted webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/caaba92bc31d4d8f873c0872b31409a0.mp4"/>
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="F25_Combo_sticky-video-box">
+        <div class="F25_Combo_divider F25_Combo_EQ-PC"></div>
+        <!-- 4 -->
+        <div class="F25_Combo_item">
+          <div class="F25_Combo_short">
+            <div class="F25_Combo_item-sticky-box">
+              <video id="s20-video7" aria-label="This is a video" class="F25_Combo_full-width F25_Combo_item4-l-video" preload="metadata" muted webkit-playsinline="true" playsinline="true">
+                <source src="https://cdn.shopify.com/videos/c/o/v/f0a9e63567014e8c88e26f9bb84d39da.mp4"/>
+              </video>
+            </div>
+          </div>
+          <div class="F25_Combo_long F25_Combo_item4-long">
+            <div class="F25_Combo_sub-item">
+              <div class="F25_Combo_video-play-box">
+                <video id="s20-video8" aria-label="This is a video" class="F25_Combo_full-width F25_Combo_listen-video" preload="metadata" muted webkit-playsinline="true" playsinline="true">
+                  <source src="https://cdn.shopify.com/videos/c/o/v/f299c842f2164ca38c12b1f089c3d001.mp4"/>
+                </video>
+
+                <!-- 播放按钮 -->
+                <a href="javascript:;" class="F25_Combo_btn-play-video-sub F25_Combo_left F25_Combo_t1">
+                  <svg width="29" height="33" viewBox="0 0 29 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M27 13.0359C29.6667 14.5755 29.6667 18.4245 27 19.9641L6.74999 31.6554C4.08333 33.195 0.749998 31.2705 0.749999 28.1913L0.75 4.80865C0.75 1.72945 4.08333 -0.195047 6.75 1.34455L27 13.0359Z" fill="black"/>
+                  </svg>
+                </a>
+              </div>
+              <div class="F25_Combo_item-text F25_Combo_item-text-right">
+                <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_fadein-up">Yarıqların təmizlənməsi</p>
+                <div class="F25_Combo_section-line-wrap">
+                  <div class="F25_Combo_section-line"></div>
+                </div>
+                <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_fadein-up">Yarıq fırçası mebeldəki aralıqları və pəncərə künclərini təmizləmək üçün xüsusi hazırlanıb</p>
+              </div>
+              
+            </div>
+            <div class="F25_Combo_sub-item">
+              <div class="F25_Combo_video-play-box">
+                <video id="s20-video9" aria-label="This is a video" class="F25_Combo_full-width F25_Combo_listen-video" preload="metadata" muted webkit-playsinline="true" playsinline="true">
+                  <source src="https://cdn.shopify.com/videos/c/o/v/298c476edcb44a6eab868ec0e59aa0f5.mp4"/>
+                </video>
+
+                <!-- 播放按钮 -->
+                <a href="javascript:;" class="F25_Combo_btn-play-video-sub F25_Combo_left">
+                  <svg width="29" height="33" viewBox="0 0 29 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M27 13.0359C29.6667 14.5755 29.6667 18.4245 27 19.9641L6.74999 31.6554C4.08333 33.195 0.749998 31.2705 0.749999 28.1913L0.75 4.80865C0.75 1.72945 4.08333 -0.195047 6.75 1.34455L27 13.0359Z" fill="black"/>
+                  </svg>
+                </a>
+              </div>
+              <div class="F25_Combo_item-text F25_Combo_item-text-right">
+                <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_fadein-up">Kənarların təmizlənməsi</p>
+                <div class="F25_Combo_section-line-wrap">
+                  <div class="F25_Combo_section-line"></div>
+                </div>
+                <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_fadein-up">Uzatma borusu sayəsində hündürlükdəki əlçatmaz yerlərdən tozu rahatlıqla sorun</p>
+              </div>
+              
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="5" class="F25_Combo_section F25_Combo_section-fifth">
+      <div class="F25_Combo_sticky-box">
+        <div class="F25_Combo_flex-box">
+          <!-- 渐变衔接 -->
+          <div class="F25_Combo_gradient-box">
+          <div class="F25_Combo_gradient-line"></div>
+          </div>
+          
+          <div class="F25_Combo_section-title-box">
+            <p class="F25_Combo_section-title F25_Combo_font2 F25_Combo_fifth-title"><span>Yapışqan</span> çirklər və <span>yapışıb qalmış saçlar</span>?<br> Onları unudun.</p>
+            <div class="F25_Combo_section-title-line-wrap">
+              <div class="F25_Combo_section-title-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="6" class="F25_Combo_section F25_Combo_section-sixth">
+      <div class="F25_Combo_section-wrap">
+        <p class="F25_Combo_sixth-title F25_Combo_font2 F25_Combo_fadein-up">Qayğısız yaş və quru təmizləmə</p>
+
+        <div class="F25_Combo_sixth-video-box">
+          <video aria-label="This is a video" class="F25_Combo_full-width F25_Combo_full-height" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="https://cdn.shopify.com/videos/c/o/v/4ec6c508e9f0458f84b2b1b205f42d61.mp4"/>
+          </video>
+
+          <!-- 图标、文字 -->
+          <img src="{{ 'F25_Combo_section6_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon-sign F25_Combo_fadein-up F25_Combo_EQ-PC">
+          <div class="F25_Combo_video-text-box F25_Combo_fadein-up F25_Combo_EQ-PC">
+            <p class="F25_Combo_data-p F25_Combo_font2">99.99 %<sup style='font-size:0.3em;top:-10px'>6</sup></p>
+            <div class="F25_Combo_section-line-wrap">
+              <div class="F25_Combo_section-line"></div>
+            </div>
+            <span class="F25_Combo_desc-p F25_Combo_font3">Bakteriyaların 99,99%-nin aradan qaldırılması</span>
+          </div>
+        </div>
+
+        <div class="F25_Combo_EQ-MOB F25_Combo_fadein-up">
+          <div class="F25_Combo_video-text-box-m">
+            <div class="F25_Combo_left">
+              <p class="F25_Combo_data-p F25_Combo_font2">99.99 %<sup style='font-size:0.3em;top:-10px'>6</sup></p>
+              <span class="F25_Combo_desc-p F25_Combo_font3">Bakteriyaların 99,99%-nin aradan qaldırılması</span>
+            </div>
+            <div class="F25_Combo_right">
+              <img src="{{ 'F25_Combo_section6_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon-sign">
+            </div>
+          </div>
+        </div>
+
+        <!-- 文案描述 -->
+        <div class="F25_Combo_sixth-text-box F25_Combo_fadein-up">
+          <div class="F25_Combo_section-line-wrap">
+            <div class="F25_Combo_section-line"></div>
+          </div>
+          <div class="F25_Combo_sixth-text F25_Combo_font3">Daha az vaxtı təmizliyə, daha çoxunu həyata ayırın. 20 000 Pa sorma gücü<sup>5</sup> və təmizləmə zamanı 450 dövr/dəq fırlanma sürəti sayəsində Roborock F25 ACE Combo hətta bir keçiddə belə qüsursuz nəticə verir.</div>
+        </div>
+
+        <!-- 数据部分 -->
+        <div class="F25_Combo_sixth-data-box F25_Combo_fadein-up6">
+          <!-- 1 -->
+          <div class="F25_Combo_data-item">
+            <div class="F25_Combo_left">
+              <img src="{{ 'F25_Combo_section6_data_icon1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon">
+              <p class="F25_Combo_data-p F25_Combo_font2">450<sup style='font-size:0.3em;top:-10px'>7</sup></p>
+              <p class="F25_Combo_desc-p F25_Combo_font3">dövr/dəq</p>
+            </div>
+            <div class="F25_Combo_right">
+              <img src="{{ 'F25_Combo_section6_data1_line_bg.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_line-bg1 F25_Combo_EQ-PC">
+              <img src="{{ 'F25_Combo_section6_data1_line_bg_m.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_line-bg1 F25_Combo_EQ-MOB">
+
+              <div class="F25_Combo_data-line1"></div>
+              <div class="F25_Combo_data-line2"></div>
+              <div class="F25_Combo_ring-bg"></div>
+
+              <svg id="sixth-circle" preserveAspectRatio="none" width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg" class="F25_Combo_sixth-circle-svg">
+                <defs>
+                  <linearGradient id="paint0_linear_550_2228" x1="43" y1="3" x2="43" y2="83" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF2727"/>
+                    <stop offset="1" stop-color="#FF7B00"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="43" cy="43" r="40" fill="none" stroke="url(#paint0_linear_550_2228)" stroke-dashoffset="63" stroke-width="6" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <!-- 2 -->
+          <div class="F25_Combo_data-item">
+            <div class="F25_Combo_left">
+              <img src="{{ 'F25_Combo_section6_data_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon">
+              <p class="F25_Combo_data-p F25_Combo_font2">20,000 Pa<sup style='font-size:0.3em;top:-10px'>9</sup></p>
+              <p class="F25_Combo_desc-p F25_Combo_font3">Sorma gücü 20 000 Pa</p>
+            </div>
+            <div class="F25_Combo_right">
+              <img src="{{ 'F25_Combo_section6_data2_line_bg1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_line-bg2">
+              <!-- 上升曲线 SVG -->
+              <div class="F25_Combo_svg-box1">
+                <svg width="128" height="85" viewBox="0 0 128 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="126" cy="2" r="2" fill="#FF1C1C"/>
+                  <path d="M125.97 2.0957C106.993 62.7391 56.2509 83.7787 1.38301 83.7787" stroke="url(#paint0_linear_550_2239)" stroke-width="2" stroke-linecap="round"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_550_2239" x1="136.714" y1="45.3887" x2="39.8811" y2="105.692" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF1C1C"/>
+                  <stop offset="0.254901" stop-color="#FF922D"/>
+                  <stop offset="1" stop-color="#FFA12F" stop-opacity="0"/>
+                  </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="F25_Combo_data-item">
+            <div class="F25_Combo_left">
+              <img src="{{ 'F25_Combo_section6_data_icon3.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon F25_Combo_icon3">
+              <p class="F25_Combo_data-p F25_Combo_font2">>20 N<sup style='font-size:0.3em;top:-10px'>8</sup></p>
+              <p class="F25_Combo_desc-p F25_Combo_font3">Təmizləmə zamanı basma təzyiqi</p>
+            </div>
+            <div class="F25_Combo_right">
+              <img src="{{ 'F25_Combo_section6_data2_line_bg2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_line-bg2">
+              <div class="F25_Combo_block-box">
+                <div class="F25_Combo_svg-box2">
+                  <svg width="78" height="68" viewBox="0 0 78 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect y="42" width="78" height="26" rx="4" fill="url(#paint0_linear_464_423)"/>
+                    <rect width="78" height="40" rx="4" fill="url(#paint1_linear_464_423)"/>
+                    <defs>
+                    <linearGradient id="paint0_linear_464_423" x1="39" y1="42" x2="39" y2="49" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FE1C1C"/>
+                    <stop offset="1" stop-color="#FFAB35" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="paint1_linear_464_423" x1="39" y1="7.34694" x2="39" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF6315" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#FF3D3D"/>
+                    </linearGradient>
+                    </defs>
+                  </svg>                                   
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="F25_Combo_EQ-MOB F25_Combo_data-item4-wrap">
+            <div class="F25_Combo_data-item F25_Combo_data-item4">
+              <div class="F25_Combo_flex">
+                <img src="{{ 'F25_Combo_section7_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon-sign">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section data-section="7" class="F25_Combo_section F25_Combo_section-seventh">
+      <div class="F25_Combo_section-wrap">
+        <div class="F25_Combo_seventh-video-box">
+          <video aria-label="This is a video" class="F25_Combo_full-width F25_Combo_full-height" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="https://cdn.shopify.com/videos/c/o/v/89702ac285ce4149a023d4b90275ed32.mp4"/>
+          </video>
+
+          <!-- 图标、文字 -->
+          <div class="F25_Combo_video-text-box F25_Combo_fadein-up F25_Combo_EQ-PC">
+            <p class="F25_Combo_data-p F25_Combo_font2">< 1mm<sup style='font-size:0.3em;top:-10px'>12</sup></p>
+            <div class="F25_Combo_section-line-wrap">
+              <div class="F25_Combo_section-line"></div>
+            </div>
+            <p class="F25_Combo_desc-p F25_Combo_font3">Kənardan-kənara təmizlik</p>
+          </div>
+        </div>
+
+        <div class="F25_Combo_EQ-MOB F25_Combo_fadein-up">
+          <div class="F25_Combo_video-text-box-m">
+            <div class="F25_Combo_left">
+              <p class="F25_Combo_data-p F25_Combo_font2">< 1mm<sup style='font-size:0.3em;top:-10px'>12</sup></p>
+              <span class="F25_Combo_desc-p F25_Combo_font3">Kənardan-kənara təmizlik</span>
+            </div>
+            <div class="F25_Combo_right">
+            </div>
+          </div>
+        </div>
+
+        <!-- 文案描述 -->
+        <div class="F25_Combo_seventh-text-box F25_Combo_fadein-up">
+          <div class="F25_Combo_section-line-wrap">
+            <div class="F25_Combo_section-line"></div>
+          </div>
+          <div class="F25_Combo_seventh-text F25_Combo_font3">Qənaət rejimində 60 dəqiqəyədək akkumulyatorla işləmə müddəti sayəsində tozsoran fasiləsiz olaraq 410 kv. m-ə qədər sahəni əlavə doldurmaya ehtiyac olmadan təmizləyə bilər.*</div>
+        </div>
+
+        <!-- 数据部分 -->
+        <div class="F25_Combo_seventh-data-box F25_Combo_fadein-up">
+          <!-- 1 -->
+          <div class="F25_Combo_data-item">
+            <div class="F25_Combo_left">
+              <img src="{{ 'F25_Combo_section7_data_icon1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon">
+              <p class="F25_Combo_data-p F25_Combo_font2">60 dəqiqə<sup style='font-size:0.3em;top:-10px'>10</sup></p>
+              <p class="F25_Combo_desc-p F25_Combo_font3">Qənaət rejimində akkumulyatorla iş müddəti</p>
+            </div>
+            <div class="F25_Combo_divider"></div>
+          </div>
+          <!-- 2 -->
+          <div class="F25_Combo_data-item">
+            <div class="F25_Combo_left">
+              <img src="{{ 'F25_Combo_section7_data_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon">
+              <p class="F25_Combo_data-p F25_Combo_font2">410 kv. m<sup style='font-size:0.3em;top:-10px'>11</sup></p>
+              <p class="F25_Combo_desc-p F25_Combo_font3">Bir doldurma ilə təmizlik sahəsi: 410 kv. m</p>
+            </div>
+            <div class="F25_Combo_divider F25_Combo_EQ-PC"></div>
+          </div>
+
+          <!-- 3 -->
+          <div class="F25_Combo_data-item F25_Combo_EQ-PC F25_Combo_flex">
+            <img src="{{ 'F25_Combo_section7_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon-sign">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="8" class="F25_Combo_section F25_Combo_section-eighth">
+      <img src="{{ 'F25_Combo_section8_bg.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_img-robot F25_Combo_EQ-PC">
+      <img src="{{ 'F25_Combo_section8_bg_m.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_img-robot F25_Combo_EQ-MOB">
+      <div class="F25_Combo_divider F25_Combo_EQ-PC"></div>
+
+      <div class="F25_Combo_eighth-right">
+        <p class="F25_Combo_right-title1 F25_Combo_font2 F25_Combo_fadein-up">JawScrapers roliyi</p>
+        <p class="F25_Combo_right-title2 F25_Combo_font2 F25_Combo_fadein-up">Davamlı parıltı üçün hazırlanıb</p>
+        <div class="F25_Combo_section-line-wrap">
+          <div class="F25_Combo_section-line"></div>
+        </div>
+        <p class="F25_Combo_right-desc F25_Combo_font3 F25_Combo_fadein-up">Saç dolaşmasının qarşısını alan fırça döşəmələrinizi qüsursuz və ideal dərəcədə quru saxlayır — daimi təzyiqli qaşıyıcı izlərin yaranmasının qarşısını alır, köpəkbalığı dişi formasındakı bıçaqlar isə saçları tutaraq hər təmizlikdə hamar və təmiz səth təmin edir.</p>
+
+        <div class="F25_Combo_rate-wrap F25_Combo_flex F25_Combo_fadein-up">
+          <div class="F25_Combo_left">
+            <p class="F25_Combo_rate-num F25_Combo_font2">
+              <span>0</span>%<sup style='font-size:0.3em;top:-10px'>13</sup>
+            </p>
+            <p class="F25_Combo_rate-text F25_Combo_font3">Saçın dolaşma ehtimalı</p>
+          </div>
+          <div class="F25_Combo_middle">
+            <i></i>
+          </div>
+          <div class="F25_Combo_right">
+            <img src="{{ 'F25_Combo_section8_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_img-sign1">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="9" class="F25_Combo_section F25_Combo_section-ninth">
+      <div class="F25_Combo_section-wrap">
+        <div class="F25_Combo_position-flex">
+          <p class="F25_Combo_ninth-title1 F25_Combo_font2 F25_Combo_fadein-up">FlatReach® 2.0</p>
+          <p class="F25_Combo_ninth-title2 F25_Combo_font2 F25_Combo_fadein-up">Ləkələrin heç bir şansı yoxdur, hətta mebelin altında belə</p>
+          <!-- 交互动画 -->
+          <div class="F25_Combo_ninth-video-box">
+            <!-- 视频 -->
+            <div class="F25_Combo_video-box">
+              <img src="{{ 'F25_Combo_section9_image_1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+            <!-- 文字 -->
+            <div class="F25_Combo_video-text">
+              <span class="F25_Combo_length F25_Combo_font2">12.5cm</span>
+              <span class="F25_Combo_angle F25_Combo_font2">0°</span>
+            </div>
+          </div>
+    
+          <p class="F25_Combo_ninth-desc F25_Combo_font3 F25_Combo_fadein-up">Yalnız 12,5 sm<sup>14</sup> alçaq quruluş sayəsində dar məkanlarda asanlıqla manevr edə bilərsiniz. Tam sorma gücü meyl bucağı 0° olduqda belə qorunur. Ultra alçaq quruluş hər küncə çatmağa imkan verir və toza heç bir şans qoymur.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="10" class="F25_Combo_section F25_Combo_section-tenth" style="display: none;">
+      <div class="F25_Combo_section-wrap">
+        <div class="F25_Combo_left">
+          <img class="F25_Combo_EQ-PC" src="{{ 'F25_Combo_section10_img1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+          <img class="F25_Combo_EQ-MOB" src="{{ 'F25_Combo_section10_img1_m.jpg' | file_img_url: 'master' }}" alt="This is a image">
+        </div>
+        <div class="F25_Combo_right">
+          <p class="F25_Combo_right-title1 F25_Combo_font2 F25_Combo_fadein-up">Ağıllı DirTect® sensoru</p>
+          <p class="F25_Combo_right-title2 F25_Combo_font2 F25_Combo_fadein-up">Daha ağıllı cihaz — daha mükəmməl təmizlik</p>
+          <div class="F25_Combo_section-line-wrap">
+            <div class="F25_Combo_section-line"></div>
+          </div>
+          <p class="F25_Combo_right-desc F25_Combo_font3 F25_Combo_fadein-up">Ağıllı sensor real vaxtda çirklənmə səviyyəsini müəyyən edir və müxtəlif səthlərdə optimal təmizlik səviyyəsinə çatmaq üçün təmizləmə intensivliyini avtomatik tənzimləyir. *</p>
+
+          <div class="F25_Combo_table-box F25_Combo_fadein-up10">
+            <p class="F25_Combo_table-title F25_Combo_font4">təmizlik səviyyəsi</p>
+            <div class="F25_Combo_table">
+              <div class="F25_Combo_table-item">
+                <div class="F25_Combo_item F25_Combo_item1">
+                  <img src="{{ 'F25_Combo_section10_icon4.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon">
+                </div>
+                <div class="F25_Combo_item F25_Combo_item2"></div>
+                <div class="F25_Combo_item F25_Combo_item3"></div>
+                <div class="F25_Combo_item F25_Combo_item4"></div>
+                <div class="F25_Combo_item F25_Combo_item5"></div>
+              </div>
+              <div class="F25_Combo_table-item">
+                <div class="F25_Combo_item F25_Combo_item1">
+                  <img src="{{ 'F25_Combo_section10_icon3.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon">
+                </div>
+                <div class="F25_Combo_item F25_Combo_item2"></div>
+                <div class="F25_Combo_item F25_Combo_item3"></div>
+                <div class="F25_Combo_item F25_Combo_item4"></div>
+                <div class="F25_Combo_item F25_Combo_item5"></div>
+              </div>
+              <div class="F25_Combo_table-item">
+                <div class="F25_Combo_item F25_Combo_item1">
+                  <img src="{{ 'F25_Combo_section10_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon">
+                </div>
+                <div class="F25_Combo_item F25_Combo_item2"></div>
+                <div class="F25_Combo_item F25_Combo_item3"></div>
+                <div class="F25_Combo_item F25_Combo_item4"></div>
+                <div class="F25_Combo_item F25_Combo_item5"></div>
+              </div>
+              <div class="F25_Combo_table-item F25_Combo_table-item4">
+                <div class="F25_Combo_item F25_Combo_item1">
+                  <img src="{{ 'F25_Combo_section10_icon1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon F25_Combo_icon4">
+                </div>
+                <div class="F25_Combo_item F25_Combo_item2">
+                  <span>1</span>
+                </div>
+                <div class="F25_Combo_item F25_Combo_item3">
+                  <span>2</span>
+                </div>
+                <div class="F25_Combo_item F25_Combo_item4">
+                  <span>3</span>
+                </div>
+                <div class="F25_Combo_item F25_Combo_item5">
+                  <span>4</span>
+                  <em>...</em>
+                  <p>Çirklənmə səviyyəsi</p>
+                </div>
+              </div>
+
+            </div>
+            <!-- 上升曲线 SVG -->
+            <div class="F25_Combo_svg-box">
+              <svg id="tenth-line" width="364" height="201" viewBox="0 0 364 201" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 198C96 198 279 162 361 3" stroke="url(#paint0_linear_550_696)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="paint0_linear_550_696" x1="331" y1="118.5" x2="48.1047" y2="203.208" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#E71F3B"/>
+                    <stop offset="1" stop-color="#4B2FFF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+
+          <p class="F25_Combo_tips F25_Combo_font3 F25_Combo_fadein-up">* Roborock F25 və Roborock F25 ACE modellərində mövcuddur.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="11" class="F25_Combo_section F25_Combo_section-eleventh">
+      <div class="F25_Combo_section-wrap">
+        <div class="F25_Combo_img-box">
+          <img src="{{ 'F25_Combo_section11_img1.png' | file_img_url: 'master' }}" alt="This is a image">
+        </div>
+        <div class="F25_Combo_text-box">
+          <p class="F25_Combo_text-title1 F25_Combo_font2 F25_Combo_fadein-up">Avtomatik yuyucu vasitə dozatoru</p>
+          <p class="F25_Combo_text-title2 F25_Combo_font2 F25_Combo_fadein-up">Daha ağıllı cihaz — daha mükəmməl təmizlik</p>
+          <div class="F25_Combo_section-line-wrap">
+            <div class="F25_Combo_section-line"></div>
+          </div>
+          <p class="F25_Combo_text-desc F25_Combo_font3 F25_Combo_fadein-up">Lazım olan yuyucu vasitə miqdarını dəqiq ölçən avtomatik dozator sayəsində bir doldurma ilə 30 günədək<sup>15</sup> qayğısız təmizlik. *</p>
+          <p class="F25_Combo_tips F25_Combo_font3 F25_Combo_fadein-up">* Roborock F25 ACE Combo modelində mövcuddur.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="12" class="F25_Combo_section F25_Combo_section-twelfth" style="display: none;">
+      <video aria-label="This is a video" class="F25_Combo_twelfth-video F25_Combo_full-width F25_Combo_fadein-up F25_Combo_EQ-PC" autoplay muted loop webkit-playsinline="true" playsinline="true">
+        <source src="{{ 'F25_Combo_section12_video_1.mp4' | file_url   }}"/>
+      </video>
+      <video aria-label="This is a video" class="F25_Combo_twelfth-video F25_Combo_full-width F25_Combo_fadein-up F25_Combo_EQ-MOB" autoplay muted loop webkit-playsinline="true" playsinline="true">
+        <source src="{{ 'F25_Combo_section12_video_1_m.mp4' | file_url   }}"/>
+      </video>
+
+      <div class="F25_Combo_right">
+        <p class="F25_Combo_right-title1 F25_Combo_font2 F25_Combo_fadein-up">Proaktiv özünü yuma</p>
+        <p class="F25_Combo_right-title2 F25_Combo_font2 F25_Combo_fadein-up">İsti su ilə özünü yuma və qurutma funksiyalı dok stansiyası indi daha da ağıllıdır</p>
+        <div class="F25_Combo_section-line-wrap">
+          <div class="F25_Combo_section-line"></div>
+        </div>
+        <p class="F25_Combo_right-desc F25_Combo_font3 F25_Combo_fadein-up">F25 seriyasında DirTect® modulu istifadə olunur: o, təmizlik zamanı suyun çirklənmə səviyyəsini müəyyən edir və cihaz dok stansiyasına qoyulmazdan əvvəl özünü təmizləməyə ehtiyac olub-olmadığını qiymətləndirir. *</p>
+        <p class="F25_Combo_tips F25_Combo_font3 F25_Combo_fadein-up">* Proaktiv özünü yuma Roborock F25 və Roborock F25 ACE modellərində mövcuddur. F25 seriyasının digər modellərində dok stansiyasına qoyulduqdan sonra aktivləşən avtomatik özünü təmizləmə funksiyası var.</p>
+      </div>
+
+      <div class="F25_Combo_divider F25_Combo_EQ-MOB"></div>
+    </section>
+
+    <section data-section="13" class="F25_Combo_section F25_Combo_section-thirteenth">
+      <div class="F25_Combo_sticky-box">
+        <div class="F25_Combo_flex-box">
+          <p class="F25_Combo_section-title F25_Combo_font2 F25_Combo_thirteenth-title">Maneəsiz <span>hərəkət</span></p>
+          <div class="F25_Combo_section-title-line-wrap">
+            <div class="F25_Combo_section-title-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="F25_Combo_section-wrap">
+        <div class="F25_Combo_divider F25_Combo_EQ-PC"></div>
+        <div class="F25_Combo_left F25_Combo_EQ-PC">
+          <div class="F25_Combo_video-box">
+            <video aria-label="This is a video" class="F25_Combo_full-width" autoplay muted webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/3f806125f8b542448d9b75f62d542afc.mp4"/>
+            </video>
+          </div>
+        </div>
+        <div class="F25_Combo_right">
+          <div class="F25_Combo_item">
+            <video aria-label="This is a video" class="F25_Combo_full-width" autoplay muted loop webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/87a78b55ee594b78a151afa9046a470e.mp4"/>
+            </video>
+            <div class="F25_Combo_item-text">
+              <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_fadein-up">Süni intellektli SlideTech 2.0 təkərləri ilə hamar manevr</p>
+              <div class="F25_Combo_section-line-wrap">
+                <div class="F25_Combo_section-line"></div>
+              </div>
+              <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_fadein-up">Hər təkərin ayrıca idarə olunması üçün iki fırçasız mühərriklə təchiz edilmiş SlideTech 2.0 təkərləri dərhal reaksiya verən ultra hamar manevr təmin edir. Tozsoranı irəli itələməyinizdən və ya geri çəkməyinizdən asılı olmayaraq dönmələr maksimum dərəcədə hamardır. * </p>
+              <p class="F25_Combo_item-tips F25_Combo_font3 F25_Combo_fadein-up">* Roborock F25 ACE Combo modelində mövcuddur.</p>
+            </div>
+          </div>
+          <div class="F25_Combo_item">
+            <video aria-label="This is a video" class="F25_Combo_full-width" autoplay muted loop webkit-playsinline="true" playsinline="true">
+              <source src="https://cdn.shopify.com/videos/c/o/v/b2541bca3f6841f58a40c21c70a2dad5.mp4"/>
+            </video>
+            <div class="F25_Combo_item-text">
+              <p class="F25_Combo_item-title F25_Combo_font2 F25_Combo_fadein-up">Kiçik dəyişiklik — böyük yaxşılaşma</p>
+              <div class="F25_Combo_section-line-wrap">
+                <div class="F25_Combo_section-line"></div>
+              </div>
+              <p class="F25_Combo_item-desc F25_Combo_font3 F25_Combo_fadein-up">Aşağı yerləşdirilmiş su çəni və 70° dönmə imkanı mebelin və maneələrin ətrafında asan hərəkət etməyə şərait yaradır və daha hamar, daha səmərəli təmizləmə təmin edir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section data-section="14" class="F25_Combo_section F25_Combo_section-fourteenth">
+      <div class="F25_Combo_section-title-box">
+        <div class="F25_Combo_sticky-box">
+          <div class="F25_Combo_flex-box">
+            <p class="F25_Combo_section-title F25_Combo_font2 F25_Combo_fourteenth-title"><span>Unudun</span> çirkli işi</p>
+            <div class="F25_Combo_section-title-line-wrap">
+              <div class="F25_Combo_section-title-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="F25_Combo_section-wrap">
+        <div class="F25_Combo_fourteenth-video-box">
+          <video aria-label="This is a video" class="F25_Combo_full-width F25_Combo_full-height F25_Combo_EQ-PC" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'F25_Combo_section14_video_1.mp4' | file_url   }}"/>
+          </video>
+          <video aria-label="This is a video" class="F25_Combo_full-width F25_Combo_full-height F25_Combo_EQ-MOB" autoplay muted loop webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'F25_Combo_section14_video_1_m.mp4' | file_url   }}"/>
+          </video>
+
+          <!-- 图标 -->
+          <img src="{{ 'F25_Combo_section14_sign1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon-sign F25_Combo_fadein-up F25_Combo_EQ-PC">
+          <img src="{{ 'F25_Combo_section14_sign1_m.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_icon-sign F25_Combo_fadein-up F25_Combo_EQ-MOB">
+        </div>
+
+        <!-- 文案描述 -->
+        <div class="F25_Combo_fourteenth-text-box F25_Combo_fadein-up">
+          <div class="F25_Combo_section-line-wrap">
+            <div class="F25_Combo_section-line"></div>
+          </div>
+          <div class="F25_Combo_fourteenth-text F25_Combo_font3">Ağıllı isti su ilə özünü yuma və qurutma funksiyası sayəsində misilsiz təmizlik. Tam hermetik dok stansiyası qurutma prosesini optimallaşdırır, ağıllı texnologiyalar isə F25 seriyası modellərinin özünü təmizləməyə ehtiyacını əvvəlcədən proqnozlaşdırır.</div>
+        </div>
+
+        <!-- 数据部分 -->
+        <div class="F25_Combo_fourteenth-data-box F25_Combo_fadein-up">
+          <!-- 1 -->
+          <div class="F25_Combo_data-item">
+            <div class="F25_Combo_data-p-box">
+              <p class="F25_Combo_data-p F25_Combo_font2">90 °C<sup style='font-size:0.3em;top:-10px'>16</sup></p>
+            </div>
+            <p class="F25_Combo_desc-p F25_Combo_font3">İsti hava ilə özünü qurutma və isti su ilə özünü yuma</p>
+
+            <div class="F25_Combo_divider"></div>
+          </div>
+          <!-- 2 -->
+          <div class="F25_Combo_data-item">
+            <div class="F25_Combo_data-p-box">
+              <p class="F25_Combo_data-p F25_Combo_font2">5 dəq</p>
+            </div>
+            <p class="F25_Combo_desc-p F25_Combo_font3">Sürətli qurutma</p>
+
+            <div class="F25_Combo_divider F25_Combo_EQ-PC"></div>
+          </div>
+          <!-- 3 -->
+          <div class="F25_Combo_data-item F25_Combo_EQ-PC">
+            <p class="F25_Combo_data-p F25_Combo_font2">99.99 %<sup style='font-size:0.3em;top:-10px'>17</sup></p>
+            <p class="F25_Combo_desc-p F25_Combo_font3">Bakteriyaların 99,99%-nin aradan qaldırılması</p>
+
+            <div class="F25_Combo_divider"></div>
+          </div>
+
+          <!-- 4 -->
+          <div class="F25_Combo_data-item F25_Combo_EQ-PC">
+            <p class="F25_Combo_data-p F25_Combo_font2">Çoxmərhələli</p>
+            <p class="F25_Combo_desc-p F25_Combo_font3">Ayırma sistemi</p>
+          </div>
+        </div>
+
+        <div class="F25_Combo_EQ-MOB">
+          <div class="F25_Combo_fourteenth-data-box F25_Combo_fadein-up">
+            <!-- 3 -->
+            <div class="F25_Combo_data-item">
+              <p class="F25_Combo_data-p F25_Combo_font2">99.99 %<sup style='font-size:0.3em;top:-10px'>17</sup></p>
+              <p class="F25_Combo_desc-p F25_Combo_font3">Bakteriyaların 99,99%-nin aradan qaldırılması</p>
+
+              <div class="F25_Combo_divider"></div>
+            </div>
+    
+            <!-- 4 -->
+            <div class="F25_Combo_data-item">
+              <p class="F25_Combo_data-p F25_Combo_font2">Çoxmərhələli</p>
+              <p class="F25_Combo_desc-p F25_Combo_font3">Ayırma sistemi</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="F25_Combo_full-image-box">
+        <div class="F25_Combo_full-image-none">
+          <img alt="This is a image" src="{{ 'F25_Combo_section14_full_image1.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section14_full_image1_m.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+        </div>
+        <div class="F25_Combo_full-image">
+          <img alt="This is a image" src="{{ 'F25_Combo_section14_full_image1.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section14_full_image1_m.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+
+          <div class="F25_Combo_mask"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="15" class="F25_Combo_section F25_Combo_section-fifteenth">
+      <div class="F25_Combo_section-wrap">
+        <p class="F25_Combo_section-title F25_Combo_font2">İstifadəsi intuitiv olan <br>interfeys və çevik parametrlər</p>
+        <div class="F25_Combo_section-title-line-wrap">
+          <div class="F25_Combo_section-title-line"></div>
+        </div>
+
+        <!-- 1 -->
+        <div class="F25_Combo_custom-wrap F25_Combo_custom1-wrap">
+          <div class="F25_Combo_left F25_Combo_fadein-up">
+            <img class="F25_Combo_EQ-PC" src="{{ 'F25_Combo_section15_bg1.png' | file_img_url: 'master' }}" alt="This is a image">
+            <img class="F25_Combo_EQ-MOB" src="{{ 'F25_Combo_section15_bg1_m.png' | file_img_url: 'master' }}" alt="This is a image">
+
+            <p class="F25_Combo_font2">Səsli <br>bildiriş</p>
+          </div>
+          <div class="F25_Combo_right">
+            <!-- PC显示 -->
+            <div class="F25_Combo_EQ-PC">
+              <p class="F25_Combo_label F25_Combo_font3 F25_Combo_fadein-up">
+                <span>Avto</span>
+              </p>
+            </div>
+            <div class="F25_Combo_EQ-PC">
+              <p class="F25_Combo_label F25_Combo_font3 F25_Combo_fadein-up">
+                <span>Təmizləyici roliklər</span>
+              </p>
+            </div>
+            <div class="F25_Combo_EQ-PC">
+              <p class="F25_Combo_label F25_Combo_font3 F25_Combo_fadein-up">
+                <span>Çirkli su çənini boşaldın</span>
+              </p>
+            </div>
+
+            <!-- MOB显示 -->
+            <div class="F25_Combo_EQ-MOB">
+              <div class="F25_Combo_flex">
+                <p class="F25_Combo_label F25_Combo_font3 F25_Combo_fadein-up">
+                  <span>Avto</span>
+                </p>
+                <p class="F25_Combo_label F25_Combo_font3 F25_Combo_fadein-up">
+                  <span>Təmizləyici roliklər</span>
+                </p>
+              </div>
+              <div class="F25_Combo_flex">
+                <p class="F25_Combo_label F25_Combo_font3 F25_Combo_fadein-up">
+                  <span>Çirkli su çənini boşaldın</span>
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <p class="F25_Combo_desc F25_Combo_font3 F25_Combo_fadein-up">Rahat səsli bildirişlər vasitəsilə vaxtında bildirişləri və yeniləmələri alın — tozsoranın üzərində vəziyyəti yoxlamadan həmişə hər şeydən xəbərdar olun.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="F25_Combo_custom-wrap F25_Combo_custom2-wrap F25_Combo_fadein-up">
+          <img src="{{ 'F25_Combo_section15_bg2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_custom-bg F25_Combo_EQ-PC">
+          <img src="{{ 'F25_Combo_section15_bg2_m.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_custom-bg F25_Combo_EQ-MOB">
+
+          <img src="{{ 'F25_Combo_section15_custom_icon1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_custom2-icon-m F25_Combo_EQ-MOB">
+
+          <div class="F25_Combo_custom-text-box-bg F25_Combo_EQ-PC"></div>
+
+          <div class="F25_Combo_custom-text-box">
+            <p class="F25_Combo_custom-title F25_Combo_font2">Vəziyyəti yoxlama ekranı</p>
+            <div class="F25_Combo_section-line-wrap">
+              <div class="F25_Combo_section-line"></div>
+            </div>
+            <p class="F25_Combo_custom-desc F25_Combo_font3">Tozsoranın işini izləyin və parametrlərini sadəcə ekrana qısa baxışla yoxlayın.</p>
+
+            <img src="{{ 'F25_Combo_section15_custom_icon1.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_custom2-icon F25_Combo_EQ-PC">
+          </div>
+
+        </div>
+
+        <!-- 3 -->
+        <div class="F25_Combo_custom-wrap F25_Combo_custom3-wrap F25_Combo_fadein-up">
+          <img src="{{ 'F25_Combo_section15_bg3.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_custom-bg F25_Combo_EQ-PC">
+          <img src="{{ 'F25_Combo_section15_bg3_m.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_custom-bg F25_Combo_EQ-MOB">
+
+          <img src="{{ 'F25_Combo_section15_custom_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_custom3-icon-m F25_Combo_EQ-MOB">
+
+          <div class="F25_Combo_custom-text-box-bg F25_Combo_EQ-PC"></div>
+
+          <div class="F25_Combo_custom-text-box">
+            <p class="F25_Combo_custom-title F25_Combo_font2">Tətbiqin fərdiləşdirilməsi <br>bir toxunuşla*</p>
+            <div class="F25_Combo_section-line-wrap">
+              <div class="F25_Combo_section-line"></div>
+            </div>
+            <p class="F25_Combo_custom-desc F25_Combo_font3">İstənilən yerdən istifadə oluna bilən tətbiqin fərdiləşdirilməsi sayəsində parametrləri və seçimləri asanlıqla qurun. Təmizliyiniz heç vaxt bu qədər fərdiləşdirilmiş olmayıb.</p>
+            <img src="{{ 'F25_Combo_section15_custom_icon2.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_custom3-icon F25_Combo_EQ-PC">
+            <p class="F25_Combo_custom-tips F25_Combo_font3">* Roborock F25 ACE Combo modelində mövcuddur.</p>
+          </div>
+
+        </div>
+
+      </div>
+      
+      <div class="F25_Combo_full-image-box">
+        <div class="F25_Combo_full-image-none">
+          <img alt="This is a image" src="{{ 'F25_Combo_section15_full_image1.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section15_full_image1_m.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+        </div>
+        <div class="F25_Combo_full-image">
+          <img alt="This is a image" src="{{ 'F25_Combo_section15_full_image1.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section15_full_image1_m.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+          
+          <div class="F25_Combo_mask"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="21" class="F25_Combo_section F25_Combo_section-twenty-first">
+      <!-- 1 -->
+      <div class="F25_Combo_section-wrap">
+        <p class="F25_Combo_section-title F25_Combo_font2 F25_Combo_fadein-up">Güclü sorma sayəsində <br>tozu aradan qaldırın</p>
+        <div class="F25_Combo_section-title-line-wrap">
+          <div class="F25_Combo_section-title-line"></div>
+        </div>
+
+        <div class="F25_Combo_video-box">
+          <img alt="This is a image" src="{{ 'F25_Combo_section21_image1.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section21_image1_m.jpg' | file_img_url: 'master' }}" class="F25_Combo_EQ-MOB" />
+        </div>
+
+        <!-- 文案描述 -->
+        <div class="F25_Combo_text-box F25_Combo_fadein-up">
+          <div class="F25_Combo_text-title F25_Combo_font2">İldırım sürətli toz təmizlənməsi</div>
+          <div class="F25_Combo_section-line-wrap">
+            <div class="F25_Combo_section-line"></div>
+          </div>
+          <div class="F25_Combo_text F25_Combo_font3">Güclü sorma qüvvəsi və unikal adaptiv fırçanın birləşməsi sayəsində döşəmələriniz və xalçalarınız qüsursuz təmizlik və təravət üçün inanılmaz dəqiqliklə təmizlənir.</div>
+        </div>
+
+        <!-- 数据部分 -->
+        <div class="F25_Combo_data-box F25_Combo_fadein-up">
+          <!-- 1 -->
+          <div class="F25_Combo_data-item">
+            <p class="F25_Combo_data-p F25_Combo_font2">120 000 dövr/dəq<sup style='font-size:0.3em;top:-10px'>18</sup></p>
+            <p class="F25_Combo_desc-p F25_Combo_font3">Yüksək sürətli mühərrik</p>
+
+            <div class="F25_Combo_divider"></div>
+          </div>
+          <!-- 2 -->
+          <div class="F25_Combo_data-item">
+            <p class="F25_Combo_data-p F25_Combo_font2">25 000 Pa<sup style='font-size:0.3em;top:-10px'>19</sup></p>
+            <p class="F25_Combo_desc-p F25_Combo_font3">Sorma gücü</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 2 -->
+      {% if section.settings.show_green_light_illumination %}
+      <div class="F25_Combo_section-wrap F25_Combo_section-wrap2">
+        <div class="F25_Combo_section-right">
+          <img alt="This is a image" src="{{ 'F25_Combo_section21_image2.png' | file_img_url: 'master' }}" class="F25_Combo_section21-image2 F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section21_image2_m.png' | file_img_url: 'master' }}" class="F25_Combo_section21-image2 F25_Combo_EQ-MOB" />
+        </div>
+        <div class="F25_Combo_section-left">
+          <div class="F25_Combo_text-wrap">
+            <p class="F25_Combo_text-title1 F25_Combo_font2 F25_Combo_fadein-up">Yaşıl işıqlandırma*</p>
+            <p class="F25_Combo_text-title2 F25_Combo_font2 F25_Combo_fadein-up">Gizli tozu işıqlandırın</p>
+            <div class="F25_Combo_section-line-wrap">
+              <div class="F25_Combo_section-line"></div>
+            </div>
+            <p class="F25_Combo_text-desc F25_Combo_font3 F25_Combo_fadein-up">Fırça başlığından yayılan yaşıl işıq, döşəmədə təbii işıqda demək olar ki, görünməyən tozu və xırda hissəcikləri aşkar edir.</p>
+            <p class="F25_Combo_text-tips F25_Combo_font3 F25_Combo_fadein-up">* Roborock F25 ACE Combo-da mövcuddur</p>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- 3 -->
+      <div class="F25_Combo_section-wrap F25_Combo_section-wrap3 F25_Combo_flex">
+        <div class="F25_Combo_section-left">
+          <img alt="This is a image" src="{{ 'F25_Combo_section21_image3.jpg' | file_img_url: 'master' }}" class="F25_Combo_section21-image3 F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section21_image3_m.jpg' | file_img_url: 'master' }}" class="F25_Combo_section21-image3 F25_Combo_EQ-MOB" />
+        </div>
+        <div class="F25_Combo_section-right">
+          <div class="F25_Combo_text-wrap">
+            <p class="F25_Combo_text-title1 F25_Combo_font2 F25_Combo_fadein-up">9 konuslu siklon təmizləmə texnologiyası</p>
+            <p class="F25_Combo_text-title2 F25_Combo_font2 F25_Combo_fadein-up">Çoxqatlı filtrasiya sistemi <br>və tıxanmanın qarşısının alınması</p>
+            <div class="F25_Combo_section-line-wrap">
+              <div class="F25_Combo_section-line"></div>
+            </div>
+            <p class="F25_Combo_text-desc F25_Combo_font3 F25_Combo_fadein-up">Güclü siklon təmizləmə mikron səviyyəsində beş mərhələli filtrasiya ilə birlikdə PM2.5 hissəciklərindən 8 dəfə kiçik toz hissəciklərini ayıraraq filtrin tıxanmasının və tozla çirklənməsinin qarşısını alır.</p>
+            <p class="F25_Combo_text-data F25_Combo_font2 F25_Combo_fadein-up">99.99%</p>
+            <p class="F25_Combo_text-tips F25_Combo_font3 F25_Combo_fadein-up">0,3 µm ölçülü tozun çıxarılma səmərəliliyi<sup>20</sup></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="F25_Combo_section-wrap F25_Combo_section-wrap4 F25_Combo_flex">
+        <div class="F25_Combo_section-left">
+          <div class="F25_Combo_text-wrap">
+            <p class="F25_Combo_text-title1 F25_Combo_font2 F25_Combo_fadein-up">5 mərhələli səs-küy azaldılması sistemi</p>
+            <p class="F25_Combo_text-title2 F25_Combo_font2 F25_Combo_fadein-up">Səs-küy müdaxiləsindən qorunma</p>
+            <div class="F25_Combo_section-line-wrap">
+              <div class="F25_Combo_section-line"></div>
+            </div>
+            <p class="F25_Combo_text-data F25_Combo_font2 F25_Combo_fadein-up">≤ 75 dB(A)<sup style='font-size:0.3em;top:-10px'>21</sup></p>
+            <p class="F25_Combo_text-tips F25_Combo_font3 F25_Combo_fadein-up">Standart rejimdə</p>
+          </div>
+        </div>
+        <div class="F25_Combo_section-right">
+          <img alt="This is a image" src="{{ 'F25_Combo_section21_image4.png' | file_img_url: 'master' }}" class="F25_Combo_section21-image4 F25_Combo_EQ-PC" />
+          <img alt="This is a image" src="{{ 'F25_Combo_section21_image4_m.png' | file_img_url: 'master' }}" class="F25_Combo_section21-image4 F25_Combo_EQ-MOB" />
+        </div>
+
+        <!-- 线条 -->
+        <div class="F25_Combo_line-box" id="line-box">
+          <!-- 1 -->
+          <div class="F25_Combo_line-item F25_Combo_line-item1">
+            <span class="F25_Combo_font2 F25_Combo_num F25_Combo_num1">1</span>
+            <div class="F25_Combo_line-box">
+              <p class="F25_Combo_line F25_Combo_line1">
+                <span class="F25_Combo_dot F25_Combo_dot1"><i class="F25_Combo_dot-in"></i></span>
+              </p>
+            </div>
+          </div>
+          <!-- 2 -->
+          <div class="F25_Combo_line-item F25_Combo_line-item2">
+            <span class="F25_Combo_font2 F25_Combo_num F25_Combo_num2">2</span>
+            <div class="F25_Combo_line-box">
+              <p class="F25_Combo_line F25_Combo_line2">
+                <span class="F25_Combo_dot F25_Combo_dot2"><i class="F25_Combo_dot-in"></i></span>
+              </p>
+            </div>
+          </div>
+          <!-- 3 -->
+          <div class="F25_Combo_line-item F25_Combo_line-item3">
+            <span class="F25_Combo_font2 F25_Combo_num F25_Combo_num3">3</span>
+            <div class="F25_Combo_line-box">
+              <p class="F25_Combo_line F25_Combo_line3">
+                <span class="F25_Combo_dot F25_Combo_dot3"><i class="F25_Combo_dot-in"></i></span>
+              </p>
+            </div>
+          </div>
+          <!-- 4 -->
+          <div class="F25_Combo_line-item F25_Combo_line-item4">
+            <span class="F25_Combo_font2 F25_Combo_num F25_Combo_num4">4</span>
+            <div class="F25_Combo_line-box">
+              <p class="F25_Combo_line F25_Combo_line4">
+                <span class="F25_Combo_dot F25_Combo_dot4"><i class="F25_Combo_dot-in"></i></span>
+              </p>
+            </div>
+          </div>
+          <!-- 5 -->
+          <div class="F25_Combo_line-item F25_Combo_line-item5">
+            <span class="F25_Combo_font2 F25_Combo_num F25_Combo_num5">5</span>
+            <div class="F25_Combo_line-box">
+              <p class="F25_Combo_line F25_Combo_line5">
+                <span class="F25_Combo_dot F25_Combo_dot5"><i class="F25_Combo_dot-in"></i></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="22" class="F25_Combo_section F25_Combo_section-twenty-second">
+      <div class="F25_Combo_section-wrap">
+        <div class="F25_Combo_image-wrap">
+          <img class="F25_Combo_EQ-PC" src="{{ 'F25_Combo_section22_image1.png' | file_img_url: 'master' }}" alt="This is a image">
+          <img class="F25_Combo_EQ-MOB" src="{{ 'F25_Combo_section22_image1_m.png' | file_img_url: 'master' }}" alt="This is a image">
+        </div>
+        <div class="F25_Combo_text-wrap">
+          <div class="F25_Combo_text-box">
+            <p class="F25_Combo_text-title F25_Combo_font2 F25_Combo_fadein-up">Saçların dolaşmasına qarşı qoruma</p>
+            <div class="F25_Combo_section-line-wrap">
+              <div class="F25_Combo_section-line"></div>
+            </div>
+            <p class="F25_Combo_text-desc F25_Combo_font3 F25_Combo_fadein-up">Saçların dolaşma ehtimalı unikal adaptiv fırça* sayəsində 0 %<sup>22</sup>-dir</p>
+            <p class="F25_Combo_tips F25_Combo_font3 F25_Combo_fadein-up">Roborock F25 ACE Combo-da mövcuddur</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="23" class="F25_Combo_section F25_Combo_section-twenty-third">
+      <div class="F25_Combo_section-wrap">
+        <div class="F25_Combo_image-box">
+          <div class="F25_Combo_image-left">
+            <img src="{{ 'F25_Combo_section23_image1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+          <div class="F25_Combo_image-right">
+            <img src="{{ 'F25_Combo_section23_image2.jpg' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+        </div>
+        
+        <div class="F25_Combo_text-box">
+          <p class="F25_Combo_text-title F25_Combo_font2 F25_Combo_fadein-up">Basın, çıxarın, atın</p>
+          <div class="F25_Combo_section-line-wrap F25_Combo_flex">
+            <div class="F25_Combo_section-line"></div>
+          </div>
+          <p class="F25_Combo_text-desc F25_Combo_font3 F25_Combo_fadein-up">Toz qabını boşaltma düyməsinə bir dəfə basmaq tozu rahatlıqla atmağa və tozsoranın daxili səthlərini təmizləməyə imkan verir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="16" class="F25_Combo_section F25_Combo_section-compare F25_Combo_EQ-PC">
+      <div class="F25_Combo_section-wrap">
+        <p class="F25_Combo_section-title F25_Combo_font2 F25_Combo_fadein-up">Məhsulların müqayisəsi<sup style='font-size:0.3em;top:-10px'>23</sup></p>
+
+        <!-- 数据对比 -->
+        <div class="F25_Combo_compare-box F25_Combo_fadein-up">
+          <!-- Roborock F25 Combo -->
+          {% if section.settings.show_F25_Combo %}
+          <div class="F25_Combo_compare-item">
+            <div class="F25_Combo_item-top">
+              <img src="{{ 'F25_Combo_section_compare_F25_Combo.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_item-img">
+              <p class="F25_Combo_compare-name F25_Combo_font2">Roborock F25 Combo</p>
+              <div class="F25_Combo_divider"></div>
+
+              {% if section.settings.open_purchase_F25_Combo %}
+                <button class="F25_Combo_buy-now F25_Combo_font3 purchase-sales-channel-btn" product-name="F25-Combo" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_Combo }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_Combo }}"><button class="F25_Combo_buy-now F25_Combo_font3">{{ section.settings.btn_text_F25_Combo }}</button></a>
+              {% endif %}
+            </div>
+            <div class="F25_Combo_item-text F25_Combo_font3">
+              <div><p>Kombo 5-i 1-də</p></div>
+              <div><p>-</p></div>
+              <div><p>Öz-özünə təmizləmə və qurutma</p></div>
+              <div><p>-</p></div>
+              <div><p>Səsli bildiriş</p></div>
+              <div><p>-</p></div>
+              <div><p>Çəki (yaş və quru təmizlik tozsoranı)<br>4,2 kq</p></div>
+              <div><p>Ölçülər (dok-stansiya ilə)<br>352 * 316 * 1157 mm</p></div>
+              <div><p>Çirkli su çəni<br>720 ml</p></div>
+              <div><p>-</p></div>
+              <div><p>Təmiz su çəni<br>870 ml</p></div>
+              <div><p>Çəki (simsiz tozsoran)<br>1,7 kq</p></div>
+              <div><p>Döşəmə üçün çoxfunksiyalı fırça</p></div>
+              <div><p>Motorlu mini-fırça</p></div>
+              <div><p>2-si 1-də təmizləmə fırçası</p></div>
+              <div><p>Tozsoran və başlıq üçün saxlama dayağı</p></div>
+              <div><p>-</p></div>
+              <div><p>Maksimum sorma gücü<br>Yaş təmizləmə funksiyalı tozsoran: 20 000 Pa <br>Əl tozsoranı: 25 000 Pa</p></div>
+              <div><p>Toz qabının həcmi<br>560 ml</p></div>
+              <div><p>Batareya ilə işləmə müddəti<br>Yaş təmizləmə funksiyalı tozsoran: 60 dəq (qənaət rejimi) <br>Əl tozsoranı: 65 dəq (2-si 1-də təmizləmə başlığı ilə qənaət rejimi)</p></div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Roborock F25 ACE Combo -->
+          {% if section.settings.show_F25_ACE_Combo %}
+          <div class="F25_Combo_compare-item">
+            <div class="F25_Combo_item-top">
+              <img src="{{ 'F25_Combo_section_compare_F25_ACE_Combo.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_item-img">
+              <p class="F25_Combo_compare-name F25_Combo_font2">Roborock F25 ACE Combo</p>
+              <div class="F25_Combo_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_ACE_Combo %}
+                <button class="F25_Combo_buy-now F25_Combo_font3 purchase-sales-channel-btn" product-name="F25-ACE-Combo" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_ACE_Combo }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_ACE_Combo }}"><button class="F25_Combo_buy-now F25_Combo_font3">{{ section.settings.btn_text_F25_ACE_Combo }}</button></a>
+              {% endif %}
+            </div>
+            <div class="F25_Combo_item-text">
+              <div><p>Kombo 5-i 1-də</p></div>
+              <div><p>Avtomatik yuyucu vasitə dozatoru</p></div>
+              <div><p>Öz-özünə təmizləmə və qurutma</p></div>
+              <div><p>SlideTech 2.0</p></div>
+              <div><p>Səsli bildiriş</p></div>
+              <div><p>Tətbiq vasitəsilə tənzimləmə</p></div>
+              <div><p>Çəki (yaş və quru təmizlik tozsoranı)<br>4,7 kq</p></div>
+              <div><p>Ölçülər (dok-stansiya ilə)<br>352 * 316 * 1157 mm</p></div>
+              <div><p>Çirkli su çəni<br>720 ml</p></div>
+              <div><p>Yuyucu vasitə çəni<br>100 ml</p></div>
+              <div><p>Təmiz su çəni<br>740 ml</p></div>
+              <div><p>Çəki (simsiz tozsoran)<br>1,7 kq</p></div>
+              <div><p>Döşəmə üçün çoxfunksiyalı fırça</p></div>
+              <div><p>Motorlu mini-fırça</p></div>
+              <div><p>2-si 1-də təmizləmə fırçası</p></div>
+              <div><p>Tozsoran və başlıq üçün saxlama dayağı</p></div>
+              <div><p>Yaşıl işıqlandırma</p></div>
+              <div><p>Maksimum sorma gücü<br>Yaş təmizləmə funksiyalı tozsoran: 20 000 Pa <br>Əl tozsoranı: 25 000 Pa</p></div>
+              <div><p>Toz qabının həcmi<br>560 ml</p></div>
+              <div><p>Batareya ilə işləmə müddəti<br>Yaş təmizləmə funksiyalı tozsoran: 60 dəq (qənaət rejimi) <br>Əl tozsoranı: 65 dəq (2-si 1-də təmizləmə başlığı ilə qənaət rejimi)</p></div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="16-1" class="F25_Combo_section F25_Combo_section-compare-mob F25_Combo_EQ-MOB">
+      <div class="F25_Combo_section-wrap">
+        <p class="F25_Combo_section-title F25_Combo_font2 F25_Combo_fadein-up">Məhsulların müqayisəsi<sup style='font-size:0.3em;top:-10px'>23</sup></p>
+
+        <!-- 数据对比 -->
+        <div class="F25_Combo_compare-box F25_Combo_fadein-up">
+          <div class="F25_Combo_left">
+            <!-- Roborock F25 Combo -->
+            {% if section.settings.show_F25_Combo %}
+            <div>
+              <img src="{{ 'F25_Combo_section_compare_F25_Combo.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_item-img">
+              <p class="F25_Combo_compare-name F25_Combo_font2">Roborock F25 Combo</p>
+              <div class="F25_Combo_divider"></div>
+
+              {% if section.settings.open_purchase_F25_Combo %}
+                <button class="F25_Combo_buy-now F25_Combo_font3 purchase-sales-channel-btn" product-name="F25-Combo" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_Combo }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_Combo }}"><button class="F25_Combo_buy-now">{{ section.settings.btn_text_F25_Combo }}</button></a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 ACE Combo -->
+            {% if section.settings.show_F25_ACE_Combo %}
+            <div>
+              <img src="{{ 'F25_Combo_section_compare_F25_ACE_Combo.png' | file_img_url: 'master' }}" alt="This is a image" class="F25_Combo_item-img">
+              <p class="F25_Combo_compare-name F25_Combo_font2">Roborock F25 ACE Combo</p>
+              <div class="F25_Combo_divider"></div>
+              
+              {% if section.settings.open_purchase_F25_ACE_Combo %}
+                <button class="F25_Combo_buy-now F25_Combo_font3 purchase-sales-channel-btn" product-name="F25-ACE-Combo" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text_F25_ACE_Combo }}</button>
+              {% else %}
+                <a role="button" href="{{ section.settings.btn_link_F25_ACE_Combo }}"><button class="F25_Combo_buy-now">{{ section.settings.btn_text_F25_ACE_Combo }}</button></a>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+          <div class="F25_Combo_right">
+            <!-- Roborock F25 Combo -->
+            {% if section.settings.show_F25_Combo %}
+            <div class="F25_Combo_item-text F25_Combo_font3">
+              <div><p>Kombo 5-i 1-də</p></div>
+              <div><p>-</p></div>
+              <div><p>Öz-özünə təmizləmə və qurutma</p></div>
+              <div><p>-</p></div>
+              <div><p>Səsli bildiriş</p></div>
+              <div><p>-</p></div>
+              <div><p>Çəki (yaş və quru təmizlik tozsoranı)<br>4,2 kq</p></div>
+              <div><p>Ölçülər (dok-stansiya ilə)<br>352 * 316 * 1157 mm</p></div>
+              <div><p>Çirkli su çəni<br>720 ml</p></div>
+              <div><p>-</p></div>
+              <div><p>Təmiz su çəni<br>870 ml</p></div>
+              <div><p>Çəki (simsiz tozsoran)<br>1,7 kq</p></div>
+              <div><p>Döşəmə üçün çoxfunksiyalı fırça</p></div>
+              <div><p>Motorlu mini-fırça</p></div>
+              <div><p>2-si 1-də təmizləmə fırçası</p></div>
+              <div><p>Tozsoran və başlıq üçün saxlama dayağı</p></div>
+              <div><p>-</p></div>
+              <div><p>Maksimum sorma gücü<br>Yaş təmizləmə funksiyalı tozsoran: 20 000 Pa <br>Əl tozsoranı: 25 000 Pa</p></div>
+              <div><p>Toz qabının həcmi<br>560 ml</p></div>
+              <div><p>Batareya ilə işləmə müddəti<br>Yaş təmizləmə funksiyalı tozsoran: 60 dəq (qənaət rejimi) <br>Əl tozsoranı: 65 dəq (2-si 1-də təmizləmə başlığı ilə qənaət rejimi)</p></div>
+            </div>
+            {% endif %}
+
+            <!-- Roborock F25 ACE Combo -->
+            {% if section.settings.show_F25_ACE_Combo %}
+            <div class="F25_Combo_item-text">
+              <div><p>Kombo 5-i 1-də</p></div>
+              <div><p>Avtomatik yuyucu vasitə dozatoru</p></div>
+              <div><p>Öz-özünə təmizləmə və qurutma</p></div>
+              <div><p>SlideTech 2.0</p></div>
+              <div><p>Səsli bildiriş</p></div>
+              <div><p>Tətbiq vasitəsilə tənzimləmə</p></div>
+              <div><p>Çəki (yaş və quru təmizlik tozsoranı)<br>4,7 kq</p></div>
+              <div><p>Ölçülər (dok-stansiya ilə)<br>352 * 316 * 1157 mm</p></div>
+              <div><p>Çirkli su çəni<br>720 ml</p></div>
+              <div><p>Yuyucu vasitə çəni<br>100 ml</p></div>
+              <div><p>Təmiz su çəni<br>740 ml</p></div>
+              <div><p>Çəki (simsiz tozsoran)<br>1,7 kq</p></div>
+              <div><p>Döşəmə üçün çoxfunksiyalı fırça</p></div>
+              <div><p>Motorlu mini-fırça</p></div>
+              <div><p>2-si 1-də təmizləmə fırçası</p></div>
+              <div><p>Tozsoran və başlıq üçün saxlama dayağı</p></div>
+              <div><p>Yaşıl işıqlandırma</p></div>
+              <div><p>Maksimum sorma gücü<br>Yaş təmizləmə funksiyalı tozsoran: 20 000 Pa <br>Əl tozsoranı: 25 000 Pa</p></div>
+              <div><p>Toz qabının həcmi<br>560 ml</p></div>
+              <div><p>Batareya ilə işləmə müddəti<br>Yaş təmizləmə funksiyalı tozsoran: 60 dəq (qənaət rejimi) <br>Əl tozsoranı: 65 dəq (2-si 1-də təmizləmə başlığı ilə qənaət rejimi)</p></div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section data-section="17" class="F25_Combo_section F25_Combo_album-cart">
+      <div class="F25_Combo_album">
+        <h3 class="F25_Combo_album-title">Fotoqalereya</h3>
+        <div class="F25_Combo_album-swiper">
+          <div class="swiper F25_Combo_albumSwiper" id="albumSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_1.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_1.jpg' | file_img_url: 'master' }}" loading="lazy"  alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_2.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_2.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_3.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_3.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_4.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_4.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_5.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_5.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_6.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_6.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_7.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_7.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_8.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_8.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_9.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_9.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_10.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_10.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_11.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_11.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_12.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_12.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_13.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_13.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_14.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_14.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+              <div class="swiper-slide swiper-banner">
+                <picture>
+                  <source srcset="{{ 'F25_Combo_section22_image_15.jpg' | file_img_url: 'master' }}" media="(max-width: 752px)">
+                  <img src="{{ 'F25_Combo_section22_image_15.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="18" class="F25_Combo_section F25_Combo_notes-container">
+      <p><span style='font-size:1.3em'>*</span> Şəkillər və videolar yalnız istinad məqsədlidir; faktiki məhsul bir qədər fərqlənə bilər.</p>
+      <p><span>1.</span> TÜV SÜD şirkəti tərəfindən Staphylococcus aureus (Qızılı stafilokokk), Candida albicans (mayaabənzər göbələklər) və Escherichia coli (Bağırsaq çöpü) bakteriyaları üzərində standart təmizləmə rejimində aparılmış sınaqlar, döşəmədə bakteriyaların 99,99 %-dən çoxunun effektiv şəkildə aradan qaldırıldığını göstərmişdir. Hesabat nömrəsi: 704012409452-00. Faktiki nəticələr ev mühitinin şəraitindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>2.</span> SGS laboratoriyası tərəfindən aparılmış sınaqların nəticələrinə görə, yataq fırçası sınaq şəraitində gənələrin 99,99 %-dək hissəsini təmizləyir. Hesabat nömrəsi: DSS_SHES241102212771. Faktiki nəticələr ev mühitinin şəraitindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>3.</span> SGS laboratoriyası tərəfindən aparılmış sınaqların nəticələri: toz qabı yük altında fasiləsiz təmizləndiyi şəraitdə sorma gücü sabit saxlanılır. Hesabat nömrəsi: SHES241102211271. QB/T1562-2014 standartına əsasən, 5.8-ci fəsildə deyilir ki, “sınaq göstəricisi ilə bəyan edilmiş göstərici arasındakı fərq 3 %-i keçməməlidir”. Nümunənin sınaq nəticəsi 3 %-dən az olduqda, bu məhsulun sorma gücü itkisini 0 % kimi göstərmək olar.</p>
+      <p><span>4.</span> SGS laboratoriyası tərəfindən aparılmış testlərin nəticələrinə görə, yataq təmizləmə fırçası test şəraitində gənələrin 99,99 %-dək hissəsini təmizləyir. Hesabat nömrəsi: DSS_SHES241102212771. Faktiki nəticələr ev mühitinin şəraitindən asılı olaraq dəyişə bilər.</p>
+      <p><span>5.</span> IEC 62885-2:2021/5.11 standartlarına uyğun olaraq istehsalçı tərəfindən aparılmış daxili sınaqların nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>6.</span> TÜV SÜD şirkəti tərəfindən Staphylococcus aureus (Qızılı stafilokokk), Candida albicans (mayaabənzər göbələklər) və Escherichia coli (Bağırsaq çöpü) bakteriyaları üzərində standart təmizləmə rejimində aparılmış sınaqlar, döşəmədə bakteriyaların 99,99 %-dən çoxunun effektiv şəkildə aradan qaldırıldığını göstərmişdir. Hesabat nömrəsi: 704012406928-00. Faktiki nəticələr ev mühitinin şəraitindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>7.</span> İstehsalçı tərəfindən aparılmış daxili sınaqların nəticələrinə əsasən.</p>
+      <p><span>8.</span> İstehsalçı tərəfindən aparılmış daxili sınaqların nəticələrinə əsasən.</p>
+      <p><span>9.</span> İstehsalçı tərəfindən aparılmış daxili sınaqların nəticələrinə əsasən.</p>
+      <p><span>10.</span> İstehsalçı tərəfindən qənaət rejimində aparılmış daxili sınaqların nəticələrinə əsasən.</p>
+      <p><span>11.</span> İstehsalçı tərəfindən qənaət rejimində aparılmış daxili sınaqların nəticələrinə əsasən.</p>
+      <p><span>12.</span> İstehsalçı tərəfindən aparılmış daxili sınaqların nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>13.</span> Məlumat mənbələri SGS şirkəti və Roborock-un daxili sınaqlarıdır. SGS sınaqlarında döşəmə yuma tozsoranında saçların dolaşma səviyyəsi bütün dörd iş rejimində 0 % olmuşdur. Roborock-un daxili sınaqlarında da 30 sm uzunluğunda 200 tel quru və yaş saçdan istifadə edildikdə saçların dolaşma səviyyəsi 0 % olmuşdur. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>14.</span> İstehsalçı tərəfindən aparılmış daxili sınaqların nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>15.</span> İstehsalçı tərəfindən aparılmış daxili sınaqların nəticələrinə əsasən. Təmizləmə məhlulu çəni tam doldurulduqdan sonra, sınaq şəraitində cihaz gündə bir dəfə istifadə edildikdə 30 günədək yenidən doldurmadan işləyə bilər. Faktiki istifadə ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>16.</span> Daxili sınaqların nəticələrinə əsasən. Öz-özünə təmizləmə temperaturu suyun öz temperaturuna deyil, isti suya üfürülən isti havanın temperaturuna aiddir. Faktiki nəticələr xarici şəraitdən asılı olaraq fərqlənə bilər.</p>
+      <p><span>17.</span> TUV SÜD şirkəti tərəfindən Staphylococcus aureus (Qızılı stafilokokk), Candida albicans (mayaabənzər göbələklər) və Escherichia coli (Bağırsaq çöpü) bakteriyaları üzərində standart öz-özünə təmizləmə rejimində aparılmış sınaqlar, rulonda bakteriyaların 99,99 %-dən çoxunun effektiv şəkildə aradan qaldırıldığını göstərmişdir. Hesabat nömrəsi: 704012409452-00. Faktiki nəticələr ev mühitinin şəraitindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>18.</span> Üçüncü tərəf laboratoriyaları tərəfindən aparılmış sınaqların nəticələrinə əsasən. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>19.</span> IEC 62885-2:2021/5.11 standartlarına uyğun olaraq istehsalçı tərəfindən aparılmış daxili sınaqların nəticələrinə əsasən. Maksimum sorma gücü 120 aerovat-a çatır və 25 000 Pa-dək sorma gücü təmin edir. Faktiki nəticələr ətraf mühit amillərindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>20.</span> TÜV Rhineland şirkəti tərəfindən aparılmış sınağa əsasən. Tozsoran sınaq şəraitində 0,3 µm ölçüyədək hissəciklərin 99,99 %-dək hissəsini effektiv şəkildə filtrasiya edə bilir. Hesabat nömrəsi: CN24W1OK001. Faktiki nəticələr ev mühitinin şəraitindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>21.</span> İstehsalçı tərəfindən aparılmış daxili sınaqların nəticələrinə əsasən.</p>
+      <p><span>22.</span> TÜV NUD şirkəti tərəfindən aparılmış sınağa əsasən, saçların orta çıxarılma göstəricisi 100,00 %-ə çatır və fırçanın səthində dolaşmış saçlar tamamilə yoxdur. Hesabat nömrəsi: 704012409503-00. Faktiki nəticələr ev mühitinin şəraitindən asılı olaraq fərqlənə bilər.</p>
+      <p><span>23.</span> Ölçmə metodları və istifadə şəraiti fərqli olduğuna görə, faktiki göstəricilər yuxarıda göstərilən dəyərlərdən fərqlənə bilər. Dəqiq məlumat üçün cihazın fiziki göstəricilərinə baxın.</p>
+    </section>
+  </div>
+  <div class="F25_Combo_full_screen_video">
+    <button type="button" class="F25_Combo_video-close F25_Combo_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="F25_Combo_ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC" alt="This is a image">
+    </button>
+    <div class="F25_Combo_full_video" role="document">
+      <div class="F25_Combo_modal-body">
+        <div class="F25_Combo_embed-responsive F25_Combo_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe title="youtube_video" class="F25_Combo_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ section.settings.youtubeVideoId }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% schema %}
+    {
+      "name": "page",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "showPurchase",
+          "label": "Show purchase btn",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "purchaseText",
+          "label": "purchase btn text",
+          "default": "Buy Now"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_recommend",
+          "label": "Show recommend navigation",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "recommend_product_title",
+          "label": "Recommend product title",
+          "default": "Roborock F25 Combo"
+        },
+        {
+          "type": "text",
+          "id": "recommend_product_btn",
+          "label": "Recommend product button",
+          "default": "Buy now"
+        },
+        {
+          "type": "checkbox",
+          "id": "showMobKvVideo",
+          "label": "Show Youtube Video",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_awards",
+          "label": "Show Awards",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "showYoutubeVideo",
+          "label": "Show Youtube Video",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "youtubeVideoId",
+          "label": "youtubeVideoId",
+          "default": "youtubeVideo Id"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_F25_Combo",
+          "label": "show F25 Combo",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase_F25_Combo",
+          "label": "compare btn open purchase F25 Combo",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "btn_text_F25_Combo",
+          "label": "compare btn text F25 Combo",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_F25_Combo",
+          "label": "compare btn link F25 Combo"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_F25_ACE_Combo",
+          "label": "show F25 ACE_Combo",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "open_purchase_F25_ACE_Combo",
+          "label": "compare btn open purchase F25 ACE_Combo",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "btn_text_F25_ACE_Combo",
+          "label": "compare btn text F25 ACE_Combo",
+          "default": "Coming Soon"
+        },
+        {
+          "type": "url",
+          "id": "btn_link_F25_ACE_Combo",
+          "label": "compare btn link F25 ACE_Combo"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_green_light_illumination",
+          "label": "show green light illumination",
+          "default": true
+        }
+      ],
+      "blocks": [
+        {
+          "type": "recommend_product",
+          "name": "Recommend product",
+          "settings": [
+            {
+              "type": "header",
+              "content": "Recommend product"
+            },
+            {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Product image",
+              "info": "180 x 180.jpg recommended"
+            },
+            {
+              "type": "text",
+              "id": "product_name",
+              "label": "Product name"
+            },
+            {
+              "type": "text",
+              "id": "product_class_name_prefix",
+              "label": "Product class name prefix for SEO"
+            }, {
+              "type": "text",
+              "id": "link1",
+              "label": "link1"
+            }, {
+              "type": "image_picker",
+              "id": "link_image1",
+              "label": "link image 1",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link2",
+              "label": "link2"
+            }, {
+              "type": "image_picker",
+              "id": "link_image2",
+              "label": "link image 2",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link3",
+              "label": "link3"
+            }, {
+              "type": "image_picker",
+              "id": "link_image3",
+              "label": "link image 3",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link4",
+              "label": "link4"
+            }, {
+              "type": "image_picker",
+              "id": "link_image4",
+              "label": "link image 4",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link5",
+              "label": "link5"
+            }, {
+              "type": "image_picker",
+              "id": "link_image5",
+              "label": "link image 5",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link6",
+              "label": "link6"
+            }, {
+              "type": "image_picker",
+              "id": "link_image6",
+              "label": "link image 6",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link7",
+              "label": "link7"
+            }, {
+              "type": "image_picker",
+              "id": "link_image7",
+              "label": "link image 7",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link8",
+              "label": "link8"
+            }, {
+              "type": "image_picker",
+              "id": "link_image8",
+              "label": "link image 8",
+              "info": "70 x 25.jpg recommended"
+            }, {
+              "type": "text",
+              "id": "link9",
+              "label": "link9"
+            }, {
+              "type": "image_picker",
+              "id": "link_image9",
+              "label": "link image 9",
+              "info": "70 x 25.jpg recommended"
+            }
+          ]
+        }
+      ]
+    }
+  {% endschema %}

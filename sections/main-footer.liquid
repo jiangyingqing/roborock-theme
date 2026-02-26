@@ -1,0 +1,655 @@
+{% stylesheet %}
+  .ro_bootsrap-footer {
+    width: 100%;
+    min-height: 270px;
+    background: var(--bg-color);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+  .ro_main-footer {
+    width: var(--inner-content-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ro_main-footer .navigation {
+    width: 100%;
+    display: flex;
+    gap: 29px;
+    margin: 32px 0;
+    justify-content: space-between;
+  }
+  .ro_main-footer .navigation .ro_footer_content-block {
+    width: 20%;
+    line-height: 1.2;
+    /* padding-right: 3%; */
+  }
+  .ro_main-footer .navigation .ro_footer_content-block .block-title {
+    /* font-family: ProximaNova-Semibold; */
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 16px;
+    color: var(--main-color);
+  }
+  .ro_main-footer .navigation .ro_footer_content-block .nav-title {
+    /* font-family: ProximaNova-Regular; */
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--second-color);
+  }
+  .ro_main-footer .navigation .ro_footer_content-block .nav-title:hover {
+    color: var(--main-color);
+    text-decoration-line: underline;
+    text-underline-position: under;
+  }
+  /* Download 模块 */
+  .ro_main-footer .navigation .download {
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--main-color);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ro_main-footer .navigation .download .download-btn {
+    width: 135px;
+    height: 40px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    border: 1px solid rgba(22, 22, 22, 0.1);
+    line-height: 16px;
+    padding: 8px 16px;
+    border-radius: 40px;
+    margin-bottom: 8px;
+    color: var(--main-color);
+    cursor: pointer;
+  }
+  .ro_main-footer .navigation .download .download-btn:hover {
+    text-decoration-line: underline;
+    text-underline-position: under;
+    color: var(--main-color);
+    border-color: var(--main-color);
+  }
+  
+  /* Download 模块 End */
+
+  /* Contact Us 模块 */
+  .ro_main-footer .navigation .customer {
+    margin-top: 32px;
+  }
+
+  .ro_main-footer .navigation .customer .contact-item {
+    /* font-family: ProximaNova-Semibold; */
+    /* font-weight: 600; */
+    line-height: 16px;
+    margin-bottom: 8px;
+  }
+  .ro_main-footer .navigation .customer .contact-item .contact-info {
+    font-style: normal;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--second-color);
+  }
+  .ro_main-footer .navigation .customer .contact-item .contact-info + .contact-info {
+    margin-top: 4px;
+  }
+  .ro_main-footer .navigation .customer .contact-item .concat-bd {
+    /* font-family: ProximaNova-Semibold; */
+    font-weight: 600;
+    color: var(--main-color);
+  }
+  /* Contact Us 模块 End */
+  /* 底部其他信息说明 Start */
+  .ro_main-footer_info {
+    width: var(--inner-content-width);
+    margin: 0 auto 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--second-color);
+  }
+  .ro_main-footer_info a {
+    color: var(--main-color);
+    font-weight: 500;
+    text-decoration-line: underline;
+    text-underline-position: from-font;
+  }
+  .ro_main-footer_info a:hover {
+    color: #2e2e2e;
+  }
+  /* 底部其他信息说明 End */
+  .show-Mob {
+    display: none !important;
+  }
+  @media screen and (max-width: 1183px) {
+    .ro_main-footer {
+      width: 100%;
+      padding-top: 10px;
+    }
+    .ro_main-footer .navigation {
+      flex-direction: column;
+      padding: 0 24px;
+      margin: 0;
+      gap: 0;
+    }
+    .ro_main-footer .navigation .ro_footer_content-block {
+      width: 100%;
+      max-height: 56px;
+      overflow: hidden;
+      line-height: 1.2;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 250ms ease-in-out;
+    }
+    .ro_main-footer .navigation .ro_footer_content-block .block-title {
+      margin-bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+    }
+    .ro_main-footer .navigation .ro_footer_content-block .nav-title {
+      margin-bottom: 16px;
+    }
+    .ro_main-footer .navigation .ro_footer_content-block .block-title .block-title-icon {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--main-color);
+    }
+    .ro_main-footer .navigation .ro_footer_content-block .block-title .block-select-country-mob:hover {
+      color: var(--main-color);
+    }
+    .ro_main-footer .navigation .ro_footer_content-block .block-title .icon-ele {
+      position: relative;
+      display: block;
+    }
+    .ro_main-footer .navigation .ro_footer_content-block .block-title .icon-ele > span {
+      display: block;
+      width: 12px;
+      height: 1.2px;
+      background-color: #161616;
+    }
+    .ro_main-footer .navigation .ro_footer_content-block .block-title .icon-ele .shu {
+      position: absolute;
+      top: 0;
+      transform: rotateZ(90deg);
+      transition: all 250ms ease-in-out;
+    }
+    .ro_main-footer .navigation .ro_footer_content-block .block-title .icon-ele .active {
+      transform: rotateZ(180deg);
+    }
+    .ro_main-footer .navigation .footer-menu-mob-active {
+      max-height: unset;
+      transition: all 500ms ease-in-out;
+    }
+    /* Contact Us 模块 */
+    .ro_main-footer .navigation .customer {
+      margin-top: 0;
+    }
+    .ro_main-footer .navigation .customer .contact-item {
+      margin-bottom: 16px;
+    }
+    /* Contact Us 模块 End */
+    .show-PC {
+      display: none !important;
+    }
+    .show-Mob {
+      display: block !important;
+    }
+  }
+{% endstylesheet %}
+<section class="ro_bootsrap-footer ro_reset">
+  {% comment %} 内容列表区域 {% endcomment %}
+  <section class="ro_main-footer">
+    <nav class="navigation" role="navigation">
+      {% comment %} 导航模块 (此处涉及顺序以及多个同级块，无法使用区块方式) {% endcomment %}
+      {% assign nav_list = section.blocks | where: 'type', 'navigation_category' %}
+      {% comment %} 导航内容块 {% endcomment %}
+      {% assign nav_content = section.blocks | where: 'type', 'navigation_content' %}
+      {% comment %} Contact Us模块 {% endcomment %}
+      {% assign contact_us_list = section.blocks | where: 'type', 'contact_us_block' %}
+      {% for navigationTitle in nav_list %}
+        <ul class="ro_footer_content-block" role="list">
+          <li class="block-title mob-footer-navigation-btn" role="listitem">
+            <span>{{ navigationTitle.settings.title }}</span>
+            <span class="icon-ele">
+              <span class="heng"></span>
+              <span class="shu"></span>
+            </span>
+          </li>
+          {% comment %} 获取导航内容，title一致才展示 {% endcomment %}
+          {% for nav_item in nav_content %}
+            {% if navigationTitle.settings.title == nav_item.settings.nav_category %}
+            <li role="listitem">
+              <a
+                class="nav-title GA4-footer-nav"
+                href="{{ nav_item.settings.navigation_link }}"
+                aria-label="View: {{ nav_item.settings.title }}"
+                tabindex="0"
+                role="link">
+                {{ nav_item.settings.title }}
+              </a>
+            </li>
+            {% endif %}
+          {% endfor %}
+          {% comment %} Contact Us Web端样式{% endcomment %}
+          {% if forloop.last and section.settings.contact_us_text != blank %}
+            <section class="customer show-PC">
+              <div class="block-title">{{ section.settings.contact_us_text }}</div>
+              {% for contact_us in contact_us_list %}
+              <div class="contact-item">
+                <div class="contact-info">{{ contact_us.settings.info }}</div>
+                <address class="contact-info concat-bd">{{ contact_us.settings.info_bd }}</address>
+              </div>
+              {% endfor %}
+            </section>
+          {% endif %}
+          {% comment %} Download Roborock App {% endcomment %}
+          {% if forloop.first and section.settings.download_app_text != blank %}
+            <section class="download show-PC">
+              <div class="block-title">{{ section.settings.download_app_text }}</div>
+              <a
+                class="download-btn GA4-footer-nav"
+                tabindex="0"
+                role="link" 
+                href="{{ section.settings.download_app_store_url }}" 
+                aria-label="View: {{ section.settings.download_app_store_text }}">
+                {{ 'ro_footer_apple_store.svg' | inline_asset_content }}
+                <p class="btn-name">{{ section.settings.download_app_store_text }}</p>
+              </a>
+              <a
+                class="download-btn GA4-footer-nav"
+                tabindex="0"
+                role="link" 
+                href="{{ section.settings.download_google_play_url }}" 
+                aria-label="View: {{ section.settings.download_google_play_text }}">
+                {{ 'ro_footer_google_play.svg' | inline_asset_content }}
+                <p class="btn-name">{{ section.settings.download_google_play_text }}</p>
+              </a>
+            </section>
+          {% endif %}
+        </ul>
+      {% endfor %}
+      {% comment %} Contact Us Pad + Mob样式 {% endcomment %}
+      {% if section.settings.contact_us_text != blank %}
+        <ul class="ro_footer_content-block show-Mob" role="list">
+          <li class="block-title mob-footer-navigation-btn" role="link">
+            <span>{{ section.settings.contact_us_text }}</span>
+            <span class="icon-ele">
+              <span class="heng"></span>
+              <span class="shu"></span>
+            </span>
+          </li>
+          <li class="customer">
+            {% for contact_us in contact_us_list %}
+            <div class="contact-item">
+              <div class="contact-info">{{ contact_us.settings.info }}</div>
+              <address class="contact-info concat-bd">{{ contact_us.settings.info_bd }}</address>
+            </div>
+            {% endfor %}
+          </li>
+        </ul>
+      {% endif %}
+      {% comment %} Download Roborock App Pad + Mob样式 {% endcomment %}
+      {% if section.settings.download_app_text != blank %}
+        <ul class="ro_footer_content-block show-Mob" role="list">
+          <li 
+          class="block-title mob-footer-download-app GA4-footer-nav-mob" 
+          data-app-store-url="{{ section.settings.download_app_store_url }}" 
+          data-google-play-url="{{ section.settings.download_google_play_url }}">
+            <div class="block-title-icon">
+              <span>{{ section.settings.download_app_text }}</span>
+              {{ 'ro_footer_download.svg' | inline_asset_content }}
+            </div>
+          </li>
+        </ul>
+      {% endif %}
+      {% comment %} 选择国家 Pad + Mob样式 {% endcomment %}
+      {% if section.settings.show_country_entry %}
+        <ul class="ro_footer_content-block show-Mob">
+          <li  class="block-title mob-footer-download-app GA4-footer-nav-mob" >
+            <a
+              class="block-title-icon block-select-country-mob"
+              href="{{ section.settings.country_switcher_link }}"
+              aria-label="View: Select country/region"
+              tabindex="0"
+              role="link">
+              <span>{{ section.settings.country_name }}</span>
+              {% if section.settings.country_flag_img != blank %}
+                <img
+                  class="country-logo"
+                  width="32"
+                  height="32"
+                  alt="{{ section.settings.country_name }}"
+                  src="{{ section.settings.country_flag_img | img_url: 'master' }}"
+                  loading="lazy"
+                >
+              {% else %}
+                {{ 'ro_footer_international_mob.svg' | inline_asset_content }}
+              {% endif %}
+            </a>
+          </li>
+        </ul>
+      {% endif %}
+      
+      
+    </nav>
+    {% comment %} Logo & 媒体 {% endcomment %}
+    {% render 'bootstrap-footer-media' %}
+  </section>
+  {% comment %} 版权和协议以及国家选择 {% endcomment %}
+  {% render 'bootstrap-footer-protocol' %}
+  {% comment %} payments支付方式 {% endcomment %}
+  {% render 'bootstrap-footer-payments' %}
+  {% comment %} 底部其他信息 {% endcomment %}
+  {% if section.settings.footer_info != blank %}
+    <section class="ro_main-footer_info" aria-label="Additional Information">
+      {{ section.settings.footer_info }}
+    </section>
+    {% endif %}
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // 获取所有导航块标题元素(在移动端可点击)
+    const blockList = document.querySelectorAll('.mob-footer-navigation-btn');
+    blockList.forEach(menu => {
+      menu.addEventListener('click', function(event) {
+        event.preventDefault();
+        // 为每个菜单添加点击事件(仅移动端触发)
+        if (isMobileAndPad()) {
+          const parentUl = this.closest('.ro_footer_content-block');
+          const iconShu = this.querySelector('.shu');
+          const allBlocks = document.querySelectorAll('.ro_footer_content-block');
+          
+          // 如果当前块已展开，则收起
+          if (parentUl.classList.contains('footer-menu-mob-active')) {
+            parentUl.classList.remove('footer-menu-mob-active');
+            iconShu.classList.remove('active');
+          } else {
+            // 收起所有其他块
+            allBlocks.forEach(block => {
+              if (block !== parentUl) {
+                block.classList.remove('footer-menu-mob-active');
+                const otherIcon = block.querySelector('.shu');
+                if (otherIcon) otherIcon.classList.remove('active');
+              }
+            });
+            
+            // 展开当前块
+            parentUl.classList.add('footer-menu-mob-active');
+            iconShu.classList.add('active');
+          }
+        }
+      });
+    });
+
+    // iOS和安卓分别跳转到APP Store和 Google Play
+    document.querySelector('.mob-footer-download-app').addEventListener('click', function(e) {
+      e.preventDefault();
+      const appStoreUrl = this.dataset.appStoreUrl;
+      const googlePlayUrl = this.dataset.googlePlayUrl;
+      if (getPlatform() === 'ios') {
+        window.location.href = appStoreUrl;
+      } else {
+        window.location.href = googlePlayUrl;
+      }
+    });
+    // 获取当前Android设备还是iOS设备
+    function getPlatform() {
+      const isiOS = !!navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+      return isiOS ? 'ios' : 'andriod';
+    }
+    // 判断是否移动端设备
+    function isMobileAndPad() {
+      return window.matchMedia("(max-width: 1183px)").matches;
+    }
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Contact Us 配置"
+      },
+      {
+        "type": "text",
+        "id": "contact_us_text",
+        "label": "Contact Us 文案",
+        "info": "没有配置文案则不展示该模块"
+      },
+      {
+        "type": "header",
+        "content": "Download Roborock APP 配置"
+      },
+      {
+        "type": "text",
+        "id": "download_app_text",
+        "label": "Download Roborock APP 文案",
+        "info": "没有配置文案则不展示该模块"
+      },
+      {
+        "type": "text",
+        "id": "download_app_store_text",
+        "label": "APP Store 文案",
+        "default": "APP Store"
+      },
+      {
+        "type": "url",
+        "id": "download_app_store_url",
+        "label": "APP Store 跳转链接"
+      },
+      {
+        "type": "text",
+        "id": "download_google_play_text",
+        "label": "Google Play 文案",
+        "default": "Google Play"
+      },
+      {
+        "type": "url",
+        "id": "download_google_play_url",
+        "label": "Google Play 跳转链接"
+      },
+      {
+        "type": "header",
+        "content": "版权信息以及国家选择配置"
+      },
+      {
+        "type": "text",
+        "id": "copyright_text",
+        "label": "版权信息(Copyright)",
+        "default": "Copyright Roborock. All Rights Reserved."
+      },
+      {
+        "type": "header",
+        "content": "国家选择配置"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_country_entry",
+        "label": "是否展示国家选择入口",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "country_name",
+        "label": "国家名称",
+        "default": "United States"
+      },
+      {
+        "type": "url",
+        "id": "country_switcher_link",
+        "label": "国家切换跳转链接"
+      },
+      {
+        "type": "image_picker",
+        "id": "country_flag_img",
+        "label": "国旗",
+        "info": "没有配置国旗则使用默认图标, 建议尺寸: 64*64 (svg格式使用32*32)"
+      },
+      {
+        "type": "header",
+        "content": "Footer 底部额外信息配置"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_default_payments",
+        "label": "是否展示payments的默认图标",
+        "info": "也可以通过配置payments图标块来进行自定义",
+        "default": false
+      },
+      {
+        "type": "richtext",
+        "id": "footer_info",
+        "label": "Footer 底部说明内容"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "navigation_category",
+        "name": "导航模块",
+        "settings": [
+          {
+            "type": "header",
+            "content": "导航模块"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "导航模块名称"
+          }
+        ]
+      },
+      {
+        "type": "navigation_content",
+        "name": "导航项",
+        "settings": [
+          {
+            "type": "header",
+            "content": "导航项"
+          },
+          {
+            "type": "text",
+            "id": "nav_category",
+            "label": "导航模块名称",
+            "info": "用于匹配对应归属的导航模块"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "导航项名称"
+          },
+          {
+            "type": "url",
+            "id": "navigation_link",
+            "label": "导航项跳转链接"
+          }
+        ]
+      },
+      {
+        "type": "contact_us_block",
+        "name": "Contact Us 内容块",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Contact Us 内容配置"
+          },
+          {
+            "type": "text",
+            "id": "info",
+            "label": "Contact Us 内容(不加粗)"
+          },
+          {
+            "type": "text",
+            "id": "info_bd",
+            "label": "Contact Us 内容(加粗)"
+          }
+        ]
+      },
+      {
+        "type": "media_block",
+        "name": "媒体项",
+        "settings": [
+          {
+            "type": "header",
+            "content": "媒体项"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "媒体名称",
+            "info": "若需使用默认图标, 请用主流社交媒体名（如 facebook、instagram、youtube 等）"
+          },
+          {
+            "type": "url",
+            "id": "media_link",
+            "label": "媒体跳转链接"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "媒体图标",
+            "info": "建议尺寸: 48*48 (svg格式使用24*24)"
+          },
+          {
+            "type": "image_picker",
+            "id": "hover_image",
+            "label": "媒体图标(hover)",
+            "info": "建议尺寸: 48*48 (svg格式使用24*24)"
+          }
+        ]
+      },
+      {
+        "type": "protocol_block",
+        "name": "隐私协议 内容块",
+        "settings": [
+          {
+            "type": "header",
+            "content": "隐私协议 内容配置"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "协议名称"
+          },
+          {
+            "type": "url",
+            "id": "protocol_link",
+            "label": "协议跳转链接"
+          }
+        ]
+      },
+      {
+        "type": "payment_block",
+        "name": "payments 图标块",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "支付方式名称",
+            "info": "该字段用于配置无障碍相关"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "图标",
+            "info": "建议尺寸: 68*48 (svg格式使用34*24)"
+          }
+        ]
+      },
+    ]
+  }
+
+{% endschema %}

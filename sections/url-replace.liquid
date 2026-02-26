@@ -1,0 +1,47 @@
+<style>
+    .url-replace{
+
+        height: 0;
+        display: none;
+    }
+</style>
+<section class="url-replace">
+    <a href="{{section.settings.url}}"></a>
+</section>
+{% if section.settings.url%}
+<script type="text/javascript">
+    let box = document.getElementsByClassName('url-replace')[0];
+    let href = box.getElementsByTagName('a')[0].getAttribute('href');
+    let current = window.location.href;
+    console.log(href);
+    // if(!current.includes('admin.shopify.com') && href.length > 0){
+       if(!current.includes('shopifyapps.com') && href.length > 0){
+
+      window.location.href=href;
+    }
+
+
+    //window.location.href = '/pages/deals';
+  </script>
+{% endif %}
+{% schema %}
+{
+  "name": "Url Replace",
+  "blocks": [
+
+  ],
+  "settings": [
+    {
+        "type": "url",
+        "id": "url",
+        "label": "new url"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Url - Replace",
+      "category": "url"
+    }
+  ]
+}
+{% endschema %}

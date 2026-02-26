@@ -1,0 +1,65 @@
+:root {
+    --margin-x: 24px;
+    /* 外版心 */
+    --outer-content-width: 1328px;
+    /* 内版心 */
+    --inner-content-width: 1136px;
+    /* 外边距 外版心宽度 距离两侧的距离 */
+    --outer-margin-x: calc((100% - var(--outer-content-width)) / 2);
+    /* 内边距 内版心宽度 距离两侧的距离 */
+    --inner-margin-x: calc((100% - var(--inner-content-width)) / 2);
+
+    /* 品牌色：营销按钮、重点文字 */
+    --brand-color: #EA0029;
+    /* 主按钮、主要文字 */
+    --main-color: #161616;
+    /* 次要文字 */
+    --second-color: #6C6D6E;
+    /* 报错文字颜色 */
+    --error-color: #D93840;
+    /* 分割线色 */
+    --border-color: #E1E1E1;
+    /* 禁用状态颜色 */
+    --disable-color: #E1E1E1;
+    /* 背景色 */
+    --bg-color: #F6F6F6;
+    /* 白色 背景色 */
+    --bg-white-color: #FFF;
+
+    /* 消息栏高度 */
+    --message-bar-height: 48px;
+
+    /* 菜单栏相关 */
+    --navbar-height: 56px;
+    --navbar-text-color: var(--main-color);
+    --navbar-logo-color: var(--second-color);
+
+    /* swiper默认播放速度 */
+    --swiper-interval: 5s;
+}
+
+/* pc窄屏及以下 */
+@media (max-width: 1375px) {
+  :root {
+    /* 外版心: 边距固定，内容收缩 */
+    --outer-content-width: calc(100% - var(--margin-x) * 2);
+  }
+}
+
+/* pad及以下 */
+@media (max-width: 1183px) {
+  :root {
+    /* 内版心: 边距固定，内容收缩 */
+    --inner-content-width: calc(100% - var(--margin-x) * 2);
+  }
+}
+
+/* mobile及以下 */
+@media (max-width: 767px) {
+  :root {
+    /* 消息栏高度 */
+    --message-bar-height: 64px;
+    /* 菜单栏高度 */
+    --navbar-height: 48px;
+  }
+}

@@ -1,0 +1,155 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "section-others": {
+      "type": "new-deals-others",
+      "settings": {
+      }
+    },
+    "section-banner": {
+      "type": "new-deals-banner",
+      "blocks": {
+        "278fac4e-2056-46ee-8635-a3f32377f887": {
+          "type": "Content",
+          "settings": {
+            "desktop_image": "shopify:\/\/shop_images\/Banner2-Global-PC-2560x1080-2.jpg",
+            "mop_image": "shopify:\/\/shop_images\/Banner2-Global-Mob-1200x1600-2.jpg",
+            "image_alt": "",
+            "link": ""
+          }
+        },
+        "503c56ea-bd09-46e6-8fb7-5c3fae64d36a": {
+          "type": "Content",
+          "settings": {
+            "desktop_image": "shopify:\/\/shop_images\/Banner2-Global-PC-2560x1080.jpg",
+            "mop_image": "shopify:\/\/shop_images\/Banner2-Global-Mob-1200x1600.jpg",
+            "image_alt": "",
+            "link": ""
+          }
+        },
+        "fb6cdaf0-0428-44cf-99e4-d31eb9c8a722": {
+          "type": "Content",
+          "settings": {
+            "desktop_image": "shopify:\/\/shop_images\/Banner1-Global-PC-2560x1080.jpg",
+            "mop_image": "shopify:\/\/shop_images\/Banner1-Global-Mob-1200x1600.jpg",
+            "image_alt": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "278fac4e-2056-46ee-8635-a3f32377f887",
+        "503c56ea-bd09-46e6-8fb7-5c3fae64d36a",
+        "fb6cdaf0-0428-44cf-99e4-d31eb9c8a722"
+      ],
+      "settings": {
+        "autoPlay": "true",
+        "interval": "5000"
+      }
+    },
+    "section-accessory": {
+      "type": "new-deals-product",
+      "blocks": {
+        "dc555fd9-aeb5-498a-971c-f942a69a0ca0": {
+          "type": "product_list",
+          "settings": {
+            "is_show_new_icon": true,
+            "new_icon_text": "New",
+            "product_image": "shopify:\/\/shop_images\/Q8_Max_Series.jpg",
+            "product_name_one": "Roborock",
+            "product_name_two": "Q8 Max Series",
+            "purchase": "shopify:\/\/pages\/roborock-q8-max",
+            "key_feature1": "DuoRoller Brush",
+            "key_feature2": "Reactive Tech Obstacle Avoidance",
+            "key_feature3": "5,500 Pa Extreme Suction",
+            "btn_text": "Подробнее"
+          }
+        },
+        "d636dc1a-1eb3-497f-a7e3-508be0b64b0e": {
+          "type": "product_list",
+          "settings": {
+            "is_show_new_icon": true,
+            "new_icon_text": "New",
+            "product_image": "shopify:\/\/shop_images\/Q5_Pro_Series.jpg",
+            "product_name_one": "Roborock",
+            "product_name_two": "Q5 Pro Series",
+            "purchase": "shopify:\/\/pages\/roborock-q5-pro",
+            "key_feature1": "DuoRoller Brush",
+            "key_feature2": "5,500 Pa Extreme Suction",
+            "key_feature3": "770ml Large Dustbin",
+            "btn_text": "Подробнее"
+          }
+        },
+        "a0cc90ee-81e8-4974-9987-743160366df3": {
+          "type": "product_list",
+          "settings": {
+            "is_show_new_icon": true,
+            "new_icon_text": "New",
+            "product_image": "shopify:\/\/shop_images\/Dyad_Pro_Combo_08a93001-6a15-431b-be8c-2d8c301aa36b.jpg",
+            "product_name_one": "Roborock",
+            "product_name_two": "Dyad Pro Combo",
+            "purchase": "shopify:\/\/pages\/roborock-dyad-pro-combo",
+            "key_feature1": "5-in-1 Combo",
+            "key_feature2": "Multi-Roller System with 17,000Pa Suction",
+            "key_feature3": "Self-Cleaning & Drying",
+            "btn_text": "Подробнее"
+          }
+        },
+        "ba3e62e8-9ee0-4dac-a890-12135de7e312": {
+          "type": "product_list",
+          "settings": {
+            "is_show_new_icon": true,
+            "new_icon_text": "New",
+            "product_image": "shopify:\/\/shop_images\/Zeo_One_60691689-7854-48dd-8bed-3d0ab84959cd.jpg",
+            "product_name_one": "Roborock",
+            "product_name_two": "Zeo One Washer-Dryer",
+            "purchase": "shopify:\/\/pages\/roborock-zeo-one",
+            "key_feature1": "Zeo-cycle Innovative Drying Technology",
+            "key_feature2": "Roborock LintClear Self-Cleaning System",
+            "key_feature3": "Auto Dosing",
+            "btn_text": "Подробнее"
+          }
+        }
+      },
+      "block_order": [
+        "dc555fd9-aeb5-498a-971c-f942a69a0ca0",
+        "d636dc1a-1eb3-497f-a7e3-508be0b64b0e",
+        "a0cc90ee-81e8-4974-9987-743160366df3",
+        "ba3e62e8-9ee0-4dac-a890-12135de7e312"
+      ],
+      "settings": {
+        "section_title": "Brand New Products"
+      }
+    },
+    "section-dealsSub": {
+      "type": "deals-sub",
+      "settings": {
+        "deals_sub_title": "Следите за новостями",
+        "deals_sub_des": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "deals_sub_tag": "IFA-detailed page"
+      }
+    },
+    "bad643f3-4557-4fa8-a1d5-0a44273ba353": {
+      "type": "url-replace",
+      "settings": {
+        "url": "https:\/\/global.roborock.com"
+      }
+    }
+  },
+  "order": [
+    "section-others",
+    "section-banner",
+    "section-accessory",
+    "section-dealsSub",
+    "bad643f3-4557-4fa8-a1d5-0a44273ba353"
+  ]
+}

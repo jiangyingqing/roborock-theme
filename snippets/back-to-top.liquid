@@ -1,0 +1,46 @@
+<!-- {% assign bttHover = images['btt_hover.png'] %}
+{% assign btt = images['btt.png'] %} -->
+<style>
+  .btt-btn {
+    position: fixed;
+    right: 0;
+    bottom: 66px;
+    z-index: 2000;
+    width: 42px;
+    height: 44px;
+    background: rgba(22, 22, 22, 0.85) !important;
+    border-radius: 4px 0 0 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  .btt-btn:active {
+    background: rgba(22, 22, 22, 1) !important;
+  }
+</style>
+<div class="btt-btn as-btt-btn">
+  <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M15 13L9 7L3 13" stroke="white" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round"/>
+  </svg>
+</div>
+<script>
+  var bttBtn = document.querySelector(".as-btt-btn")
+  bttBtn.addEventListener('click', function () {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+  })
+
+  // 当网页向下滑动 200px 出现"返回顶部" 按钮
+  window.addEventListener('scroll', function () { showBackToTop() })
+
+  function showBackToTop() {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      bttBtn.style.opacity = 1;
+    } else {
+      bttBtn.style.opacity = 0;
+    }
+  }
+</script>

@@ -1,0 +1,393 @@
+<link rel="stylesheet" href="{{ 'store-collectionPage-index.css' | asset_url }}">
+<script defer src="{{ 'new-deals.js' | asset_url }}"></script>
+<style>
+.christmas-letter-container{
+  --body-font-size: 100;
+}
+
+@media (min-width: 750px) {
+  .christmas-header-container{
+    --body-font-size: 50;
+  }
+}
+@media (min-width: 1000px) {
+  .christmas-header-container{
+    --body-font-size: 54;
+  }
+}
+
+@media (min-width: 1100px) {
+  .christmas-header-container{
+    --body-font-size: 53;
+  }
+}
+
+@media (min-width: 1200px) {
+  .christmas-header-container{
+    --body-font-size: 63;
+  }
+}
+
+@media (min-width: 1250px) {
+  .christmas-header-container{
+    --body-font-size: 65.5;
+  }
+}
+
+@media (min-width: 1300px) {
+  .christmas-header-container{
+    --body-font-size: 68;
+  }
+}
+
+@media (min-width: 1400px) {
+  .christmas-header-container{
+    --body-font-size: 73;
+  }
+}
+
+@media (min-width: 1500px) {
+  .christmas-header-container{
+    --body-font-size: 78;
+  }
+}
+
+@media (min-width: 1600px) {
+  .christmas-header-container{
+    --body-font-size: 83;
+  }
+}
+
+@media (min-width: 1700px) {
+  .christmas-header-container{
+    --body-font-size: 88;
+  }
+}
+
+@media (min-width: 1800px) {
+  .christmas-header-container{
+    --body-font-size: 93;
+  }
+}
+
+@media (min-width: 1920px) {
+  .christmas-header-container{
+    --body-font-size: 100;
+  }
+}
+
+@media (min-width: 2000px) {
+  .christmas-header-container{
+    --body-font-size: 104;
+  }
+}
+
+@media (min-width: 2200px) {
+  .christmas-header-container{
+    --body-font-size: 115;
+  }
+}
+
+@media (min-width: 2500px) {
+  .christmas-header-container{
+    --body-font-size: 130;
+  }
+}
+
+@media (min-width: 5000px) {
+  .christmas-header-container{
+    --body-font-size: 160;
+  }
+}
+.christmas-letter-container{
+  width: 100%;
+  padding: calc(var(--body-font-size) * 0.92px) 0 calc(var(--body-font-size) * 1.4px) 0;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+.christmas-letter-bg{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -5;
+}
+.christmas-letter-bg figure{
+  width: 100%;
+  height: 100%;
+}
+.christmas-letter-bg img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.christmas-letter-envelope{
+  width: calc(var(--body-font-size) * 10.99px);
+  height: calc(var(--body-font-size) * 9.04px);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom:  calc(var(--body-font-size) * -1.12px);
+  margin: auto;
+  z-index: -3;
+}
+.christmas-letter-envelope img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.christmas-letter-container .christmas-letter-box-wrapper{
+  margin: 0 auto;
+  width: calc(var(--body-font-size) * 8.4px);
+  height: auto;
+  background: #FFFDF1;
+  box-shadow: 0px 4px 4px #DCC96433;
+  padding: calc(var(--body-font-size) * 0.3px);
+  box-sizing: border-box;
+  background-image: url('https://cdn.shopify.com/s/files/1/0082/3666/2902/files/christmas-envelope-bg.png?v=1701661870') repeat;
+  background-position: center center;
+  background-size: auto 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 10px #63636333;
+}
+.christmas-letter-container .christmas-letter-box{
+  width: 100%;
+  border: 1px solid #E6D799;
+  border-radius: 4px;
+  padding: calc(var(--body-font-size) * 0.3px) calc(var(--body-font-size) * 0.3px);
+  box-sizing: border-box;
+}
+.christmas-letter-container .christmas-letter-box .christmas-letter-box-text{
+  font-size: calc(var(--body-font-size) * 0.18px);
+  line-height: calc(var(--body-font-size) * 0.27px);
+  color: #6F5E00;
+}
+.christmas-letter-container .christmas-letter-box .christmas-letter-box-text + .christmas-letter-box-text{
+  margin-top: calc(var(--body-font-size) * 0.18px);
+}
+.christmas-letter-container .christmas-letter-box .christmas-letter-box-sign{
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  height: calc(var(--body-font-size) * 0.76px);
+  margin-top: calc(var(--body-font-size) * 0.2px);
+}
+.christmas-letter-container .christmas-letter-box .christmas-letter-box-sign img{
+  display: block;
+  width: calc(var(--body-font-size) * 2.05px);
+  height: calc(var(--body-font-size) * 0.76px);
+}
+.christmas-letter-container .christmas-letter-box .christmas-letter-box-name{
+  text-align: right;
+  font-size: calc(var(--body-font-size) * 0.14px);
+  line-height: 1;
+  color: #000;
+  padding-right: calc(var(--body-font-size) * 0.67px);
+  margin-bottom: 2px;
+}
+.christmas-letter-container .christmas-letter-box .christmas-letter-box-writer{
+  text-align: right;
+  font-size: calc(var(--body-font-size) * 0.14px);
+  line-height: calc(var(--body-font-size) * 0.35px);
+  color: #6F5E00;
+  padding-right: calc(var(--body-font-size) * 0.34px);
+}
+@media(max-width:750px) {
+  .christmas-letter-container{
+    width: 100%;
+    padding: 100px 16px;
+    box-sizing: border-box;
+    position: relative;
+  }
+  .christmas-letter-envelope{
+    display: none;
+  }
+  .christmas-letter-container .christmas-letter-box-wrapper{
+    width: 100%;
+    padding: 16px;
+    background-image: url('https://cdn.shopify.com/s/files/1/0082/3666/2902/files/christmas-envelope-bg_mob.png?v=1701661870') repeat;
+    background-position: center center;
+    background-size: 100% auto;
+  }
+  .christmas-letter-container .christmas-letter-box{
+    width: 100%;
+    padding: 32px 16px;
+  }
+  .christmas-letter-container .christmas-letter-box .christmas-letter-box-text{
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .christmas-letter-container .christmas-letter-box .christmas-letter-box-sign{
+    height: 80px;
+    justify-content: center;
+    margin-top: 40px;
+    padding-right: 0;
+  }
+  .christmas-letter-container .christmas-letter-box .christmas-letter-box-sign img{
+    width: 205px;
+    height: 80px;
+  }
+  .christmas-letter-container .christmas-letter-box .christmas-letter-box-name{
+    font-size: 14px;
+    text-align: center;
+    padding-right: 0px;
+    margin-bottom: 12px;
+  }
+  .christmas-letter-container .christmas-letter-box .christmas-letter-box-writer{
+    font-size: 14px;
+    text-align: center;
+    line-height: 1;
+    padding-right: 0px;
+  }
+}
+</style>
+<script src="{{ 'jquery.js' | asset_url }}" type="text/javascript"></script>
+<script src="//global.roborock.com/cdn/shop/t/26/assets/gsap3.11.5.min.js"></script>
+
+{% if section.settings.show_letter and section.blocks.size > 0 %}
+<div class="christmas-letter-container">
+
+  <div class="christmas-letter-bg">
+    <figure>
+      <picture>
+      {% if section.settings.mob_image and section.settings.mob_image != ''%}
+      <source media="(max-width: 751.98px)" srcset="{{ section.settings.mob_image | img_url: 'master' }}">
+      {% else %}
+      <source media="(max-width: 751.98px)" srcset="{{'christmas-letter-bg_mob.png'| file_img_url: 'master' }}">
+      {% endif %}
+        {% if section.settings.pc_image and section.settings.pc_image != ''%}
+        <img alt="{{ section.settings.image_alt }}" class="lazyload lazypreload w-100" src="{{ section.settings.pc_image | img_url: 'master' }}" srcset="{{ section.settings.pc_image | img_url: 'master' }}">
+        {% else %}
+        <img loading="lazy" src="{{ 'christmas-letter-bg.png' | file_img_url: 'master' }}" srcset="{{ 'christmas-letter-bg.png' | file_img_url: 'master' }}" alt="" />
+        {% endif %}
+      </picture>
+    </figure>
+  </div>
+
+  <div class="christmas-letter-envelope envelope">
+    <img loading="lazy" src="{{ 'christmas-envelope.png' | file_img_url: 'master' }}" alt="" />
+  </div>
+  <div class="christmas-letter-box-wrapper letter">
+    <div class="christmas-letter-box">
+    {%- if section.blocks.size > 0 -%}
+    {%- for block in section.blocks -%}
+      <p class="christmas-letter-box-text">
+        {{block.settings.list_item}}
+      </p>
+    {%- endfor -%}
+    {%- endif -%}
+      <div class="christmas-letter-box-sign">
+        {% if section.settings.sign_image and section.settings.sign_image != ''%}
+          <img loading="lazy" src="{{ section.settings.sign_image | img_url: 'master' }}" alt="" />
+          {% else %}
+          <img loading="lazy" src="{{ 'christmas-letter-sign.png' | file_img_url: 'master' }}" alt="" />
+        {% endif %}
+      </div>
+      <div class="christmas-letter-box-name">
+        {% if section.settings.writer and section.settings.writer != ''%}
+          {{section.settings.writer}}
+          {% else %}
+          Quan Gang
+        {% endif %}
+      </div>
+      <div class="christmas-letter-box-writer">
+        {% if section.settings.inscriber and section.settings.inscriber != ''%}
+          {{section.settings.inscriber}}
+          {% else %}
+          The President of Roborock
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<script>
+var ScreenHeight = document.documentElement.clientHeight || window.innerHeight;
+var ScreenWidth = document.documentElement.clientWidth || window.innerWidth;
+$(window).on("scroll", (event) => {
+  showViewAnimation();
+})
+let tl = gsap.timeline({paused: true});
+function loading() {
+  function getE(str) {
+    return document.querySelector(".christmas-letter-container ." + str)
+  }
+  let marktime = 0.8;
+  let delay = '-=0.25';
+  let option1 = {
+    y: 100,
+    opacity: 0,
+    ease: Power1.easeOut
+  };
+  tl.from(getE('envelope'), marktime, option1, delay);
+  tl.from(getE('letter'), marktime, option1, delay);
+}
+
+function showViewAnimation() {
+  let top = document.querySelector(".christmas-letter-container").getBoundingClientRect().top;
+  if(top < ScreenHeight/2){
+    tl.play();
+  }else{
+    tl.reverse();
+  }
+}
+loading();
+</script>
+{% schema %}
+  {
+    "name": "Christmas Letter",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_letter",
+        "label": "Show Christmas Letter",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "pc_image",
+        "label": "Christmas Letter Background image for pc"
+      },
+      {
+        "type": "image_picker",
+        "id": "mob_image",
+        "label": "Christmas Letter Background image for mobile"
+      },
+      {
+        "type": "image_picker",
+        "id": "sign_image",
+        "label": "Sign Image"
+      },
+      {
+        "type": "text",
+        "id": "writer",
+        "label": "Christmas Letter Writer",
+        "default": "Quan Gang"
+      },
+      {
+        "type": "text",
+        "id": "inscriber",
+        "label": "Christmas Letter inscriber",
+        "default": "The President of Roborock"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Letter List",
+        "settings": [
+          {
+            "type": "text",
+            "label": "Letter List Item",
+            "id": "list_item"
+          }
+        ]
+      }
+    ],
+    "presets": []
+  }
+{% endschema %}

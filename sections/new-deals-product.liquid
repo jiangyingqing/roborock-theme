@@ -1,0 +1,204 @@
+<style>
+    .total-box {
+        background: #fff;
+    }
+
+    .container-product {
+        width: 100%;
+        padding-right: 0.5625rem;
+        padding-left: 0.5625rem;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .youm-prime {
+        position: relative;
+    }
+
+    .youm-prime .youm-prime-img {
+        position: absolute;
+        top: 25px;
+        left: 18px;
+    }
+
+    .product-banner-section .sb-vb-spacing {
+        padding: 71px 0 72px;
+    }
+
+    .title {
+        font-size: 54px
+    }
+
+    @media (max-width: 1488px) {
+        .youm-prime .youm-prime-img {
+            top: 12px;
+            left: 9px;
+        }
+    }
+
+    @media (max-width: 750px) {
+        .total-box {
+            background: #F3F3F3;
+        }
+
+        .container-product {
+            padding-right: 16px;
+            padding-left: 16px;
+        }
+
+        .title {
+            font-size: 26px
+        }
+
+        .youm-prime .youm-prime-img {
+            top: 7px;
+            left: 7px;
+            width: 55px;
+            height: 20px;
+        }
+
+        .product-banner-section .sb-vb-spacing {
+            padding: 32px 0 32px;
+        }
+    }
+
+
+
+
+
+    @media (min-width: 752px) {
+        .container-product {
+            max-width: 720px;
+        }
+
+
+    }
+
+    @media (min-width: 1128px) {
+        .container-product {
+            max-width: 1080px;
+        }
+    }
+
+    @media (min-width: 1250px) {
+        .container-product {
+            max-width: 1180px;
+        }
+    }
+
+    @media (min-width: 1440px) {
+        .container-product {
+            max-width: 1280px;
+        }
+    }
+
+    @media (min-width: 1550px) {
+        .container-product {
+            max-width: 1550px;
+        }
+
+    }
+</style>
+<section class="product-banner-section  space-responsive total-box">
+    <div class="container-product">
+        {% if section.settings.section_title != '' %}
+        <div>
+            <h2 class="heading display-5 font-bold text-capitalize text-center sb-vb-spacing title">{{
+                section.settings.section_title }}</h2>
+        </div>
+        {% endif %}
+        <div class="row justify-content-center pt-3">
+            <div class="col-12 col-sm-11">
+                <div class="row list-adjust-spacing">
+                    {%- assign index = 0 -%}
+
+                    {% for block in section.blocks %}
+                    {% render 'new-deals-product-item', block: block %}
+
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% schema %}
+{
+"name": "Product List",
+"blocks": [
+{
+"type": "product_list",
+"name": "product",
+"settings": [
+{
+"type": "checkbox",
+"id": "is_show_new_icon",
+"label": "Is Show New Icon",
+"default": true
+},
+{
+"type": "text",
+"id": "new_icon_text",
+"label": "New Icon Text",
+"default": "New"
+},
+{
+"type": "image_picker",
+"id": "product_image",
+"label": "Product image"
+},
+{
+"type": "text",
+"id": "product_name_one",
+"label": "Product Name One",
+"default": "Roborock"
+},
+{
+"type": "text",
+"id": "product_name_two",
+"label": "Product Name Two"
+},
+{
+"type": "url",
+"id": "purchase",
+"label": "purchase link",
+"info": "purchase link."
+},
+{
+"type": "text",
+"id": "key_feature1",
+"label": "Key features"
+},
+{
+"type": "text",
+"id": "key_feature2",
+"label": "Key features"
+},
+{
+"type": "text",
+"id": "key_feature3",
+"label": "Key features"
+},
+{
+"type": "text",
+"id": "btn_text",
+"label": "btn text",
+"default": "Подробнее"
+}
+]
+}
+],
+"settings": [
+{
+"type": "text",
+"id": "section_title",
+"label": "Section title"
+}
+],
+"presets": [
+{
+"name": "new deals product",
+"category": "deals product"
+}
+]
+}
+{% endschema %}

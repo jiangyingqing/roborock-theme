@@ -1,0 +1,1406 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script>
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+{% render 'recommend-product' %}
+<script defer="defer" src="{{ 'tweenMax1.20.3.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+
+<link href="{{ 'q_revo_main.css' | asset_url }}" rel="stylesheet">
+
+  <div class="q_revo_q10ultra-container">
+    <!-- section-first start -->
+    <section data-section="1" class="q_revo_section q_revo_section-first">
+      <div class="q_revo_first-box">
+        <div class="q_revo_first-banner">
+          <img class="q_revo_img q_revo_EQ-PC" src="{{ 'q_revo_section1_bg.jpg' | file_img_url: 'master' }}" alt="This is a image">
+          <img class="q_revo_img q_revo_EQ-MOB" src="{{ 'q_revo_section1_bg-mob.jpg' | file_img_url: 'master' }}" alt="This is a image">
+        </div>
+        <div class="q_revo_first-ct">
+          <div class="q_revo_first-title q_revo_item1">{{ 'qRevo.section-first.title' | t }}</div>
+          <div class="q_revo_first-subtitle q_revo_item2">{{ 'qRevo.section-first.slogan' | t }}</div>
+          <div class="q_revo_btnbox q_revo_item4">
+            {% comment %} <div class="q_revo_first-play q_revo_playVideo" id="playVideo">
+              <div class="q_revo_first-play-text">{{ 'qRevo.section-first.btn' | t }}</div>
+              <div class="q_revo_first-play-svg">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="13" cy="13" r="12.5" stroke="black"/>
+                  <path d="M18.5 12.134C19.1667 12.5189 19.1667 13.4811 18.5 13.866L11 18.1962C10.3333 18.5811 9.5 18.0999 9.5 17.3301L9.5 8.66987C9.5 7.90007 10.3333 7.41895 11 7.80385L18.5 12.134Z" fill="#282828"/>
+                  </svg>
+              </div>
+            </div> {% endcomment %}
+            {% if section.settings.showPurchase %}
+            <button class="q_revo_purchase-btn" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+              {{ section.settings.purchaseText }} >
+            </button>
+            {% endif %}
+            <p id="product_subscription_b" class="q_revo_subscribe">
+              {{ 'qRevo.section-first.subscribe' | t }}
+              <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="22" height="16" rx="3" stroke="#1D1D1D" stroke-width="1.9" stroke-miterlimit="10"/>
+                <path d="M4 7L11.6489 9.86833C11.8753 9.95322 12.1247 9.95322 12.3511 9.86833L20 7" stroke="#1D1D1D" stroke-width="2"/>
+              </svg>
+            </p>
+            <div class="q_revo_first-award">
+              <img src="{{ 'q_revo_award7.png' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- section-first end -->
+
+    <!-- section-second start -->
+    <section data-section="2" class="q_revo_section q_revo_section-second">
+      <div class="q_revo_second-des q_revo_des">{{ 'qRevo.section-first.des' | t }}</div>
+      {% case shop.locale %}
+      {% when 'fr' %}
+      <div class="q_revo_second-award q_revo_award">
+        <img src="{{ 'q_revo_award.png' | file_img_url: 'master' }}" alt="This is a image">
+      </div>
+      {% endcase %}
+      <div class="q_revo_second-list">
+        <div class="q_revo_second-list-item q_revo_item1">
+          <div class="q_revo_second-list-item-img">
+            <img class="q_revo_EQ-PC" src="{{ 'q_revo_section2_img1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section2_mob_img1.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+          <div class="q_revo_second-list-item-text">
+            {{ 'qRevo.section-second.item1' | t }}
+          </div>
+        </div>
+        <div class="q_revo_second-list-item q_revo_item1">
+          <div class="q_revo_second-list-item-img">
+            <img class="q_revo_EQ-PC" src="{{ 'q_revo_section2_img2.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section2_mob_img2.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+          <div class="q_revo_second-list-item-text">
+            {{ 'qRevo.section-second.item2' | t }}
+          </div>
+        </div>
+        <div class="q_revo_second-list-item q_revo_item1">
+          <div class="q_revo_second-list-item-img">
+            <img class="q_revo_EQ-PC" src="{{ 'q_revo_section2_img3.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section2_mob_img3.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+          <div class="q_revo_second-list-item-text">
+            {{ 'qRevo.section-second.item3' | t }}
+          </div>
+        </div>
+        <div class="q_revo_second-list-item q_revo_item1">
+          <div class="q_revo_second-list-item-img">
+            <img class="q_revo_EQ-PC" src="{{ 'q_revo_section2_img4.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section2_mob_img4.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+          <div class="q_revo_second-list-item-text">
+            {{ 'qRevo.section-second.item4' | t }}
+          </div>
+        </div>
+        <div class="q_revo_second-list-item q_revo_item1">
+          <div class="q_revo_second-list-item-img">
+            <img class="q_revo_EQ-PC" src="{{ 'q_revo_section2_img5.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section2_mob_img5.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+          <div class="q_revo_second-list-item-text">
+            {{ 'qRevo.section-second.item5' | t }}
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-second end -->
+
+    <!-- section-third start -->
+    <section data-section="3" class="q_revo_section q_revo_section-third">
+      <div class="q_revo_stickybox">
+        <div class="q_revo_third-box">
+          <div class="q_revo_third-title-wrapper q_revo_item1">
+            <span class="q_revo_third-title">{{ 'qRevo.section-third.title' | t }}</span>
+          </div>
+          <div class="q_revo_third-subtitle q_revo_item4">
+            {{ 'qRevo.section-third.subtitle' | t }}
+            <div class="q_revo_third-robot q_revo_item2">
+              <img src="{{ 'q_revo_robot.gif' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-third end -->
+
+    <!-- section-forth start -->
+    <section data-section="4" class="q_revo_section q_revo_section-forth">
+      <div class="q_revo_stickybox q_revo_EQ-PC">
+        <div class="q_revo_forth-box">
+          <div class="q_revo_forth-title q_revo_forth1">{{ 'qRevo.section-forth.title' | t }}</div>
+          <div class="q_revo_forth-subtitle q_revo_forth2">{{ 'qRevo.section-forth.subtitle' | t }}</div>
+          <div class="q_revo_forth-des q_revo_forth3">{{ 'qRevo.section-forth.des' | t }}</div>
+          <div class="q_revo_forth-ct">
+            <div class="q_revo_forth-list">
+              <div class="q_revo_forth-list-item q_revo_item1" data-item="1">
+                <div class="q_revo_forth-list-item-svg">
+                  <svg width="44" height="43" viewBox="0 0 44 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="22.5347" cy="21.3902" r="21.3902" fill="#666666"/>
+                    <circle cx="12.9092" cy="34.2243" r="8.5561" fill="#EB0029"/>
+                    <circle cx="22.5348" cy="11.7648" r="5.34756" fill="white"/>
+                    <circle cx="12.9092" cy="34.2245" r="2.13902" fill="white"/>
+                    <circle cx="32.1603" cy="34.2243" r="8.5561" fill="#EB0029"/>
+                    <circle cx="32.1603" cy="34.2245" r="2.13902" fill="white"/>
+                    <line x1="0.0750122" y1="20.3901" x2="43.925" y2="20.3901" stroke="white" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="q_revo_forth-list-item-svg-active">
+                  <svg width="47" height="48" viewBox="0 0 47 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23.5366 47C35.9659 47 46 36.6791 46 24C46 11.3209 35.9659 1 23.5366 1C11.1073 1 1.07318 11.3209 1.07318 24C1.07318 36.6791 11.1073 47 23.5366 47Z" stroke="white" stroke-width="2"/>
+                    <path d="M21.4634 37.1999C21.4634 41.5311 18.0442 44.9999 13.878 44.9999C9.71188 44.9999 6.29266 41.5311 6.29266 37.1999C6.29266 32.8687 9.71188 29.3999 13.878 29.3999C18.0442 29.3999 21.4634 32.8687 21.4634 37.1999Z" fill="url(#paint0_linear_303_54)" stroke="white" stroke-width="2"/>
+                    <ellipse cx="23.5366" cy="14.1001" rx="5.36585" ry="5.5" fill="white"/>
+                    <ellipse cx="13.878" cy="37.2" rx="2.14634" ry="2.2" fill="white"/>
+                    <path d="M40.7805 37.1999C40.7805 41.5311 37.3613 44.9999 33.1951 44.9999C29.029 44.9999 25.6097 41.5311 25.6097 37.1999C25.6097 32.8687 29.029 29.3999 33.1951 29.3999C37.3613 29.3999 40.7805 32.8687 40.7805 37.1999Z" fill="url(#paint1_linear_303_54)" stroke="white" stroke-width="2"/>
+                    <ellipse cx="33.1951" cy="37.2" rx="2.14634" ry="2.2" fill="white"/>
+                    <line x1="1" y1="23" x2="45" y2="23" stroke="white" stroke-width="2"/>
+                    <defs>
+                    <linearGradient id="paint0_linear_303_54" x1="13.8701" y1="28.0755" x2="13.8784" y2="45.9999" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF8F27"/>
+                    <stop offset="0.744792" stop-color="#E83800"/>
+                    </linearGradient>
+                    <linearGradient id="paint1_linear_303_54" x1="33.1872" y1="28.0755" x2="33.1955" y2="45.9999" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF8F27"/>
+                    <stop offset="0.744792" stop-color="#E83800"/>
+                    </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="q_revo_forth-list-item-title">{{ 'qRevo.section-forth.item1' | t }}</div>
+              </div>
+              <div class="q_revo_forth-list-item q_revo_item2" data-item="2">
+                <div class="q_revo_forth-list-item-svg">
+                  <svg width="37" height="36" viewBox="0 0 37 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="8.8919" cy="28" rx="8.59459" ry="8" fill="#666666"/>
+                    <ellipse cx="8.89187" cy="28" rx="2.14865" ry="2" fill="white"/>
+                    <ellipse cx="28.2297" cy="28" rx="8.59459" ry="8" fill="#666666"/>
+                    <ellipse cx="28.2298" cy="28" rx="2.14865" ry="2" fill="white"/>
+                    <path d="M11.0405 2L6.74323 6.66667L11.0405 11.3333L6.74323 16" stroke="#EB0029" stroke-width="3"/>
+                    <path d="M20.7095 2L15.3378 6.66667L20.7095 11.3333L15.3378 16" stroke="#EB0029" stroke-width="3"/>
+                    <path d="M29.304 2L25.0067 6.66667L29.304 11.3333L25.0067 16" stroke="#EB0029" stroke-width="3"/>
+                  </svg>
+                </div>
+                <div class="q_revo_forth-list-item-svg-active">
+                  <svg width="37" height="38" viewBox="0 0 37 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8.57434" cy="29.0881" r="7.5" stroke="white" stroke-width="2"/>
+                    <ellipse cx="8.4947" cy="29.1177" rx="1.97443" ry="2" fill="white"/>
+                    <circle cx="27.9122" cy="29.0881" r="7.5" stroke="white" stroke-width="2"/>
+                    <ellipse cx="27.8326" cy="29.1177" rx="1.97443" ry="2" fill="white"/>
+                    <path d="M10 1L5 6L10 11L5 16" stroke="white" stroke-width="2"/>
+                    <path d="M20 1L15 6L20 11L15 16" stroke="white" stroke-width="2"/>
+                    <path d="M30 1L25 6L30 11L25 16" stroke="white" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="q_revo_forth-list-item-title">{{ 'qRevo.section-forth.item2' | t }}</div>
+              </div>
+              <div class="q_revo_forth-list-item q_revo_item3" data-item="3">
+                <div class="q_revo_forth-list-item-svg">
+                  <svg width="40" height="37" viewBox="0 0 40 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5.59467" width="13.9662" height="15" rx="1" fill="#666666"/>
+                    <rect x="20.6352" width="13.9662" height="15" rx="1" fill="#666666"/>
+                    <rect width="29.0068" height="9" rx="1" transform="matrix(-1 0 0 1 34.6014 16)" fill="#EB0029"/>
+                    <rect x="5.59467" y="26" width="29.0068" height="5" rx="1" fill="#666666"/>
+                    <path d="M4.8985 32.2951C5.08622 32.1062 5.34152 32 5.60782 32H34.5882C34.8545 32 35.1098 32.1062 35.2975 32.2951L38.2788 35.2951C38.9057 35.926 38.4589 37 37.5695 37H2.62657C1.73718 37 1.29033 35.926 1.91725 35.2951L4.8985 32.2951Z" fill="#666666"/>
+                  </svg>
+                </div>
+                <div class="q_revo_forth-list-item-svg-active">
+
+                  <svg width="40" height="43" viewBox="0 0 40 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5" y="1" width="13" height="15" rx="1" stroke="white" stroke-width="2"/>
+                    <rect x="21" y="1" width="13" height="15" rx="1" stroke="white" stroke-width="2"/>
+                    <rect width="29.0068" height="9" rx="1" transform="matrix(-1 0 0 1 34.3784 18)" fill="white"/>
+                    <rect x="5.37164" y="29" width="29.0068" height="5" rx="1" stroke="white" stroke-width="2"/>
+                    <path d="M4.67548 37.2951C4.86319 37.1062 5.1185 37 5.3848 37H34.3652C34.6315 37 34.8868 37.1062 35.0745 37.2951L38.0558 40.2951C38.6827 40.926 38.2358 42 37.3464 42H2.40355C1.51415 42 1.06731 40.926 1.69423 40.2951L4.67548 37.2951Z" stroke="white" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="q_revo_forth-list-item-title">{{ 'qRevo.section-forth.item3' | t }}</div>
+              </div>
+              <div class="q_revo_forth-list-item q_revo_item4" data-item="4">
+                <div class="q_revo_forth-list-item-svg">
+                  <svg width="40" height="38" viewBox="0 0 40 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5.59467" width="13.9662" height="16" rx="1" fill="#666666"/>
+                    <rect x="20.6352" width="13.9662" height="16" rx="1" fill="#EB0029"/>
+                    <rect x="5.59467" y="17" width="29.0068" height="9" rx="1" fill="#666666"/>
+                    <rect x="5.59467" y="27" width="29.0068" height="5" rx="1" fill="#666666"/>
+                    <path d="M4.8985 33.2951C5.08622 33.1062 5.34152 33 5.60782 33H34.5882C34.8545 33 35.1098 33.1062 35.2975 33.2951L38.2788 36.2951C38.9057 36.926 38.4589 38 37.5695 38H2.62657C1.73718 38 1.29033 36.926 1.91725 36.2951L4.8985 33.2951Z" fill="#666666"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.2536 7.95998L27.7974 4L25.3411 7.95997C25.0817 8.36111 24.9325 8.831 24.9325 9.33333C24.9325 10.8061 26.2151 12 27.7974 12C29.3796 12 30.6622 10.8061 30.6622 9.33333C30.6622 8.831 30.513 8.36111 30.2536 7.95998Z" fill="white"/>
+                  </svg>
+                </div>
+                <div class="q_revo_forth-list-item-svg-active">
+                  <svg width="40" height="45" viewBox="0 0 40 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5" y="1" width="13" height="15" rx="1" stroke="white" stroke-width="2"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M22.1334 0C21.0288 0 20.1334 0.89543 20.1334 2V15C20.1334 16.1046 21.0288 17 22.1334 17H32.8667C33.9713 17 34.8667 16.1046 34.8667 15V2C34.8667 0.895431 33.9713 0 32.8667 0H22.1334ZM27.2468 4L30.0299 8.48698C30.3243 8.94182 30.4937 9.47471 30.4937 10.0444C30.4937 11.7136 29.04 13.0666 27.2468 13.0666C25.4537 13.0666 24 11.7136 24 10.0444C24 9.4751 24.1691 8.94254 24.4632 8.48791L27.2468 4Z" fill="white"/>
+                    <rect width="29.0068" height="9" rx="1" transform="matrix(-1 0 0 1 34.3784 19)" stroke="white" stroke-width="2"/>
+                    <rect x="5.37164" y="31" width="29.0068" height="5" rx="1" stroke="white" stroke-width="2"/>
+                    <path d="M4.67548 39.2951C4.86319 39.1062 5.1185 39 5.3848 39H34.3652C34.6315 39 34.8868 39.1062 35.0745 39.2951L38.0558 42.2951C38.6827 42.926 38.2358 44 37.3464 44H2.40355C1.51415 44 1.06731 42.926 1.69423 42.2951L4.67548 39.2951Z" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="q_revo_forth-list-item-title">{{ 'qRevo.section-forth.item4' | t }}</div>
+              </div>
+              <div class="q_revo_forth-list-item q_revo_item5" data-item="5">
+                <div class="q_revo_forth-list-item-svg">
+                  <svg width="39" height="38" viewBox="0 0 39 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.223022 33.4805C0.223022 26.3008 6.04332 20.4805 13.223 20.4805H25.8987C33.0784 20.4805 38.8987 26.3008 38.8987 33.4805V37.6623H0.223022V33.4805Z" fill="#666666"/>
+                    <line x1="13.0289" y1="20.4805" x2="13.0289" y2="31.1168" stroke="white"/>
+                    <line x1="26.2138" y1="20.4805" x2="26.2138" y2="31.1168" stroke="white"/>
+                    <line x1="0.223022" y1="31.4351" x2="13.4079" y2="31.4351" stroke="white"/>
+                    <line x1="25.7138" y1="31.4351" x2="38.8987" y2="31.4351" stroke="white"/>
+                    <path d="M12.5289 31.1167L19.0921 35.2076L26.5928 31.1167" stroke="white"/>
+                    <rect x="18.64" width="1.8417" height="6.85714" fill="#EB0029"/>
+                    <rect x="14.9567" y="6.54541" width="9.20849" height="3.42857" fill="#EB0029"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M26.0068 10.2856H13.1149V18.8571H26.0068V10.2856ZM16.7983 15.4283H14.9566V18.8569H16.7983V15.4283ZM18.64 15.4283H20.4817V18.8569H18.64V15.4283ZM24.1651 15.4283H22.3234V18.8569H24.1651V15.4283Z" fill="#EB0029"/>
+                  </svg>
+                </div>
+                <div class="q_revo_forth-list-item-svg-active">
+                  <svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 22.4805H25.6757C32.3031 22.4805 37.6757 27.8531 37.6757 34.4805V37.6623H1V34.4805C1 27.853 6.37258 22.4805 13 22.4805Z" stroke="white" stroke-width="2"/>
+                    <line x1="12.8059" y1="21.4805" x2="12.8059" y2="32.1168" stroke="white"/>
+                    <line x1="25.9908" y1="21.4805" x2="25.9908" y2="32.1168" stroke="white"/>
+                    <line y1="32.4351" x2="13.1849" y2="32.4351" stroke="white"/>
+                    <line x1="25.4908" y1="32.4351" x2="38.6757" y2="32.4351" stroke="white"/>
+                    <path d="M12.3059 32.1167L18.8691 36.2076L26.3698 32.1167" stroke="white"/>
+                    <rect x="18.8774" y="0.460425" width="0.920849" height="5.93629" stroke="white" stroke-width="0.920849"/>
+                    <rect x="15.5908" y="7.40255" width="7.49421" height="1.71429" stroke="white" stroke-width="1.71429"/>
+                    <mask id="path-9-inside-1_303_27" fill="white">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M25.7838 11.2856H12.8919V19.8571H25.7838V11.2856ZM16.5753 16.4283H14.7336V19.8569H16.5753V16.4283ZM18.417 16.4283H20.2587V19.8569H18.417V16.4283ZM23.9421 16.4283H22.1004V19.8569H23.9421V16.4283Z"/>
+                    </mask>
+                    <path d="M12.8919 11.2856V9.28564H10.8919V11.2856H12.8919ZM25.7838 11.2856H27.7838V9.28564H25.7838V11.2856ZM12.8919 19.8571H10.8919V21.8571H12.8919V19.8571ZM25.7838 19.8571V21.8571H27.7838V19.8571H25.7838ZM14.7336 16.4283V14.4283H12.7336V16.4283H14.7336ZM16.5753 16.4283H18.5753V14.4283H16.5753V16.4283ZM14.7336 19.8569H12.7336V21.8569H14.7336V19.8569ZM16.5753 19.8569V21.8569H18.5753V19.8569H16.5753ZM20.2587 16.4283H22.2587V14.4283H20.2587V16.4283ZM18.417 16.4283V14.4283H16.417V16.4283H18.417ZM20.2587 19.8569V21.8569H22.2587V19.8569H20.2587ZM18.417 19.8569H16.417V21.8569H18.417V19.8569ZM22.1004 16.4283V14.4283H20.1004V16.4283H22.1004ZM23.9421 16.4283H25.9421V14.4283H23.9421V16.4283ZM22.1004 19.8569H20.1004V21.8569H22.1004V19.8569ZM23.9421 19.8569V21.8569H25.9421V19.8569H23.9421ZM12.8919 13.2856H25.7838V9.28564H12.8919V13.2856ZM14.8919 19.8571V11.2856H10.8919V19.8571H14.8919ZM25.7838 17.8571H12.8919V21.8571H25.7838V17.8571ZM23.7838 11.2856V19.8571H27.7838V11.2856H23.7838ZM14.7336 18.4283H16.5753V14.4283H14.7336V18.4283ZM16.7336 19.8569V16.4283H12.7336V19.8569H16.7336ZM16.5753 17.8569H14.7336V21.8569H16.5753V17.8569ZM14.5753 16.4283V19.8569H18.5753V16.4283H14.5753ZM20.2587 14.4283H18.417V18.4283H20.2587V14.4283ZM22.2587 19.8569V16.4283H18.2587V19.8569H22.2587ZM18.417 21.8569H20.2587V17.8569H18.417V21.8569ZM16.417 16.4283V19.8569H20.417V16.4283H16.417ZM22.1004 18.4283H23.9421V14.4283H22.1004V18.4283ZM24.1004 19.8569V16.4283H20.1004V19.8569H24.1004ZM23.9421 17.8569H22.1004V21.8569H23.9421V17.8569ZM21.9421 16.4283V19.8569H25.9421V16.4283H21.9421Z" fill="white" mask="url(#path-9-inside-1_303_27)"/>
+                  </svg>
+
+                </div>
+                <div class="q_revo_forth-list-item-title">{{ 'qRevo.section-forth.item5' | t }}</div>
+              </div>
+            </div>
+            <div class="q_revo_forth-right">
+              <div class="q_revo_forth-right-item q_revo_content1">
+                <div class="q_revo_forth-right-item-banner">
+                  <img src="{{ 'q_revo_section4-banner1.png' | file_img_url: 'master' }}" alt="This is a image">
+                </div>
+                <div class="q_revo_forth-right-item-text">{{ 'qRevo.section-forth.content1_html' | t }}</div>
+              </div>
+              <div class="q_revo_forth-right-item q_revo_content2">
+                <div class="q_revo_forth-right-item-banner">
+                  <img src="{{ 'q_revo_section4-banner2.png' | file_img_url: 'master' }}" alt="This is a image">
+                </div>
+                <div class="q_revo_forth-right-item-text-r">{{ 'qRevo.section-forth.content2_html' | t }}</div>
+              </div>
+              <div class="q_revo_forth-right-item q_revo_content3">
+                <div class="q_revo_forth-right-item-banner">
+                  <img src="{{ 'q_revo_section4-banner3.png' | file_img_url: 'master' }}" alt="This is a image">
+                </div>
+                <div class="q_revo_forth-right-item-text-r">{{ 'qRevo.section-forth.content3_html' | t }}</div>
+              </div>
+              <div class="q_revo_forth-right-item q_revo_content4">
+                <div class="q_revo_forth-right-item-banner">
+                  <img src="{{ 'q_revo_section4-banner4.png' | file_img_url: 'master' }}" alt="This is a image">
+                </div>
+                <div class="q_revo_forth-right-item-text">{{ 'qRevo.section-forth.content4_html' | t }}</div>
+              </div>
+              <div class="q_revo_forth-right-item q_revo_content5">
+                <div class="q_revo_forth-right-item-banner">
+                  <img src="{{ 'q_revo_section4-banner5.png' | file_img_url: 'master' }}" alt="This is a image">
+                </div>
+                <div class="q_revo_forth-right-item-text">{{ 'qRevo.section-forth.content5_html' | t }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="q_revo_forth-mob-box q_revo_EQ-MOB">
+        <div class="q_revo_forth-mob-title q_revo_forth1">{{ 'qRevo.section-forth.title' | t }}</div>
+        <div class="q_revo_forth-mob-subtitle q_revo_forth2">{{ 'qRevo.section-forth.subtitle' | t }}</div>
+        <div class="q_revo_forth-mob-des q_revo_forth3">{{ 'qRevo.section-forth.des' | t }}</div>
+        <div class="q_revo_forth-mob-list">
+          <div class="q_revo_forth-mob-list-item">
+            <div class="q_revo_forth-mob-list-item-icon">
+              <svg width="44" height="43" viewBox="0 0 44 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="22.5347" cy="21.3902" r="21.3902" fill="#666666"/>
+                <circle cx="12.9092" cy="34.2243" r="8.5561" fill="#EB0029"/>
+                <circle cx="22.5348" cy="11.7648" r="5.34756" fill="white"/>
+                <circle cx="12.9092" cy="34.2245" r="2.13902" fill="white"/>
+                <circle cx="32.1603" cy="34.2243" r="8.5561" fill="#EB0029"/>
+                <circle cx="32.1603" cy="34.2245" r="2.13902" fill="white"/>
+                <line x1="0.0750122" y1="20.3901" x2="43.925" y2="20.3901" stroke="white" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="q_revo_forth-mob-list-item-title">{{ 'qRevo.section-forth.item1' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-subtitle">{{ 'qRevo.section-forth.content1_html' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-banner">
+              <img src="{{ 'q_revo_section4-mob-banner1.png' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+          <div class="q_revo_forth-mob-list-item">
+            <div class="q_revo_forth-mob-list-item-icon">
+              <svg width="37" height="36" viewBox="0 0 37 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="8.8919" cy="28" rx="8.59459" ry="8" fill="#666666"/>
+                <ellipse cx="8.89187" cy="28" rx="2.14865" ry="2" fill="white"/>
+                <ellipse cx="28.2297" cy="28" rx="8.59459" ry="8" fill="#666666"/>
+                <ellipse cx="28.2298" cy="28" rx="2.14865" ry="2" fill="white"/>
+                <path d="M11.0405 2L6.74323 6.66667L11.0405 11.3333L6.74323 16" stroke="#EB0029" stroke-width="3"/>
+                <path d="M20.7095 2L15.3378 6.66667L20.7095 11.3333L15.3378 16" stroke="#EB0029" stroke-width="3"/>
+                <path d="M29.304 2L25.0067 6.66667L29.304 11.3333L25.0067 16" stroke="#EB0029" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="q_revo_forth-mob-list-item-title">{{ 'qRevo.section-forth.item2' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-subtitle">{{ 'qRevo.section-forth.content2_html' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-banner">
+              <img src="{{ 'q_revo_section4-mob-banner2.png' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+          <div class="q_revo_forth-mob-list-item">
+            <div class="q_revo_forth-mob-list-item-icon">
+              <svg width="40" height="37" viewBox="0 0 40 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5.59467" width="13.9662" height="15" rx="1" fill="#666666"/>
+                <rect x="20.6352" width="13.9662" height="15" rx="1" fill="#666666"/>
+                <rect width="29.0068" height="9" rx="1" transform="matrix(-1 0 0 1 34.6014 16)" fill="#EB0029"/>
+                <rect x="5.59467" y="26" width="29.0068" height="5" rx="1" fill="#666666"/>
+                <path d="M4.8985 32.2951C5.08622 32.1062 5.34152 32 5.60782 32H34.5882C34.8545 32 35.1098 32.1062 35.2975 32.2951L38.2788 35.2951C38.9057 35.926 38.4589 37 37.5695 37H2.62657C1.73718 37 1.29033 35.926 1.91725 35.2951L4.8985 32.2951Z" fill="#666666"/>
+              </svg>
+            </div>
+            <div class="q_revo_forth-mob-list-item-title">{{ 'qRevo.section-forth.item3' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-subtitle">{{ 'qRevo.section-forth.content3_html' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-award">
+              <img src="{{ 'q_revo_section4-mob-award.png' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+            <div class="q_revo_forth-mob-list-item-banner">
+              <img src="{{ 'q_revo_section4-mob-banner3.png' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+          <div class="q_revo_forth-mob-list-item">
+            <div class="q_revo_forth-mob-list-item-icon">
+              <svg width="40" height="38" viewBox="0 0 40 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5.59467" width="13.9662" height="16" rx="1" fill="#666666"/>
+                <rect x="20.6352" width="13.9662" height="16" rx="1" fill="#EB0029"/>
+                <rect x="5.59467" y="17" width="29.0068" height="9" rx="1" fill="#666666"/>
+                <rect x="5.59467" y="27" width="29.0068" height="5" rx="1" fill="#666666"/>
+                <path d="M4.8985 33.2951C5.08622 33.1062 5.34152 33 5.60782 33H34.5882C34.8545 33 35.1098 33.1062 35.2975 33.2951L38.2788 36.2951C38.9057 36.926 38.4589 38 37.5695 38H2.62657C1.73718 38 1.29033 36.926 1.91725 36.2951L4.8985 33.2951Z" fill="#666666"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M30.2536 7.95998L27.7974 4L25.3411 7.95997C25.0817 8.36111 24.9325 8.831 24.9325 9.33333C24.9325 10.8061 26.2151 12 27.7974 12C29.3796 12 30.6622 10.8061 30.6622 9.33333C30.6622 8.831 30.513 8.36111 30.2536 7.95998Z" fill="white"/>
+              </svg>
+            </div>
+            <div class="q_revo_forth-mob-list-item-title">{{ 'qRevo.section-forth.item4' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-subtitle">{{ 'qRevo.section-forth.content4_html' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-banner">
+              <img src="{{ 'q_revo_section4-mob-banner4.png' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+          <div class="q_revo_forth-mob-list-item">
+            <div class="q_revo_forth-mob-list-item-icon">
+              <svg width="39" height="38" viewBox="0 0 39 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.223022 33.4805C0.223022 26.3008 6.04332 20.4805 13.223 20.4805H25.8987C33.0784 20.4805 38.8987 26.3008 38.8987 33.4805V37.6623H0.223022V33.4805Z" fill="#666666"/>
+                <line x1="13.0289" y1="20.4805" x2="13.0289" y2="31.1168" stroke="white"/>
+                <line x1="26.2138" y1="20.4805" x2="26.2138" y2="31.1168" stroke="white"/>
+                <line x1="0.223022" y1="31.4351" x2="13.4079" y2="31.4351" stroke="white"/>
+                <line x1="25.7138" y1="31.4351" x2="38.8987" y2="31.4351" stroke="white"/>
+                <path d="M12.5289 31.1167L19.0921 35.2076L26.5928 31.1167" stroke="white"/>
+                <rect x="18.64" width="1.8417" height="6.85714" fill="#EB0029"/>
+                <rect x="14.9567" y="6.54541" width="9.20849" height="3.42857" fill="#EB0029"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M26.0068 10.2856H13.1149V18.8571H26.0068V10.2856ZM16.7983 15.4283H14.9566V18.8569H16.7983V15.4283ZM18.64 15.4283H20.4817V18.8569H18.64V15.4283ZM24.1651 15.4283H22.3234V18.8569H24.1651V15.4283Z" fill="#EB0029"/>
+              </svg>
+            </div>
+            <div class="q_revo_forth-mob-list-item-title">{{ 'qRevo.section-forth.item5' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-subtitle">{{ 'qRevo.section-forth.content5_html' | t }}</div>
+            <div class="q_revo_forth-mob-list-item-banner">
+              <img src="{{ 'q_revo_section4-mob-banner5.png' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-forth end -->
+
+    <!-- section-fifth start -->
+    <section data-section="5" class="q_revo_section q_revo_section-fifth">
+      <div class="q_revo_stickybox">
+        <div class="q_revo_fifth-box">
+          <div class="q_revo_fifth-title-wrapper q_revo_item1">
+            <span class="q_revo_fifth-title">{{ 'qRevo.section-fifth.title' | t }}</span>
+          </div>
+          <div class="q_revo_fifth-subtitle q_revo_item4">
+            {{ 'qRevo.section-fifth.subtitle' | t }}
+            <div class="q_revo_fifth-robot q_revo_item2">
+              <img src="{{ 'q_revo_robot.gif' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-fifth end -->
+
+
+    <!-- section-sixth start -->
+    <section data-section="6" class="q_revo_section q_revo_section-sixth">
+      <div class="q_revo_stickybox q_revo_EQ-PC">
+        <div class="q_revo_sixth-box">
+          <div class="q_revo_sixth-ct">
+            <div class="q_revo_sixth-title q_revo_item1">{{ 'qRevo.section-sixth.title' | t }}</div>
+            <div class="q_revo_sixth-subtitle q_revo_item2">{{ 'qRevo.section-sixth.subtitle' | t }}</div>
+            <div class="q_revo_sixth-des q_revo_item3">{{ 'qRevo.section-sixth.des' | t }}</div>
+            <div class="q_revo_sixth-number q_revo_item4">
+              <span class="q_revo_sixth-number-num">{{ 'qRevo.section-sixth.num' | t }}</span>
+              <span class="q_revo_sixth-number-unit">{{ 'qRevo.section-sixth.unit_html' | t }}</span>
+            </div>
+            <div class="q_revo_sixth-tips q_revo_item5">{{ 'qRevo.section-sixth.tips_html' | t }}</div>
+          </div>
+          <div class="q_revo_sixth-banner q_revo_item2">
+            <img src="{{ 'q_revo_section6-banner.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+        </div>
+      </div>
+
+      <div class="q_revo_sixth-mob-box q_revo_EQ-MOB">
+        <div class="q_revo_sixth-mob-ct">
+          <div class="q_revo_sixth-mob-title q_revo_item1">{{ 'qRevo.section-sixth.title' | t }}</div>
+          <div class="q_revo_sixth-mob-subtitle q_revo_item2">{{ 'qRevo.section-sixth.subtitle' | t }}</div>
+          <div class="q_revo_sixth-mob-des q_revo_item3">{{ 'qRevo.section-sixth.des' | t }}</div>
+        </div>
+        <div class="q_revo_sixth-mob-banner-wrapper">
+          <div class="q_revo_sixth-mob-banner q_revo_item4">
+            <div class="q_revo_sixth-mob-banner-prm q_revo_item5">
+              <span>{{ 'qRevo.section-sixth.num' | t }}</span>
+              {{ 'qRevo.section-sixth.unit_html' | t }}
+            </div>
+            <div class="q_revo_sixth-mob-banner-tips q_revo_item5">{{ 'qRevo.section-sixth.tips_html' | t }}</div>
+            <!-- <div class="q_revo_sixth-mob-banner-img">
+              <img src="{{ 'q_revo_section6-banner.png' | file_img_url: 'master' }}" alt="This is a image">
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-sixth end -->
+
+
+    <!-- section-seventh start -->
+    <section data-section="7" class="q_revo_section q_revo_section-seventh">
+      <div class="q_revo_seventh-box">
+        <div class="q_revo_seventh-top q_revo_EQ-PC">
+          <div class="q_revo_seventh-text">
+            <div class="q_revo_seventh-text-title q_revo_item1">{{ 'qRevo.section-seventh.title' | t }}</div>
+            <div class="q_revo_seventh-text-subtitle q_revo_item2">{{ 'qRevo.section-seventh.subtitle' | t }}</div>
+            <div class="q_revo_seventh-text-des q_revo_item3">{{ 'qRevo.section-seventh.des' | t }}</div>
+          </div>
+          <div class="q_revo_seventh-tips q_revo_item4">
+            <div class="q_revo_seventh-tips-top">
+              <div class="q_revo_seventh-tips-num">{{ 'qRevo.section-seventh.num' | t }}</div>
+              <div class="q_revo_seventh-tips-unit">{{ 'qRevo.section-seventh.unit' | t }}</div>
+            </div>
+            <div class="q_revo_seventh-tips-des">{{ 'qRevo.section-seventh.tips_html' | t }}</div>
+          </div>
+        </div>
+        <div class="q_revo_seventh-mob-top q_revo_EQ-MOB">
+          <div class="q_revo_seventh-mob-top-title q_revo_item1">{{ 'qRevo.section-seventh.title' | t }}</div>
+          <div class="q_revo_seventh-mob-top-subtitle q_revo_item2">{{ 'qRevo.section-seventh.subtitle' | t }}</div>
+          <div class="q_revo_seventh-mob-top-fl">
+            <div class="q_revo_seventh-mob-top-des q_revo_item3">{{ 'qRevo.section-seventh.des' | t }}</div>
+            <div class="q_revo_seventh-mob-top-tips q_revo_item4">
+              <div class="q_revo_seventh-mob-top-tips-top">
+                <div class="q_revo_seventh-mob-top-tips-num">{{ 'qRevo.section-seventh.num' | t }}</div>
+                <div class="q_revo_seventh-mob-top-tips-unit">{{ 'qRevo.section-seventh.unit' | t }}</div>
+              </div>
+              <div class="q_revo_seventh-mob-top-tips-des">{{ 'qRevo.section-seventh.tips_html' | t }}</div>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="q_revo_seventh_vacuum q_revo_item4_5">
+            <div class="q_revo_seventh_vacuum-icon">
+            <svg  viewBox="0 0 44 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="icon" clip-path="url(#clip0_668_18)">
+                    <path id="Vector"
+                        d="M23.9281 20.0635C23.9281 13.8155 28.9461 8.76223 35.1506 8.76223C35.5708 8.76223 35.9663 8.78712 36.3618 8.83691V2.83777C36.3618 1.26953 35.1011 0 33.5438 0H2.81798C1.26067 0 0 1.26953 0 2.83777V3.33562H1.26067C1.65618 3.33562 1.95281 3.65923 1.95281 4.03262C1.95281 4.40601 1.63146 4.72961 1.26067 4.72961H0V7.39313H1.26067C1.65618 7.39313 1.95281 7.71674 1.95281 8.09013C1.95281 8.46352 1.63146 8.78712 1.26067 8.78712H0V11.4506H1.26067C1.65618 11.4506 1.95281 11.7742 1.95281 12.1476C1.95281 12.521 1.63146 12.8446 1.26067 12.8446H0V15.5082H1.26067C1.65618 15.5082 1.95281 15.8318 1.95281 16.2052C1.95281 16.5785 1.63146 16.9021 1.26067 16.9021H0V19.5657H1.26067C1.65618 19.5657 1.95281 19.8893 1.95281 20.2627C1.95281 20.6361 1.63146 20.9597 1.26067 20.9597H0V21.4575C0 23.0258 1.26067 24.2953 2.81798 24.2953H24.7685C24.2247 23.0258 23.9281 21.582 23.9281 20.0635Z"
+                        fill="url(#paint0_linear_668_18)" />
+                    <path id="Vector 118" d="M7 4H30" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                    <path id="Vector 119" d="M7 8H22" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                    <path id="Vector 120" d="M7 12H21" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                    <path id="Vector 121" d="M7 16H20" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                    <path id="Vector 122" d="M7 20H19" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                    <path id="Vector_2"
+                        d="M35.1505 28.975C40.0379 28.975 43.9999 24.9852 43.9999 20.0634C43.9999 15.1417 40.0379 11.1519 35.1505 11.1519C30.2631 11.1519 26.301 15.1417 26.301 20.0634C26.301 24.9852 30.2631 28.975 35.1505 28.975Z"
+                        fill="url(#paint1_linear_668_18)" />
+                    <g id="Group">
+                        <path id="Vector_3"
+                            d="M36.1006 21.2815L37.6826 21.8541C37.7567 21.879 37.7567 22.0283 37.6826 22.0532L36.1006 22.6258C35.0624 22.9991 34.2713 23.8953 33.95 25.0403L33.4556 26.8326C33.4309 26.9322 33.3073 26.9322 33.2826 26.8326L32.7882 25.0403C32.4669 23.8953 31.6511 22.9742 30.6376 22.6258L29.0556 22.0532C28.9815 22.0283 28.9815 21.879 29.0556 21.8541L30.6376 21.2815C31.6758 20.9082 32.4669 20.012 32.7882 18.867L33.2826 17.0747C33.3073 16.9751 33.4309 16.9751 33.4556 17.0747L33.95 18.867C34.2713 20.012 35.0871 20.933 36.1006 21.2815Z"
+                            fill="white" />
+                    </g>
+                    <g id="Group_2">
+                        <path id="Vector_4"
+                            d="M40.2785 16.5942L41.2338 16.9378C41.268 16.9722 41.268 17.0409 41.2338 17.0409L40.2785 17.3845C39.6643 17.5906 39.1525 18.1404 38.9819 18.862L38.6748 19.9271C38.6748 19.9959 38.5724 19.9959 38.5724 19.9271L38.2653 18.862C38.0606 18.1748 37.5829 17.625 36.9688 17.3845L36.0134 17.0409C35.9793 17.0065 35.9793 16.9378 36.0134 16.9378L36.9688 16.5942C37.5829 16.388 38.0947 15.8383 38.2653 15.1167L38.5724 14.0515C38.5724 13.9828 38.6748 13.9828 38.6748 14.0515L38.9819 15.1167C39.1525 15.8383 39.6643 16.388 40.2785 16.5942Z"
+                            fill="white" />
+                    </g>
+                </g>
+                <defs>
+                    <linearGradient id="paint0_linear_668_18" x1="18.1809" y1="0" x2="18.1809" y2="24.2953"
+                        gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#A6A6A6" />
+                        <stop offset="1" stop-color="#8C8C8C" />
+                    </linearGradient>
+                    <linearGradient id="paint1_linear_668_18" x1="35.1423" y1="10.8233" x2="35.1506" y2="28.975"
+                        gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FF8F27" />
+                        <stop offset="0.744792" stop-color="#E83800" />
+                    </linearGradient>
+                    <clipPath id="clip0_668_18">
+                        <rect width="44" height="29" fill="white" />
+                    </clipPath>
+                </defs>
+            </svg>
+
+            </div>
+            <div class="q_revo_seventh_vacuum_text">{{ 'qRevo.section-seventh.vacuum_text' | t }}</div>
+        </div>
+
+        <div class="q_revo_seventh-video q_revo_item5">
+          <video aria-label="This is a video" autoplay="true" muted="" loop="true" webkit-playsinline="true" playsinline="true">
+            <source src="{{ 'q_revo_section7-video.mp4' | file_url }}">
+          </video>
+        </div>
+      </div>
+    </section>
+    <!-- section-seventh end -->
+
+    <!-- section-eighth start -->
+    <section data-section="8" class="q_revo_section q_revo_section-eighth">
+      <div class="q_revo_eighth-wrapper">
+        <div class="q_revo_eighth-list q_revo_eighth-list1">
+          <div class="q_revo_eighth-list-banner q_revo_item1">
+            <img class="q_revo_EQ-PC" src="{{ 'q_revo_section5_banner1.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section5_mob_banner1.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+          <div class="q_revo_eighth-list-ct q_revo_item2">
+            <div class="q_revo_eighth-list-title">{{ 'qRevo.section-eighth.item1.title' | t }}</div>
+            <div class="q_revo_eighth-list-subtitle">{{ 'qRevo.section-eighth.item1.subtitle' | t }}</div>
+            <div class="q_revo_eighth-list-des">{{ 'qRevo.section-eighth.item1.des_html' | t }}</div>
+          </div>
+        </div>
+        <div class="q_revo_eighth-list">
+          <div class="q_revo_eighth-list-ct q_revo_item3">
+            <div class="q_revo_eighth-list-title">{{ 'qRevo.section-eighth.item2.title' | t }}</div>
+            <div class="q_revo_eighth-list-subtitle">{{ 'qRevo.section-eighth.item2.subtitle' | t }}</div>
+            <div class="q_revo_eighth-list-des">{{ 'qRevo.section-eighth.item2.des_html' | t }}</div>
+          </div>
+          <div class="q_revo_eighth-list-banner q_revo_item4">
+            <img class="q_revo_EQ-PC" src="{{ 'q_revo_section5_banner2.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section5_mob_banner2.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-eighth end -->
+
+    <!-- section-ninth start -->
+    <section data-section="9" class="q_revo_section q_revo_section-ninth">
+      <div class="q_revo_stickybox">
+        <div class="q_revo_ninth-box">
+          <div class="q_revo_ninth-title-wrapper q_revo_item1">
+            <span class="q_revo_ninth-title">{{ 'qRevo.section-ninth.title' | t }}</span>
+          </div>
+          <div class="q_revo_ninth-subtitle q_revo_item4">
+            {{ 'qRevo.section-ninth.subtitle' | t }}
+            <div class="q_revo_ninth-robot q_revo_item2">
+              <img src="{{ 'q_revo_robot.gif' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+          <div class="q_revo_ninth-tuv q_revo_item5 q_revo_EQ-PC">
+            <img src="{{ 'q_revo_tuv.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-ninth end -->
+
+    <!-- section-tenth start -->
+    <section data-section="10" class="q_revo_section q_revo_section-tenth">
+      <div class="q_revo_stickybox q_revo_EQ-PC">
+        <div class="q_revo_tenth-box">
+          <div class="q_revo_tenth-img-box">
+            <div class="q_revo_s10Canvas-wrapper">
+              <canvas id="s10Canvas"></canvas>
+            </div>
+          </div>
+          <div class="q_revo_tenth-start">
+            <div class="q_revo_tenth-start-title">{{ 'qRevo.section-tenth.item1.title' | t }}</div>
+            <div class="q_revo_tenth-start-subtitle">{{ 'qRevo.section-tenth.item1.subtitle' | t }}</div>
+            <div class="q_revo_tenth-start-des">{{ 'qRevo.section-tenth.item1.des_html' | t }}</div>
+            <div class="q_revo_tenth-start-banner">
+              <img src="{{ 'q_revo_section10-banner1.png' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+          <div class="q_revo_tenth-end">
+            <div class="q_revo_tenth-end-ct">
+              <div class="q_revo_tenth-end-title">{{ 'qRevo.section-tenth.item2.title' | t }}</div>
+              <div class="q_revo_tenth-end-subtitle">{{ 'qRevo.section-tenth.item2.subtitle' | t }}</div>
+              <div class="q_revo_tenth-end-des">{{ 'qRevo.section-tenth.item2.des_html' | t }}</div>
+              <div class="q_revo_tenth-end-banner">
+                {% case shop.locale %}
+                  {% when 'de' %}
+                  <img src="{{ 'q_revo_section10-banner2_de.png' | file_img_url: 'master' }}" alt="This is a image">
+                  {% when 'fr' %}
+                  <img src="{{ 'q_revo_section10-banner2_fr.png' | file_img_url: 'master' }}" alt="This is a image">
+                  {% when 'es' %}
+                  <img src="{{ 'q_revo_section10-banner2_es.png' | file_img_url: 'master' }}" alt="This is a image">
+                  {% when 'it' %}
+                  <img src="{{ 'q_revo_section10-banner2_it.png' | file_img_url: 'master' }}" alt="This is a image">
+                  {% when 'ko' %}
+                  <img src="{{ 'q_revo_section10-banner2_ko.png' | file_img_url: 'master' }}" alt="This is a image">
+                  {% when 'zh-TW' %}
+                  <img src="{{ 'q_revo_section10-banner2_tw.png' | file_img_url: 'master' }}" alt="This is a image">
+                  {% when 'ro' %}
+                  <img src="{{ 'q_revo_section10-banner2_ro.png' | file_img_url: 'master' }}" alt="This is a image">
+                  {% else %}
+                  <img src="{{ 'q_revo_section10-banner2.png' | file_img_url: 'master' }}" alt="This is a image">
+                {% endcase %}
+              </div>
+            </div>
+            <div class="q_revo_tenth-end-tips">
+              <!-- <img src="{{ 'q_revo_section10-tips.png' | file_img_url: 'master' }}" alt="This is a image">
+              <span class="q_revo_tenth-end-tips-text">No-Go Zones</span> -->
+              {% case shop.locale %}
+                {% when 'de' %}
+                <img src="{{ 'q_revo_section10-bg_de.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'fr' %}
+                <img src="{{ 'q_revo_section10-bg_fr.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'es' %}
+                <img src="{{ 'q_revo_section10-bg_es.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'it' %}
+                <img src="{{ 'q_revo_section10-bg_it.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'ko' %}
+                <img src="{{ 'q_revo_section10-bg_ko.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'ro' %}
+                <img src="{{ 'q_revo_section10-bg_ro.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'zh-TW' %}
+                <img src="{{ 'q_revo_section10-bg_tw.jpg' | file_img_url: 'master' }}" alt="This is a image">
+                {% else %}
+                <img src="{{ 'q_revo_section10-bg.jpg' | file_img_url: 'master' }}" alt="This is a image">
+              {% endcase %}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="q_revo_tenth-mob-box q_revo_EQ-MOB">
+        <div class="q_revo_tenth-list">
+          <div class="q_revo_tenth-list-title">{{ 'qRevo.section-tenth.item1.title' | t }}</div>
+          <div class="q_revo_tenth-list-subtitle">{{ 'qRevo.section-tenth.item1.subtitle' | t }}</div>
+          <div class="q_revo_tenth-list-des">{{ 'qRevo.section-tenth.item1.des_html' | t }}</div>
+          <div class="q_revo_tenth-list-tuv">
+            <img src="{{ 'q_revo_tuv_mob.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+          <div class="q_revo_tenth-list-banner">
+            <img src="{{ 'q_revo_section10-banner1-mob.png' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+        </div>
+        <div class="q_revo_tenth-list">
+          <div class="q_revo_tenth-list-title">{{ 'qRevo.section-tenth.item2.title' | t }}</div>
+          <div class="q_revo_tenth-list-subtitle">{{ 'qRevo.section-tenth.item2.subtitle' | t }}</div>
+          <div class="q_revo_tenth-list-des">{{ 'qRevo.section-tenth.item2.des_html' | t }}</div>
+          <div class="q_revo_tenth-list-banner-2">
+            {% case shop.locale %}
+              {% when 'de' %}
+              <img src="{{ 'q_revo_section10-banner2-mob_de.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'fr' %}
+              <img src="{{ 'q_revo_section10-banner2-mob_fr.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'es' %}
+              <img src="{{ 'q_revo_section10-banner2-mob_es.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'it' %}
+              <img src="{{ 'q_revo_section10-banner2-mob_it.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'ko' %}
+              <img src="{{ 'q_revo_section10-banner2-mob_ko.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'zh-TW' %}
+              <img src="{{ 'q_revo_section10-banner2-mob_tw.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'ro' %}
+              <img src="{{ 'q_revo_section10-banner2-mob_ro.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% else %}
+              <img src="{{ 'q_revo_section10-banner2-mob.png' | file_img_url: 'master' }}" alt="This is a image">
+            {% endcase %}
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-tenth end -->
+
+
+    <!-- section-eleventh start -->
+    <section data-section="11" class="q_revo_section q_revo_section-eleventh">
+      <div class="q_revo_eleventh-box">
+        <div class="q_revo_eleventh-text">
+          <div class="q_revo_eleventh-title q_revo_item1">{{ 'qRevo.section-eleventh.title' | t }}</div>
+          <div class="q_revo_eleventh-subtitle q_revo_item2">{{ 'qRevo.section-eleventh.subtitle' | t }}</div>
+          <div class="q_revo_eleventh-des q_revo_item3">{{ 'qRevo.section-eleventh.des' | t }}</div>
+        </div>
+        <div class="q_revo_eleventh-list q_revo_EQ-PC">
+          <div class="q_revo_eleventh-list-item q_revo_item4">
+            <p class="q_revo_eleventh-list-item-title">{{ 'qRevo.section-eleventh.item1.title' | t }} <span>{{ 'qRevo.section-eleventh.item1.title1' | t }} </span> </p>
+            <p class="q_revo_eleventh-list-item-subtitle">{{ 'qRevo.section-eleventh.item1.subtitle_html' | t }} </p>
+          </div>
+          <div class="q_revo_eleventh-list-item q_revo_item5">
+            <p class="q_revo_eleventh-list-item-title">{{ 'qRevo.section-eleventh.item2.title' | t }} </p>
+            <p class="q_revo_eleventh-list-item-subtitle">{{ 'qRevo.section-eleventh.item2.subtitle_html' | t }} </p>
+          </div>
+          <div class="q_revo_eleventh-list-item q_revo_item6">
+            <p class="q_revo_eleventh-list-item-title">{{ 'qRevo.section-eleventh.item3.title' | t }} </p>
+            <p class="q_revo_eleventh-list-item-subtitle">{{ 'qRevo.section-eleventh.item3.subtitle_html' | t }} </p>
+          </div>
+        </div>
+        <div class="q_revo_eleventh-banner q_revo_EQ-PC q_revo_item7">
+          <img src="{{ 'q_revo_section11-banner.jpg' | file_img_url: 'master' }}" alt="This is a image">
+        </div>
+        <div class="q_revo_eleventh-mob-ct q_revo_EQ-MOB">
+          <div class="q_revo_eleventh-mob-list q_revo_item8">
+            <div class="q_revo_eleventh-mob-list-item q_revo_item9">
+              <p class="q_revo_eleventh-mob-list-item-title">{{ 'qRevo.section-eleventh.item1.title' | t }} <span>{{ 'qRevo.section-eleventh.item1.title1' | t }}</span> </p>
+              <p class="q_revo_eleventh-mob-list-item-subtitle">{{ 'qRevo.section-eleventh.item1.subtitle_html' | t }}</p>
+            </div>
+            <div class="q_revo_eleventh-mob-list-item q_revo_item10">
+              <p class="q_revo_eleventh-mob-list-item-title">{{ 'qRevo.section-eleventh.item2.title' | t }}</p>
+              <p class="q_revo_eleventh-mob-list-item-subtitle">{{ 'qRevo.section-eleventh.item2.subtitle_html' | t }}</p>
+            </div>
+            <div class="q_revo_eleventh-mob-list-item q_revo_item11">
+              <p class="q_revo_eleventh-mob-list-item-title">{{ 'qRevo.section-eleventh.item3.title' | t }}</p>
+              <p class="q_revo_eleventh-mob-list-item-subtitle">{{ 'qRevo.section-eleventh.item3.subtitle_html' | t }}</p>
+            </div>
+          </div>
+          <div class="q_revo_eleventh-mob-banner">
+            <img src="{{ 'q_revo_section11-mob-banner.jpg' | file_img_url: 'master' }}" alt="This is a image">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-eleventh end -->
+
+    <!-- section-twelfth start -->
+    <section data-section="12" class="q_revo_section q_revo_section-twelfth">
+      <div class="q_revo_twelfth-box">
+        <div class="q_revo_twelfth-ct">
+          <div class="q_revo_twelfth-title q_revo_item1">{{ 'qRevo.section-twelfth.title' | t }}</div>
+          <div class="q_revo_twelfth-subtitle q_revo_item2">{{ 'qRevo.section-twelfth.subtitle' | t }}</div>
+          <div class="q_revo_twelfth-des q_revo_item3">{{ 'qRevo.section-twelfth.des' | t }}</div>
+          <div class="q_revo_twelfth-phone q_revo_EQ-PC q_revo_item4">
+            {% case shop.locale %}
+              {% when 'de' %}
+              <img src="{{ 'q_revo_section12-phone_de.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'fr' %}
+              <img src="{{ 'q_revo_section12-phone_fr.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'es' %}
+              <img src="{{ 'q_revo_section12-phone_es.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'it' %}
+              <img src="{{ 'q_revo_section12-phone_it.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'ko' %}
+              <img src="{{ 'q_revo_section12-phone_ko.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'zh-TW' %}
+              <img src="{{ 'q_revo_section12-phone_tw.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'ro' %}
+              <img src="{{ 'q_revo_section12-phone_ro.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% else %}
+              <img src="{{ 'q_revo_section12-phone.png' | file_img_url: 'master' }}" alt="This is a image">
+            {% endcase %}
+          </div>
+        </div>
+        <div class="q_revo_twelfth-banner q_revo_EQ-PC q_revo_item5">
+          <img src="{{ 'q_revo_section12-banner.jpg' | file_img_url: 'master' }}" alt="This is a image">
+        </div>
+        <div class="q_revo_twelfth-mob-img-box q_revo_EQ-MOB" >
+          <div class="q_revo_twelfth-mob-img">
+            <div class="q_revo_twelfth-mob-img-phone q_revo_item4">
+              {% case shop.locale %}
+                {% when 'de' %}
+                <img src="{{ 'q_revo_section12-phone-mob_de.png' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'fr' %}
+                <img src="{{ 'q_revo_section12-phone-mob_fr.png' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'es' %}
+                <img src="{{ 'q_revo_section12-phone-mob_es.png' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'it' %}
+                <img src="{{ 'q_revo_section12-phone-mob_it.png' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'ko' %}
+                <img src="{{ 'q_revo_section12-phone-mob_ko.png' | file_img_url: 'master' }}" alt="This is a image">
+                {% when 'zh-TW' %}
+                <img src="{{ 'q_revo_section12-phone-mob_tw.png' | file_img_url: 'master' }}" alt="This is a image">
+                {% else %}
+                <img src="{{ 'q_revo_section12-phone-mob.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% endcase %}
+            </div>
+            <div class="q_revo_twelfth-mob-img-banner q_revo_item5">
+              <img src="{{ 'q_revo_section12-banner-mob.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-twelfth end -->
+
+    <!-- section-thirteenth start -->
+    <section data-section="13" class="q_revo_section q_revo_section-thirteenth">
+      <div class="q_revo_thirteenth-box">
+        <div class="q_revo_thirteenth-banner q_revo_item1">
+          <img class="q_revo_EQ-PC" src="{{ 'q_revo_section13-banner.jpg' | file_img_url: 'master' }}" alt="This is a image">
+          {% case shop.locale %}
+            {% when 'de' %}
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section13-mob-banner_de.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            {% when 'fr' %}
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section13-mob-banner_fr.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            {% when 'es' %}
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section13-mob-banner_es.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            {% when 'it' %}
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section13-mob-banner_it.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            {% when 'ko' %}
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section13-mob-banner_ko.png' | file_img_url: 'master' }}" alt="This is a image">
+            {% when 'zh-TW' %}
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section13-mob-banner_tw.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            {% else %}
+            <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section13-mob-banner.jpg' | file_img_url: 'master' }}" alt="This is a image">
+          {% endcase %}
+          <div class="q_revo_thirteenth-banner-talk">
+            {% case shop.locale %}
+              {% when 'de' %}
+              <img src="{{ 'q_revo_section13-talk_de.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'fr' %}
+              <img src="{{ 'q_revo_section13-talk_fr.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'es' %}
+              <img src="{{ 'q_revo_section13-talk_es.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'it' %}
+              <img src="{{ 'q_revo_section13-talk_it.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'ko' %}
+              <img src="{{ 'q_revo_section13-talk_ko.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% when 'zh-TW' %}
+              <img src="{{ 'q_revo_section13-talk_tw.png' | file_img_url: 'master' }}" alt="This is a image">
+              {% else %}
+              <img src="{{ 'q_revo_section13-talk.png' | file_img_url: 'master' }}" alt="This is a image">
+            {% endcase %}
+          </div>
+        </div>
+        <div class="q_revo_thirteenth-ct">
+          <div class="q_revo_thirteenth-title q_revo_item2">{{ 'qRevo.section-thirteenth.title' | t }}</div>
+          <div class="q_revo_thirteenth-subtitle q_revo_item3">{{ 'qRevo.section-thirteenth.subtitle' | t }}</div>
+          <div class="q_revo_thirteenth-des q_revo_item4">{{ 'qRevo.section-thirteenth.des' | t }}</div>
+        </div>
+      </div>
+    </section>
+    <!-- section-thirteenth end -->
+
+
+    <!-- section-fourteenth start -->
+    <section data-section="14" class="q_revo_section q_revo_section-fourteenth">
+      <div class="q_revo_stickybox">
+        <div class="q_revo_fourteenth-box">
+          <div class="q_revo_fourteenth-banner">
+            <div class="q_revo_fourteenth-banner-morning">
+              <img class="q_revo_EQ-PC" src="{{ 'q_revo_section14-morning.jpg' | file_img_url: 'master' }}" alt="This is a image">
+              <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section14-morning-mob.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+            <div class="q_revo_fourteenth-banner-night">
+              <img class="q_revo_EQ-PC" src="{{ 'q_revo_section14-night.jpg' | file_img_url: 'master' }}" alt="This is a image">
+              <img class="q_revo_EQ-MOB" src="{{ 'q_revo_section14-night-mob.jpg' | file_img_url: 'master' }}" alt="This is a image">
+            </div>
+          </div>
+          <div class="q_revo_fourteenth-ct">
+            <div class="q_revo_fourteenth-top">
+              <div class="q_revo_fourteenth-top-lightning">
+                <canvas id="section-fourteenth-canvas" width="91" height="91"></canvas>
+                <img src="{{ 'q_revo_lightning.png' | file_img_url: 'master' }}" alt="lightning">
+              </div>
+              <div class="q_revo_fourteenth-top-number">{{ 'qRevo.section-fourteenth.num' | t }}</div>
+            </div>
+            <div class="q_revo_fourteenth-title">{{ 'qRevo.section-fourteenth.title' | t }}</div>
+            <div class="q_revo_fourteenth-change q_revo_item2">
+              <p class="q_revo_fourteenth-change-text">{{ 'qRevo.section-fourteenth.morning' | t }}</p>
+              <div class="q_revo_fourteenth-change-switch">
+                <div class="q_revo_fourteenth-change-switch-circle"></div>
+              </div>
+              <p class="q_revo_fourteenth-change-text">{{ 'qRevo.section-fourteenth.night' | t }}</p>
+            </div>
+            <div class="q_revo_fourteenth-des">{{ 'qRevo.section-fourteenth.des_html' | t }}</div>
+            <div class="q_revo_fourteenth-bottom">
+              <div class="q_revo_fourteenth-bottom-charging">
+                <img src="{{ 'q_revo_charging.png' | file_img_url: 'master' }}" alt="This is a image">
+              </div>
+              <div class="q_revo_fourteenth-bottom-text">{{ 'qRevo.section-fourteenth.tips' | t }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- section-fourteenth end -->
+
+    <!-- 相册 start -->
+    <section data-section="15" class="q_revo_section q_revo_section-fifteenth">
+      <div class="q_revo_stickybox">
+        <div class="q_revo_title q_revo_p-subtitle">{{ 'qRevo.section-fifteenth.title' | t }}</div>
+        <div class="q_revo_movebox">
+          <div class="q_revo_rolling-box q_revo_roll1">
+            <div class="q_revo_rolling-box-wrapper swiper" id="qswiper20">
+              <ul class="q_revo_cont swiper-wrapper">
+                <li class="q_revo_item-box swiper-slide" data-id="1">
+                  <picture aria-label="This is a image">
+                    <source
+                      srcset="{{ 'q_revo_pic_1.jpg' | file_img_url: 'master' }}, {{ 'q_revo_pic_1.jpg' | file_img_url: 'master' }} 2x"
+                      media="(min-width:0px)" loading="lazy">
+                    <img src="{{ 'q_revo_pic_1.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="2">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_2.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="3">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_3.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="4">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_4.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="5">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_5.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="6">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_6.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="q_revo_rolling-box q_revo_roll2">
+            <div class="q_revo_rolling-box-wrapper swiper" id="qswiper20-1">
+              <ul class="q_revo_cont q_revo_ swiper-wrapper">
+                <li class="q_revo_item-box swiper-slide" data-id="7">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_7.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="8">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_8.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="9">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_9.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="10">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_10.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="11">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_11.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+                <li class="q_revo_item-box swiper-slide" data-id="12">
+                  <picture aria-label="This is a image">
+                    <img src="{{ 'q_revo_pic_12.jpg' | file_img_url: 'master' }}" loading="lazy" alt="This is a image">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="q_revo_pictureDisplay">
+          <div class="q_revo_albumContent">
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+    <!-- 相册 end -->
+
+    <!-- footer menu start -->
+    <section data-section="16" class="q_revo_section q_revo_section-sixteenth">
+      <div class="q_revo_sixteenth-menu">
+        <div class="q_revo_sixteenth-menu-item-wrapper">
+          <div class="q_revo_sixteenth-menu-item">
+            <div class="q_revo_sixteenth-menu-item-img">
+              <svg class="q_revo_svg1" width="116" height="116" viewBox="0 0 116 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M63.4578 29.5693C66.2245 30.4013 68.8675 31.9405 71.056 34.1454C73.1208 36.2254 74.6074 38.7214 75.4745 41.3837" stroke="#DB2D30" stroke-width="4" stroke-miterlimit="10"/>
+                <path d="M66.8851 21C70.8495 22.2064 74.6072 24.4111 77.7457 27.5728C80.719 30.568 82.825 34.1039 84.0638 37.8896" stroke="#DB2D30" stroke-width="4" stroke-miterlimit="10"/>
+                <path d="M61.733 40.6768H33.4681C32.105 40.6768 31 41.7817 31 43.1448V92.0806C31 93.4437 32.105 94.5486 33.4681 94.5486H61.733C63.0961 94.5486 64.2011 93.4437 64.2011 92.0806V43.1448C64.2011 41.7817 63.0961 40.6768 61.733 40.6768Z" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M47.601 89.1822C49.8816 89.1822 51.7304 87.3198 51.7304 85.0223C51.7304 82.7247 49.8816 80.8623 47.601 80.8623C45.3203 80.8623 43.4715 82.7247 43.4715 85.0223C43.4715 87.3198 45.3203 89.1822 47.601 89.1822Z" fill="black"/>
+                <path d="M31 76.3701H64.2011" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+              </svg>
+            </div>
+            <p>{{ 'qRevo.section-sixteenth.item1_html' | t }}</p>
+          </div>
+        </div>
+        <div class="q_revo_sixteenth-menu-item-wrapper">
+          <div class="q_revo_sixteenth-menu-item">
+            <div class="q_revo_sixteenth-menu-item-img">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M46.5 73C61.1355 73 73 61.1355 73 46.5C73 31.8645 61.1355 20 46.5 20C31.8645 20 20 31.8645 20 46.5C20 61.1355 31.8645 73 46.5 73Z" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M46.4999 52.5819C49.8589 52.5819 52.5819 49.8589 52.5819 46.4999C52.5819 43.141 49.8589 40.418 46.4999 40.418C43.141 40.418 40.418 43.141 40.418 46.4999C40.418 49.8589 43.141 52.5819 46.4999 52.5819Z" stroke="black" stroke-miterlimit="10"/>
+                <path d="M58.9899 32.5996C58.9899 32.5996 55.5145 33.2512 52.908 36.4008C50.5186 39.3332 50.6272 41.9398 50.6272 41.9398" stroke="#E60012" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M45.9572 27.8203C45.9572 27.8203 43.8936 30.6441 44.2195 34.7711C44.5453 38.5724 46.3916 40.4187 46.3916 40.4187" stroke="#E60012" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M32.707 33.9014C32.707 33.9014 33.3587 37.3768 36.5083 39.9833C39.4406 42.4813 42.0472 42.2641 42.0472 42.2641" stroke="#E60012" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M27.8198 46.7182C27.8198 46.7182 30.6436 48.7817 34.7706 48.5645C38.5719 48.3473 40.4182 46.501 40.4182 46.501" stroke="#E60012" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M34.0105 60.1849C34.0105 60.1849 37.4859 59.5333 40.0925 56.3837C42.4818 53.4513 42.3732 50.8447 42.3732 50.8447" stroke="#E60012" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M47.0433 65.072C47.0433 65.072 49.1068 62.2482 48.781 58.1212C48.4552 54.3199 46.6089 52.4736 46.6089 52.4736" stroke="#E60012" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M60.2933 58.9905C60.2933 58.9905 59.6416 55.5151 56.4921 52.9086C53.5597 50.4106 50.9531 50.6278 50.9531 50.6278" stroke="#E60012" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M65.0717 46.1748C65.0717 46.1748 62.248 44.1113 58.1209 44.3285C54.3197 44.5457 52.4734 46.392 52.4734 46.392" stroke="#E60012" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M46.4999 52.5819C49.8589 52.5819 52.5819 49.8589 52.5819 46.4999C52.5819 43.141 49.8589 40.418 46.4999 40.418C43.141 40.418 40.418 43.141 40.418 46.4999C40.418 49.8589 43.141 52.5819 46.4999 52.5819Z" stroke="#E60012" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M46.5002 65.181C56.817 65.181 65.1805 56.8175 65.1805 46.5006C65.1805 36.1838 56.817 27.8203 46.5002 27.8203C36.1833 27.8203 27.8198 36.1838 27.8198 46.5006C27.8198 56.8175 36.1833 65.181 46.5002 65.181Z" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+              </svg>
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M60.8312 33.2559L29.9238 55.8952L33.4927 60.7675L64.4001 38.1281L60.8312 33.2559Z" fill="#E60012"/>
+                <path d="M62.4347 25L21.1587 55.1216L31.4468 69.2195L72.7228 39.0979L62.4347 25Z" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M26.521 51.2428C32.4866 46.9075 44.1585 59.9874 52.0879 54.207" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M43.2322 39.0524C49.1978 34.7172 60.8697 47.7971 68.7991 42.0167" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M21 66.0652L25.6687 62.6562" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M67.5762 32.0857L72.2449 28.6768" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M67.354 26.8623L72.4674 33.9025" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M21.4077 60.3955L26.5582 67.3986" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+              </svg>
+            </div>
+            <p>{{ 'qRevo.section-sixteenth.item2_html' | t }}</p>
+          </div>
+        </div>
+        <div class="q_revo_sixteenth-menu-item-wrapper">
+          <div class="q_revo_sixteenth-menu-item">
+            <div class="q_revo_sixteenth-menu-item-img">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M59.1508 68.5291C69.6164 58.0606 69.6164 41.1101 59.1508 30.6416L40.2275 49.5701L59.1508 68.5291Z" fill="url(#paint0_linear_127_79)"/>
+                <path d="M40.8056 56.4168C44.1661 56.4168 46.8903 53.6919 46.8903 50.3305C46.8903 46.9691 44.1661 44.2441 40.8056 44.2441C37.4451 44.2441 34.7209 46.9691 34.7209 50.3305C34.7209 53.6919 37.4451 56.4168 40.8056 56.4168Z" fill="#DB2D30"/>
+                <path d="M46.6772 61.0424C44.7605 62.138 42.5701 62.7466 40.2275 62.7466C32.9867 62.7466 27.0846 56.8428 27.0846 49.6001C27.0846 42.3573 32.9867 36.4536 40.2275 36.4536C42.5701 36.4536 44.7605 37.0622 46.6772 38.1578L49.1719 35.6319C46.5859 33.9582 43.5132 32.9844 40.197 32.9844C31.0396 32.9844 23.5859 40.4401 23.5859 49.6001C23.5859 58.76 31.0396 66.2158 40.197 66.2158C43.5132 66.2158 46.5859 65.242 49.1719 63.5682L46.6772 61.0424Z" fill="#040000"/>
+                <path d="M55.2567 69.6238C51.0583 72.7887 45.8559 74.6451 40.2276 74.6451C26.4154 74.6451 15.1588 63.4158 15.1588 49.5694C15.1588 35.7534 26.385 24.4936 40.2276 24.4936C45.8559 24.4936 51.0583 26.3804 55.2567 29.5149L57.721 27.0499C52.8836 23.2764 46.8294 21.0244 40.2276 21.0244C24.4987 21.0244 11.7209 33.8057 11.7209 49.5389C11.7209 65.2721 24.4987 78.0534 40.2276 78.0534C46.8294 78.0534 52.8836 75.8015 57.721 72.028L55.2567 69.6238Z" fill="#040000"/>
+                <defs>
+                <linearGradient id="paint0_linear_127_79" x1="40.2154" y1="49.5762" x2="66.9998" y2="49.5762" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DB2D30"/>
+                <stop offset="1" stop-color="#DB2C30" stop-opacity="0"/>
+                </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p>{{ 'qRevo.section-sixteenth.item3_html' | t }}</p>
+          </div>
+        </div>
+        <div class="q_revo_sixteenth-menu-item-wrapper">
+          <div class="q_revo_sixteenth-menu-item">
+            <div class="q_revo_sixteenth-menu-item-img">
+              <svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M43.8076 66.1455H18.1682V69.7051H43.8076V66.1455Z" fill="#040000"/>
+                <path d="M39.4782 55.332H27.1603C25.9655 55.3543 24.7782 55.1388 23.6679 54.698C22.5575 54.2573 21.5464 53.6001 20.6935 52.7649C19.8406 51.9299 19.1631 50.9335 18.7007 49.8341C18.2382 48.7347 18 47.5545 18 46.3622C18 45.1699 18.2382 43.9897 18.7007 42.8903C19.1631 41.791 19.8406 40.7946 20.6935 39.9595C21.5464 39.1244 22.5575 38.4672 23.6679 38.0264C24.7782 37.5857 25.9655 37.3701 27.1603 37.3924H56.8867C57.599 37.3924 58.3044 37.2525 58.9625 36.9805C59.6206 36.7086 60.2185 36.31 60.7222 35.8074C61.2259 35.3049 61.6255 34.7083 61.8981 34.0517C62.1706 33.3951 62.3109 32.6914 62.3109 31.9808C62.3109 31.2701 62.1706 30.5664 61.8981 29.9098C61.6255 29.2533 61.2259 28.6566 60.7222 28.1542C60.2185 27.6516 59.6206 27.2529 58.9625 26.9811C58.3044 26.7091 57.599 26.5691 56.8867 26.5691H18.1682V23H56.8867C59.2716 23 61.5588 23.9452 63.2451 25.6277C64.9314 27.3101 65.8788 29.592 65.8788 31.9714C65.8788 34.3507 64.9314 36.6326 63.2451 38.3151C61.5588 39.9975 59.2716 40.9427 56.8867 40.9427H27.1603C25.7217 40.9427 24.3421 41.5128 23.3248 42.5278C22.3076 43.5426 21.7362 44.9191 21.7362 46.3544C21.7362 47.7897 22.3076 49.1662 23.3248 50.181C24.3421 51.1959 25.7217 51.7661 27.1603 51.7661H39.4782V55.332Z" fill="#040000"/>
+                <path d="M58.0193 69.9795C54.9061 69.9741 51.9013 68.8383 49.5662 66.784C47.2311 64.7299 45.7254 61.898 45.3301 58.817L42.8508 56.3435L50.0874 49.105C50.1295 49.0628 50.1843 49.0357 50.2434 49.0277C50.3026 49.0199 50.3626 49.0318 50.4143 49.0615C50.466 49.0912 50.5063 49.1371 50.5291 49.1921C50.5519 49.2471 50.5559 49.308 50.5405 49.3655L49.0869 54.8022C48.6223 56.5301 48.6714 58.3557 49.2283 60.0562C49.7852 61.7567 50.8259 63.259 52.2235 64.3798C53.6211 65.5007 55.3153 66.1918 57.0996 66.369C58.884 66.5462 60.6814 66.2017 62.273 65.3776L63.9154 68.5387C62.0939 69.4828 60.0719 69.9769 58.0193 69.9795Z" fill="#DB2D30"/>
+                <path d="M67.5024 63.9521C67.4619 63.9913 67.41 64.0169 67.3543 64.0253C67.2984 64.0336 67.2413 64.0244 67.191 63.9988C67.1407 63.9731 67.0997 63.9325 67.0738 63.8825C67.0477 63.8325 67.0381 63.7755 67.0462 63.7198L67.7447 59.165C67.9991 57.5133 67.799 55.8235 67.1655 54.2763C66.532 52.7293 65.4891 51.3829 64.1482 50.3813C62.8072 49.3797 61.2186 48.7604 59.5524 48.5898C57.886 48.4191 56.2044 48.7033 54.6875 49.4121L53.171 46.1915C54.9298 45.367 56.8536 44.953 58.7967 44.9808C60.7398 45.0085 62.6509 45.4773 64.3854 46.3516C66.1198 47.2259 67.6319 48.4827 68.8071 50.0268C69.9822 51.5708 70.7896 53.3616 71.1679 55.2633L71.4321 54.9965L73.9492 57.5077L67.5024 63.9521Z" fill="#DB2D30"/>
+              </svg>
+            </div>
+            <p>{{ 'qRevo.section-sixteenth.item4_html' | t }}</p>
+          </div>
+        </div>
+
+        <div class="q_revo_sixteenth-menu-item-wrapper">
+          <div class="q_revo_sixteenth-menu-item">
+            <div class="q_revo_sixteenth-menu-item-img">
+              <svg width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 44H12V67H25V44Z" stroke="black" stroke-width="3" stroke-miterlimit="10"/>
+                <path d="M45 79L25 67.2228V43.707L45 31V79Z" stroke="black" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M56.2049 43C59.8597 45.9919 62.2166 50.5477 62.2166 55.6135C62.2166 60.8152 59.7914 65.405 56 68.3969" stroke="#DB2D30" stroke-width="4" stroke-miterlimit="10"/>
+                </svg>
+            </div>
+            <p>{{ 'qRevo.section-sixteenth.item5_html' | t }}</p>
+          </div>
+        </div>
+
+        <div class="q_revo_sixteenth-menu-item-wrapper">
+          <div class="q_revo_sixteenth-menu-item">
+            <div class="q_revo_sixteenth-menu-item-img">
+              <svg width="80" height="86" viewBox="0 0 80 86" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <rect width="80" height="86" fill="url(#pattern0)"/>
+                <defs>
+                <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
+                <use xlink:href="#image0_127_89" transform="matrix(0.00714286 0 0 0.00664452 0 -0.00498339)"/>
+                </pattern>
+                <image id="image0_127_89" width="140" height="152" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACYCAYAAAA2hwGzAAAOlElEQVR4Ae1dCXAUVRr+c09CIJODyUFCuCIgQWFFoVbWBHB1XUFcVhGUtXZNiVm1RFDRwi0krOeqlKioy4qupSWBVUEFPEsuAQ9AVyWC3OQOSSZkE5LJQbb+Dv3m9cxkZnrmdbqn87+qqf7f0d//3vd/08eb1z1hXV1dXUCJGPCTgXA/21EzYkBigARDQlDFAAlGFV3UmARDGlDFAAlGFV3UmARDGlDFAAlGFV3UmARDGlDFAAlGFV3UmARDGlDFAAlGFV3UmARDGlDFAAlGFV3UmARDGlDFAAlGFV3UmARDGlDFAAlGFV3UmARDGlDFAAlGFV3UWBfBLC8qgsiwsD73mTZlSsgrThfBhDxrfXgAJJg+HPxAhh4ZyE6i91m6bJloSMPgbd+2DfBjlmQMwTzyiFn4dBvHNBOJBQdHpyS3EFOBNwZIMN7YoTo3BkgwbpRQgTcGSDDe2KE6NwZIMG6UUIE3Bkgw3tihOjcGSDBulFCBNwZIMN7YoTo3BkgwbpRQgTcGSDDe2KE6NwZIMG6UUIE3Bkgw3tihOjcGSDBulFCBNwZ0+bV63969ij5dNmGCIi9nJk6aBDExMXLW0Nuv9uzx2L+SkhJWfvLECWaHqqGLYFzJ2r9vn2uRlO+p3GPjEChsaGgIgV567yKdkrzzQ7UuDBjiCBMVFcW61d7ezuxhw4dDeLgYTZ87dw6OHT3KsNPT06FffDzLB2uUl5VBS0uLBBMbG8vgHA4HoG/TJHwTeG+n66ZP74oAYB/Z/5bNm1kZ1tvtdrkq6G1TU5MCe+OGDUFj8gBT8/MZftGyZawq2Wpl5WiHehLz9TXN14cG4osBEowvhqhewQAJRkEHZXwxQILxxRDVKxggwSjooIwvBkgwvhiiegUDhpiHUfSIy2SkpUEYlxdpzpk9W9gcD/aLnz8S2U+jYRlaMG0Oh2Z89ZUAiyaQTkmiGTU5nqGPMI8/8QTw0+zBxKKtrQ0eXLyYQdxWUABjx45l+WCNVS++CEeOHAkWxvD7G1ow8wsLwWq1CiGxublZIZhrp0+HmddfLwQbQTZu3NgnBEOnJGGS6RtAJJi+EWdhoyTBCKOybwCRYPpGnIWN0hAXvTfPmSMNqLKyUjGw2wsKgF9cpahUmeno6FDsseLZZ2FdcbGiLJjMz9za3WBwjL6vIQSzft06jzxteO89j+UiCnd9+aUImD6HQaekPhfy4AZsiCNMXn6+NIr6ujr48ccf2YgunzwZIiPFdLGzsxO+3LmTYY/JzYWUlBSWD9b47/ffgxmeCvDJgx5rTGlNrx6si/FJpySfXylqwDNAguHZINsnAyQYnxRRA54BEgzPBtk+GSDB+KSIGvAMiLln5REF2nNvuknYTG+ny0zv448+CmtefVVYb/npAFfQAYKmBlxx9cgbWjCfffqpZpzs6+GNEaIdzksbCHNtoyXYtTW1ouF7HY9OSRpSfuqlF2CuzTk5iDaWhXIy9BHmqquvFnpK+vjjj1msLpkwAdLS0lg+WANfKFRXV8dgjq94Gmre38DyslG5bi10trbC0EUPyEUhtTW0YN4uLha6RDOBe73HkocfFrpEE//PUf4jrZGHD0FNac9vm0IhhcfEQPZd94SUWLCzdEoSHLLbsrNgiItYMubdCvjhU9X6Yij79xq+KCRsQx9hQoJBrpMTE61QkJ3JlQCkzroBsm4vlMo6z56F6vfeYfXlr6+B/mNyIeHSiazM6AYdYQRFKB26YMXY7rshGTJ9zs0wZMEiOSvZWMang/cvhLOHD/NFhrZJMALC46iugtu7nK9aQ8i02XNg8F/vdkPHMqzjU8mCOwExQiGRYIKMEp5mjj35GFi6uhhS0pSpXi9o8WIX28ips7lZwkAso6cwXCXR252cOWMGbN60ibnFhVKY7HY7lBw4wMrxPb0iF1Dx79KNjo6GiIgI5isQw2azwcLUFLjUEs12jx+TC2NeWs3y3owDd86HpgM/sSZJ+VMgp+gxljeiYQjBGJEYf/r0p8GDoHDIYNY02maDC59/CWLSM1iZN8NRWQEl99wJbTU1rFnW/ELIuEV5R8UqDWDQKSnAIEywJijEgjBDH3jIb7FgexQW7sOn0tWvwJl9yjel8/V624a4rb5l3jyJh4rycti6dSvj5MbZswFPHSISPmbCP1aSmZkJ8f37BwRtCQuDe63Kd/xm370ArJdNUo2H++C+J19cyfYt/dcrED/6eYiIi2NlRjEMcUrqOH8Z9dGWLTDj2msZN7V2u2Yzve9u2BDwTO+JlSsU8ym262bC0PseZP0OxDj+7FNQ88H7bFecv+FvyVmFzgadklQGoPaTjxRi6X/xOMi+a4EqlIavdkPJvXdD7WefsP0QA7HkhBN86MtoiQSjIiLtDXYof/MNtkek1SrdPodbLKzMH+PoY8vhf9/th6OPFoF9d/cDdYiBt9uIKSf0hT6NlEgwKqJR8fZb0Fp6iu0xuPAu6DdyFMv7Y3Q0NgJ+5HTiuRXQXl8vZRELMeWEvtCnkRIJxs9oNH63H6rWrWWtceJt4DXO6y1W4cOIHDBA8UNkW3UVlK5+me2FmPykHvpE30ZJhrhL6omMf778stBXlvF+Nn34Iaj5w6tRu3dAwnmA8Li4oOZK8MfIttM1UPtJ9/qc0x9tlo5UqX/4o+QB52Eavv4Kzp2f+a14+00YMP5XfPd1sw0tmIeXLNGMmNdfe81v7N+lDoSJI0ew9oNuuRX65VzA8oEYQxcthrbTp6Fxf/efi5W/9QYkXpEH0ckpEjb6wNtrTGe++Vq6AE65+ppAXAndh05JftCZl5LEWsUOG644pbAKlQZe5KJoos4/391eWws1Hzpvq3H9DPqSU/3OHbKp69bQgsH/e7RYLMI+PNP43hl/sC9ItMIVyU7BpFx5FQ8TlG3JygLbjJkMAwXTVudcKM77su/cDi2nTrK2ehmGFkx5VRU0tbQI+VTXOgOBZBevX+8X7ucvOGdgI+LjIVmgYLAfKJiejjLoC33KCUWjdzK0YPQmB/3bd+9i3cBvfExqKsuLMPCahT/K1G/7gsGiL8VRhusLa9TLBgnGC+G4PqX54M+sRVyQF7oMyMVI+k0eK2k5fhxay8tZnveJfdF7zQwJhoXG3Wj+5RB0cU9Mxg4Z6t5IQEnc8BEQleS8TuLXyPA+sS/YJz0TCcYL+82HDipqMbBaJR67qcS5qIovR9+ufdKqPz3hkmB6YgYAcFaWT+datFtCGZ/r/N+D1vIy5tbVp2ufWMNeMkgwXoi2ZGYpah1V2i3UdlRUMF/RA23MdvXp2ifWsJcMQ8z0Wrg/OufHPf7ii4X9CZbr0uXCO+6ARQsX8u7c7MSICFg1iA9eJcRfOMatnYgCR4XzQheXesrJUaV8d3FMhn/LP+X9RW8NIRjXly7Lgyw95fxlWC4TtT3NraPtCROnyepsiZB8XtCuwetpv0DKWyu5I0xSMoPgfeKFMd6G65nolOSD/fKWVtai4ZuvmS3SqN+xDfCnATlFcYLhfVoGKZ+qlNv35tYQRxh8nMRTmjRpEsSoXJzkCSeYsvCKMoATRyUIXPTU+P13MGDc+GAg3fat4h6fjckYBPG5uVIb9IU+5ZTIzdfIZb291UUw+KoN/rmkXXv29Pa4/faHyxB++PM86GxqkvbBmViRgqnZ9IFCFGk33gRR1kTmS+6o9LPE1GlyVrctnZJ8UI93LMlTr2St6rZ9Aa1lpSwfjFG5fi0cf/pJBtF/7EWQNusGKY8+0JecsA/83ZNc3ttbEowfjCdz3+wOux2Or3jGj708N+k82yzN1uJTAqdWKd9GhUcXOaEP9CUnvg9ymR5bXU5Jegw0GJ8Dxl8CA38/HU5v6X68t3Hft4AB9/fRErwWqd74LrQcOwY4Kcf/3CD3a8jC+yEpb4qURWz0ISf0jX0wQqIjjJ9RGPbgErAMdj4Wi88Qndn7jV97o1jqt34BLSdPuIkFJ+JGPfMcpF4/S8JCTP75JPSJvo2SSDAqIpGz9O+K1gfvuxeq3vH8X098Q0+PoeAamEF/KYDRz6+ChEsvk5pXvbMeEJNPrj75Oj1sOiWpYD0uJ0d6Fpq/UD35wkpoOngQsgrmQ0x6uke01JmzoKujU6qzZGZCbFY29B83jk3COSoroXTNaqjjHmzDxvjcNfo0UiLBqIyGbfp1EBEbB0eWL2V7YqAb934LyVf+Vlrw1G+U8k1U8aMvhBF/e4S1lw1c31L7+adQ9/ln0G7vfjZJrhuxdDkkT3Pencnlem9JMAFEAAMZm50Nh5YshrbqagkBA171n3XSJykvH+JzL4IYm016QwNOxmHC34vwFR+Omhpo+ukHqN++zc17dGoqjHz8HxA3wlhHFrmjJBiZCZVbDGjuK2vg2DNPQsMu5f9HohA8icGXC+vlk2HY/Q8pFlP52qe360kwQTCOPwbi0UASyI6t0rarXfmuO1/wYVFRgEekpCumSFtf7fWuJ8EIiIAU8Lx8aL2tTBINPmDfeuokdJw54xE9MiEBLIOzIfHXkyWRGOFHRY8d9VBIgvFASqBFGPiMm+dJH8TApQkL5s6BhsO/SJDWnAtg5dpiiEnzfDcVqN/e3I8EoyHbKIzDEA7by7tX6uXljAppsSBVhhDM8qIiDcNG0CIZMIZgli0TOSbC0pAB+mlAQ3LNCE2CMWNUNRyTLm/R1HA8BK0xA3SE0Zhgs8GTYMwWUY3HQ4LRmGCzwZNgzBZRjcdDgtGYYLPBk2DMFlGNx0OC0Zhgs8GTYMwWUY3HQ4LRmGCzwZNgzBZRjcdDgtGYYLPBk2DMFlGNx0OC0Zhgs8GTYMwWUY3HQ4LRmGCzwZNgzBZRjcdDgtGYYLPBk2DMFlGNx0OC0Zhgs8GTYMwWUY3HQ4LRmGCzwZNgzBZRjcdDgtGYYLPBk2DMFlGNx0OC0Zhgs8GTYMwWUY3HQ4LRmGCzwZNgzBZRjcdDgtGYYLPBk2DMFlGNx0OC0Zhgs8H/H9x2+nAx7BuWAAAAAElFTkSuQmCC"/>
+                </defs>
+              </svg>
+            </div>
+            <p>{{ 'qRevo.section-sixteenth.item6_html' | t }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- footer menu end -->
+
+    <!-- 产品尺寸图 start -->
+    <section data-section="17" class="q_revo_section q_revo_section-seventeenth">
+      <div class="q_revo_seventeenth-box">
+        <div class="q_revo_seventeenth-ct">
+          <div class="q_revo_seventeenth-ct-title">{{ 'qRevo.section-seventeenth.title' | t }}</div>
+          <div class="q_revo_seventeenth-ct-line"></div>
+          <div class="q_revo_seventeenth-ct-pname">{{ 'qRevo.section-seventeenth.pname1' | t }}</div>
+          <div class="q_revo_seventeenth-ct-size">{{ 'qRevo.section-seventeenth.size1' | t }}</div>
+          <div class="q_revo_seventeenth-ct-pname">{{ 'qRevo.section-seventeenth.pname2' | t }}</div>
+          <div class="q_revo_seventeenth-ct-size">{{ 'qRevo.section-seventeenth.size2' | t }}</div>
+        </div>
+        <div class="q_revo_seventeenth-banner">
+          <img src="{{ 'q_revo_section17-banner.jpg' | file_img_url: 'master' }}" alt="This is a image">
+        </div>
+      </div>
+    </section>
+    <!-- 产品尺寸图 end -->
+
+    <section data-section="18" class="q_revo_section q_revo_email-container">
+      <div class="q_revo_text-area">
+        <!-- form元素要保留 -->
+        <section class="q_revo_email q_revo_container">
+          {% form 'customer' %}
+          {{ form.errors | default_errors }}
+          {% if form.posted_successfully? %}
+          <div class="q_revo_newsletter--form q_revo_py-9 q_revo_space-responsive">
+            <div class="q_revo_note q_revo_form-success">{{ 'general.index.subscription_success' | t }}</div>
+          </div>
+          {% else %}
+          <!-- <p class="q_revo_p-desc q_revo_email-red">{{ 'qRevo.email-container.email.tips' | t }}</p> -->
+          <h2 class="q_revo_p-title">{{ 'qRevo.email-container.email.h2' | t }}</h2>
+          <p class="q_revo_p-desc">{{ 'qRevo.email-container.email.label' | t }}</p>
+          <div class="q_revo_p-input">
+            <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-q-revo">
+            <div class="q_revo_input-box" style="border: 1px solid #d6d6d6;">
+              <input style="outline: none;" type="email" required
+                value="{% if customer %}{{ customer.email }}{% endif %}"
+                placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="Email" autocorrect="off"
+                autocapitalize="off">
+              <span class="q_revo_bg-primary">
+                <button id="Subscribe" type="submit" aria-label="Subscription now">
+                  <span>
+                    <svg class="q_revo_Subscription" xmlns="http://www.w3.org/2000/svg"
+                      xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="25px">
+                      <image class="q_revo_Subscription" x="0px" y="0px" width="24px" height="25px"
+                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="q_revo_newsletter__submit-text--small">
+                    <span class="q_revo_icon q_revo_icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+          {% endif %}
+          {% endform %}
+        </section>
+      </div>
+    </section>
+
+    <section data-section="19" class="q_revo_section q_revo_notes-container">
+      <p>{{ 'qRevo.notes-container.comment.comment_html' | t }}</p>
+      <p>{{ 'qRevo.notes-container.comment.comment1_html' | t }}</p>
+      <p>{{ 'qRevo.notes-container.comment.comment2_html' | t }}</p>
+      <p>{{ 'qRevo.notes-container.comment.comment3_html' | t }}</p>
+      <p>{{ 'qRevo.notes-container.comment.comment4_html' | t }}</p>
+      <p>{{ 'qRevo.notes-container.comment.comment5_html' | t }}</p>
+      <p>{{ 'qRevo.notes-container.comment.comment6_html' | t }}</p>
+      <p>{{ 'qRevo.notes-container.comment.comment7_html' | t }}</p>
+      <p>{{ 'qRevo.notes-container.comment.comment8_html' | t }}</p>
+    </section>
+  </div>
+  <div class="q_revo_full_screen_video">
+    <button type="button" class="q_revo_video-close q_revo_modal-close" data-dismiss="modal" aria-label="Close">
+      <img class="q_revo_ico-close"
+      alt="This is a image"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="q_revo_full_video" role="document">
+      <div class="q_revo_modal-body">
+        <div class="q_revo_embed-responsive q_revo_embed-responsive-16by9">
+          {% comment %} q5eh1AufmCQ {% endcomment %}
+          <iframe class="q_revo_as-youtube-video" id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ 'qRevo.section-first.youtubeVideo' | t }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script defer src="{{ 'q_revo_main.js' | asset_url }}"></script>
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "isShowVacuum",
+        "label": "isShowVacuum",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Jetzt kaufen"
+      },
+      {
+        "type": "text",
+        "id": "btn_text1",
+        "label": "compare btn text 1",
+        "default": "Bald erhältlich"
+      }, {
+        "type": "checkbox",
+        "id": "btn_link1",
+        "label": "compare btn 1 open purchase",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "btn_text2",
+        "label": "compare btn text 2",
+        "default": "Bald erhältlich"
+      }, {
+        "type": "checkbox",
+        "id": "btn_link2",
+        "label": "compare btn 2 open purchase",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "btn_text3",
+        "label": "compare btn text 3",
+        "default": "Bald erhältlich"
+      }, {
+        "type": "checkbox",
+        "id": "btn_link3",
+        "label": "compare btn 3 open purchase",
+        "default": false
+      }, {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+      }, {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          }, {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          }, {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          }, {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          }, {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          }, {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          }, {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          }, {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          }, {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          }, {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          }, {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

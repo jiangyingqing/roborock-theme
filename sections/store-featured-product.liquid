@@ -1,0 +1,148 @@
+<section class="deals-section container">
+  <div class="row justify-content-center">
+    <div class="col-md-11">
+      <h2 class="heading display-4 font-bold text-center font-weight-bold pt-8 pb-7 space-responsive">{{ section.settings.title }}</h2>
+      {% for block in section.blocks %}
+        {% assign section_layout = block.settings.desktop_image_position %}
+        {% case section_layout %}
+          {% when 'left' %}
+            {%- assign desktop_image_position = '' -%}
+          {% when 'right' %}
+            {%- assign desktop_image_position = ' flex-sm-row-reverse' -%}
+        {% endcase %}
+        <div class="deals-block row{{ desktop_image_position }}">
+          <div class="col-12 col-sm-6 pb-3 pb-sm-0" style="padding: 0 6px">
+            <picture>
+              <img class="w-100 h-100 lazyload" src="{{ block.settings.desktop_image | img_url: 'master' }}" style="object-fit: cover;">
+            </picture>
+          </div>
+          <div class="col-12 col-sm-6 d-flex flex-column justify-content-between" style="padding: 0 6px">
+            <div class="d-flex justify-content-between bg-white p-4 space-responsive">
+              <div class="d-flex flex-column justify-content-between p-3 space-responsive">
+                <div>
+                  <h2 class="h5 font-bold">{{ block.settings.product1_name }}</h2>
+                  <div class="h6 mt-2">{{ block.settings.description1 }}</div>
+                </div>
+                {% assign recommend_product = block.settings.product1  %}
+                {% assign preview_image = recommend_product.featured_image %}
+                <div>
+                  <div class="h6 py-3 space-responsive mb-n2">{% render 'product-price-listing', product: recommend_product %}</div>
+                  <a class="btn btn-primary rounded-pill mt-n2 mt-sm-2 px-4" href="{{ recommend_product.url }}">{{ 'products.product.buy_now' | t }}</a>
+                </div>
+              </div>
+              <div class="deals-product m-n1">
+                <figure class="mb-0 embed-responsive embed-responsive-1by1">
+                  <picture class="embed-responsive-item">
+                    <img alt="{{ preview_image.alt }}" class="img-fluid lazyload" src="{{ preview_image | img_url: 'master' }}">
+                  </picture>
+                </figure>
+              </div>
+            </div>
+            <div style="height: 12px;"></div>
+            <div class="d-flex justify-content-between bg-white p-4 space-responsive">
+              <div class="d-flex flex-column justify-content-between p-3 space-responsive">
+                <div>
+                  <h2 class="h5 font-bold">{{ block.settings.product2_name }}</h2>
+                  <div class="h6 mt-2">{{ block.settings.description2 }}</div>
+                </div>
+                {% assign recommend_product = block.settings.product2  %}
+                {% assign preview_image = recommend_product.featured_image %}
+                <div>
+                  <div class="h6 py-3 space-responsive mb-n2">{% render 'product-price-listing', product: recommend_product %}</div>
+                  <a class="btn btn-primary rounded-pill mt-n2 mt-sm-2 px-4" href="{{ recommend_product.url }}">{{ 'products.product.buy_now' | t }}</a>
+                </div>
+              </div>
+              <div class="deals-product m-n1">
+                <figure class="mb-0 embed-responsive embed-responsive-1by1">
+                  <picture class="embed-responsive-item">
+                    <img alt="{{ preview_image.alt }}" class="img-fluid lazyload" src="{{ preview_image | img_url: 'master' }}">
+                  </picture>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% if forloop.last %}{% else %}<div style="height: 12px;"></div>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Featured product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Featured product"
+    },
+    {
+      "type":      "text",
+      "id":        "title",
+      "label":     "Heading",
+      "default":   "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "Featured_product",
+      "name": "Featured product",
+      "settings": [
+        {
+          "type":      "image_picker",
+          "id":        "desktop_image",
+          "label":     "Image for PC and Mob",
+          "info":      "708px x 620px.jpg recommended"
+        },
+        {
+          "type":      "select",
+          "id":        "desktop_image_position",
+          "label":     "Image position on desktop",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default":   "right"
+        },
+        {
+          "type": "product",
+          "id": "product1",
+          "label": "Product 1"
+        },
+        {
+          "type":      "text",
+          "id":        "product1_name",
+          "label":     "Product 1 Name",
+          "default":   "Product 1 Name"
+        },
+        {
+          "type":      "richtext",
+          "id":        "description1",
+          "label":     "Description 1"
+        },
+        {
+          "type": "product",
+          "id": "product2",
+          "label": "Product2"
+        },
+        {
+          "type":      "text",
+          "id":        "product2_name",
+          "label":     "Product 2 Name",
+          "default":   "Product 2 Name"
+        },
+        {
+          "type":      "richtext",
+          "id":        "description2",
+          "label":     "Description 2"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

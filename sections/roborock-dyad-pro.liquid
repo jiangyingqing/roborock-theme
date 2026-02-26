@@ -1,0 +1,1156 @@
+<script src="{{ 'jquery.js' | asset_url }}" defer="defer"></script><link rel="stylesheet" href="{{ 'index.css' | asset_url }}"><script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+
+<script defer="defer" src="{{ 'tweenMax1.20.3.min.js' | asset_url }}"></script>
+<link rel="stylesheet" href="{{ 'swiper8-bundle.min.css' | asset_url }}">
+<script defer="defer" src="{{ 'swiper8-bundle.min.js' | asset_url }}"></script>
+
+<link href="{{ 'dyad_main.css' | asset_url }}" rel="stylesheet">
+
+  <div class="dyad_q7max-container">
+    <section data-section="1" class="dyad_section dyad_section-first">
+      <div class="dyad_stickybox">
+        <div class="dyad_basemap">
+          <canvas class="dyad_EQ-PC" id="firstQue"></canvas>
+          <picture aria-label="This is a image">
+            <source
+              srcset="{{ 'dyad_daydpro_1.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_daydpro_1.jpg' |  asset_img_url: 'master'  }} 2x"
+              media="(min-width:0px)" loading="lazy">
+            <img alt="This is a image" class="dyad_EQ-MOB" src="{{ 'dyad_daydpro_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+          </picture>
+          <p class="dyad_p-subtitle dyad_font-bold dyad_subtitle">{{ 'dyadpro.section-first.titledes' | t }}</p>
+        </div>
+        <div class="dyad_btnbox">
+          {% if section.settings.showPurchase %}
+          <button class="dyad_purchase-btn dyad_p-text" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">
+            {{ section.settings.purchaseText }}
+          </button>
+          {% endif %}
+          <div class="dyad_videoBtn">
+            <p class="dyad_p-play">
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.9011 6.25685C14.2604 7.02146 14.2604 8.97854 12.9011 9.74315L2.98053 15.3235C1.64732 16.0734 1.20316e-06 15.11 1.27002e-06 13.5803L1.75787e-06 2.41969C1.82473e-06 0.890042 1.64732 -0.0733862 2.98052 0.676544L12.9011 6.25685Z" fill="black"/>
+              </svg>  
+            </p>
+          </div>
+          <p id="product_subscription_b" class="dyad_subscribe">
+            <svg version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+              viewBox="0 0 46 46" style="enable-background:new 0 0 46 46;" xml:space="preserve">
+              <path d="M23,46C10.3,46,0,35.7,0,23C0,10.3,10.3,0,23,0c12.7,0,23,10.3,23,23C46,35.7,35.7,46,23,46z M23,2C11.4,2,2,11.4,2,23
+                c0,11.6,9.4,21,21,21c11.6,0,21-9.4,21-21C44,11.4,34.6,2,23,2z"/>
+              <path d="M29.4,16.1H16.6c-1.8,0-3.3,1.5-3.3,3.3v7.3c0,1.8,1.5,3.3,3.3,3.3h12.8c1.8,0,3.3-1.5,3.3-3.3v-7.3
+                C32.7,17.5,31.2,16.1,29.4,16.1z M24.4,22.9c-0.4,0.2-0.9,0.3-1.4,0.3s-0.9-0.1-1.4-0.3l-6.4-3.1l0.4-0.9l6.4,3.1
+                c0.6,0.3,1.3,0.3,1.9,0l6.4-3.1l0.4,0.9L24.4,22.9z"/>
+            </svg>
+          </p>
+        </div>
+      </div>
+    </section>
+    <section data-section="2" class="dyad_section dyad_section-second">
+      <div class="dyad_stickybox">
+        <div class="dyad_overbox">
+          <div class="dyad_left">
+            <picture aria-label="This is a image">
+              <source srcset="{{ 'dyad_s2_dog_mob.jpg' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+              <source
+                srcset="{{ 'dyad_s2_dog.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_s2_dog.jpg' |  asset_img_url: 'master'  }} 2x"
+                media="(min-width:0px)" loading="lazy">
+              <img alt="This is a image" src="{{ 'dyad_s2_dog.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+            </picture>
+            <div class="dyad_textBox">
+              <h2 class="dyad_p-subtitle dyad_font-bold">{{ 'dyadpro.section-second.title' | t }}</h2>
+              <p class="dyad_p-text">{{ 'dyadpro.section-second.text' | t }}</p>
+            </div>
+          </div>
+          <div class="dyad_right">
+            <div class="dyad_text dyad_font-bold dyad_text1">
+              {{ 'dyadpro.section-second.chara1' | t }}
+              <span class="dyad_markerPen">
+                {{ 'dyadpro.section-second.chara1_mark_html' | t }}
+                <strong class="dyad_marker_shadow dyad_s2_marker1"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-second.chara1_mark_html' | t }}</i></em></strong>
+              </span>{{ 'dyadpro.section-second.chara1_s' | t }}</div>
+            <div class="dyad_text dyad_font-bold dyad_text2">
+              {{ 'dyadpro.section-second.chara2' | t }}
+              <span class="dyad_markerPen">
+                {{ 'dyadpro.section-second.chara2_mark' | t }}
+                <strong class="dyad_marker_shadow dyad_s2_marker2"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-second.chara2_mark' | t }}</i></em></strong>
+              </span>
+              {{ 'dyadpro.section-second.chara2_s' | t }}
+            </div>
+            <div class="dyad_text dyad_font-bold dyad_text3">
+              {{ 'dyadpro.section-second.chara3' | t }}
+              {% case shop.locale %}
+              {% when 'en' or 'en-US' or 'en-CA' or 'kr' or 'ko' or 'zh-TW' %}
+              <span class="dyad_markerPen">
+                {{ 'dyadpro.section-second.chara3_mark_html' | t }}
+                <strong class="dyad_marker_shadow dyad_s2_marker3"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-second.chara3_mark_html' | t }}</i></em></strong>
+              </span>
+              {% endcase %}
+              {{ 'dyadpro.section-second.chara3_s' | t }}
+            </div>
+            <div class="dyad_text dyad_font-bold dyad_text4">
+              {{ 'dyadpro.section-second.chara4' | t }}
+              <span class="dyad_markerPen">
+                {{ 'dyadpro.section-second.chara4_mark_html' | t }}
+                <strong class="dyad_marker_shadow dyad_s2_marker4"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-second.chara4_mark_html' | t }}</i></em></strong>
+              </span>
+              {{ 'dyadpro.section-second.chara4_s' | t }}
+            </div>
+            <div class="dyad_text dyad_font-bold dyad_text5">
+              {{ 'dyadpro.section-second.chara6' | t }}
+              <span class="dyad_markerPen">
+                {{ 'dyadpro.section-second.chara6_mark' | t }}
+                <strong class="dyad_marker_shadow dyad_s2_marker5"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-second.chara6_mark' | t }}</i></em></strong>
+              </span>
+              {{ 'dyadpro.section-second.chara6_s' | t }}
+            </div>
+            <div class="dyad_text dyad_font-bold dyad_text6">
+              {{ 'dyadpro.section-second.chara5' | t }}
+              <span class="dyad_markerPen">
+                {{ 'dyadpro.section-second.chara5_mark' | t }}
+                <strong class="dyad_marker_shadow dyad_s2_marker6"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-second.chara5_mark' | t }}</i></em></strong>
+              </span>
+              {{ 'dyadpro.section-second.chara5_s' | t }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="ae-wrapper">
+      <div class="dyad_ae-nav-container">
+        <div id="ae-nav" class="dyad_ae-h6">
+          <a role="button" href="#" data-id="1" class="dyad_ae-active dyad_ae-common">
+            <svg><circle cx="9" cy="9" r="8" /></svg>
+            <span data-datalayer="{{ 'dyadpro.ae-nav.nav1' | t }}">{{ 'dyadpro.ae-nav.nav1' | t }}</span>
+          </a>
+          <a role="button" href="#" data-id="2" class="dyad_ae-common">
+            <svg><circle cx="9" cy="9" r="8" /></svg>
+            <span data-datalayer="{{ 'dyadpro.ae-nav.nav2' | t }}">{{ 'dyadpro.ae-nav.nav2' | t }}</span>
+          </a>
+          <a role="button" href="#" data-id="3" class="dyad_ae-common">
+            <svg><circle cx="9" cy="9" r="8" /></svg>
+            <span data-datalayer="{{ 'dyadpro.ae-nav.nav3' | t }}">{{ 'dyadpro.ae-nav.nav3' | t }}</span>
+          </a>
+        </div>
+        <div id="ae-design" class="dyad_ae-section" data-id="1">
+          <section data-section="3" class="dyad_section dyad_section-third">
+            <div class="dyad_stickybox">
+              <video aria-label="This is a video" class="dyad_EQ-PC" id="s4Video" muted loop webkit-playsinline="true" playsinline="true">
+                <source src="{{ 'dyad_mop.mp4' |  asset_url  }}" type="video/mp4" />
+              </video>
+              <div class="dyad_EQ-MOB dyad_picBox">
+                <picture aria-label="This is a image">
+                  <img alt="This is a image" class="dyad_goods" src="{{ 'dyad_s3_robot.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                <picture aria-label="This is a image">
+                  <img alt="This is a image" class="dyad_garbage" src="{{ 'dyad_s3_gar.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="dyad_RemainBox">
+                <div class="dyad_textBox">
+                  <div class="dyad_title">
+                    <div class="dyad_h2card dyad_font-bold dyad_p-title">
+                      <h2>{{ 'dyadpro.section-third.title_html' | t }}<img alt="This is a image" class="dyad_s3_dog dyad_EQ-PC" src="{{ 'dyad_ani_pic.gif' |  asset_img_url: 'master'  }}" loading="lazy"></h2>
+                    </div>
+                    <p class="dyad_p-text">{{ 'dyadpro.section-third.text1_html' | t }}</p>
+                  </div>
+                  <div class="dyad_subtitle">
+                    <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-third.subtitle' | t }}
+                      <span class="dyad_markerPen">
+                        {{ 'dyadpro.section-third.subtitle_mark' | t }}
+                        <strong class="dyad_marker_shadow dyad_marer40 dyad_s3_marker"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-third.subtitle_mark' | t }}</i></em></strong>
+                      </span>
+                      {{ 'dyadpro.section-third.subtitle_s' | t }}</h2>
+                    <p class="dyad_p-text">{{ 'dyadpro.section-third.text2_html' | t }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section data-section="4" class="dyad_section dyad_section-forth">
+            <div class="dyad_stickybox">
+              <div class="dyad_picBox">
+                <picture aria-label="This is a image">
+                  <source srcset="{{ 'dyad_s4_goods_mob.png' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                  <source srcset="{{ 'dyad_s4_goods.png' |  asset_img_url: 'master'  }}, {{ 'dyad_s4_goods.png' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img alt="This is a image" class="dyad_goods" src="{{ 'dyad_s4_goods.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                <picture aria-label="This is a image">
+                  <source srcset="{{ 'dyad_s4_garbage_mob.png' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                  <source
+                    srcset="{{ 'dyad_s4_garbage.png' |  asset_img_url: 'master'  }}, {{ 'dyad_s4_garbage.png' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img alt="This is a image" class="dyad_garbage" src="{{ 'dyad_s4_garbage.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                <p class="dyad_tips dyad_tips1">{{ 'dyadpro.section-forth.tips1' | t }}</p>
+                <p class="dyad_tips dyad_tips2">{{ 'dyadpro.section-forth.tips2' | t }}</p>
+                <p class="dyad_tips dyad_tips3">{{ 'dyadpro.section-forth.tips3' | t }}</p>
+                <p class="dyad_tips dyad_tips4">{{ 'dyadpro.section-forth.tips4' | t }}</p>
+                <p class="dyad_tips dyad_tips5">{{ 'dyadpro.section-forth.tips5' | t }}</p>
+                <p class="dyad_tips dyad_tips6">{{ 'dyadpro.section-forth.tips6' | t }}</p>
+                <p class="dyad_tips dyad_tips7">{{ 'dyadpro.section-forth.tips7' | t }}</p>
+              </div>
+              <div class="dyad_textBox">
+                <div class="dyad_title">
+                  <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-forth.title' | t }}
+                    <span class="dyad_markerPen">{{ 'dyadpro.section-forth.title_mark' | t }}
+                      <strong class="dyad_marker_shadow dyad_marer40 dyad_s4_marker1"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-forth.title_mark' | t }}</i></em></strong>
+                    </span>
+                    {{ 'dyadpro.section-forth.title_s' | t }}</h2>
+                  <p class="dyad_p-text">{{ 'dyadpro.section-forth.text1_html' | t }}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section data-section="5" class="dyad_section dyad_section-fifth">
+            <div class="dyad_stickybox">
+              <div class="dyad_RemainBox">
+                <div class="dyad_textBox">
+                  <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-fifth.title' | t }}
+                    <span class="dyad_markerPen">{{ 'dyadpro.section-fifth.title_mark' | t }}
+                      <strong class="dyad_marker_shadow dyad_marer40 dyad_s5_marker"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-fifth.title_mark' | t }}</i></em></strong>
+                    </span>{{ 'dyadpro.section-fifth.title_s' | t }}
+                  </h2>
+                  <p class="dyad_p-text">{{ 'dyadpro.section-fifth.text_html' | t }}</p>
+                </div>
+              </div>
+              <div class="dyad_basemap">
+                <canvas id="fifthQue" class="dyad_drawing"></canvas>
+                <div class="dyad_animbox">
+                  <p class="dyad_text dyad_font-bold dyad_text1">{{ 'dyadpro.section-fifth.edge' | t }}</p>
+                  <p class="dyad_text dyad_font-bold dyad_text2">{{ 'dyadpro.section-fifth.edge' | t }}</p>
+                  <p class="dyad_unit dyad_unit1">1<span class="dyad_mm">{{ 'dyadpro.section-fifth.unit' | t }}</span></p>
+                  <p class="dyad_unit dyad_unit2">1<span class="dyad_mm">{{ 'dyadpro.section-fifth.unit' | t }}</span></p>
+                  <picture aria-label="This is a image">
+                    <source
+                      srcset="{{ 'dyad_s5robo_last.png' |  asset_img_url: 'master'  }}, {{ 'dyad_s5robo_last.png' |  asset_img_url: 'master'  }} 2x"
+                      media="(min-width:0px)" loading="lazy">
+                    <img alt="This is a image" class="dyad_lastpic" src="{{ 'dyad_s5robo_last.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="dyad_ae-section" data-id="2">
+          <div data-section="6-0" class="dyad_section-sixth-0">
+            <h2 class="dyad_title dyad_font-bold">
+              {{ 'dyadpro.section-sixth.title' | t }}
+              {% case shop.locale %}
+              {% when 'en' or 'en-US' or 'en-CA' or 'kr' or 'ko' or 'zh-TW' %}
+              <span class="dyad_markerPen">
+                {{ 'dyadpro.section-sixth.title_mark_html' | t }}
+                <strong class="dyad_marker_shadow dyad_s6_marker"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-sixth.title_mark_html' | t }}</i></em></strong>
+              </span>
+              {% endcase %}
+              {{ 'dyadpro.section-sixth.title_s' | t }}
+            </h2>
+          </div>
+          <section data-section="6" class="dyad_section dyad_section-sixth">
+            <div class="dyad_stickybox">
+              <div class="dyad_tabCard">
+                <div class="dyad_card dyad_left">
+                  <video aria-label="This is a video" id="leftvideo" autoplay muted loop webkit-playsinline="true" playsinline="true">
+                    <source src="{{ 'dyad_s3_cleaning.mp4' |  asset_url  }}" type="video/mp4" />
+                  </video>
+                  <h3 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-sixth.left_title' | t }}</h3>
+                  <p class="dyad_p-text">{{ 'dyadpro.section-sixth.left_text_html' | t }}</p>
+                  <img alt="This is a image" class="dyad_petsPic dyad_dog dyad_EQ-MOB" src="{{ 'dyad_s6_dog.gif' |  asset_img_url: 'master'  }}" loading="lazy">
+                </div>
+                <div class="dyad_card dyad_right">
+                  <video aria-label="This is a video" id="rightvideo" muted loop webkit-playsinline="true" playsinline="true">
+                    <source src="{{ 'dyad_s3_drying.mp4' |  asset_url  }}" type="video/mp4" />
+                  </video>
+                  <h3 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-sixth.right_title' | t }}</h3>
+                  <p class="dyad_p-text">{{ 'dyadpro.section-sixth.right_text' | t }}</p>
+                  <img alt="This is a image" class="dyad_petsPic dyad_cat dyad_EQ-MOB" src="{{ 'dyad_s6_cat.gif' |  asset_img_url: 'master'  }}" loading="lazy">
+                </div>
+              </div>
+              <div class="dyad_EQ-PC-FL dyad_btnCard">
+                <img alt="This is a image" class="dyad_petsPic dyad_dog" src="{{ 'dyad_s6_dog.gif' |  asset_img_url: 'master'  }}" loading="lazy">
+                <div class="dyad_btnbg">
+                  <div class="dyad_btn">
+                    <svg class="dyad_blue" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g filter="url(#filter0_d_197_13)">
+                      <circle cx="32" cy="31" r="30" fill="url(#paint0_linear_197_13)"/>
+                      </g>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M33.608 25.2027H38.671L33.608 21V23.0228H28.1639C26.3674 23.0222 24.6208 23.6172 23.1951 24.7155C21.7694 25.8138 20.7443 27.3541 20.2788 29.0973C19.8132 30.8406 19.9333 32.6895 20.6203 34.3573C21.3072 36.025 22.5228 37.4184 24.0784 38.3214L25.6911 36.711C24.4459 36.142 23.432 35.1622 22.8179 33.9341C22.2037 32.7061 22.0264 31.3039 22.3152 29.9606C22.6041 28.6173 23.3419 27.4138 24.4058 26.55C25.4698 25.6862 26.796 25.2142 28.1639 25.2125L33.608 25.2027ZM26.6881 37.2412L31.7217 41.4538V39.431H36.8432C38.618 39.43 40.3441 38.8478 41.7599 37.7726C43.1758 36.6975 44.2041 35.188 44.6892 33.4728C45.1743 31.7577 45.0897 29.9304 44.4481 28.268C43.8066 26.6055 42.6431 25.1984 41.134 24.26L39.5408 25.9097C40.7457 26.5171 41.7111 27.5155 42.2803 28.7431C42.8496 29.9708 42.9894 31.3556 42.6771 32.673C42.3649 33.9905 41.6188 35.1634 40.5598 36.0015C39.5009 36.8395 38.1913 37.2938 36.8432 37.2904H26.6881V37.2412ZM32.5524 28.4725L34.0479 30.3579C34.3438 30.6543 34.5455 31.0321 34.6275 31.4438C34.7095 31.8554 34.668 32.2822 34.5084 32.6701C34.3488 33.058 34.0782 33.3897 33.7309 33.623C33.3836 33.8564 32.9752 33.9809 32.5573 33.9809C32.1395 33.9809 31.7311 33.8564 31.3838 33.623C31.0364 33.3897 30.7658 33.058 30.6062 32.6701C30.4466 32.2822 30.4052 31.8554 30.4872 31.4438C30.5692 31.0321 30.7709 30.6543 31.0668 30.3579L32.5524 28.4725Z" fill="white"/>
+                      <defs>
+                      <filter id="filter0_d_197_13" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                      <feOffset dy="1"/>
+                      <feGaussianBlur stdDeviation="1"/>
+                      <feComposite in2="hardAlpha" operator="out"/>
+                      <feColorMatrix type="matrix" values="0 0 0 0 0.454167 0 0 0 0 0.454167 0 0 0 0 0.454167 0 0 0 0.2 0"/>
+                      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_197_13"/>
+                      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_197_13" result="shape"/>
+                      </filter>
+                      <linearGradient id="paint0_linear_197_13" x1="18" y1="6" x2="42" y2="61" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#DCF1FF"/>
+                      <stop offset="1" stop-color="#ADD1EF"/>
+                      </linearGradient>
+                      </defs>
+                    </svg>
+                    <svg class="dyad_ora" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g filter="url(#filter0_d_197_12)">
+                      <circle cx="32" cy="31" r="30" fill="url(#paint0_linear_197_12)"/>
+                      </g>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M23.602 41.4765C25.4544 36.9635 24.5968 34.856 23.4991 32.1872C22.3556 29.3008 20.9721 26.0592 23.1446 20H26.2548C23.9679 25.6469 25.0084 28.247 26.1519 30.9845C27.0211 32.805 27.5038 34.7863 27.5697 36.8032C27.5367 38.399 27.2391 39.9783 26.6893 41.4765H23.602ZM30.7142 32.1872C31.8577 34.856 32.6809 36.9635 30.8286 41.4765H33.9044C34.5664 39.7903 34.8608 37.9818 34.7681 36.1723C34.6754 34.3628 34.1977 32.594 33.367 30.9845C32.2236 28.247 31.1601 25.6469 33.4813 20H30.3712C28.1986 26.0592 29.525 29.3008 30.7142 32.1872ZM37.9293 32.1872C39.0728 34.856 39.8961 36.9635 38.0437 41.4765H41.131C41.6723 39.9764 41.9658 38.3979 42 36.8032C41.9398 34.7855 41.4567 32.8031 40.5821 30.9845C39.4387 28.2355 38.3867 25.6469 40.6965 20H37.5863C35.4138 26.0592 36.7402 29.3008 37.9293 32.1872Z" fill="white"/>
+                      <defs>
+                      <filter id="filter0_d_197_12" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                      <feOffset dy="1"/>
+                      <feGaussianBlur stdDeviation="1"/>
+                      <feComposite in2="hardAlpha" operator="out"/>
+                      <feColorMatrix type="matrix" values="0 0 0 0 0.454167 0 0 0 0 0.454167 0 0 0 0 0.454167 0 0 0 0.2 0"/>
+                      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_197_12"/>
+                      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_197_12" result="shape"/>
+                      </filter>
+                      <linearGradient id="paint0_linear_197_12" x1="62" y1="61" x2="2" y2="1" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FF8660"/>
+                      <stop offset="1" stop-color="#FFE39B"/>
+                      </linearGradient>
+                      </defs>
+                    </svg>  
+                  </div>
+                </div>
+                <img alt="This is a image" class="dyad_petsPic dyad_cat" src="{{ 'dyad_s6_cat.gif' |  asset_img_url: 'master'  }}" loading="lazy">
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="dyad_ae-section" data-id="3">
+          <section data-section="7" class="dyad_section dyad_section-seventh">
+            <div class="dyad_stickybox">
+              <div class="dyad_mantle dyad_EQ-PC">
+                <div class="dyad_content">
+                  <div class="dyad_drawingboard">
+                    <picture aria-label="This is a image">
+                      <source
+                        srcset="{{ 'dyad_s7_robot.png' |  asset_img_url: 'master'  }}, {{ 'dyad_s7_robot.png' |  asset_img_url: 'master'  }} 2x"
+                        media="(min-width:0px)" loading="lazy">
+                      <img alt="This is a image" class="dyad_robot" src="{{ 'dyad_s7_robot.png' |  asset_img_url: 'master'  }}" loading="lazy">
+                    </picture>
+                    <div class="dyad_progressbar">
+                      <svg width="426" height="221" viewBox="0 0 426 221" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.01937 216C4.64337 188.428 9.74521 161.055 20.0285 135.473C30.3118 109.89 45.5716 86.6073 64.9217 66.9763C84.2718 47.3453 107.326 31.7573 132.747 21.118C158.167 10.4787 185.446 5 213 5C240.554 5 267.833 10.4787 293.253 21.118C318.674 31.7573 341.728 47.3453 361.078 66.9763C380.428 86.6073 395.688 109.89 405.971 135.473C416.255 161.055 421.357 188.428 420.981 216" stroke="url(#paint0_linear_122_2)" stroke-width="10" stroke-miterlimit="10" stroke-linecap="round"/>
+                        <defs>
+                        <linearGradient id="paint0_linear_122_2" x1="429.696" y1="111.92" x2="-3.69572" y2="111.92" gradientUnits="userSpaceOnUse">
+                          <stop offset="0" stop-color="#66C5DF"/>
+                          <stop id="s7_bar1" offset="1" stop-color="#66C5DF"/>
+                          <stop id="s7_bar2" offset="1" stop-color="#E60012"/>
+                          <stop offset="1" stop-color="#E60012"/>
+                        </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                    <div class="dyad_progressbar1">
+                      <svg width="135" height="71" viewBox="0 0 389 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.01765 197C4.67509 171.91 9.32316 147.003 18.6918 123.724C28.0605 100.445 41.9631 79.2588 59.5921 61.3955C77.2211 43.5322 98.2253 29.3479 121.385 19.6666C144.544 9.98536 169.397 5 194.5 5C219.603 5 244.456 9.98536 267.615 19.6666C290.775 29.3479 311.779 43.5322 329.408 61.3955C347.037 79.2588 360.939 100.445 370.308 123.724C379.677 147.003 384.325 171.91 383.982 197" stroke="url(#paint0_linear_122_2)" stroke-width="10" stroke-miterlimit="10" stroke-linecap="round"/>
+                        <defs>
+                          <linearGradient id="paint0_linear_122_2" x1="391.922" y1="102.292" x2="-2.9223" y2="102.292" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#66C5DF"/>
+                            <stop id="s7_bar1" offset="1" stop-color="#66C5DF"/>
+                            <stop id="s7_bar2" offset="1" stop-color="#E60012"/>
+                            <stop offset="1" stop-color="#E60012"/>
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                  <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-seventh.title_html' | t }}
+                    <span class="dyad_markerPen">{{ 'dyadpro.section-seventh.title_mark_html' | t }}
+                      <strong class="dyad_marker_shadow dyad_s7_marker"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-seventh.title_mark_html' | t }}</i></em></strong>
+                    </span>{{ 'dyadpro.section-seventh.title_s_html' | t }}
+                  </h2>
+                  <p class="dyad_p-text">{{ 'dyadpro.section-seventh.desc1' | t }}</p>
+                </div>
+              </div>
+              <div class="dyad_mantle dyad_mantle2 dyad_EQ-PC">
+                <picture aria-label="This is a image">
+                  <source
+                    srcset="{{ 'dyad_s7_bg.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_s7_bg.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img alt="This is a image" class="dyad_bgPC" src="{{ 'dyad_s7_bg.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+              </div>
+              <div class="dyad_EQ-MOB">
+                <picture aria-label="This is a image">
+                  <source
+                    srcset="{{ 'dyad_s7_bg.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_s7_bg.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img alt="This is a image" class="dyad_bgMob" src="{{ 'dyad_s7_bg.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                <div class="dyad_RemainBox">
+                  <img alt="This is a image" class="dyad_robotMob" src="{{ 'dyad_s7_robot_mob.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  <div class="dyad_textBox">
+                    <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-seventh.title_html' | t }}{{ 'dyadpro.section-seventh.title_mark_html' | t }}{{ 'dyadpro.section-seventh.title_s_html' | t }}</h2>
+                    <p class="dyad_p-text">{{ 'dyadpro.section-seventh.desc1' | t }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section data-section="8" class="dyad_section dyad_section-eighth">
+            <div class="dyad_stickybox">
+              <div class="dyad_bg">
+                <picture aria-label="This is a image">
+                  <source srcset="{{ 'dyad_s8_floor_mob.jpg' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                  <source
+                    srcset="{{ 'dyad_s8_floor.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_s8_floor.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img alt="This is a image" class="dyad_floor" src="{{ 'dyad_s8_floor.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                <div class="dyad_content">
+                  <div class="dyad_robot">
+                    <canvas id="eighthQue" class="dyad_drawing"></canvas>
+                  </div>
+                  <div class="dyad_textBox">
+                    <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-eighth.title' | t }}
+                      <span class="dyad_markerPen">{{ 'dyadpro.section-eighth.title_mark' | t }}
+                        <strong class="dyad_marker_shadow dyad_s8_marker"><em class="dyad_marker_svg"><i class="dyad_marker_m">{{ 'dyadpro.section-eighth.title_mark' | t }}</i></em></strong>
+                      </span>{{ 'dyadpro.section-eighth.title_s' | t }}
+                    </h2>
+                    <p class="dyad_p-text">{{ 'dyadpro.section-eighth.desc_html' | t }}</p>
+                    <div class="dyad_dataCard">
+                      <div>
+                        <h3 class="dyad_font-bold">{{ 'dyadpro.section-eighth.subtitle1' | t }}</h3>
+                        <p class="dyad_p-tips">{{ 'dyadpro.section-eighth.subdesc1' | t }}</p>
+                      </div>
+                      <div>
+                        <h3 class="dyad_font-bold">{{ 'dyadpro.section-eighth.subtitle2' | t }}</h3>
+                        <p class="dyad_p-tips">{{ 'dyadpro.section-eighth.subdesc2' | t }}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="dyad_arrow dyad_EQ-PC">
+                    <svg width="97" height="52" viewBox="0 0 97 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip0_89_2)">
+                      <path d="M3.85061 29.9448C4.90034 22.7909 8.79757 16.447 14.2531 11.7386C19.7583 6.98685 26.6617 4.12097 33.8761 3.46247C41.9785 2.72359 50.2924 4.66818 57.5674 8.28685C65.1146 12.0415 71.5421 17.611 76.8063 24.128C82.7936 31.54 87.215 40.082 90.6301 48.93C91.3921 50.9055 95.0576 49.7091 94.2396 47.5898C91.0515 39.3292 86.9646 31.3839 81.6491 24.2671C76.3491 17.172 69.7272 10.9471 61.9312 6.63595C54.0434 2.27377 45.1728 -0.214938 36.1171 0.013837C27.9649 0.220971 19.9652 2.97555 13.4802 7.90504C7.2844 12.6135 2.46651 19.1537 0.569219 26.7357C0.3375 27.6585 0.158657 28.5922 0.0202477 29.5336C-0.309446 31.775 3.54269 32.0455 3.85061 29.9448Z" fill="#231F20"/>
+                      <path d="M81.7765 44.4798C85.0502 46.9561 88.3238 49.4325 91.5974 51.9088C92.0064 52.2179 93.3454 51.6553 93.7155 51.5162C94.1276 51.3616 95.0934 51.0895 95.1758 50.581C95.7839 46.8278 96.3904 43.0747 96.9984 39.3215C97.0529 38.9814 95.1571 39.4931 95.0203 39.5395C94.5708 39.691 93.4107 39.9955 93.3174 40.5643C92.7093 44.3175 92.1028 48.0706 91.4947 51.8238C92.6875 51.3801 93.8804 50.938 95.0732 50.4944C91.7996 48.0181 88.5259 45.5417 85.2523 43.0654C85.0859 42.9402 84.4639 43.0824 84.3239 43.1102C83.8387 43.2045 83.3473 43.3622 82.8916 43.5492C82.6723 43.6404 81.3644 44.1675 81.7765 44.4798Z" fill="#231F20"/>
+                      </g>
+                      <defs>
+                      <clipPath id="clip0_89_2">
+                      <rect width="97" height="52" fill="white"/>
+                      </clipPath>
+                      </defs>
+                    </svg>  
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section data-section="9" class="dyad_section dyad_section-ninth">
+            <div class="dyad_card">
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'dyad_s9_kitchen_mob.jpg' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                <source
+                  srcset="{{ 'dyad_s9_kitchen.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_s9_kitchen.jpg' |  asset_img_url: 'master'  }} 2x"
+                  media="(min-width:0px)" loading="lazy">
+                <img alt="This is a image" class="dyad_bankitchen" src="{{ 'dyad_s9_kitchen.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+              <div class="dyad_textBox">
+                <picture aria-label="This is a image">
+                  <source
+                    srcset="{{ 'dyad_hand.gif' |  asset_img_url: 'master'  }}, {{ 'dyad_hand.gif' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img alt="This is a image" class="dyad_hand" src="{{ 'dyad_hand.gif' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-ninth.title1' | t }}</h2>
+                <p class="dyad_p-text">{{ 'dyadpro.section-ninth.desc1_html' | t }}</p>
+                <p class="dyad_p-text"></p>
+              </div>
+              <div class="dyad_arrow dyad_arrow1 dyad_EQ-PC">
+                <svg width="87" height="91" viewBox="0 0 87 91" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_92_28)">
+                  <path d="M79.347 35.4808C71.5594 23.3808 57.0105 16.5769 42.7473 17.5935C27.9235 18.6502 15.5654 28.8726 9.99502 42.5003C6.81241 50.2858 6.05057 58.8625 7.9386 67.0333C8.22 68.2544 9.66586 69.1268 10.8401 68.6135C12.1846 68.0278 12.3773 66.4457 12.0893 65.1981C11.9422 64.5659 11.8463 64.0766 11.7187 63.228C11.5911 62.3842 11.4958 61.5363 11.4297 60.6854C11.3682 59.8857 11.336 59.083 11.3285 58.2822C11.3267 58.082 11.3276 57.8807 11.3285 57.6795C11.335 57.1852 11.3168 57.9861 11.3337 57.4895C11.3482 57.0388 11.3722 56.5877 11.4048 56.1382C11.6433 52.811 12.2605 49.8276 13.3244 46.778C15.4445 40.7059 19.052 35.1803 23.9302 30.9163C33.7439 22.3393 47.6993 20.6805 59.5623 25.4771C66.1643 28.1457 71.9597 32.6302 75.7614 38.5374C76.4438 39.5989 77.8459 40.0667 78.8866 39.1877C79.9153 38.3196 80.0553 36.5823 79.347 35.4808Z" fill="#231F20"/>
+                  <path d="M72.0075 25.5997C74.2624 30.8817 76.5154 36.1629 78.7683 41.444C79.2278 39.8381 79.6893 38.2331 80.1497 36.6253C75.0406 34.8739 69.9295 33.1217 64.8204 31.3702C63.319 30.8549 62.2217 36.0258 64.0169 36.6422C69.1279 38.3945 74.237 40.1459 79.3481 41.8982C80.1151 42.1609 80.7203 40.598 80.8533 40.1427C81.15 39.124 81.145 38.0522 80.7294 37.0795C78.4745 31.7975 76.2216 26.5164 73.9686 21.2352C73.4789 20.088 72.3774 21.3356 72.1083 21.926C71.5798 23.0806 71.5147 24.444 72.0075 25.5997Z" fill="#231F20"/>
+                  </g>
+                  <defs>
+                  <clipPath id="clip0_92_28">
+                  <rect width="70.1515" height="63.5748" fill="white" transform="translate(86.9419 26.8848) rotate(114.5)"/>
+                  </clipPath>
+                  </defs>
+                </svg>  
+              </div>
+            </div>
+            <div class="dyad_card dyad_card2">
+              <div class="dyad_textBox dyad_right">
+                <picture aria-label="This is a image">
+                  <source
+                    srcset="{{ 'dyad_wave.gif' |  asset_img_url: 'master'  }}, {{ 'dyad_wave.gif' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img alt="This is a image" class="dyad_wave" src="{{ 'dyad_wave.gif' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-ninth.title2' | t }}</h2>
+                <p class="dyad_p-text">{{ 'dyadpro.section-ninth.desc2' | t }}</p>
+                <p class="dyad_p-text"></p>
+              </div>
+              {% case shop.locale %}
+                {% when 'it' %}
+                <picture aria-label="This is a image">
+                  <source srcset="{{ 'dyad_s9_bedroom_mob_it.jpg' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                  <source
+                    srcset="{{ 'dyad_s9_bedroom_it.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_s9_bedroom_it.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img alt="This is a image" class="dyad_bedroom" src="{{ 'dyad_s9_bedroom_it.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+                {% else %}
+                <picture aria-label="This is a image">
+                  <source srcset="{{ 'dyad_s9_bedroom_mob.jpg' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                  <source
+                    srcset="{{ 'dyad_s9_bedroom.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_s9_bedroom.jpg' |  asset_img_url: 'master'  }} 2x"
+                    media="(min-width:0px)" loading="lazy">
+                  <img alt="This is a image" class="dyad_bedroom" src="{{ 'dyad_s9_bedroom.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                </picture>
+              {% endcase %}
+              
+              <div class="dyad_arrow dyad_arrow2 dyad_EQ-PC">
+                <svg width="101" height="76" viewBox="0 0 101 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M87.4587 57.337C86.952 50.5611 84.5514 43.9296 80.9807 38.5102C77.1842 32.7464 72.2262 28.0319 66.1336 24.6089C53.9765 17.7804 38.8764 18.3738 26.69 24.8376C19.8166 28.4841 13.9243 33.8399 9.9485 40.548C8.84119 42.4171 5.73382 39.1667 6.71514 37.5118C14.298 24.7208 28.4936 16.6517 43.2234 15.7364C58.5552 14.7823 73.066 22.5701 82.0505 34.8111C87.1494 41.7589 90.4177 50.0373 91.0633 58.6538C91.1388 59.6588 90.2829 60.2351 89.363 59.9108C88.3314 59.5443 87.5407 58.4114 87.4587 57.337Z" fill="#231F20"/>
+                  <path d="M7.81806 33.1368C8.01647 36.5225 8.21656 39.909 8.41498 43.2947C7.36356 42.3987 6.31215 41.5028 5.26074 40.6068C8.49024 39.1347 11.719 37.6643 14.9485 36.1922C16.318 35.5681 19.2754 38.9347 17.6442 39.6797C14.4144 41.1477 11.1849 42.6198 7.95544 44.0919C7.35167 44.3669 6.42609 43.7112 6.02949 43.3725C5.47553 42.8981 4.84627 42.1751 4.79954 41.4033C4.60349 38.0166 4.4034 34.6301 4.20499 31.2444C4.1445 30.222 5.25335 30.3501 5.89181 30.6773C6.73602 31.1132 7.75925 32.115 7.81806 33.1368Z" fill="#231F20"/>
+                </svg>  
+              </div>
+            </div>
+          </section>
+          <section data-section="10" class="dyad_section dyad_section-tenth">
+            <div class="dyad_content">
+              <div class="dyad_textBox">
+                <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-tenth.title' | t }}</h2>
+                <p class="dyad_tentext dyad_p-text">{{ 'dyadpro.section-tenth.desc1' | t }} {{ 'dyadpro.section-tenth.desc2_html' | t }}</p>
+                <div class="dyad_dataCard">
+                  <div class="dyad_dataCardBox">
+                    <h3 class="dyad_font-bold">{{ 'dyadpro.section-tenth.subtitle1' | t }}</h3>
+                    <p class="dyad_p-tips">{{ 'dyadpro.section-tenth.unit1' | t }}</p>
+                  </div>
+                  <div class="dyad_dataCardBox">
+                    <h3 class="dyad_font-bold">{{ 'dyadpro.section-tenth.subtitle2' | t }}</h3>
+                    <p class="dyad_p-tips">{{ 'dyadpro.section-tenth.unit2' | t }}</p>
+                  </div>
+                </div>
+                <div class="dyad_dataCard dyad_purple">
+                  <div class="dyad_dataCardBox">
+                    <h3 class="dyad_font-bold">{{ 'dyadpro.section-tenth.subtitle3' | t }}</h3>
+                    <p class="dyad_p-tips">{{ 'dyadpro.section-tenth.unit3' | t }}</p>
+                  </div>
+                  <div class="dyad_dataCardBox">
+                    <h3 class="dyad_font-bold">{{ 'dyadpro.section-tenth.subtitle4_html' | t }}</h3>
+                    <p class="dyad_p-tips">{{ 'dyadpro.section-tenth.unit4' | t }}</p>
+                  </div>
+                  <div class="dyad_dataCardBox dyad_dataCardBox3">
+                    <h3 class="dyad_font-bold">{{ 'dyadpro.section-tenth.subtitle5' | t }}</h3>
+                    <p class="dyad_p-tips">{{ 'dyadpro.section-tenth.unit5' | t }}</p>
+                  </div>
+                </div>
+              </div>
+              <picture aria-label="This is a image">
+                <source srcset="{{ 'dyad_s10_robot_mob.png' |  asset_img_url: 'master'  }}" media="(max-width: 751.98px)">
+                <source
+                  srcset="{{ 'dyad_s10_robot.png' |  asset_img_url: 'master'  }}, {{ 'dyad_s10_robot.png' |  asset_img_url: 'master'  }} 2x"
+                  media="(min-width:0px)" loading="lazy">
+                <img alt="This is a image" class="dyad_robot" src="{{ 'dyad_s10_robot.png' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+              <div class="dyad_arrow">
+                <svg width="205" height="127" viewBox="0 0 205 127" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M189.32 83.6071C164.532 94.7448 136.03 96.8857 109.879 89.656C83.7326 82.431 61.0527 66.0312 45.305 44.0159C36.5077 31.7168 30.0762 17.7257 26.4545 3.04695C26.0542 1.42737 23.3477 1.17855 22.0678 1.45333C20.5247 1.78738 19.262 2.84057 19.6699 4.49384C26.3864 31.7173 42.8406 56.1278 64.9911 73.2143C87.7913 90.8086 116.576 99.5271 145.286 98.6049C161.691 98.0792 178.005 94.4402 192.985 87.7114C194.301 87.121 195.289 85.6449 194.176 84.3637C193.065 83.0925 190.778 82.9533 189.32 83.6071Z" fill="white"/>
+                  <path d="M179.294 102.353C186.326 97.027 193.358 91.7036 200.39 86.3776C201.296 85.6908 201.217 84.4553 200.577 83.6426C199.723 82.5573 198.381 82.2279 197.064 82.1504C189.27 81.6889 181.479 81.2284 173.685 80.7669C172.294 80.6832 170.423 81.7264 170.744 83.3313C171.096 85.0963 173.242 85.6638 174.742 85.7525C182.536 86.214 190.327 86.6745 198.12 87.136C197.011 85.7278 195.902 84.3196 194.791 82.9078C187.759 88.2337 180.727 93.5571 173.695 98.883C172.331 99.9156 173.214 101.677 174.38 102.408C175.82 103.314 177.907 103.404 179.294 102.353Z" fill="white"/>
+                </svg>  
+              </div>
+            </div>
+          </section>
+          <section data-section="11" class="dyad_section dyad_section-eleventh">
+            <div class="dyad_stickybox">
+              <div class="dyad_contentBox">
+                <div class="dyad_picBox">
+                  <div class="dyad_lavender"></div>
+                  <picture aria-label="This is a image">
+                    <source
+                      srcset="{{ 'dyad_s11_robot.png' |  asset_img_url: 'master'  }}, {{ 'dyad_s11_robot.png' |  asset_img_url: 'master'  }} 2x"
+                      media="(min-width:0px)">
+                    <img alt="This is a image" class="dyad_robot" src="{{ 'dyad_s11_robot.png' |  asset_img_url: 'master'  }}">
+                  </picture>
+                  <picture aria-label="This is a image">
+                    <source
+                      srcset="{{ 'dyad_s11_dog.gif' |  asset_img_url: 'master'  }}, {{ 'dyad_s11_dog.gif' |  asset_img_url: 'master'  }} 2x"
+                      media="(min-width:0px)">
+                    <img alt="This is a image" class="dyad_dog" src="{{ 'dyad_s11_dog.gif' |  asset_img_url: 'master'  }}">
+                  </picture>
+                </div>
+                <div class="dyad_textBox">
+                  <h2 class="dyad_font-bold dyad_p-subtitle">{{ 'dyadpro.section-eleventh.title' | t }}</h2>
+                  <p class="dyad_p-text">{{ 'dyadpro.section-eleventh.desc' | t }}</p>
+                  <div class="dyad_dataCard">
+                    <div>
+                      <h3 class="dyad_font-bold">{{ 'dyadpro.section-eleventh.subtitle1' | t }}</h3>
+                      <p class="dyad_p-tips">{{ 'dyadpro.section-eleventh.unit1' | t }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section data-section="12" class="dyad_section dyad_section-twelfth">
+
+    </section>
+    <section data-section="13" class="dyad_section dyad_section-thirteenth">
+      <div class="dyad_stickybox dyad_EQ-PC-FL">
+        <div class="dyad_title dyad_p-subtitle">{{ 'dyadpro.section-thirteenth.title' | t }}</div>
+        <div class="dyad_movebox">
+          <div class="dyad_rolling-box dyad_roll1">
+            <div class="dyad_rolling-box-wrapper swiper" id="qswiper12">
+              <ul class="dyad_cont swiper-wrapper">
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <source
+                      srcset="{{ 'dyad_pic_1.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_pic_1.jpg' |  asset_img_url: 'master'  }} 2x"
+                      media="(min-width:0px)" loading="lazy">
+                    <img alt="This is a image" src="{{ 'dyad_pic_1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <!-- <source srcset="{{ 'dyad_pic_1.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_pic_1.jpg' |  asset_img_url: 'master'  }} 2x" 
+                    media="(max-width:1200px)" loading="lazy">
+                    <source srcset="{{ 'dyad_pic_2.jpg' |  asset_img_url: 'master'  }}, {{ 'dyad_pic_2.jpg' |  asset_img_url: 'master'  }} 2x" 
+                    media="(min-width:0px)" loading="lazy"> -->
+                    <img alt="This is a image" src="{{ 'dyad_pic_2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_5.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_6.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_7.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="dyad_rolling-box dyad_roll2">
+            <div class="dyad_rolling-box-wrapper swiper" id="qswiper12-1">
+              <ul class="dyad_cont dyad_ swiper-wrapper">
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_8.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_9.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_10.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_11.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_12.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_13.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_14.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+                <li class="dyad_item-box swiper-slide">
+                  <picture aria-label="This is a image">
+                    <img alt="This is a image" src="{{ 'dyad_pic_15.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+                  </picture>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dyad_stickybox dyad_EQ-MOB-FL">
+        <div class="dyad_title dyad_p-subtitle">{{ 'dyadpro.section-thirteenth.title' | t }}</div>
+        <div class="swiper dyad_movebox" id="qswiper12_mob">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob1.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob2.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob3.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob4.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob5.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob6.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob7.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob8.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob9.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob10.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob11.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob12.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob13.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob14.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+            <div class="swiper-slide dyad_move-item">
+              <picture aria-label="This is a image">
+                <img alt="This is a image" src="{{ 'dyad_pic_mob15.jpg' |  asset_img_url: 'master'  }}" loading="lazy">
+              </picture>
+            </div>
+          </div>
+          <div class="swiper-button-next dyad_button dyad_next"><svg width="17" height="29" viewBox="0 0 17 29" fill="none">
+              <path d="M2 2L14 14.5L2 27" stroke="#fff" stroke-width="3" /></svg></div>
+          <div class="swiper-button-prev dyad_button dyad_prev"><svg width="17" height="29" viewBox="0 0 17 29" fill="none">
+              <path d="M15 2L3 14.5L15 27" stroke="#fff" stroke-width="3" /></svg></div>
+        </div>
+      </div>
+    </section>
+    <section data-section="14" class="dyad_section dyad_email-container">
+      <div class="dyad_text-area">
+        <!-- form元素要保留 -->
+        <section class="dyad_email dyad_container">
+          {% form 'customer' %}
+            {{ form.errors | default_errors }}
+            {% if form.posted_successfully? %}
+                <div class="dyad_newsletter--form dyad_py-9 dyad_space-responsive">
+                    <div class="dyad_note dyad_form-success">{{ 'general.index.subscription_success' | t }}</div>
+                </div>
+            {% else %}
+            <h2 class="dyad_p-title">{{ 'dyadpro.email-container.email.h2' | t }}</h2>
+            <p class="dyad_p-desc">{{ 'dyadpro.email-container.email.label' | t }}</p>
+            <div class="dyad_p-input">
+                <input type="hidden" name="contact[tags]" value="{{ shop.locale }}-dyad-pro">
+                <div class="dyad_input-box" style="border: 1px solid #d6d6d6;">
+                    <input style="outline: none;" type="email" required value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'dyadpro.email-container.email.Email_address' | t }}" name="contact[email]" id="Email" autocorrect="off" autocapitalize="off">
+                    <span class="dyad_bg-primary">
+                        <button id="Subscribe" type="submit"
+                        aria-label="Subscription now">
+                        <span>
+                          <svg 
+                            xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            width="24px" height="25px">
+                            <image  x="0px" y="0px" width="24px" height="25px"  xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                          </svg>
+                        </span>
+                        <span class="dyad_newsletter__submit-text--small">
+                            <span class="dyad_icon dyad_icon-arrow-right" aria-hidden="true"></span>
+                        </span>
+                        </button>
+                    </span>
+                </div>
+            </div>
+            {% endif %}
+          {% endform %}
+        </section>
+      </div>
+    </section>
+
+    <section data-section="15" class="dyad_section dyad_contrast-container dyad_EQ-PC">
+      <div class="dyad_container-title">
+        <p class="dyad_p-title">{{ 'dyadpro.compare.title' | t }}</p>
+      </div>
+      <table class="dyad_compare-table">
+        <tr>
+          <th>{{ 'dyadpro.compare.item1' | t }}</th>
+          <th>{{ 'dyadpro.compare.item2' | t }}</th>
+        </tr>
+        <tr>
+          <td><img src="{{ 'dyad_dyadpro.png' |  asset_img_url: 'master'  }}" alt="Dyad-Pro"></td>
+          <td><img src="{{ 'dyad_dyad.png' |  asset_img_url: 'master'  }}" alt="Dyad"></td>
+        </tr>
+        <tr>
+          <td>
+            {% if section.settings.open_purchase1 %}
+              <button class="dyad_buy-now purchase-sales-channel-btn" product-name="Dyad-Pro" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link1 }}"><button class="dyad_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% endif %}
+
+          </td>
+          <td>
+            {% if section.settings.open_purchase2 %}
+              <button class="dyad_buy-now purchase-sales-channel-btn" product-name="Dyad" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+            <a href="{{ section.settings.btn_link2 }}"><button class="dyad_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% endif %}
+
+          </td>
+        </tr>
+        <tr>
+          <td><p>{{ 'dyadpro.compare.item1-1' | t }}</p></td>
+          <td><p>{{ 'dyadpro.compare.item1-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'dyadpro.compare.item2-1' | t }}</p></td>
+          <td><p>{{ 'dyadpro.compare.item2-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'dyadpro.compare.item3-1_html' | t }}</p></td>
+          <td><p>{{ 'dyadpro.compare.item3-2_html' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'dyadpro.compare.item4-1_html' | t }}</p></td>
+          <td><p>{{ 'dyadpro.compare.item4-2_html' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'dyadpro.compare.item5-1' | t }}</p></td>
+          <td><p>{{ 'dyadpro.compare.item5-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'dyadpro.compare.item6-1' | t }}</p></td>
+          <td><p>{{ 'dyadpro.compare.item6-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'dyadpro.compare.item7-1' | t }}</p></td>
+          <td><p>{{ 'dyadpro.compare.item7-2' | t }}</p></td>
+        </tr>
+        <tr>
+          <td><p>{{ 'dyadpro.compare.item8-1' | t }}</p></td>
+          <td><p>{{ 'dyadpro.compare.item8-2' | t }}</p></td>
+        </tr>
+      </table>
+      <div class="dyad_see-more-div">
+        <a role="button" class="dyad_see-more-a" href="/pages/wet-dry-vacuum-compare">{{ 'dyadpro.compare.see_more_btn' | t }}</a>
+      </div>
+    </section>
+    <section data-section="16" class="dyad_section dyad_contrast-container dyad_EQ-MOB-FL">
+      <div class="dyad_container-title">
+        <p class="dyad_p-title">{{ 'dyadpro.compare.title' | t }}</p>
+        <p class="dyad_p-subtitle">{{ 'dyadpro.compare.subtitle' | t }}</p>
+      </div>
+      <div class="dyad_compare">
+        <div class="dyad_left">
+          <div class="dyad_info">
+            <img src="{{ 'dyad_dyadpro.png' |  asset_img_url: 'master'  }}" alt="Dyad-Pro">
+            <h5>{{ 'dyadpro.compare.item1' | t }}</h5>
+            {% if section.settings.open_purchase1 %}
+              <button class="dyad_buy-now purchase-sales-channel-btn" product-name="Dyad-Pro" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text1 }}</button>
+            {% else %}
+              <a href="{{ section.settings.btn_link1 }}"><button class="dyad_buy-now">{{ section.settings.btn_text1 }}</button></a>
+            {% endif %}
+          </div>
+          <div class="dyad_info">
+            <img src="{{ 'dyad_dyad.png' |  asset_img_url: 'master'  }}" alt="Dyad">
+            <h5>{{ 'dyadpro.compare.item2' | t }}</h5>
+            {% if section.settings.open_purchase2 %}
+              <button class="dyad_buy-now purchase-sales-channel-btn" product-name="Dyad" data-toggle="modal" data-target="#product-sales-channel">{{ section.settings.btn_text2 }}</button>
+            {% else %}
+            <a href="{{ section.settings.btn_link2 }}"><button class="dyad_buy-now">{{ section.settings.btn_text2 }}</button></a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="dyad_right">
+          <div class="dyad_function">
+            <p>{{ 'dyadpro.compare.item1-1' | t }}</p>
+            <p>{{ 'dyadpro.compare.item2-1' | t }}</p>
+            <p>{{ 'dyadpro.compare.item3-1_html' | t }}</p>
+            <p>{{ 'dyadpro.compare.item4-1_html' | t }}</p>
+            <p>{{ 'dyadpro.compare.item5-1' | t }}</p>
+            <p>{{ 'dyadpro.compare.item6-1' | t }}</p>
+            <p>{{ 'dyadpro.compare.item7-1' | t }}</p>
+            <p>{{ 'dyadpro.compare.item8-1' | t }}</p>
+          </div>
+          <div class="dyad_function">
+            <p>{{ 'dyadpro.compare.item1-2' | t }}</p>
+            <p>{{ 'dyadpro.compare.item2-2' | t }}</p>
+            <p>{{ 'dyadpro.compare.item3-2_html' | t }}</p>
+            <p>{{ 'dyadpro.compare.item4-2_html' | t }}</p>
+            <p>{{ 'dyadpro.compare.item5-2' | t }}</p>
+            <p>{{ 'dyadpro.compare.item6-2' | t }}</p>
+            <p>{{ 'dyadpro.compare.item7-2' | t }}</p>
+            <p>{{ 'dyadpro.compare.item8-2' | t }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="dyad_see-more-div">
+        <a role="button" class="dyad_see-more-a" href="/pages/wet-dry-vacuum-compare">{{ 'dyadpro.compare.see_more_btn' | t }}</a>
+      </div>
+    </section>
+
+    <section data-section="17" class="dyad_section dyad_notes-container">
+      <p>{{ 'dyadpro.notes-container.comment.comment_html' | t }}</p>
+      <p>{{ 'dyadpro.notes-container.comment.comment1_html' | t }}</p>
+      <p>{{ 'dyadpro.notes-container.comment.comment2_html' | t }}</p>
+      <p>{{ 'dyadpro.notes-container.comment.comment3_html' | t }}</p>
+      <p>{{ 'dyadpro.notes-container.comment.comment4_html' | t }}</p>
+    </section>
+  </div>
+  <div class="dyad_full_screen_video">
+    <button type="button" class="dyad_video-close dyad_modal-close" data-dismiss="modal" aria-label="Close">
+        <img alt="This is a image" class="dyad_ico-close" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="dyad_full_video" role="document">
+      <div class="dyad_modal-body">
+        <div class="dyad_embed-responsive dyad_embed-responsive-16by9">
+          <iframe
+            class="dyad_as-youtube-video"
+            id="youtubeVideoFrame"
+            src="https://www.youtube-nocookie.com/embed/{{ 'dyadpro.youtubeVideo' | t }}?enablejsapi=1&modestbranding=1&showinfo=0&rel=0&theme=light&color=white&controls=1&disablekb=1"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script defer src="{{ 'dyad_main.js' | asset_url }}"></script>
+
+{% schema %}
+  {
+    "name": "page",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showPurchase",
+        "label": "Show purchase btn",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchaseText",
+        "label": "purchase btn text",
+        "default": "Purchase Now"
+      },
+      {
+        "type": "text",
+        "id": "btn_text1",
+        "label": "compare btn text 1",
+        "default": "Coming Soon"
+      },
+      {
+        "type": "text",
+        "id": "btn_link1",
+        "label": "btn link1"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase1",
+        "label": "compare btn 1 open purchase",
+        "default": false
+      }, 
+      {
+        "type": "text",
+        "id": "btn_text2",
+        "label": "compare btn text 2",
+        "default": "Coming Soon"
+      }, 
+      {
+        "type": "text",
+        "id": "btn_link2",
+        "label": "btn link2"
+      },
+      {
+        "type": "checkbox",
+        "id": "open_purchase2",
+        "label": "compare btn 2 open purchase",
+        "default": false
+      }, 
+      {
+        "type": "checkbox",
+        "id": "show_recommend",
+        "label": "Show recommend navigation",
+        "default": false
+      }, {
+        "type": "text",
+        "id": "recommend_product_title",
+        "label": "Recommend product title",
+        "default": "Roborock S7 MaxV"
+      }, {
+        "type": "text",
+        "id": "recommend_product_btn",
+        "label": "Recommend product button",
+        "default": "Buy now"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "recommend_product",
+        "name": "Recommend product",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Recommend product"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Product image",
+            "info": "180 x 180.jpg recommended"
+          },
+          {
+            "type": "text",
+            "id": "product_name",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_class_name_prefix",
+            "label": "Product class name prefix for SEO"
+          }, {
+            "type": "text",
+            "id": "link1",
+            "label": "link1"
+          }, {
+            "type": "image_picker",
+            "id": "link_image1",
+            "label": "link image 1",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link2",
+            "label": "link2"
+          }, {
+            "type": "image_picker",
+            "id": "link_image2",
+            "label": "link image 2",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link3",
+            "label": "link3"
+          }, {
+            "type": "image_picker",
+            "id": "link_image3",
+            "label": "link image 3",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link4",
+            "label": "link4"
+          }, {
+            "type": "image_picker",
+            "id": "link_image4",
+            "label": "link image 4",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link5",
+            "label": "link5"
+          }, {
+            "type": "image_picker",
+            "id": "link_image5",
+            "label": "link image 5",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link6",
+            "label": "link6"
+          }, {
+            "type": "image_picker",
+            "id": "link_image6",
+            "label": "link image 6",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link7",
+            "label": "link7"
+          }, {
+            "type": "image_picker",
+            "id": "link_image7",
+            "label": "link image 7",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link8",
+            "label": "link8"
+          }, {
+            "type": "image_picker",
+            "id": "link_image8",
+            "label": "link image 8",
+            "info": "70 x 25.jpg recommended"
+          }, {
+            "type": "text",
+            "id": "link9",
+            "label": "link9"
+          }, {
+            "type": "image_picker",
+            "id": "link_image9",
+            "label": "link image 9",
+            "info": "70 x 25.jpg recommended"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

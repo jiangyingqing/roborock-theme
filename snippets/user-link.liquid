@@ -1,0 +1,110 @@
+{% assign locale_region = 'eu' %}
+{% case shop.locale %}
+  {% when 'en' or 'en-CA' or 'en-AU' or 'en-MY' or 'en-SG' or 'en-SA' or 'en-AE' or 'th' or 'vi' or 'zh-TW' or 'zh-HK' or 'ko' or 'id' %}
+    {% assign locale_region = 'us' %}
+{% endcase %}
+
+{% assign mapped_locale = shop.locale %}
+{% case shop.locale %}
+  {% when 'en-CA' %}
+    {% assign mapped_locale = 'ca' %}
+  {% when 'en-GB' %}
+    {% assign mapped_locale = 'uk' %}
+  {% when 'zh-TW' %}
+    {% assign mapped_locale = 'taiwan' %}
+{% endcase %}
+
+<div class="user-link-wrapper">
+  <div style="display:none">{{ customer }}</div>
+  <a
+    class="user-link GA4-account"
+    aria-label="account"
+    href="{% if customer or template.name == 'login' or template.name == 'register' %}{{ routes.account_url }}?page=1{% else %}https://{{ locale_region }}account.roborock.com/login/entry?lang={{ mapped_locale }}&service={{ request.origin }}{% endif %}">
+    {{ 'ro_user.svg' | inline_asset_content }}
+  </a>
+  {% if customer %}
+  <nav class="user-menu">
+    <a class="nav-link-group {% if request.page_type contains 'customers/account' %}active{% endif %}"
+      href="{{ routes.account_url }}?page=1&searchVal=">
+      <p style="padding: 4px 0;white-space: nowrap;">{{ 'customer.sidebar.account' | t }}</p>
+    </a>
+    <a class="nav-link-group {% if request.page_type contains 'customers/addresses' %}active{% endif %}"
+      href="{{ routes.account_addresses_url }}">
+      <p style="padding: 4px 0;white-space: nowrap;">{{ 'customer.sidebar.addresses' | t }}</p>
+    </a>
+    <a class="nav-link-group {% if request.page_type contains 'pages/points' %}active{% endif %}" href="/pages/points">
+      <p style="padding: 4px 0;white-space: nowrap;">{{ 'customer.sidebar.points' | t }}</p>
+    </a>
+    <a class="nav-link-group {% if request.path contains 'pages/recycle-order' %}active{% endif %}" href="/pages/recycle-order">
+      <p style="padding: 4px 0;white-space: nowrap;">{{ 'customer.sidebar.recycle_order' | t }}</p>
+    </a>
+    <a class="nav-link-group {% if request.path contains 'pages/customers-active-coupons' %}active{% endif %}" href="/pages/customers-active-coupons">
+      <p style="padding: 4px 0;white-space: nowrap;">{{ 'customer.sidebar.active_coupons' | t }}</p>
+    </a>
+    <a class="nav-link-group {% if request.path contains 'pages/customers-refer-and-earn' %}active{% endif %}" href="/pages/customers-refer-and-earn">
+      <p style="padding: 4px 0;white-space: nowrap;">{{ 'customer.sidebar.refer_earn' | t }}</p>
+    </a>
+  </nav>
+  {% endif %}
+</div>
+
+{% style %}
+  .user-link-wrapper {
+    display: inline-flex;
+    height: 32px;
+    align-items: center;
+    position: relative;
+  }
+  .user-link-wrapper .user-link {
+    display: inline-flex;
+  }
+
+  .user-link-wrapper .user-menu {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    z-index: 1000;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.075);
+  }
+
+  .user-link-wrapper:hover .user-menu {
+    display: block;
+  }
+
+{% endstyle %}
+
+<script>
+    var loginStatus = !!document.querySelector('#as-logged-in')
+    var cookieStatus = getCookie('rk_user_login')
+    // 已登出
+    if (!loginStatus && cookieStatus) {
+      delCookie('rk_user_login')
+      window.location.href = 'https://{{ locale_region }}account.roborock.com/singleSignOut?lang={{ mapped_locale }}&service={{ request.origin }}'
+    }
+
+    function delCookie(name)
+    {
+      var exp = new Date();
+      exp.setTime(exp.getTime() - 1);
+      var cval=getCookie(name);
+      if(cval!=null)
+        document.cookie= name + "="+cval+";expires="+exp.toGMTString();
+    }
+
+    function getCookie(cname)
+    {
+      var name = cname + "=";
+      var ca = document.cookie.split(';');
+      for(var i=0; i<ca.length; i++)
+      {
+        var c = ca[i].trim();
+        if (c.indexOf(name)==0) return c.substring(name.length,c.length);
+      }
+      return "";
+    }
+</script>

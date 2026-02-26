@@ -1,0 +1,272 @@
+<section class="new reviews intro-section bg-white  space-responsive _feature-products-section">
+  <div class="container">
+    <h2 class="container-header display-2 text-center font-family-bold">{{ section.settings.title}}</h2>
+    <div class="as-responsive-carousel carousel slide pb-6  space-responsive">
+      <ol class="carousel-indicators as-carousel-indicators">
+        {% for block in section.blocks %}
+        <li class="carousel-indicator as-carousel-indicator mx-0{% if forloop.first %} active{% endif %}"
+          data-target="#feature-products" data-slide-to="{{ forloop.index0 }}"></li>
+        {% endfor %}
+      </ol>
+      <div class="carousel-inner as-carousel-slides">
+        {% for block in section.blocks %}
+        <div class="carousel-item px-3 as-carousel-slide{% if forloop.first %} active{% endif %}">
+          <div class="reviews-wrap card bg-transparent overflow-hidden border-0">
+            <!-- <div class="reviews-img-pd" style="background:url({{ block.settings.desktop_image | img_url: 'master' }}) no-repeat center;background-size: cover;"> -->
+            <div class="reviews-img-pd">
+              <picture>
+                <img alt="{{ block.settings.paragraph }}" class="slide-lazy-img" loading="lazy"
+                  src="{{ block.settings.desktop_image | img_url: 'master' }}"
+                  style="object-fit:cover;object-position:center center;width:100%;"
+                  title="{{ block.settings.paragraph }}">
+              </picture>
+            </div>
+            <a class="ig-review-link" target="_blank" rel="nofollow" href="{{ block.settings.link }}">
+              <div class="reviews-content w-100  space-responsive">
+                <p class="lead card-text">{{ block.settings.title }}</p>
+                <div class="ico-bar2   space-responsive"></div>
+                <p class="reviews-title  d-block ">“{{ block.settings.paragraph }}”</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+        <!-- <div class="carousel-item px-3 as-carousel-slide active">
+          <div class="reviews-wrap card bg-transparent overflow-hidden border-0">
+            <div class="reviews-img-pd" style="background:url({{ 'homepage-review1.jpg' | asset_img_url: 'master' }}) no-repeat center;background-size: cover;"></div>
+            <a class="ig-review-link" target="_blank" rel="nofollow" href="https://www.instagram.com/p/B9QQCZYg413/">
+              <div class="reviews-content w-100 p-4 space-responsive">
+                <i class="reviews-title h6 d-block pt-4 pb-2 py-sm-0">“신혼살림으로 장만해서 1년반동안 잘 사용중인 로봇청소기”</i>
+                <div class="ico-bar2 d-inline-block mt-6 mb-2 space-responsive"></div>
+                <p class="lead card-text font-family-bold">eunyoung0292</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="carousel-item px-3 as-carousel-slide">
+          <div class="reviews-wrap card bg-transparent overflow-hidden border-0">
+            <div class="reviews-img-pd" style="background:url({{ 'homepage-review2.jpg' | asset_img_url: 'master' }}) no-repeat center;background-size: cover;"></div>
+            <a class="ig-review-link" target="_blank" rel="nofollow" href="https://www.instagram.com/p/B9h0AgBh9hz/">
+              <div class="reviews-content w-100 p-4 space-responsive">
+                <i class="reviews-title h6 d-block pt-4 pb-2 py-sm-0">“Tested the Robot Vacuum on the new rug this morning. It seems to work fine on it which is good to see!”</i>
+                <div class="ico-bar2 d-inline-block mt-6 mb-2 space-responsive"></div>
+                <p class="lead card-text font-family-bold">cam.shand</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="carousel-item px-3 as-carousel-slide">
+          <div class="reviews-wrap card bg-transparent overflow-hidden border-0">
+            <div class="reviews-img-pd" style="background:url({{ 'homepage-review3.jpg' | asset_img_url: 'master' }}) no-repeat center;background-size: cover;"></div>
+            <a class="ig-review-link" target="_blank" rel="nofollow" href="https://www.instagram.com/p/B83xDm6he76/">
+              <div class="reviews-content w-100 p-4 space-responsive">
+                <i class="reviews-title h6 d-block pt-4 pb-2 py-sm-0">“Powiem tylko tyle, najlepszy prezent jaki mąż mógł mi zrobić”</i>
+                <div class="ico-bar2 d-inline-block mt-6 mb-2 space-responsive"></div>
+                <p class="lead card-text font-family-bold">annamariaweronika</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="carousel-item px-3 as-carousel-slide">
+          <div class="reviews-wrap card bg-transparent overflow-hidden border-0">
+            <div class="reviews-img-pd" style="background:url({{ 'homepage-review4.jpg' | asset_img_url: 'master' }}) no-repeat center;background-size: cover;"></div>
+            <a class="ig-review-link" target="_blank" rel="nofollow" href="https://www.instagram.com/p/B7lmzDOJ-Wh/">
+              <div class="reviews-content w-100 p-4 space-responsive">
+                <i class="reviews-title h6 d-block pt-4 pb-2 py-sm-0">“Okay, i still hate you, Roborock. You interrupt my nap... And it's pure coincidence i do nap near you. Always.”</i>
+                <div class="ico-bar2 d-inline-block mt-6 mb-2 space-responsive"></div>
+                <p class="lead card-text font-family-bold">oricorgi</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="carousel-item px-3 as-carousel-slide">
+          <div class="reviews-wrap card bg-transparent overflow-hidden border-0">
+            <div class="reviews-img-pd" style="background:url({{ 'homepage-review5.jpg' | asset_img_url: 'master' }}) no-repeat center;background-size: cover;"></div>
+            <a class="ig-review-link" target="_blank" rel="nofollow" href="https://www.instagram.com/p/B7SBYdUhmQ5/?igshid=18l1iduikggtp">
+              <div class="reviews-content w-100  space-responsive">
+                <p class="lead card-text">{{ block.settings.title }}</p>
+                <div class="ico-bar2 d-inline-block  space-responsive"></div>
+                <p class="reviews-title  d-block ">“{{ block.settings.paragraph }}”</p>
+              </div>
+            </a>
+          </div>
+        </div> -->
+      </div>
+      <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+        <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+          <svg class="svg-primary" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="svg-hover" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+        <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3">
+          <svg class="svg-primary" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="svg-hover" width="12" height="22">
+            <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none" fill-rule="evenodd"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="sr-only">Next</span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .new .container-header {
+    padding-top: 200px;
+    padding-bottom: 90px;
+  }
+
+  .new .carousel-indicator.active {
+    background-color: #EB0029 !important;
+  }
+
+  .new .reviews-wrap .reviews-content {
+    background: rgba(0, 0, 0, 0.80);
+    color: #fff;
+    padding: 24px;
+  }
+
+  .new .reviews-wrap .reviews-content .reviews-title {
+    color: #FFF;
+    font-family: Proxima-Nova;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .new .reviews-wrap .reviews-content .lead {
+    color: #FFF;
+    font-family: ProximaNova-Bold;
+    font-size: 20px;
+    line-height: normal;
+  }
+
+  .new .ico-bar2 {
+    background-color: #fff;
+    height: 1px;
+    width: 30px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+
+
+  @media (max-width: 752px) {
+    .new .container-header {
+      padding-top: 90px;
+      padding-bottom: 40px;
+    }
+
+    .new .reviews-wrap .reviews-content {
+      background: #F9F9F9;
+      color: #000;
+    }
+
+    .new .reviews-wrap .reviews-content .lead {
+      color: #000;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .new .ico-bar2 {
+      background-color: #000;
+      margin: 16px auto;
+    }
+
+    .reviews .reviews-wrap .reviews-content .reviews-title {
+      min-height: 3rem;
+      color: #000;
+      text-align: center;
+      font-family: Proxima-Nova;
+      font-size: 14px;
+      line-height: 24px;
+    }
+  }
+</style>
+{% schema %}
+{
+"name": "Carousel",
+"settings": [
+{
+"type": "text",
+"id": "title",
+"label": "Heading",
+"default": "Banner title"
+}
+],
+"blocks": [
+{
+"type": "carousel",
+"name": "Carousel item",
+"settings": [
+{
+"type": "header",
+"content": "Carousel item"
+},
+{
+"type": "image_picker",
+"id": "desktop_image",
+"label": "Image",
+"info": ".jpg recommended"
+},
+{
+"type": "text",
+"id": "title",
+"label": "Heading",
+"default": "Banner title"
+},
+{
+"type": "text",
+"id": "paragraph",
+"label": "Paragraph",
+"default": "Banner description"
+},
+{
+"type": "url",
+"id": "link",
+"label": "Banner link"
+}
+]
+}
+],
+"presets": [
+{
+"name": "Carousel of comment - customize",
+"category": "Carousel"
+}
+]
+}
+{% endschema %}
+
+<style>
+  .slide-lazy-img {
+    height: 506.75px;
+  }
+
+  @media (max-width:1487px) {
+    .slide-lazy-img {
+      height: 371.6px;
+    }
+  }
+
+  @media (max-width:1127px) {
+    .slide-lazy-img {
+      height: 368.2px;
+    }
+  }
+
+  @media (max-width:750px) {
+    .slide-lazy-img {
+      height: 350px;
+    }
+  }
+</style>

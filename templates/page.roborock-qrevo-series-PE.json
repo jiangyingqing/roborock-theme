@@ -1,0 +1,175 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "bootstrap",
+  "sections": {
+    "roborock-qrevo-series-PE": {
+      "type": "roborock-qrevo-series-PE",
+      "blocks": {
+        "recommend_product_8frziK": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/PE_Black_360_360.png",
+            "product_name": "Qrevo L",
+            "product_class_name_prefix": "qrevo-l",
+            "link1": "https://www.ozon.ru/product/robot-pylesos-roborock-qrevo-l-black-russkaya-versiya-2568432642/?at=XQtkVgPXQFzkryZkh86kKxiZ6QpLJuQ4AVL3TJApJ70&from_sku=2561238412&oos_search=false",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        },
+        "recommend_product_iDQGbE": {
+          "type": "recommend_product",
+          "settings": {
+            "image": "shopify://shop_images/PE_White_360_360.png",
+            "product_name": "Qrevo L",
+            "product_class_name_prefix": "qrevo-l",
+            "link1": "https://ozon.ru/product/robot-pylesos-roborock-qrevo-l-white-russkaya-versiya-2561238412/?hs=1&utm_source=site&utm_medium=cpc&utm_campaign=vendor_org_2259900_roborock.ru&utm_content=qrevoel",
+            "link_image1": "shopify://shop_images/Ozon_Navigation_Bar.png",
+            "link2": "",
+            "link3": "",
+            "link4": "",
+            "link5": "",
+            "link6": "",
+            "link7": "",
+            "link8": "",
+            "link9": ""
+          }
+        }
+      },
+      "block_order": [
+        "recommend_product_8frziK",
+        "recommend_product_iDQGbE"
+      ],
+      "settings": {
+        "showPurchase": true,
+        "purchaseText": "Купить",
+        "show_recommend": true,
+        "recommend_product_title": "Roborock Qrevo L",
+        "recommend_product_btn": "Купить",
+        "showYoutubeVideo": false,
+        "youtubeVideoId": "",
+        "showFamilyImage": false,
+        "show_compare": true,
+        "show_merge_columns": false,
+        "show_Qrevo_Series": true,
+        "open_purchase_Qrevo_Series": true,
+        "btn_text_Qrevo_Series": "Купить",
+        "btn_link_Qrevo_Series": "",
+        "show_Qrevo_Slim": false,
+        "open_purchase_Qrevo_Slim": false,
+        "btn_text_Qrevo_Slim": "",
+        "btn_link_Qrevo_Slim": "",
+        "show_Qrevo_Master": false,
+        "open_purchase_Qrevo_Master": false,
+        "btn_text_Qrevo_Master": "",
+        "btn_link_Qrevo_Master": "",
+        "show_Qrevo_MaxV": false,
+        "open_purchase_Qrevo_MaxV": false,
+        "btn_text_Qrevo_MaxV": "",
+        "btn_link_Qrevo_MaxV": "",
+        "show_Qrevo_Pro": false,
+        "open_purchase_Qrevo_Pro": false,
+        "btn_text_Qrevo_Pro": "",
+        "btn_link_Qrevo_Pro": "",
+        "show_Qrevo_Plus": false,
+        "open_purchase_Qrevo_Plus": false,
+        "btn_text_Qrevo_Plus": "",
+        "btn_link_Qrevo_Plus": "",
+        "show_Qrevo_L": true,
+        "open_purchase_Qrevo_L": true,
+        "btn_text_Qrevo_L": "Купить",
+        "btn_link_Qrevo_L": "",
+        "show_Qrevo_S": false,
+        "open_purchase_Qrevo_S": false,
+        "btn_text_Qrevo_S": "",
+        "btn_link_Qrevo_S": "",
+        "show_Qrevo": false,
+        "open_purchase_Qrevo": false,
+        "btn_text_Qrevo": "",
+        "btn_link_Qrevo": "",
+        "show_Qrevo_EdgeC": false,
+        "open_purchase_Qrevo_EdgeC": false,
+        "btn_text_Qrevo_EdgeC": "",
+        "btn_link_Qrevo_EdgeC": ""
+      }
+    },
+    "saleschannel": {
+      "type": "saleschannel",
+      "blocks": {
+        "channel_rpMBh9": {
+          "type": "channel",
+          "settings": {
+            "title": "Ozon",
+            "image": "shopify://shop_images/Ozon_Detailed_Page.png"
+          }
+        },
+        "channel_m3Hrbf": {
+          "type": "channel",
+          "settings": {
+            "title": "aliexpress",
+            "image": "shopify://shop_images/aliexpress_Detailed_Page.png"
+          }
+        },
+        "channel_qb3iyL": {
+          "type": "channel",
+          "settings": {
+            "title": "WB",
+            "image": "shopify://shop_images/WB_Detailed_Page.png"
+          }
+        },
+        "channel_ePR9e4": {
+          "type": "channel",
+          "settings": {
+            "title": "Yandex",
+            "image": "shopify://shop_images/Yandex_Detailed_Page.png"
+          }
+        }
+      },
+      "block_order": [
+        "channel_rpMBh9",
+        "channel_m3Hrbf",
+        "channel_qb3iyL",
+        "channel_ePR9e4"
+      ],
+      "settings": {
+        "pageQuiz": "shopify://pages/help-me-choose"
+      }
+    },
+    "subscription-popup": {
+      "type": "subscription-popup",
+      "settings": {
+        "title": "Следите за новостями",
+        "desc": "Будьте первыми, кто узнает об эксклюзивных предложениях, новинках продукции, акциях и многом другом.",
+        "suc_title": "SUCCESS!",
+        "suc_desc": "Your discount code is automatically added to your checkout page !",
+        "suc_btn": "CONTINUE & USE DISCOUNT",
+        "coupon_amount": "$15",
+        "coupon": "ROBOROCKS"
+      }
+    },
+    "back_to_top_con_eY8xbN": {
+      "type": "back-to-top-con",
+      "settings": {}
+    }
+  },
+  "order": [
+    "roborock-qrevo-series-PE",
+    "saleschannel",
+    "subscription-popup",
+    "back_to_top_con_eY8xbN"
+  ]
+}

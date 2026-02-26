@@ -1,0 +1,235 @@
+{% if section.settings.showRibbon %}
+    <link rel="stylesheet" href="{{ 'swiper11-bundle.min.css' | asset_url }}">
+  
+    <style>
+        #shopify-section-topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            z-index: 9999;
+        }
+  
+        #shopify-section-header {
+            position: fixed;
+            top: 50px;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            z-index: 9998;
+        }
+  
+        #shopify-section-header .navbar-wrapper.is_fixed {
+            top: 50px;
+        }
+  
+        #shopify-section-header #as-nav-search {
+            padding-top: 50px;
+        }
+  
+        .site-wrapper {
+            margin-top: 100px;
+        }
+        .ad-bar{
+          position:relative;
+        }
+        .ad-bar-content{
+          width:100%;
+          height:100%;
+          position:relative;
+        }
+        .topbar-swiper{
+          height:100%;
+        }
+        .topbar-swiper .swiper-pagination{
+          bottom:0;
+        }
+        .topbar-swiper .swiper-pagination .swiper-pagination-bullet{
+          background:#333;
+          width:4px;
+          height:4px;
+          border-radius:4px;
+        }
+        .topbar-swiper .swiper-pagination .swiper-pagination-bullet-active{
+          background:#fff;
+        }
+        .topbar-swiper .swiper-slide a:hover{
+          text-decoration: underline;
+        }
+        .ad-bar-content .topbar-swiper .swiper-slide a{
+          margin-left: 0px;
+          display: inline;
+          box-sizing: border-box;
+        }
+        .topbar-swiper .swiper-slide p{
+          height:100%;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          padding-bottom:4px;
+          background-color: #BC0D2D;
+          box-sizing: border-box;
+        }
+        @media (min-width: 1128px) {
+            #shopify-section-header {
+                height: 53px;
+            }
+  
+            .site-wrapper {
+                margin-top: 103px;
+            }
+        }
+  
+        @media (min-width: 1488px) {
+            #shopify-section-header {
+                height: 60px;
+            }
+            .site-wrapper {
+                margin-top: 110px;
+            }
+        }
+    </style>
+    <div class="ad-bar" style="background-color: #BC0D2D;"
+        {% for block in section.blocks %}
+            {% if block.type=='notopbar_page' %}
+                {%if block.settings.nav_url contains handle %} style="display: none!important;" {% endif %}
+            {% elsif block.type=='collection' %}
+                {% for product in collections[block.settings.collection].products %}
+                    {% if product.url contains handle %}
+                        {% if template.name=='product' %} style="display: none!important;" {% endif %}
+                    {% endif %}
+                {%endfor %}
+            {% elsif block.type=='blog' %}
+                {% for blog in blogs[block.settings.blog].articles %}
+                    {% if blog.url contains handle %}
+                        {% if template.name=='article' %} style="display: none!important;" {% endif %}
+                    {% endif %}
+                {%endfor %}
+            {% endif %}
+        {% endfor %}>
+        <div class="ad-bar-content">
+            <div class="topbar-swiper">
+                <div class="swiper-wrapper">
+                    {% for block in section.blocks %}
+                        {% if block.type=='topbar_item' %}
+                        <div class="swiper-slide">
+                          <a href="{{ block.settings.ribbonLink }}">
+                            <p class="ad-bar-content-text" style="text-align: center;">
+                                {{ block.settings.ribbon_html}}
+                                {% if block.settings.ribbon_learn_more_aliExpress.size > 0 %}<a class="topbar-link" style="text-decoration: underline;margin: 0 4px;"><b>{{ block.settings.ribbon_learn_more_aliExpress}} ></a></b>{% endif %}
+                            </p>
+                          </a>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+  
+        </div>
+    </div>
+    <script src="{{ 'swiper11-bundle.min.js' | asset_url }}"></script>
+    <script>
+        var mySwiper = new Swiper ('.topbar-swiper', {
+              direction: 'horizontal',
+              autoplay:true,
+              autoplay: {
+                  delay: 10000
+              },
+              loop: true,
+              effect: 'fade',
+              pagination:{
+                  el: '.swiper-pagination'
+              }
+        })
+        </script>
+    {% else %}
+    <style>
+        #shopify-section-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            z-index: 9999;
+        }
+  
+        /* .site-wrapper {
+            margin-top: 50px;
+        } */
+  
+        @media (min-width: 1128px) {
+            #shopify-section-header {
+                height: 53px;
+            }
+  
+            /* .site-wrapper {
+                margin-top: 53px;
+            } */
+        }
+  
+        @media (min-width: 1488px) {
+            #shopify-section-header {
+                height: 60px;
+            }
+  
+            /* .site-wrapper {
+                margin-top: 60px;
+            } */
+        }
+    </style>
+    {% endif %}
+    {% schema %}
+        {
+            "name": "Topbar",
+            "settings": [
+                {
+                    "type": "checkbox",
+                    "id": "showRibbon",
+                    "label": "Show topbar",
+                    "default": false
+                }
+            ],
+            "blocks": [
+                {
+                    "type": "notopbar_page",
+                    "name": "Notopbar Page",
+                    "settings": [
+                        {
+                            "type": "header",
+                            "content": "Notopbar"
+                        },
+                        {
+                            "type": "url",
+                            "id": "nav_url",
+                            "label": "Link",
+                            "info": "Fill in the URL that you don't want show topbar"
+                        }
+                    ]
+                },{
+                    "type": "topbar_item",
+                    "name": "Topbar Item",
+                    "settings": [
+  
+                        {
+                            "type": "text",
+                            "id": "ribbon_html",
+                            "label": "Topbar text"
+                        },
+                        {
+                            "type": "text",
+                            "id": "ribbon_learn_more_aliExpress",
+                            "label": "Topbar learn more"
+                        },
+                        {
+                            "type": "text",
+                            "id": "ribbonLink",
+                            "label": "Topbar link"
+                        }
+                    ]
+                }
+  
+            ]
+        }
+    {% endschema %}

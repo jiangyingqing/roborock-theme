@@ -1,0 +1,706 @@
+<style>
+  .tenth-anniversary-send-new-product {
+    width: 100%;
+    background-color: #ffffff;
+  }
+  .tenth-anniversary-send-new-product .top {
+    margin-left: 14.58%;
+  }
+  .tenth-anniversary-send-new-product .top-title {
+    font-family: ProximaNova-Semibold;
+    font-size: 50px;
+    line-height: 1;
+    color: #000000;
+    margin-bottom: 16px;
+  }
+  .tenth-anniversary-send-new-product .top-des {
+    font-family: ProximaNova-Regular;
+    font-size: 14px;
+    line-height: 1.1;
+    color: #898989;
+    margin-bottom: 40px;
+  }
+  .tenth-anniversary-send-new-product .content {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content:center;
+    background-color: #fafafa;
+  }
+  .tenth-anniversary-send-new-product .content .item {
+    {% comment %} flex: 1; {% endcomment %}
+    width:33.33%;
+    background-color: #fafafa;
+    border-right: 1px solid rgba(225, 225, 225, 1);
+    border-top: 1px solid rgba(225, 225, 225, 1);
+    border-bottom: 1px solid rgba(225, 225, 225, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3.3% 7.29% 3.75% 7.29%;
+  }
+  .tenth-anniversary-send-new-product .content .item-box{
+    width: 100%;
+    position: relative;
+  
+  }
+  .tenth-anniversary-send-new-product .content .item2 {
+    padding-left: 15.56%;
+    padding-right: 15.56%;
+    width:50%
+  }
+  
+  .tenth-anniversary-send-new-product .content .item4 {
+    padding-left: 3.2%;
+    padding-right: 3.2%;
+    width:25%;
+  }
+  .tenth-anniversary-send-new-product .content .item4n:nth-child(n+4){
+    border-top: 0px solid rgba(225, 225, 225, 1);
+  }
+  .tenth-anniversary-send-new-product .content .item3n:nth-child(n+3){
+    border-top: 0px solid rgba(225, 225, 225, 1);
+  }
+  .tenth-anniversary-send-new-product .content .item:last-child {
+    border-right: 0;
+  }
+
+  .tenth-anniversary-send-new-product .content .item .tip {
+    padding: 7px 12px;
+    background-color: #ffd4be;
+    border-radius: 50px;
+    font-size: 15px;
+    line-height: 24px;
+    color: #eb0029;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .tenth-anniversary-send-new-product .content .item .img {
+    width: 100%;
+  }
+  .tenth-anniversary-send-new-product .content .item .img img {
+    width: 100%;
+  }
+  .tenth-anniversary-send-new-product .content .item .product-title {
+    font-family: ProximaNova-Semibold;
+    margin-top: 24px;
+    font-size: 20px;
+    line-height: 1;
+    color: #000000;
+    margin-bottom: 12px;
+    width: 100%;
+  }
+  .tenth-anniversary-send-new-product .content .item .product-des {
+    font-family: ProximaNova-Regular;
+    font-size: 15px;
+    line-height: 20px;
+    color: #4b4b4b;
+    margin-bottom: 8px;
+    width: 100%;
+  }
+  .tenth-anniversary-send-new-product .content .item .product-des3 {
+    {% comment %} margin-bottom: 24px; {% endcomment %}
+  }
+  .tenth-anniversary-send-new-product .content .item .product-prize {
+    font-family: ProximaNova-Semibold;
+    font-size: 20px;
+    line-height: 1;
+    color: #000000;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+  .tenth-anniversary-send-new-product .content .item .product-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-top:24px;
+  }
+  
+  .tenth-anniversary-send-new-product .content .item .product-btn-center{
+    justify-content: center;
+  }
+  .tenth-anniversary-send-new-product .content .item .product-btn .more {
+    padding: 15px 0px;
+    border: 1px solid #000000;
+    border-radius: 50px;
+    display: flex;
+      width: 47%;
+    justify-content: center;
+    align-items: center;
+    background-color: #fafafa;
+    font-size: 14px;
+    line-height: 1;
+    color: #000000;
+    z-index: 1;
+    position: relative;
+    cursor: pointer;
+    background-clip: padding-box; /*important*/
+  }
+  .tenth-anniversary-send-new-product .content .item .product-btn .oprate-buy {
+    padding: 15px 0px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    background-color: #000000;
+      width: 47%;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    
+  }
+  .tenth-anniversary-send-new-product .content .item .product-btn .more:hover{
+    background: linear-gradient(90deg, #EA0029 0%, #FF6517 100%);
+    color: transparent;
+    /* For Safari */
+    background-clip: text;
+    
+  }
+  .tenth-anniversary-send-new-product .content .item .product-btn .more:hover {
+    border-color: transparent;
+  }
+  .tenth-anniversary-send-new-product .content .item .product-btn .border-box {
+    position: absolute;
+    width: 47%;
+    top:0;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+    background-image: linear-gradient(to right, #fafafa, #fafafa), linear-gradient(90deg, #EA0029 0%, #FF6517 100%);
+    height:100%;
+  }
+  
+
+  .tenth-anniversary-send-new-product .content .item .product-btn .oprate-buy:hover{
+    background: linear-gradient(90deg, #EA0029 0%, #FF6517 100%) !important;
+  }
+  .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.2)!important;
+  }
+  @media (min-width: 2560px) {
+    .tenth-anniversary-send-new-product .top{
+      margin-left:22.58%
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn {
+      {% comment %} zoom:1.32 {% endcomment %}
+    }
+  }
+  @media (max-width: 2560px) {
+    .tenth-anniversary-send-new-product .top{
+      margin-left:22.58%
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn {
+      {% comment %} zoom:1.28 {% endcomment %}
+    }
+  }
+  @media (max-width: 2460px) {
+    .tenth-anniversary-send-new-product .top{
+      margin-left:20.58%
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn {
+      {% comment %} zoom:1.2 {% endcomment %}
+    }
+  }
+  @media (max-width: 2300px) {
+    .tenth-anniversary-send-new-product .top{
+      margin-left:18.58%
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn {
+      {% comment %} zoom:1.16 {% endcomment %}
+    }
+  }
+  @media (max-width: 2200px) {
+    .tenth-anniversary-send-new-product .top{
+      margin-left:16.58%
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn {
+      {% comment %} zoom:1.06 {% endcomment %}
+    }
+  }
+  @media (max-width: 2100px) {
+    .tenth-anniversary-send-new-product .top{
+      margin-left:15.58%
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn {
+      zoom:1
+    }
+  }
+  @media (max-width: 1920px) {
+    .tenth-anniversary-send-new-product .top{
+      margin-left:14.58%
+    }
+  }
+  @media (max-width: 1900px) {
+    .tenth-anniversary-send-new-product .content .item,
+    .tenth-anniversary-send-new-product .top {
+      zoom: 0.9;
+    }
+  }
+  @media (max-width: 1800px) {
+    .tenth-anniversary-send-new-product .content .item,
+    .tenth-anniversary-send-new-product .top {
+      zoom: 0.86;
+    }
+  }
+  @media (max-width: 1700px) {
+    .tenth-anniversary-send-new-product .content .item,
+    .tenth-anniversary-send-new-product .top {
+      zoom: 0.82;
+    }
+  }
+  @media (max-width: 1600px) {
+    .tenth-anniversary-send-new-product .content .item,
+    .tenth-anniversary-send-new-product .top {
+      zoom: 0.78;
+    }
+  }
+  @media (max-width: 1500px) {
+    .tenth-anniversary-send-new-product .content .item,
+    .tenth-anniversary-send-new-product .top {
+      zoom: 0.76;
+    }
+  }
+  @media (max-width: 1400px) {
+    .tenth-anniversary-send-new-product .content .item,
+    .tenth-anniversary-send-new-product .top {
+      zoom: 0.7;
+    }
+  }
+  @media (max-width: 1300px) {
+    .tenth-anniversary-send-new-product .content .item,
+    .tenth-anniversary-send-new-product .top {
+      zoom: 0.62;
+    }
+  }
+  @media (max-width: 1200px) {
+    .tenth-anniversary-send-new-product .content .item,
+    .tenth-anniversary-send-new-product .top {
+      zoom: 0.6;
+    }
+  }
+  @media (max-width: 750px) {
+    .tenth-anniversary-send-new-product .top {
+      margin-left: 0;
+      zoom: 1;
+    }
+    .tenth-anniversary-send-new-product .top-title {
+      width: 80%;
+      font-family: ProximaNova-Semibold;
+      font-size: 36px;
+      text-align: center;
+      line-height: 1;
+      color: #000000;
+      margin-bottom: 24px;
+      margin-left: 50%;
+      transform: translateX(-50%);
+    }
+    .tenth-anniversary-send-new-product .top-des {
+      font-size: 15px;
+      line-height: 17px;
+      margin-bottom: 32px;
+      text-align: center;
+      width: 78%;
+      margin-left: 50%;
+      transform: translateX(-50%);
+    }
+    .tenth-anniversary-send-new-product .content {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+    }
+    .tenth-anniversary-send-new-product .content .item {
+      width:100%;
+      zoom: 1;
+      border-right: 0px solid rgba(225, 225, 225, 1);
+      border-top: 1px solid rgba(225, 225, 225, 1);
+      border-bottom: 0px solid rgba(225, 225, 225, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 32px 60px  32px;
+    }
+    .tenth-anniversary-send-new-product .content .item4n:nth-child(n+4){
+      border-top: 1px solid rgba(225, 225, 225, 1);
+    }
+    .tenth-anniversary-send-new-product .content .item3n:nth-child(n+3){
+      border-top: 1px solid rgba(225, 225, 225, 1);
+    }
+    .tenth-anniversary-send-new-product .content .item:last-child{
+      border-bottom: 1px solid rgba(225, 225, 225, 1);
+    }
+    .tenth-anniversary-send-new-product .content .item .product-title {
+      margin-top: 24px;
+      font-size: 20px;
+      line-height: 1;
+      color: #000000;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+    .tenth-anniversary-send-new-product .content .item .product-des {
+      font-size: 15px;
+      line-height: 19px;
+      color: #4b4b4b;
+      margin-bottom: 8px;
+      width: 100%;
+    }
+    .tenth-anniversary-send-new-product .content .item .product-des3 {
+      {% comment %} margin-bottom: 24px; {% endcomment %}
+    }
+    .tenth-anniversary-send-new-product .content .item .product-prize {
+      font-size: 20px;
+      line-height: 1;
+      color: #000000;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn-center{
+      justify-content: center !important;
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn .more {
+      padding: 15px 0px;
+      width: 47%;
+      border: 1px solid #000000;
+      border-radius: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #fafafa;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .tenth-anniversary-send-new-product .content .item .product-btn .oprate-buy {
+      padding: 15px 0px;
+      border-radius: 50px;
+      display: flex;
+      justify-content: center;
+      width: 47%;
+      align-items: center;
+      color: #ffffff;
+      background-color: #000000;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .tenth-anniversary-send-new-product .content .item .tip {
+      padding: 6px 12px;
+      background-color: #ffd4be;
+      border-radius: 50px;
+      font-size: 13px;
+      line-height: 24px;
+      color: #eb0029;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+</style>
+<script src="{{ 'jquery.js' | asset_url }}" type="text/javascript"></script>
+
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<script defer src="{{ 'index.js' | asset_url }}"></script>
+
+{% if section.settings.show_section10 %}
+  <div class="tenth-anniversary-send-new-product">
+    <div class="top">
+      {% if section.settings.title and section.settings.title != '' %}
+        <div class="top-title">{{ section.settings.title }}</div>
+      {% endif %}
+      {% if section.settings.des  and section.settings.des != ''  %}
+        <div class="top-des">{{ section.settings.des }}</div>
+      {% endif %}
+    </div>
+    <div class="content">
+      {% assign total_blocks = section.blocks.size %}
+      {%- for block in section.blocks -%}
+        {% if total_blocks > 6  %}
+        <div class="item item4 item4n">
+        {% elsif total_blocks == 6 %}
+        <div class="item item3n">
+        {% elsif total_blocks == 5 %}
+        <div class="item item3n">
+        {% elsif total_blocks == 4 %}
+        <div class="item item4">
+        {% elsif total_blocks == 3 %}
+        <div class="item ">
+        {% endif %}
+          <div class="item-box">
+                {% if block.settings.tip and block.settings.tip != ''%}
+                  <div class="tip">{{ block.settings.tip }}</div>
+                {% endif %}
+                {% if block.settings.item_img and block.settings.item_img != ''%}
+                  <div class="img" >
+                    <img src="{{ block.settings.item_img  | img_url:'master' }}" alt="" />
+                  </div>
+                {% endif %}
+                {% if block.settings.item_title and block.settings.item_title != '' %}
+                  <div class="product-title">{{ block.settings.item_title }}</div>
+                {% endif %}
+                {% if block.settings.item_des1_show and block.settings.item_des1 and block.settings.item_des1 != '' %}
+                  <div class="product-des">{{ block.settings.item_des1 }}</div>
+                {% endif %}
+                {% if block.settings.item_des2_show and block.settings.item_des2 and block.settings.item_des2 != '' %}
+                  <div class="product-des">{{ block.settings.item_des2 }}</div>
+                {% endif %}
+                {% if block.settings.item_des3_show and block.settings.item_des3 and block.settings.item_des3 != '' %}
+                  <div class="product-des">{{ block.settings.item_des3 }}</div>
+                {% endif %}
+                {% if block.settings.item_des4_show and block.settings.item_des4 and block.settings.item_des4 != '' %}
+                  <div class="product-des">{{ block.settings.item_des4 }}</div>
+                {% endif %}
+                {% if block.settings.item_des5_show and block.settings.item_des5 and block.settings.item_des5 != '' %}
+                  <div class="product-des">{{ block.settings.item_des5 }}</div>
+                {% endif %}
+                {% if block.settings.item_des6_show and block.settings.item_des6 and block.settings.item_des6 != '' %}
+                  <div class="product-des product-des3">{{ block.settings.item_des6 }}</div>
+                {% endif %}
+                {% if block.settings.prize and block.settings.prize != ''%}
+                  <div class="product-prize">{{ block.settings.prize }}</div>
+                {% endif %}
+
+          </div>
+          <div class="product-btn {% if block.settings.btn_more_show == false or block.settings.btn_Acheter_show == false %} product-btn-center {% endif %}">
+            {% if block.settings.btn_more_show and block.settings.btn_more != '' and block.settings.btn_more_link != '' %}
+              <div class="more" onclick="handleLink('{{ block.settings.btn_more_link }}')">{{ block.settings.btn_more }}</div>
+              <div class="border-box"></div>
+            {% endif %}
+            {% if block.settings.btn_Acheter_show and block.settings.btn_Acheter != '' and block.settings.btn_Acheter_link != '' %}
+              {% comment %} <button class="S8MAXVULTRA_buy-now purchase-sales-channel-btn" product-name="S8-MaxV-Ultra" data-toggle="modal" data-target="#product-sales-channel">xxxx</button> {% endcomment %}
+              <div  class="oprate-buy multiple-purchase-sales-channel-btn" onclick="changeParams('{{  block.settings.purchase_btn_product_name }}')" product-name="{{ block.settings.purchase_btn_product_name }}" data-toggle="modal" data-target="#multiple-sales-channel">{{ block.settings.btn_Acheter }}</div>
+            {% endif %}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {% render 'multiple-sales-channel' %}
+  </div>
+
+{% endif %}
+
+
+<script>
+  function handleLink(link){
+    window.location.href = link
+  }
+  function changeParams(paramsId) {
+    {% comment %} console.log('333333333') {% endcomment %}
+      {% comment %} // 准备要添加的参数
+      var paramToAdd = '/' + paramsId;
+      {% comment %} console.log('11111111111', paramToAdd) {% endcomment %}
+      // 获取当前的URL
+      var currentUrl = window.location.pathname;
+      // 检查参数是否已经存在
+      if (currentUrl.indexOf(paramToAdd) === -1) {
+          // 如果不存在，添加参数
+          var newUrl = currentUrl + paramToAdd;
+          // 使用pushState来修改URL而不刷新页面
+          history.pushState({}, '', newUrl);
+      } {% endcomment %}
+  }
+  $(document).ready(function () {
+    let itemLen = $('.tenth-anniversary-send-new-product .content .item').length
+    {% comment %} console.log('itemLen', itemLen) {% endcomment %}
+    if(!isPhone){
+      if(itemLen == 5){
+        $('.tenth-anniversary-send-new-product .content .item').eq(3).css({
+        'flex': '1',
+         "padding-left": "15.56%", 
+         "padding-right": "15.56%",
+        })
+        $('.tenth-anniversary-send-new-product .content .item').eq(4).css({
+          'flex': '1',
+           "padding-left": "15.56%", 
+           "padding-right": "15.56%",
+          })
+      }else if(itemLen == 7){
+        $('.tenth-anniversary-send-new-product .content .item').eq(4).css('width', '33.33%')
+        $('.tenth-anniversary-send-new-product .content .item').eq(5).css('width', '33.33%')
+        $('.tenth-anniversary-send-new-product .content .item').eq(6).css('width', '33.33%')
+      }
+      if(itemLen == 5 || itemLen == 6){
+          $('.tenth-anniversary-send-new-product .content .item').eq(2).css({
+            "border-right": "0"
+          })
+      }else if( itemLen == 7 || itemLen == 8){
+        $('.tenth-anniversary-send-new-product .content .item').eq(3).css({
+          "border-right": "0"
+        })
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "tenth Section10",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section10",
+      "label": "tenth Section10",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section10 title"
+    },
+    {
+      "type": "text",
+      "id": "des",
+      "label": "Section10 des"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "product's item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "item_title",
+          "label": "item_title"
+        },
+        {
+          "type": "text",
+          "id": "item_des1",
+          "label": "item_des1"
+        },
+        {
+          "type": "text",
+          "id": "item_des2",
+          "label": "item_des2"
+        },
+        {
+          "type": "text",
+          "id": "item_des3",
+          "label": "item_des3"
+        },
+        {
+          "type": "text",
+          "id": "item_des4",
+          "label": "item_des4"
+        },
+        {
+          "type": "text",
+          "id": "item_des5",
+          "label": "item_des5"
+        },
+        {
+          "type": "text",
+          "id": "item_des6",
+          "label": "item_des6"
+        },
+        {
+          "type": "image_picker",
+          "id": "item_img",
+          "label": "item_img_pc（size：720×620）"
+        },
+        {
+          "type": "image_picker",
+          "id": "item_img_m",
+          "label": "item_img_m（size：720×620）"
+        },
+        {
+          "type": "text",
+          "id": "prize",
+          "label": "prize"
+        },
+        {
+          "type": "text",
+          "id": "btn_more",
+          "label": "btn_more"
+        },
+        {
+          "type": "text",
+          "id": "btn_Acheter",
+          "label": "btn_Acheter"
+        },
+        {
+          "type": "text",
+          "id": "tip",
+          "label": "tip"
+        },
+        {
+          "type": "text",
+          "id": "btn_more_link",
+          "label": "btn_more_link"
+        },
+        {
+          "type": "text",
+          "id": "btn_Acheter_link",
+          "label": "btn_Acheter_link"
+        },
+        {
+          "type": "text",
+          "id": "purchase_btn_product_name",
+          "label": "Purchase button product name"
+        },
+        {
+          "type": "checkbox",
+          "id": "btn_more_show",
+          "label": "show btn_more_show",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "btn_Acheter_show",
+          "label": " show btn_Acheter_show",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "item_des1_show",
+          "label": " show item_des1_show",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "item_des2_show",
+          "label": " show item_des2_show",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "item_des3_show",
+          "label": " show item_des3_show",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "item_des4_show",
+          "label": " show item_des4_show",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "item_des5_show",
+          "label": " show item_des5_show",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "item_des6_show",
+          "label": " show item_des6_show",
+          "default": true
+        },
+      ]
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="{{ 'store-collection-index.css' | asset_url }}">
+{% layout 'bootstrap' %}
+<style>
+  .btn{
+    font-size: 14px;
+  }
+</style>
+<main class="overflow-hidden" role="main" id="root">
+  {% include 'back-to-top' %}
+  
+  {% section 'store-collection-content' %}
+  {% section 'store-collection-text-row-with-image' %}
+
+  {%- comment -%}{%- assign rcmds_handle = page.handle | append: '-recommendations' -%}{%- endcomment -%}
+  {%- assign rcmds_handle = page.handle | append: '-featured-products' %}
+  {%- assign rcmds_collection = collections[rcmds_handle] -%}
+  {%- if rcmds_collection != blank -%}
+    {%- assign products = rcmds_collection.products -%}
+    {%- assign page_title = page.title | downcase -%}
+    {%- assign title = rcmds_collection.title | downcase | remove: page_title -%}
+    {%- if products.size > 0 -%}
+    <section class="store-recommendations">
+      <div class="container">
+        <div class="mb-sm-n3 mt-sm-n4">
+          <h2 class="heading display-5 font-bold text-capitalize text-sm-center pt-8 pb-6 space-responsive">{{ title }}</h2>
+        </div>
+        {% render 'store-collection-recommendations', products: products %}
+      </div>
+    </section>
+    {%- endif -%}
+  {%- endif -%}
+  
+  {% section 'store-collection-list' %}
+  {% section 'store-collection-product' %}
+  {% section 'store-collection-information' %}
+</main>
+
+
+
+<script defer src="{{ 'store-collection-index.js' | asset_url }}"></script>
+<!--产品页Breadcrumb-->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Roborock Store",
+      "item": "{{ shop.url }}/pages/roborock-store"
+    }]
+  }
+</script>
+<script type="text/javascript">
+  var dataLayer = dataLayer || [];
+  dataLayer.push({
+      event: 'crto_homepage',
+      crto: {
+        email: ''
+      }
+  });
+</script>
+

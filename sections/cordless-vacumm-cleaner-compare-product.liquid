@@ -1,0 +1,1063 @@
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'compare-index.css' | asset_url }}">
+
+<script defer src="{{ 'compare-index.js' | asset_url }}"></script>
+{% if page.handle == 'new-store-test' or page.handle == 'roborock-store' %}
+<link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'store-collection-index.css' | asset_url }}">
+{% endif %}
+{% if page.handle == 'new-deals-test' or page.handle == 'new-amazon-deals-test' or page.handle == 'deals' or page.handle == 'roborock-deals' or page.handle == 'app-deals' %}
+  <link rel="stylesheet" href="{{ 'index.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'store-collection-index.css' | asset_url }}">
+  <link rel="stylesheet" href="{{ 'store-collectionPage-index.css' | asset_url }}">
+{% endif %}
+
+
+<style>
+    .as-compare-model-cordless .container{
+      padding: 0;
+      position:relative;
+    }
+    .as-compare-model-cordless .title-container{
+      padding-top: 250px;
+    }
+    .as-compare-model-cordless .container .compare-section-title{
+      height: auto;
+      font-weight: 400 !important;
+    }
+    .as-compare-model-cordless .is-sticky.sticky-nav{
+      box-shadow: none;
+    }
+    .as-compare-model-cordless .is-sticky.sticky-nav .container{
+
+    }
+    .as-compare-model-cordless .z-surface.relative .container{
+      border-radius:0;
+    }
+    .as-compare-model-cordless .input-box{
+      padding-top: 30px !important;
+    }
+    .product-list .product-select-wrap .product-selected span{
+      line-height: 1.2;
+    }
+    .as-compare-model-cordless .core-box .container{
+      padding-bottom: 40px !important;
+      border-radius: 0 0 12px 12px !important;
+    }
+    .as-compare-model-cordless .container .compare-title-wrap .compare-sort,
+    .as-compare-model-cordless .container .compare-title-wrap .compare-title{
+      color:#343434;
+      padding-left:0 !important;
+    }
+
+    /** 改成只有1列对比修改的样式 以及注释了部分html**/
+    .as-compare-model-cordless .flex-box-padding{
+      padding:0 9rem;
+    }
+    {% if section.settings.show_num == '1' %}
+    .as-compare-model-cordless .container .compare-title-wrap{
+      width: 35%;
+    }
+    .as-compare-model-cordless .container .compare-product-wrap{
+      width: 65%;
+    }
+    {% else %}
+     .as-compare-model-cordless .flex-box-padding{
+      padding:0 5rem;
+    }
+    {% endif %}
+    .as-compare-model-cordless .container .product-list{
+      width: 100%;
+    }
+    .as-compare-model-cordless .container .compare-product-list{
+      width: 100%!important;
+    }
+    .as-compare-model-cordless .container .product-select-wrap{
+      max-width: 377px;
+    }
+    .as-compare-model-cordless .lh80{
+      height: 80px;
+    }
+    /** 改成只有1列对比修改的样式**/
+
+    .as-compare-model-cordless .container .product-list .product-price,
+    .as-compare-model-cordless .container .product-list .product-title{
+      /**height:48px;**/
+    }
+    .navbar-content-item>a{
+      padding: 21.5px 30px;
+    }
+    ._feature-products-section .carousel-control-prev,
+    ._feature-products-section .carousel-control-next{
+      opacity: 0;
+    }
+    ._feature-products-section .carousel-control-prev :hover,
+    ._feature-products-section .carousel-control-next :hover{
+      opacity: 1;
+    }
+    @media (min-width:752px){
+      .as-compare-model-cordless .container{max-width:650px}
+    }
+    @media (min-width:1128px){
+      .as-compare-model-cordless .container{max-width:980px}
+    }
+
+    @media (min-width: 1488px){
+        .as-compare-model-cordless .container{
+            max-width: 1302px;
+            border-radius: 12px;
+        }
+    }
+    @media (max-width:1128px){
+      .as-compare-model-cordless .flex-box-padding{
+        padding:0 2rem;
+      }
+    }
+    @media (max-width:752px){
+      .as-compare-model-cordless .title-container{
+        padding-top: 180px;
+      }
+      .as-compare-model-cordless .container .compare-section-title{
+         padding-right:60px;
+       }
+       .as-compare-model-cordless .container .compare-title-wrap .compare-title{
+         text-align:center;
+       }
+       .as-compare-model-cordless .flex-box-padding{
+        padding:0 1rem;
+      }
+      /** 改成只有1列对比修改的样式 以及注释了部分html**/
+      .as-compare-model-cordless .container .compare-title-wrap{
+        width: 100%;
+      }
+      .as-compare-model-cordless .container .compare-product-wrap{
+        width: 100%;
+      }
+      .as-compare-model-cordless .container .product-list{
+        width: 100%;
+      }
+      .as-compare-model-cordless .container .compare-product-list{
+        width: 100%!important;
+      }
+      .as-compare-model-cordless .container .product-select-wrap{
+        width: 60%!important;
+      }
+      .sm\:hidden {
+        display: none;
+      }
+      /** 改成只有1列对比修改的样式**/
+    }
+</style>
+
+{% comment %} {% if page.handle == 'wet-dry-vacuum-compare' %} {% endcomment %}
+<style>
+  .compare-title-wrap {
+    width: 25% !important;
+  }
+  .compare-product-wrap {
+    width: 75% !important;
+  }
+  .compare-answer, .compare-title {
+    height: 80px !important;
+  }
+
+  @media screen and (max-width: 600px) {
+    .compare-title-wrap {
+      width: 100% !important;
+      position: absolute;
+    }
+    .compare-product-wrap {
+      width: 100% !important;
+    }
+    .compare-answer, .compare-title {
+      height: 105px !important;
+    }
+  }
+</style>
+{% comment %} {% endif %} {% endcomment %}
+
+<style>
+  html,body{
+    font-size: 16px;
+  }
+
+  .product-button{
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .product-select-list{
+    min-height: 43px;
+    line-height: 125% !important;
+    height: auto !important;
+    padding: 12px 0;
+  }
+</style>
+
+{%- for block in section.blocks -%}
+  {%- if block.type == 'product-choose' -%}
+    <div class="as-get-all-products hidden"
+      data-mark="{{ block.settings.product_id | replace: ' ' , '-' | downcase  }}"
+      data-title='{{ block.settings.product_id }}'></div>
+  {%- endif -%}
+{%- endfor -%}
+<section class="as-compare-model-cordless" id="{{section.settings.section_title | replace: ' ' , '-'}}">
+  {% if section.settings.section_title.size > 0 %}
+    <div class="container title-container">
+      <div class="mb-sm-n3 mt-sm-n4">
+          <h2 class="compare-section-title compare-title heading display-5 font-bold text-capitalize pt-8 pb-6 space-responsive  text-{{section.settings.text_align}}">{{ section.settings.section_title }}</h2>
+      </div>
+    </div>
+  {% endif %}
+  <section class="relative mt-spacing pin-t z-dialog sticky-nav as-sticky sticky">
+    <div class="container bg-white input-box" style="border-radius:12px 12px 0 0;">
+      <div class="flex flex-box-padding">
+        <div class="compare-title-wrap"></div>
+        <div class="compare-product-wrap w-4/5 relative flex text-grey-dark">
+          {% assign num = section.settings.show_num | plus:0 %}
+          {% if num >= 1 %}
+          <div class="product-list">
+            <div class="product-select-wrap as-dropdown-wrap w-full relative">
+              <div class="flex justify-between items-center product-selected as-dropdown" data-currentindex='0'>
+                <span class="as-product-selected-title"></span>
+                <i class="ico flex ico-keyboard_arrow_right footer-transform-90"></i>
+              </div>
+              <div class="product-select-drop w-full bg-white as-dropdown-target">
+                {%- assign sort = '' -%}
+                {%- assign index = 0 -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'product-choose' -%}
+                    {%- unless sort == block.settings.product_sort -%}
+                      <div class="product-select-little-title">{{ block.settings.product_sort }}</div>
+                    {% endunless %}
+                    {%- assign sort = block.settings.product_sort -%}
+                    <div class="product-select-list as-product-select-list text-accents {% if index == 0 %}product-selected-list{% endif %}"
+                      data-index='{{ index }}'
+                      data-title='{{ block.settings.product_id }}'>{{ block.settings.product_id }}</div>
+                    {%- assign index = index | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          
+          {% if num >= 2 %}
+          <div class="product-list">
+            <div class="product-select-wrap as-dropdown-wrap w-full relative">
+              <div class="flex justify-between items-center product-selected as-dropdown" data-currentindex='1'>
+                <span class="as-product-selected-title"></span>
+                <i class="ico flex ico-keyboard_arrow_right footer-transform-90"></i>
+              </div>
+              <div class="product-select-drop w-full bg-white as-dropdown-target">
+                {%- assign sort = '' -%}
+                {%- assign index = 0 -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'product-choose' -%}
+                    {%- unless sort == block.settings.product_sort -%}
+                      <div class="product-select-little-title">{{ block.settings.product_sort }}</div>
+                    {% endunless %}
+                    {%- assign sort = block.settings.product_sort -%}
+                    <div class="product-select-list as-product-select-list text-accents {% if index == 1 %}product-selected-list{% endif %}"
+                      data-index='{{ index }}'
+                      data-title='{{ block.settings.product_id }}'>{{ block.settings.product_id }}</div>
+                    {%- assign index = index | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          
+          {% if num >= 3 %}
+          <div class="product-list product-list-last">
+            <div class="product-select-wrap as-dropdown-wrap w-full relative">
+              <div class="flex justify-between items-center product-selected as-dropdown" data-currentindex='2'>
+                <span class="as-product-selected-title"></span>
+                <i class="ico flex ico-keyboard_arrow_right footer-transform-90"></i>
+              </div>
+              <div class="product-select-drop w-full bg-white as-dropdown-target">
+                {%- assign sort = '' -%}
+                {%- assign index = 0 -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'product-choose' -%}
+                    {%- unless sort == block.settings.product_sort -%}
+                      <div class="product-select-little-title">{{ block.settings.product_sort }}</div>
+                    {% endunless %}
+                    {%- assign sort = block.settings.product_sort -%}
+                    <div class="product-select-list as-product-select-list text-accents {% if index == 2 %}product-selected-list{% endif %}"
+                      data-index='{{ index }}'
+                      data-title='{{ block.settings.product_id }}'>{{ block.settings.product_id }}</div>
+                    {%- assign index = index | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative z-surface">
+    <div class="container bg-white">
+      <div class="flex flex-box-padding">
+        <div class="compare-title-wrap">
+
+        </div>
+        <div class="compare-product-wrap w-4/5 relative flex text-grey-dark">
+          {% assign num = section.settings.show_num | plus:0 %}
+          {% if num >= 1 %}
+          <div class="product-list as-product">
+
+          </div>
+          {% endif %}
+          
+          {% if num >= 2 %}
+          <div class="product-list as-product">
+
+          </div>
+          {% endif %}
+          
+          {% if num >= 3 %}
+          <div class="product-list as-product product-list-last">
+
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </section>
+  {% for block in section.blocks %}
+    {% if block.type == 'product-choose' %}
+    <script type="text/mustache" id="product-{{ block.settings.product_id | replace: ' ' , '-' | downcase  }}">
+      <div class="product-img-wrap" style="margin:0;">
+        <img class="lazyload w-full "
+        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+        data-srcset="{{ block.settings.product_img | img_url: '150x' }} 1x, {{ block.settings.product_img | img_url: '300x' }} 2x"
+        alt="This is a image" />
+      </div>
+      <h2 class="product-title text-center font-normal">{{ block.settings.product_id }}</h2>
+      {% if block.settings.product_price and block.settings.product_price != '' %}
+        <div class="product-price font-bold text-center">{{ block.settings.product_price }}</div>
+      {% else %}
+        <div class="product-price font-bold text-center">&nbsp;</div>
+      {% endif %}
+      {% if block.settings.buy_now_link and block.settings.buy_now_link != '' %}
+        <a class="button product-button z-dialog" style="font-size:14px;width:130px;" href='{{ block.settings.buy_now_link }}' role="link">İndi alın</a>
+      {% else %}
+        <a class="button product-button z-dialog" style="font-size:14px;width:130px;display: none;" href='{{ block.settings.buy_now_link }}' role="link">İndi alın</a>
+      {% endif %}
+      {% if block.settings.show_product_link %}
+        <a class="button product-button z-dialog buy-now-btn" style="font-size:14px;" href='{{ block.settings.product_link }}' role="link">Ətraflı</a>
+      {% else %}
+        <a class="button product-button z-dialog buy-now-btn" style="font-size:14px;display: none;" href='{{ block.settings.product_link }}' role="link">Ətraflı</a>
+      {% endif %}
+    </script>
+    {% endif %}
+  {% endfor %}
+
+  <section class="relative z-surface core-box" style="border-radius:0 0 12px 12px !important;">
+    <div class="container bg-white">
+      <div class="flex flex-box-padding">
+        <div class="compare-title-wrap">
+          {% comment %} 第一类 Cleaning Performance {% endcomment %}
+          {% if section.settings.show_cleaning_performance %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title" style="white-space: nowrap;">Təmizləmə effektivliyi</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Maksimum sorma gücü
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Maksimum sorma gücü
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Əsas fırça növü
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Əsas fırça növü
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Dolaşmanın qarşısını alan texnologiya
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Dolaşmanın qarşısını alan texnologiya
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Yaşıl işıqlandırma
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Yaşıl işıqlandırma
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Boru növü
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Boru növü
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Xalça üzərində avtomatik gücləndirmə
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Xalça üzərində avtomatik gücləndirmə
+            </div>
+          </div>
+          {% endif %}
+
+          {% comment %} 第二类 Battery {% endcomment %}
+          {% if section.settings.show_battery %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title" style="white-space: nowrap;">Batareya</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Maksimum işləmə müddəti
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Maksimum işləmə müddəti
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Doldurma müddəti
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Doldurma müddəti
+            </div>
+          </div>
+          {% endif %}
+
+          {% comment %} 第三类 Health & Air Filtration {% endcomment %}
+          {% if section.settings.show_health_air_filtration %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title" style="white-space:nowrap;">Hava filtrasiyası və sağlamlıq</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Filtrasiya sistemi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Filtrasiya sistemi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Filtrasiya effektivliyi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Filtrasiya effektivliyi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Multisiklon texnologiyası
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Multisiklon texnologiyası
+            </div>
+          </div>
+          {% endif %}
+
+          {% comment %} 第四类 Dock System {% endcomment %}
+          {% if section.settings.show_dock_system %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title" style="white-space:nowrap;">Dok-stansiya</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Tozun avtomatik boşaldılması
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Tozun avtomatik boşaldılması
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Dok-stansiyadan doldurma dəstəyi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Dok-stansiyadan doldurma dəstəyi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Aksesuarların daxili saxlanması
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Aksesuarların daxili saxlanması
+            </div>
+          </div>
+          {% endif %}
+
+          {% comment %} 第五类 Maintenance {% endcomment %}
+          {% if section.settings.show_maintenance %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title">Baxım</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Toz qabının həcmi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Toz qabının həcmi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Toz torbası dəstəyi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Toz torbası dəstəyi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Toz torbasının həcmi
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Toz torbasının həcmi
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Yuyula bilən toz qabı və filtrlər
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Yuyula bilən toz qabı və filtrlər
+            </div>
+          </div>
+          {% endif %}
+
+          {% comment %} 第六类 Cleaner Head Accessories {% endcomment %}
+          {% if section.settings.show_cleaner_head_accessories %}
+            <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title" style="white-space: nowrap;">Təmizlik ucluqları</div>
+            <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+              <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+                Təmizlik ucluqları
+              </div>
+              <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+                Təmizlik ucluqları
+              </div>
+            </div>
+            {% endif %}
+
+          {% comment %} 第七类 Others {% endcomment %}
+          {% if section.settings.show_others %}
+          <div class="compare-sort font-bold h4 pl-3 pl-sm-4 text-black pl-lg-double boundary boundary-title">Digər</div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4 lh80" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Ekran
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Ekran
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Ölçülər
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Ölçülər
+            </div>
+          </div>
+          <div class="boundary compare-title p-3 p-sm-0 pl-sm-4" style="font-size:14px;">
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0">
+              Çəki (yalnız tozsoran)
+            </div>
+            <div class="w-1/2 sm:w-full pr-lg sm:pr-0 block sm:hidden pl-3">
+              Çəki (yalnız tozsoran)
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="compare-product-wrap w-4/5 relative flex text-grey-dark">
+          {% assign num = section.settings.show_num | plus:0 %}
+          {% if num >= 1 %}
+          <div class="compare-product-list as-compare">
+
+          </div>
+          {% endif %}
+
+          {% if num >= 2 %}
+          <div class="compare-product-list as-compare">
+
+          </div>
+          {% endif %}
+
+          {% if num >= 3 %}
+          <div class="compare-product-list as-compare compare-product-last">
+
+          </div>
+          {% endif %}
+        </div>
+
+      </div>
+
+      <div class="h-24 sm:h-48"></div>
+    </div>
+  </section>
+</section>
+<div class="h-24 sm:h-48"></div>
+
+<div class="as-surface z-50 full-surface fixed pin-t pin-l w-full h-full hidden"></div>
+
+<section class="relative mt-spacing pin-t z-100 as-all-models hidden">
+  <div class="container bg-white">
+    <div class="product-model-wrap relative">
+      <h3 class="text-black h4 text-center">Bütün modellərə baxın</h3>
+      <div class="product-modal-close as-close"></div>
+      <div>
+        <div class="row">
+          {% for block in section.blocks %}
+          {% if block.type == 'product-choose' %}
+          <div class="column w-full sm:w-1/2 md:w-1/3 product-model mt-lg">
+            <div class="p-md product-model-bg">
+              <div class="product-model-img-wrap">
+                <img class="lazyload w-full"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-srcset="{{ block.settings.product_img | img_url: '160x' }} 1x, {{ block.settings.product_img | img_url: '320x' }} 2x"
+                alt="This is a image" />
+              </div>
+              <div class="product-title text-center text-black font-bold h4-middle my-lg">{{ block.settings.product_id }}</div>
+              <ul class="product-model-ul">
+                <li class="product-model-li {% if block.settings.advantage_1 == '' %}invisible{% endif %}">{{block.settings.advantage_1 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_2 == '' %}invisible{% endif %}">{{block.settings.advantage_2 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_3 == '' %}invisible{% endif %}">{{block.settings.advantage_3 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_4 == '' %}invisible{% endif %}">{{block.settings.advantage_4 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_5 == '' %}invisible{% endif %}">{{block.settings.advantage_5 }}</li>
+                <li class="product-model-li {% if block.settings.advantage_6 == '' %}invisible{% endif %}">{{block.settings.advantage_6 }}</li>
+              </ul>
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .compare-product-wrap .compare-answer{
+    justify-content: center;
+    text-align: center;
+  }
+  .compare-product-wrap .compare-answer.compare-answer-color .compare-answer-color-list{
+    margin-right: 0;
+  }
+  .compare-product-wrap .compare-answer.compare-answer-color .compare-answer-color-list+.compare-answer-color-list{
+    margin-left: 24px;
+  }
+  .compare-answer .ico-no{
+    width: 24px;
+    height: 24px;
+    background-image: url('https://cdn.shopify.com/s/files/1/0874/9190/3789/files/svgs-compare-no.svg?v=1721203420');
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+</style>
+
+{% for block in section.blocks %}
+  {% if block.type == 'product-choose' %}
+  <script type="text/mustache" id="compare-{{ block.settings.product_id | replace: ' ' , '-' | downcase  }}">
+    {% if section.settings.show_cleaning_performance %}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.max_suction_power }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.main_brush_type }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.anti_tangle_performance }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.green_light_illumination %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        -
+      {% endif %}
+    </div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.wand_type }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.auto_boost_on_carpet %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        -
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if section.settings.show_battery %}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.max_run_time }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.charge_time }}</div>
+    {% endif %}
+
+    {% if section.settings.show_health_air_filtration %}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.filtration_system }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.filtration_efficiency }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.multi_cyclone_tech }}</div>
+    {% endif %}
+
+    {% if section.settings.show_dock_system %}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.auto_dust_evacuation %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        -
+      {% endif %}
+    </div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.dock_charging_support %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        -
+      {% endif %}
+    </div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.internal_storage_for_accessories %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        -
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if section.settings.show_maintenance %}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.dust_bin_capacity }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.dust_bag_support }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.dust_bag_capacity }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4">
+      {% if block.settings.washable_dust_bin_and_filters %}
+        <i class="ico inline-block ico-yes"></i>
+      {% else %}
+        -
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if section.settings.show_cleaner_head_accessories %}
+      <div class="compare-sort boundary"></div>
+      <div class="compare-answer boundary px-3 px-sm-4"><div>{{ block.settings.cleaner_head_accessories }}</div></div>
+    {% endif %}
+
+    {% if section.settings.show_others%}
+    <div class="compare-sort boundary"></div>
+    <div class="compare-answer boundary px-3 px-sm-4 lh80">{{ block.settings.screen_display }}</div>
+    <div class="compare-answer boundary px-3 px-sm-4"><div>{{ block.settings.size }}</div></div>
+    <div class="compare-answer boundary px-3 px-sm-4">{{ block.settings.net_weight }}</div>
+    {% endif %}
+
+  </script>
+  {% endif %}
+{% endfor %}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Roborock",
+      "item": "{{ shop.url }}"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Compare",
+      "item": "{{ shop.url }}/pages/cordless-vacumm-cleaner-compare"
+    }]
+  }
+</script>
+
+
+
+{% schema %}
+  {
+    "name": "cordless-compare",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section title"
+      },
+      {
+        "type": "radio",
+        "id": "text_align",
+        "label": "Title alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "left"
+          },
+          {
+            "value": "center",
+            "label": "center"
+          },
+          {
+            "value": "right",
+            "label": "right"
+          }
+        ],
+        "default": "left"
+      },
+      {
+        "type": "select",
+        "id": "show_num",
+        "label": "Product Selection Quantity",
+        "options": [
+          {
+            "value": "1",
+            "label": "1"
+          },
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "3",
+            "label": "3"
+          }
+        ],
+        "default": "1"
+      },
+      {
+        "type": "text",
+        "id": "btn_text",
+        "label": "Button text",
+        "default": "Buy now"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cleaning_performance",
+        "label": "Show Cleaning Performance",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_battery",
+        "label": "Show Battery",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_health_air_filtration",
+        "label": "Show Health & Air Filtration",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_dock_system",
+        "label": "Show Dock System",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_maintenance",
+        "label": "Show Maintenance",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cleaner_head_accessories",
+        "label": "Show Cleaner Head Accessories",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_others",
+        "label": "Show Others",
+        "default": true
+      }
+    ],
+    "blocks": [
+      {
+        "type": "product-choose",
+        "name": "Choose Product",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Product title"
+          },
+          {
+            "type": "text",
+            "id": "product_id",
+            "label": "Product name"
+          },
+          {
+            "type": "text",
+            "id": "product_sort",
+            "label": "Product sort"
+          },
+          {
+            "type": "image_picker",
+            "id": "product_img",
+            "label": "Product img"
+          },
+          {
+            "type": "text",
+            "id": "product_price",
+            "label": "Product price"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_product_link",
+            "label": "Show purchase link"
+          },
+          {
+            "type": "text",
+            "id": "product_link",
+            "label": "Purchase link"
+          },
+          {
+            "type": "text",
+            "id": "buy_now_link",
+            "label": "Buy now link"
+          },
+          {
+            "type": "header",
+            "content": "Cleaning Performance"
+          },
+          {
+            "type": "text",
+            "id": "max_suction_power",
+            "label": "Max Suction Power"
+          },
+          {
+            "type": "text",
+            "id": "main_brush_type",
+            "label": "Main Brush Type"
+          },
+          {
+            "type": "text",
+            "id": "anti_tangle_performance",
+            "label": "Anti-Tangle Performance"
+          },
+          {
+            "type": "checkbox",
+            "id": "green_light_illumination",
+            "label": "Green Light Illumination"
+          },
+          {
+            "type": "text",
+            "id": "wand_type",
+            "label": "Wand Type"
+          },
+          {
+            "type": "checkbox",
+            "id": "auto_boost_on_carpet",
+            "label": "Auto Boost on Carpet"
+          },
+          {
+            "type": "header",
+            "content": "Battery"
+          },
+          {
+            "type": "text",
+            "id": "max_run_time",
+            "label": "Max Run Time"
+          },
+          {
+            "type": "text",
+            "id": "charge_time",
+            "label": "Charge Time"
+          },
+          {
+            "type": "header",
+            "content": "Health & Air Filtration"
+          },
+          {
+            "type": "text",
+            "id": "filtration_system",
+            "label": "Filtration System"
+          },
+          {
+            "type": "text",
+            "id": "filtration_efficiency",
+            "label": "Filtration Efficiency"
+          },
+          {
+            "type": "text",
+            "id": "multi_cyclone_tech",
+            "label": "Multi-Cyclone Tech"
+          },
+          {
+            "type": "header",
+            "content": "Dock System"
+          },
+          {
+            "type": "checkbox",
+            "id": "auto_dust_evacuation",
+            "label": "Auto Dust Evacuation"
+          },
+          {
+            "type": "checkbox",
+            "id": "dock_charging_support",
+            "label": "Dock Charging Support"
+          },
+          {
+            "type": "checkbox",
+            "id": "internal_storage_for_accessories",
+            "label": "Internal Storage for Accessories"
+          },
+          {
+            "type": "header",
+            "content": "Maintenance"
+          },
+          {
+            "type": "text",
+            "id": "dust_bin_capacity",
+            "label": "Dust Bin Capacity"
+          },
+          {
+            "type": "text",
+            "id": "dust_bag_support",
+            "label": "Dust Bag Support"
+          },
+          {
+            "type": "text",
+            "id": "dust_bag_capacity",
+            "label": "Dust Bag Capacity"
+          },
+          {
+            "type": "checkbox",
+            "id": "washable_dust_bin_and_filters",
+            "label": "Washable Dust Bin and Filters"
+          },
+          {
+            "type": "header",
+            "content": "Cleaner Head Accessories"
+          },
+          {
+            "type": "richtext",
+            "id": "cleaner_head_accessories",
+            "label": "Cleaner Head Accessories"
+          },
+          {
+            "type": "header",
+            "content": "Others"
+          },
+          {
+            "type": "text",
+            "id": "screen_display",
+            "label": "Screen Display"
+          },
+          {
+            "type": "richtext",
+            "id": "size",
+            "label": "Size"
+          },
+          {
+            "type": "text",
+            "id": "net_weight",
+            "label": "Net Weight (Vacuum Body)"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

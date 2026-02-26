@@ -1,0 +1,259 @@
+{%- if section.settings.enable_customer_reviews_box -%}
+<section class="mt-5 rounded-lg" style="background-color: #EFF1F5;">
+  <h2 class="text-center py-6 pt-md-7 mb-n9 position-relative" style="z-index: 1;">{{ section.settings.title }}</h2>
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-11 col-lg-9">
+      <div class="position-relative overflow-hidden" style="min-height: 50vh;">
+        <picture>
+          <source media="(max-width: 751.98px)" data-srcset="{{ section.settings.product_image_xs | img_url: 'master' }}">
+          <img alt="" class="img-fluid lazyload position-absolute" src="{{ section.settings.product_image | img_url: 'master' }}" style="top: 50%;left: 50%;transform: translate(-50%, -50%);" title="">
+        </picture>
+        <div class="row justify-content-center pb-5 pt-9 py-md-9">
+          <div class="col-10 col-sm-7 col-md-12">
+            <div class="row align-items-end pb-md-9">
+              <div class="col-12 col-md-4 pb-5 pb-md-0">
+                <div class="bg-white rounded-lg overflow-hidden">
+                  <div class="p-5">
+                    {% if section.settings.prize_logo1  %}
+                    <img alt="" class="img-fluid lazyload d-block mx-auto" src="{{ section.settings.prize_logo1 | img_url: 'master' }}}" title="">
+                    {% else %}
+                    <p class="h5 font-italic">{{ section.settings.reviews1 }}</p>
+                    {% endif %}
+                  </div>
+                  <div class="bg-primary">
+                    <div class="row px-4 py-2 align-items-center">
+                      <div class="col-2">
+                        <img alt="" class="img-fluid lazyload rounded-pill" src="{{ section.settings.author_portrait1 | img_url: 'master' }}" title="">
+                      </div>
+                      <div class="col-10 line-height-1">
+                        <p class="lead text-white font-family-bold">{{ section.settings.reviews1name }}</p>
+                        <p class="text-white">{{ section.settings.reviews1desp }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4 pb-5 offset-md-3">
+                <div class="bg-white rounded-lg overflow-hidden">
+                  <div class="p-5">
+                    {% if section.settings.prize_logo2  %}
+                    <img alt="" class="img-fluid lazyload d-block mx-auto" src="{{ section.settings.prize_logo2 | img_url: 'master' }}}" title="">
+                    {% else %}
+                    <p class="h5 font-italic">{{ section.settings.reviews2 }}</p>
+                    {% endif %}
+                  </div>
+                  <div class="bg-primary">
+                    <div class="row px-4 py-2 align-items-center">
+                      <div class="col-2">
+                        <img alt="" class="img-fluid lazyload rounded-pill" src="{{ section.settings.author_portrait2 | img_url: 'master' }}" title="">
+                      </div>
+                      <div class="col-10 line-height-1">
+                        <p class="lead text-white font-family-bold">{{ section.settings.reviews2name }}</p>
+                        <p class="text-white">{{ section.settings.reviews2desp }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-10 col-sm-7 col-md-12">
+            <div class="row justify-content-between">
+              <div class="col-12 col-md-4 pb-5 offset-md-1 pb-md-0 pt-md-6">
+                <div class="bg-white rounded-lg overflow-hidden">
+                  <div class="p-5">
+                    {% if section.settings.prize_logo3  %}
+                    <img alt="" class="img-fluid lazyload d-block mx-auto" src="{{ section.settings.prize_logo3 | img_url: 'master' }}}" title="">
+                    {% else %}
+                    <p class="h5 font-italic">{{ section.settings.reviews3 }}</p>
+                    {% endif %}
+                  </div>
+                  <div class="bg-primary">
+                    <div class="row px-4 py-2 align-items-center">
+                      <div class="col-2">
+                        <img alt="" class="img-fluid lazyload rounded-pill" src="{{ section.settings.author_portrait3 | img_url: 'master' }}" title="">
+                      </div>
+                      <div class="col-10 line-height-1">
+                        <p class="lead text-white font-family-bold">{{ section.settings.reviews3name }}</p>
+                        <p class="text-white">{{ section.settings.reviews3desp }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4 pb-5 pb-md-0">
+                <div class="bg-white rounded-lg overflow-hidden">
+                  <div class="p-5">
+                    {% if section.settings.prize_logo4  %}
+                    <img alt="" class="img-fluid lazyload d-block mx-auto" src="{{ section.settings.prize_logo4 | img_url: 'master' }}}" title="">
+                    {% else %}
+                    <p class="h5 font-italic">{{ section.settings.reviews4 }}</p>
+                    {% endif %}
+                  </div>
+                  <div class="bg-primary">
+                    <div class="row px-4 py-2 align-items-center">
+                      <div class="col-2">
+                        <img alt="" class="img-fluid lazyload rounded-pill" src="{{ section.settings.author_portrait4 | img_url: 'master' }}" title="">
+                      </div>
+                      <div class="col-10 line-height-1">
+                        <p class="lead text-white font-family-bold">{{ section.settings.reviews4name }}</p>
+                        <p class="text-white">{{ section.settings.reviews4desp }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Customer Reviews",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Customer Reviews"
+    },
+    {
+      "label": "Enable Customer Reviews",
+      "id": "enable_customer_reviews_box",
+      "type": "checkbox",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "product image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image_xs",
+      "label": "product image @2x for moblie"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "title",
+      "default": "Banner title"
+    },
+    {
+      "type": "header",
+      "content": "Product customer reviews"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo1",
+      "label": "prize logo image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait1",
+      "label": "author portrait image @2x for pc"
+    },
+    {
+      "type": "text",
+      "id": "reviews1",
+      "label": "Customer review",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews1name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews1desp",
+      "label": "Author description"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo2",
+      "label": "prize logo image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait2",
+      "label": "author portrait image @2x for pc"
+    },
+    {
+      "type": "text",
+      "id": "reviews2",
+      "label": "Customer review",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews2name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews2desp",
+      "label": "Author description"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo3",
+      "label": "prize logo image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait3",
+      "label": "author portrait image @2x for pc"
+    },
+    {
+      "type": "text",
+      "id": "reviews3",
+      "label": "Customer review",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews3name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews3desp",
+      "label": "Author description"
+    },
+    {
+      "type": "image_picker",
+      "id": "prize_logo4",
+      "label": "prize logo image @2x for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_portrait4",
+      "label": "author portrait image @2x for pc"
+    },
+    {
+      "type": "text",
+      "id": "reviews4",
+      "label": "Customer review",
+      "default": "Banner description"
+    },
+    {
+      "type": "text",
+      "id": "reviews4name",
+      "label": "Author",
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "reviews4desp",
+      "label": "Author description"
+    }
+  ]
+}
+{% endschema %}

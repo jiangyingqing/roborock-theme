@@ -1,0 +1,103 @@
+<section class="subscription-follow bg-white pb-4 space-responsive">
+    <div class="row no-gutters">
+      <div class="subscription col-12 col-sm-6 text-white text-center pt-8 pb-9 space-responsive">
+          <h2 class="subscription-title h3 px-1 font-family-bold pt-3 pt-sm-0">{{ 'home.subscription.title' | t }}</h2>
+          <p class="lead px-6 pt-2">{{ 'home.subscription.subtitle' | t }}</p>
+        {% form 'customer', class: 'row justify-content-center mt-7 space-responsive' %}
+          {% if form.posted_successfully? %}
+            <div class="newsletter--form w-100">
+              <div class="note form-success">{{ 'general.index.subscription_success' | t }}</div>
+            </div>
+          {% endif %} 
+          {{ form.errors | default_errors }}
+          <label for="Email" class="lead newsletter__label hidden-label text-grey mb-0"></label>
+          <input type="hidden" name="contact[tags]" value="home">
+          <div class="newsletter--form col-10 col-sm-7 col-md-6 col-lg-5 input-group rounded-pill bg-white">
+            <div class="input-group input-group-field form-input form-control rounded-pill border-0">
+              <input class="newsletter__input border-0 w-100" type="email" required value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'general.index.Email_address' | t }}" aria-label="Email address" name="contact[email]" id="Email" autocorrect="off" autocapitalize="off">
+            </div>
+            <div class="input-group-append d-none d-sm-flex align-items-center">
+              <button id="Subscribe" type="submit"
+              class="btn newsletter__submit px-4 py-3"
+              aria-label="Subscription now">
+                <span class="newsletter__submit-text--large">
+                  <svg width="15px" height="16px" viewBox="0 0 15 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                      <g id="首页备份" transform="translate(-1592.000000, -6964.000000)" stroke="#666666" stroke-width="2">
+                        <g id="编组-3备份-9" transform="translate(1582.000000, 6951.000000)">
+                          <path d="M17.7,14 L23.65,21.0356441 L17.7602879,28 M23.3048581,21 L10.6946982,21" id="形状结合"></path>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </span>
+                <span class="newsletter__submit-text--small">
+                  <span class="icon icon-arrow-right" aria-hidden="true"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <span class="input-group-btn col-10 mt-3 px-0 d-block d-sm-none">
+            <button id="Subscribe" type="submit"
+              class="newsletter__submit form-input btn btn-outline-light w-100 rounded-pill"
+              aria-label="Subscription now">
+              <span class="newsletter__submit-text--large">
+                {{ 'home.subscription.title' | t }}
+              </span>
+              <span class="newsletter__submit-text--small">
+                <span class="icon icon-arrow-right" aria-hidden="true"></span>
+              </span>
+            </button>
+          </span>
+        {% endform %}
+        <!--<h2 class="subscription-title h3 px-1 font-family-bold pt-3 pt-sm-0">Subscription</h2>
+        <p class="lead px-6 pt-2">Get update on sales specials and more.</p>
+        <form class="row justify-content-center">
+          <div class="col-10 col-sm-7 col-md-6 col-lg-5 input-group rounded-pill bg-white mt-7 space-responsive">
+            <input type="text" class="form-input form-control rounded-pill border-0" placeholder="Email address" aria-label="Email address" aria-describedby="basic-addon2">
+            <div class="input-group-append d-none d-sm-flex align-items-center">
+              <button class="btn" type="button">
+                <svg width="15px" height="16px" viewBox="0 0 15 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <g id="首页备份" transform="translate(-1592.000000, -6964.000000)" stroke="#666666" stroke-width="2">
+                      <g id="编组-3备份-9" transform="translate(1582.000000, 6951.000000)">
+                        <path d="M17.7,14 L23.65,21.0356441 L17.7602879,28 M23.3048581,21 L10.6946982,21" id="形状结合"></path>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button class="form-input col-10 btn btn-outline-light rounded-pill mt-3 d-block d-sm-none" type="button">Subscribe now</button>
+        </form>-->
+      </div>
+      <div class="col-12 col-sm-6 bg-light text-center pt-8 pb-9 space-responsive">
+        <h2 class="subscription-title h3 px-1 font-family-bold pt-3 pt-sm-0">{{ 'home.follow_us.title' | t }}</h2>
+        <p class="lead text-aaa px-6 pt-2">{{ 'home.follow_us.subtitle' | t }}</p>
+        <div class="mt-8 space-responsive">
+          <a class="follow-link mx-5" target="_blank" rel="nofollow" href="{{ section.settings.facebook_share }}">
+            <svg class="svg-primary mt-5 mb-6 my-sm-0" width="30" height="30"><path d="M28.345 0H1.655C.741 0 0 .741 0 1.655v26.69C0 29.26.741 30 1.655 30h14.368V18.383H12.11v-4.527h3.912v-3.343c0-3.874 2.367-5.982 5.823-5.982 1.656 0 3.08.121 3.495.177v4.05H22.94c-1.875 0-2.24.9-2.24 2.213v2.889h4.48l-.581 4.538h-3.9V30h7.645C29.26 30 30 29.26 30 28.345V1.655C30 .741 29.26 0 28.345 0" fill="#000" fill-rule="evenodd"/></svg>
+            <svg class="svg-hover mt-5 mb-6 my-sm-0" width="30" height="30"><path d="M28.345 0H1.655C.741 0 0 .741 0 1.655v26.69C0 29.26.741 30 1.655 30h14.368V18.383H12.11v-4.527h3.912v-3.343c0-3.874 2.367-5.982 5.823-5.982 1.656 0 3.08.121 3.495.177v4.05H22.94c-1.875 0-2.24.9-2.24 2.213v2.889h4.48l-.581 4.538h-3.9V30h7.645C29.26 30 30 29.26 30 28.345V1.655C30 .741 29.26 0 28.345 0" fill="#BC0D2D" fill-rule="evenodd"/></svg>
+          </a>
+          <a class="follow-link mx-5"  target="_blank" rel="nofollow" href="https://www.youtube.com/channel/UC86CMysBnOMlRdBJEfihcUQ">
+            <svg class="svg-primary mt-5 mb-6 my-sm-0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="37" height="26"><image width="37" height="26" xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAAAaCAMAAAAHbGVJAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAtFBMVEUAAAArKyskGhckGhckGhckGhckGhckGRckGRckGRcjGRYjGhckGRckGhcjGRYjGRYjGhgkGRYmGRYjGhgkGhcjGhckGhYkGRckGhYkGRYzIiIlGhYkGhckGhYkHR0jGhcjGhYkHBgkGhaAgIAkGhckGxcjGhckJCQkGRYkGxgjGRkjGhYnHR0jGhYjGhc5HBwlGxYjGhcjGRckGhcjGhclGRckJCQjGxYkGxcnJycjGRb///987n0WAAAAOnRSTlMADE14k6q6ydXe5+70+Pz+bPFRgqW84+rQtw+L+eQjrvA/zgJihfcH8lQzwxqg0Ql9vd/ipoQOc3ENPQIXlgAAAAFiS0dEOzkO9GwAAAAHdElNRQfkBRYDGw0pUn15AAAA3UlEQVQoz43T1xKCMBQE0EVsYDDGXlCxg72AYv7/w0R9MQkS9u1mzszNbCYAYBTMYqlcqVp2jTh1ymndITXbqlbKpaJZMPBJg/GssMYHcV0SZjCtYgaaWsR5E60cqoV2DtVGR5i7vTTVQV+YB8ORq6o+xqICJlNFdeHJCpjNJeXBVRUWS1s4dUFTVNL1av1zSv+ojekLKm0jAkvayFS13Um3Z2oT+wOVEB/jKKrTmaitHnER5uuNp+SCkOsTIsqhIgQ5VIA70SJyBx5a9XiXGPuZxo+/7/HM/LXPRLwAndS2InDSo3UAAAAASUVORK5CYII="/></svg>
+            <svg class="svg-hover mt-5 mb-6 my-sm-0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="37" height="26"><image width="37" height="26" xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAACUAAAAaCAMAAAAHbGVJAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAtFBMVEUAAAC/FUC9DS69Dy+9Di29Di29Di29Di69DS28Di69DS29Di28Di68DS28DS69DS29Di+8Di29EC+8Di29Di69Di69DS69DS69DS28Di7METO9Dy68DS29DS69DzO9DS28Di6+EDG8Di7/gIC+DS++DS69DS3bJEm9Di28Dy6+Dy28DS7EFDG8Di69DS3GHDm+Di+9DS69Di68Di29Di69Di7IEje8DS++Di3EFDu8DS3///+TUHREAAAAOnRSTlMADE14k6q6ydXe5+70+Pz+bPFRgqW84+rQtw+L+eQjrvA/zgJihfcH8lQzwxqg0Ql9vd/ipoQOc3ENPQIXlgAAAAFiS0dEOzkO9GwAAAAHdElNRQfkBRYDHhVHSRFqAAAA3UlEQVQoz43T1xKCMBQE0EVsYDDGXlCxg72AYv7/w0R9MQkS9u1mzszNbCYAYBTMYqlcqVp2jTh1ymndITXbqlbKpaJZMPBJg/GssMYHcV0SZjCtYgaaWsR5E60cqoV2DtVGR5i7vTTVQV+YB8ORq6o+xqICJlNFdeHJCpjNJeXBVRUWS1s4dUFTVNL1av1zSv+ojekLKm0jAkvayFS13Um3Z2oT+wOVEB/jKKrTmaitHnER5uuNp+SCkOsTIsqhIgQ5VIA70SJyBx5a9XiXGPuZxo+/7/HM/LXPRLwAndS2InDSo3UAAAAASUVORK5CYII="/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Share link",
+  "settings": [
+    {
+      "type": "text",
+      "id": "facebook_share",
+      "label":  "facebook share"
+    }
+  ]
+}
+{% endschema %}

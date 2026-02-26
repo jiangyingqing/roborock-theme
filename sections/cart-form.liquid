@@ -1,0 +1,15 @@
+{% render 'cart-form', enable_payment_icons: section.settings.enable_payment_icons %}
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    {
+      "label": "Show payment icons",
+      "id": "enable_payment_icons",
+      "type": "checkbox",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

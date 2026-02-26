@@ -1,0 +1,85 @@
+{% stylesheet %}
+  /* Logo & 媒体 模块 */
+  .ro_main-footer-media {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ro_main-footer-media .media-list {
+    display: flex;
+  }
+  .ro_main-footer-media .media-list .media-logo {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ro_main-footer-media .media-list .media-logo .media-logo-normal {
+    display: block;
+    opacity: 0.6;
+  }
+  .ro_main-footer-media .media-list .media-logo .media-logo-active {
+    display: none;
+    border-radius: 50%;
+  }
+  .ro_main-footer-media .media-list .media-logo:hover .media-logo-active{
+    display: block;
+  }
+  .ro_main-footer-media .media-list .media-logo:hover .media-logo-normal{
+    display: none;
+  }
+  @media screen and (max-width: 1183px) {
+    .ro_main-footer-media {
+      padding: 32px 0 8px;
+      height: auto;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .ro_main-footer-media .ro_footer-logo {
+      width: var(--inner-content-width);
+      margin: 0 auto;
+      height: 28px;
+    }
+    .ro_main-footer-media .media-list {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 24px 12px 0;
+      gap: 0px 8px;
+    }
+    .ro_main-footer-media .media-list .media-logo {
+      width: 48px;
+      height: 48px;
+      display: flex;
+    }
+    .ro_main-footer-media .media-list .media-logo svg {
+      width: 28px;
+      height: 28px;
+    }
+    .ro_main-footer-media .media-list .media-logo .media-logo-normal {
+      opacity: 0.8;
+    }
+  }
+  /* Logo & 媒体 模块 End */
+{% endstylesheet %}
+
+{% assign media_list = section.blocks | where: 'type', 'media_block' %}
+<section class="ro_main-footer-media">
+  <a class="ro_footer-logo" href="/" tabindex="0" aria-label="View: Roborock Index Page" role="img">
+    {{ 'ro_footer_logo_roborock.svg' | inline_asset_content }}
+  </a>
+  <nav class="media-list" aria-label="media link">
+    {% for media in media_list %}
+      <a
+        class="media-logo GA4-social"
+        href="{{ media.settings.media_link }}"
+        aria-label="View: {{ media.settings.title }}"
+        tabindex="0"
+        role="link">
+        {% render 'media-logo-collection', media_info: media %}
+      </a>
+    {% endfor %}
+  </nav>
+</section>

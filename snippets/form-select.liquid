@@ -1,0 +1,20 @@
+<label for="form-field-{{ id }}" class="form-label">{{ settings.title }}</label>
+<select class="form-select as-form-field" name={{ settings.name }}
+  {% if settings.placeholder != blank %}placeholder="{{ settings.placeholder }}"{% endif %}
+  {% if settings.required %}required="required"{% endif %}
+  id="form-field-{{ id }}" aria-describedby="form-field-help-{{ id }}">
+  {% if settings.placeholder != blank %}<option selected disabled value="">{{ settings.placeholder }}</option>{% endif %}
+  {% for key_value in key_values %}
+  {% assign value_label = key_value | split: ':' %}
+  <option value="{{ value_label[0] }}">{{ value_label[1] }}</option>
+  {% endfor %}
+</select>
+{% if settings.valid_feedback != blank %}
+<div class="valid-feedback as-valid-feedback">{{ settings.valid_feedback }}</div>
+{% endif %}
+{% if settings.invalid_feedback != blank %}
+<div class="invalid-feedback as-invalid-feedback">{{ settings.invalid_feedback }}</div>
+{% endif %}
+{% if settings.help != blank %}
+<div id="form-field-help-{{ id }}" class="form-text">{{ settings.help }}</div>
+{% endif %}

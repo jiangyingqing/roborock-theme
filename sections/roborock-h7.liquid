@@ -1,0 +1,1651 @@
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+<link rel="stylesheet" href="{{ 'heros-H7-index.css' | asset_url }}">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+  body:lang(ko){
+    word-break: keep-all;
+  }
+</style>
+<main role="main" id="root">
+  <section class="section section-banner position-relative">
+    <div class="container-figure-wrap">
+      <picture class="">
+        <source media="(max-width: 751.98px)"
+          sizes="(max-width: 720px) 100vw, 720px"
+          srcset="
+            {{ 'heros-H7-fir_pic2.png' | asset_img_url: '320x' }} 320w,
+            {{ 'heros-H7-fir_pic2.png' | asset_img_url: '489x' }} 489w,
+            {{ 'heros-H7-fir_pic2.png' | asset_img_url: '634x' }} 634w">
+        <img 
+          sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+          srcset="
+            {{ 'heros-H7-fir_pic.jpg' | asset_img_url: '750x' }} 750w,
+            {{ 'heros-H7-fir_pic.jpg' | asset_img_url: '1039x' }} 1039w,
+            {{ 'heros-H7-fir_pic.jpg' | asset_img_url: '1294x' }} 1294w,
+            {{ 'heros-H7-fir_pic.jpg' | asset_img_url: '1512x' }} 1512w,
+            {{ 'heros-H7-fir_pic.jpg' | asset_img_url: '1712x' }} 1712w,
+            {{ 'heros-H7-fir_pic.jpg' | asset_img_url: '1886x' }} 1886w,
+            {{ 'heros-H7-fir_pic.jpg' | asset_img_url: '2560x' }} 2560w"
+          src="" 
+          title="{{ 'h7.seo.img1' | t }}"
+          alt="{{ 'h7.seo.img1' | t }}">
+      </picture>
+    </div>
+    <div class="section-content position-absolute top-0 p-3 h-100 w-100">
+      <div class="container h-100 d-flex align-items-center pl-5 pl-md-0" style="max-width: 900px;">
+        <div class="pb-5 text-white">
+          <h1 class="font-bold display-1 text-sm-white text-left text-sm-left">{{ 'h7.heros.title' | t }}</h1>
+          <div class="font-sem">
+            <span class="display-3">{{ 'h7.heros.subtitle_html' | t }}</span><br>
+          </div>
+          <div class="d-flex font-bold align-items-center">
+            {% if section.settings.show_purchase %}
+              <button  data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}" class="btn rounded-pill text-center text-white py-2 px-4 mr-3" href="" style="border:2px solid #fff">{{ 'h7.heros.purchase' | t }}</button>
+            {% endif %} 
+            <div>
+              <button class="btn pl-0"  data-toggle="modal" data-target="#videoModal">
+                <svg style="width: 2.5em;height:2.5em" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><circle cx="25" cy="25" fill="#c7262a" r="25"/><path d="m28.6959966 19.7135946 6.3915047 10.2264075c.5854207.9366731.3006744 2.1705738-.6359987 2.7559945-.3178632.1986645-.6851584.3040034-1.0599979.3040034h-12.7830094c-1.1045695 0-2-.8954305-2-2 0-.3748394.1053389-.7421347.3040034-1.0599979l6.3915047-10.2264075c.5854207-.9366731 1.8193214-1.2214194 2.7559945-.6359988.2575382.1609615.4750373.3784605.6359987.6359988z" fill="#fff" transform="matrix(0 1 -1 0 52 -2)"/></g></svg>
+              </button>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-use pt-md-8 pb-md-5 py-5 text-white position-relative" style="z-index:10;">
+    <div class="container" style="text-shadow: 0 1px 1px rgba(0,0,0,.36);">
+      <div class="contain font-bold">
+        <div class="row">
+          <div class="col-sm-8 col-12">
+            <div class="row">
+              <div class="col-12 p-1 img_ext position-relative">
+                <div class="h-100 w-100 position-relative">
+                  <picture class="">
+                  <source media="(max-width: 751.98px)"
+                    sizes="(max-width: 720px) 100vw, 720px"
+                    srcset="
+                      {{ 'heros-H7-use_m1.png' | asset_img_url: '320x' }} 320w,
+                      {{ 'heros-H7-use_m1.png' | asset_img_url: '489x' }} 489w,
+                      {{ 'heros-H7-use_m1.png' | asset_img_url: '634x' }} 634w">
+                  <img 
+                    sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+                    srcset="
+                      {{ 'heros-H7-use1.png' | asset_img_url: '750x' }} 750w,
+                      {{ 'heros-H7-use1.png' | asset_img_url: '1039x' }} 1039w,
+                      {{ 'heros-H7-use1.png' | asset_img_url: '1294x' }} 1294w,
+                      {{ 'heros-H7-use1.png' | asset_img_url: '1512x' }} 1512w,
+                      {{ 'heros-H7-use1.png' | asset_img_url: '1712x' }} 1712w,
+                      {{ 'heros-H7-use1.png' | asset_img_url: '1886x' }} 1886w,
+                      {{ 'heros-H7-use1.png' | asset_img_url: '2560x' }} 2560w"
+                    src="" 
+                    title="{{ 'h7.seo.img2' | t }}"
+                    alt="{{ 'h7.seo.img2' | t }}n">
+                </picture>
+                <div class="use_pic w-100 text-md-center px-4 pl-md-0 text-left position-absolute">
+                  <h2 style="font-size: 16px;">{{ 'h7.part_two.item1' | t }}</h2>
+                </div>
+                </div>
+                
+              </div>
+              <div class="col-6 img_dust p-1">
+                <div class="h-100 w-100 position-relative">
+                  <picture class="">
+                    <source media="(max-width: 751.98px)"
+                      sizes="(max-width: 720px) 100vw, 720px"
+                      srcset="
+                        {{ 'heros-H7-use_m2.png' | asset_img_url: '320x' }} 320w,
+                        {{ 'heros-H7-use_m2.png' | asset_img_url: '489x' }} 489w,
+                        {{ 'heros-H7-use_m2.png' | asset_img_url: '634x' }} 634w">
+                    <img 
+                      sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+                      srcset="
+                        {{ 'heros-H7-use2.png' | asset_img_url: '750x' }} 750w,
+                        {{ 'heros-H7-use2.png' | asset_img_url: '1039x' }} 1039w,
+                        {{ 'heros-H7-use2.png' | asset_img_url: '1294x' }} 1294w,
+                        {{ 'heros-H7-use2.png' | asset_img_url: '1512x' }} 1512w,
+                        {{ 'heros-H7-use2.png' | asset_img_url: '1712x' }} 1712w,
+                        {{ 'heros-H7-use2.png' | asset_img_url: '1886x' }} 1886w,
+                        {{ 'heros-H7-use2.png' | asset_img_url: '2560x' }} 2560w"
+                      src="" 
+                      title="{{ 'h7.seo.img4' | t }}"
+                      alt="{{ 'h7.seo.img4' | t }}">
+                  </picture>
+                  <div class="use_pic w-100 text-md-center pl-4 pl-md-0 text-left position-absolute">
+                    <h2 style="font-size: 16px;" class="pr-5 pr-md-0">{{ 'h7.part_two.item2' | t }}</h2>
+                  </div>
+                </div>
+                
+              </div>
+              <div class="col-6 img_dust p-1">
+                <div class="h-100 w-100 position-relative">
+                  <picture class="">
+                    <source media="(max-width: 751.98px)"
+                      sizes="(max-width: 720px) 100vw, 720px"
+                      srcset="
+                        {{ 'heros-H7-use_m3.png' | asset_img_url: '320x' }} 320w,
+                        {{ 'heros-H7-use_m3.png' | asset_img_url: '489x' }} 489w,
+                        {{ 'heros-H7-use_m3.png' | asset_img_url: '634x' }} 634w">
+                    <img 
+                      sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+                      srcset="
+                        {{ 'heros-H7-use3.png' | asset_img_url: '750x' }} 750w,
+                        {{ 'heros-H7-use3.png' | asset_img_url: '1039x' }} 1039w,
+                        {{ 'heros-H7-use3.png' | asset_img_url: '1294x' }} 1294w,
+                        {{ 'heros-H7-use3.png' | asset_img_url: '1512x' }} 1512w,
+                        {{ 'heros-H7-use3.png' | asset_img_url: '1712x' }} 1712w,
+                        {{ 'heros-H7-use3.png' | asset_img_url: '1886x' }} 1886w,
+                        {{ 'heros-H7-use3.png' | asset_img_url: '2560x' }} 2560w"
+                      src="" 
+                      title="{{ 'h7.seo.img5' | t }}"
+                      alt="{{ 'h7.seo.img5' | t }}">
+                  </picture>
+                  <div class="use_pic w-100  text-md-center pl-4 pl-md-0 text-left position-absolute">
+                    <h2 style="font-size: 16px;">{{ 'h7.part_two.item3' | t }}</h2>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-4 col-12">
+            <div class="row">
+              <div class="col-sm-12 img_mag p-1 col-6">
+                <div class="h-100 w-100 position-relative">
+                  <picture class="">
+                    <source media="(max-width: 751.98px)"
+                      sizes="(max-width: 720px) 100vw, 720px"
+                      srcset="
+                        {{ 'heros-H7-use_m4.png' | asset_img_url: '320x' }} 320w,
+                        {{ 'heros-H7-use_m4.png' | asset_img_url: '489x' }} 489w,
+                        {{ 'heros-H7-use_m4.png' | asset_img_url: '634x' }} 634w">
+                    <img 
+                      sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+                      srcset="
+                        {{ 'heros-H7-use4.png' | asset_img_url: '750x' }} 750w,
+                        {{ 'heros-H7-use4.png' | asset_img_url: '1039x' }} 1039w,
+                        {{ 'heros-H7-use4.png' | asset_img_url: '1294x' }} 1294w,
+                        {{ 'heros-H7-use4.png' | asset_img_url: '1512x' }} 1512w,
+                        {{ 'heros-H7-use4.png' | asset_img_url: '1712x' }} 1712w,
+                        {{ 'heros-H7-use4.png' | asset_img_url: '1886x' }} 1886w,
+                        {{ 'heros-H7-use4.png' | asset_img_url: '2560x' }} 2560w"
+                      src="" 
+                      title="{{ 'h7.seo.img3' | t }}"
+                      alt="{{ 'h7.seo.img3' | t }}">
+                  </picture>
+                  <div class="use_pic w-100  text-md-center pl-4 pl-md-0 text-left position-absolute">
+                    <h2 style="font-size: 16px;"  class="pr-5 pr-md-0">{{ 'h7.part_two.item4' | t }}</h2>
+                  </div>
+                </div>
+                
+              </div>
+              <div class="col-sm-12 img_long p-1 col-6">
+                <div class="h-100 w-100 position-relative">
+                  <picture class="">
+                    <source media="(max-width: 751.98px)"
+                      sizes="(max-width: 720px) 100vw, 720px"
+                      srcset="
+                        {{ 'heros-H7-use_m5.png' | asset_img_url: '320x' }} 320w,
+                        {{ 'heros-H7-use_m5.png' | asset_img_url: '489x' }} 489w,
+                        {{ 'heros-H7-use_m5.png' | asset_img_url: '634x' }} 634w">
+                    <img 
+                      sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+                      srcset="
+                        {{ 'heros-H7-use5.png' | asset_img_url: '750x' }} 750w,
+                        {{ 'heros-H7-use5.png' | asset_img_url: '1039x' }} 1039w,
+                        {{ 'heros-H7-use5.png' | asset_img_url: '1294x' }} 1294w,
+                        {{ 'heros-H7-use5.png' | asset_img_url: '1512x' }} 1512w,
+                        {{ 'heros-H7-use5.png' | asset_img_url: '1712x' }} 1712w,
+                        {{ 'heros-H7-use5.png' | asset_img_url: '1886x' }} 1886w,
+                        {{ 'heros-H7-use5.png' | asset_img_url: '2560x' }} 2560w"
+                      src="" 
+                      title="{{ 'h7.seo.img6' | t }}"
+                      alt="{{ 'h7.seo.img6' | t }}">
+                  </picture>
+                  <div class="use_pic w-100  text-md-center pl-4 pl-md-0 text-left position-absolute">
+                    <h2 style="font-size: 16px;">{{ 'h7.part_two.item5' | t }}</h2>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="icon_down py-3 text-center d-none d-md-block set_down">
+          <svg class="" xmlns="http://www.w3.org/2000/svg" color="gray" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
+          </svg>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="bg-power text-white position-relative">
+    <div class="py-3 py-md-0 w-100"></div>
+    <div class="position-absolute">
+      <div class=""id="dis_space">
+        <div class="py-6 w-100"></div>
+        <div class="py-6 w-100"></div>
+        <div class="py-6 w-100" ></div>
+      </div>
+      <div class="" id="sec_duration">
+        <div class="py-9 w-100"></div>
+        <div class="py-0 py-md-2 w-100"></div>
+        <div class="py-6 w-100" id="dis_firword"></div>
+        <div class="py-5 w-100"></div>
+        <div class="py-9 w-100"></div>
+        <div class="py-5 w-100"></div>
+        <div class="py-9 w-100" id="fir_wordpin_dur">
+          <div class="py-9 w-100"></div>
+          <div class="py-9 w-100"></div>
+          <div class="py-9 w-100"></div>
+          <div class="py-4 w-100 sec_word1_dis"></div>
+          <div class="py-4 w-100 sec_word2_dis"></div>
+          <div class="py-4 w-100 sec_word3_dis"></div>
+          <div class="py-9 w-100 "></div>
+        </div>
+        <div class="py-8 w-100 sec_word_dur">
+        <div class="py-9 w-100"></div>
+
+        </div>
+        <div class="py-9 w-100"></div>
+        <div class="py-5 w-100" id="thir_line_longer">
+        <div class="py-9 w-100"></div>
+
+        </div>
+      </div>
+      
+    </div>
+    <div class="anim1 position-relative">
+      <div class="d-none as-c01">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00000.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00002.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00004.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00006.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00008.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00010.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00012.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00014.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00016.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00018.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00020.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00022.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00024.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00026.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00028.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00030.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00032.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00034.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00036.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00038.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00040.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00042.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00044.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00046.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00048.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00050.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00052.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00054.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00056.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00058.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00060.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00062.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00064.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00066.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00068.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00070.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00072.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00074.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00076.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C01_3_00078.png' | asset_img_url: 'master' }}">
+      </div>
+      <div class="d-none as-m01">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00000.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00002.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00004.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00006.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00008.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00010.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00012.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00014.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00016.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00018.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00020.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00022.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00024.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00026.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00028.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00030.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00032.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00034.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00036.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00038.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00040.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00042.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00044.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00046.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00048.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00050.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00052.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00054.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00056.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00058.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00060.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00062.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00064.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00066.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00068.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00070.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00072.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00074.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00076.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo_00078.png' | asset_img_url: 'master' }}">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+        <img class="w-100" id="" src="" alt="">
+      </div>
+      
+      <div class="py-2 py-md-6 w-100"></div>
+      <div class="py-8 py-md-9 w-100"></div>
+      <div class="py-8 py-md-9 w-100"></div>
+      <div id="triger_fir_img"></div>
+      
+      <div class="fir_long text-center p-md-5 position-absolute fir_word_pin" style="">
+        <div class="d-flex flex-column justify-content-center" style="" id="ani_pic3">
+          <div class="text-wrap px-md-0 p-5"  >
+            <h2 class="display-2 pb-3 font-bold">{{ 'h7.fir_word.title_html' | t }}</h2>
+            <p>{{ 'h7.fir_word.content_html' | t }}</p>
+          </div>
+          <h3  class="as-specials-trigger1 big_size pt-8 position-relative font-bold position-relative" style="line-height:40px">{{ 'h7.fir_word.time' | t }}</h3>
+        </div>
+        <div class="fir_word_dis"></div>
+        <div class="sec_word1_show py-3"></div>
+        <div class="sec_word2_show py-3"></div>
+        <div class="sec_word3_show py-3"></div>
+        <div class="py-1 py-md-9 w-100"></div>
+        <div class="py-1 py-md-9 w-100"></div>
+        <div class="sec_word_pin "></div>
+        <div class="row text-white m-0 justify-content-end" id="anim4" style="transform: translateY(-50%);">
+          <div class="col-sm-3 col-12">
+            <div class="text-wrap text-sm-left px-md-0 p-4">
+              <div id="sec_word1" class="digit_word">
+                <h2   data-aos="fade-up" data-aos-anchor-placement="center-center" data-aos-easing="ease-out-sine" class="display-2 pb-3 font-bold">{{ 'h7.sec_word.title' | t }}</h2>
+              </div>
+              <div id="sec_word2" class="digit_word">
+                <p  data-aos="fade-up" data-aos-anchor-placement="center-center" data-aos-easing="ease-out-sine" class="">{{ 'h7.sec_word.content_html' | t }}</p>
+              </div>
+              <div id="sec_word3" class="digit_word">
+                <span  data-aos="fade-up" data-aos-anchor-placement="center-center" data-aos-easing="ease-out-sine" class="d-block {% if shop.locale == 'ko' %}display-1{% else %}biger_size{% endif %} font-bold">{% if shop.locale == 'ko' %}{{ 'h7.sec_word.time_html' | t }}{% else %}{{ 'h7.sec_word.time' | t }}{% endif %}</span>
+              </div>
+            </div>
+            <div class="py-sm-0 py-7" ></div>
+            <div class="py-sm-0 py-7"></div>
+          </div>
+          <div class="col-sm-2 col-0"></div>
+        </div>
+      </div>
+      <div id="setpin_fir"class="set_center anima1_space">
+        <img alt="" class="w-100 position-relative" id="myimg" src="{{ 'heros-H7-C01_3_00000.png' | asset_img_url: 'master' }}" style="z-index:2">
+      </div>
+    </div>
+    <div class="py-9 w-100"></div>
+    <div class="py-9 w-100"></div>
+    <div class="py-9 py-md-9 w-100"></div>
+    <div class="py-9 py-md-9 w-100"></div>
+  </section>
+
+  
+  
+
+  <section class="bg-suction text-white position-relative" style="z-index: -1;">
+    <div class="position-absolute w-100">
+      <div class="drution_one py-8 w-100"></div>
+      <div class="triger_one py-4 w-100" id="tri_pic4"></div>
+      <div class="py-4 w-100" id="thir_word1_show"></div>
+      <div class="py-4 w-100" id="thir_word2_show"></div>
+      <div class="py-4 w-100" id="thir_word3_show"></div>
+      <div class="drution_one py-4 w-100" id="set_pin"></div>
+      <div class="py-8 w-100" id="sec_anim">
+        <div class="py-9 w-100" id=""></div>
+        <div class="py-9 w-100" id=""></div>
+        <div class="py-9 w-100" id=""></div>
+        <div class="py-9 w-100" id=""></div>
+        <div class="py-9 w-100" id=""></div>
+       
+        <div class="py-9 w-100" id=""></div>
+      </div>
+      <div class="py-8 w-100" id="tri_dru5">
+        <div class="py-8 w-100" id=""></div>
+      </div>
+      <div class="py-8 w-100" id="">
+        <div class="py-8 w-100" id=""></div>
+      </div>      
+      <div id="third_word">
+        <div class="py-5 w-100" id=""></div>
+        <div class="py-8 w-100" id=""></div>
+        <div class="py-4 w-100" id="sec_app"></div>
+      </div>
+      <div id="">
+        <div class="py-8 w-100" id=""></div>
+        <div class="py-8 w-100" id=""></div>
+      </div>
+    </div>
+    <div class="d-flex flex-column justify-content-center text-center position-absolute p-md-5 marg_l" style="z-index: 3;left:50%;">
+      <div class="text-wrap mx-auto px-md-0"  id="ani_pic4">
+        <h2 id="thir_word1"  data-aos="fade-down"
+     data-aos-anchor-placement="center-center" class="display-2 py-3  font-bold">{{ 'h7.thir_word.title' | t }}</h2>
+        <p id="thir_word2"  data-aos="fade-down"
+     data-aos-anchor-placement="center-center"  class="" >{{ 'h7.thir_word.content_html' | t }}</p>
+        <div  class="position-relative pt-3"   data-aos="fade-down"
+        data-aos-anchor-placement="center-center" style="z-index:0;" >
+          <img alt="" src="{{ 'heros-H7-TR.png' | asset_img_url: 'master' }}" style="width: 130px;">
+        </div>
+        <div class="anim_line mx-auto mt-3 position-relative" style="width: 4px;height:0vh;background:white;z-index:2"></div>
+      </div>
+    </div>
+    <div class="py-9 w-100"></div>
+    <div class="py-0 py-sm-9 py-md-0 w-100"></div>
+    <div class="py-0 py-sm-5 py-md-0 w-100"></div>
+    <div class="py-9 w-100"></div>
+    <div class="py-5 py-md-9 w-100"></div>
+    <div class="py-0 py-md-9 w-100"></div>
+    <div class="anim2 position-relative w-100">
+      <div class="d-none as-c02">
+        <!--<img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00001.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00003.png' | asset_img_url: 'master' }}">-->
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00005.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00007.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00009.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00011.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00013.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00015.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00017.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00019.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00021.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00023.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00025.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00027.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00029.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00031.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00033.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00035.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00037.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00039.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00041.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00043.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00045.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00047.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00049.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00051.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00053.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00055.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00057.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00059.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00061.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00063.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00065.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00067.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00069.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00071.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00073.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00075.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00077.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00079.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00081.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00083.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00085.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00087.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00089.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00091.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00093.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00095.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00097.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00099.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00101.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00103.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00105.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00107.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00109.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-C02-3_00111.png' | asset_img_url: 'master' }}">
+      </div>
+      <div class="d-none as-m02">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00001.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00003.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00005.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00007.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00009.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00011.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00013.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00015.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00017.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00019.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00021.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00023.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00025.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00027.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00029.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00031.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00033.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00035.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00037.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00039.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00041.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00043.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00045.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00047.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00049.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00051.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00053.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00055.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00057.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00059.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00061.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00063.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00065.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00067.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00069.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00071.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00073.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00075.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00077.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00079.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00081.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00083.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00085.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00087.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00089.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00091.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00093.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00095.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00097.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00099.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00101.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00103.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00105.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00107.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00109.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-m02-3_00111.png' | asset_img_url: 'master' }}">
+      </div>
+      <div class="as-specials-trigger2"></div>
+      <div class="py-0 py-sm-9 py-md-0 w-100"></div>
+      <div class="py-0 py-sm-5 py-md-0 w-100"></div>
+      <div class="anima2_space"  style="" id="setpin_pic2">
+        <img alt="" class="w-100" id="myimg2" src="{{ 'heros-H7-C02-3_00001.png' | asset_img_url: 'master' }}">
+      </div>
+      
+      <div class="position-absolute extensive_content w-100 h-100" style="top: 0; left:0;">
+        <!-- <div class="py-9 w-100"></div>
+        <div class="py-9 w-100"></div>
+        <div class="py-5 w-100"></div> -->
+        <div class="h-100">
+          <div class="row w-100 h-100 mx-0 justify-content-end align-items-center">
+            <div class="py-9 w-100"></div>
+            <div class="py-9 w-100"></div>
+            <div class="py-9 w-100"></div>
+            <div class="py-9 w-100"></div>
+            <div class="py-9 w-100"></div>
+            <div class="py-9 w-100"></div>
+            <div class="py-9 w-100"></div>
+            <div class="py-9 w-100"></div>
+            <div class="col-sm-6 text-center opacity_mo text-sm-left" id="sec_dis">
+              <div class="text-wrap mx-md-0 px-md-0 p-5 pr-md-9">
+                <h2 class="display-2 py-3 font-bold">{{ 'h7.for_word.title' | t }}</h2>
+                <p class="">{{ 'h7.for_word.content_html' | t }}</p>
+              </div>
+              <div class="px-md-0 p-5">
+                {% if shop.domain == 'us.roborock.com' %}{% else %}
+                <div>
+                  <span class="display-3 font-bold">{{ 'h7.for_word.item1' | t }}</span>
+                  <p>{{ 'h7.for_word.num1' | t }}</p>
+                  <div class="mt-3 mb-5 d-inline-block text-center" style="width: 100px;height:2px;border:1px solid white;background-color:white"></div>
+                </div>
+                <div>
+                  <span class="display-3 font-bold">{{ 'h7.for_word.item2' | t }}</span>
+                  <p>{{ 'h7.for_word.num2' | t }}</p>
+                  <div class="mt-3 mb-5 d-inline-block text-center" style="width: 100px;height:2px;border:1px solid white;background-color:white"></div>
+                </div>
+                <div>
+                  <span class="display-3 font-bold">{{ 'h7.for_word.item3' | t }}</span>
+                  <p>{{ 'h7.for_word.num3' | t }}</p>
+                  <div class="mt-3 mb-5 d-inline-block text-center" style="width: 100px;height:2px;border:1px solid white;background-color:white"></div>
+                </div>
+                <div>
+                  <span class="display-3 font-bold">{{ 'h7.for_word.item4' | t }}</span>
+                  <p>{{ 'h7.for_word.num4' | t }}</p>
+                  <div class="mt-3 mb-5 d-inline-block text-center" style="width: 100px;height:2px;border:1px solid white;background-color:white"></div>
+                </div>
+                <div>
+                  <span class="display-3 font-bold">{{ 'h7.for_word.item5' | t }}</span>
+                  <p>{{ 'h7.for_word.num5' | t }}</p>
+                  <div class="mt-3 mb-5 d-inline-block text-center" style="width: 100px;height:2px;border:1px solid white;background-color:white"></div>
+                </div>
+                {% endif %}
+                <div class="pb-5">
+                  <span class="display-3 font-bold">{{ 'h7.for_word.item6' | t }}</span>
+                  <p>{{ 'h7.for_word.num6' | t }}</p>
+                  <div class="mt-3 mb-5 d-inline-block text-center" style="width: 100px;height:2px;border:1px solid white;background-color:white"></div>
+                </div>
+                {% if shop.domain == 'us.roborock.com' %}
+                <style>@media screen and (min-width: 1920.98px) {.py-temp{padding:150px 0!important;}}</style>
+                <div class="py-lg-6 py-temp"></div>
+                {% endif %}
+              </div> 
+            </div>
+          </div>
+        </div>
+        <!--<div class="py-9 w-100"></div>
+        <div class="py-9 w-100"></div>-->
+      </div>      
+    </div>
+  </section>
+
+  
+
+  <section class="bg-flexible position-relative" id="as-long">
+    <div id="as-word">
+      <section class="" style="background-color: #fff;">
+        <div class="container  text-center py-5">
+          <div class="contain">
+            <div class="text-wrap px-md-0 pb-5">
+            <h2 class="display-3 pb-3 font-bold">{{ 'h7.agile.title' | t }}</h2>
+            <p class="">{{ 'h7.agile.content' | t }}</p>
+          </div> 
+          <picture class="light_space">
+            <source media="(max-width: 751.98px)"
+              sizes="(max-width: 720px) 100vw, 720px"
+              srcset="
+                {{ 'heros-H7-lightw2.jpg' | asset_img_url: '320x' }} 320w,
+                {{ 'heros-H7-lightw2.jpg' | asset_img_url: '489x' }} 489w,
+                {{ 'heros-H7-lightw2.jpg' | asset_img_url: '634x' }} 634w">
+            <img 
+              sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+              srcset="
+                {{ 'heros-H7-lightw.jpg' | asset_img_url: '750x' }} 750w,
+                {{ 'heros-H7-lightw.jpg' | asset_img_url: '1039x' }} 1039w,
+                {{ 'heros-H7-lightw.jpg' | asset_img_url: '1294x' }} 1294w,
+                {{ 'heros-H7-lightw.jpg' | asset_img_url: '1512x' }} 1512w,
+                {{ 'heros-H7-lightw.jpg' | asset_img_url: '1712x' }} 1712w,
+                {{ 'heros-H7-lightw.jpg' | asset_img_url: '1886x' }} 1886w,
+                {{ 'heros-H7-lightw.jpg' | asset_img_url: '2560x' }} 2560w"
+              src="" 
+              title="{{ 'h7.seo.img7' | t }}"
+              alt="{{ 'h7.seo.img7' | t }}">
+          </picture>
+          </div>
+          
+        </div>  
+      </section>
+      <div class="position-absolute">
+        <div class="py-7 py-md-8 w-100"  id="setpin_pic3"></div>
+        <div class="py-9 position-sm-absolute w-100"></div>
+        <div class="py-8 w-100"  id="flex_img"></div>
+      </div>
+      <div class="d-none as-c03">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00001.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00002.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00004.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00005.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00007.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00008.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00010.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00012.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00013.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00015.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00017.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00018.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00020.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00021.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00022.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00023.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-00024.png' | asset_img_url: 'master' }}">
+      </div>
+      <div class="d-none as-m03">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00001.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00002.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00003.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00004.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00005.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00006.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00007.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00008.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00009.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00010.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00011.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00012.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00013.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00014.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00015.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00016.png' | asset_img_url: 'master' }}">
+        <img alt="" class="w-100" id="" src="{{ 'heros-H7-mo00017.png' | asset_img_url: 'master' }}">
+      </div>
+      <div class="up_part position-sm-absolute w-100 h-100 pb-md-8">
+        <div class="position-sm-absolute w-100 h-100" style="top: -20%; left:0;">
+          <div class="container h-100">
+            <div class="contain h-100">
+              <div class="row h-100 justify-content-end align-items-center">
+                <div class="col-sm-6 pr-md-5 pr-0">
+                  <div class="text-wrap px-3 px-md-0 pt-5 pb-4 pb-md-5">
+                    <div class="">
+                      <h2 id="tran_pic2" class="display-3 pb-2 d-flex align-items-center font-bold" style="padding-left: 30px;">{{ 'h7.flexi.title1' | t }}</h2>
+                      <h2 class="display-3 pb-2 d-flex align-items-center font-bold">{{ 'h7.flexi.title2_html' | t }}</h2>
+                    </div>
+                    <p>{{ 'h7.flexi.content_html' | t }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+    
+      </div>
+      <div class="position-sm-absolute position-relative flex_space" style="background:-webkit-linear-gradient(top,#eee,#fdfdfd);z-index:-1;opacity:1">
+        <img alt="{{ 'h7.seo.img8' | t }}" class="w-100" id="myimg3" src="{{ 'heros-H7-00001.png' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img8' | t }}">
+        <div id="auto_anima3"></div>
+      </div>
+    </div>
+    
+   
+
+  </section>
+    
+  <section class="position-relative pt-5" style="background-color: #fff;z-index:1">
+    <div class="container">
+      <div class="down_part contain position-relative">
+        <div id="dock_show" class="dock digit row position-relative mx-0"style="z-index: 1;">
+          <div class="col-md-5 py-md-0 py-3 d-flex justify-content-end">
+            <p>{{ 'h7.dock' | t }}
+            </p>
+            <span>
+              <svg class="d-md-inline-block d-none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-right-fill" viewBox="0 0 16 16">
+                <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="col-md-7 pl-md-6">
+            <picture class="pic_rad">
+                <source media="(max-width: 1127px)"
+                  sizes="(max-width: 720px) 100vw, 720px"
+                  srcset="
+                    {{ 'heros-H7-dock2.jpg' | asset_img_url: '320x' }} 320w,
+                    {{ 'heros-H7-dock2.jpg' | asset_img_url: '489x' }} 489w,
+                    {{ 'heros-H7-dock2.jpg' | asset_img_url: '634x' }} 634w">
+                <img 
+                  sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+                  srcset="
+                    {{ 'heros-H7-dock.png' | asset_img_url: '750x' }} 750w,
+                    {{ 'heros-H7-dock.png' | asset_img_url: '1039x' }} 1039w,
+                    {{ 'heros-H7-dock.png' | asset_img_url: '1294x' }} 1294w,
+                    {{ 'heros-H7-dock.png' | asset_img_url: '1512x' }} 1512w,
+                    {{ 'heros-H7-dock.png' | asset_img_url: '1712x' }} 1712w,
+                    {{ 'heros-H7-dock.png' | asset_img_url: '1886x' }} 1886w,
+                    {{ 'heros-H7-dock.png' | asset_img_url: '2560x' }} 2560w"
+                  src="" 
+                  title="{{ 'h7.seo.img9' | t }}"
+                  alt="{{ 'h7.seo.img9' | t }}">
+              </picture>
+          </div>
+        </div>
+        <div  id="surface_show" class="surface row digit flex-md-row mx-0 flex-column-reverse">
+          <div class="col-md-7 pr-md-6">
+            <picture class="">
+                <source media="(max-width: 1127px)"
+                  sizes="(max-width: 720px) 100vw, 720px"
+                  srcset="
+                    {{ 'heros-H7-surface2.jpg' | asset_img_url: '320x' }} 320w,
+                    {{ 'heros-H7-surface2.jpg' | asset_img_url: '489x' }} 489w,
+                    {{ 'heros-H7-surface2.jpg' | asset_img_url: '634x' }} 634w">
+                <img 
+                  sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+                  srcset="
+                    {{ 'heros-H7-surface.png' | asset_img_url: '750x' }} 750w,
+                    {{ 'heros-H7-surface.png' | asset_img_url: '1039x' }} 1039w,
+                    {{ 'heros-H7-surface.png' | asset_img_url: '1294x' }} 1294w,
+                    {{ 'heros-H7-surface.png' | asset_img_url: '1512x' }} 1512w,
+                    {{ 'heros-H7-surface.png' | asset_img_url: '1712x' }} 1712w,
+                    {{ 'heros-H7-surface.png' | asset_img_url: '1886x' }} 1886w,
+                    {{ 'heros-H7-surface.png' | asset_img_url: '2560x' }} 2560w"
+                  src="" 
+                  title="{{ 'h7.seo.img10' | t }}"
+                  alt="{{ 'h7.seo.img10' | t }}">
+              </picture>
+          </div>
+          <div class="col-md-5  py-md-0 py-3 d-flex justify-content-md-start justify-content-end d-flex">
+            <span>
+              <svg class="d-md-inline-block d-none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-left-fill" viewBox="0 0 16 16">
+                <path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/>
+              </svg>
+            </span>
+            <p class="text-md-left text-right">
+              {{ 'h7.surface' | t }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-support position-relative" style="background-color: #fff;">
+    <div class="container">
+      <div class="contain">
+        <div class="row h-100 align-items-center py-5">
+          <div class="col-md-5 h-100 pr-md-7">
+            <div class="row py-md-5 px-3 pt-5 pb-2">
+              <div class="col-12  d-flex">
+                <h2 class="display-3 pb-3 font-bold">{{ 'h7.dust.title' | t }}</h2>
+              </div>
+              <div class="col-12">
+                <p>{{ 'h7.dust.content' | t }}</p>
+                <button type="button" class="btn text-black pl-0 pt-3"  data-toggle="modal" data-target="#exampleModal2" data-title="Carpet Brush" data-pic="{{ 'heros-H7-fir_pic.jpg' | asset_img_url: 'master' }}" data-disc="Planetary gearing, a 50 W motor, and carbon fiber anti-static bristles clean carprts more deeply.">
+                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+                    <title>plus-circle</title>
+                    <path d="M28.75 15c0-3.796-1.54-7.236-4.027-9.722s-5.926-4.027-9.722-4.027-7.236 1.54-9.722 4.027-4.027 5.926-4.027 9.722 1.54 7.236 4.027 9.722 5.926 4.027 9.722 4.027 7.236-1.54 9.722-4.027 4.027-5.926 4.027-9.722zM26.25 15c0 3.107-1.258 5.918-3.295 7.955s-4.847 3.295-7.955 3.295-5.917-1.258-7.955-3.295-3.295-4.847-3.295-7.955 1.258-5.917 3.295-7.955 4.847-3.295 7.955-3.295 5.917 1.258 7.955 3.295 3.295 4.847 3.295 7.955zM10 16.25h3.75v3.75c0 0.69 0.56 1.25 1.25 1.25s1.25-0.56 1.25-1.25v-3.75h3.75c0.69 0 1.25-0.56 1.25-1.25s-0.56-1.25-1.25-1.25h-3.75v-3.75c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25v3.75h-3.75c-0.69 0-1.25 0.56-1.25 1.25s0.56 1.25 1.25 1.25z"></path>
+                  </svg>
+                </button> 
+              </div>
+                  
+            </div>
+          </div>
+          <div class="col-md-7 position-relative">
+            <video class="w-100" id="as_dust"  muted webkit-playsinline playsinline  src="{{ 'heros-H7-bag.mp4' | asset_url }}"></video>
+            <div id="show_play"></div>
+            <div class="svg-replay d-none position-absolute as-replay">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524.94 537.59"><title>资源 1</title><g id="图层_2" data-name="图层 2"><g id="图层_1-2" data-name="图层 1"><path style="fill:#fff" d="M446.21,78.73a268.8,268.8,0,0,0-380.14,0h0L37.4,50.05a4.21,4.21,0,0,0-7.12,2.26L9.81,170.21a4.21,4.21,0,0,0,4.87,4.87l117.9-20.47a4.21,4.21,0,0,0,2.26-7.12l-28.68-28.67h0a212.09,212.09,0,0,1,300,0c82.7,82.7,82.7,217.26,0,300A212.19,212.19,0,0,1,55.21,336.89,28.35,28.35,0,0,0,1.5,355,269,269,0,0,0,256.14,537.59,268.79,268.79,0,0,0,446.21,78.73Z"/><path style="fill:#fff" d="M205.53,366.21,354.2,269.63a4.72,4.72,0,0,0,0-7.92L205.53,165.13a4.72,4.72,0,0,0-7.3,4V362.25A4.72,4.72,0,0,0,205.53,366.21Z"/></g></g></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-purpose position-relative">
+    <div class="container">
+      <div class="contain">
+        <div class="text-wrap px-md-0 px-5 pb-5 pt-6 text-center">
+          <h2 class="display-3 pb-3 font-bold">{{ 'h7.multi.title' | t }}</h2>
+          <p>{{ 'h7.multi.content' | t }}</p>
+        </div>
+        <div class="row pb-5">
+          <div class="col-md-6 pb-3">
+            <picture class="">
+              <source media="(max-width: 1127px)"
+                sizes="(max-width: 720px) 100vw, 720px"
+                srcset="
+                  {{ 'heros-H7-purpose_fir2.jpg' | asset_img_url: '320x' }} 320w,
+                  {{ 'heros-H7-purpose_fir2.jpg' | asset_img_url: '489x' }} 489w,
+                  {{ 'heros-H7-purpose_fir2.jpg' | asset_img_url: '634x' }} 634w">
+              <img 
+                sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+                srcset="
+                  {{ 'heros-H7-purpose_fir.jpg' | asset_img_url: '750x' }} 750w,
+                  {{ 'heros-H7-purpose_fir.jpg' | asset_img_url: '1039x' }} 1039w,
+                  {{ 'heros-H7-purpose_fir.jpg' | asset_img_url: '1294x' }} 1294w,
+                  {{ 'heros-H7-purpose_fir.jpg' | asset_img_url: '1512x' }} 1512w,
+                  {{ 'heros-H7-purpose_fir.jpg' | asset_img_url: '1712x' }} 1712w,
+                  {{ 'heros-H7-purpose_fir.jpg' | asset_img_url: '1886x' }} 1886w,
+                  {{ 'heros-H7-purpose_fir.jpg' | asset_img_url: '2560x' }} 2560w"
+                src="" 
+                title="{{ 'h7.seo.img15' | t }}"
+                alt="{{ 'h7.seo.img15' | t }}">
+            </picture>
+          </div>
+          <div class="col-md-6 pb-3">
+            <picture class="">
+              <source media="(max-width: 1127px)"
+                sizes="(max-width: 720px) 100vw, 720px"
+                srcset="
+                  {{ 'heros-H7-purpose_sec2.jpg' | asset_img_url: '320x' }} 320w,
+                  {{ 'heros-H7-purpose_sec2.jpg' | asset_img_url: '489x' }} 489w,
+                  {{ 'heros-H7-purpose_sec2.jpg' | asset_img_url: '634x' }} 634w">
+              <img 
+                sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+                srcset="
+                  {{ 'heros-H7-purpose_sec.jpg' | asset_img_url: '750x' }} 750w,
+                  {{ 'heros-H7-purpose_sec.jpg' | asset_img_url: '1039x' }} 1039w,
+                  {{ 'heros-H7-purpose_sec.jpg' | asset_img_url: '1294x' }} 1294w,
+                  {{ 'heros-H7-purpose_sec.jpg' | asset_img_url: '1512x' }} 1512w,
+                  {{ 'heros-H7-purpose_sec.jpg' | asset_img_url: '1712x' }} 1712w,
+                  {{ 'heros-H7-purpose_sec.jpg' | asset_img_url: '1886x' }} 1886w,
+                  {{ 'heros-H7-purpose_sec.jpg' | asset_img_url: '2560x' }} 2560w"
+                src="" 
+                title="{{ 'h7.seo.img16' | t }}"
+                alt="{{ 'h7.seo.img16' | t }}">
+            </picture>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+
+  <div id="deep_tran">
+    <section class="bg-clean text-white position-relative">
+      <div class="w-100 position-sm-absolute">
+        <div class="container text-center px-5 pb-5 pt-6">
+          <div class="contain">
+            <div class="text-wrap px-md-0 pb-5 pt-5 pt-md-0">
+              <h2 class="display-3 pb-3 font-bold">{{ 'h7.deeper.title' | t }}</h2>
+              <p class="" >{{ 'h7.deeper.content' | t }}</p>
+            </div> 
+          </div>
+        </div>
+      </div>
+      <div class="position-absolute">
+        <div class="py-5 w-100"></div>
+        <div class="py-md-9 py-7 w-100"></div>
+        <div id="tran_pic">
+          <div class="py-9 w-100"></div>
+          <div class="py-3 w-100"></div>
+        </div>
+      </div>
+      <div class="pic_part position-absolute w-100">
+        <picture class="">
+          <source media="(max-width: 751.98px)"
+          sizes="(max-width: 720px) 100vw, 720px"
+          srcset="
+            {{ 'heros-H7-clean_mo2.jpg' | asset_img_url: '320x' }} 320w,
+            {{ 'heros-H7-clean_mo2.jpg' | asset_img_url: '489x' }} 489w,
+            {{ 'heros-H7-clean_mo2.jpg' | asset_img_url: '634x' }} 634w">
+          <img 
+            sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+            srcset="
+              {{ 'heros-H7-clean.jpg' | asset_img_url: '750x' }} 750w,
+              {{ 'heros-H7-clean.jpg' | asset_img_url: '1039x' }} 1039w,
+              {{ 'heros-H7-clean.jpg' | asset_img_url: '1294x' }} 1294w,
+              {{ 'heros-H7-clean.jpg' | asset_img_url: '1512x' }} 1512w,
+              {{ 'heros-H7-clean.jpg' | asset_img_url: '1712x' }} 1712w,
+              {{ 'heros-H7-clean.jpg' | asset_img_url: '1886x' }} 1886w,
+              {{ 'heros-H7-clean.jpg' | asset_img_url: '2560x' }} 2560w"
+            src="" 
+            title="{{ 'h7.seo.img18' | t }}g"
+            alt="{{ 'h7.seo.img18' | t }}">
+        </picture>
+        <picture class="position-absolute up_pic overflow-hidden w-100" id="ani_pic">
+          <source media="(max-width: 751.98px)"
+          sizes="(max-width: 720px) 100vw, 720px"
+          srcset="
+            {{ 'heros-H7-clean_mo.jpg' | asset_img_url: '320x' }} 320w,
+            {{ 'heros-H7-clean_mo.jpg' | asset_img_url: '489x' }} 489w,
+            {{ 'heros-H7-clean_mo.jpg' | asset_img_url: '634x' }} 634w">
+          <img 
+            sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+            srcset="
+              {{ 'heros-H7-clean2.jpg' | asset_img_url: '750x' }} 750w,
+              {{ 'heros-H7-clean2.jpg' | asset_img_url: '1039x' }} 1039w,
+              {{ 'heros-H7-clean2.jpg' | asset_img_url: '1294x' }} 1294w,
+              {{ 'heros-H7-clean2.jpg' | asset_img_url: '1512x' }} 1512w,
+              {{ 'heros-H7-clean2.jpg' | asset_img_url: '1712x' }} 1712w,
+              {{ 'heros-H7-clean2.jpg' | asset_img_url: '1886x' }} 1886w,
+              {{ 'heros-H7-clean2.jpg' | asset_img_url: '2560x' }} 2560w"
+            src="" 
+            title="{{ 'h7.seo.img17' | t }} "
+            alt="{{ 'h7.seo.img17' | t }} ">
+        </picture>
+      </div>
+      
+        
+    </section>
+
+    <section class="bg-easier position-relative" style="background-color: #fff;">
+      <div class="container text-center pb-5">
+        <div class="contain">
+          <div class="text-wrap px-sm-0 px-5 pb-5 pt-6">
+            <h2 class="display-3 pb-3 font-bold">{{ 'h7.easier.title' | t }}</h2>
+            <p class="">{{ 'h7.easier.content' | t }}</p>
+          </div> 
+        
+          <div class="row">
+            <div class="col-sm-12 col-6 order-sm-1 d-flex align-items-center justify-content-center order-2">
+              <ul class="position-relative w-100 list-unstyled d-sm-flex justify-content-sm-center justify-content-start" id="trans">
+                <li class="row px-2 py-sm-1 align-items-center py-2 d-sm-block d-flex position-relative">
+                  <p class="col-9 col-sm-12 px-sm-3 px-0 order-2 order-sm-1 text-sm-center text-left">{{ 'h7.easier.item1' | t }}</p>
+                  <div id="current" class="mx-auto d-sm-block d-none d_hidden current order-1 order-sm-2">
+                    <div class="inner"></div>
+                  </div>
+                  <div class="wrap d-block d-sm-none mx-auto">
+                  　　<div class="leftWrap">
+                        <div class="left"></div>
+                      </div>
+                      <div class="rightWrap">
+                        <div class="right"></div>
+                      </div>
+                      <div class="proportion"></div>
+                  </div>
+                </li>
+                <li class="row px-2 py-sm-1 align-items-center py-2 d-sm-block d-flex position-relative">
+                  <p class="col-9  col-sm-12  px-sm-3 px-0 order-2 order-sm-1 text-sm-center text-left">{{ 'h7.easier.item2' | t }}</p>
+                  <div id="current" class="mx-auto d-sm-block d-none  d_hidden current order-1 order-sm-2">
+                    <div class="inner"></div>
+                  </div>
+                  <div class="wrap  d-block d-sm-none  mx-auto">
+                  　　<div class="leftWrap">
+                        <div class="left"></div>
+                      </div>
+                      <div class="rightWrap">
+                        <div class="right"></div>
+                      </div>
+                      <div class="proportion"></div>
+                  </div>
+                </li>
+                <li class="row px-2 py-sm-1 align-items-center py-2 d-sm-block d-flex position-relative">
+                  <p class="col-9  col-sm-12  px-sm-3 px-0 order-2 order-sm-1 text-sm-center text-left">{{ 'h7.easier.item3' | t }}</p>
+                  <div id="current" class="mx-auto d-sm-block d-none  d_hidden current order-1 order-sm-2">
+                    <div class="inner"></div>
+                  </div>
+                  <div class="wrap  d-block d-sm-none  mx-auto">
+                  　　<div class="leftWrap">
+                        <div class="left"></div>
+                      </div>
+                      <div class="rightWrap">
+                        <div class="right"></div>
+                      </div>
+                      <div class="proportion"></div>
+                  </div>
+                </li>
+                <li class="row px-2 py-sm-1 align-items-center py-2 d-sm-block d-flex position-relative">
+                  <p class="col-9  col-sm-12  px-sm-3 px-0 order-2 order-sm-1 text-sm-center text-left">{{ 'h7.easier.item4' | t }}</p>
+                  <div id="current" class="mx-auto d-sm-block d-none  d_hidden current order-1 order-sm-2">
+                    <div class="inner"></div>
+                  </div>
+                  <div class="wrap  d-block d-sm-none  mx-auto">
+                  　　<div class="leftWrap">
+                        <div class="left"></div>
+                      </div>
+                      <div class="rightWrap">
+                        <div class="right"></div>
+                      </div>
+                      <div class="proportion"></div>
+                  </div>
+                </li>
+                <div class="d-flex flex-column justify-content-around pt-3 pb-3 point_line d-sm-none d-block position-absolute h-100 pad_l">
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                  <span class="d-block mx-auto mt-1 small_point"></span>
+                </div>
+              </ul>
+              
+            </div>
+            <div class="col-sm-4 col-5 ml-4 ml-sm-0 order-sm-2 order-1 " style="padding-right: 6px;">
+              <video class="w-100 set_radius" id="left_mp4" muted webkit-playsinline playsinline src="{{ 'heros-H7-left_easy.mp4' | asset_url }}"></video>
+            </div>
+            <div class="col-sm-8 col-12 order-sm-3 order-3">
+              <video class="w-100"  id="right_mp4"  muted webkit-playsinline playsinline src="{{ 'heros-H7-right_easy.mp4' | asset_url }}"></video>
+            </div>
+          </div>
+        </div>
+        <div id="set_play"></div>
+        
+      </div>  
+    </section>
+  </div>
+  
+
+  <section class="bg-washable">
+    <div class="container text-center p-md-5 pb-5 pt-5">
+      <div class="contain">
+        <div class="text-wrap pb-5 px-4 px-md-0">
+          <h2 class="display-3 pb-3 font-bold">{{ 'h7.washable.title' | t }}</h2>
+          <p class="">{{ 'h7.washable.content' | t }}</p>
+        </div> 
+        <picture class="">
+          <source media="(max-width: 751.98px)"
+            sizes="(max-width: 720px) 100vw, 720px"
+            srcset="
+              {{ 'heros-H7-washable2.jpg' | asset_img_url: '320x' }} 320w,
+              {{ 'heros-H7-washable2.jpg' | asset_img_url: '489x' }} 489w,
+              {{ 'heros-H7-washable2.jpg' | asset_img_url: '634x' }} 634w">
+          <img 
+            sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+            srcset="
+              {{ 'heros-H7-washable.jpg' | asset_img_url: '750x' }} 750w,
+              {{ 'heros-H7-washable.jpg' | asset_img_url: '1039x' }} 1039w,
+              {{ 'heros-H7-washable.jpg' | asset_img_url: '1294x' }} 1294w,
+              {{ 'heros-H7-washable.jpg' | asset_img_url: '1512x' }} 1512w,
+              {{ 'heros-H7-washable.jpg' | asset_img_url: '1712x' }} 1712w,
+              {{ 'heros-H7-washable.jpg' | asset_img_url: '1886x' }} 1886w,
+              {{ 'heros-H7-washable.jpg' | asset_img_url: '2560x' }} 2560w"
+            src="" 
+            title="{{ 'h7.seo.img19' | t }}"
+            alt="{{ 'h7.seo.img19' | t }}">
+        </picture>
+      </div>
+
+      
+    </div>  
+  </section>
+
+  <section class="bg-disrution text-white position-relative" style="overflow: hidden;">
+    <div class="position-absolute">
+      <div class="py-8"></div>
+      <div id="line_start">
+        <div class="py-5 w-100"></div>
+      </div>
+    </div>
+    <div class="position-absolute" id="min_d" style="left: 50%;
+    transform: translateX(-50%);
+    width: fit-content;">
+      <picture class="">
+        <source media="(max-width: 1140px)"
+          sizes="(max-width: 1140px) 100vw, 1140px"
+          srcset="
+            {{ 'heros-H7-min2.jpg' | asset_img_url: '320x' }} 320w,
+            {{ 'heros-H7-min2.jpg' | asset_img_url: '489x' }} 489w,
+            {{ 'heros-H7-min2.jpg' | asset_img_url: '634x' }} 634w">
+        <img 
+          sizes="(max-width: 2560px) 100vw, 2560px" class="d-block w-100"
+          srcset="
+            {{ 'heros-H7-min.jpg' | asset_img_url: '750x' }} 750w,
+            {{ 'heros-H7-min.jpg' | asset_img_url: '1039x' }} 1039w,
+            {{ 'heros-H7-min.jpg' | asset_img_url: '1294x' }} 1294w,
+            {{ 'heros-H7-min.jpg' | asset_img_url: '1512x' }} 1512w,
+            {{ 'heros-H7-min.jpg' | asset_img_url: '1712x' }} 1712w,
+            {{ 'heros-H7-min.jpg' | asset_img_url: '1886x' }} 1886w,
+            {{ 'heros-H7-min.jpg' | asset_img_url: '2560x' }} 2560w"
+          src="" 
+          title="{{ 'h7.seo.img20' | t }}"
+          alt="{{ 'h7.seo.img20' | t }}">
+      </picture>
+        <div class="position-absolute h-100 fir_ul" style="left: 50%; top:0; transform:translateX(-50%);">
+
+          <ul class="point_word position-absolute list-unstyled w-100 h-100 d-md-block d-none w-100"  id="point_word">
+            <li class="d-flex line_one justify-content-end align-items-center position-absolute w-100">
+              <p class="text-right pr-1 font-bold min_size" style="width: 25%;">{{ 'h7.mini.sup_html' | t }}</p>
+              <div class="" style="width: 16.5%;">
+                <div class="align-items-center justify-content-end mx-auto d-flex">
+                  <div class="longer_line" style="width:0%;height:2px;background-color:white"></div>
+                  <div class="circle"></div>
+                </div>
+              </div>   
+            </li>
+            <li class="d-flex line_two  justify-content-end align-items-center position-absolute w-100">
+              <p  class="text-right pr-1 font-bold min_size" style="width: 25%;">{{ 'h7.mini.baffles' | t }}</p>
+              <div class="" style="width: 14.5%;">
+                <div class="d-flex align-items-center justify-content-end mx-auto">
+                  <div class="longer_line"  style="width:0%;height:2px;background-color:white"></div>
+                  <div class="circle"></div>
+                </div>
+              </div>
+              
+            </li>
+            <li class="d-flex justify-content-end line_three align-items-center position-absolute w-100">
+              <p  class="text-right pr-1 font-bold min_size" style="width: 25%;">{{ 'h7.mini.sili' | t }}</p>
+              <div class="" style="width: 18.5%;">
+                <div class="d-flex align-items-center justify-content-end mx-auto">
+                  <div class="longer_line" style="width:0%;height:2px;background-color:white"></div>
+                  <div class="circle"></div>
+                </div>
+              </div>
+              
+            </li>
+            <li class="d-flex justify-content-start w-100 align-items-center line_four align-top position-absolute">
+              <div class="" style="width: 12%;">
+                <div class="d-flex align-items-center justify-content-start mx-auto">
+                  <div class="circle"></div>
+                  <div class="longer_line" style="width:0%;height:2px;background-color:white"></div>
+                </div>
+              </div>
+              <p  class="text-left pl-1 font-bold min_size" style="width: 25%;">{{ 'h7.mini.noise' | t }}</p>
+            </li>
+            <li class="d-flex justify-content-start w-100 align-items-center line_five align-top position-absolute">
+              <div class="" style="width: 5%;">
+                <div class="d-flex align-items-center justify-content-start mx-auto">
+                  <div class="circle"></div>
+                  <div class="longer_line" style="width:0%;height:2px;background-color:white"></div>
+                </div>
+              </div>
+              <p class="text-left pl-1 font-bold min_size" style="width: 25%;">{{ 'h7.mini.cavity' | t }}</p>
+            </li>
+          </ul>
+          <ul class="point_mo_word position-absolute list-unstyled px-2 w-100 h-100 d-md-none d-block"  id="point_mo_word">
+            <li class="d-flex line_m_one align-items-end position-absolute h-100">
+              <div class="d-flex  align-items-start"  style="height:12%;">
+                <p class="text-right text-break pr-1 font-bold min_size">{{ 'h7.mini.cavity' | t }}</p>
+                <div class="align-items-center justify-content-end mx-auto d-flex flex-column h-100">
+                  <div class="mt-1 longer_m_line" style="height:0%;width:2px;background-color:white"></div>
+                  <div class="circle"></div>
+                </div>
+              </div>   
+            </li>
+            <li class="d-flex line_m_two align-items-end position-absolute h-100">
+              <div class="d-flex  align-items-start"  style="height:30%;">
+                <p  class="text-right text-break pr-1 font-bold min_size">{{ 'h7.mini.baffles' | t }}</p>
+                <div class="d-flex align-items-center justify-content-end mx-auto flex-column h-100">
+                  <div class="mt-1 longer_m_line"  style="height:0%;width:2px;background-color:white"></div>
+                  <div class="circle"></div>
+                </div>
+              </div>
+              
+            </li>
+            <li class="d-flex  line_m_three align-items-end position-absolute h-100">
+              <div  class="d-flex  align-items-start"  style="height:46%;">
+                <p  class="text-right text-break pr-1 font-bold min_size">{{ 'h7.mini.sili' | t }}</p>
+                <div class="d-flex align-items-center justify-content-end mx-auto flex-column h-100">
+                  <div class="mt-1 longer_m_line" style="height:0%;width:2px;background-color:white"></div>
+                  <div class="circle"></div>
+                </div>
+              </div>
+              
+            </li>
+            <li class="d-flex line_m_four align-items-end position-absolute h-100">
+              <div class="d-flex  align-items-start"  style="height:35%;">
+                <div class="d-flex align-items-center justify-content-end mx-auto flex-column h-100">
+                  <div class="mt-1 longer_m_line" style="height:0%;width:2px;background-color:white"></div>
+                  <div class="circle"></div>
+                </div>
+                <p  class="text-left text-break pl-1 font-bold min_size">{{ 'h7.mini.sup_html' | t }}</p>
+              </div>
+              
+            </li>
+            <li class="d-flex line_m_five align-items-end position-absolute h-100">
+              <div class="d-flex  align-items-start"  style="height:20%;">
+                <div class="d-flex align-items-center justify-content-end mx-auto flex-column  h-100">
+                  <div class="mt-1 longer_m_line" style="height:0%;width:2px;background-color:white"></div>
+                  <div class="circle"></div>
+                </div>
+                <p class="text-left text-break pl-1 font-bold min_size">{{ 'h7.mini.noise' | t }}</p>
+              </div>
+              
+            </li>
+          </ul>
+
+        </div>
+      
+    </div> 
+   
+      <div class="position-absolute w-100">
+      <div class="mx-auto">
+        <div class="container">
+          <div class="contain">
+            <div class=" text-wrap text-center px-3  px-3 pt-md-6 pt-4  pb-7">
+              <h2 class="display-3 pt-3 font-bold">{{ 'h7.mini.title' | t }}</h2>
+              <p class="text-wrap">{{ 'h7.mini.content' | t }}</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>  
+    
+    </div>
+      
+  </section>
+
+  <section class="bg_option" style="background-color: #fff;">
+    <div class="container py-6">
+      <div class="contain">
+        <h2 class="text-center d-block pb-5 display-3 font-bold">{{ 'h7.accessory.title' | t }}</h2>
+        <div class="row overflow-hidden">
+          <div class="col-md-4 p-1 col-6 position-relative">
+            <img alt="{{ 'h7.seo.img21' | t }}" class="w-100" src="{{ 'heros-H7-option1.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img21' | t }}">
+            <div class="carpet position-absolute option_size">
+              <p class="font-sem">{{ 'h7.accessory.multi_title_html' | t }}</p>
+              <button type="button" class="btn text-white p-0"  data-toggle="modal" data-target="#exampleModal" data-title="{{ 'h7.accessory.multi_alert' | t }}" data-pic="{{ 'heros-H7-place1.jpg' | asset_img_url: 'master' }}" data-disc="{{ 'h7.accessory.multi_content' | t }}" data-imgtitle="{{ 'h7.seo.img27' | t }}">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 30 30">
+                  <title>plus-circle</title>
+                  <path d="M28.75 15c0-3.796-1.54-7.236-4.027-9.722s-5.926-4.027-9.722-4.027-7.236 1.54-9.722 4.027-4.027 5.926-4.027 9.722 1.54 7.236 4.027 9.722 5.926 4.027 9.722 4.027 7.236-1.54 9.722-4.027 4.027-5.926 4.027-9.722zM26.25 15c0 3.107-1.258 5.918-3.295 7.955s-4.847 3.295-7.955 3.295-5.917-1.258-7.955-3.295-3.295-4.847-3.295-7.955 1.258-5.917 3.295-7.955 4.847-3.295 7.955-3.295 5.917 1.258 7.955 3.295 3.295 4.847 3.295 7.955zM10 16.25h3.75v3.75c0 0.69 0.56 1.25 1.25 1.25s1.25-0.56 1.25-1.25v-3.75h3.75c0.69 0 1.25-0.56 1.25-1.25s-0.56-1.25-1.25-1.25h-3.75v-3.75c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25v3.75h-3.75c-0.69 0-1.25 0.56-1.25 1.25s0.56 1.25 1.25 1.25z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4 p-1 col-6">
+            <img alt="{{ 'h7.seo.img22' | t }}" class="w-100" src="{{ 'heros-H7-option2.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img22' | t }}">
+            <div class="carpet position-absolute option_size">
+              <p class="font-sem">{{ 'h7.accessory.baton_title_html' | t }}</p>
+              <button type="button" class="btn text-white p-0"  data-toggle="modal" data-target="#exampleModal" data-title="{{ 'h7.accessory.baton_alert' | t }}" data-pic="{{ 'heros-H7-place4.jpg' | asset_img_url: 'master' }}" data-disc="{{ 'h7.accessory.baton_content' | t }}" data-imgtitle="{{ 'h7.seo.img28' | t }}">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 30 30">
+                  <title>plus-circle</title>
+                  <path d="M28.75 15c0-3.796-1.54-7.236-4.027-9.722s-5.926-4.027-9.722-4.027-7.236 1.54-9.722 4.027-4.027 5.926-4.027 9.722 1.54 7.236 4.027 9.722 5.926 4.027 9.722 4.027 7.236-1.54 9.722-4.027 4.027-5.926 4.027-9.722zM26.25 15c0 3.107-1.258 5.918-3.295 7.955s-4.847 3.295-7.955 3.295-5.917-1.258-7.955-3.295-3.295-4.847-3.295-7.955 1.258-5.917 3.295-7.955 4.847-3.295 7.955-3.295 5.917 1.258 7.955 3.295 3.295 4.847 3.295 7.955zM10 16.25h3.75v3.75c0 0.69 0.56 1.25 1.25 1.25s1.25-0.56 1.25-1.25v-3.75h3.75c0.69 0 1.25-0.56 1.25-1.25s-0.56-1.25-1.25-1.25h-3.75v-3.75c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25v3.75h-3.75c-0.69 0-1.25 0.56-1.25 1.25s0.56 1.25 1.25 1.25z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4 p-1 col-6">
+            <img alt="{{ 'h7.seo.img23' | t }}" class="w-100" src="{{ 'heros-H7-option3.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img23' | t }}">
+            <div class="carpet position-absolute option_size">
+              <p class="font-sem">{{ 'h7.accessory.moto_title_html' | t }}</p>
+              <button type="button" class="btn text-white p-0"  data-toggle="modal" data-target="#exampleModal" data-title="{{ 'h7.accessory.moto_alert' | t }}" data-pic="{{ 'heros-H7-place3.jpg' | asset_img_url: 'master' }}" data-disc="{{ 'h7.accessory.moto_content' | t }}" data-imgtitle="{{ 'h7.seo.img29' | t }}">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 30 30">
+                  <title>plus-circle</title>
+                  <path d="M28.75 15c0-3.796-1.54-7.236-4.027-9.722s-5.926-4.027-9.722-4.027-7.236 1.54-9.722 4.027-4.027 5.926-4.027 9.722 1.54 7.236 4.027 9.722 5.926 4.027 9.722 4.027 7.236-1.54 9.722-4.027 4.027-5.926 4.027-9.722zM26.25 15c0 3.107-1.258 5.918-3.295 7.955s-4.847 3.295-7.955 3.295-5.917-1.258-7.955-3.295-3.295-4.847-3.295-7.955 1.258-5.917 3.295-7.955 4.847-3.295 7.955-3.295 5.917 1.258 7.955 3.295 3.295 4.847 3.295 7.955zM10 16.25h3.75v3.75c0 0.69 0.56 1.25 1.25 1.25s1.25-0.56 1.25-1.25v-3.75h3.75c0.69 0 1.25-0.56 1.25-1.25s-0.56-1.25-1.25-1.25h-3.75v-3.75c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25v3.75h-3.75c-0.69 0-1.25 0.56-1.25 1.25s0.56 1.25 1.25 1.25z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4 p-1 col-6">
+            <img alt="{{ 'h7.seo.img24' | t }}" class="w-100" src="{{ 'heros-H7-option4.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img24' | t }}">
+            <div class="carpet position-absolute option_size">
+              <p class="font-sem">{{ 'h7.accessory.tube_title_html' | t }}</p>
+              <button type="button" class="btn text-white p-0"  data-toggle="modal" data-target="#exampleModal" data-title="{{ 'h7.accessory.tube_alert' | t }}" data-pic="{{ 'heros-H7-place2.jpg' | asset_img_url: 'master' }}" data-disc="{{ 'h7.accessory.tube_content' | t }}" data-imgtitle="{{ 'h7.seo.img30' | t }}">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 30 30">
+                  <title>plus-circle</title>
+                  <path d="M28.75 15c0-3.796-1.54-7.236-4.027-9.722s-5.926-4.027-9.722-4.027-7.236 1.54-9.722 4.027-4.027 5.926-4.027 9.722 1.54 7.236 4.027 9.722 5.926 4.027 9.722 4.027 7.236-1.54 9.722-4.027 4.027-5.926 4.027-9.722zM26.25 15c0 3.107-1.258 5.918-3.295 7.955s-4.847 3.295-7.955 3.295-5.917-1.258-7.955-3.295-3.295-4.847-3.295-7.955 1.258-5.917 3.295-7.955 4.847-3.295 7.955-3.295 5.917 1.258 7.955 3.295 3.295 4.847 3.295 7.955zM10 16.25h3.75v3.75c0 0.69 0.56 1.25 1.25 1.25s1.25-0.56 1.25-1.25v-3.75h3.75c0.69 0 1.25-0.56 1.25-1.25s-0.56-1.25-1.25-1.25h-3.75v-3.75c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25v3.75h-3.75c-0.69 0-1.25 0.56-1.25 1.25s0.56 1.25 1.25 1.25z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4 p-1 col-6">
+            <img alt="{{ 'h7.seo.img25' | t }}" class="w-100" src="{{ 'heros-H7-option5.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img25' | t }}">
+            <div class="carpet position-absolute option_size">
+              <p class="font-sem">{{ 'h7.accessory.dust_title_html' | t }}</p>
+              <button type="button" class="btn text-white p-0"  data-toggle="modal" data-target="#exampleModal" data-title="{{ 'h7.accessory.dust_alert' | t }}" data-pic="{{ 'heros-H7-place5.jpg' | asset_img_url: 'master' }}" data-disc="{{ 'h7.accessory.dust_content' | t }}" data-imgtitle="{{ 'h7.seo.img31' | t }}">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 30 30">
+                  <title>plus-circle</title>
+                  <path d="M28.75 15c0-3.796-1.54-7.236-4.027-9.722s-5.926-4.027-9.722-4.027-7.236 1.54-9.722 4.027-4.027 5.926-4.027 9.722 1.54 7.236 4.027 9.722 5.926 4.027 9.722 4.027 7.236-1.54 9.722-4.027 4.027-5.926 4.027-9.722zM26.25 15c0 3.107-1.258 5.918-3.295 7.955s-4.847 3.295-7.955 3.295-5.917-1.258-7.955-3.295-3.295-4.847-3.295-7.955 1.258-5.917 3.295-7.955 4.847-3.295 7.955-3.295 5.917 1.258 7.955 3.295 3.295 4.847 3.295 7.955zM10 16.25h3.75v3.75c0 0.69 0.56 1.25 1.25 1.25s1.25-0.56 1.25-1.25v-3.75h3.75c0.69 0 1.25-0.56 1.25-1.25s-0.56-1.25-1.25-1.25h-3.75v-3.75c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25v3.75h-3.75c-0.69 0-1.25 0.56-1.25 1.25s0.56 1.25 1.25 1.25z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4 p-1 col-6">
+            <img alt="{{ 'h7.seo.img26' | t }}" class="w-100" src="{{ 'heros-H7-option6.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img26' | t }}">
+            <div class="carpet position-absolute option_size">
+              <p class="font-sem">{{ 'h7.accessory.tool_title_html' | t }}</p>
+              <button type="button" class="btn text-white p-0"  data-toggle="modal" data-target="#exampleModal" data-title="{{ 'h7.accessory.tool_alert' | t }}" data-pic="{{ 'heros-H7-place6.jpg' | asset_img_url: 'master' }}" data-disc="{{ 'h7.accessory.tool_content' | t }}" data-imgtitle="{{ 'h7.seo.img32' | t }}">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 30 30">
+                  <title>plus-circle</title>
+                  <path d="M28.75 15c0-3.796-1.54-7.236-4.027-9.722s-5.926-4.027-9.722-4.027-7.236 1.54-9.722 4.027-4.027 5.926-4.027 9.722 1.54 7.236 4.027 9.722 5.926 4.027 9.722 4.027 7.236-1.54 9.722-4.027 4.027-5.926 4.027-9.722zM26.25 15c0 3.107-1.258 5.918-3.295 7.955s-4.847 3.295-7.955 3.295-5.917-1.258-7.955-3.295-3.295-4.847-3.295-7.955 1.258-5.917 3.295-7.955 4.847-3.295 7.955-3.295 5.917 1.258 7.955 3.295 3.295 4.847 3.295 7.955zM10 16.25h3.75v3.75c0 0.69 0.56 1.25 1.25 1.25s1.25-0.56 1.25-1.25v-3.75h3.75c0.69 0 1.25-0.56 1.25-1.25s-0.56-1.25-1.25-1.25h-3.75v-3.75c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25v3.75h-3.75c-0.69 0-1.25 0.56-1.25 1.25s0.56 1.25 1.25 1.25z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="pt-4">
+          <p class="text-center">{{ 'h7.accessory.bottom' | t }}</p>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="pb-6 pt-1 overflow-hidden" style="background-color: #f7f7f7;">
+    <div class="container">
+      <div class="contain d-flex flex-column justify-content-center">
+        <div class="d-flex pb-md-5 pb-4 pt-md-6 pt-4 align-items-center justify-content-md-between justify-content-center">
+          <h2 class="display-3 font-bold">{{ 'h7.album' | t }}</h2>
+          <ul class="list-unstyled d-md-flex d-none">
+            <li class="">
+              <svg t="1620291700852" id="pre_yes" class="icon pre" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7117" width="40" height="40"><path d="M512 149.333333c200.298667 0 362.666667 162.368 362.666667 362.666667s-162.368 362.666667-362.666667 362.666667S149.333333 712.298667 149.333333 512 311.701333 149.333333 512 149.333333z m0 64c-164.949333 0-298.666667 133.717333-298.666667 298.666667s133.717333 298.666667 298.666667 298.666667 298.666667-133.717333 298.666667-298.666667-133.717333-298.666667-298.666667-298.666667z m42.666667 104.085334L599.914667 362.666667l-149.333334 149.333333 149.333334 149.333333L554.666667 706.581333 360.085333 512 554.666667 317.418667z" p-id="7118" fill="#2c2c2c"></path></svg>
+              <svg t="1620291700852" id="pre_no" class="icon pre" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7117" width="40" height="40"><path d="M512 149.333333c200.298667 0 362.666667 162.368 362.666667 362.666667s-162.368 362.666667-362.666667 362.666667S149.333333 712.298667 149.333333 512 311.701333 149.333333 512 149.333333z m0 64c-164.949333 0-298.666667 133.717333-298.666667 298.666667s133.717333 298.666667 298.666667 298.666667 298.666667-133.717333 298.666667-298.666667-133.717333-298.666667-298.666667-298.666667z m42.666667 104.085334L599.914667 362.666667l-149.333334 149.333333 149.333334 149.333333L554.666667 706.581333 360.085333 512 554.666667 317.418667z" p-id="7118" fill="#8a8a8a"></path></svg>
+            </li>
+            <li class="">
+              <svg t="1620291518538" id="next_yes" class="icon next" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6778" width="40" height="40"><path d="M512 149.333333c200.298667 0 362.666667 162.368 362.666667 362.666667s-162.368 362.666667-362.666667 362.666667S149.333333 712.298667 149.333333 512 311.701333 149.333333 512 149.333333z m0 64c-164.949333 0-298.666667 133.717333-298.666667 298.666667s133.717333 298.666667 298.666667 298.666667 298.666667-133.717333 298.666667-298.666667-133.717333-298.666667-298.666667-298.666667z m-42.666667 104.085334L663.914667 512 469.333333 706.581333 424.085333 661.333333l149.333334-149.333333-149.333334-149.333333L469.333333 317.418667z" p-id="6779" fill="#2c2c2c"></path></svg>
+              <svg t="1620291518538"  id="next_no" class="icon next"  viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6778" width="40" height="40"><path d="M512 149.333333c200.298667 0 362.666667 162.368 362.666667 362.666667s-162.368 362.666667-362.666667 362.666667S149.333333 712.298667 149.333333 512 311.701333 149.333333 512 149.333333z m0 64c-164.949333 0-298.666667 133.717333-298.666667 298.666667s133.717333 298.666667 298.666667 298.666667 298.666667-133.717333 298.666667-298.666667-133.717333-298.666667-298.666667-298.666667z m-42.666667 104.085334L663.914667 512 469.333333 706.581333 424.085333 661.333333l149.333334-149.333333-149.333334-149.333333L469.333333 317.418667z" p-id="6779" fill="#8a8a8a"></path></svg>
+            </li>
+          </ul>
+        </div>
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <img alt="{{ 'h7.seo.img33' | t }}" class="w-100" src="{{ 'heros-H7-1.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img33' | t }}">
+              </div>
+              <div class="swiper-slide">
+                <img alt="{{ 'h7.seo.img34' | t }}" class="w-100" src="{{ 'heros-H7-2.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img34' | t }}">
+              </div>
+              <div class="swiper-slide">
+                <img alt="{{ 'h7.seo.img35' | t }}" class="w-100" src="{{ 'heros-H7-3.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img35' | t }}">
+              </div>
+              <div class="swiper-slide">
+                <img alt="{{ 'h7.seo.img36' | t }}" class="w-100" src="{{ 'heros-H7-4.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img36' | t }}">
+              </div>
+              <div class="swiper-slide">
+                <img alt="{{ 'h7.seo.img37' | t }}" class="w-100" src="{{ 'heros-H7-6.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img37' | t }}">
+              </div>
+              <div class="swiper-slide">
+                <img alt="{{ 'h7.seo.img38' | t }}" class="w-100" src="{{ 'heros-H7-7.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img38' | t }}">
+              </div>
+              <div class="swiper-slide">
+                <img class="w-100" src="{{ 'heros-H7-8.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img39' | t }}7' alt='{{ 'h7.seo.img39' | t }}">
+              </div>
+              <div class="swiper-slide">
+                <img alt="{{ 'h7.seo.img40' | t }}" class="w-100" src="{{ 'heros-H7-9.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img40' | t }}">
+              </div>
+              <div class="swiper-slide">
+                <img alt="{{ 'h7.seo.img41' | t }}" class="w-100" src="{{ 'heros-H7-10.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img41' | t }}">
+              </div>
+            </div>
+            <!-- Add Pagination --> 
+        </div>
+      </div>
+    </div>
+    <div class="swiper-pagination d-md-none d-block"></div>
+  </section>
+
+  <section class="email container">
+    {% form 'customer' %}
+    {{ form.errors | default_errors }}
+      {% if form.posted_successfully? %}
+        <div class="newsletter--form py-9 space-responsive">
+          <div class="note form-success">{{ 'general.index.subscription_success' | t }}</div>
+        </div>
+      {% else %}
+      <div class="text-center pt-6">
+        <h3 class="h4 py-3">{{ 'h7.email.title' | t }}</h3>
+        <label for="Email" class="lead newsletter__label hidden-label text-grey mb-0">{{ 'h7.email.desp' | t }}</label>
+      </div>
+      <div class="row justify-content-center py-8">
+        <div class="col-12 col-sm-6 col-md-4">
+          <input type="hidden" name="contact[tags]" value="H7">
+          <div class="newsletter--form">
+            <div class="input-group rounded-pill row no-gutters overflow-hidden" style="border: 1px solid #d6d6d6;">
+              <input class="col-10 input-group-field newsletter__input border-0 px-4" style="outline: none;" type="email" required value="{% if customer %}{{ customer.email }}{% endif %}" placeholder="{{ 'general.index.Email_address' | t }}" name="contact[email]" id="Email" autocorrect="off" autocapitalize="off">
+              <span class="col-2 input-group-btn bg-primary text-center">
+                <button id="Subscribe" type="submit"
+                  class="btn newsletter__submit py-3"
+                  aria-label="Subscription now">
+                  <span class="newsletter__submit-text--large">
+                    <svg 
+                    xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                    width="24px" height="25px">
+                    <image  x="0px" y="0px" width="24px" height="25px"  xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAQAAACBIibWAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfkBB4EKQvQ2pvnAAAA7UlEQVQ4y5XTISxFUQAG4HN5s70pNsm8JhAVgSCYzaYImqJoNjbTFEEzmyJRSYpAExTBBMFGUBAEM4KxvZlP8vb2rnec8+f/2zk7978hBLsmFCE1CnBpMg/AqZE8AIeG8gBf9tRyAHza1JsD4M2a7hwATxZ1lcmWegTdmdPRSgYdi+XKdPmcKTdRdGa0lVQseY2io5YHV9gWz0pzfcxFtHxrtjFSNQfR8qMFld9y1bqPSPnFqmrzVR4i5XcbelK/dN2OvtRpfNs3kD6+E8Pp8z43nv4DXZsJ/6UB7s2XVtkWPFv+Y/dtSb/O5HL4AfUtQqNlJEyZAAAAAElFTkSuQmCC" />
+                    </svg>
+                  </span>
+                  <span class="newsletter__submit-text--small">
+                    <span class="icon icon-arrow-right" aria-hidden="true"></span>
+                  </span>
+                </button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    {% endform %}
+  </section>
+
+  <section class="tips p-3 pb-sm-4 pb-md-5 pb-lg-6 pb-xl-7" style="background-color: #f1f1f1;">
+    <div class="tips-content container py-3">
+      <div class="">
+        <ol style="overflow: hidden;">
+          {% assign text = 'h7.des.item1' | t %} 
+          {% if text != blank %}
+          <li>
+            <p class="p-1">{{ text }}</p>
+          </li>
+          {% endif %}
+          {% assign text = 'h7.des.item2' | t %} 
+          {% if text != blank %}
+          <li>
+            <p class="p-1">{{ text }}</p>
+          </li>
+          {% endif %}
+          {% assign text = 'h7.des.item3' | t %} 
+          {% if text != blank %}
+          <li>
+            <p class="p-1">{{ text }}</p>
+          </li>
+          {% endif %}
+          {% assign text = 'h7.des.item4' | t %} 
+          {% if text != blank %}
+          <li>
+            <p class="p-1">{{ text }}</p>
+          </li>
+          {% endif %}
+          {% assign text = 'h7.des.item5' | t %} 
+          {% if text != blank %}
+          <li>
+            <p class="p-1">{{ text }}</p>
+          </li>
+          {% endif %}
+          {% assign text = 'h7.des.item6' | t %} 
+          {% if text != blank %}
+          <li>
+            <p class="p-1">{{ text }}</p>
+          </li>
+          {% endif %}
+          {% assign text = 'h7.des.item7' | t %} 
+          {% if text != blank %}
+          <li>
+            <p class="p-1">{{ text }}</p>
+          </li>
+          {% endif %}
+          {% assign text = 'h7.des.item8' | t %} 
+          {% if text != blank %}
+          <li>
+            <p class="p-1">{{ text }}</p>
+          </li>
+          {% endif %}
+          {% assign text = 'h7.des.item9' | t %} 
+          {% if text != blank %}
+          <li>
+            <p class="p-1">{{ text }}</p>
+          </li>
+          {% endif %}
+        </ol>  
+      </div>
+    </div>
+  </section>
+
+  <div class="modal fade px-3" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog my-0" style="transform: translateY(50%);">
+      <div class="modal-content border-0" style="border-radius: 5px;overflow:hidden">
+        <div class="modal-header p-0 position-relative">
+          <div class="img_space">
+            <img class="modal-pic w-100" src="" alt="">
+            <button type="button" class="btn position-absolute" data-dismiss="modal" style="top:15px;left:15px;width:34px;height:34px">
+              <img alt="" class="w-100" id="" src="{{ 'heros-H7-close.png' | asset_img_url: 'master' }}">
+            </button>
+          </div>
+          
+        </div>
+        <div class="modal-body px-6 pt-4 pb-6">
+          <span class="modal-title display-4 font-bold"></span>
+          <p  class="modal-disc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade px-3" style="" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content position-relative border-0" style="border-radius: 5px;overflow:hidden">
+        <button type="button" class="btn position-fixed mt-4 ml-4" data-dismiss="modal" style="z-index:1;width:34px;height:34px">
+          <img alt="" class="w-100" id="" src="{{ 'heros-H7-close.png' | asset_img_url: 'master' }}">
+        </button>
+        <div class="modal-body p-0 position-relative">        
+          <div class=" d-flex flex-column align-items-center">
+            <h3 class="pt-5 font-bold">{{ 'h7.dust.alert_title' | t }}</h3>
+            <span  class="modal-disc text-center  pb-5 font-bold">{{ 'h7.dust.alert_title2' | t }}</span>
+          </div>
+          <div>
+            <img alt="{{ 'h7.seo.img11' | t }}" class="w-100" src="{{ 'heros-H7-bag1.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img11' | t }}">
+            <p  class="modal-disc  text-center py-4 px-5">{{ 'h7.dust.alert_content1' | t }}</p>
+          </div>
+          <div>
+            <img alt="{{ 'h7.seo.img12' | t }}" class="w-100" src="{{ 'heros-H7-bag2.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img12' | t }}">
+            <p  class="modal-disc  text-center py-4 px-5">{{ 'h7.dust.alert_content2_html' | t }}</p>
+          </div>
+          <div>
+            <img alt="{{ 'h7.seo.img13' | t }}" class="w-100" src="{{ 'heros-H7-bag3.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img13' | t }}">
+            <p  class="modal-disc text-center  py-4 px-5">{{ 'h7.dust.alert_content3' | t }}</p>
+          </div>
+          <div>
+            <img alt="{{ 'h7.seo.img14' | t }}" class="w-100" src="{{ 'heros-H7-bag4.jpg' | asset_img_url: 'master' }}" title="{{ 'h7.seo.img14' | t }}">
+            <p  class="modal-disc py-4 text-center px-5">{{ 'h7.dust.alert_content4' | t }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="as-video-close modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true"> 
+    <button type="button" class="video-close modal-close m-1 p-2 bg-transparent border-0 position-fixed" data-dismiss="modal">
+      <img class="ico-close" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="modal-video modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content border-0">
+        <div class="modal-body p-0">
+          <div class="embed-responsive embed-responsive-16by9">
+            <iframe allowfullscreen="" src="https://www.youtube-nocookie.com/embed/{{ section.settings.h7_youtube_embed }}?enablejsapi=1&amp;modestbranding=1&amp;showinfo=0&amp;rel=0&amp;theme=light&amp;color=white&amp;controls=1&amp;disablekb=1">
+</iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script defer src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.0.1/TweenMax.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/animation.gsap.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js"></script>
+<script defer src="{{ 'heros-H7-index.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "h7_youtube_embed",
+      "label": "embed : h7 youtube video"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_purchase",
+      "label": "show purchase?",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

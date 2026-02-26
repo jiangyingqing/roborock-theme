@@ -1,0 +1,42 @@
+<!-- Card -->
+{% liquid
+  assign available_variant_count = 0
+  for variant in product.variants
+    if variant.available
+      assign available_variant_count = available_variant_count | plus: 1
+    endif
+  endfor
+%}
+{% assign featured_description = product.description | strip_html | truncate: 150 %}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{% assign featured_image = product.selected_or_first_available_variant.featured_image | default: product.featured_image %}
+<div class="card h-100 product-grid-tile">
+  <!-- Image -->
+  <div class="ratio ratio-1x1">
+    <picture class="card-img card-img-top _card-img-back img-wrapper">
+      <img alt="{{ featured_image.alt | escape }}" class="card-img lazyload" data-srcset="{{ featured_image | img_url: '308x308' }} 1x, {{ featured_image | img_url: '616x616' }} 2x" src="{{ featured_image | img_url: '308x308' }}" srcset="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=">
+    </picture>
+    {% if product.tags.size > 0 %}
+    <div class="card-body">
+      {% for tag in product.tags limit:2 %}
+      <div class="badge bg-secondary _card-badge _card-badge-left text-uppercase">{{ tag }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  <!-- Body -->
+  <div class="card-body text-center">
+    <!-- Title -->
+    <div class="font-weight-bold mb-0">
+      <a class="card-link stretched-link h6 mb-0 link-dark text-decoration-none" href="{{ product.url }}?variant={{ current_variant.id }}">{{ product.title }}</a>
+    </div>
+    <div class="mt-1">{% render 'product-price-listing', product: product %}</div>
+    <!-- Variants -->
+    {% comment %} {% assign variant_count = product.variants.size %}
+    {% if product.available %}
+    <h6 class="small text-muted mt-1 mb-0 fw-light">{{ 'products.product.available' | t: available: available_variant_count, total: variant_count }}</h6>
+    {% else %}
+    <h6 class="small text-muted mt-1 mb-0 fw-light">{{ 'products.product.unavailable' | t }}</h6>
+    {% endif %} {% endcomment %}
+  </div>
+</div>

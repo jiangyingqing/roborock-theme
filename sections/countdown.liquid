@@ -1,0 +1,481 @@
+<style>
+    .hide-countdown{
+        display: none  !important;
+    }
+    .show-countdown{
+        display: flex;
+    }
+  #general-countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: #fff;
+  }
+  #general-countdown .timecard {
+    margin: 0 8px;
+    display: flex;
+  }
+
+  #general-countdown .flip-s {
+    width: 68px;
+    height: 64px;
+    background: #f5f5f5;
+    color: #fff;
+    border-radius: 10px;
+    margin: 0 4px;
+    font-size: 32px;
+    text-align: center;
+    line-height: 66px;
+    font-family: 'ProximaNova-Bold';
+    position: relative;
+    overflow: hidden;
+  }
+  #general-countdown .flip-s .digital {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+  }
+  #general-countdown .flip-s .shadow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  #general-countdown .flip-s .inn {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #general-countdown .flip-s .before .shadow {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.7) 100%);
+  }
+
+  #general-countdown .flip-s .after .shadow {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.7) 100%);
+  }
+
+  #general-countdown .flip-s .digital .before,
+  #general-countdown .flip-s .digital .after {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: #313131;
+    overflow: hidden;
+  }
+
+  #general-countdown .flip-s .digital .before {
+    top: 0;
+    bottom: 50%;
+    border-radius: 10px 10px 0 0;
+  }
+
+  #general-countdown .flip-s .digital .after {
+    top: 50%;
+    bottom: 0;
+    border-radius: 0 0 10px 10px;
+    line-height: 2px;
+  }
+
+  /*向下翻*/
+  #general-countdown .flip-s.down .front .before {
+    z-index: 3;
+    transform-origin: 50% 100%;
+  }
+
+  #general-countdown .flip-s.down .back .after {
+    z-index: 2;
+    transform-origin: 50% 0;
+    transform: rotate3d(1, 0, 0, 180deg) translate3d(0, 0, 0);
+    -webkit-transform: rotate3d(1, 0, 0, 180deg) translate3d(0, 0, 0);
+  }
+
+  #general-countdown .flip-s.down .front .after,
+  #general-countdown .flip-s.down .back .before {
+    z-index: 1;
+  }
+
+  #general-countdown .flip-s.down.go .front .before {
+    transform-origin: 50% 100%;
+    animation: frontFlipDown 0.9s linear both;
+    backface-visibility: hidden;
+  }
+
+  #general-countdown .flip-s.down.go .shadow {
+    animation: dowhide 0.9s linear both;
+  }
+
+  #general-countdown .flip-s.down.go .back .after {
+    animation: backFlipDown 0.9s linear both;
+  }
+
+  @keyframes frontFlipDown {
+    0% {
+      transform: rotate3d(1, 0, 0, 0deg) translate3d(0, 0, 0);
+      -webkit-transform: rotate3d(1, 0, 0, 0deg) translate3d(0, 0, 0);
+    }
+
+    100% {
+      transform: rotate3d(1, 0, 0, -180deg) translate3d(0, 0, 0);
+      -webkit-transform: rotate3d(1, 0, 0, -180deg) translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes backFlipDown {
+    0% {
+      transform: rotate3d(1, 0, 0, 180deg) translate3d(0, 0, 0);
+      -webkit-transform: rotate3d(1, 0, 0, 180deg) translate3d(0, 0, 0);
+    }
+
+    100% {
+      transform: rotate3d(1, 0, 0, 0deg) translate3d(0, 0, 0);
+      -webkit-transform: rotate3d(1, 0, 0, 0deg) translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes dowhide {
+    0% {
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 0;
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    90% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+  @media(max-width: 750px) {
+    #general-countdown .flip-s{
+      width:66px;
+    }
+    #general-countdown .timecard {
+      zoom: 0.7
+    }
+  }
+</style>
+<div
+  class="general-countdown {% if section.settings.showCountdown %} show-countdown {% else  %}hide-countdown {% endif %}"
+  id="general-countdown"
+  style="padding-top:{{ section.settings.top}}px; background: {{ section.settings.bgColor}}; padding-bottom:{{ section.settings.bottom}}px">
+  <div class="timecard">
+    <div class="flip-s down">
+      <div class="digital front">
+        <div class="before">
+          <div class="shadow"></div>
+          <div class="inn">00</div>
+        </div>
+        <div class="after">
+          <div class="shadow"></div>
+          <div class="inn">00</div>
+        </div>
+      </div>
+      <div class="digital back">
+        <div class="before">
+          <div class="shadow"></div>
+          <div class="inn">01</div>
+        </div>
+        <div class="after">
+          <div class="shadow"></div>
+          <div class="inn">01</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="timecard">
+    <div class="flip-s down">
+      <div class="digital front">
+        <div class="before">
+          <div class="shadow"></div>
+          <div class="inn">00</div>
+        </div>
+        <div class="after">
+          <div class="shadow"></div>
+          <div class="inn">00</div>
+        </div>
+      </div>
+      <div class="digital back">
+        <div class="before">
+          <div class="shadow"></div>
+          <div class="inn">01</div>
+        </div>
+        <div class="after">
+          <div class="shadow"></div>
+          <div class="inn">01</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="timecard">
+    <div class="flip-s down">
+      <div class="digital front">
+        <div class="before">
+          <div class="shadow"></div>
+          <div class="inn">00</div>
+        </div>
+        <div class="after">
+          <div class="shadow"></div>
+          <div class="inn">00</div>
+        </div>
+      </div>
+      <div class="digital back">
+        <div class="before">
+          <div class="shadow"></div>
+          <div class="inn">01</div>
+        </div>
+        <div class="after">
+          <div class="shadow"></div>
+          <div class="inn">01</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="timecard">
+    <div class="flip-s down">
+      <div class="digital front">
+        <div class="before">
+          <div class="shadow"></div>
+          <div class="inn">00</div>
+        </div>
+        <div class="after">
+          <div class="shadow"></div>
+          <div class="inn">00</div>
+        </div>
+      </div>
+      <div class="digital back">
+        <div class="before">
+          <div class="shadow"></div>
+          <div class="inn">01</div>
+        </div>
+        <div class="after">
+          <div class="shadow"></div>
+          <div class="inn">01</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    function dc_downCount(options, callback) {
+      var settings = options;
+      console.log(options, typeof options.start, typeof options.end)
+      if (!Date.parse(settings.end)) {
+        console.error('Incorrect date format, it should look like this, 12/24/2012 12:00:00.');
+        countend();
+        return;
+      }
+      var container = settings.ele;
+      var currentDate = function() {
+        var date = new Date();
+        var utc = date.getTime() + (date.getTimezoneOffset() * 60000);
+        var new_date = new Date(utc + (3600000 * settings.offset)).getTime()
+        return new_date;
+      };
+
+      function countdownTime() {
+        var start = Date.parse(settings.start),
+          end = Date.parse(settings.end),
+          current = currentDate();
+        start *= 1;
+        end *= 1;
+        if (current < start || current > end) {
+          if (interval)
+            clearInterval(interval);
+
+
+
+
+          if (callback && typeof callback === 'function')
+            callback();
+
+
+
+
+          countend();
+          return;
+        } else {
+          var difference = end - current;
+          var _second = 1000,
+            _minute = _second * 60,
+            _hour = _minute * 60,
+            _day = _hour * 24;
+          var days = Math.floor(difference / _day),
+            hours = Math.floor((difference % _day) / _hour),
+            minutes = Math.floor((difference % _hour) / _minute),
+            seconds = Math.floor((difference % _minute) / _second);
+          days = (String(days).length >= 2)
+            ? days
+            : '0' + days;
+          hours = (String(hours).length >= 2)
+            ? hours
+            : '0' + hours;
+          minutes = (String(minutes).length >= 2)
+            ? minutes
+            : '0' + minutes;
+          seconds = (String(seconds).length >= 2)
+            ? seconds
+            : '0' + seconds;
+          play([days, hours, minutes, seconds])
+
+
+        }
+
+      };
+      function play(time) {
+        for (let i = 0; i < flipObjs.length; i++) {
+          if (nowTimeStr[i] === time[i]) {
+            continue
+          }
+          flipObjs[i].flipDown(nowTimeStr[i], time[i])
+        }
+        nowTimeStr = time;
+      }
+      let interval = setInterval(countdownTime, 1000);
+    };
+
+// 倒计时翻牌
+    function Countdown(config) {
+      this.config = {
+        node: null,
+        frontText: '00',
+        backText: '00',
+        duration: 900
+      }
+      Object.assign(this.config, config)
+      this.frontNode = this
+        .config
+        .node
+        .querySelectorAll('.front .inn')
+        this
+        .backNode = this
+        .config
+        .node
+        .querySelectorAll('.back .inn')
+        this
+        .isFlipping = false
+      this._init()
+    }
+    Countdown.prototype = {
+      constructor: Countdown,
+      _init: function() {
+        this._setHtml(this.frontNode, this.config.frontText)
+        this._setHtml(this.backNode, this.config.backText)
+      },
+      _setHtml(eles, value) {
+        for (let ele of eles) {
+          ele.innerText = value;
+        }
+      },
+      _flip: function(type, front, back) {
+        if (this.isFlipping) {
+          return false
+        }
+        this.isFlipping = true
+        this
+          ._setHtml(this.frontNode, front)
+          this
+          ._setHtml(this.backNode, back)
+          this
+          .config
+          .node
+          .setAttribute('class', 'flip-s down go')
+        setTimeout(() => {
+          this
+            .config
+            .node
+            .setAttribute('class', 'flip-s down')
+            this
+            .isFlipping = false
+          this._setHtml(this.frontNode, back)
+        }, this.config.duration)
+      },
+      flipDown: function(front, back) {
+        this._flip('down', front, back)
+      }
+    }
+
+    let flips = document.getElementById('general-countdown').querySelectorAll('.flip-s')
+    let flipObjs = [];
+    let nowTimeStr = ['00', '00', '00', '00'];
+    for (let i = 0; i < flips.length; i++) {
+      flipObjs.push(new Countdown({node: flips[i], frontText: nowTimeStr[i], backText: '01'}))
+    }
+    function countend() {
+      document.getElementById('general-countdown').style.display = "none";
+    }
+    dc_downCount({
+      ele: document.getElementById('general-countdown'),
+      offset: 8,
+      start:'{{ section.settings.start_time }}',
+      end:'{{ section.settings.end_time }}'
+    }, function() {
+      console.log('倒计时结束!');
+      countend();
+    });
+  })();
+</script>
+{% schema %}
+  {
+    "name": "countdown",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "showCountdown",
+        "label": "Show countdown",
+        "default": true
+      }, {
+        "type": "text",
+        "id": "start_time",
+        "label": "Start date GMT+0800",
+        "info": "Example('12/24/2012 00:00:00')"
+      }, {
+        "type": "text",
+        "id": "end_time",
+        "label": "End date GMT+0800",
+        "info": "Example('1/15/2022 00:00:00')"
+      }, {
+        "type": "number",
+        "id": "top",
+        "label": "padding top",
+        "default": 10
+      },{
+        "type": "number",
+        "id": "bottom",
+        "label": "padding bottom",
+        "default": 10
+      },{
+        "type": "text",
+        "id": "bgColor",
+        "label": "background color",
+        "info": "Example('#ffffff')",
+        "default": "#ffffff"
+      }
+    ],
+    "blocks": [],
+    "presets": [
+      {
+        "name": "Countdown - customize - general",
+        "category": "countdown"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,153 @@
+<section class="product-banner-section container space-responsive">
+  <div>
+    <div>
+      <h2 class="heading display-5 font-bold text-capitalize text-center sb-vb-spacing">{{ section.settings.section_title }}</h2>
+    </div> 
+    {% if section.settings.vacuum_cleaner_show %}
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-11">
+        <div class="position-relative">
+          <div class="position-absolute w-100 h-100" style="z-index: 1;">
+            <div class="row h-100">
+              <div class="col-10 col-sm-6 col-md-5 offset-1 pt-5 pt-sm-0 pl-md-5 pb-sm-9 align-self-sm-center text-center text-sm-left">
+                <h2 class="s7-title text-white font-bold">{{ section.settings.title }}</h2>
+                <div class="display-7 text-white line-height-1 py-1">{{ section.settings.desp }}</div>
+                <div class="d-flex align-items-center justify-content-center justify-content-sm-start mt-4 space-responsive">
+                  {% if section.settings.buynow %}<a class="display-7 btn btn-primary rounded-pill px-4 mr-3" href="{{ section.settings.buynow }}">{{ section.settings.buynowtext }}</a>{% endif %}
+                  {% if section.settings.learnmore %}<a class="display-7 btn btn-outline-light rounded-pill px-4 ml-1" href="{{ section.settings.learnmore }}">{{ section.settings.learnmoretext }}</a>{% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+          <figure class="mb-0 overflow-hidden" style="border-radius: 10px;">
+            {% if section.settings.pc_video and section.settings.mop_video %}
+            <video class="w-100 d-none d-sm-block" style="border-radius: 10px;object-fit: cover;" autoplay muted loop webkit-playsinline playsinline
+              poster="{{ section.settings.pc_poster | img_url: 'master' }}">
+              <source src="{{ section.settings.pc_video }}" type="video/mp4">
+              <source src="{{ section.settings.pc_video }}" type="video/webm">
+              <source src="{{ section.settings.pc_video }}" type="video/ogg">
+            </video>
+            <video class="w-100 d-block d-sm-none" style="border-radius: 10px;object-fit: cover;" autoplay muted loop webkit-playsinline playsinline x5-video-player-type="h5"
+              poster="{{ section.settings.mop_poster | img_url: 'master' }}">
+              <source src="{{ section.settings.mop_video }}" type="video/mp4">
+              <source src="{{ section.settings.mop_video }}" type="video/webm">
+              <source src="{{ section.settings.mop_video }}" type="video/ogg">
+            </video>
+            {% else %}
+            <picture>
+              <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 100vw, 750px" data-srcset="
+                {{ section.settings.mop_image | img_url: '50x' }} 50w,
+                {{ section.settings.mop_image | img_url: '169x' }} 169w,
+                {{ section.settings.mop_image | img_url: '243x' }} 243w,
+                {{ section.settings.mop_image | img_url: '310x' }} 310w,
+                {{ section.settings.mop_image | img_url: '357x' }} 357w,
+                {{ section.settings.mop_image | img_url: '403x' }} 403w,
+                {{ section.settings.mop_image | img_url: '446x' }} 446w,
+                {{ section.settings.mop_image | img_url: '483x' }} 483w,
+                {{ section.settings.mop_image | img_url: '522x' }} 522w,
+                {{ section.settings.mop_image | img_url: '555x' }} 555w,
+                {{ section.settings.mop_image | img_url: '587x' }} 587w,
+                {{ section.settings.mop_image | img_url: '618x' }} 618w,
+                {{ section.settings.mop_image | img_url: '649x' }} 649w,
+                {{ section.settings.mop_image | img_url: '681x' }} 681w,
+                {{ section.settings.mop_image | img_url: '714x' }} 714w,
+                {{ section.settings.mop_image | img_url: '745x' }} 745w,
+                {{ section.settings.mop_image | img_url: '750x' }} 750w">
+              <img class="img-fluid lazyload lazypreload" data-sizes="(max-width: 1830px) 100vw, 1830px" data-srcset="
+              {{ section.settings.desktop_image | img_url: '750x' }} 750w,
+              {{ section.settings.desktop_image | img_url: '815x' }} 815w,
+              {{ section.settings.desktop_image | img_url: '878x' }} 878w,
+              {{ section.settings.desktop_image | img_url: '935x' }} 935w,
+              {{ section.settings.desktop_image | img_url: '993x' }} 993w,
+              {{ section.settings.desktop_image | img_url: '1049x' }} 1049w,
+              {{ section.settings.desktop_image | img_url: '1104x' }} 1104w,
+              {{ section.settings.desktop_image | img_url: '1158x' }} 1158w,
+              {{ section.settings.desktop_image | img_url: '1211x' }} 1211w,
+              {{ section.settings.desktop_image | img_url: '1263x' }} 1263w,
+              {{ section.settings.desktop_image | img_url: '1316x' }} 1316w,
+              {{ section.settings.desktop_image | img_url: '1366x' }} 1366w,
+              {{ section.settings.desktop_image | img_url: '1415x' }} 1415w,
+              {{ section.settings.desktop_image | img_url: '1466x' }} 1466w,
+              {{ section.settings.desktop_image | img_url: '1514x' }} 1514w,
+              {{ section.settings.desktop_image | img_url: '1563x' }} 1563w,
+              {{ section.settings.desktop_image | img_url: '1610x' }} 1610w,
+              {{ section.settings.desktop_image | img_url: '1655x' }} 1655w,
+              {{ section.settings.desktop_image | img_url: '1830x' }} 1830w"
+                src="{{ section.settings.desktop_image | img_url: 'master' }}" {% if section.settings.image_alt
+                %}alt="{{ section.settings.image_alt }}"{% endif %}>
+            </picture>
+            {% endif %}
+          </figure>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    <div class="row justify-content-center pt-3 ">
+      <div class="col-12 col-sm-11">
+        <div class="row list-adjust-spacing">
+          {%- assign index = 0 -%}
+          {% for block in section.blocks %}
+            {% assign select_product = all_products[block.settings.product_select] %}
+            {% if index < 4 %}
+              <div class="col-6 col-md-3 space-responsive banners-card-spacing mb-md-3 mb-0 btn-none">
+            {% else %}
+              <div class="col-6 col-md-3 space-responsive select-hide-show-vcb banners-card-spacing mb-md-3 mb-0" style="display:none;">
+            {% endif %}
+              <div class="product-card card h-100 text-center bg-white border-0 pb-4 space-responsive star-reviews" style="border-radius: 10px;">
+                <a class="stretched-link" href="{{ select_product.url }}"></a>
+                {% if select_product.available %}
+                {% if select_product.tags.size > 0 %}
+                <div class="position-absolute" style="z-index: 1;">
+                  {% for tag in select_product.tags reversed%}
+                  <span class="bg-danger text-white tag d-flex align-items-center justify-content-center">{{ tag }}</span>
+                  {% break %}
+                  {% endfor %}
+                </div>
+                {% endif %}
+                {% endif %}
+                <div class="card-body d-flex flex-column justify-content-between p-0">
+                  <div class="title-link-hover">
+                    <div class="space-responsive">
+                      <figure class="mb-0 embed-responsive embed-responsive-1by1">
+                        <picture class="embed-responsive-item">
+                          <img alt="" class="img-fluid lazyload" src="{{ select_product.featured_image | img_url: 'master' }}" style="border-radius:10px 10px 0px 0px;">
+                        </picture>
+                      </figure>
+                    </div>
+                    <div class="h5 py-4 space-responsive product-font review-spacing" style="min-height:62px;">{{ block.settings.product_name}}</div>
+                  </div>
+                  <div class="review-spacing">
+                    <div class="star-padding">{% render 'hc-product-rating', product: select_product %}</div>
+                    <div>{% render 'product-price-listing', product: select_product %}</div>
+                  </div>
+                </div>
+                {% comment %} <div class="card-footer bg-transparent border-0 px-2">
+                  <a class="btn btn-primary rounded-pill px-4" href="{{ recommend_product.url }}">{{ 'products.product.buy_now' | t }}</a>
+                </div> {% endcomment %}
+              </div>
+            </div>
+            {%- assign index = index | plus: 1 -%}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% if index > 4 %}
+    <div class="d-flex justify-content-center view-more-spacing-second" style="cursor:pointer;">
+      <a id="vacuum-view-more" class="d-flex justify-content-center align-items-center view-more-btn display-7">
+        {{ 'collection_page.view_more' | t }}
+        <div style="margin-left:10px;">
+          <svg id="vcb-plus" width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="6.85923" cy="7.24118" r="6.85923" fill="#938686"/>
+            <path d="M2.93994 7.24133H10.7791" stroke="white"/>
+            <path d="M6.8418 11.1605L6.87717 3.32149" stroke="white"/>
+          </svg>   
+          <svg id="vcb-minus" width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none">
+            <circle cx="6.85923" cy="7.24118" r="6.85923" fill="#938686"/>
+            <path d="M2.93988 7.24133H10.779" stroke="white"/>
+          </svg>    
+        </div>
+      </a>
+    </div> 
+    {% endif %}
+  </div>
+</section>

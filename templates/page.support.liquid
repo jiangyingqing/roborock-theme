@@ -1,0 +1,269 @@
+<!--Support页Breadcrumb-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Roborock",   
+    "item": "{{ shop.url }}"   
+  },{
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Support",  
+    "item": "{{ shop.url }}/pages/support"  
+  }]
+}
+</script>
+
+{% comment %}
+  The contents of the product.liquid template can be found in /sections/product-template.liquid
+{% endcomment %}
+<link rel="stylesheet" href="{{ 'support-index.css' | asset_url }}">
+<main>
+  <section class="bg-white relative z-surface flex justify-center">
+    <div class="z-raised text-center text-white absolute z-10 mt-gutter-double pt-lg-double sm:pt-0 md:pt-lg lg:pt-lg-double">
+      <h1 class="font-normal section-title text-h2-middle sm:text-h2 md:text-h1">{{ 'pages.support.Roborock_Support' | t }}</h1>
+      <p class="text-h5 sm:text-h4 leading-normaler lg:leading-loose">{{ 'pages.support.Roborock_Support_label' | t }}</p>
+    </div>
+    <div class="container-figure controller w-full as-bg-surface">
+      <figure class="figure picture-wrap controller">
+        <picture class="picture img-wrap">
+          <source 
+            data-srcset="{{ 'support-nav-m.jpg' | asset_img_url: '600x' }} 1x, {{ 'support-nav-m@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(max-width: 600px)">
+          <source 
+            data-srcset="{{ 'support-carouselBg.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-carouselBg@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source 
+            data-srcset="{{ 'support-carouselBg.jpg' | asset_img_url: '1600x' }} 1x, {{ 'support-carouselBg@2x.jpg' | asset_img_url: '3200x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload"
+            data-srcset="{{ 'support-carouselBg.jpg' | asset_img_url: '1600x' }} 1x, {{ 'support-carouselBg@2x.jpg' | asset_img_url: '3200x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Roborock support">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="container-footer relative z-surface px-sm up-offset">
+    <div class="w-full controller flex relative justify-center items-center bg-white flex-col-reverse sm:flex-row">
+      <div class="w-full sm:w-1/2 flex justify-center sm:justify-end px-lg-double sm:px-0">
+        <figure class="img-wrapper overflow-hidden w-full">
+          <picture class="picture img-wrap">
+          <source 
+            data-srcset="{{ 'support-registration-m.jpg' | asset_img_url: '600x' }} 1x, {{ 'support-registration-m.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(max-width: 600px)">
+          <source 
+            data-srcset="{{ 'support-registration@2x.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-registration@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 600px) and (max-width: 1280px)">
+          <source 
+            data-srcset="{{ 'support-registration@2x.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-registration@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            media="(min-width: 1280px)">
+          <img class="img m-auto lazyload" style="margin-left: -7%;"
+            data-srcset="{{ 'support-registration@2x.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-registration@2x.jpg' | asset_img_url: '2400x' }} 2x"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Roborock product registration">
+        </picture>
+        </figure>
+      </div>
+      <div class="w-full sm:w-1/2 flex flex-col justify-start items-center sm:items-start px-lg-double py-lg">
+        <h2 class="text-black text-h4 sm:text-h2-middle md:text-h2-middle leading-tight tracking-tight">{{ 'pages.support.Product_Registration' | t }}</h2>
+        <p class="text-accents-light sm:text-accents text-center sm:text-left text-h6 md:text-h6 leading-normal tracking-tight mt-sm">{{ 'pages.support.Product_Registration_label' | t }}</p>
+        <button class="button-click button sm:ml-0">
+          {% comment %} <a class="link-reset text-white text-center px-sm inline-block text-caption as-registration">Подробнее</a> {% endcomment %}
+          <a class="link-reset text-white text-center px-sm inline-block text-caption">{{ 'pages.support.COMMING_SOON' | t }}</a>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-footer relative z-surface mt-spacing px-sm">
+    <div class="w-full controller relative sm:bg-white py-lg-double">
+      <h2 class="text-accents sm:text-black text-center text-h2-middle md:text-h2-middle">{{ 'pages.support.Product_Support' | t }}</h2>
+      <div class="w-full flex pt-lg-double flex-col sm:flex-row">
+        <a href='/pages/support-roborock-s5' class="link-reset w-full sm:w-1/3 bg-white flex flex-row sm:flex-col justify-between items-center py-lg sm:py-0 mt-sm support-border">
+          <div class="mb-0 sm:mb-sm w-1/2 sm:w-full flex justify-center">
+            <div style="max-width: 100px">
+              <img alt="Roborock S5 support" src="{{ 'support-product-S5.jpg' | asset_img_url: '150x' }} 1x, {{ 'support-product-S5@2x.jpg' | asset_img_url: '300x' }} 2x">
+            </div>
+          </div>
+          <p class='text-black text-start sm:text-center text-h6 sm:text-caption mt-0 sm:mt-gutter w-1/2 sm:w-full'>{{ 'pages.support.Roborock_S5' | t }}</p>
+        </a>
+        <a href='/pages/support-roborock-xiaowa-e2' class="link-reset w-full sm:w-1/3 bg-white flex flex-row sm:flex-col justify-between items-center py-lg sm:py-0 mt-sm support-border">
+          <div class="mb-0 sm:mb-sm w-1/2 sm:w-full flex justify-center">
+            <div style="max-width: 100px">
+              <img alt="Xiaowa E2 support" src="{{ 'support-product-E20.jpg' | asset_img_url: '150x' }} 1x, {{ 'support-product-E20@2x.jpg' | asset_img_url: '300x' }} 2x">
+            </div>
+          </div>
+          <p class='text-black text-start sm:text-center text-h6 sm:text-caption mt-0 sm:mt-gutter w-1/2 sm:w-full'>{{ 'pages.support.Xiaowa_E2' | t }}</p>
+        </a>
+        <a href='/pages/support-roborock-xiaowa-e3' class="link-reset w-full sm:w-1/3 bg-white flex flex-row sm:flex-col justify-between items-center py-lg sm:py-0 mt-sm ">
+          <div class="mb-0 sm:mb-sm w-1/2 sm:w-full flex justify-center">
+            <div style="max-width: 100px">
+              <img alt="Xiaowa E3 support" src="{{ 'support-product-E30.jpg' | asset_img_url: '150x' }} 1x, {{ 'support-product-E30@2x.jpg' | asset_img_url: '300x' }} 2x">
+            </div>
+          </div>
+          <p class='text-black text-start sm:text-center text-h6 sm:text-caption mt-0 sm:mt-gutter w-1/2 sm:w-full'>{{ 'pages.support.Xiaowa_E3' | t }}</p>
+        </a>
+    </div>
+  </section>
+
+  <section class="container-footer relative z-surface mt-spacing px-sm">
+    <div class="w-full controller flex relative justify-center items-center bg-white flex-col-reverse sm:flex-row">
+      <div class="w-full sm:w-1/2 flex justify-center sm:justify-end px-28 py-0 sm:py-28">
+        <figure class="w-full img-wrapper bg-surface">
+          <picture class="picture img-wrap">
+            <source 
+              data-srcset="{{ 'support-service-m.jpg' | asset_img_url: '600x' }} 1x, {{ 'support-service-m.jpg' | asset_img_url: '1200x' }} 2x"
+              media="(max-width: 600px)">
+            <source 
+              data-srcset="{{ 'support-service.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-service@2x.jpg' | asset_img_url: '2400x' }} 2x"
+              media="(min-width: 600px) and (max-width: 1280px)">
+            <source 
+              data-srcset="{{ 'support-service.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-service@2x.jpg' | asset_img_url: '2400x' }} 2x"
+              media="(min-width: 1280px)">
+            <img class="img m-auto lazyload"
+              data-srcset="{{ 'support-service.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-service@2x.jpg' | asset_img_url: '2400x' }} 2x"
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              alt="Roborock service & warranty">
+          </picture>
+        </figure>
+      </div>
+      <div class="w-full sm:w-1/2 flex flex-col justify-start items-center sm:items-start px-lg-double py-lg">
+        <h2 class="text-black text-h4 sm:text-h2-middle md:text-h2-middle leading-tight tracking-tight">{{ 'pages.support.Service_Warranty' | t }}</h2>
+        <p class="text-accents-light sm:text-accents text-h6 md:text-h6 leading-normal tracking-tight mt-sm text-center sm:text-left">{{ 'pages.support.Service_Warranty_label' | t }}</p>
+        <button class="button-click button sm:ml-0">
+          <a href='/pages/service-warranty' class="link-reset text-white text-center px-sm inline-block text-caption">{{ 'pages.support.LEARN_MORE' | t }}</a>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-footer relative z-surface mt-spacing px-sm">
+    <div class="w-full controller relative bg-white py-lg-double">
+      <h2 class="tracking-tightest text-accents sm:text-black text-center text-h4 sm:text-h2-middle md:text-h2-middle">{{ 'pages.support.Contact_Support' | t }}</h2>
+      <div class="w-full flex flex-col sm:flex-row pt-lg-double">
+        <div class="w-full sm:w-1/2 flex support-border py-md">
+          <div class="md:px-70 sm:px-gutter px-70">
+            <img class="lazyload w-24"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-srcset="{{ 'support-email.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-email.jpg' | asset_img_url: '2400x' }} 2x"
+                alt="">
+          </div>
+          <div class="flex flex-col justify-center -ml-sm">
+            <p class="text-caption leading-normal text-accents">{{ 'pages.support.US_SUPPORT' | t }}</p>
+            <p class="font-link text-caption leading-normal text-accents pb-lg">support@roborock.com</p>
+          </div>
+        </div>
+        <div class="w-full sm:w-1/2 flex py-md">
+          <div class="md:px-70 sm:px-gutter px-70 hidden">
+            <img class="lazyload w-24"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-srcset="{{ 'support-phone.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-phone.jpg' | asset_img_url: '2400x' }} 2x"
+                alt="">
+          </div>
+          <div class="md:px-70 sm:px-gutter px-70">
+            <img class="lazyload w-24"
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                data-srcset="{{ 'support-email.jpg' | asset_img_url: '1200x' }} 1x, {{ 'support-email.jpg' | asset_img_url: '2400x' }} 2x"
+                alt="">
+          </div>
+          <div class="hidden flex-col justify-center -ml-sm">
+            <p class="text-caption leading-normal text-accents">{{ 'pages.support.US_SUPPORT' | t }}</p>
+            <p class="font-link text-caption leading-normal text-accents pb-lg">(734) 662-9182</p>
+            <p class="w-40 border-border border-b-1"></p>
+            <p class="text-caption leading-normal text-accents pt-lg">{{ 'pages.support.EUROPE_SUPPORT' | t }}</p>
+            <p class="font-link text-caption leading-normal text-accents pb-sm">4008-123-123</p>
+          </div>
+          <div class="flex flex-col justify-center -ml-sm">
+            <p class="text-caption leading-normal text-accents">{{ 'pages.support.EUROPE_SUPPORT' | t }}</p>
+            <p class="font-link text-caption leading-normal text-accents pb-lg">support@roborock-eu.com</p>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <section class="w-full h-full as-popup bg-popup hidden justify-center items-center fixed pin-t pin-l z-100">
+    <div class="relative registration flex flex-col items-center">
+      <div class="absolute pin-r pin-t text-accents as-close w-40">
+        <label class="button icon-only text-accent hover:text-accent">
+          <span class="absolute-center">
+            <i class="icon-burger text-accents"></i>
+          </span>
+        </label>
+      </div>
+      <div class="text-accents text-h4 sm:text-h3">{{ 'pages.support.Product_Registration' | t }}</div>
+      <div class="text-accents-light text-caption sm:text-body mb-xs text-center mt-sm">{{ 'pages.support.Product_Registration_label1' | t }}</div>
+      {% form 'contact' , class: 'w-full'  %}
+      <input type="hidden" name="contact[tags]" value="product registration">
+      <div class="w-full column h-48 border-1 border-border rounded-fullest mt-lg pl-lg">
+        <input type="text" autocomplete="off" required="required" 
+          name="contact[serial-number]" 
+          placeholder="Serial number" 
+          title="Needs a valid serial number"
+          pattern="^.{6}\d(0[1-9]|[1-4][0-9]|5[0-2])\d{5,}$"
+          class="as-serial text-field h-48 bg-transparent w-4/5 outline-none">
+      </div>
+      <div class='as-tips text-accents px-sm' style="color: #eb0029;"></div>
+      <div class="w-full column h-48 border-1 border-border rounded-fullest mt-lg px-lg as-channel text-accents flex items-center">
+        {{ 'pages.support.Official_Amazon_Store' | t }}
+      </div>
+      <input type="hidden" class="as-channel-val" name="contact[purchased-channel]" value="Official Amazon Store">
+      <div class="as-channel-box hidden px-lg py-sm absolute w-4/5 bg-white border-1 border-border text-accents text-caption font-normal z-surface registration-surface">
+        <div class="as-channel-list channel-list cursor-pointer text-selected my-sm">{{ 'pages.support.Official_Amazon_Store' | t }}</div>
+        <div class="as-channel-list channel-list cursor-pointer my-sm">{{ 'pages.support.Aliexpress' | t }}</div>
+        <div class="as-channel-list channel-list cursor-pointer my-sm">{{ 'pages.support.Gearbest' | t }}</div>
+        <div class="as-channel-list channel-list cursor-pointer my-sm">{{ 'pages.support.Others' | t }}</div>
+      </div>
+
+      <div class="w-full column h-48 border-1 border-border rounded-fullest mt-lg pl-lg">
+        <input type="text" autocomplete="off" required="required" 
+          name="contact[name]" 
+          placeholder="Name" 
+          class="text-field h-48 bg-transparent w-4/5 outline-none">
+      </div>
+      <div class="w-full column h-48 border-1 border-border rounded-fullest mt-lg pl-lg -mb-sm">
+        <input type="email" autocomplete="off" required="required" 
+          name="contact[email]" 
+          placeholder="Email address" 
+          class="text-field h-48 bg-transparent w-4/5 outline-none">
+      </div>
+      <button type="submit" class='as-submit text-caption button button-click text-white block'>
+        {{ 'pages.support.REGISTER' | t }}
+      </button>
+      {% if form.posted_successfully? %}
+        <section class="w-full h-full bg-popup flex justify-center items-center fixed pin-t pin-l z-100">
+          <div class="relative registration-suc flex flex-col items-center">
+            <div class="absolute pin-r pin-t text-accents as-close w-40">
+              <label class="button icon-only text-accent hover:text-accent">
+                <span class="absolute-center">
+                  <i class="icon-burger text-accents"></i>
+                </span>
+              </label>
+            </div>
+            <div class="text-accents text-h4 sm:text-h3">{{ 'pages.support.REGISTER_success' | t }}</div>
+            <div class="text-accents-light text-caption sm:text-body mt-sm">{{ 'pages.support.REGISTER_check' | t }}</div>
+            <a class='as-close text-caption button button-click text-white block'>{{ 'pages.support.Close' | t }}</a>
+          </div>
+          
+        </section>
+      {% else %}
+        {{ form.errors | default_errors }}
+      {% endif %}
+      {% endform %}
+    </div>
+  </section>
+
+  {% assign last = 'Support' %}
+  {% include 'footer-snippet' %}
+  
+
+</main>
+
+<script defer src="{{ 'support-index.js' | asset_url }}"></script>
+
+
+

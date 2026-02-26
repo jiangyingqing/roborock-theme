@@ -1,0 +1,744 @@
+<style>
+{% comment %} .carousel-inner-corre{
+    display: flex;
+    justify-content: space-between;
+}
+.carousel-inner-corre:after{
+    display: none;
+}
+.carousel-item-corre{
+    width: 49%;
+}
+.carousel-item-corre .card-corre{
+    width: 100%;
+    position: relative;
+    display: flex;
+    word-wrap: break-word;
+    background-color: #f8f8f8;
+    background-clip: border-box;
+    border: 1px solid rgba(0,0,0,.125);
+    border-radius: 0.125rem;
+}
+{% endcomment %}
+.carousel-item-corre .copylist{
+    height: 15rem;
+}
+.carousel-item-corre .reviews-img-pd{
+    width: 56%;
+}
+.carousel-item-corre .reviews-content{
+    flex: 1;
+}
+.btnlist .btn-plain{
+    color: #000;
+    background-color: #fff;
+    border-color: #000;
+}
+
+.carousel-item-corre .card-text-second{
+    font-size: 1.05rem !important;
+}
+
+.reviews .reviews-wrap .reviews-content{
+  position: relative !important;
+  transform: translateY(0) !important;
+}
+
+@media (max-width: 1488px) {
+    .carousel-item-corre .copylist{
+        height: 12rem;
+    }
+    .carousel-item-corre h3{
+        font-size: 1.4rem !important;
+    }
+    .carousel-item-corre .card-text{
+        font-size: 1rem !important;
+    }
+    .carousel-item-corre .card-text-second{
+        font-size: .8rem !important;
+    }
+    .btnlist .btnss{
+        font-size: 0.75rem !important;
+    }
+}
+@media (min-width: 752px) {
+    .carousel-item-corre1 .reviews-wrap .PC-img,
+    .carousel-item-corre .reviews-wrap .PC-img{
+        height: auto;
+        padding-bottom: 0;
+    }
+    .carousel-item-corre1 .reviews-wrap .PC-img img,
+    .carousel-item-corre .reviews-wrap .PC-img img{
+        width: 100%;
+        /* height: 100%; */
+        object-fit: cover;
+        max-height: 550px;
+    }
+}
+@media (max-width: 752px) {
+    .carousel-item-corre .reviews-img-pd{
+        width: 100%;
+    }
+    .carousel-item-corre h3{
+        font-size: 2rem !important;
+    }
+    .carousel-item-corre .card-text{
+        font-size: 1.25rem !important;
+    }
+    .carousel-item-corre .card-text-second{
+        font-size: 1.05rem !important;
+    }
+    .btnlist .btnss{
+        font-size: 1rem !important;
+    }
+}
+</style>
+
+
+{% for block in section.blocks %}
+{% if block.type == 'first_recommended' %}
+{%- assign first_recommended_flag = true -%}
+{% endif %}
+{% endfor %}
+{% if first_recommended_flag %}
+<section class="products1 reviews pt-9 space-responsive _feature-products-section">
+    <div class="container pt-1 pt-sm-0">
+        <div class="row justify-content-center pb-6 space-responsive">
+            <div class="col-10 col-sm-9 text-center">
+                <h2 class="display-2 font-family-bold">{{ section.settings.first_recommended_product_title }}</h2>
+            </div>
+        </div>
+        <div class="as-carousel carousel slide py-0 py-sm-4">
+            <ol class="carousel-indicators as-carousel-indicators d-none">
+                <li class="as-carousel-indicator carousel-indicator mx-0 active" data-slide-to="0"></li>
+            </ol>
+            <div class="carousel-inner carousel-products pointer-events-none as-carousel-slides">
+                {% for block in section.blocks %}
+                {% if block.type == 'first_recommended' %}
+                <div class="carousel-item-corre1 carousel-item px-3 as-carousel-slide active">
+                    <div class="reviews-wrap card bg-white flex-md-row justify-content-between overflow-hidden">
+                        <div class="products-img">
+                            <picture class="products-img-pd  PC-img">
+                                <source media="(max-width: 751.98px)"
+                                    data-srcset="{{ block.settings.image_m | img_url: 'master' }}">
+                                <img alt="{{ block.settings.alt }}" class="img-fluid lazyload"
+                                    src="{{ block.settings.image_pc | img_url: 'master' }}"
+                                    title="{{ block.settings.alt }}">
+                            </picture>
+                        </div>
+                        <div class="products-content d-flex align-items-center">
+                            <div class="reviews-content text-center w-100 py-5">
+                                <div class="px-2 py-sm-4" style="min-height: 11.4rem">
+                                    <h3 class="h4 font-family-bold px-2">{{ block.settings.product_title }}</h3>
+                                    <p class="card-text h6">{{ block.settings.product_desp1 }}</p>
+                                    <p class="card-text h6">{{ block.settings.product_desp2 }}</p>
+                                    <p class="card-text h6">{{ block.settings.product_desp3 }}</p>
+                                    <p class="card-text h6">{{ block.settings.product_desp4 }}</p>
+                                </div>
+                                <div class="py-2 text-center btnlist">
+                                    {% if block.settings.buy_link %}
+                                    <a href="{{ block.settings.buy_link }}">
+                                        <button type="button" class="btn btnss btn-primary rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.buy_now' | t }}</button>
+                                    </a>
+                                    {% endif %}
+                                    {% if block.settings.product_link %}
+                                    <a href="{{ block.settings.product_link }}">
+                                        <button type="button" class="btn btnss btn-plain rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.learn_more' | t }}</button>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% for block in section.blocks %}
+{% if block.type == 'second_recommended' %}
+{%- assign second_recommended_flag = true -%}
+{% endif %}
+{% endfor %}
+{% if second_recommended_flag %}
+<section class="products1 reviews intro-section pt-8 space-responsive _feature-products-section" id="feature-products">
+    <div class="container">
+        <div class="row justify-content-center mb-n4 my-sm-0 space-responsive">
+            <div class="col-10 col-sm-7 text-center">
+                <h2 class="display-2 font-family-bold">{{ section.settings.second_recommended_product_title }}</h2>
+            </div>
+        </div>
+        <div class="as-responsive-carousel3 carousel slide pt-7 pb-4 space-responsive">
+            <ol class="carousel-indicators as-carousel-indicators">
+                {% for block in section.blocks %}
+                {% if block.type == 'second_recommended' %}
+                <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-sm-none{% if forloop.first %} active{% endif %}"
+                    data-target="#feature-products" data-slide-to="{{ forloop.index0 }}"></li>
+                {% endif %}
+                {% endfor %}
+            </ol>
+            <div class="carousel-inner carousel-products as-carousel-slides">
+                {% for block in section.blocks %}
+                {% if block.type == 'second_recommended' %}
+                <div class="carousel-item-corre carousel-item px-3 as-carousel-slide{% if forloop.first %} active{% endif %}">
+                    <div class="reviews-wrap card bg-white overflow-hidden flex-md-row justify-content-between">
+                        <picture class="reviews-img-pd PC-img">
+                            <source media="(max-width: 751.98px)"
+                                data-srcset="{{ block.settings.image_m | img_url: 'master' }}">
+                            <img alt="{{ block.settings.alt }}" class="img-fluid lazyload"
+                                src="{{ block.settings.image_pc | img_url: 'master' }}"
+                                title="{{ block.settings.alt }}">
+                        </picture>
+                        <div class="reviews-content text-center w-100 py-4">
+                            <div class="px-2 py-sm-4 copylist">
+                                <h3 class="h4 font-family-bold px-2">{{ block.settings.product_title }}</h3>
+                                <p class="card-text h6 card-text-second">{{ block.settings.product_desp1 }}</p>
+                                <p class="card-text h6 card-text-second">{{ block.settings.product_desp2 }}</p>
+                                <p class="card-text h6 card-text-second">{{ block.settings.product_desp3 }}</p>
+                                <p class="card-text h6 card-text-second">{{ block.settings.product_desp4 }}</p>
+                            </div>
+                            <div class="py-2 text-center btnlist">
+                                {% if block.settings.buy_link %}
+                                <a href="{{ block.settings.buy_link }}">
+                                    <button type="button" class="btn btnss btn-primary rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.buy_now' | t }}</button>
+                                </a>
+                                {% endif %}
+                                {% if block.settings.product_link %}
+                                <a href="{{ block.settings.product_link }}">
+                                    <button type="button" class="btn btnss btn-plain rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.learn_more' | t }}</button>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% for block in section.blocks %}
+{% if block.type == 'three_recommended' %}
+{%- assign three_recommended_flag = true -%}
+{% endif %}
+{% endfor %}
+{% if three_recommended_flag %}
+<section class="reviews intro-section pt-8 space-responsive _feature-products-section" id="feature-products">
+    <div class="container">
+        <div class="row justify-content-center mb-n4 my-sm-0 space-responsive">
+            <div class="col-10 col-sm-7 text-center">
+                <h2 class="display-2 font-family-bold">{{ section.settings.three_recommended_product_title1 }}</h2>
+            </div>
+        </div>
+        <div class="as-responsive-carousel222 carousel slide pt-7 pb-4 space-responsive">
+            <ol class="carousel-indicators as-carousel-indicators">
+                {% for block in section.blocks %}
+                {% if block.type == 'three_recommended' %}
+                <div style="display: none;">{% increment size1 %}</div>
+                <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-md-none{% if forloop.first %} active{% endif %}"
+                    data-target="#feature-products" data-slide-to="{{ forloop.index0 }}"></li>
+                {% endif %}
+                {% endfor %}
+            </ol>
+            <div class="carousel-inner carousel-products as-carousel-slides">
+                {% for block in section.blocks %}
+                {% if block.type == 'three_recommended' %}
+                <div class="carousel-item px-3 as-carousel-slide{% if forloop.first %} active{% endif %}">
+                    <div class="reviews-wrap card bg-white overflow-hidden border-0">
+                        <picture class="reviews-img-pd1">
+                            <source media="(max-width: 751.98px)"
+                                data-srcset="{{ block.settings.image_m | img_url: 'master' }}">
+                            <img alt="{{ block.settings.alt }}" class="img-fluid lazyload"
+                                src="{{ block.settings.image_pc | img_url: 'master' }}"
+                                title="{{ block.settings.alt }}">
+                        </picture>
+                        <div class="reviews-content text-center w-100 py-5">
+                            <div class="px-2" style="min-height: 11.4rem">
+                                <h3 class="h4 font-family-bold">{{ block.settings.product_title }}</h3>
+                                <p class="card-text h6">{{ block.settings.product_desp1 }}</p>
+                                <p class="card-text h6">{{ block.settings.product_desp2 }}</p>
+                                <p class="card-text h6">{{ block.settings.product_desp3 }}</p>
+                                <p class="card-text h6">{{ block.settings.product_desp4 }}</p>
+                            </div>
+                            <div class="py-2 text-center btnlist">
+                                {% if block.settings.buy_link %}
+                                <a href="{{ block.settings.buy_link }}">
+                                    <button type="button" class="btn btnss btn-primary rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.buy_now' | t }}</button>
+                                </a>
+                                {% endif %}
+                                {% if block.settings.product_link %}
+                                <a href="{{ block.settings.product_link }}">
+                                    <button type="button" class="btn btnss btn-plain rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.learn_more' | t }}</button>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+                {% if size1 > 3 %}
+                <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3"
+                    style="transform: translateY(50%) rotate(180deg);margin-right:.75rem;">
+                    <svg class="svg-primary" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <svg class="svg-hover" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                {% endif %}
+            </a>
+            <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+                {% if size1 > 3 %}
+                <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3"
+                    style="transform: translateY(50%);margin-left:.75rem;">
+                    <svg class="svg-primary" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <svg class="svg-hover" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                {% endif %}
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% comment %} {% for block in section.blocks %}
+{% if block.type == 'three_recommended2' %}
+{%- assign three_recommended_flag2 = true -%}
+{% endif %}
+{% endfor %}
+{% if three_recommended_flag2 %}
+<section class="reviews intro-section pt-8 space-responsive _feature-products-section" id="feature-products">
+    <div class="container">
+        <div class="row justify-content-center mb-n4 my-sm-0 space-responsive">
+            <div class="col-10 col-sm-7 text-center">
+                <h2 class="display-2 font-family-bold">{{ section.settings.three_recommended_product_title2 }}</h2>
+            </div>
+        </div>
+        <div class="as-responsive-carousel22 carousel slide pt-7 pb-4 space-responsive">
+            <ol class="carousel-indicators as-carousel-indicators">
+                {% for block in section.blocks %}
+                {% if block.type == 'three_recommended2' %}
+                <div style="display: none;">{% increment size2 %}</div>
+                <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-md-none{% if forloop.first %} active{% endif %}"
+                    data-target="#feature-products" data-slide-to="{{ forloop.index0 }}"></li>
+                {% endif %}
+                {% endfor %}
+            </ol>
+            <div class="carousel-inner carousel-products as-carousel-slides">
+                {% for block in section.blocks %}
+                {% if block.type == 'three_recommended2' %}
+                <div class="carousel-item px-3 as-carousel-slide{% if forloop.first %} active{% endif %}">
+                    <div class="reviews-wrap card bg-white overflow-hidden border-0">
+                        <picture class="reviews-img-pd1">
+                            <source media="(max-width: 751.98px)"
+                                data-srcset="{{ block.settings.image_m | img_url: 'master' }}">
+                            <img alt="{{ block.settings.alt }}" class="img-fluid lazyload"
+                                src="{{ block.settings.image_pc | img_url: 'master' }}"
+                                title="{{ block.settings.alt }}">
+                        </picture>
+                        <div class="reviews-content text-center w-100 py-5">
+                            <div class="px-2" style="min-height: 11.4rem">
+                                <h3 class="h4 font-family-bold">{{ block.settings.product_title }}</h3>
+                                <p class="card-text h6">{{ block.settings.product_desp1 }}</p>
+                                <p class="card-text h6">{{ block.settings.product_desp2 }}</p>
+                                <p class="card-text h6">{{ block.settings.product_desp3 }}</p>
+                                <p class="card-text h6">{{ block.settings.product_desp4 }}</p>
+                            </div>
+                            <div class="py-2 text-center btnlist">
+                                {% if block.settings.buy_link %}
+                                <a href="{{ block.settings.buy_link }}">
+                                    <button type="button" class="btn btnss btn-primary rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.buy_now' | t }}</button>
+                                </a>
+                                {% endif %}
+                                {% if block.settings.product_link %}
+                                <a href="{{ block.settings.product_link }}">
+                                    <button type="button" class="btn btnss btn-plain rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.learn_more' | t }}</button>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+                {% if size2 > 3 %}
+                <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3"
+                    style="transform: translateY(50%) rotate(180deg);margin-right:.75rem;">
+                    <svg class="svg-primary" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <svg class="svg-hover" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                {% endif %}
+            </a>
+            <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+                {% if size2 > 3 %}
+                <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3"
+                    style="transform: translateY(50%);margin-left:.75rem;">
+                    <svg class="svg-primary" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <svg class="svg-hover" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                {% endif %}
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% for block in section.blocks %}
+{% if block.type == 'three_recommended3' %}
+{%- assign three_recommended_flag3 = true -%}
+{% endif %}
+{% endfor %}
+{% if three_recommended_flag3 %}
+<section class="reviews intro-section pt-8 space-responsive _feature-products-section" id="feature-products">
+    <div class="container">
+        {% if section.settings.three_recommended_product_title3 != blank %}
+        <div class="row justify-content-center space-responsive">
+            <div class="col-10 col-sm-7 text-center">
+                <h2 class="display-2 font-family-bold">{{ section.settings.three_recommended_product_title3 }}</h2>
+            </div>
+        </div>
+        {% endif %}
+        <div class="as-responsive-carousel222 carousel slide pt-7 pb-4 space-responsive">
+            <ol class="carousel-indicators as-carousel-indicators">
+                {% for block in section.blocks %}
+                {% if block.type == 'three_recommended3' %}
+                <div style="display: none;">{% increment size3 %}</div>
+                <li class="as-carousel-indicator carousel-indicator mx-0 d-block d-md-none{% if forloop.first %} active{% endif %}"
+                    data-target="#feature-products" data-slide-to="{{ forloop.index0 }}"></li>
+                {% endif %}
+                {% endfor %}
+            </ol>
+            <div class="carousel-inner carousel-products as-carousel-slides">
+                {% for block in section.blocks %}
+                {% if block.type == 'three_recommended3' %}
+                <div class="carousel-item px-3 as-carousel-slide{% if forloop.first %} active{% endif %}">
+                    <div class="reviews-wrap card bg-white overflow-hidden border-0">
+                        <picture class="reviews-img-pd1">
+                            <source media="(max-width: 751.98px)"
+                                data-srcset="{{ block.settings.image_m | img_url: 'master' }}">
+                            <img alt="{{ block.settings.alt }}" class="img-fluid lazyload"
+                                src="{{ block.settings.image_pc | img_url: 'master' }}"
+                                title="{{ block.settings.alt }}">
+                        </picture>
+                        <div class="reviews-content text-center w-100 py-5">
+                            <div class="px-2" style="min-height: 11.4rem">
+                                <h3 class="h4 font-family-bold">{{ block.settings.product_title }}</h3>
+                                <p class="card-text h6">{{ block.settings.product_desp1 }}</p>
+                                <p class="card-text h6">{{ block.settings.product_desp2 }}</p>
+                                <p class="card-text h6">{{ block.settings.product_desp3 }}</p>
+                                <p class="card-text h6">{{ block.settings.product_desp4 }}</p>
+                            </div>
+                            <div class="py-2 text-center btnlist">
+                                {% if block.settings.buy_link %}
+                                <a href="{{ block.settings.buy_link }}">
+                                    <button type="button" class="btn btnss btn-primary rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.buy_now' | t }}</button>
+                                </a>
+                                {% endif %}
+                                {% if block.settings.product_link %}
+                                <a href="{{ block.settings.product_link }}">
+                                    <button type="button" class="btn btnss btn-plain rounded-pill mx-1 px-4 my-sm-1">{{ 'general.index.learn_more' | t }}</button>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <a class="carousel-control-prev as-carousel-prev justify-content-end" role="button" data-slide="prev">
+                {% if size3 > 3 %}
+                <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3"
+                    style="transform: translateY(50%) rotate(180deg);margin-right:.75rem;">
+                    <svg class="svg-primary" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <svg class="svg-hover" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                {% endif %}
+            </a>
+            <a class="carousel-control-next as-carousel-next justify-content-start" role="button" data-slide="next">
+                {% if size3 > 3 %}
+                <div class="icon-next-wrap rounded-pill justify-content-center align-items-center d-none d-md-flex p-3"
+                    style="transform: translateY(50%);margin-left:.75rem;">
+                    <svg class="svg-primary" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#EB0029" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <svg class="svg-hover" width="12" height="22">
+                        <path d="M2 2l7.714 9.046L2.078 20" stroke="#FFF" stroke-width="3" fill="none"
+                            fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                {% endif %}
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %} {% endcomment %}
+
+<style>
+    @media (min-width: 752px) {
+
+        .mb-sm-4,
+        .my-sm-4 {
+            margin-bottom: 1rem !important;
+            margin-top: 1rem !important;
+        }
+    }
+</style>
+{% schema %}
+{
+    "name": "Product Display",
+    "settings": [
+        {
+            "type": "text",
+            "id": "first_recommended_product_title",
+            "label": "One product section title"
+        },
+        {
+            "type": "text",
+            "id": "second_recommended_product_title",
+            "label": "Two products section title"
+        },
+        {
+            "type": "text",
+            "id": "three_recommended_product_title1",
+            "label": "Three products First column title"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "first_recommended",
+            "name": "One Product",
+            "limit": 1,
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image_pc",
+                    "label": "Product image for PC",
+                    "info": "1330px x 1140px.jpg recommended"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image_m",
+                    "label": "Product image for Moblie",
+                    "info": "450px x 380px.jpg recommended"
+                },
+                {
+                    "type": "text",
+                    "id": "product_title",
+                    "label": "Product title"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp1",
+                    "label": "Product desp1"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp2",
+                    "label": "Product desp2"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp3",
+                    "label": "Product desp3"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp4",
+                    "label": "Product desp4"
+                },
+                {
+                    "type": "url",
+                    "id": "buy_link",
+                    "label": "Buy link(No link will be displayed if not filled)"
+                },
+                {
+                    "type": "url",
+                    "id": "product_link",
+                    "label": "Product link(No link will be displayed if not filled)"
+                },
+                {
+                    "type": "text",
+                    "id": "alt",
+                    "label": "Product alt"
+                }
+            ]
+        },
+        {
+            "type": "second_recommended",
+            "name": "Two Products",
+            "limit": 2,
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image_pc",
+                    "label": "Product image for PC",
+                    "info": "1330px x 1140px.jpg recommended"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image_m",
+                    "label": "Product image for Moblie",
+                    "info": "450px x 380px.jpg recommended"
+                },
+                {
+                    "type": "text",
+                    "id": "product_title",
+                    "label": "Product title"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp1",
+                    "label": "Product desp1"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp2",
+                    "label": "Product desp2"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp3",
+                    "label": "Product desp3"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp4",
+                    "label": "Product desp4"
+                },
+                {
+                    "type": "url",
+                    "id": "buy_link",
+                    "label": "Buy link(No link will be displayed if not filled)"
+                },
+                {
+                    "type": "url",
+                    "id": "product_link",
+                    "label": "Product link(No link will be displayed if not filled)"
+                },
+                {
+                    "type": "text",
+                    "id": "alt",
+                    "label": "Product alt"
+                }
+            ]
+        },
+        {
+            "type": "three_recommended",
+            "name": "Three Products Firstc",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image_pc",
+                    "label": "Product image for PC",
+                    "info": "1330px x 1140px.jpg recommended"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image_m",
+                    "label": "Product image for Moblie",
+                    "info": "450px x 380px.jpg recommended"
+                },
+                {
+                    "type": "text",
+                    "id": "product_title",
+                    "label": "Product title"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp1",
+                    "label": "Product desp1"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp2",
+                    "label": "Product desp2"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp3",
+                    "label": "Product desp3"
+                },
+                {
+                    "type": "text",
+                    "id": "product_desp4",
+                    "label": "Product desp4"
+                },
+                {
+                    "type": "url",
+                    "id": "buy_link",
+                    "label": "Buy link(No link will be displayed if not filled)"
+                },
+                {
+                    "type": "url",
+                    "id": "product_link",
+                    "label": "Product link(No link will be displayed if not filled)"
+                },
+                {
+                    "type": "text",
+                    "id": "alt",
+                    "label": "Product alt"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Product Display",
+            "category": "Product Display"
+        }
+    ]
+}
+{% endschema %}

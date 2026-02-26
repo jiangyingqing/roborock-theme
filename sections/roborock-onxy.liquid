@@ -1,0 +1,1077 @@
+<script src="//cdnjs.cloudflare.com/ajax/libs/gsap/2.0.1/TweenMax.min.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/animation.gsap.js" type="text/javascript"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js" type="text/javascript"></script>
+
+<link rel="stylesheet" href="{{ 'heros-onxy-index.css' | asset_url }}">
+
+<style>
+  body:lang(ko){
+    word-break: keep-all;
+  }
+  .award-area{
+    display: flex;
+    align-items: center;
+  }
+  .award-area .award-img{
+    height: 100px;
+  }
+  .award-area .award-text{
+    font-size: 13px;
+    margin-left: 20px;
+    width: 282px;
+  }
+</style>
+
+<main role="main" id="root">
+  <div id="onxyid" data-onxy="{{ section.settings.onxyid }}"></div>
+
+  <div class="as-video-close modal fade" id="videoModal" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <button type="button" class="video-close modal-close m-1 p-2 bg-transparent border-0 position-fixed"
+      data-dismiss="modal" aria-label="Close">
+      <img class="ico-close"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAABDklEQVR42tXYMQrCQBCF4XSpPIJ1TuEFLIQcyXgBwYNYaWcXj5HWMwQV1gGRFRn563/gNcvA7tfkQZrvKaUcynvOkbYRTLxzHZkjt0iXL9SpOAOqzvhvcZfhJKgpskxWAedFMU6MYpwYxTgxinFiFOOcKMadKk6JYpwYxTgHii8eAGdDMU6MYpwYxTgxinFiFOPEKMaJUYxToxjHKCtuAygt7gkoJ86H4k/64wd2wZ4z/ffDKpCipsheiOOegiqworjnxCjGiVGME6MYJ0YxToxinBjFODGKcWIU48QoxolRjBOjGCdGMU6MYpwYxTgxinEOFL9xCzgbinHZ4gpQBtwxW1pErhlKgrtH+s/5C4U57sAr4fYtAAAAAElFTkSuQmCC">
+    </button>
+    <div class="modal-video modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content border-0">
+        <div class="modal-body p-0">
+          <div class="embed-responsive embed-responsive-16by9">
+            <iframe allowfullscreen="" src="https://www.youtube-nocookie.com/embed/{{ section.settings.onxy_youtube_embed }}?enablejsapi=1&amp;modestbranding=1&amp;showinfo=0&amp;rel=0&amp;theme=light&amp;color=white&amp;controls=1&amp;disablekb=1">
+</iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="brush-section heros overflow-hidden">
+    <div class="as-brush-trigger"></div>
+    <div class="position-relative">
+      <div class="position-absolute w-100 h-100" style="z-index: 1;">
+        <div class="container h-100 position-relative">
+          <div class="row h-100 pb-9 space-responsive">
+            <div class="col-12 col-sm-6 col-md-5 offset-md-1 align-self-sm-center text-center text-sm-left pb-sm-9 px-0 px-sm-2">
+              <h1 class="display-4 pt-6 pt-sm-0">{{ 'onxy.heros.subtitle' | t }}</h1>
+              <p class="display-2 font-family-bold pt-3 px-4 px-sm-0">{{ 'onxy.heros.title_html' | t }}</p>
+              <div class="d-inline-flex mt-5 space-responsive">
+                <button class="btn d-flex mr-1 mr-sm-5 px-0" data-toggle="modal" data-target="#videoModal">
+                  <span class="mr-1">{{ 's6pure.heros.video_btn' | t }}</span>
+                  <svg height=32 viewBox="0 0 32 32" width=32 xmlns=http://www.w3.org/2000/svg>
+                    <path
+                      d="m16 0c-8.837 0-16 7.163-16 16s7.163 16 16 16 16-7.163 16-16-7.163-16-16-16zm0 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zm-4-20 12 7-12 7z" />
+                  </svg>
+                </button>
+
+                {% if section.settings.show_purchase %}
+                <button class="btn px-0" data-toggle="modal" data-target="#sales-channel-modal-of-{{ page.handle }}">{{ 's6pure.heros.purchase_btn' | t }} ></button>
+                {% endif %}              
+              </div>
+              <div class="award-area mt-5 space-responsive">
+                <img class="award-img lazyload" data-srcset="{{ 'heros-onxy-ces-2022.png' | asset_img_url: 'master' }}" src="{{ 'heros-onxy-ces-2022.png' | asset_img_url: 'master' }}">
+                <div class="award-text">
+                  The CES Innovation Awards are based upon descriptive materials submitted to the judges. 
+                  CTA did not verify the accuracy of any submission or of any claims made and did not test the item to which the award was given.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="position-absolute pb-4 space-responsive" style="right:0; bottom: 0;">{{ 'onxy.heros.tip' | t }}</div>
+        </div>
+      </div>
+      {% if section.settings.onxyid == 'fcc' %}
+        {% assign cleanOftenEmptyRarelyM = 'heros-onxy-fcc-clean-often-empty-rarely-m.jpg' %}
+        {% assign cleanOftenEmptyRarely = 'heros-onxy-fcc-clean-often-empty-rarely.jpg' %}
+      {% elsif section.settings.onxyid == 'ce' %}
+        {% assign cleanOftenEmptyRarelyM = 'heros-onxy-clean-often-empty-rarely-m.jpg' %}
+        {% assign cleanOftenEmptyRarely = 'heros-onxy-clean-often-empty-rarely.jpg' %}
+      {% elsif section.settings.onxyid == 'ce-black-white' %}
+        {% assign cleanOftenEmptyRarelyM = 'heros-onxy-clean-often-empty-rarely-m.jpg' %}
+        {% assign cleanOftenEmptyRarely = 'heros-onxy-clean-often-empty-rarely.jpg' %}
+      {% endif %}
+      <div class="position-relative">
+        <picture class="">
+          <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 750px" data-srcset="
+              {{ cleanOftenEmptyRarelyM | asset_img_url: '320x' }} 320w,
+              {{ cleanOftenEmptyRarelyM | asset_img_url: '489x' }} 489w,
+              {{ cleanOftenEmptyRarelyM | asset_img_url: '634x' }} 634w,
+              {{ cleanOftenEmptyRarelyM | asset_img_url: '750x' }} 750w">
+          <img alt="{{ 'onxy.heros.alt1' | t }}" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ cleanOftenEmptyRarely | asset_img_url: '752x' }} 752w,
+              {{ cleanOftenEmptyRarely | asset_img_url: '1146x' }} 1146w,
+              {{ cleanOftenEmptyRarely | asset_img_url: '1561x' }} 1561w,
+              {{ cleanOftenEmptyRarely | asset_img_url: '1920x' }} 1920w,
+              {{ cleanOftenEmptyRarely | asset_img_url: '2240x' }} 2240w,
+              {{ cleanOftenEmptyRarely | asset_img_url: '2560x' }} 2560w" src="{{ cleanOftenEmptyRarely | asset_img_url: 'master' }}" title="{{ 'onxy.heros.alt1' | t }}">
+        </picture>
+      </div>
+      <div class="as-banner-trigger"></div>
+    </div>
+  </section>
+
+  <!--<section class="as-onxy-summary-section bg-white position-relative" style="z-index: 1;">
+    <div class="container">
+      <div class="position-relative as-vh100" style="height: 100vh;max-height: 1200px;">
+        <div class="position-absolute w-100">
+          <div class="as-onxy-summary-space" style="height:50vh;max-height: 600px;"></div>
+          <div class="as-onxy-summary-trigger"></div>
+        </div>
+        <div class="w-100 absolute-center">
+          <h2 class="display-2 font-family-bold text-center">{{ 'onxy.summary.tiltle' | t }}</h2>
+        </div>
+      </div>
+    </div>
+  </section>-->
+
+  <section class="summary-section as-summary-section overflow-hidden position-relative" style="z-index: 2;">
+    <div class="container">
+      <div class="position-relative">
+        <div class="position-absolute w-100 as-summary-triggers">
+          <div class="as-img-padding-bottom-half">
+            <div style="height:50vh;"></div>
+          </div>
+
+          <div class="as-summary-setpin"></div>
+          <div class="py-9 space-responsive"></div>
+          <div class="as-summary-trigger1"></div>
+          <div class="as-summary-space-trigger1">
+            {% if section.settings.onxyid != 'fcc' %}
+            <div class="py-9 space-responsive"></div>
+            <div class="py-9 space-responsive"></div>
+            <div class="py-9 space-responsive"></div>
+            <div class="py-9 space-responsive"></div>
+            <div class="py-9 space-responsive"></div>
+            {% endif %}
+          </div>
+          <div style="height:50vh;max-height: 1200px;"></div>
+          <div class="w-100 position-absolute row no-gutters" style="z-index: 1;">
+            <div class="as-summary-desp-col col-12 position-absolute">
+              <!--<h2 class="display-2 font-family-bold translateY50 text-center">Works with Dustbag or Cyclone</h2>-->
+            </div>
+          </div>
+          <div class="d-none d-sm-block as-vh100" style="height: 100vh;max-height: 1200px;"></div>
+          <div class="d-block d-sm-none" style="height: 75vh;max-height: 900px;"></div>
+          <div class="w-100 position-absolute row no-gutters" style="z-index: 1;">
+            <div class="col-12 position-absolute">
+              <div class="translateY50 text-center as-summary-trigger-offset">
+                <div class="as-summary-trigger2"></div>
+                <h2 class="display-3 font-family-bold py-3">{{ 'onxy.summary.desp1_html' | t }}</h2>
+                {% if section.settings.onxyid != 'fcc' %}
+                <h2 class="display-3 font-family-bold py-3">{{ 'onxy.summary.desp2_html' | t }}</h2>
+                <h2 class="display-3 font-family-bold py-3">{{ 'onxy.summary.desp3_html' | t }}</h2>
+                {% endif %}
+                <h2 class="display-3 font-family-bold py-3">{{ 'onxy.summary.desp4_html' | t }}</h2>
+                <h2 class="display-3 font-family-bold py-3">{{ 'onxy.summary.desp5_html' | t }}</h2>
+                <h2 class="display-3 font-family-bold py-3">{{ 'onxy.summary.desp6_html' | t }}</h2>
+                <div class="as-summary-trigger3"></div>
+              </div>
+            </div>
+          </div>
+          {% if section.settings.onxyid == 'fcc' %}
+          <div class="as-vh100" style="height: 100vh;max-height: 1200px;"></div>
+          <div class="as-vh100" style="height: 100vh;max-height: 1200px;"></div>
+          <div class="as-vh100 d-none d-sm-block" style="height: 100vh;max-height: 1200px;"></div>
+          <div class="as-summary-trigger4"></div>
+          {% endif %}
+          <div class="as-introducing-vibrarise-trigger"></div>
+          <div class="as-banner-mask-wrapper-space">
+            <div class="as-vh100" style="height: 100vh;max-height: 1200px;"></div>
+            <div class="as-vh100 d-none d-sm-block" style="height: 100vh;max-height: 1200px;"></div>
+          </div>
+          {% if section.settings.onxyid != 'fcc' %}
+          <div class="as-vh100" style="height: 100vh;max-height: 1200px;"></div>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+
+    {% if section.settings.onxyid == 'fcc' %}
+      {% assign onxyProduct = 'heros-onxy-fcc-onxy-product-white.png' %}
+    {% elsif section.settings.onxyid == 'ce' %}
+      {% assign onxyProduct = 'heros-onxy-onxy-product-white.png' %}
+    {% elsif section.settings.onxyid == 'ce-black-white' %}
+      {% assign onxyProduct = 'heros-onxy-ce-onxy-product-white.png' %}
+    {% endif %}
+    <div class="as-summary-picture">
+      <div class="banner-video-wrapper as-vh100 overflow-hidden position-relative" style="height: 100vh;">
+        <div class="w-100 absolute-center">
+          <h2 class="as-summary-picture-desp summary-picture-desp display-2 font-family-bold text-center">{% if section.settings.onxyid != 'fcc' %}{{ 'onxy.summary.tiltle' | t }}{% endif %}</h2>
+        </div>
+        <div class="summary-picture-col as-summary-picture-col{% if section.settings.onxyid == 'fcc' %} mt-0" style="opacity: 1;{% endif %}">
+          <div class="summary-picture-bg as-summary-picture-bg position-absolute w-100 h-100">
+            <div class="container h-100">
+              <div class="row h-100 no-gutters justify-content-center align-items-center">
+                <div class="col-12 col-sm-7">
+                  <picture>
+                    <img alt="{{ 'onxy.summary.alt1' | t }}" class="w-100 lazyload" src="{{ onxyProduct | asset_img_url: 'master' }}" title="{{ 'onxy.summary.alt1' | t }}">
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% if section.settings.onxyid == 'fcc' %}
+          {% assign weeksWithoutEmptyingbg0 = 'heros-onxy-eight-weeks-without-emptying.jpg' %}
+          {% assign weeksWithoutEmptyingbgM0 = 'heros-onxy-eight-weeks-without-emptying-m.jpg' %}
+        {% elsif section.settings.onxyid == 'ce' %}
+          {% assign weeksWithoutEmptyingbg0 = 'heros-onxy-eight-weeks-without-emptying.jpg' %}
+          {% assign weeksWithoutEmptyingbgM0 = 'heros-onxy-eight-weeks-without-emptying-m.jpg' %}
+        {% elsif section.settings.onxyid == 'ce-black-white' %}
+          {% assign weeksWithoutEmptyingbg0 = 'heros-onxy-eight-weeks-without-emptying.jpg' %}
+          {% assign weeksWithoutEmptyingbgM0 = 'heros-onxy-eight-weeks-without-emptying-m.jpg' %}
+        {% endif %}
+        <div class="summary-picture-col2 as-summary-picture-col2 w-100 h-100 position-relative">
+          <img class="w-100 lazyload d-none as-banner-mask-wrapperbg1" src="{{ weeksWithoutEmptyingbg0 | asset_img_url: 'master' }}">
+          <img class="w-100 lazyload d-none as-banner-mask-wrapperbg2" src="{{ weeksWithoutEmptyingbgM0 | asset_img_url: 'master' }}">
+          <div class="baner-mask-container as-baner-mask-container position-absolute w-100 h-100 d-flex justify-content-center align-items-center">
+            <div class="banner-mask-wrapper as-banner-mask-wrapper1 d-none d-sm-inline-block" style="background-image: url({{ weeksWithoutEmptyingbg0 | asset_img_url: 'master' }});">
+              {{ 'onxy.six_weeks_without_emptying.mask_title_html' | t }}
+            </div>
+            <div class="banner-mask-wrapper as-banner-mask-wrapper2 d-inline-block d-sm-none" style="background-image: url({{ weeksWithoutEmptyingbgM0 | asset_img_url: 'master' }});">
+              {{ 'onxy.six_weeks_without_emptying.mask_title_m_html' | t }}
+            </div>
+          </div>
+          <div class="w-100 h-100 position-absolute" style="z-index: 1;">
+            <div class="container h-100">
+              <div class="row no-gutters h-100">
+                <div class="col-12 col-sm-4 offset-sm-2 align-self-sm-center pt-6 pt-sm-0">
+                  <div class="section-desp as-suction-desp text-center text-sm-left ease-in-out">
+                    <h2 class="display-3 font-family-bold pb-3 pt-6 pt-sm-0">{{ 'onxy.six_weeks_without_emptying.title_html' | t }}</h2>
+                    <p class="lead ease-in-out pb-5 space-responsive">{{ 'onxy.six_weeks_without_emptying.desp_html' | t }}</p>
+                    {% if section.settings.onxyid != 'fcc' %}
+                    <div class="row no-gutters justify-content-center justify-content-sm-start">
+                      <div class="col-auto col-sm-2 text-center pr-2 pr-sm-0">
+                        <img class="icon-cyclone lazyload" src="{{ 'heros-onxy-icon-dustbag.png' | asset_img_url: 'master' }}">
+                        <p class="small pt-1 pt-sm-2" style="white-space: nowrap;">{{ 'onxy.six_weeks_without_emptying.icon1_html' | t }}</p>
+                      </div>
+                      <div class="col-auto col-sm-2 text-center offset-sm-1">
+                        <img class="icon-dustbag lazyload" src="{{ 'heros-onxy-icon-cyclone.png' | asset_img_url: 'master' }}">
+                        <p class="small pt-1 pt-sm-2" style="white-space: nowrap;">{{ 'onxy.six_weeks_without_emptying.icon2_html' | t }}</p>
+                      </div>
+                    </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% if section.settings.onxyid == 'fcc' %}
+            {% assign weeksWithoutEmptying = 'heros-onxy-fcc-eight-weeks-without-emptying.webm' %}
+            {% assign weeksWithoutEmptying0 = 'heros-onxy-fcc-eight-weeks-without-emptying.mp4' %}
+            {% assign weeksWithoutEmptyingM = 'heros-onxy-fcc-eight-weeks-without-emptying-m.webm' %}
+            {% assign weeksWithoutEmptyingM0 = 'heros-onxy-fcc-eight-weeks-without-emptying-m.mp4' %}
+          {% elsif section.settings.onxyid == 'ce' %}
+            {% assign weeksWithoutEmptying = 'heros-onxy-eight-weeks-without-emptying.webm' %}
+            {% assign weeksWithoutEmptying0 = 'heros-onxy-eight-weeks-without-emptying.mp4' %}
+            {% assign weeksWithoutEmptyingM = 'heros-onxy-eight-weeks-without-emptying-m.webm' %}
+            {% assign weeksWithoutEmptyingM0 = 'heros-onxy-eight-weeks-without-emptying-m.mp4' %}
+          {% elsif section.settings.onxyid == 'ce-black-white' %}
+            {% assign weeksWithoutEmptying = 'heros-onxy-eight-weeks-without-emptying.webm' %}
+            {% assign weeksWithoutEmptying0 = 'heros-onxy-eight-weeks-without-emptying.mp4' %}
+            {% assign weeksWithoutEmptyingM = 'heros-onxy-eight-weeks-without-emptying-m.webm' %}
+            {% assign weeksWithoutEmptyingM0 = 'heros-onxy-eight-weeks-without-emptying-m.mp4' %}
+          {% endif %}
+            <video class="video-summary1 w-100 as-video as-video1 position-relative d-none d-sm-block" style="object-fit: cover;" muted webkit-playsinline playsinline loop autoplay>
+              <source src="{{ weeksWithoutEmptying | asset_url }}" type="video/webm" />
+              <source src="{{ weeksWithoutEmptying0 | asset_url }}" type="video/mp4" />
+            </video>
+            <video poster="{{ weeksWithoutEmptyingbgM0 | asset_img_url: 'master' }}" class="video-summary2 w-100 as-video as-video2 position-relative d-block d-sm-none" style="object-fit: cover;" muted webkit-playsinline playsinline loop autoplay>
+              <source src="{{ weeksWithoutEmptyingM | asset_url }}" type="video/webm" />
+              <source src="{{ weeksWithoutEmptyingM0 | asset_url }}" type="video/mp4" />
+            </video>
+          {% if section.settings.onxyid == 'fcc' %}
+          <div class="position-relative" style="z-index: 1;">
+            <section class="as-eliminate-pollutant seliminate-pollutants-section position-absolute w-100">
+              <div class="bg-black pb-7 pb-sm-0">
+                <div class="container">
+                  <div class="row justify-content-center pt-9 space-responsive">
+                    <div class="col-12 col-sm-10 py-9 space-responsive">
+                      <div class="row justify-content-center text-white mt-n9 mt-sm-0">
+                        <div class="col-11 col-sm-3 pt-9 space-responsive">
+                          <div class="row">
+                            <h2 class="col-12 display-3 font-family-bold pb-6 space-responsive">{{ 'onxy.eliminate_pollutants.title' | t }}</h2>
+                            <!-- <div class="col-6 col-sm-8">
+                              <img alt="{{ 'onxy.certified_allergy_care.alt2' | t }}" class="img-fluid lazyload pb-6 space-responsive" src="{{ 'heros-onxy-TR-white.png' | asset_img_url: 'master' }}" title="{{ 'onxy.certified_allergy_care.alt2' | t }}">
+                            </div> -->
+                            <div class="col-6 col-sm-12 align-self-center">
+                              <p class="display-3 font-family-bold line-height-1">{{ 'onxy.certified_allergy_care.desp1_html' | t }}</p>
+                              <p>{{ 'onxy.certified_allergy_care.desp2_html' | t }}</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-7 ml-n7 mt-4 m-sm-0">
+                          <picture class="">
+                            <img alt="{{ 'onxy.certified_allergy_care.alt1' | t }}" class="w-100 lazyload" src="{{ 'heros-onxy-certified-allergy-care.png' | asset_img_url: 'master' }}" title="{{ 'onxy.certified_allergy_care.alt1' | t }}">
+                          </picture>  
+                        </div>
+                        <div class="col-11 col-sm-8 py-6 space-responsive">
+                          <p class="lead">{{ 'onxy.eliminate_pollutants.desp_html' | t }}</p>
+                        </div>
+                        <div class="d-none d-sm-block col-2"></div>
+                      </div>
+                      <div class="overflow-hidden" style="border-radius: 24px;">
+                        <picture class="">
+                          <source media="(max-width: 751.98px)" data-srcset="{{ 'heros-onxy-eliminate-pollutants-m.jpg' | asset_img_url: 'master' }}">
+                          <img alt="{{ 'onxy.eliminate_pollutants.alt1' | t }}" class="w-100 lazyload" src="{{ 'heros-onxy-eliminate-pollutants.jpg' | asset_img_url: 'master' }}" title="{{ 'onxy.eliminate_pollutants.alt1' | t }}">
+                        </picture> 
+                      </div>
+                    </div>
+                  </div> 
+                </div>
+              </div>
+              
+            </section>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!--
+  <section class="as-introducing-vibrarise-section introducing-vibrarise-section overflow-hidden">
+    <div class="as-introducing-vibrarise-space position-absolute w-100 as-vh100" style="height: 100vh;max-height: 1200px;"></div>
+    <div class="introducing-vibrarise as-introducing-vibrarise">
+      <section class="suction-section overflow-hidden">
+        <div class="as-suction-trigger"></div>
+        <div class="container">
+          <div class="position-relative">
+            <div class="w-100 h-100 position-absolute row no-gutters justify-content-center justify-content-sm-start">
+              <div class="col-11 col-sm-4 offset-sm-1 align-self-sm-center">
+                <div class="section-desp as-suction-desp ease-in-out">
+                  <h2 class="display-3 font-family-bold pb-3 pt-6 pt-sm-0">{{ 'onxy.six_weeks_without_emptying.title_html' | t }}</h2>
+                  <p class="lead ease-in-out pb-5 space-responsive">{{ 'onxy.six_weeks_without_emptying.desp_html' | t }}</p>
+                  <div class="row no-gutters">
+                    <div class="col-auto col-sm-2 text-center pr-2 pr-sm-0">
+                      <img alt="{{ 'onxy.six_weeks_without_emptying.alt1' | t }}" class="icon-cyclone lazyload" src="{{ 'heros-onxy-icon-dustbag.png' | asset_img_url: 'master' }}" title="{{ 'onxy.six_weeks_without_emptying.alt1' | t }}">
+                      <p class="small pt-1 pt-sm-2" style="white-space: nowrap;">{{ 'onxy.six_weeks_without_emptying.icon1' | t }}</p>
+                    </div>
+                    <div class="col-auto col-sm-2 text-center offset-sm-1">
+                      <img alt="{{ 'onxy.six_weeks_without_emptying.alt2' | t }}" class="icon-dustbag lazyload" src="{{ 'heros-onxy-icon-cyclone.png' | asset_img_url: 'master' }}" title="{{ 'onxy.six_weeks_without_emptying.alt2' | t }}">
+                      <p class="small pt-1 pt-sm-2" style="white-space: nowrap;">{{ 'onxy.six_weeks_without_emptying.icon2' | t }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="container-img-cover mt-sm-0 as-video-wrap d-none d-sm-block">
+              <video class="brush-video w-100 as-video as-video-replay d-block" muted webkit-playsinline playsinline loop> 
+                <source src="{{ 'heros-onxy-six-weeks-without-emptying.webm' | asset_url }}" type="video/webm" />
+                <source src="{{ 'heros-onxy-six-weeks-without-emptying.mp4' | asset_url }}" type="video/mp4" />
+              </video>
+            </div>
+            <div class="container-img-cover mt-sm-0 as-video-wrap d-block d-sm-none"> 
+              <video class="brush-video w-100 as-video as-video-replay d-block" muted webkit-playsinline playsinline loop>
+                <source src="{{ 'heros-onxy-six-weeks-without-emptying-m.webm' | asset_url }}" type="video/webm" />
+                <source src="{{ 'heros-onxy-six-weeks-without-emptying-m.mp4' | asset_url }}" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+  -->
+  {% if section.settings.onxyid == 'fcc' %}
+  {% elsif section.settings.onxyid == 'ce' %}
+    {% assign power1 = 'heros-onxy-certified-constant-suction-power1.jpg' %}
+    {% assign power2 = 'heros-onxy-certified-constant-suction-power2.jpg' %}
+    {% assign power3 = 'heros-onxy-certified-constant-suction-power3.jpg' %}
+    {% assign power4 = 'heros-onxy-certified-constant-suction-power4.jpg' %}
+    {% assign power5 = 'heros-onxy-certified-constant-suction-power5.jpg' %}
+    {% assign power6 = 'heros-onxy-certified-constant-suction-power6.jpg' %}
+    {% assign power7 = 'heros-onxy-certified-constant-suction-power7.jpg' %}
+    {% assign power8 = 'heros-onxy-certified-constant-suction-power8.jpg' %}
+    {% assign power9 = 'heros-onxy-certified-constant-suction-power9.jpg' %}
+    {% assign power10 = 'heros-onxy-certified-constant-suction-power10.jpg' %}
+    {% assign power11 = 'heros-onxy-certified-constant-suction-power11.jpg' %}
+    {% assign power12 = 'heros-onxy-certified-constant-suction-power12.jpg' %}
+    {% assign power13 = 'heros-onxy-certified-constant-suction-power13.jpg' %}
+    {% assign power14 = 'heros-onxy-certified-constant-suction-power14.jpg' %}
+    {% assign power15 = 'heros-onxy-certified-constant-suction-power15.jpg' %}
+    {% assign power16 = 'heros-onxy-certified-constant-suction-power16.jpg' %}
+    {% assign power17 = 'heros-onxy-certified-constant-suction-power17.jpg' %}
+    {% assign power18 = 'heros-onxy-certified-constant-suction-power18.jpg' %}
+  {% elsif section.settings.onxyid == 'ce-black-white' %}
+    {% assign power1 = 'heros-onxy-ce-certified-constant-suction-power1.jpg' %}
+    {% assign power2 = 'heros-onxy-ce-certified-constant-suction-power2.jpg' %}
+    {% assign power3 = 'heros-onxy-ce-certified-constant-suction-power3.jpg' %}
+    {% assign power4 = 'heros-onxy-ce-certified-constant-suction-power4.jpg' %}
+    {% assign power5 = 'heros-onxy-ce-certified-constant-suction-power5.jpg' %}
+    {% assign power6 = 'heros-onxy-ce-certified-constant-suction-power6.jpg' %}
+    {% assign power7 = 'heros-onxy-ce-certified-constant-suction-power7.jpg' %}
+    {% assign power8 = 'heros-onxy-ce-certified-constant-suction-power8.jpg' %}
+    {% assign power9 = 'heros-onxy-ce-certified-constant-suction-power9.jpg' %}
+    {% assign power10 = 'heros-onxy-ce-certified-constant-suction-power10.jpg' %}
+    {% assign power11 = 'heros-onxy-ce-certified-constant-suction-power11.jpg' %}
+    {% assign power12 = 'heros-onxy-ce-certified-constant-suction-power12.jpg' %}
+    {% assign power13 = 'heros-onxy-ce-certified-constant-suction-power13.jpg' %}
+    {% assign power14 = 'heros-onxy-ce-certified-constant-suction-power14.jpg' %}
+    {% assign power15 = 'heros-onxy-ce-certified-constant-suction-power15.jpg' %}
+    {% assign power16 = 'heros-onxy-ce-certified-constant-suction-power16.jpg' %}
+    {% assign power17 = 'heros-onxy-ce-certified-constant-suction-power17.jpg' %}
+    {% assign power18 = 'heros-onxy-ce-certified-constant-suction-power18.jpg' %}
+  {% endif %}
+  {% if section.settings.onxyid == 'fcc' %}
+  {% else %}
+  <div class="overflow-hidden">
+    <section class="battery-section overflow-hidden bg-black">
+      <div class="container">
+        <div class="position-relative">
+          <div class="position-absolute w-100 as-certified-triggers">
+            <div class="container-img-cover pb-5 pb-sm-0"><picture class="img-padding-bottom2-half"></picture></div>
+            <div class="as-certified-setpin"></div>
+            <div class="as-battery-trigger1 mt-n5 mt-sm-0"></div>
+          </div>
+          <div class="as-certified">
+            <div class="as-certified-box">
+              <div class="as-slide-bg container-img-cover position-absolute pb-5 pb-sm-0 bg-black">
+                <div class="img-padding-bottom2"></div>
+                <div class="mask"><div class="outOfmask ease-in-out as-outOfmask"></div></div>
+              </div>
+              <div class="position-absolute w-100 h-100" style="z-index: 1;">
+                <div class="row justify-content-center align-items-end align-items-sm-center flex-sm-row-reverse h-100">
+                  <div class="col-12 col-sm-6 absolute-center">
+                    <p class="constant-suction-desp as-constant-suction-desp display-3 font-family-bold text-white text-center">{{ 'onxy.certified_constant_suction_power.title_html' | t }}</p>
+                  </div>
+                  <div class="slide-desp col-11 col-sm-4 mb-n7 mb-sm-0" style="z-index: 1;">
+                    <div class="section-desp as-battery-desp ease-in-out text-white">
+                      <div class="row">
+                        <div class="col-12">
+                          <h2 class="display-3 font-family-bold pt-5 pt-sm-0">{{ 'onxy.certified_constant_suction_power.title' | t }}</h2>
+                          <p class="lead ease-in-out py-4 space-responsive">{{ 'onxy.certified_constant_suction_power.desp_html' | t }}</p>
+                        </div>
+                        <div class="col-5 pt-sm-3 pb-sm-9">
+                          <img alt="{{ 'onxy.certified_constant_suction_power.alt2' | t }}" class="w-100 lazyload" src="{{ 'heros-onxy-TR.png' | asset_img_url: 'master' }}" title="{{ 'onxy.certified_constant_suction_power.alt2' | t }}">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-10 col-sm-6 px-sm-5 px-lg-7 constant-suction-wrap">
+                    <picture>
+                      <img alt="{{ 'onxy.certified_constant_suction_power.alt1' | t }}" class="constant-suction as-constant-suction w-100 lazyload" id="myimg" src="{{ power1 | asset_img_url: 'master' }}" title="{{ 'onxy.certified_constant_suction_power.alt1' | t }}">
+                    </picture>
+                    <div class="as-c01" style="display: none;">
+                      <img class="w-100" src="{{ power1 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power2 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power3 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power4 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power5 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power6 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power7 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power8 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power9 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power10 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power11 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power12 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power13 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power14 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power15 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power16 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power17 | asset_img_url: 'master' }}">
+                      <img class="w-100" src="{{ power18 | asset_img_url: 'master' }}">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="container-img-cover pb-5 pb-sm-0"><picture class="img-padding-bottom2"></picture></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="certified-section mx-auto overflow-hidden pb-9 space-responsive pt-1 mt-n1 bg-black">
+      <div class="container">
+        <div class="certified-box bg-white row no-gutters px-4 px-sm-0">
+          <div class="col-12 py-5 space-responsive">
+            <div class="row justify-content-center">
+              <div class="col-12 col-sm-5 align-self-center">
+                <div class="row">
+                  <div class="col-12">
+                    <h2 class="display-3 font-family-bold pt-4 pr-9 p-sm-0">{{ 'onxy.certified_allergy_care.title' | t }}</h2>
+                    <p class="lead ease-in-out py-4 space-responsive">{{ 'onxy.certified_allergy_care.desp_html' | t }}</p>
+                  </div>
+                  <div class="col-5 col-sm-4 py-3 space-responsive">
+                    <img alt="{{ 'onxy.certified_allergy_care.alt2' | t }}" class="w-100 lazyload" src="{{ 'heros-onxy-TR-black.png' | asset_img_url: 'master' }}" title="{{ 'onxy.certified_allergy_care.alt2' | t }}">
+                  </div>
+                  <div class="col-6 offset-1 offset-sm-0 col-sm-12 align-self-center">
+                    <div class="my-4 space-responsive d-none d-sm-block" style="width: 44px;border: 1px solid #000000;"></div>
+                    <p class="display-3 font-family-bold">{{ 'onxy.certified_allergy_care.desp1_html' | t }}</p>
+                    <p class="line-height-1">{{ 'onxy.certified_allergy_care.desp2_html' | t }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-5">
+                <picture class="">
+                  <img alt="{{ 'onxy.certified_allergy_care.alt1' | t }}" class="w-100 lazyload" src="{{ 'heros-onxy-certified-allergy-care.jpg' | asset_img_url: 'master' }}" title="{{ 'onxy.certified_allergy_care.alt1' | t }}">
+                </picture>  
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  {% endif %}
+  
+  <div class="bg-white postion-relative overflow-hidden">
+    <div class="position-absolute w-100 as-dustbag-triggers">
+      <div class="as-dustbag-setpin"></div>
+      <div class="as-dustbag-trigger1"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+      <div class="py-9 space-responsive"></div>
+    </div>
+    <div class="as-dustbag pt-8 pb-9 space-responsive">
+      <section class="dustbag-section battery-section">
+        <div class="container">
+          <div class="position-relative">
+            <div class="row justify-content-center">
+              <div class="col-10">
+                <div class="row">
+                  <div class="col-12 col-md-8">
+                    <h2 class="display-3 font-family-bold">{{ 'onxy.antibacterial_dust_bag.title' | t }}</h2>
+                    <p class="lead ease-in-out pt-3 pb-5 space-responsive">{{ 'onxy.antibacterial_dust_bag.desp_html' | t }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {% if section.settings.onxyid == 'fcc' %}
+              {% assign dustbagw = 'heros-onxy-fcc-dustbag-white.png' %}
+              {% assign dustbagpcw = 'heros-onxy-fcc-dustbagpc-white.png' %}
+              {% assign dustbag0 = 'heros-onxy-fcc-dustbag0.png' %}
+              {% assign dustbag1 = 'heros-onxy-fcc-dustbag1.png' %}
+              {% assign dustbag2 = 'heros-onxy-fcc-dustbag2.png' %}
+              {% assign dustbag3 = 'heros-onxy-fcc-dustbag3.png' %}
+              {% assign dustbag4 = 'heros-onxy-fcc-dustbag4.png' %}
+              {% assign dustbag5 = 'heros-onxy-fcc-dustbag5.png' %}
+              {% assign dustbag6 = 'heros-onxy-fcc-dustbag6.png' %}
+              {% assign dustbag7 = 'heros-onxy-fcc-dustbag7.png' %}
+              {% assign dustbag8 = 'heros-onxy-fcc-dustbag8.png' %}
+              {% assign dustbag9 = 'heros-onxy-fcc-dustbag9.png' %}
+              {% assign dustbag10 = 'heros-onxy-fcc-dustbag10.png' %}
+            {% elsif section.settings.onxyid == 'ce' %}
+              {% assign dustbagw = 'heros-onxy-dustbagpc-white.jpg' %}
+              {% assign dustbag0 = 'heros-onxy-dustbag0.png' %}
+              {% assign dustbag1 = 'heros-onxy-dustbag1.png' %}
+              {% assign dustbag2 = 'heros-onxy-dustbag2.png' %}
+              {% assign dustbag3 = 'heros-onxy-dustbag3.png' %}
+              {% assign dustbag4 = 'heros-onxy-dustbag4.png' %}
+              {% assign dustbag5 = 'heros-onxy-dustbag5.png' %}
+              {% assign dustbag6 = 'heros-onxy-dustbag6.png' %}
+              {% assign dustbag7 = 'heros-onxy-dustbag7.png' %}
+              {% assign dustbag8 = 'heros-onxy-dustbag8.png' %}
+              {% assign dustbag9 = 'heros-onxy-dustbag9.png' %}
+            {% elsif section.settings.onxyid == 'ce-black-white' %}
+              {% assign dustbagw = 'heros-onxy-ce-dustbagpc-white.jpg' %}
+              {% assign dustbag0 = 'heros-onxy-dustbag0.png' %}
+              {% assign dustbag1 = 'heros-onxy-dustbag1.png' %}
+              {% assign dustbag2 = 'heros-onxy-dustbag2.png' %}
+              {% assign dustbag3 = 'heros-onxy-dustbag3.png' %}
+              {% assign dustbag4 = 'heros-onxy-dustbag4.png' %}
+              {% assign dustbag5 = 'heros-onxy-dustbag5.png' %}
+              {% assign dustbag6 = 'heros-onxy-dustbag6.png' %}
+              {% assign dustbag7 = 'heros-onxy-dustbag7.png' %}
+              {% assign dustbag8 = 'heros-onxy-dustbag8.png' %}
+              {% assign dustbag9 = 'heros-onxy-dustbag9.png' %}
+            {% endif %}
+            <div class="row justify-content-center">
+              <div class="col-12 col-md-10">
+                <div class="row no-gutters align-items-end">
+                  <div class="col-12 col-sm-6 position-relative overflow-hidden">
+                    <div class="as-dustbag-box dustbag-box text-center overflow-hidden position-absolute w-100 h-100">
+                      <div class="text-white position-absolute p-4 space-responsive text-left" style="z-index: 1;">
+                        {% if section.settings.onxyid == 'fcc' %}
+                        <p class="display-2 font-weight-bold">{{ 'onxy.antibacterial_dust_bag.fcc_desp1_html' | t }}</p>
+                        {% else %}
+                        <p class="display-2 font-weight-bold">{{ 'onxy.antibacterial_dust_bag.desp1_html' | t }}</p>
+                        {% endif %}
+                        <p class="small line-height-1">{{ 'onxy.antibacterial_dust_bag.desp2_html' | t }}</p>
+                      </div>
+                      <picture>
+                        <img alt="{{ 'onxy.antibacterial_dust_bag.alt1' | t }}" class="dustbag-frame lazyload" id="myimg2" src="{{ dustbag0 | asset_img_url: 'master' }}" title="{{ 'onxy.antibacterial_dust_bag.alt1' | t }}">
+                      </picture>
+                      <div class="as-c02" style="display: none;">
+                        <img class="w-100" src="{{ dustbag0 | asset_img_url: 'master' }}">
+                        <img class="w-100" src="{{ dustbag1 | asset_img_url: 'master' }}">
+                        <img class="w-100" src="{{ dustbag2 | asset_img_url: 'master' }}">
+                        <img class="w-100" src="{{ dustbag3 | asset_img_url: 'master' }}">
+                        <img class="w-100" src="{{ dustbag4 | asset_img_url: 'master' }}">
+                        <img class="w-100" src="{{ dustbag5 | asset_img_url: 'master' }}">
+                        <img class="w-100" src="{{ dustbag6 | asset_img_url: 'master' }}">
+                        <img class="w-100" src="{{ dustbag7 | asset_img_url: 'master' }}">
+                        <img class="w-100" src="{{ dustbag8 | asset_img_url: 'master' }}">
+                        <img class="w-100" src="{{ dustbag9 | asset_img_url: 'master' }}">
+                        {% if section.settings.onxyid == 'fcc' %}
+                        <img class="w-100" src="{{ dustbag10 | asset_img_url: 'master' }}">
+                        {% endif %}
+                      </div>
+                    </div>
+                    <div class="dustbag-box-pc text-center overflow-hidden">
+                      <picture>
+                        <img alt="{{ 'onxy.antibacterial_dust_bag.alt2' | t }}" class="dustbag-frame lazyload" src="{{ dustbagw | asset_img_url: 'master' }}" title="{{ 'onxy.antibacterial_dust_bag.alt2' | t }}">
+                      </picture>
+                    </div>
+                  </div>
+                  
+                  {% if section.settings.onxyid == 'fcc' %}
+                  <div class="col-6 col-lg-5 mb-n4 mt-lg-n4 d-none d-sm-block">
+                    <picture>
+                      <img alt="{{ 'onxy.antibacterial_dust_bag.alt2' | t }}" class="img-fluid lazyload" src="{{ dustbagpcw | asset_img_url: 'master' }}" title="{{ 'onxy.antibacterial_dust_bag.alt2' | t }}">
+                    </picture>
+                  </div>
+                  {% else %}
+                  <div class="col-6 d-none d-sm-block text-right">
+                    <picture>
+                      <img alt="{{ 'onxy.antibacterial_dust_bag.alt2' | t }}" class="dustbag-frame lazyload" src="{{ dustbagw | asset_img_url: 'master' }}" title="{{ 'onxy.antibacterial_dust_bag.alt2' | t }}">
+                    </picture>
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      {% if section.settings.onxyid == 'fcc' %}
+        {% assign dustbinDetection = 'heros-onxy-fcc-dustbin-detection-a-white.jpg' %}
+      {% elsif section.settings.onxyid == 'ce' %}
+        {% assign dustbinDetection = 'heros-onxy-dustbin-detection-a-white.jpg' %}
+      {% elsif section.settings.onxyid == 'ce-black-white' %}
+        {% assign dustbinDetection = 'heros-onxy-dustbin-detection-a-white.jpg' %}
+      {% endif %}
+      <section class="brush-section pt-9 space-responsive overflow-hidden position-relative">
+        <div class="as-dustbin-detection-trigger absolute-center" style="top: 40%;"></div>
+        <div class="container">
+          <div class="row justify-content-center text-sm-center">
+            <h2 class="display-3 col-11 font-family-bold">{{ 'onxy.dustbin_detection.title' | t }}</h2>
+            <p class="col-11 col-md-6 lead pt-4 pb-6 space-responsive">{{ 'onxy.dustbin_detection.desp_html' | t }}</p>
+          </div>
+          <div class="row no-gutters justify-content-center">
+            <div class="col-auto bg-white p-1 mr-n1" style="z-index: 1;"></div>
+            <div class="col-9 col-sm-5 position-relative mt-4 mt-sm-0">
+              <div class="dustbin-detection as-dustbin-detection position-absolute w-100">
+                <video poster="{{ dustbinDetection | asset_img_url: 'master' }}" class="w-100 as-video as-video-replay d-block" style="object-fit: fill;" muted webkit-playsinline playsinline loop autoplay>
+                  <source src="{{ 'heros-onxy-dustbin-detection-b-white.mp4' | asset_url }}" type="video/mp4" />
+                </video>
+              </div>
+              <picture>
+                <img alt="{{ 'onxy.dustbin_detection.alt1' | t }}" class="w-100 lazyload" src="{{ dustbinDetection | asset_img_url: 'master' }}" style="padding: 1px;" title="{{ 'onxy.dustbin_detection.alt1' | t }}">
+              </picture>
+            </div>
+            <div class="col-auto bg-white p-1 ml-n1" style="z-index: 1;"></div>
+            <div class="col-12 bg-white p-1 mt-n1" style="z-index: 1;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  {% if section.settings.onxyid == 'fcc' %}
+    {% assign dustbinDetection = 'heros-onxy-fcc-dust-collection.jpg' %}
+    {% assign dustbinDetectionM = 'heros-onxy-fcc-dust-collection-m.jpg' %}
+  {% elsif section.settings.onxyid == 'ce' %}
+    {% assign dustbinDetection = 'heros-onxy-dust-collection.jpg' %}
+    {% assign dustbinDetectionM = 'heros-onxy-dust-collection-m.jpg' %}
+  {% elsif section.settings.onxyid == 'ce-black-white' %}
+    {% assign dustbinDetection = 'heros-onxy-ce-dust-collection.jpg' %}
+    {% assign dustbinDetectionM = 'heros-onxy-ce-dust-collection-m.jpg' %}
+  {% endif %}
+  <section class="dust-collection-section mx-auto">
+    <div class="as-dustcollection-a-trigger"></div>
+    <div class="container pb-8 space-responsive">
+      <div class="row justify-content-center justify-content-md-start">
+        <div class="col-11 col-md-5 offset-md-1">
+          <h2 class="display-3 font-family-bold">{{ 'onxy.intelligent_dust_collection.title' | t }}</h2>
+          <p class="lead pt-4 space-responsive">{{ 'onxy.intelligent_dust_collection.desp_html' | t }}</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-6 col-sm-4 col-md-3 offset-md-7 mt-md-n7">
+          {% if section.settings.dustCollectionApp %}
+          <picture>
+            <img alt="{{ 'onxy.intelligent_dust_collection.alt2' | t }}" class="as-dustcollection-b dustcollection-b ease-in-out w-100 lazyload position-absolute" src="{{ section.settings.dustCollectionApp | img_url: 'master' }}" title="{{ 'onxy.intelligent_dust_collection.alt2' | t }}">
+          </picture>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="as-dustcollection-b-trigger"></div>
+    <picture>
+      <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 750px" data-srcset="
+          {{ dustbinDetectionM | asset_img_url: '320x' }} 320w,
+          {{ dustbinDetectionM | asset_img_url: '489x' }} 489w,
+          {{ dustbinDetectionM | asset_img_url: '634x' }} 634w,
+          {{ dustbinDetectionM | asset_img_url: '750x' }} 750w">
+      <img alt="{{ 'onxy.intelligent_dust_collection.alt1' | t }}" class="as-dustcollection-a dustcollection-a ease-in-out w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+          {{ dustbinDetection | asset_img_url: '752x' }} 752w,
+          {{ dustbinDetection | asset_img_url: '1146x' }} 1146w,
+          {{ dustbinDetection | asset_img_url: '1561x' }} 1561w,
+          {{ dustbinDetection | asset_img_url: '1920x' }} 1920w,
+          {{ dustbinDetection | asset_img_url: '2240x' }} 2240w,
+          {{ dustbinDetection | asset_img_url: '2560x' }} 2560w" src="{{ dustbinDetection | asset_img_url: 'master' }}" title="{{ 'onxy.intelligent_dust_collection.alt1' | t }}">
+    </picture>
+  </section>
+
+  {% if section.settings.onxyid == 'fcc' %}
+    {% assign washableReusable = 'heros-onxy-washable-reusable.jpg' %}
+    {% assign washableReusableM = 'heros-onxy-washable-reusable-m.jpg' %}
+  {% elsif section.settings.onxyid == 'ce' %}
+    {% assign washableReusable = 'heros-onxy-ce-washable-reusable.jpg' %}
+    {% assign washableReusableM = 'heros-onxy-ce-washable-reusable-m.jpg' %}
+  {% elsif section.settings.onxyid == 'ce-black-white' %}
+    {% assign washableReusable = 'heros-onxy-ce-washable-reusable.jpg' %}
+    {% assign washableReusableM = 'heros-onxy-ce-washable-reusable-m.jpg' %}
+  {% endif %}
+  <section class="container pt-9 space-responsive">
+    <div class="row justify-content-center">
+      <div class="col-11 col-md-5 text-md-center">
+        <h2 class="display-3 font-family-bold pr-7 pr-md-0">{{ 'onxy.washable_reusable.title' | t }}</h2>
+        <p class="lead pt-3 space-responsive">{{ 'onxy.washable_reusable.desp_html' | t }}</p>
+      </div>
+      <div class="col-12 col-md-11 mt-5 space-responsive">
+        <div class="overflow-hidden" style="border-radius:16px;">
+        <picture>
+          <source media="(max-width: 751.98px)" data-sizes="(max-width: 750px) 750px" data-srcset="
+              {{ washableReusableM | asset_img_url: '320x' }} 320w,
+              {{ washableReusableM | asset_img_url: '489x' }} 489w,
+              {{ washableReusableM | asset_img_url: '634x' }} 634w,
+              {{ washableReusableM | asset_img_url: '750x' }} 750w">
+          <img alt="{{ 'onxy.washable_reusable.alt1' | t }}" class="w-100 lazyload" data-sizes="(max-width: 2560px) 2560px" data-srcset="
+              {{ washableReusable | asset_img_url: '752x' }} 752w,
+              {{ washableReusable | asset_img_url: '1146x' }} 1146w,
+              {{ washableReusable | asset_img_url: '1523x' }} 1523w" src="{{ washableReusable | asset_img_url: 'master' }}" title="{{ 'onxy.washable_reusable.alt1' | t }}">
+        </picture>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  {% if section.settings.onxyid == 'fcc' %}
+    {% assign cableManagement = 'heros-onxy-fcc-cable-management-white.png' %}
+  {% elsif section.settings.onxyid == 'ce' %}
+    {% assign cableManagement = 'heros-onxy-cable-management-white.png' %}
+  {% elsif section.settings.onxyid == 'ce-black-white' %}
+    {% assign cableManagement = 'heros-onxy-cable-management-white.png' %}
+  {% endif %}
+  <section class="pt-9 space-responsive position-relative">
+    <div class="as-video-wrap1-trigger position-absolute" style="top: 0;"></div>
+    <div class="container">
+      <div class="position-relative">
+        <ul class="p-0">
+          <li class="as-video-wrap as-video-wrap1 video-wrap2 ease-in-out row justify-content-center position-relative flex-row-reverse">
+            <div class="col-11 col-sm-5 offset-sm-1 align-self-center pb-8 space-responsive">
+              <h2 class="display-3 font-family-bold">{{ 'onxy.integrated_cable_management.title1' | t }}</h2>
+              <p class="lead pt-2">{{ 'onxy.integrated_cable_management.desp1_html' | t }}</p>
+            </div>
+            <div class="col-12 col-sm-5 text-right mt-n4 mt-sm-0">
+              <picture>
+                <img alt="{{ 'onxy.integrated_cable_management.alt1' | t }}" class="w-100 lazyload" src="{{ cableManagement | asset_img_url: 'master' }}" title="{{ 'onxy.integrated_cable_management.alt1' | t }}">
+              </picture>
+              <div class="as-video-wrap2-trigger position-absolute" style="top: 50%;"></div>
+            </div>
+          </li>
+          <li
+            class="as-video-wrap as-video-wrap2 video-wrap2 ease-in-out row justify-content-center mt-n8 space-responsive">
+            <div class="col-11 col-sm-5 align-self-center pt-8 space-responsive">
+              <h2 class="display-3 font-family-bold pt-6 pt-sm-0">{{ 'onxy.integrated_cable_management.title2' | t }}</h2>
+              <p class="lead pt-2 pb-4 pb-sm-0">{{ 'onxy.integrated_cable_management.desp2_html' | t }}</p>
+            </div>
+            <div class="col-12 col-sm-5 offset-sm-1 text-left">
+              <!--<video class="introducing-vibrarise-video as-video mw-100" muted webkit-playsinline playsinline loop>
+                <source src="{{ 'heros-s7-roborock-s7-ready-to-rise-up.mp4' | asset_url }}" type="video/mp4" />
+              </video>-->
+              <picture>
+                <img alt="{{ 'onxy.integrated_cable_management.alt2' | t }}" class="w-100 lazyload" src="{{ 'heros-onxy-cleaning-brushes.png' | asset_img_url: 'master' }}" title="{{ 'onxy.integrated_cable_management.alt2' | t }}">
+              </picture>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {% if section.settings.onxyid == 'fcc' %}
+    {% assign onxyproduct1 = 'heros-onxy-fcc-product1.png' %}
+    {% assign onxyproduct2 = 'heros-onxy-fcc-product2.png' %}
+    {% assign onxyproduct3 = 'heros-onxy-fcc-product3.png' %}
+    {% assign onxyproduct4 = 'heros-onxy-fcc-product4.png' %}
+    {% assign onxyproduct5 = 'heros-onxy-fcc-product5.png' %}
+    {% assign onxyproduct6 = 'heros-onxy-fcc-product6.png' %}
+    {% assign onxyproduct7 = 'heros-onxy-fcc-product7.png' %}
+    {% assign onxyproduct8 = 'heros-onxy-fcc-product8.png' %}
+  {% elsif section.settings.onxyid == 'ce' %}
+    {% assign onxyproduct1 = 'heros-onxy-product1.png' %}
+    {% assign onxyproduct2 = 'heros-onxy-product2.png' %}
+    {% assign onxyproduct3 = 'heros-onxy-product3.png' %}
+    {% assign onxyproduct4 = 'heros-onxy-product4.png' %}
+    {% assign onxyproduct5 = 'heros-onxy-product5.png' %}
+    {% assign onxyproduct6 = 'heros-onxy-product6.png' %}
+    {% assign onxyproduct7 = 'heros-onxy-product7.png' %}
+    {% assign onxyproduct8 = 'heros-onxy-product8.png' %}
+  {% elsif section.settings.onxyid == 'ce-black-white' %}
+    {% assign onxyproduct1 = 'heros-onxy-ce-product1.png' %}
+    {% assign onxyproduct2 = 'heros-onxy-ce-product2.png' %}
+    {% assign onxyproduct3 = 'heros-onxy-product3.png' %}
+    {% assign onxyproduct4 = 'heros-onxy-ce-product4.png' %}
+    {% assign onxyproduct5 = 'heros-onxy-product5.png' %}
+    {% assign onxyproduct6 = 'heros-onxy-ce-product6.png' %}
+    {% assign onxyproduct7 = 'heros-onxy-ce-product7.png' %}
+    {% assign onxyproduct8 = 'heros-onxy-product8.png' %}
+  {% endif %}
+  <section class="album-section pt-9 pb-4 space-responsive">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-11">
+          <h2 class="display-3 font-family-bold py-5 space-responsive">{{ 'onxy.product_album.title' | t }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="boxwarp overflow-hidden">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-sm-11">
+            <div class="box position-relative" id="box">
+              <div class="boxtop position-absolute" id="box_top">
+                <div class="d-flex justify-content-between">
+                  <div class="row no-gutters" style="width: 56.75%;">
+                    <div class="d-flex justify-content-between align-self-start">
+                      <div class="rounded-lg overflow-hidden" style="width: 38.18%;">
+                        <img alt="{{ 'onxy.product_album.alt1' | t }}" class="album-product w-100 lazyload" src="{{ onxyproduct1 | asset_img_url: 'master' }}" title="{{ 'onxy.product_album.alt1' | t }}">
+                      </div>
+                      <div class="rounded-lg overflow-hidden" style="width: 27.20%;">
+                        <img alt="{{ 'onxy.product_album.alt2' | t }}" class="album-product w-100 lazyload" src="{{ onxyproduct2 | asset_img_url: 'master' }}" title="{{ 'onxy.product_album.alt2' | t }}">
+                      </div>
+                      <div class="rounded-lg overflow-hidden" style="width: 32.61%;">
+                        <img alt="{{ 'onxy.product_album.alt3' | t }}" class="album-product w-100 lazyload" src="{{ onxyproduct3 | asset_img_url: 'master' }}" title="{{ 'onxy.product_album.alt3' | t }}">
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-between align-self-end">
+                      <div class="rounded-lg overflow-hidden" style="width: 60.28%;">
+                        <img alt="{{ 'onxy.product_album.alt4' | t }}" class="album-product w-100 lazyload" src="{{ onxyproduct4 | asset_img_url: 'master' }}" title="{{ 'onxy.product_album.alt4' | t }}">
+                      </div>
+                      <div class="rounded-lg overflow-hidden" style="width: 38.64%;">
+                        <img alt="{{ 'onxy.product_album.alt5' | t }}" class="album-product w-100 lazyload" src="{{ onxyproduct5 | asset_img_url: 'master' }}" title="{{ 'onxy.product_album.alt5' | t }}">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-between" style="width: 42.63%">
+                    <div class="rounded-lg overflow-hidden" style="width: 47.33%;">
+                      <img alt="{{ 'onxy.product_album.alt6' | t }}" class="album-product w-100 lazyload" src="{{ onxyproduct6 | asset_img_url: 'master' }}" title="{{ 'onxy.product_album.alt6' | t }}">
+                    </div>
+                    <div class="row no-gutters" style="width: 51.02%;">
+                      <div class="rounded-lg overflow-hidden align-self-start">
+                        <img alt="{{ 'onxy.product_album.alt7' | t }}" class="album-product w-100 lazyload" src="{{ onxyproduct7 | asset_img_url: 'master' }}" title="{{ 'onxy.product_album.alt7' | t }}">
+                      </div>
+                      <div class="rounded-lg overflow-hidden align-self-end">
+                        <img alt="{{ 'onxy.product_album.alt8' | t }}" class="album-product w-100 lazyload" src="{{ onxyproduct8 | asset_img_url: 'master' }}" title="{{ 'onxy.product_album.alt8' | t }}">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="boxtop position-relative" style="z-index: -1;">
+                <div style="width: 42.63%;opacity: 0;">
+                  <div class="rounded-lg overflow-hidden" style="width: 47.33%;">
+                    <img class="album-product w-100 lazyload" src="{{ onxyproduct6 | asset_img_url: 'master' }}">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+    </div>
+    <div class="w-25 mx-auto bg-light position-relative mt-3 d-sm-none" style="height: 3px;" id="box_bottom">
+      <div class="bg-primary position-absolute h-100" style="cursor: pointer;" id="mask"></div>
+    </div>
+  </section>
+
+  {% if section.settings.show_onxy_entry %}
+    <section class="overflow-hidden container-entry">
+      <div class="row">
+        <div class="col-12 col-md-6 s7-col-1-padding mx-auto">
+          <div class="h-100" style="background-image:url('{{ 's7-entry-back-img-pc.jpg' | asset_img_url: 'master' }}');">
+            <div class="d-flex justify-content-center align-items-center">
+              <div class="text-center w-responsive py-5 space-responsive">
+                <h2 class="s7-entry-title s7-entry-subtitle-padding">{{ 'onxy.new_product_entry.title_1_1' | t }}</h2>
+                <h3 class="display-3 s7-entry-subtitle-padding s7-entry-subtitle">{{ 'onxy.new_product_entry.subtitle_2_1_html' | t }}</h3>
+                <a class="text-body s7-entry-btn" href='{{ section.settings.learn_more_link_1 }}'>{{ 'onxy.new_product_entry.btn_text_1' | t }}</a>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center align-items-center">
+              <div class="col-11">
+                <picture>
+                  <source data-srcset="{{ section.settings.new_product_entry_mb_1 | img_url: 'master' }}" media="(max-width: 767.98px)"/>
+                  <img alt="" class="lazyload img-fluid h-100 w-100" data-sizes="auto" src="{{ section.settings.new_product_entry_pc_1 | img_url: 'master' }}" style="object-fit:cover;">
+                </picture>
+              </div>
+            </div>
+          </div>
+          {% comment %} <div class="mt-sm-0">
+            <picture class="picture">
+              <source data-srcset="{{ 's7-entry-back-img-pc.png' | asset_img_url: 'master' }}" media="(min-width: 768px)"
+                srcset="{{ 's7-entry-back-img-pc.png' | asset_img_url: 'master' }}">
+              <img alt="" class="img lazyload h-100 w-100" data-srcset="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}" src="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}" srcset="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}">
+            </picture>
+          </div> {% endcomment %}
+        </div>
+
+        <div class="col-12 col-md-6 s7-col-2-padding mx-auto">
+          <div class="h-100" style="background-image:url('{{ 's7-entry-back-img-pc.jpg' | asset_img_url: 'master' }}');">
+            <div class="d-flex justify-content-center align-items-center">
+              <div class="text-center w-responsive py-5 space-responsive">
+                <h2 class="s7-entry-title s7-entry-subtitle-padding">{{ 'onxy.new_product_entry.title_1_2' | t }}</h2>
+                <h3 class="display-3 s7-entry-subtitle-padding s7-entry-subtitle">{{ 'onxy.new_product_entry.subtitle_2_2_html' | t }}</h3>
+                <a class="text-body s7-entry-btn" href='{{ section.settings.learn_more_link_2 }}'>{{ 'onxy.new_product_entry.btn_text_2' | t }}</a>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center align-items-center">
+              <div class="col-11">
+                <picture>
+                  <source data-srcset="{{ section.settings.new_product_entry_mb_2 | img_url: 'master' }}" media="(max-width: 767.98px)"/>
+                  <img alt="" class="lazyload img-fluid h-100 w-100" data-sizes="auto" src="{{ section.settings.new_product_entry_pc_2 | img_url: 'master' }}" style="object-fit:cover;">
+                </picture>
+              </div>
+            </div>
+          </div>
+          {% comment %} <div class="mt-sm-0">
+            <picture class="picture">
+              <source data-srcset="{{ 's7-entry-back-img-pc.png' | asset_img_url: 'master' }}" media="(min-width: 768px)"
+                srcset="{{ 's7-entry-back-img-pc.png' | asset_img_url: 'master' }}">
+              <img alt="" class="img lazyloaded h-100 w-100" data-srcset="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}" src="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}" srcset="{{ 's7-entry-back-img-mb.png' | asset_img_url: 'master' }}">
+            </picture>
+          </div> {% endcomment %}
+        </div>
+      </div>
+    </section>
+  {% endif %}  
+
+  <section class="footnote py-8 space-responsive overflow-hidden">
+    <div class="container text-grey py-5 space-responsive border-top border-secondary">
+      <div class="d-flex py-2">
+        <p class="pr-2">1.</p>
+        <p>{{ 'onxy.footnotes.note1' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">2.</p>
+        <p>{{ 'onxy.footnotes.note2' | t }}</p>
+      </div>
+      {% if section.settings.onxyid != 'fcc' %}
+      <div class="d-flex py-2">
+        <p class="pr-2">3.</p>
+        <p>{{ 'onxy.footnotes.note3' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">4.</p>
+        <p>{{ 'onxy.footnotes.note4' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">5.</p>
+        <p>{{ 'onxy.footnotes.note5' | t }}</p>
+      </div>
+      <div class="d-flex py-2">
+        <p class="pr-2">6.</p>
+        <p>{{ 'onxy.footnotes.note6' | t }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+</main>
+
+<script defer src="{{ 'heros-onxy-index.js' | asset_url }}"></script>
+
+
+{% schema %}
+{
+  "name": "Onxy",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_onxy_entry",
+      "default": false,
+      "label": "show onxy entry"
+    },
+    {
+      "type":      "select",
+      "id":        "onxyid",
+      "label":     "Onxy Optional",
+      "options": [
+        {
+          "value": "fcc",
+          "label": "fcc"
+        },
+        {
+          "value": "ce",
+          "label": "ce"
+        },
+        {
+          "value": "ce-black-white",
+          "label": "ce-black-white"
+        }
+      ],
+      "default":   "fcc"
+    },
+    {
+      "type": "text",
+      "id": "onxy_youtube_embed",
+      "label": "embed : onxy youtube video"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_purchase",
+      "label": "show purchase?",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "dustCollectionApp",
+      "label": "image of dust collection app"
+    },
+    {
+      "type": "image_picker",
+      "id": "new_product_entry_pc_1",
+      "label": "first new product entry image for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "new_product_entry_mb_1",
+      "label": "first new product entry image for mb"
+    },
+    {
+      "type": "image_picker",
+      "id": "new_product_entry_pc_2",
+      "label": "second new product entry image for pc"
+    },
+    {
+      "type": "image_picker",
+      "id": "new_product_entry_mb_2",
+      "label": "second new product entry image for mb"
+    },
+    {
+      "type": "url",
+      "id": "learn_more_link_1",
+      "label":"btn_link"
+    },
+    {
+      "type": "url",
+      "id": "learn_more_link_2",
+      "label":"btn_link"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,327 @@
+{% stylesheet %}
+  .ro-brand.is-list {
+    background: #fff;
+    padding: 40px 0 24px;
+    width: 100%;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ro-brand_text {
+    width: 620px;
+    text-align: center;
+    margin: auto;
+  }
+  .ro-brand__sub-title {
+    font-weight: 600;
+    color: var(--brand-color);
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+  }
+  .ro-brand__title {
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 60px;
+    color: var(--main-color);
+  }
+  .ro-brand.is-list .ro-brand__title {
+    font-size: 40px;
+    line-height: 44px;
+    padding: 12px 0 32px;
+  }
+  .ro-brand__des {
+    display: none;
+    font-weight: 400;
+    color: var(--second-color);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .ro-brand__honor-list {
+    display: none;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .ro-brand.is-list .ro-brand__honor-list {
+    display: flex;
+  }
+  .ro-brand__list {
+    position: relative;
+    display: flex;
+    column-gap: 8px;
+    width: max-content;
+  }
+  .honorscroll {
+    -webkit-animation: 10s honorscroll linear infinite normal;
+    animation: 10s honorscroll linear infinite normal;
+  }
+
+  @keyframes honorscroll {
+    0% {
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      -webkit-transform: translate3d(-307px, 0, 0);
+      transform: translate3d(-307px, 0, 0);
+    }
+  }
+
+  @media (max-width: 1183px) {
+    .ro-brand.is-list {
+      padding: 32px 0 40px;
+    }
+    .ro-brand_text {
+      width: 100%;
+      /* max-width: 307px;  */
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .ro-brand.is-list .ro-brand__title {
+      font-size: 32px;
+      line-height: 36px;
+      padding: 12px 0 0;
+    }
+    .ro-brand.is-list .ro-brand__sub-title{
+      letter-spacing: -0.14px;
+    }
+    .ro-brand.is-list .ro-brand__list {
+      column-gap: 0;
+    }
+  }
+{% endstylesheet %}
+<div class="ro-brand is-list" id="{{ section.id }}">
+  <h3 class="ro-brand_text ro-brand__sub-title">{{ section.settings.sub_title }}</h3>
+  <h2 class="ro-brand_text ro-brand__title" id="honor-gallery">{{ section.settings.title }}</h2>
+  <div class="ro-brand__honor-list">
+    <ul class="ro-brand__list" role="listbox" id="honor-gallery-list" aria-labelledby="honor-gallery">
+      {% content_for 'blocks' %}
+    </ul>
+  </div>
+</div>
+<script type="module">
+  import { isPhone, isPad, isPc } from '{{ 'ro-os-check.js' | asset_url }}';
+  
+  (function () {
+    let root = $('.ro-brand#{{ section.id }}');
+    function addKeyFrames(y) {
+      let style = document.createElement('style');
+      style.type = 'text/css';
+      let keyFrames = 
+        '\
+          @-webkit-keyframes honorscroll {\
+              0% {\
+                  -webkit-transform: translate3d(0, 0, 0);\
+                  transform: translate3d(0, 0, 0);\
+              }\
+              100% {\
+                  -webkit-transform: translate3d(A_DYNAMIC_VALUE, 0, 0);\
+                  transform: translate3d(A_DYNAMIC_VALUE, 0, 0);\
+              }\
+          }\
+          @keyframes honorscroll {\
+              0% {\
+                  -webkit-transform: translate3d(0, 0, 0);\
+                  transform: translate3d(0, 0, 0);\
+              }\
+              100% {\
+                  -webkit-transform: translate3d(A_DYNAMIC_VALUE, 0, 0);\
+                  transform: translate3d(A_DYNAMIC_VALUE, 0, 0);\
+              }\
+          }';
+      style.innerHTML = keyFrames.replace(/A_DYNAMIC_VALUE/g, y);
+      root.get()[0].appendChild(style);
+    }
+
+    function init() {
+      let $honorList = $('.ro-brand__honor-list'); // 获取总列表
+      let clientWidth = $(window).width(); // 获屏幕宽度
+      let $list = $honorList.find('.ro-brand__list'); //获取某个列表
+
+      //判断屏幕宽度和列表宽度启动滚动
+      if ($list.width() > clientWidth) {
+        $list.clone().appendTo('.ro-brand__honor-list');
+        $honorList.css('animation-duration', ($honorList.find('.ro-brand__honor').length / 2) * 5 + 's');
+        addKeyFrames('-' + $list.width() + 'px'); // 设置keyframes
+        $honorList.addClass('honorscroll');
+        $honorList.css('justify-content', 'flex-start');
+      } else {
+        $list.eq(1).remove();
+        $honorList.removeClass('honorscroll');
+        $('.ro-brand style').remove();
+        $honorList.css('justify-content', 'center');
+      }
+
+
+
+      let pressTimer,
+      pressThreshold = 500; // 设置长按阈值为1秒
+      root.find('.ro-brand__honor').each(function () {
+        let $honor = $(this);
+        let $honorList = root.find('.ro-brand__honor-list');
+        if (isPc()) {
+          $(this).hover(
+            function () {
+              $honorList.css('animation-play-state', 'paused');
+              $honor.addClass('honor-hover');
+            },
+            function () {
+              $honorList.css('animation-play-state', 'running');
+              $honor.removeClass('honor-hover');
+            }
+          );
+        } else {
+          $(this).on('touchstart', function (event) {
+            let $this = $(this);
+  
+            // 清除可能存在的计时器以防止重复触发
+            clearTimeout(pressTimer);
+  
+            // 记录按下开始的时间戳
+            $this.data('pressStart', new Date().getTime());
+  
+            // 设置一个定时器，如果达到设定的时间，则认为是长按
+            pressTimer = setTimeout(function () {
+              $honorList.css('animation-play-state', 'paused');
+              $this.addClass('honor-hover');
+            }, 0);
+          });
+  
+          $honor.on('touchend touchcancel', function (event) {
+            let $this = $(this);
+            // 如果手指抬起或触摸被取消，则清除定时器
+            clearTimeout(pressTimer);
+            $honorList.css('animation-play-state', 'running');
+            $this.removeClass('honor-hover');
+          });
+        }
+      });
+    }
+
+
+    //操作无障碍
+    const nowSection = document.getElementById("{{ section.id }}");
+    const list = nowSection.querySelector("#honor-gallery-list");
+    const items = Array.from(list.querySelectorAll("[role='option']"));
+    let currentIndex = 0;
+    let charBuffer = "";
+    let bufferTimeout = null;
+  
+    // 初始化第一个元素可聚焦
+    items[0].tabIndex = 0;
+  
+    function setFocus(index) {
+      if (index < 0 || index >= items.length) return;
+  
+      items.forEach((item, i) => {
+        item.tabIndex = -1;
+        item.setAttribute("aria-selected", i === index);
+      });
+  
+      items[index].tabIndex = 0;
+      items[index].focus();
+      currentIndex = index;
+    }
+  
+    // function findNextMatch(charSequence) {
+    //   for (let i = currentIndex + 1; i < items.length; i++) {
+    //     const text = items[i].innerText.toLowerCase();
+    //     if (text.startsWith(charSequence.toLowerCase())) {
+    //       return i;
+    //     }
+    //   }
+  
+    //   for (let i = 0; i <= currentIndex; i++) {
+    //     const text = items[i].innerText.toLowerCase();
+    //     if (text.startsWith(charSequence.toLowerCase())) {
+    //       return i;
+    //     }
+    //   }
+  
+    //   return -1;
+    // }
+  
+    list.addEventListener("keydown", function (e) {
+      switch (e.key) {
+        case "ArrowUp":
+        case "ArrowLeft":
+        case "Up":
+          e.preventDefault();
+          if (currentIndex > 0) setFocus(currentIndex - 1);
+          break;
+  
+        case "ArrowDown":
+        case "ArrowRight":
+        case "Down":
+          e.preventDefault();
+          if (currentIndex < items.length - 1) setFocus(currentIndex + 1);
+          break;
+  
+        case "Home":
+          e.preventDefault();
+          setFocus(0);
+          break;
+  
+        case "End":
+          e.preventDefault();
+          setFocus(items.length - 1);
+          break;
+  
+        // default:
+        //   // 处理字符输入
+        //   if (/^[a-zA-Z0-9]$/.test(e.key)) {
+        //     if (bufferTimeout) clearTimeout(bufferTimeout);
+  
+        //     charBuffer += e.key;
+        //     const matchIndex = findNextMatch(charBuffer);
+        //     if (matchIndex !== -1) {
+        //       setFocus(matchIndex);
+        //     }
+  
+        //     bufferTimeout = setTimeout(() => {
+        //       charBuffer = ""; // 清空缓存
+        //     }, 1000); // 缓冲时间窗口为1秒
+        //   }
+        //   break;
+      }
+    });
+
+    //初始化
+    init();
+    
+    // 使用防抖封装处理函数
+    let timer;
+    const debouncedResize = ()=>{
+      clearTimeout(timer);
+      timer = setTimeout(()=>{
+        init();
+      }, 100)
+    };
+  
+    // 绑定 resize 事件
+    $(window).on('resize', debouncedResize);
+    
+  })();
+</script>
+{% schema %}
+{
+  "name": "品牌荣誉墙",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sub_title",
+      "label": "副标题"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题"
+    }
+  ],
+  "blocks": [{ "type": "brand-honor-gallery-item" }],
+  "presets": [
+    {
+      "name": "品牌荣誉墙"
+    }
+  ]
+}
+{% endschema %}

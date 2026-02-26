@@ -1,0 +1,34 @@
+{% stylesheet %}
+  .ro_main-footer-payments {
+    width: var(--inner-content-width);
+    margin: 0 auto 16px;
+  }
+  .ro_main-footer-payments .ro_payments-list {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .ro_main-footer-payments .ro_payments-list .ro_payments-custom{
+    height: 24px;
+  }
+
+{% endstylesheet %}
+{% comment %} payments支付 {% endcomment %}
+{% assign payment_list = section.blocks | where: 'type', 'payment_block' %}
+{% if section.settings.show_default_payments or payment_list.size > 0 %}
+  <section class="ro_main-footer-payments">
+    <div class="ro_payments-list">
+      {% if section.settings.show_default_payments %}
+        {%- for defalut_type in shop.enabled_payment_types -%}
+        <img class="ro_payments-custom" aria-label="{{ defalut_type }} icon" alt="{{ defalut_type }} icon" loading="lazy"
+          src="{{ defalut_type | payment_type_img_url }}" />
+        {%- endfor -%}
+      {% endif %}
+      {% for payment in payment_list %}
+        <img class="ro_payments-custom" aria-label="{{ payment.settings.title }} icon" alt="{{ payment.settings.title }} icon" loading="lazy"
+          src="{{ payment.settings.image | img_url: 'master' }}" />
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+

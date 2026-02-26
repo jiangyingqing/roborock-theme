@@ -1,0 +1,79 @@
+<div id="ro-shop-now">
+  <button class="shop-now-btn ro-btn theme-brand size-m">Beli Sekarang</button>
+  <div class="shop-now-panel">
+    {% comment %} {% render 'link',
+        theme: 'brand',
+        size: 'm',
+        url: 'https://www.roborock.com.my/?utm_source=website&utm_medium=mkt&utm_campaign=MY-OFL-OFL-410&utm_content=web',
+        label: 'Toko Resmi'
+    %} {% endcomment %}
+
+    {% render 'link',
+        theme: 'dark',
+        size: 'm',
+        url: '/pages/authorised-retailers',
+        label: 'Distributor Resmi'
+    %}
+  </div>
+</div>
+
+{% style %}
+  #ro-shop-now {
+    position: relative;
+  }
+
+  #ro-shop-now .shop-now-btn {
+    text-decoration: none !important;
+  }
+
+  #ro-shop-now .shop-now-panel {
+    display: none;
+    padding: 16px;
+    border-radius: 4px;
+    background: #FFF;
+    box-shadow: 0px 6px 30px 0px rgba(0, 0, 0, 0.08);
+  }
+
+  #ro-shop-now .shop-now-panel.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    position: absolute;
+    top: 48px;
+    right: 0;
+  }
+
+  /* 宽度足够时，弹窗与按钮纵向居中对齐 */
+  @media (min-width: 1440px) {
+    #ro-shop-now .shop-now-panel {
+      transform: translateX(25%);
+    }
+  }
+
+  /* 移动端适配 */
+  @media (max-width: 767px) {
+    #ro-shop-now .shop-now-panel {
+      margin-top: -4px;
+      margin-right: calc(var(--margin-x) * -1 + 4px);
+    }
+  }
+{% endstyle %}
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  const root = document.getElementById('ro-shop-now');
+  const btn = root.querySelector('.shop-now-btn');
+  const panel = root.querySelector('.shop-now-panel');
+
+  btn.addEventListener('click', () => {
+    panel.classList.toggle('open');
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!root.contains(event.target)) {
+      panel.classList.remove('open');
+    }
+  });
+});
+</script>
